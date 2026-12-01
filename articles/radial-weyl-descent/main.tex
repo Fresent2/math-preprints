@@ -1,0 +1,4283 @@
+\documentclass[11pt,a4paper]{article}
+\pdfoutput=1
+\usepackage{jheppub}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs,booktabs,array,longtable}
+\usepackage{enumitem,microtype}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\setlength{\emergencystretch}{3em}
+\setlist{topsep=4pt,itemsep=2pt,parsep=0pt,leftmargin=*}
+\setcounter{tocdepth}{2}
+\renewcommand\afterTocRuleSpace{\clearpage}
+\allowdisplaybreaks[2]
+\makeatletter
+\renewcommand{\l@subsection}{\@dottedtocline{2}{1.5em}{3.3em}}
+\makeatother
+\hypersetup{pdftitle={Formal Weyl Descent and Radial Drinfel'd-Sokolov Hierarchies in Four-Dimensional Chern-Simons Theory},pdfsubject={Formal Poisson descent, radial physical sectors and regularity obstructions}}
+\title{Formal Weyl Descent and Radial Drinfel'd-Sokolov Hierarchies in Four-Dimensional Chern-Simons Theory}
+% Authorship, affiliations and contact details are intentionally not assigned.
+\abstract{We construct a formal Poisson descent of principal type-$A$
+Drinfeld--Sokolov algebras to physical radial sectors of four-dimensional
+Chern--Simons theory.  Ordered eigenvalues of a regular-zero Gaudin
+current form a Heisenberg Poisson vertex algebra, but the ordinary Miura
+fields depend on their ordering.  On the discriminant complement, a
+factorization-preserving Poisson Weyl action is formally conjugate to
+the physical deck action.  The resulting map identifies a localized,
+completed classical dispersion family with a radial algebra defined
+independently in the ordinary theory and faithfully realized in doubled
+classical BFV cohomology.  Its Gelfand--Dickey Hamiltonians are conserved
+by the full doubled boundary Hamiltonian.  In rank one we prove
+single-valued finite-jet descent of the entire KdV hierarchy, despite a
+rational field-level obstruction.  In rank two we compute the failure
+of full Weyl averaging, classify the polynomial centralizer of the
+unmodified cubic charge, and exhibit the first nontrivial invariant
+cubic and quintic corrections.  A symbol-rank theorem excludes every
+regular radial extension through a constant eigenvalue collision.
+Spectral-jet and scalar-oper calculations further distinguish the
+constructed map from direct gauge-covariant oper prescriptions.  The
+comparison is classical and coefficientwise formal; no quantum
+four-dimensional center or numerical-dispersion specialization is
+assumed.}
+\keywords{Integrable Field Theories, Chern--Simons Theories,
+Conformal and W Symmetry, Topological Field Theories}
+\makeatletter\gdef\@fpheader{}\makeatother
+\author{Wentao Zeng}
+\preprint{24 November 2026}
+\hypersetup{pdftitle={Formal Weyl Descent and Radial Drinfel'd-Sokolov Hierarchies in Four-Dimensional Chern-Simons Theory},pdfauthor={Wentao Zeng}}
+\begin{document}
+\maketitle
+\section{Introduction}
+\label{p3:introduction}
+
+The Miura transformation relates free Cartan fields to a principal
+Drinfeld--Sokolov (DS) algebra.  In four-dimensional Chern--Simons theory,
+the analogous Cartan fields can be found at a regular zero of the twist
+form: they are the ordered eigenvalues of a Gaudin current.  Their
+Poisson brackets are exactly Heisenberg brackets.  The ordering,
+however, is not physical data.  It is changed by the Weyl monodromy of
+the adjoint quotient, and the usual Miura coefficients are not invariant
+under this change.  This descent problem is a concrete obstruction to
+using the Miura map as a comparison of physical observable algebras.
+
+We solve the descent problem in a specified formal category and determine
+several sharp limits of the solution.  On the complement of the
+characteristic discriminant, a factorization-preserving Poisson Weyl
+action is formally conjugate to the ordinary permutation action on the
+Cartan fields.  Composing the Miura map with this conjugacy gives a
+single-valued Poisson map.  After localization and completion it is an
+isomorphism.  The source is a principal classical DS reduction with an
+auxiliary dispersion parameter, and the target is defined independently
+from the ordinary four-dimensional current algebra.  The same target has
+a faithful realization in the degree-zero classical BFV cohomology of
+the doubled theory.
+
+The result addresses a definite part of Stedman's doubly-affine
+Harish--Chandra question \cite[Section~6]{Stedman}.  It does not identify
+the full doubled theory with a quantum center.  In particular, the
+formal parameter used below does not change the physical affine pole
+levels and is not the four-dimensional Planck constant.  This distinction
+is necessary even before discussing quantum effects: the intrinsic
+Feigin--Frenkel Poisson structure, a PVA of local fields and an algebra of
+commuting integrated Hamiltonians impose different requirements on a
+comparison map \cite{FFOriginal,FrenkelCritical,FFSolitons}.
+
+\subsection{The comparison and its domain}
+
+Let $G=SL_N$, let $H\subset G$ have nondegenerate restricted invariant
+form, and use the simple-pole boundary conditions of the doubled
+Hamiltonian theory.  Fix a set $\Xi$ of separated simple zeros of
+$\omega=\varphi(z)dz$.  In the ungauged ordinary boundary realization,
+let $J_i$ denote the pole currents and set
+\begin{equation}
+ X_{0,\zeta}=\sum_i\frac{J_i}{\zeta-z_i},\qquad
+ c_\zeta=-\frac{\varphi'(\zeta)}{2\pi},\qquad \zeta\in\Xi.
+ \label{p3:intro-zero}
+\end{equation}
+Define $\mathcal R^{\mathrm{rad}}_{0,\Xi}$ to be the differential
+algebra generated by the characteristic coefficients of
+$X_{0,\zeta}/\sqrt{c_\zeta}$ and the inverses of their discriminants.
+This definition contains no doubled variables.  The corresponding
+doubled radial algebra is defined using the characteristic coefficients
+of the physical left currents inside classical BFV cohomology.
+
+The main comparison is
+\begin{equation}
+ \widehat{\bigotimes_{\zeta\in\Xi}
+       \mathcal W^{\mathrm{cl}}_{N,\epsilon}
+                       [\Delta_{\mathrm{lead},\zeta}^{-1}]}
+ \ \simeq\ \mathcal R^{\mathrm{rad}}_{0,\Xi}[[\epsilon]]
+ \ \simeq\ \mathcal R^{\mathrm{rad}}_{D,\Xi}[[\epsilon]]
+ \ \lhook\joinrel\longrightarrow\
+ H^0(\mathcal C_D^{\mathrm{cl},\Delta}[[\epsilon]]).
+ \label{p3:intro-chain}
+\end{equation}
+The first map is constructed in Theorem~\ref{ivfw:main}; the second
+is the physical current comparison in
+Corollary~\ref{iv:ordinary-radial-theorem}.  The completion is
+coefficientwise in $\epsilon$.  Every coefficient uses finitely many
+spatial jets and has denominators only in the undifferentiated
+discriminants.  The differential orders need not have a common bound.
+No evaluation of the series at a nonzero numerical $\epsilon$ is part
+of the statement.
+
+The construction has a useful low-rank form.  For $N=3$, write
+$S=\frac12\sum_iq_i^2$, $E=q_1q_2q_3$, and
+$\Delta=4S^3-27E^2$, where the $q_i$ are normalized ordered
+eigenvalues.  Two descended Hamiltonians begin as
+\begin{align}
+ H_3&=\int\left[E+
+       \epsilon^2\frac{S'(2SE'-3ES')}{4\Delta}
+                                      +O(\epsilon^4)\right],\nonumber\\
+ H_5&=\int\left[SE+
+       \epsilon^2\frac{10S^2E'S'-18E(E')^2-9ES(S')^2}{2\Delta}
+                                      +O(\epsilon^4)\right].
+ \label{p3:intro-hamiltonians}
+\end{align}
+They commute as formal local functionals.  The cubic correction is
+not a total derivative; thus the construction changes the cubic seed
+itself.  An explicit rational flux verifies the first nontrivial
+commutativity condition independently of the formal conjugacy.
+Both Hamiltonians, and every coefficient in the complete descended
+hierarchy, are conserved by the original classical doubled Hamiltonian,
+including the finite-pole and infinity complementary terms.  This
+conservation statement is linear in the coefficients.  It does not say
+that coefficients at different orders of $\epsilon$ commute separately.
+
+\subsection{Why local fields and Hamiltonians behave differently}
+
+Several results explain both the need for the formal construction and
+its limitations.  In rank one, the two rational Miura differential
+fields generated by $j^2+j'$ and $j^2-j'$ intersect only in the
+constants.  More generally, the full rational radial field invariant
+under independent sign flips at finitely many zeros contains no
+Virasoro field with a nonzero scalar central term.  Nevertheless,
+every KdV local-functional class descends to the quotient.  We give
+single-valued rational densities, an exact all-order branch primitive,
+and an injective physical realization valid even for periodic invariant
+fields which have no periodic square root.
+
+For $SL_3$, cyclic permutations of the Miura factors still preserve
+Gelfand--Dickey Hamiltonian classes, but an odd Weyl permutation changes
+the cubic class.  Full Weyl averaging of the commuting Boussinesq pair
+$\int B,\int TB$ produces a nonzero bracket.  This failure is not
+limited to that averaging prescription: the differential-polynomial
+centralizer of the fixed cubic $\int E$ consists entirely of
+hydrodynamic densities $h(S,E)$ satisfying
+\begin{equation}
+ h_{SS}=\frac S3h_{EE}.
+ \label{p3:intro-entropy}
+\end{equation}
+Theorem~\ref{ivsp:centralizer} proves this statement at arbitrary jet
+order.  The formal repair escapes it through the nonzero rational
+correction to the cubic in \eqref{p3:intro-hamiltonians}.
+
+There is also an obstruction after allowing formal series.  At a
+constant Cartan configuration with $r<N$ distinct eigenvalues, the
+Frechet gradients of all regular Weyl-invariant jet functions lie in
+a space of dimension $r-1$.  The principal DS Hamiltonian symbol has
+rank $N-1$, independently of the constant values of its generators.
+This gives a no-map theorem at every constant collision
+(Theorem~\ref{ivdr:no-map}).  It includes arbitrary formal
+corrections and does not assume a near-identity map.  Thus the
+localization in \eqref{p3:intro-chain} is an essential geometric
+restriction.
+
+\subsection{Relation to earlier constructions}
+
+The principal DS algebra, its Cartan Miura homomorphism, screening
+kernels and Gelfand--Dickey integrability are established constructions
+\cite{FFOriginal,FrenkelCritical,DSKVAGD}.  Riccati changes of Miura
+structure also have a long history; the elementary oper transformation
+of Mukhin and Varchenko is a direct antecedent
+\cite{MukhinVarchenkoMiura}.  Local formal Poisson equivalence is already a central theme of the
+Darboux and quasi-Miura theory of Hamiltonian operators
+\cite{GetzlerDarboux}.  The existence of a formal change of variables
+for a single PVA is therefore not, by itself, the new content of the
+comparison.  The construction below specifies the root-refactorization
+branch, proves the Poisson Coxeter relations, and performs descent over
+the global rational Weyl-invariant discriminant domain.  It also
+identifies an independently defined ordinary physical sector, determines
+the kernel of its doubled realization, and proves obstructions at the
+boundary of that domain.  No equivalence of bi-Hamiltonian pencils is
+asserted.
+
+The physical-charge construction of Zeng, He and Wu
+\cite{ClassicalCharges} already establishes the physical descent and
+commutativity of invariant-tensor local charges.  The derivative
+corrections studied here are generally different Hamiltonians.
+Even in rank one, they need not commute jointly with every
+undifferentiated Evans power.  We prove their own involutivity,
+physical injectivity and conservation, rather than identifying two
+hierarchies from agreement of their quadratic terms.
+
+The variable $x$ in the scalar operators below is the physical spatial
+coordinate.  Spectral affine opers and twisted periods differentiate
+along the spectral coordinate $z$ and address a different problem
+\cite{LVY,YoungAffineOpers}.  Similarly, the comparison
+\eqref{p3:intro-chain} concerns classical $H^0$; it is compatible
+with nonzero higher absolute BFV cohomology.  The latter and the
+quantum deformation obstructions are treated in a companion paper
+\cite{CompanionObstructions}.  The complementary holonomy and
+relative Gaudin sectors are developed in \cite{CompanionGluing}.
+
+The paper first fixes the physical source and Poisson conventions.
+Sections~\ref{ivfw:section} and~\ref{iv:ordinary-radial-comparison}
+construct the formal comparison and its Hamiltonian realization.
+Sections~\ref{kd:section}--\ref{ivsp:rigidity} analyze rank-one,
+cyclic and polynomial descent.  The regularity obstructions follow
+in Sections~\ref{wd:section}--\ref{ivco:section}.  The appendices
+retain the full spectral-jet, scalar-oper and low-rank Miura
+calculations needed to distinguish this radial construction from
+other natural proposals.
+
+\section{Physical currents and the radial sector}
+\label{iv:framework}
+
+We work over $\mathbb C$ with algebraic local fields and smooth periodic
+test configurations.  A local field depends on finitely many spatial
+jets.  The spatial derivation is $\partial=\partial_x$; spectral
+derivatives are written $\partial_z$ except where a local convention
+is stated explicitly.  A classical Poisson vertex algebra (PVA)
+encodes the local bracket.  Its quotient by total spatial derivatives
+is a Lie algebra of local functionals, with convention
+\begin{equation}
+ \left\{\int f,\int g\right\}
+       =\int\{f_\lambda g\}\big|_{\lambda=0}.
+ \label{p3:functional-convention}
+\end{equation}
+This quotient does not inherit multiplication of density
+representatives.  When discussing polynomial algebras of integrated
+Hamiltonians, multiplication instead means multiplication of the
+resulting functions on phase space.
+
+\subsection{The ordinary boundary problem}
+\label{iv:ordinary-source-audit}
+
+Let
+\begin{equation}
+ \omega=\varphi(z)dz,\qquad
+ \varphi(z)=\sum_{i=1}^n\frac{k_i}{z-z_i},\qquad
+ k_i\ne0,\quad K=\sum_i k_i\ne0.
+ \label{p3:twist}
+\end{equation}
+The one-form has a simple pole at infinity with residue $-K$.
+We assume that the finite zeros under consideration are separated
+and simple.  The ordinary theory is the $\mathfrak h=0$
+specialization of Stedman's improved boundary problem
+\cite[Sections~2 and~3.5]{Stedman}: at a pole,
+$A_t=\varepsilon_i A_x$, and at a zero $\zeta$,
+$A_t-\alpha_\zeta A_x$ is regular, with the allowed sign choices
+$\varepsilon_i,\alpha_\zeta\in\{\pm1\}$.
+Proper gauge transformations vanish at the poles.  Pole transformations
+are physical symmetries and are not quotiented a second time.
+
+The reduced ordinary boundary fields at a finite pole are
+$(J_i,g_i)$, with magnetic cotangent form
+\begin{equation}
+ \Omega_i=\int_{S^1}\left[
+       \frac{\ell_i}{2}\kappa(\theta_i\wedge\theta_i')
+       -\kappa(J_i,\theta_i^2)
+       -\kappa(\theta_i\wedge\delta J_i)\right]dx,
+ \qquad \theta_i=g_i^{-1}\delta g_i,
+ \qquad \ell_i=\frac{k_i}{2\pi}.
+ \label{p3:ordinary-symplectic}
+\end{equation}
+In particular its current subalgebra is
+\begin{equation}
+ \mathcal P_{0,\omega}=\bigotimes_i
+            V^{\mathrm{cl}}_{\ell_i}(\mathfrak g),\qquad
+ \{J_i^a{}_\lambda J_j^b\}
+  =\delta_{ij}\bigl(f^{ab}{}_cJ_i^c+\ell_i\kappa^{ab}\lambda\bigr).
+ \label{p3:ordinary-current}
+\end{equation}
+The coefficient $\ell_i$ is fixed by the actual two-form, not by
+analogy with a quantum Sugawara formula.  The total current
+$J_\infty=\sum_iJ_i$ is unrestricted.  Fixing the redundant
+infinity trivialization does not impose $J_\infty=0$.
+These boundary data provide a specific ordinary source; a theory
+which fixes its pole monodromies would have a different source.
+
+For a subgroup $H\subset G$, an independently defined relative
+current sector is
+\begin{equation}
+ \mathcal R_{0,H,\omega}
+   =\operatorname{Com}_{\mathrm{PVA}}
+          \left(\sum_iJ_i^{\mathfrak h},\mathcal P_{0,\omega}\right).
+ \label{p3:ordinary-commutant}
+\end{equation}
+We will use its radial subalgebra at the twist zeros.  A commutant
+of a chosen symmetry action is not the center of the full ordinary
+observable algebra.
+
+\subsection{The doubled constraint and classical BFV complex}
+
+Let $\mathfrak g=\mathfrak h\oplus\mathfrak f$ be orthogonal
+for a nondegenerate invariant form.  The doubled bulk action is
+\begin{equation}
+ S=\frac{i}{8\pi^2}\int_{W\times\mathbb P^1}
+       \omega\wedge\bigl(\mathrm{CS}_{\mathfrak g}(A)
+                         -\mathrm{CS}_{\mathfrak h}(B)\bigr)
+       +\hbox{the prescribed boundary improvements},
+ \label{p3:action}
+\end{equation}
+where $W=\mathbb R_t\times S^1_x$ and
+$\mathrm{CS}(A)=\kappa(A,dA+\frac13[A,A])$.
+The pole boundary conditions are
+$A_t^{\mathfrak h}=B_t$, $A_x^{\mathfrak h}=B_x$ and
+$A_t^{\mathfrak f}=\varepsilon_iA_x^{\mathfrak f}$.
+At a simple zero, both $A_t-\alpha_\zeta A_x$ and
+$B_t-\beta_\zeta B_x$ are regular.  We retain the allowed
+zero signs and the infinity constraint throughout.
+
+After solving the finite-pole constraints, the independent fields
+are $(\Gamma_i,\gamma_i)$.  The full opposite current is
+\begin{equation}
+ \Lambda_i=\operatorname{Ad}_{\gamma_i}\Gamma_i
+                  -\ell_i\gamma_i'\gamma_i^{-1},
+ \qquad \Delta_i=\Lambda_i^{\mathfrak h}.
+ \label{p3:opposite-current}
+\end{equation}
+Only $\Delta_i$ is the $B$ current.  The complementary part of
+$\Lambda_i$ remains physical data.  The current brackets are
+\begin{align}
+ \{\Gamma_i^a{}_\lambda\Gamma_j^b\}
+  &=\delta_{ij}(f^{ab}{}_c\Gamma_i^c+\ell_i\kappa^{ab}\lambda),
+ &\{\Gamma_i^a{}_\lambda\Lambda_j^b\}&=0,\nonumber\\
+ \{\Lambda_i^a{}_\lambda\Lambda_j^b\}
+  &=-\delta_{ij}(f^{ab}{}_c\Lambda_i^c+\ell_i\kappa^{ab}\lambda).
+ \label{iv:paired-pva}
+\end{align}
+The remaining moment current and gauge action are
+\begin{align}
+ C_\infty&=\sum_i(\Gamma_i-\Lambda_i)^{\mathfrak h},\nonumber\\
+ \delta_\eta\Gamma(z)&=[\Gamma(z),\eta]+t(z)\eta',
+ &\Gamma(z)&=\sum_i\frac{\Gamma_i}{z-z_i},
+ &t(z)&=\frac{\varphi(z)}{2\pi},\nonumber\\
+ \delta_\eta\gamma_i&=\gamma_i\eta-\eta\gamma_i,
+ &\mathcal L_A(z)&=\Gamma(z)/t(z).
+ \label{iv:gauge}
+\end{align}
+The affine central terms in the constraint bracket cancel.
+These identities follow from the same pole two-form as
+\eqref{p3:ordinary-symplectic} and the original Hamiltonian
+reduction \cite{Stedman,ClassicalCharges}.
+
+For clarity we specify the classical cohomological target.  Let
+$\mathcal P_D$ be the algebraic current and group jet PVA and
+let $C_a$ be the components of $C_\infty$.  Adjoin odd jets
+$b_a^{(m)},c^{a,(m)}$ of ghost number $-1,+1$ with
+$\{b_a{}_\lambda c^b\}=\delta_a^b$.  Set
+\begin{equation}
+ \mathcal C_D^{\mathrm{cl}}
+ =\mathcal P_D\otimes\bigwedge(b_a^{(m)},c^{a,(m)}),\qquad
+ Q=\left(c^aC_a-\frac12f_{ab}{}^c c^ac^bb_c\right)_{(0)}.
+ \label{p3:bfv}
+\end{equation}
+The level-zero constraint algebra gives $Q^2=0$.
+Localization below inverts only the indicated invariant radial
+discriminants; the group coordinates remain regular at the identity.
+Cochains have finite jet order and finite ghost expansion at each
+formal coefficient.  This is the residual classical Hamiltonian BFV
+complex, not a proposed quantization of the full bulk--defect theory.
+
+\begin{lemma}[Constraint test for a classical BFV boundary]
+\label{iv:edge}
+If a ghost-free field $f$ is a BFV boundary, then $f$ belongs to
+the differential ideal $I=(C_a^{(m)})$.  More generally, the
+ghost-free part of $Qh$ for a cochain $h$ of ghost number $-1$
+belongs to $I$.  The statement survives the permitted invariant
+localizations and coefficientwise formal completion.
+\end{lemma}
+\begin{proof}
+A ghost-free term of $Qh$ can arise only when $Q$ replaces the
+last antighost of a monomial by a constraint or one of its derivatives.
+All other terms retain a ghost or an antighost.  Hence its coefficient
+lies in $I$.  Localization at $Q$-closed invariant denominators
+introduces no new term in this argument.  It applies separately to
+every coefficient of a formal series.
+\end{proof}
+No regular-sequence or higher-cohomology assumption is used here.
+The exact test family $\gamma_i=1$, with all positive group jets
+zero, annihilates $I$ while leaving every left-current jet arbitrary.
+It will prove injectivity without claiming a Poisson section of the
+physical quotient.
+
+\subsection{Heisenberg coordinates at a regular zero}
+\label{iv:radial-appendix}
+
+Take $G=SL_N$ and $\kappa(X,Y)=\operatorname{tr}(XY)$.
+At a simple zero $\zeta$ set $X_\zeta=\Gamma(\zeta)$.
+The self bracket of its components has Lie coefficient
+$-\partial_z\Gamma(\zeta)$ and central coefficient
+$c_\zeta=-t'(\zeta)\ne0$.  The Lie coefficient need not commute
+with $X_\zeta$; diagonalizing before taking the bracket would therefore
+be unjustified.  The following calculation retains the transverse
+variations.
+
+\begin{proposition}[Physical radial brackets]
+\label{p3:physical-radial}
+On the ordered regular-semisimple eigenvalue cover at $\zeta$,
+let $q_i=\lambda_i(X_\zeta)/\sqrt{c_\zeta}$ and
+$\sum_iq_i=0$.  Then
+\begin{equation}
+ \{q_i{}_\lambda q_j\}=(\delta_{ij}-1/N)\lambda.
+ \label{p3:normalized-heisenberg}
+\end{equation}
+Radial fields at different zeros commute.  Every radial field and
+its spatial derivatives commute with all right currents $\Lambda_i$
+and with every component of $\Gamma_\infty=\sum_i\Gamma_i$.
+The invariant radial jet algebra injects into the actual classical
+BFV cohomology after discriminant localization.
+\end{proposition}
+\begin{proof}
+Let $P_i$ be the spectral projectors of $X_\zeta$.  The trace-form
+gradients of its eigenvalues are $E_i=P_i-1/N$.  They commute and
+obey
+\begin{equation}
+ \operatorname{tr}(E_iE_j)=\delta_{ij}-1/N,\qquad
+ \operatorname{tr}(P_i\partial_xP_j)=0.
+ \label{p3:projectors}
+\end{equation}
+The second identity follows by differentiating $P_j^2=P_j$:
+its derivative has only off-diagonal blocks in the eigenspace
+decomposition.  The PVA chain rule pairs the Lie coefficient with
+$[E_i,E_j]$ and the gradient-derivative term with
+$\operatorname{tr}(E_i\partial_xE_j)$; both vanish.
+The central part gives \eqref{p3:normalized-heisenberg}.
+
+At distinct zeros $\zeta,\eta$ the central coefficient is
+$(t(\zeta)-t(\eta))/(\eta-\zeta)=0$.  The Lie coefficient
+is a linear combination of $X_\zeta$ and $X_\eta$, and its
+pairing with the commutator of their spectral gradients vanishes
+term by term.  The residues themselves need not commute.
+The bracket with $\Gamma_\infty$ has only the adjoint action,
+since its central coefficient is $t(\zeta)=0$; each spectral
+gradient annihilates that action.  Commutation with the right
+currents follows directly from \eqref{iv:paired-pva}.
+
+Characteristic coefficients are invariant under the homogeneous
+zero-point gauge action.  The ordered cover is finite etale after
+inverting the discriminant, so the differential and gauge actions
+extend uniquely to its roots.  Finally, the Cauchy evaluation
+matrix at separated simple zeros has full row rank.  On
+$\gamma_i=1$ it allows arbitrary zero-current jets and hence
+arbitrary Cartan jets.  Lemma~\ref{iv:edge} excludes any further
+relation in physical cohomology.
+\end{proof}
+The constant square root in the normalization is a choice of units;
+it does not adjoin a square root of a field invariant.  Ordering
+the eigenvalues is a separate geometric covering operation.
+Appendix~\ref{app:cartan-miura} records the low-rank Miura fields,
+including the complete nonlinear $W_3$ bracket.
+
+\subsection{The physical Hamiltonian}
+
+The full doubled Hamiltonian can be written
+\begin{align}
+ H_D={}&\pi\sum_i\frac{\varepsilon_i}{k_i}
+                \int\kappa(\Lambda_i^{\mathfrak f},\Lambda_i^{\mathfrak f})
+ -\frac{\pi\varepsilon_\infty}{K}
+                \int\kappa(\Gamma_\infty^{\mathfrak f},\Gamma_\infty^{\mathfrak f})
+ \nonumber\\
+ &+\pi\sum_\zeta\frac{1}{\varphi'(\zeta)}
+       \int\left[\alpha_\zeta\kappa(\Gamma(\zeta),\Gamma(\zeta))
+              -\beta_\zeta\kappa(\Delta(\zeta),\Delta(\zeta))\right]
+       -C_\infty[\mu_0].
+ \label{p3:complete-hamiltonian}
+\end{align}
+The first line includes both the finite-pole and infinity
+complementary fields.  It is not deleted for a proper subgroup.
+The ordinary Hamiltonian is obtained from the original ungauged
+boundary problem, with full right pole currents and full total-current
+norm in place of those complementary terms, and without the $B$
+zero contribution or residual constraint.
+
+\begin{proposition}[Conservation in both physical realizations]
+\label{iv:radial-any-H}
+Every autonomous integrated local density built from the left
+radial jets at one simple zero is conserved by the corresponding
+ordinary and doubled Hamiltonians.  Finite sums of such integrals,
+and products of the resulting integrated functions, are also conserved.
+This includes every coefficient of the separate-zero formal hierarchies
+constructed below, for every subgroup allowed by the nondegenerate
+reductive boundary conditions.
+\end{proposition}
+\begin{proof}
+Proposition~\ref{p3:physical-radial} shows that the radial fields
+commute with the pole, infinity and right-zero terms.  Different
+left zero factors commute.  At the same zero the quadratic
+Hamiltonian is a constant multiple of
+$\int\frac12\sum_iq_i^2$, which generates spatial translation
+under \eqref{p3:normalized-heisenberg}.  Its action on an
+autonomous local functional is a total derivative.  Strong gauge
+invariance handles the residual multiplier; for a field-dependent
+multiplier, the extra term is proportional to $C_\infty$.
+The argument applies coefficientwise to a formal series.
+\end{proof}
+Mixed densities involving two zero factors with different translation
+velocities are not covered by this proposition.  The conservation
+statement also does not make arbitrary single-zero radial functionals
+mutually commuting.  Involutivity is the separate integrability
+property established by the DS construction.
+
+\section{A formal Poisson repair of Weyl descent}
+\label{ivfw:section}
+
+An ordered Miura operator is fixed by a nonlinear refactorization action,
+whereas physical radial fields descend under ordinary permutations.
+We construct a formal Poisson conjugacy between these two actions.
+This permits derivative corrections to the invariant cubic seed and
+will explain the distinction from the polynomial rigidity theorem in
+Section~\ref{ivsp:rigidity}.  The
+parameter $\epsilon$ in this section is an auxiliary dispersion
+parameter.  It is neither the four-dimensional perturbative parameter
+nor a deformation of an affine level.  No evaluation at
+$\epsilon=1$ or convergence of the resulting series is asserted.
+
+\subsection{The completed local algebra}
+
+For $N\geq2$ put
+\begin{equation}
+ \widetilde{\mathcal A}_N=
+ \frac{\mathbb C[q_i^{(n)}:1\leq i\leq N,\ n\geq0]
+                [\Delta^{-1}]}{(\sum_iq_i^{(n)}:n\geq0)},
+ \quad
+ \Delta=\prod_{i<j}(q_i-q_j)^2,
+ \quad
+ \{q_i{}_{\lambda}q_j\}=(\delta_{ij}-1/N)\lambda.
+ \label{ivfw:algebra}
+\end{equation}
+We complete coefficientwise in $\epsilon$.  Each coefficient has
+finite differential order and is polynomial in the positive jets;
+only the undifferentiated discriminant is inverted.  The completed
+bracket takes values in
+$\widetilde{\mathcal A}_N[\lambda][[\epsilon]]$, so its
+$\lambda$-degree is finite at each order, but need not be uniformly
+bounded over the whole formal series.
+
+Let $W=S_N$ act by simultaneous permutation of all jets.  Write
+$c_j$ for the elementary invariant coefficients of
+$\prod_i(\xi+q_i)$, $2\leq j\leq N$.  The finite etale Cartan
+cover, or directly its invertible Vandermonde Jacobian and its
+successive derivatives, gives
+\begin{equation}
+ \mathcal A_N:=\widetilde{\mathcal A}_N^W
+ =\mathbb C[c_j^{(n)}:2\leq j\leq N,\ n\geq0]
+                 [\Delta(c)^{-1}].
+ \label{ivfw:fixed-ring}
+\end{equation}
+Thus a Weyl-invariant formal series here is genuinely defined on
+the discriminant complement; it does not require an ordering of
+the eigenvalues.
+
+The ordered scalar Miura operator is
+\begin{equation}
+ L_\epsilon(q)=(\epsilon\partial+q_1)\cdots
+                         (\epsilon\partial+q_N).
+ \label{ivfw:operator}
+\end{equation}
+Its coefficient algebra is the usual classical principal
+$\mathfrak{sl}_N$ Drinfeld--Sokolov/Gelfand--Dickey algebra with
+dispersion parameter $\epsilon$, in the normalization for which
+the first-order factors have bracket \eqref{ivfw:algebra}.
+For precision, start with the independently defined classical
+Hamiltonian-reduction algebra, with generators $w_j$ given by the
+coefficients of a monic order-$N$ operator, and extend scalars to
+$\mathbb C((\epsilon))$.  Put $U_j=\epsilon^jw_j$ and multiply
+the source Poisson bracket by $\epsilon^{-2}$.  Its restriction to
+the differential algebra generated by the $U_j$ is regular at
+$\epsilon=0$ and is the dispersion family used here.  The usual
+Miura theorem then sends $U_j$ to the coefficients of
+\eqref{ivfw:operator}; see \cite[Theorem~2.23]{DSKVAGD}.
+Our overall Poisson sign is opposite to the convention in that
+reference, whose first-order factors have bracket $-\delta_{ij}\lambda$.
+This specifies the source by Hamiltonian reduction and rescaling,
+independently of the subsequent descent construction.
+Regularity at $\epsilon=0$ can also be checked without assuming
+the conclusion below: the Miura images and their Cartan brackets
+are polynomial in $\epsilon$, while their leading coefficients
+$c_j^{(n)}$ are algebraically independent.  A hypothetical negative
+power in a source bracket would therefore survive in its Miura
+image, which is impossible.
+
+\begin{theorem}[Formal global Weyl descent]
+\label{ivfw:main}
+There exists a continuous Poisson differential automorphism
+\begin{equation}
+ \Phi_\epsilon:\widetilde{\mathcal A}_N[[\epsilon]]
+      \longrightarrow\widetilde{\mathcal A}_N[[\epsilon]],
+ \qquad \Phi_\epsilon=\mathrm{id}+O(\epsilon),
+ \label{ivfw:phi}
+\end{equation}
+such that every coefficient of
+$\Phi_\epsilon(L_\epsilon(q))$ belongs to
+$\mathcal A_N[[\epsilon]]$.  Its coefficients are constructed
+recursively by finite-group averaging of Poisson evolutionary
+derivations.  The resulting map from the classical DS algebra is
+injective.  After localizing its leading-symbol discriminant and
+completing in $\epsilon$, it is a Poisson differential-algebra
+isomorphism onto $\mathcal A_N[[\epsilon]]$.
+
+Consequently the entire classical Gelfand--Dickey Hamiltonian
+hierarchy has Weyl-invariant, mutually commuting representatives
+in this completed algebra, with the prescribed dispersionless
+leading symbols.  Their coefficients contain no inverse spatial
+derivative jets.
+\end{theorem}
+
+Mutual commutativity here is an identity of formal power series.
+It is not a claim that all coefficient functionals, taken separately
+from different dispersion orders, commute pairwise.  Conservation
+of each coefficient by the fixed physical Hamiltonian is a separate
+linear statement proved in Proposition~\ref{iv:radial-any-H}.
+
+The theorem does not identify the finite-jet physical PVA with a
+critical center.  It changes the domain to a discriminant-localized
+formal differential completion and changes the source to the
+specified dispersion family.  These qualifications are part of
+the result, rather than consequences to be suppressed after the
+construction.
+
+\subsection{Refactorization and the exact Poisson identity}
+
+Riccati changes of Miura-oper structure are a standard antecedent:
+the elementary gauge transformation in
+\cite[Lemma~3.1 and Corollary~3.2]{MukhinVarchenkoMiura}
+preserves Miura form precisely when its scalar parameter solves
+a Riccati equation.  Here we select a particular formal branch
+on the discriminant complement and prove its Poisson compatibility
+and its conjugacy to the actual deck action; the Riccati mechanism
+itself is not a new construction.
+
+For adjacent factors set $d=q_i-q_{i+1}$.  There is a unique formal
+solution with leading coefficient $d$ of
+\begin{equation}
+ \epsilon f'=f^2-df,\qquad
+ f=d+\sum_{n\geq1}\epsilon^nf_n,
+ \quad
+ f_n=\frac{f_{n-1}'-\sum_{k=1}^{n-1}f_kf_{n-k}}{d}.
+ \label{ivfw:riccati}
+\end{equation}
+For example,
+\begin{equation}
+ f=d+\epsilon\frac{d'}d
+ +\epsilon^2\left(\frac{d''}{d^2}
+                          -\frac{2(d')^2}{d^3}\right)
+ +O(\epsilon^3).
+ \label{ivfw:riccati-first}
+\end{equation}
+Define $\sigma_i$ by
+\begin{equation}
+ \widetilde q_i=q_i-f,\qquad
+ \widetilde q_{i+1}=q_{i+1}+f,
+ \qquad \widetilde q_j=q_j\quad(j\ne i,i+1).
+ \label{ivfw:reflection}
+\end{equation}
+Equation \eqref{ivfw:riccati} is precisely the identity
+\begin{equation}
+ (\epsilon\partial+q_i-f)(\epsilon\partial+q_{i+1}+f)
+       =(\epsilon\partial+q_i)(\epsilon\partial+q_{i+1}).
+ \label{ivfw:factor-identity}
+\end{equation}
+It follows that $\sigma_i$ preserves the full ordered operator,
+and reduces to the ordinary transposition modulo $\epsilon$.
+
+These transformations are Poisson, not merely operator
+factorizations.  The difference $d$ has bracket $2\lambda$, and
+the complementary Cartan coordinates have zero brackets with it.
+Put $\widetilde d=d-2f$.  Linearizing
+\eqref{ivfw:riccati} gives the Frechet derivative
+\begin{equation}
+ D\sigma_i=(\epsilon\partial+\widetilde d)^{-1}
+                         (\epsilon\partial+d)
+ \quad\text{on the $d$-coordinate}.
+ \label{ivfw:frechet}
+\end{equation}
+The inverse in this formula is an $\epsilon$-adic differential
+operator: its leading coefficient is multiplication by
+$\widetilde d^{-1}$, not $\partial^{-1}$.
+Moreover
+\begin{equation}
+ \widetilde d^2+2\epsilon\widetilde d'
+       =d^2+2\epsilon d',
+ \label{ivfw:riccati-invariant}
+\end{equation}
+and the exact operator identity
+\begin{align}
+ (\epsilon\partial+d)\partial(-\epsilon\partial+d)
+ &=-\epsilon^2\partial^3
+       +(d^2+2\epsilon d')\partial+dd'+\epsilon d''
+ \nonumber\\
+ &=(\epsilon\partial+\widetilde d)\partial
+                            (-\epsilon\partial+\widetilde d)
+ \label{ivfw:poisson-identity}
+\end{align}
+therefore implies
+$D\sigma_i\,\partial\,(D\sigma_i)^*=\partial$.
+It proves preservation of the entire Cartan PVA.
+
+The Coxeter relations follow without a truncation calculation.
+For a fixed operator whose principal symbol has distinct roots,
+there is exactly one formal factorization of the form
+\eqref{ivfw:operator} for each prescribed ordering of those leading
+roots.  Indeed, at order $\epsilon^n$, the unknown order-$n$
+coefficients enter through the ordinary Jacobian of the elementary
+symmetric functions.  Its Vandermonde determinant is invertible;
+all derivative terms at that order involve coefficients already
+determined at lower orders.  Thus every composition of adjacent
+refactorizations depends only on its leading permutation.  We have
+a Poisson action $\sigma_w$ of $S_N$, preserving
+$L_\epsilon$ and satisfying $\sigma_w=\rho_w+O(\epsilon)$,
+where $\rho$ is the actual deck action.
+
+\subsection{Conjugating to the actual deck action}
+
+Here is an explicit all-order construction, rather than an appeal
+to averaging Hamiltonians.  Suppose earlier steps have made the
+action equal to $\rho$ modulo $\epsilon^n$, and write
+\begin{equation}
+ \sigma_w\rho_w^{-1}
+       =\mathrm{id}+\epsilon^nX_w+O(\epsilon^{n+1}).
+ \label{ivfw:cocycle}
+\end{equation}
+Each $X_w$ is a Poisson evolutionary derivation: this follows by
+linearizing the algebra, differential and Poisson identities for
+the automorphism on the left.  The group law gives
+\begin{equation}
+ X_{uv}=X_u+\rho_uX_v\rho_u^{-1}.
+ \label{ivfw:cocycle-law}
+\end{equation}
+Set
+\begin{equation}
+ Y_n=\frac1{|W|}\sum_{w\in W}X_w.
+ \label{ivfw:average}
+\end{equation}
+Then $X_u=Y_n-\rho_uY_n\rho_u^{-1}$, so conjugating by
+$\exp(-\epsilon^nY_n)$ kills the order-$n$ defect.
+This exponential is a well-defined formal Poisson differential
+automorphism.  Iterating gives a convergent product in the formal
+$\epsilon$-adic topology and
+\begin{equation}
+ \Phi_\epsilon\sigma_w\Phi_\epsilon^{-1}=\rho_w.
+ \label{ivfw:conjugacy}
+\end{equation}
+At each order only finitely many operations and finite jet orders
+are involved.  The only denominators are products of root
+differences.  Every $Y_n$ has zero average under the undeformed
+$W$-action; this fixes the invariant-derivation freedom in this
+recursive construction.  The procedure respects the standard
+weights and the derivative grading, and is the identity on
+constant jets.
+
+Since the ordered Miura coefficients are fixed by $\sigma$,
+their images under $\Phi_\epsilon$ are fixed by $\rho$.
+This proves descent to \eqref{ivfw:fixed-ring} and preservation of
+all Poisson brackets.  At $\epsilon=0$ the map is the Chevalley
+map on fields and all their jets.  Those jets are algebraically
+independent on the discriminant chart, proving injectivity by
+taking the first nonzero $\epsilon$ coefficient of a relation.
+After the source discriminant is inverted, the map is the identity
+modulo $\epsilon$ between two copies of the differential algebra
+in \eqref{ivfw:fixed-ring}.  Its inverse is obtained recursively
+in $\epsilon$, and is again a differential map.  This proves the
+isomorphism assertion of Theorem~\ref{ivfw:main}.
+
+With this recursive averaging rule fixed, the descended map is
+independent of the initial order of the first-order factors.
+Indeed, reordering the initial Miura map by $\rho_v$ conjugates
+the refactorization action by $\rho_v$ and reindexes its group
+elements.  The averaging recursion is equivariant under this
+operation, so its conjugator becomes
+$\rho_v\Phi_\epsilon\rho_v^{-1}$.  The new descended coefficients
+are therefore $\rho_v\Phi_\epsilon(U_j)=\Phi_\epsilon(U_j)$,
+using their established deck invariance.  This is independence
+of a factor ordering, not a uniqueness assertion among all
+possible formal Poisson equivalences.
+
+\subsection{Explicit \texorpdfstring{$SL_3$}{SL3} source and the first conjugator}
+
+For $N=3$ write
+\begin{equation}
+ L_\epsilon=(\epsilon\partial)^3-T(\epsilon\partial)+U_3,
+ \qquad B=U_3+\frac\epsilon2T'.
+ \label{ivfw:TB}
+\end{equation}
+In independent variables $a=q_1$, $b=q_2$, $q_3=-a-b$,
+\begin{align}
+ T&=S+\epsilon(2a'+b'),\nonumber\\
+ B&=E+\epsilon\left(-\frac32ab'-\frac12a'b-bb'\right)
+                   -\frac{\epsilon^2}{2}b''.
+ \label{ivfw:TB-explicit}
+\end{align}
+The independently defined classical source PVA is
+\begin{align}
+ \{T_\lambda T\}&=(\partial+2\lambda)T-2\epsilon^2\lambda^3,\nonumber\\
+ \{T_\lambda B\}&=(\partial+3\lambda)B,\nonumber\\
+ \{B_\lambda B\}&=\frac{\epsilon^4}{6}\lambda^5
+ -\frac{5\epsilon^2}{6}T\lambda^3
+ -\frac{5\epsilon^2}{4}T'\lambda^2\nonumber\\
+ &\quad+\left(\frac23T^2-\frac{3\epsilon^2}{4}T''\right)\lambda
+ +\frac13(T^2)'-\frac{\epsilon^2}{6}T'''.
+ \label{ivfw:source-pva}
+\end{align}
+These are the standard classical $W_3$ brackets in the primary
+cubic normalization of \eqref{ivfw:TB}.  Their dispersionless
+specialization is exactly the invariant Cartan PVA on $S,E$.
+The map constructed above sends $T,B$ to genuine invariant formal
+fields with these brackets, not just to commuting integrals.
+
+The first averaging derivation is particularly simple, and the
+following formula holds in every type-$A$ rank:
+\begin{equation}
+ Y_1(q_i)=\frac12\sum_{j>i}\frac{q_i'-q_j'}{q_i-q_j}
+            -\frac12\sum_{j<i}\frac{q_i'-q_j'}{q_i-q_j}.
+ \label{ivfw:Y1}
+\end{equation}
+For a simple reflection, its first action defect is
+$\alpha_i\,\partial\log(q_i-q_{i+1})$, where
+$\alpha_i=e_i-e_{i+1}$.  The difference
+$Y_1-\rho_{s_i}Y_1\rho_{s_i}^{-1}$ of the displayed positive-root
+sum is exactly this term, while its full deck average is zero.
+These two properties identify it with the averaged cocycle.
+It is a rational Poisson evolutionary derivation.  A local
+Hamiltonian primitive may be written using
+$\tfrac12\sum_{i<j}[(q_i-q_j)\log(q_i-q_j)-(q_i-q_j)]$;
+the logarithms do not occur in the vector field or in the formal
+map.  Applying $\exp(-\epsilon Y_1)$ cancels the entire
+order-$\epsilon$ term of both primary fields.  Thus the first
+new invariant corrections occur at order $\epsilon^2$.
+The accompanying exact program constructs the second averaging
+derivation and checks the explicit coefficients and their
+Poisson identities independently.
+
+There is a useful general-rank formula for the quadratic field.
+For $\mathfrak{sl}_N$, let
+$S=\tfrac12\sum_iq_i^2$ and
+$\rho_i=(N+1-2i)/2$, so that the quadratic Miura field is
+$T=S+\epsilon\rho\cdot q'$.  The same averaging rule gives
+\begin{equation}
+ \Phi_\epsilon(T)
+ =S-\frac{N+1}{24}\epsilon^2\partial^2\log\Delta
+          +O(\epsilon^3),\qquad
+ \partial^2\log\Delta
+ =\frac{\Delta''}{\Delta}-\frac{(\Delta')^2}{\Delta^2}.
+ \label{ivfw:universal-quadratic}
+\end{equation}
+This notation introduces no logarithmic element.  To prove the
+formula, use $Y_1S=\rho\cdot q'$ and the zero deck average of
+$Y_2$.  The invariant order-two coefficient is therefore
+$-\tfrac12\partial\operatorname{Av}_W(\rho\cdot Y_1q)$.
+In the positive-root formula \eqref{ivfw:Y1}, the average weight
+$j-i$ of a pair is $(N+1)/3$, whence
+\begin{equation}
+ \operatorname{Av}_W(\rho\cdot Y_1q)
+   =\frac{N+1}{12}\frac{\Delta'}{\Delta}.
+\end{equation}
+This proves \eqref{ivfw:universal-quadratic}.  It also explains
+the central term: the homogeneity degree of $\Delta$ is
+$N(N-1)$, so the cross bracket of $S$ with this correction
+produces $-N(N^2-1)\epsilon^2\lambda^3/12$, exactly the squared
+Weyl-vector coefficient of the original quadratic Miura field.
+
+The quadratic local-functional normalization is preserved at
+\emph{every} order:
+\begin{equation}
+ \int\Phi_\epsilon(T)=\int S.
+ \label{ivfw:momentum}
+\end{equation}
+Indeed, a simple refactorization changes $S$ by
+$f^2-df=\epsilon f'$, an exact derivative with a formal rational
+primitive.  Every refactorization and deck permutation therefore
+fixes the class $\int S$.  Inductively, each cocycle derivation
+$X_w$ and its average $Y_n$ annihilate that class; their
+conjugating exponentials do likewise.  Since $\int T=\int S$
+before conjugation, \eqref{ivfw:momentum} follows.  This is an
+identity in the algebraic local-functional quotient: averaging
+the resulting primitive over $W$ gives a primitive already in
+$\mathcal A_N[[\epsilon]]$.  No multivalued logarithm is used.
+
+\begin{proposition}[A compatible rank-one normalization]
+\label{ivfw:rank-one-normalization}
+For $N=2$, one may choose the formal Poisson conjugator so that it
+fixes every Gelfand--Dickey local-functional class, with its regular
+dispersion normalization.  This choice recovers exactly the
+finite-jet Weyl-descended KdV Hamiltonians of Section~\ref{kd:section}, while its field-level images still require the
+formal completion.
+\end{proposition}
+\begin{proof}
+Write $\sigma$ for the single refactorization, $\rho$ for the
+deck involution, and $A=\sigma\rho=\mathrm{id}+O(\epsilon)$.
+Since both involutions square to the identity,
+$\rho A\rho=A^{-1}$.  Define
+\begin{equation}
+ \Phi_{\mathrm{sq}}=A^{-1/2}
+       =\exp\!\left(-\tfrac12\log A\right).
+ \label{ivfw:rank-one-square-root}
+\end{equation}
+The logarithm is an $\epsilon$-adically pronilpotent Poisson
+evolutionary derivation, so these formal powers are Poisson
+differential automorphisms with the same permitted denominators.
+The displayed involution identity gives
+$\Phi_{\mathrm{sq}}\sigma\Phi_{\mathrm{sq}}^{-1}=\rho$.
+The refactorization $\sigma$ fixes the scalar operator itself.
+For two factors the deck involution $\rho$ is a cyclic
+permutation of those factors, so the pseudodifferential residue
+trace shows that it fixes every Gelfand--Dickey Hamiltonian class
+modulo a total derivative.  Thus $A$ fixes every such formal
+class.  Its logarithm annihilates these classes, and
+\eqref{ivfw:rank-one-square-root} fixes them as well.
+\end{proof}
+For example, with $q_1=q$, $q_2=-q$ and $S=q^2$, the class
+of $T^2$, where $T=q^2+\epsilon q'$, is exactly
+\begin{equation}
+ \int\Phi_{\mathrm{sq}}(T^2)
+ =\int\left[S^2+\epsilon^2\frac{(S')^2}{4S}\right].
+ \label{ivfw:rank-one-kdv}
+\end{equation}
+There are no higher corrections to this functional identity.
+The square-root choice is a separate normalization.  It is not
+asserted to coincide with the coefficientwise averaging
+normalization used for the explicit $SL_3$ formulas; two
+conjugators may differ by a deck-invariant formal Poisson
+automorphism.  In particular, invariance of an
+$\epsilon$-dependent Hamiltonian under both $\sigma$ and $\rho$
+does not by itself imply that each individual coefficient of
+their action defect annihilates that Hamiltonian.  The
+all-rank assertion \eqref{ivfw:momentum} uses the
+$\epsilon$-independent class $\int S$ and is unaffected.
+
+\begin{lemma}[Parity of the canonical $SL_3$ repair]
+\label{ivfw:parity}
+For the recursive averaging construction, the repaired primary
+fields $\Phi_\epsilon(T)$ and $\Phi_\epsilon(B)$ are even formal
+series in $\epsilon$.
+\end{lemma}
+\begin{proof}
+Let $w_0$ reverse the three factors, and let $J$ combine the deck
+action $\rho_{w_0}$ with $\epsilon\mapsto-\epsilon$.
+Formal adjunction gives $J(L_\epsilon)=L_\epsilon^*$.
+Since differential automorphisms commute with adjunction,
+factorization uniqueness implies
+$J\sigma_wJ=\sigma_{w_0ww_0}$.  The finite-group average at each
+step is invariant under this reindexing.  Inductively its
+conjugating exponential commutes with $J$, and therefore
+$J\Phi_\epsilon J=\Phi_\epsilon$.
+Writing $D=\epsilon\partial$, one has
+\begin{equation}
+ (D^3-TD+U_3)^*=-D^3+TD+(U_3+\epsilon T').
+\end{equation}
+It follows that $JT=T$ and
+$J(U_3+\epsilon T'/2)=U_3+\epsilon T'/2$, so the repaired
+primary fields are $J$-fixed.  They are also fixed by the ordinary
+deck action.  Their coefficients of odd powers of $\epsilon$
+must consequently vanish.
+\end{proof}
+
+\subsection{Explicit invariant fields and commuting Hamiltonians}
+
+Set
+\begin{equation}
+ \Delta=4S^3-27E^2,\qquad
+ R=2SE'-3ES',\qquad
+ P=\frac{9EE'-2S^2S'}{\Delta}.
+ \label{ivfw:compact-data}
+\end{equation}
+For the recursive averaging choice above, the first corrections are
+\begin{align}
+ \widetilde T:=\Phi_\epsilon(T)
+ &=S+\epsilon^2\partial P+O(\epsilon^4),\nonumber\\
+ \widetilde B:=\Phi_\epsilon(B)
+ &=E+\epsilon^2\left[
+       \frac{RS'}{4\Delta}
+        -5\partial\left(\frac{SR}{4\Delta}\right)\right]
+       +O(\epsilon^4).
+ \label{ivfw:corrected-fields}
+\end{align}
+These expressions satisfy all three brackets
+\eqref{ivfw:source-pva} through order $\epsilon^2$ by direct
+calculation in the invariant-coordinate PVA.  In particular the
+central term $-2\epsilon^2\lambda^3$ is present in the quadratic
+field bracket.  This is a field-level Poisson calculation, beyond
+the functional commutativity test below.
+
+The source Hamiltonians $\int B$ and $\int TB$ commute.  Indeed,
+\eqref{ivfw:source-pva} gives
+\begin{equation}
+ X_B(TB)=\partial\left[B^2+\frac29T^3
+       -\frac{\epsilon^2}{6}TT''
+       +\frac{\epsilon^2}{12}(T')^2\right].
+ \label{ivfw:source-pair-flux}
+\end{equation}
+Their images have the following convenient representatives modulo
+total derivatives:
+\begin{align}
+ H_3&=\int\left[E+\epsilon^2 A+O(\epsilon^4)\right],
+ &A&=\frac{S'(2SE'-3ES')}{4\Delta},\nonumber\\
+ H_5&=\int\left[SE+\epsilon^2 C+O(\epsilon^4)\right],
+ &C&=\frac{10S^2E'S'-18E(E')^2-9ES(S')^2}{2\Delta}.
+ \label{ivfw:corrected-hamiltonians}
+\end{align}
+For example the order-two coefficient of
+$\widetilde T\widetilde B$ differs from $C$ by the derivative of
+\begin{equation}
+ \frac{36E^2E'+7ES^2S'-10S^3E'}{4\Delta}.
+ \label{ivfw:quintic-primitive}
+\end{equation}
+Every denominator in these representatives is a power of the
+undifferentiated discriminant; no root ordering or inverse spatial
+derivative is involved.
+The cubic correction is nontrivial as a local functional: the
+coefficient of $S''$ in $\delta A/\delta E$ is
+$-S/(2\Delta)$, so $A$ is not a total derivative.  Concretely,
+the periodic profile $E=1$, $S=3+\tfrac12\cos x$ has
+$\Delta\geq71/2$ and
+$A=-3\sin^2x/(16\Delta)$, hence $\int A<0$.
+Its three distinct real roots of $\xi^3-S\xi-1$ give smooth
+periodic Cartan eigenvalues, realized by the physical
+interpolation below.  Thus the corrected cubic Hamiltonian
+already differs from the dispersionless cubic at order two.
+
+An exact short certificate of the first nontrivial commutativity
+condition is useful.  With the functional convention
+$\{\int f,\int g\}=\int X_f(g)$, the dispersionless flows are
+\begin{align}
+ X_E(S,E)&=(2E',\tfrac23SS'),\nonumber\\
+ X_{SE}(S,E)&=(4SE'+4ES',\ 4EE'+\tfrac43S^2S').
+ \label{ivfw:two-flows}
+\end{align}
+They obey the exact differential identity
+\begin{equation}
+ X_E(C)-X_{SE}(A)
+ =\partial\left[
+ \frac{(9E^2+4S^3)(S')^2-42ES E'S'+12S^2(E')^2}
+                    {3\Delta}\right].
+ \label{ivfw:order-two-flux}
+\end{equation}
+Together with $\{\int E,\int SE\}=0$, this verifies
+$\{H_3,H_5\}=O(\epsilon^4)$ independently at the first
+nontrivial even order, in agreement with the abstract
+conjugacy proof.  The theorem establishes commutativity to all
+orders.  Its invariant cubic seed has acquired the nonzero
+rational correction $A$; consequently it is outside the class
+with fixed cubic $\int E$ in Theorem~\ref{ivsp:centralizer}.
+
+The general formal-equivalence perspective has antecedents in
+the deformation theory of Hamiltonian operators, including
+Getzler's Darboux theorem \cite{GetzlerDarboux}.  We do not infer
+that arbitrary Hamiltonian deformations are trivial.  The proof
+here uses a specific factorization-preserving Poisson action,
+an explicit finite-group conjugacy, and the discriminant-localized
+algebra.  These data provide the particular Weyl descent map and
+the physical realization, while the DS source, its Miura map,
+and the Gelfand--Dickey hierarchy are standard.
+
+
+\section{Comparison of ordinary and doubled radial sectors}
+\label{iv:ordinary-radial-comparison}
+
+The formal descent theorem can be connected directly to the
+ordinary-theory source, without defining that source by the doubled
+answer.  Fix $G=SL_N$ and a set $\Xi$ of separated simple zeros
+of the prescribed ordinary twist.  In the ungauged ordinary boundary
+realization of Section~\ref{iv:ordinary-source-audit}, set
+\[
+ X_{0,\zeta}=\sum_i\frac{J_i}{\zeta-q_i},\qquad
+ c_\zeta=-\frac{\varphi'(\zeta)}{2\pi}\ne0,
+ \qquad \zeta\in\Xi.
+\]
+Let $s_{j,\zeta}$ be the characteristic coefficients of
+$X_{0,\zeta}/\sqrt{c_\zeta}$, for $2\leq j\leq N$.
+Define $\mathcal R^{\rm rad}_{0,\Xi}$ to be the ordinary
+differential algebra generated by those coefficients and the
+inverse of each characteristic discriminant.  This uses only
+ordinary currents and a specified open region of their physical
+phase space.  No $B$ field or doubled BRST complex enters its
+definition.  Its PVA bracket is induced by the ordinary symplectic
+form.  It is a relative-current sector, not the ordinary center.
+
+Independently, define $\mathcal R^{\rm rad}_{D,\Xi}$ inside the
+actual localized doubled $H^0$ by the characteristic coefficients
+of the physical $A$-current $\Gamma(\zeta)/\sqrt{c_\zeta}$,
+their spatial derivatives and their inverse discriminants.
+These are strong cocycles by the actual gauge law at a twist zero.
+
+\begin{corollary}[Ordinary and doubled radial comparison]
+\label{iv:ordinary-radial-theorem}
+For every allowed nondegenerate subgroup $H\subset SL_N$, the
+ordinary-to-doubled current map restricts to a canonical PVA
+isomorphism
+\begin{equation}
+ \mathcal R^{\rm rad}_{0,\Xi}
+       \xrightarrow{\ \sim\ }
+ \mathcal R^{\rm rad}_{D,\Xi}.
+ \label{iv:ordinary-radial-iso}
+\end{equation}
+The source and target both have the independent presentation
+\begin{equation}
+ \bigotimes_{\zeta\in\Xi}
+ \left(\mathbb C[q_{i,\zeta}^{(r)}:
+                      1\leq i\leq N,\ r\geq0]
+       [\Delta_\zeta^{-1}]/
+                 (\sum_iq_{i,\zeta}^{(r)}:r\geq0)\right)^{S_N},
+ \label{iv:ordinary-radial-presentation}
+\end{equation}
+with normalized Heisenberg brackets within a zero and zero
+brackets between distinct zeros.  After coefficientwise completion
+in the auxiliary dispersion parameter, Theorem~\ref{ivfw:main}
+gives actual PVA isomorphisms
+\begin{equation}
+ \widehat{\bigotimes_{\zeta\in\Xi}
+       \mathcal W^{\rm cl}_{N,\epsilon}
+                           [\Delta_{{\rm lead},\zeta}^{-1}]}
+ \xrightarrow{\ \sim\ }
+ \mathcal R^{\rm rad}_{0,\Xi}[[\epsilon]]
+ \xrightarrow{\ \sim\ }
+ \mathcal R^{\rm rad}_{D,\Xi}[[\epsilon]].
+ \label{iv:ordinary-ds-chain}
+\end{equation}
+The second map is the physical current comparison; the first is
+the constructed formal Poisson Weyl conjugacy composed with Miura.
+\end{corollary}
+
+\begin{proof}
+The ordinary rational current has the same zero-point projector
+calculation as Proposition~\ref{mi:cartan-heisenberg}.  It gives the
+normalized Heisenberg brackets and the commuting distinct-zero
+sectors directly, without a diagonal gauge fixing.  The map from
+ordered roots to characteristic coefficients is finite etale on
+the discriminant complement.  Its Vandermonde Jacobian is
+invertible there, so every symmetric root-jet expression can be
+expressed through coefficient jets and inverse discriminants.
+This proves the presentation on the ordinary side.  Partial-fraction
+interpolation allows arbitrary current jets at the separated zeros;
+it gives no additional relation between the zero sectors.
+
+The same brackets hold in the doubled phase space, and the
+characteristic coefficients commute with the complete diagonal
+left current, hence with its $H$ subcurrent.  They therefore lie in
+the localized ordinary relative commutant before applying the
+comparison.  On the exact constrained test family $\gamma_i=1$,
+all ordinary left current jets remain arbitrary.  The inverse
+discriminants used here remain defined precisely on the same test
+domain.  The degree-zero BFV edge argument excludes any extra
+target relation.  This proves injectivity; the independently stated
+target generators give surjectivity onto the radial sector.
+Finally apply Theorem~\ref{ivfw:main} to each commuting zero sector.
+All constructions and inverse maps are coefficientwise formal.
+\end{proof}
+
+The local-functional version uses the specific denominator domain
+of the physical-injectivity result in Section~\ref{ivfw:section};
+there the map also introduces no kernel modulo total derivatives.
+The descended hierarchy is conserved by both complete physical
+Hamiltonians, by Proposition~\ref{iv:radial-any-H}.  This is a
+precise positive comparison of independently defined classical
+subsectors.  The radial algebra is smaller than the full doubled
+physical algebra, and it is not asserted to exhaust the ordinary
+relative commutant.  The DS source in \eqref{iv:ordinary-ds-chain}
+is an auxiliary dispersion family of an established classical
+reduction.  The corollary does not turn it into the quantum center
+of the ordinary four-dimensional theory, does not identify
+$\epsilon$ with $\hbar$, and does not specialize an infinite
+formal series at fixed nonzero dispersion.
+
+\subsection{Local functionals and conservation}
+
+Apply the construction independently at either simple zero of the
+actual three-pole model \eqref{ivsp:physical-twist}.  Its normalized
+eigenvalues satisfy \eqref{ivfw:algebra}, by the actual current PVA.
+The invariant coefficients $c_j$ are characteristic coefficients
+of the zero residue; their spatial derivatives are strongly
+invariant under the residual gauge group.  Every coefficient of
+the repaired fields is therefore a classical BRST cocycle on the
+discriminant-localized physical algebra.  The same formulas are
+already defined in the ordinary pole-current realization, and the
+canonical ordinary-current map carries them to the doubled theory.
+The interpolation \eqref{ivsp:interpolation} gives arbitrary Cartan
+jets on the physical constraint surface and proves that no extra
+relation is introduced by that descent.
+
+\begin{proposition}[No functional kernel under physical descent]
+\label{ivfw:functional-injection}
+For the actual three-pole model, use the algebraic residual BFV
+jet complex, with group coordinates
+regular at the identity, and localize only at the chosen radial
+discriminant or discriminants.  Complete coefficientwise in
+$\epsilon$, with finitely many field and ghost jets in each
+coefficient.  Then the formal radial PVA map induces an injective
+homomorphism of Lie algebras of local functionals into
+\begin{equation}
+ H^0\!\left(
+  \mathcal C_{D,\omega}^{\mathrm{cl},\Delta}[[\epsilon]]
+       /\partial\mathcal C_{D,\omega}^{\mathrm{cl},\Delta}[[\epsilon]],
+  Q\right).
+ \label{ivfw:integrated-BFV}
+\end{equation}
+In particular no nonzero radial local-functional class becomes
+BRST exact plus a total derivative in this physical domain.
+The same restriction argument proves injection into the ordinary
+current local-functional quotient before doubling.
+\end{proposition}
+\begin{proof}
+Suppose an invariant radial density $f$ satisfies
+$f=Qh+\partial g$ in the completed complex.  Take its ghost-free
+part.  The ghost-free part of $Qh$ belongs to the differential
+constraint ideal, by Lemma~\ref{iv:edge}; this uses no
+regular-sequence or higher-cohomology hypothesis.
+Now set every $\gamma_i=1$ and every positive group jet to zero,
+set the common connection to zero, and prescribe arbitrary
+Cartan jets for the chosen zero residues by
+\eqref{ivsp:interpolation}.  The constraint ideal vanishes on
+this family.  The other zero, if it is not part of the source,
+can be specialized to generic constant Cartan values at which
+its inverted discriminant is nonzero.  The restriction commutes with
+$\partial$ and yields
+\begin{equation}
+ f=\partial G
+ \quad\text{in the formal Cartan-cover differential algebra}.
+\end{equation}
+It is defined on the whole test family because the stipulated
+localization introduces no additional denominators.
+Averaging $G$ over $W$, or independently over $W\times W$ for
+the two-zero source, produces a primitive in the invariant radial
+algebra itself.  The radial class was therefore already zero.
+Every step is coefficientwise in $\epsilon$; this argument does
+not assert that a general homotopy limit commutes with cohomology.
+Bracket preservation follows from the PVA map.  For the ordinary
+current quotient the same proof simply omits the BRST term.
+\end{proof}
+The quotient by total derivatives in this proposition is a Lie
+algebra of local functionals.  No multiplication on that quotient
+is being asserted.  Allowing arbitrary extra nonradial
+denominators can destroy the test restriction, and is not part
+of the proposition.
+
+The Gelfand--Dickey hierarchy is consequently mapped to a genuine
+formal commuting Hamiltonian algebra in that ordinary and doubled
+radial sector.  Every coefficient of an integrated Hamiltonian is
+conserved by the complete physical Hamiltonian for every subgroup
+$H$ allowed by the reductive boundary conditions.  The left radial
+fields commute strongly with all right currents and with every
+component of $\Gamma_\infty$, hence with both the finite-pole and
+infinity complementary terms.  Their different-zero brackets
+vanish, and the same-zero quadratic term acts by spatial
+translation.  Thus no complementary boundary contribution is
+omitted when $H\ne G$.  The corresponding densities may evolve
+by a total spatial derivative.  The construction uses all spatial
+jets; it is not a finite Fourier truncation.
+
+At a fixed nonzero numerical $\epsilon$, the B\"acklund
+refactorization is generally nonlocal.  It satisfies
+\begin{equation}
+ \widetilde S-S=\epsilon f',\qquad
+ \widetilde E-E=-\epsilon q_3f'
+ \quad\text{for the first adjacent reflection for $SL_3$}.
+ \label{ivfw:physical-change}
+\end{equation}
+It therefore changes the actual pointwise invariant residue data
+unless $f'=0$.  It is not a physical gauge transformation or a deck
+permutation.  The proof above instead conjugates this different
+Poisson action to the genuine deck action, coefficientwise in the
+formal dispersion topology.  This is why directly averaging
+ordered Hamiltonians fails while the present construction preserves
+their Poisson brackets.
+
+The inverse discriminant and the unbounded differential order over
+the full formal series are essential.  In particular the theorem
+does not contradict a no-go theorem for a finite-jet rational
+Virasoro field on an undeformed Weyl quotient.  It also does not
+remove the obstruction to regular extension through a coincident
+eigenvalue or through the physical zero-current vacuum.  Finally,
+the scalar operator here differentiates along the physical
+coordinate $x$; it has not been identified with a meromorphic
+affine oper differentiating along the spectral coordinate $z$.
+
+
+
+\section{The KdV Hamiltonians descend although the Virasoro field does not}
+\label{kd:section}
+
+There is a positive correspondence at the level of local Hamiltonians
+that survives the field-level Weyl obstruction.  We prove it on the
+actual two-zero $\mathrm{SL}_2$ model \eqref{sp:eq:twozero-twist}, using
+the ordinary radial sector of Section~\ref{iv:ordinary-radial-comparison}
+and its injection into doubled physical cohomology.  The integrable hierarchy used in
+the construction is the classical Gelfand--Dickey hierarchy, not a new
+hierarchy of scalar differential operators.  The result identifies its
+single-valued physical realization and its relation to the full
+boundary Hamiltonian.
+
+First work with one radial variable.  Set
+\begin{equation}
+ \mathcal R=\mathbb C[t,t^{-1},t',t'',\ldots],\qquad
+ \{t_\lambda t\}=(\partial+2\lambda)t,
+ \qquad \int f\in\mathcal R/\partial\mathcal R.
+ \label{kd:radial-ring}
+\end{equation}
+Every expression uses finitely many jets.  On the quadratic \'etale
+cover $j^2=t$ the bracket is $\{j_\lambda j\}=\lambda/2$ and the two
+Miura fields are $T_\pm=j^2\pm j'$.  For a formal field $T$ with
+$\{T_\lambda T\}=(\partial+2\lambda)T-\lambda^3/2$, put
+\begin{equation}
+ \begin{gathered}
+ \mathsf L(T)=\partial^2-T,\qquad
+ k_m(T)=c_m\operatorname{Res}_{\partial}
+               \mathsf L(T)^{m-1/2},\\
+ c_m=\left[(-1)^m\binom{m-1/2}{m}\right]^{-1},
+ \qquad m\ge1.
+ \end{gathered}
+ \label{kd:residue-definition}
+\end{equation}
+All formal pseudodifferential operators belong to
+$\mathbb C[T,T',\ldots]((\partial^{-1}))$, or its stated coefficient
+extensions, and hence have finite upper order.  The fractional power
+uses the unique monic formal square root.
+The normalization gives $k_m(T)=T^m$ on constant jets.  Its local
+functional is unchanged if a total derivative is subtracted from the
+displayed residue.  In particular convenient representatives are
+\begin{equation}
+ k_1\equiv T,\qquad k_2\equiv T^2,\qquad
+ k_3\equiv T^3+\tfrac12(T')^2
+              \pmod{\partial\mathbb C[T,T',\ldots]}.
+ \label{kd:first-kdv}
+\end{equation}
+The commuting Gelfand--Dickey Hamiltonians and their Miura realization
+are standard \cite[Theorem~3.11 and Example~3.15]{DSKVAGD}.
+The normalization in that reference has $u=-T$ and the opposite overall
+sign of the bracket, which does not change involutivity.
+
+\begin{theorem}[Single-valued radial KdV Hamiltonians]
+\label{kd:descent-theorem}
+For every $m\ge1$, the even differential polynomial
+\begin{equation}
+ \overline k_m(j)
+   =\tfrac12\bigl(k_m(T_+)+k_m(T_-)\bigr)
+ \label{kd:average}
+\end{equation}
+has a unique expression $h_m(t)\in\mathcal R$.  The classes
+$\int h_m$ are linearly independent and mutually Poisson commuting.
+Changing the representative $k_m$ by a total derivative changes
+$h_m$ by a total derivative in $\mathcal R$.
+
+These densities are single-valued on any smooth periodic field
+$t:S^1\to\mathbb C^*$, including fields with no periodic square root.
+For any finite number of independent radial Witt factors, all the
+corresponding Hamiltonians commute, both within a factor and between
+factors.
+\end{theorem}
+
+\begin{proof}
+Introduce the formal first-order operators
+\begin{equation}
+ A=\partial+j,\quad B=\partial-j,\qquad
+ AB=\partial^2-T_+,\quad BA=\partial^2-T_-.
+ \label{kd:darboux-factorization}
+\end{equation}
+The operator $A$ is formally invertible, and
+$BA=A^{-1}(AB)A$.  Uniqueness of monic roots therefore gives
+\begin{equation}
+ (BA)^{m-1/2}=A^{-1}(AB)^{m-1/2}A.
+ \label{kd:darboux-powers}
+\end{equation}
+All coefficients lie in $\mathbb C[j,j',\ldots]$; no inverse of $j$
+is required for this identity.  There is an explicit primitive.
+For any formal pseudodifferential $Q$, direct coefficient comparison
+gives $\operatorname{Res}_{\partial}[Q,j]=0$ and
+$\operatorname{Res}_{\partial}[Q,\partial]
+=-\partial\operatorname{Res}_{\partial}Q$.  Since
+$A^{-1}PA-P=[A^{-1}P,A]$, equation
+\eqref{kd:darboux-powers} implies
+\begin{equation}
+ k_m(T_+)-k_m(T_-)=\partial\Psi_m,\qquad
+ \Psi_m=c_m\operatorname{Res}_{\partial}
+                 \bigl(A^{-1}(AB)^{m-1/2}\bigr)
+        \in\mathbb C[j,j',\ldots].
+ \label{kd:branch-functional-equality}
+\end{equation}
+Here the explicit $\Psi_m$ uses the residue representatives
+\eqref{kd:residue-definition}; replacing them by the convenient
+representatives \eqref{kd:first-kdv} changes the primitive accordingly.
+Thus the two branches and their average define the same class in the
+Heisenberg local-functional space.
+
+The involution $\sigma(j^{(n)})=-j^{(n)}$ preserves the PVA bracket
+and commutes with $\partial$.  On the localization $j\ne0$, every
+jet can be written
+\begin{equation}
+ j^{(n)}=j\rho_n(t),\qquad
+ \rho_0=1,\qquad
+ \rho_{n+1}=\partial\rho_n+\frac{t'}{2t}\rho_n.
+ \label{kd:jet-descent}
+\end{equation}
+Every even monomial is consequently a rational differential function
+of $t$ with only powers of $t$ in its denominator.  This proves
+existence and uniqueness of $h_m$.  Averaging commutes with
+$\partial$, so a change by a total derivative descends to such a
+change in $\mathcal R$.
+
+By the Miura PVA map and standard KdV involutivity, the local
+functionals of the averages commute in the polynomial Heisenberg
+PVA.  Hence their bracket density is $\partial P$ for a polynomial
+$P$ in the $j$ jets.  The bracket density is even; replacing $P$ by
+$(P+\sigma P)/2$ supplies an even primitive.  Formula
+\eqref{kd:jet-descent} then gives a primitive in $\mathcal R$.
+This step is essential: upstairs involutivity alone would not identify
+a downstairs primitive.  Equivalently, exactness of finite-group
+averaging in characteristic zero gives
+\begin{equation}
+ \left(
+   \mathbb C[j,j^{-1},j',\ldots]\big/
+      \partial\mathbb C[j,j^{-1},j',\ldots]
+ \right)^{\sigma}
+ \simeq\mathcal R/\partial\mathcal R.
+ \label{kd:functional-invariants}
+\end{equation}
+Restriction to constant jets sends $h_m$ to $t^m$ and every total
+derivative in $\mathcal R$ to zero.  Distinct monomials $t^m$ prove
+linear independence.  Independent factors commute by the PVA
+Leibniz rule.
+
+Finally, the descended formulas and their bracket primitives are
+rational functions of the globally defined periodic field $t$ and
+its jets.  They remain periodic when a local square root returns
+with the opposite sign around the circle.  Their total derivatives
+therefore integrate to zero without choosing a global sheet.
+\end{proof}
+
+\subsection{Three explicit densities and their exact brackets}
+
+For the representatives \eqref{kd:first-kdv}, averaging gives
+\begin{align}
+ \overline k_1&=j^2,&
+ h_1&=t,\\
+ \overline k_2&=j^4+(j')^2,&
+ h_2&=t^2+\frac{(t')^2}{4t},\label{kd:h2}\\
+ \overline k_3&=j^6+5j^2(j')^2+\tfrac12(j'')^2,&
+ h_3&=t^3+\frac54(t')^2+\frac{(t'')^2}{8t}
+       -\frac{t''(t')^2}{8t^2}+\frac{(t')^4}{32t^3}.
+ \label{kd:h3}
+\end{align}
+One may replace the last density modulo $\partial\mathcal R$ by
+\begin{equation}
+ h_3\equiv t^3+\frac54(t')^2+\frac{(t'')^2}{8t}
+                    -\frac{5(t')^4}{96t^3}.
+\end{equation}
+Write $E_m=\delta h_m/\delta t$ and
+$\mathsf H_t=2t\partial+t'$.  The local-functional convention is
+\begin{equation}
+ \left\{\int h_m,\int h_n\right\}
+   =\int E_n\mathsf H_t E_m.
+ \label{kd:variational-bracket}
+\end{equation}
+For example
+\begin{align}
+ E_2&=2t-\frac{t''}{2t}+\frac{(t')^2}{4t^2},\nonumber\\
+ E_3&=3t^2-\frac52t''+\frac{t^{(4)}}{4t}
+       -\frac{t't'''}{2t^2}-\frac{3(t'')^2}{8t^2}\nonumber\\
+       &\quad+\frac{9(t')^2t''}{8t^3}-\frac{15(t')^4}{32t^4}.
+\end{align}
+The three bracket densities have exact primitives, not merely
+vanishing Euler derivatives.  For the two involving $h_1$,
+\begin{align}
+ E_2\mathsf H_tE_1
+ &=\partial\left(t^2-\frac{(t')^2}{4t}\right),\\
+ E_3\mathsf H_tE_1
+ &=\partial\left(t^3-\frac54(t')^2
+       +\frac{t't'''}{4t}-\frac{(t'')^2}{8t}
+       -\frac{(t')^2t''}{4t^2}
+       +\frac{5(t')^4}{32t^3}\right).
+ \label{kd:first-bracket-primitives}
+\end{align}
+A compact formula for the remaining primitive is the following even
+polynomial, interpreted in $\mathcal R$ by
+\eqref{kd:jet-descent}:
+\begin{align}
+ P_{23}={}&\frac92j^8-6j^5j''-15j^4(j')^2
+       +6j^2j'j'''+2j^2(j'')^2-2j(j')^2j''
+       +\tfrac12(j')^4-\tfrac12(j''')^2,\\
+ E_3\mathsf H_tE_2={}&\partial P_{23}.
+ \label{kd:nontrivial-primitive}
+\end{align}
+The accompanying program supplies the expanded rational expression
+and checks the equality directly in the Witt PVA.  It also constructs
+four normalized pseudodifferential residues and tests the next
+Hamiltonian against the three displayed ones.
+
+\subsection{Ordinary source, doubled BRST invariance, and physical conservation}
+
+In the three-site physical model, let
+\begin{equation}
+ t_+=u/\tau,\qquad t_-=v/\tau,
+ \qquad\{t_\epsilon{}_{\lambda}t_\eta\}
+       =\delta_{\epsilon\eta}(\partial+2\lambda)t_\epsilon.
+ \label{kd:physical-radials}
+\end{equation}
+Here $u=p\cdot p/2$, $v=q\cdot q/2$ are the actual zero-current
+invariants and $\tau=3/(64c)$ with $c=1/(2\pi)$.  Their ordinary
+source consists of these same invariant quadratic functions of
+$\Gamma$ in the simple-defect current realization.  This definition
+precedes doubled reduction and uses neither $\Lambda$ nor a
+redefinition of the doubled physical algebra.
+
+The established current injection extends after localizing at
+$t_+t_-\ne0$.  It gives the concrete assignment
+\begin{equation}
+ \int h_m\bigl(t_\epsilon^{\rm ord}\bigr)
+ \longmapsto
+ \int h_m\bigl(t_\epsilon^{D}\bigr),
+ \qquad m\ge1,\quad\epsilon=\pm.
+ \label{kd:ordinary-doubled-map}
+\end{equation}
+The defining formulas and bracket primitives are preserved.  At a
+spectral zero the actual residual transformation is
+$\delta_\mu\Gamma(\zeta)=[\Gamma(\zeta),\mu]$; invariance of the
+quadratic form gives $\delta_\mu t_\epsilon=0$ before imposing the
+constraint.  Every descended density, including its rational
+corrections, is therefore strongly invariant under $C_\infty$ and
+is a ghost-number-zero BRST cocycle in the corresponding localized
+classical reduction.  No eigenline, square-root sheet, or extra
+zero constraint is imposed.
+
+The induced map on local-functional classes is injective on a
+precisely specified domain.  Let $\mathcal A_D^{\rm rad}$ denote the
+algebraic physical local jet algebra, with current components, group
+matrix coordinates and their jets, localized only at $uv$.  Inverses
+of group matrices are regular on $\mathrm{SL}_2$.  No additional
+denominator in mixed invariants or derivatives is adjoined.
+
+\begin{proposition}[Injection of the descended local-functional source]
+\label{kd:functional-injection}
+Let
+$\mathcal R_2=\mathbb C[t_+^{\pm1},t_-^{\pm1},
+ t_+',t_-',\ldots]$ with its two commuting Witt brackets.
+The map induced by the ordinary current realization and physical
+descent,
+\begin{equation}
+ \mathcal R_2/\partial\mathcal R_2
+       \longrightarrow
+ \mathcal A_D^{\rm rad}/\partial\mathcal A_D^{\rm rad},
+ \label{kd:injective-functional-map}
+\end{equation}
+is an injective homomorphism of Lie algebras of local functionals.
+In particular no nonzero KdV Hamiltonian class is lost in the
+physical reduction.
+\end{proposition}
+
+\begin{proof}
+Use the current interpolation \eqref{sp:eq:twozero-interpolation}
+to impose the differential-algebra test family
+\begin{equation}
+ \gamma_i=1,\qquad a=0,\qquad
+ p=\sqrt{2\tau}\,j_+e_1,\qquad
+ q=\sqrt{2\tau}\,j_-e_1,
+ \label{kd:radial-test-family}
+\end{equation}
+with all group and $a$ jets zero and arbitrary radial jets.  Here
+$e_1\cdot e_1=1$ and $j_\pm\ne0$.  The constraint vanishes
+identically because $\Lambda_i=\Gamma_i$, and
+$t_\pm=j_\pm^2$.  Restriction is a differential-algebra map to
+\begin{equation}
+ \widetilde{\mathcal R}_2
+   =\mathbb C[j_+^{\pm1},j_-^{\pm1},j_+',j_-',\ldots].
+\end{equation}
+It is not claimed to be Poisson.  The restriction exists for every
+element of the specified domain precisely because no denominator
+other than a radial norm is allowed.  It kills the constraint ideal,
+so it is well-defined on physical representatives.
+
+If a radial density $f$ is a total derivative of a physical class,
+choose representatives to write $f-\partial G$ in the constraint
+ideal.  Restriction gives $f=\partial(G|_{\rm test})$ upstairs.
+Average the primitive independently under $j_+\mapsto-j_+$ and
+$j_-\mapsto-j_-$.  Its average lies in $\mathcal R_2$ by
+\eqref{kd:jet-descent}; hence $f\in\partial\mathcal R_2$.
+This proves that the kernel is zero.  Preservation of the bracket
+follows from the original current PVA homomorphism, not from the
+test family.
+\end{proof}
+
+\begin{remark}[Algebraic primitives and global winding]
+\label{kd:logarithmic-limitation}
+The algebraic local-functional quotient is essential.  The class
+$\int t'/t$ is nonzero in $\mathcal R/\partial\mathcal R$: a finite-jet
+primitive could contain no positive jets, by inspection of its highest
+derivative, and a Laurent polynomial in $t$ cannot have derivative
+$1/t$.  Adjoining a smooth or analytic $\log t$ on a suitable chart
+makes this class exact.  For a complex periodic field,
+$\int_{S^1}t'/t\,dx=2\pi i\,\operatorname{wind}(t)$; it vanishes on
+positive real loops.  Thus \eqref{kd:injective-functional-map} is not
+a statement about arbitrary smooth or analytic completions, or about
+injectivity of the entire algebraic quotient after evaluation on one
+fixed topological loop sector.  The separate plateau argument below
+establishes independence of the actual KdV Hamiltonian functions.
+\end{remark}
+
+As actual smooth periodic Hamiltonian functions, every finite
+subfamily of $\{\int h_m(t_\epsilon)\}$ is also algebraically
+independent.  For the first $N$ Hamiltonians at one zero, choose a
+nonvanishing smooth field with $N$ disjoint constant plateaus at
+distinct positive values $v_1,\ldots,v_N$.  Vary it by $N$ normalized
+smooth bump functions supported strictly inside those plateaus.
+The variational derivatives there are exactly $m v_i^{m-1}$:
+all derivative corrections vanish on a constant plateau.  Thus the
+Jacobian is the invertible Vandermonde matrix
+\begin{equation}
+ \left(mv_i^{m-1}\right)_{1\le m,i\le N},\qquad
+ \det=N!\prod_{i<k}(v_k-v_i)\ne0.
+ \label{kd:vandermonde}
+\end{equation}
+Independent variations at the other zero give a second block.
+The test family \eqref{kd:radial-test-family} realizes these fields
+on the actual constraint surface.  The finite-dimensional inverse
+function theorem then rules out every polynomial relation among
+the selected Hamiltonians.  Consequently their polynomial algebra
+is an independently defined ordinary-current Hamiltonian algebra
+with a concrete injective image among the doubled physical
+Hamiltonians.
+
+The physical Hamiltonian must also be checked.  For $H=G$, the
+orthogonal-complement pole and infinity terms vanish.  Stedman's
+remaining boundary Hamiltonian is
+\begin{equation}
+ H_{\rm red}
+   =\sum_{\zeta}\left(\alpha_\zeta\mathcal Q_{\Gamma,\zeta}
+                   -\beta_\zeta\mathcal Q_{\Lambda,\zeta}\right)
+                   -C_\infty[\mu_0],\qquad
+ \mathcal Q_{\Gamma,\zeta}
+   =\int\frac{\kappa(\Gamma(\zeta),\Gamma(\zeta))}
+                    {2\,\partial_z t_{\rm sp}(\zeta)},
+ \label{kd:physical-hamiltonian}
+\end{equation}
+where $t_{\rm sp}(z)=\varphi(z)/(2\pi)$ is the spectral twist
+coefficient, distinct from the radial fields $t_\epsilon$
+\cite{Stedman,ClassicalCharges}.  The actual model obeys
+$\partial_z t_{\rm sp}(\pm\tfrac12)\tau=-1$, hence
+\begin{equation}
+ \mathcal Q_{\Gamma,\zeta_\epsilon}=-\int t_\epsilon.
+ \label{kd:hamiltonian-normalization}
+\end{equation}
+The $\Gamma$ and $\Lambda$ current algebras commute strongly.
+The other zero factor also commutes, while $\int t_\epsilon$
+generates translation of all $t_\epsilon$ jets.  Consequently
+\begin{equation}
+ \left\{\int h_m(t_\epsilon),H_{\rm red}\right\}=0
+ \label{kd:conservation}
+\end{equation}
+for an external multiplier $\mu_0$ (distinct from the current
+connection $a$ in the test family).  For a differentiable
+field-dependent choice of $\mu_0$, the additional term is proportional
+to $C_\infty$, so \eqref{kd:conservation} holds on the constraint
+surface.  This proves conservation under the actual doubled
+Hamiltonian, including the opposite-current sector and the residual
+constraint.
+
+This correspondence concerns a family of commuting local
+Hamiltonians on a specified open physical chart.  It neither gives
+a critical Virasoro field on the Weyl quotient nor identifies the
+whole local PVA with a center.  Its first charge is the existing
+quadratic charge, whereas its higher densities have essential
+rational derivative corrections.  In fact the new family is not
+jointly commuting with all the derivative-free Evans powers:
+\begin{equation}
+ \left\{\int\left(t^2+\frac{(t')^2}{4t}\right),\int t^2\right\}
+    =-\frac32\int\frac{(t')^3}{t}\ne0.
+ \label{kd:evans-distinction}
+\end{equation}
+The Euler derivative of the final density is nonzero, so this is
+a genuine obstruction to treating the two hierarchies as one
+Abelian algebra.  The descended KdV hierarchy is separately in
+involution and conserved by the same physical translation
+Hamiltonian.  Its rational poles at $t_\epsilon=0$ are also essential;
+no regular extension through the excluded radial vacuum follows.
+
+
+\section{Cyclic descent and a full-Weyl obstruction in rank two}
+\label{sw:section}
+
+The rank-one Hamiltonian descent does not extend to the full
+$\mathfrak{sl}_3$ Weyl group.  We establish the distinction on the
+same physical Cartan realization as Appendix~\ref{app:cartan-miura}.
+Use its basic trace form and normalization
+\begin{equation}
+ q_1+q_2+q_3=0,\qquad
+ \{q_i{}_{\lambda}q_j\}
+             =(\delta_{ij}-1/3)\lambda.
+ \label{sw:cartan}
+\end{equation}
+Let $T,B$ be the ordered Miura fields
+\eqref{mi:sl3-fields}, and put
+\begin{equation}
+ S=\tfrac12\sum_iq_i^2,\qquad E=q_1q_2q_3,\qquad
+ P=\sum_i(q_i')^2,\qquad J=\sum_iq_i(q_i')^2.
+ \label{sw:invariants}
+\end{equation}
+The averaging operator $\operatorname{Av}$ below is the arithmetic
+mean over all six simultaneous permutations of the $q_i$ and their
+jets.  It is not assumed to be a Poisson map.
+
+\begin{proposition}[Cyclic descent and the surviving orientation cover]
+\label{sw:cyclic-descent}
+For $N$ Cartan fields with $\sum_iq_i=0$ and
+$\{q_i{}_{\lambda}q_j\}=(\delta_{ij}-1/N)\lambda$, set
+$A_i=\partial+q_i$ and $\mathsf L=A_1\cdots A_N$.
+Every Gelfand--Dickey local-functional
+class $\int\operatorname{Res}_{\partial}\mathsf L^{k/N}$, $k\ge1$, is invariant
+under the cyclic subgroup $C_N$ rotating those factors.  Averaging
+under $C_N$ gives invariant densities whose local functionals commute
+on the quotient of the ordered Cartan cover by $C_N$.
+
+For $N=3$, this quotient is an oriented double cover of the full
+regular Weyl quotient: it retains
+\begin{equation}
+ \delta=(q_1-q_2)(q_2-q_3)(q_3-q_1),\qquad
+ \delta^2=\operatorname{disc}(q)=4S^3-27E^2,
+ \label{sw:orientation}
+\end{equation}
+with the discriminant inverted.  Thus the physical Cartan realization
+supports these Hamiltonian classes on that intermediate cover.
+It does not require a full ordering, but a full $S_3$ descent fails
+already for the cubic class.
+\end{proposition}
+
+\begin{proof}
+Formal pseudodifferential operators have finite upper order.  Cyclic
+rotation gives
+\begin{equation}
+ \mathsf L^{\rm cyc}=A_2\cdots A_NA_1=A_1^{-1}\mathsf L A_1.
+\end{equation}
+Uniqueness of the monic $N$th root implies conjugacy of every
+fractional power.  Exactly as in \eqref{kd:branch-functional-equality},
+\begin{equation}
+ \operatorname{Res}_{\partial}\mathsf L^{k/N}
+ -\operatorname{Res}_{\partial}(\mathsf L^{\rm cyc})^{k/N}
+ =\partial\operatorname{Res}_{\partial}
+                       (A_1^{-1}\mathsf L^{k/N}).
+ \label{sw:cyclic-primitive}
+\end{equation}
+The right side is a differential-polynomial total derivative.
+Standard Gelfand--Dickey involutivity \cite{DSKVAGD} therefore
+survives cyclic averaging, because the averaged density has the same
+upstairs local-functional class.  Averaging a bracket primitive
+supplies a primitive on the quotient.  This argument also handles
+monodromy by cyclic permutations; it does not require globally
+periodic ordered eigenvalues.  For $S_3$, the subgroup
+$C_3=A_3$ is normal of index two, and its invariant field is obtained
+from the symmetric eigenvalue field by adjoining $\delta$.
+On the discriminant chart the finite quotient maps are \'etale,
+so their jet algebras have the same quotient description.
+Consequently the intermediate regular cover is the asserted double
+cover.  Pullback along the physical adjoint quotient is legitimate
+on the discriminant chart already specified in
+Proposition~\ref{mi:cartan-heisenberg}.
+\end{proof}
+
+The factorization and residue mechanism is standard.  The physical
+consequence is the precise intermediate eigenvalue decoration needed
+in the actual zero-current construction.  In rank one, $C_2=S_2$;
+this is why the cyclic mechanism yielded complete Weyl descent in
+Section~\ref{kd:section}.
+
+The cubic has a particularly explicit descended representative:
+\begin{equation}
+ \operatorname{Av}_{C_3}(B)
+       =E-\frac{2SE'-3ES'}{2\delta}.
+ \label{sw:oriented-cubic}
+\end{equation}
+Indeed, for $a=q_1,b=q_2$ one has
+$\delta=\det\partial(S,E)/\partial(a,b)$ and
+$(2SE'-3ES')/\delta=ab'-ba'$, while direct cyclic averaging gives
+$E-(ab'-ba')/2$.  Equation~\eqref{sw:oriented-cubic} uses only the
+symmetric invariants and their orientation square root.  An odd
+deck transformation reverses the derivative correction.  This is a
+representative of a Hamiltonian class, not a claim that the averaged
+fields retain the ordered $W_3$ brackets.
+
+\begin{theorem}[Full $S_3$ averaging does not preserve the hierarchy]
+\label{sw:full-weyl-obstruction}
+The two ordered Hamiltonians $\int B$ and $\int TB$ commute and
+belong to the scalar Boussinesq hierarchy.  Their full Weyl averages
+satisfy the exact density identities
+\begin{equation}
+ \operatorname{Av}(B)=E,\qquad
+ \operatorname{Av}(TB)=SE+J,
+ \label{sw:averages}
+\end{equation}
+but
+\begin{equation}
+ \left\{\int E,\int(SE+J)\right\}
+                  =\frac13\int S'P\ne0.
+ \label{sw:noncommuting-averages}
+\end{equation}
+Moreover the cubic class itself does not descend to the full Weyl
+quotient:
+\begin{equation}
+ \int\bigl(B(q_2,q_1,q_3)-B(q_1,q_2,q_3)\bigr)
+                  =2\int q_1q_2'\ne0.
+ \label{sw:cubic-nondescent}
+\end{equation}
+These are statements on the regular-semisimple chart, not only at
+singular eigenvalue configurations.
+\end{theorem}
+
+\begin{proof}
+For the ordered scalar operator
+$\mathsf L=\partial^3-T\partial+U_3$, direct expansion gives
+\begin{equation}
+ \frac32\operatorname{Res}_{\partial}\mathsf L^{2/3}=B,\qquad
+ \operatorname{Res}_{\partial}\mathsf L^{4/3}
+                         =-\frac49TB+\frac29B''.
+ \label{sw:gd-pair}
+\end{equation}
+Thus this is a genuine pair of Gelfand--Dickey Hamiltonians.
+Independently, the established $W_3$ brackets
+\eqref{mi:sl3-brackets} give the exact identity
+\begin{equation}
+ \{B_{\lambda}(TB)\}\big|_{\lambda=0}
+  =\partial\left(B^2-\frac16TT''+\frac1{12}(T')^2
+                              +\frac29T^3\right).
+ \label{sw:ordered-flux}
+\end{equation}
+
+Modulo derivatives, $\int B=\int(E+q_2'q_3)$.
+Interchanging $q_1,q_2$ changes this by
+$\int(q_1'-q_2')q_3=2\int q_1q_2'$.
+In independent variables $a=q_1,b=q_2$, the Euler gradient of the
+last density is $(2b',-2a')$, so it is not a total derivative.
+For an explicit periodic witness, take
+$q_1=A+\cos x$, $q_2=\sin x$, and $q_3=-q_1-q_2$, with $A>3$.
+The eigenvalues are pairwise distinct and the difference of the
+cubic integrals is $2\pi$.
+
+Expanding the six permutations gives \eqref{sw:averages} literally,
+not only modulo derivatives.  To compute their bracket let
+$\Pi_{ij}=\delta_{ij}-1/3$ and use the convention
+\begin{equation}
+ \left\{\int f,\int g\right\}
+      =\int (\delta g)^t\Pi\partial(\delta f).
+\end{equation}
+The cubic generates
+$\dot q_i=2q_iq_i'-2S'/3$ in this convention.
+The polynomial contribution to the bracket is
+\begin{equation}
+ (\delta(SE))^t\Pi\partial(\delta E)
+                  =\partial\left(E^2+\frac29S^3\right).
+\end{equation}
+For $J$, one may use the unconstrained gradient
+$\delta J/\delta q_i=-(q_i')^2-2q_iq_i''$, because the velocity
+has zero trace.  The trace-zero identity
+\begin{equation}
+ 2\sum_iq_i(q_i')^3=S'\sum_i(q_i')^2
+\end{equation}
+then gives the complete decomposition
+\begin{align}
+ (\delta(SE+J))^t\Pi\partial(\delta E)
+   ={}&\frac13S'P+\partial\mathcal P,\nonumber\\
+ \mathcal P={}&E^2+\frac29S^3
+            -2\sum_iq_i^2(q_i')^2+\frac23(S')^2.
+ \label{sw:averaged-flux}
+\end{align}
+This proves the bracket formula including its normalization.
+On the periodic configuration
+\begin{equation}
+ q=(a,0,-a),\qquad
+ a(x)=A+\sin x+\beta\sin2x,\qquad
+ A>1+|\beta|,\quad\beta\ne0,
+ \label{sw:periodic-witness}
+\end{equation}
+all eigenvalues are distinct, and
+\begin{equation}
+ \frac13\int_0^{2\pi}S'P\,dx
+       =\frac43\int_0^{2\pi}a(a')^3dx
+       =4\pi A\beta\ne0.
+ \label{sw:periodic-bracket}
+\end{equation}
+The bracket is computed in the ambient Cartan PVA before this
+substitution.  The fact that $E$ vanishes on this test family does
+not remove its transverse variations.
+\end{proof}
+
+The counterexample is realized on the actual doubled constraint
+surface.  At one zero prescribe
+$p_+=\sqrt{\tau_+}\operatorname{diag}(q_1,q_2,q_3)$, choose a
+constant regular semisimple residue at the other zero, and set the
+common current connection to zero.  The interpolation
+\eqref{sp:eq:twozero-interpolation}, valid componentwise in
+$\mathfrak{sl}_3$, reconstructs all pole currents.  With every
+$\gamma_i=1$, one has $\Lambda_i=\Gamma_i$ and $C_\infty=0$.
+This is a test family, not an additional constraint on the theory.
+The averaged observables are symmetric functions of the eigenvalue
+jets, hence descend on the physical discriminant chart and are
+strongly gauge invariant.  Their nonzero bracket therefore persists
+in the physical reduction.
+
+The cyclically descended Gelfand--Dickey hierarchy remains conserved
+by the actual physical Hamiltonian for $H=G$: its members commute
+with the quadratic zero integral $\int S=\int T$, with the other
+zero factors, and with the opposite-current sector.  Strong gauge
+invariance handles the residual multiplier exactly as in
+Section~\ref{kd:section}.  This is a classical statement on the
+specified intermediate cover; it supplies no quantum descent.
+
+The obstruction concerns extension of the standard ordered
+Gelfand--Dickey hierarchy from its cyclic quotient to the full Weyl
+quotient, and the failure of full Weyl averaging to preserve the
+specified commuting pair.  It does not rule out every independently
+modified Weyl-invariant hierarchy.  In particular one should not use
+$\int T^2$ instead of $\int TB$ as this test: although
+$\operatorname{Av}(T^2)=S^2+P$, already before averaging
+$\{\int B,\int T^2\}=-4\int BT'\ne0$ in general.
+
+\section{An all-order rigidity theorem for global rank-two radial charges}
+\label{ivsp:rigidity}
+
+We fix the Cartan Poisson vertex algebra
+\begin{equation}
+ \mathcal H=\mathbb C[q_i^{(n)}:i=1,2,3,\ n\geq0]/
+       (\textstyle\sum_iq_i^{(n)}),\qquad
+ \{q_i{}_{\lambda}q_j\}=(\delta_{ij}-1/3)\lambda,
+ \qquad W=S_3.
+ \label{ivsp:cartan}
+\end{equation}
+The group acts simultaneously on every jet.  All densities below have
+finite differential order and are polynomial in the positive jets.
+Put
+\begin{equation}
+ S=\frac12\sum_iq_i^2,\qquad E=q_1q_2q_3,\qquad
+ \mathcal F^W=\mathcal H^W/\partial\mathcal H^W.
+ \label{ivsp:SE}
+\end{equation}
+We use the functional convention
+$\{\int f,\int g\}=\int(\delta g)^t\Pi\partial(\delta f)$,
+where $\Pi_{ij}=\delta_{ij}-1/3$.  Thus the Hamiltonian flow of
+$\int E$ is
+\begin{equation}
+ (q_i)_t=\partial(q_i^2-2S/3),\qquad
+ S_t=2E_x,\qquad E_t=\frac23SS_x.
+ \label{ivsp:cubic-flow}
+\end{equation}
+
+The hypothesis of polynomial dependence on derivative jets is
+essential.  It excludes denominators such as $q_i'$ or a Jacobian of
+the field as a function of the spatial coordinate.  It is the usual
+local differential-polynomial class used for homogeneous Miura and
+Gelfand--Dickey densities.  Coefficients depending rationally on the
+undifferentiated fields will be distinguished from such derivative
+denominators below.
+
+\begin{theorem}[Complete radial centralizer of the cubic charge]
+\label{ivsp:centralizer}
+Every $W$-invariant differential-polynomial local functional commuting
+with $\int E$ has a representative $h(S,E)$ with no spatial derivatives.
+Precisely,
+\begin{equation}
+ \operatorname{Cent}_{\mathcal F^W}(\textstyle\int E)
+ =\left\{\int h(S,E):h\in\mathbb C[S,E],\quad
+               h_{SS}=\frac S3h_{EE}\right\}.
+ \label{ivsp:centralizer-equality}
+\end{equation}
+This centralizer is abelian.  With weights
+$\operatorname{wt}q_i^{(n)}=n+1$, its homogeneous piece has dimension
+one for weights $w\equiv0,2\pmod3$, and dimension zero for
+$w\equiv1\pmod3$; the weight-zero piece is the constant density.
+For positive weights the nonzero densities are the familiar
+dispersionless Gelfand--Dickey densities.  In particular, modulo total
+derivatives, there is no nonzero derivative correction at any order.
+\end{theorem}
+
+This is a statement about a specified local Hamiltonian sector, not
+about the full doubled physical algebra or quantum observables.  The
+derivative-free hierarchy is not new.  The assertion is that all
+regular derivative-jet corrections in this class are excluded, not
+just the correction produced by Weyl averaging an ordered Miura map.
+
+\subsection{A local conservation-law lemma}
+
+We give the all-order argument, since a finite ansatz does not prove
+Theorem~\ref{ivsp:centralizer}.  On a small coordinate neighbourhood
+let $r^1,\ldots,r^m$ obey a diagonal hydrodynamic system
+\begin{equation}
+ (r^i)_t=\lambda_i(r)(r^i)_x,
+ \qquad \lambda_i\ne\lambda_j\ (i\ne j),\qquad
+ \partial_i\lambda_i\ne0.
+ \label{ivsp:diagonal}
+\end{equation}
+Coefficients of differential polynomials may be holomorphic functions
+of $r$.  Define derivative degree by
+$\deg_\partial r^{i,(n)}=n$ and by assigning degree zero to coefficients.
+
+\begin{lemma}[Regular derivative-jet rigidity]
+\label{ivsp:hydro-lemma}
+For \eqref{ivsp:diagonal}, every conserved differential-polynomial
+density of positive derivative degree is locally a total spatial
+derivative.  In degree one it is the pullback of a closed one-form on
+the coefficient domain.  In degrees at least two it has a
+differential-polynomial primitive locally.  Hence every local
+conservation law in this class is represented by a density depending
+only on the undifferentiated fields.
+\end{lemma}
+
+\begin{proof}
+First consider the scalar equation $u_t=a(u)u_x$ with $a'(u)\ne0$.
+The change $v=a(u)$ preserves differential-polynomial dependence on
+positive jets and gives $v_t=vv_x$.  For this proof work temporarily
+on the hodograph chart $v_x\ne0$: write $x=X(v,t)$ and $w=X_v$.
+Then $X_t=-v$, $w_t=-1$, and $(\partial_v^nw)_t=0$ for $n\geq1$.
+The substitutions
+\begin{equation}
+ v_x=w^{-1},\qquad v_{xx}=-w_vw^{-3},\qquad
+ v_{xxx}=-w_{vv}w^{-4}+3w_v^2w^{-5}
+ \label{ivsp:hodograph}
+\end{equation}
+and their derivatives express every original jet as a Laurent
+polynomial in $w$, polynomial in its positive $v$-jets.
+If $D_tf=D_xg$, then the transformed density $F=wf$ satisfies
+\begin{equation}
+ -\frac{\partial F}{\partial w}
+      =D_v(g-vf).
+ \label{ivsp:hodograph-conservation}
+\end{equation}
+Consequently its Euler derivative obeys
+$\partial_w\mathcal E_w(F)=0$, since $\partial_w$ commutes with
+$D_v$ and with $\mathcal E_w$.  If $f$ has positive derivative degree,
+the Laurent expansion of $\mathcal E_w(F)$ has strictly negative
+powers of $w$.  Indeed $F$ itself has no positive powers; its possible
+$w^0$ term is a function of $v$ coming from a term linear in $v_x$,
+and this term has zero Euler derivative with respect to $w$.
+It follows that $\mathcal E_w(F)=0$.  The one-dimensional Euler
+criterion gives $F=D_vH+h(v)$ locally.  Transforming back yields
+$f=D_xH+h(v)v_x$, which is locally exact.  This argument used
+$v_x\ne0$ to prove a differential identity, not to permit a
+derivative denominator in the original density.  The Euler identity
+therefore holds on the entire original jet domain.  More explicitly,
+back substitution first gives a primitive which may be rational in
+$v_x$ on the hodograph chart.  A total derivative there has zero
+Euler derivative with respect to the original field $v$.
+The latter Euler derivative is a differential polynomial in the
+original jets and vanishes on the dense chart $v_x\ne0$, hence is
+identically zero.  The polynomial Euler criterion \cite{DeSoleKacVC}, applied on a
+contractible coefficient neighbourhood, then supplies a primitive
+polynomial in the positive original jets.  Thus the conclusion does
+not depend on allowing the hodograph denominator in the original
+algebra.
+
+We now treat \eqref{ivsp:diagonal}.  Conservation separates by
+derivative degree, because both the evolutionary derivation and
+$D_x$ raise that degree by one.  The flux is taken in the same
+differential-polynomial class.  Equivalently, if conservation was
+initially expressed using a larger class of local primitives, the
+polynomial Euler criterion provides such a flux on the contractible
+coefficient neighbourhood.  A density of derivative degree one
+is $A_i(r)(r^i)'$.  If $F_{ij}=\partial_iA_j-\partial_jA_i$, its
+time derivative modulo $D_x$ is
+\begin{equation}
+ \sum_{i<j}F_{ij}(\lambda_i-\lambda_j)(r^i)'(r^j)'.
+ \label{ivsp:one-form}
+\end{equation}
+A quadratic density in first derivatives can be a total derivative
+only if its symmetric quadratic coefficient vanishes.  Distinctness
+of the speeds therefore gives $F_{ij}=0$.
+
+Fix derivative degree $d\geq2$.  Integrating a term linear in a jet
+by parts removes all such terms, modulo terms with at least two
+positive-jet factors.  Suppose the smallest remaining number of
+positive-jet factors is $p\geq2$, and call that part $f_p$.
+At this lowest factor degree the coefficient fields are constants
+for the relevant leading operators.  Differentiating any coefficient
+function of $r$ adds a first-jet factor.  Likewise, in
+$D_x^n(\lambda_i(r)(r^i)')$, the sole term with one positive-jet
+factor is $\lambda_i r^{i,(n+1)}$; all terms differentiating
+$\lambda_i$ have at least two.  Thus neither coefficient
+differentiation nor prolongation of the speeds can contribute at
+the lowest factor degree.  Denote the leading operators by
+\begin{equation}
+ D_0=\sum_{i,n\geq1}r^{i,(n+1)}
+                  \frac{\partial}{\partial r^{i,(n)}},\qquad
+ X_0=\sum_{i,n\geq1}\lambda_i r^{i,(n+1)}
+                  \frac{\partial}{\partial r^{i,(n)}}.
+ \label{ivsp:leading-operators}
+\end{equation}
+The flux may be chosen homogeneous of derivative degree $d$, by
+taking that component of any polynomial flux.  It has no degree-zero
+factor term, since $d\geq2$.  Moreover $\ker D_0$ on polynomials
+with positive factor degree is zero: a highest-jet argument removes
+each positive jet successively.  The conservation equation in every
+factor degree less than $p$ consequently forces the corresponding
+flux component to vanish.  Thus the degree-$p$ equation really is
+$X_0f_p=D_0g_p$; no lower-degree coefficient derivative contributes.
+For a fixed multiset of $p$ species, use the usual symmetric symbol
+in momentum variables $k_1,\ldots,k_p$.  Here $D_0$ multiplies by
+$K=\sum_\alpha k_\alpha$, whereas $X_0$ multiplies by
+$L=\sum_\alpha\lambda_{i_\alpha}k_\alpha$.
+If two species occur, $K$ and $L$ are relatively prime.  Hence $K$
+divides the symbol of $f_p$, so this mixed part is $D_0$-exact.
+All factors initially have positive derivative order; their symbol
+is divisible by $\prod_\alpha k_\alpha$.  Since $p\geq2$ and $K$
+is relatively prime to that product, division by $K$ preserves this
+property.  Thus its primitive still has $p$ positive-jet factors.
+
+For a pure-species part, set every other field to a constant.  This
+is a genuine simple-wave reduction of \eqref{ivsp:diagonal}, and the
+remaining scalar speed has nonzero derivative.  The scalar argument
+shows that the restricted density has zero Euler derivative.  Its
+lowest factor-degree Euler identity is precisely the constant-
+coefficient Euler identity for the pure part of $f_p$.  Therefore
+this pure part too is $D_0$-exact: for a symmetric $p$-factor
+symbol $F$, its lowest Euler symbol is
+$pF(k_1,\ldots,k_{p-1},-\sum_{\alpha<p}k_\alpha)$, so vanishing
+implies divisibility by $K$.  The same coprimality argument with
+$\prod_\alpha k_\alpha$ shows that the quotient still has $p$
+positive-jet factors.  This is the point at which $p\geq2$ is
+essential; a lone first derivative would have zero Euler symbol
+without such a positive-jet primitive.  Subtracting the actual $D_x$
+primitive removes all of $f_p$ and creates only terms with more
+positive-jet factors, while preserving derivative degree $d$.
+The process terminates, since a monomial of degree $d$ has at most
+$d$ positive-jet factors.  It proves the lemma.
+\end{proof}
+
+For polynomial coefficients, local exactness implies a polynomial
+Euler identity.  The algebraic Euler criterion then gives a
+polynomial primitive.  For coefficients rational in the base fields,
+one must retain the possible closed-one-form classes in derivative
+degree one; these have zero variational derivative and generate no
+Hamiltonian flow.  No assertion here allows inverse positive jets.
+
+\subsection{Proof and explicit classification}
+
+\begin{proof}[Proof of Theorem~\ref{ivsp:centralizer}]
+On the dense open set where $S\ne0$ and
+$\Delta=4S^3-27E^2\ne0$, choose local Riemann coordinates
+\begin{equation}
+ r_\pm=E\pm\frac{2}{3\sqrt3}S^{3/2},\qquad
+ \lambda_\pm=\pm2\sqrt{S/3}.
+ \label{ivsp:riemann}
+\end{equation}
+Equation \eqref{ivsp:cubic-flow} becomes
+$(r_\pm)_t=\lambda_\pm(r_\pm)'$, and
+\begin{equation}
+ \frac{\partial\lambda_+}{\partial r_+}
+ =\frac{\partial\lambda_-}{\partial r_-}=\frac1{2S}\ne0.
+ \label{ivsp:genuine}
+\end{equation}
+The coordinate changes preserve polynomial dependence on positive
+jets, with holomorphic coefficients on this patch.  Lemma
+\ref{ivsp:hydro-lemma} shows that every positive-derivative-degree
+component of a conserved density has zero Euler derivative there.
+Since the original density is polynomial, this is a polynomial
+identity on the full Cartan jet space.  It is therefore a polynomial
+total derivative.  Averaging a polynomial primitive over $S_3$
+makes that primitive invariant.  The degree-zero part is an invariant
+polynomial, hence $h(S,E)$.
+
+For this density \eqref{ivsp:cubic-flow} gives
+\begin{equation}
+ D_th=2h_SE'+\frac{2S}{3}h_ES'.
+ \label{ivsp:entropy-current}
+\end{equation}
+The one-form on the right is exact precisely when
+$h_{SS}=Sh_{EE}/3$, proving \eqref{ivsp:centralizer-equality}.
+To see abelianness directly, use the constant Cartan metric in
+coordinates $q_1,q_2$.  Commutation with $\int E$ says that the
+hydrodynamic matrix $\Pi\operatorname{Hess}h$ commutes with
+$\Pi\operatorname{Hess}E$.  The latter has two distinct eigenvalues
+on a dense open set, so its commutant is abelian.  Thus any two such
+Hamiltonians commute; the resulting polynomial identity holds
+everywhere.
+
+Writing a homogeneous polynomial as
+$h=\sum_{2a+3b=w}c_{ab}S^aE^b$, its coefficients obey
+\begin{equation}
+ a(a-1)c_{ab}
+   =\frac{(b+2)(b+1)}3c_{a-3,b+2},
+ \label{ivsp:coefficient-recurrence}
+\end{equation}
+with absent coefficients set to zero.  The terminal value of $a$
+is $0$, $1$, or $2$.  The first two give one free coefficient; the
+last forces all coefficients to vanish.  This proves the dimension
+statement.  Equivalently, a nonzero representative at weight $w\geq2$
+with $w\not\equiv1\pmod3$ is
+\begin{equation}
+ h_w=\operatorname{res}_{\xi}
+       (\xi^3-S\xi+E)^{(w-1)/3}.
+ \label{ivsp:dispersionless-residue}
+\end{equation}
+These are dispersionless residues in a formal momentum variable
+$\xi$, not pseudodifferential residues of an $x$-oper and not
+functions on an affine oper in the spectral variable $z$.
+\end{proof}
+
+Up to separate nonzero scalar normalizations, the first terms are
+\begin{equation}
+ S,\quad E,\quad SE,\quad S^3+9E^2,\quad
+ S^4+18SE^2,\quad S^3E+3E^3
+ \label{ivsp:first-densities}
+\end{equation}
+at weights $2,3,5,6,8,9$.  In particular a general invariant
+weight-five density is represented by
+$aSE+b\sum_iq_i(q_i')^2$; commutation with the cubic forces $b=0$.
+This low-weight fact is only a check of the all-order theorem.
+
+\begin{corollary}[No dispersive global polynomial repair]
+\label{ivsp:no-polynomial-repair}
+Consider a spin-homogeneous hierarchy in $\mathcal F^W$ with a
+nonzero weight-three Hamiltonian and the standard leading symbols
+of the scalar $\mathfrak{sl}_3$ Gelfand--Dickey hierarchy.  Its cubic
+Hamiltonian is a scalar multiple of $\int E$.  If all Hamiltonians
+commute, every one of them is derivative-free modulo a polynomial
+total derivative.  There is therefore no nontrivial dispersive
+repair by arbitrary $S_3$-invariant polynomial jet corrections,
+including corrections at arbitrarily high order.
+\end{corollary}
+
+\begin{proof}
+At weight three the only invariant local functional is $\int E$:
+the derivative terms are multiples of $S'$ or vanish by
+$\sum_iq_i=0$.  Apply Theorem~\ref{ivsp:centralizer} to every
+Hamiltonian.  The same argument is coefficientwise valid for a
+formal parameter, provided the cubic remains normalized to $\int E$
+and each coefficient stays in the stated differential-polynomial
+class.  This is a classical statement, not a quantum-normal-ordering
+assertion.
+\end{proof}
+
+\subsection{The actual three-pole physical realization and the scope}
+
+Use $G=SL_3$, any subgroup $H$ allowed by the original reductive
+boundary conditions, and the admissible twist and zero signs
+\begin{equation}
+ \omega=\left(\frac3{z+1}+\frac2z+\frac3{z-1}\right)dz,
+ \qquad \zeta_\pm=\pm\frac12,
+ \qquad \alpha_+=\beta_+=1,\quad\alpha_-=\beta_-=-1.
+ \label{ivsp:physical-twist}
+\end{equation}
+Set $c=1/(2\pi)$, $\tau=3/(64c)$ and
+$p_\pm=\Gamma(\zeta_\pm)/t'(\zeta_\pm)$, where
+$t=\omega/dz/(2\pi)$.  In the basic trace form, the eigenvalues
+of $p_+/\sqrt\tau$ are the $q_i$ of \eqref{ivsp:cartan}.
+The ordinary pole-current realization defines these observables
+before the doubled variables are introduced.  The canonical
+current-sector map preserves their Poisson brackets and sends them
+to strongly residual-gauge-invariant physical fields.
+
+All the required Cartan jets occur on the actual constraint surface:
+take every defect group field $\gamma_a=1$, set the common connection
+$a=0$, prescribe $p_+=\sqrt\tau\operatorname{diag}(q_1,q_2,q_3)$,
+and choose the other zero residue independently.  Reconstruct the
+pole currents using
+\begin{equation}
+ \begin{pmatrix}\Gamma_{-1}\\\Gamma_0\\\Gamma_1\end{pmatrix}
+ =c\begin{pmatrix}3&-2&-6\\2&-4&4\\3&6&2\end{pmatrix}
+     \begin{pmatrix}a\\p_+\\p_-\end{pmatrix},
+ \qquad\det=-256c^3.
+ \label{ivsp:interpolation}
+\end{equation}
+Then $\Lambda_a=\Gamma_a$ and $C_\infty=0$ identically, with all
+spatial jets retained.  This is a test family, not a Poisson gauge
+slice.  It shows that the radial obstruction is not removed by the
+physical residual constraint for any such $H$.  The resulting
+derivative-free Hamiltonians are conserved by the complete boundary
+Hamiltonian, including its finite-pole and infinity terms.
+Indeed, every left radial jet field commutes strongly with every
+right current $\Lambda_i$, and also with every component of
+$\Gamma_\infty$: its bracket with the zero residue is an adjoint
+action because $t(\zeta)=0$, and the radial gradients annihilate
+that action.  Therefore the finite-pole complementary norms, the
+right-zero terms, and the infinity complementary norm all commute
+with these fields.  At a different zero the radial field brackets
+vanish, while the same-zero quadratic integral generates spatial
+translation.  These are the actual terms of
+\cite[Eq.~(2.11) and Lemma~5.1]{ClassicalCharges}; no complementary
+Hamiltonian has been suppressed.  The same reasoning applies to
+each type-$A$ simple factor when $H$ is embedded across several
+factors.
+
+The hypotheses identify precisely what must change in a dispersive construction.  A hierarchy
+may alter its cubic by rational coefficient corrections not present
+in the polynomial spin-three class, or may introduce genuine
+nonlocal data or inverse derivative jets.  It may also involve the
+additional mixed currents, connection and group fields of the full
+physical algebra.  None of these changes is a descent of the
+polynomial radial hierarchy treated above.  A B\"acklund
+transformation on a separate Miura flag must also be distinguished
+from a deck permutation of the physical zero-residue eigenvalues.
+The requirement of regularity in positive derivative jets is
+substantive: first-order conservation laws with inverse Riemann
+derivatives occur in the analysis of genuinely nonlinear systems
+in \cite[Section~V, Theorem~5.1]{Doyle1994}.  They lie outside the
+polynomial positive-jet algebra used in the proof.  That classical
+hydrodynamic literature is an antecedent for the conservation-law
+analysis, while the exact radial centralizer and its physical
+constraint realization are the particular conclusions established
+here.
+
+
+\section{A sharp rank-one obstruction to Weyl descent}
+\label{wd:section}
+
+Normalize the radial variable by $j=R/\sqrt{2\tau}$, so that
+\begin{equation}
+ \mathcal H=\mathbb C[j,j',j'',\ldots],\qquad
+ \{j_{\lambda}j\}=\tfrac12\lambda,
+ \qquad T_+=j^2+j',\quad T_-=j^2-j'.
+ \label{wd:normalization}
+\end{equation}
+The deck involution $\sigma(j^{(n)})=-j^{(n)}$ exchanges $T_+$ and
+$T_-$. Put
+$\mathcal M_\pm=\mathbb C[T_\pm,T_\pm',T_\pm'',\ldots]$ and
+$\mathcal K=\operatorname{Frac}\mathcal H$. Each $\mathcal M_\pm$
+is the standard classical rank-one Miura image, with
+$\{T_\pm{}_{\lambda}T_\pm\}=(\partial+2\lambda)T_\pm
+-\lambda^3/2$. The Miura and screening descriptions are established
+\cite{FrenkelCritical}; here we determine exactly how the two deck
+branches meet in this specified physical radial realization.
+
+\begin{theorem}[Disjointness of the two Miura differential fields]
+\label{wd:intersection}
+Inside $\mathcal K$ one has
+\begin{equation}
+ \operatorname{Frac}(\mathcal M_+)
+       \cap\operatorname{Frac}(\mathcal M_-)=\mathbb C.
+ \label{wd:field-intersection}
+\end{equation}
+In particular $\mathcal M_+\cap\mathcal M_-=\mathbb C$, and every
+deck-invariant rational function belonging to a single Miura
+differential field is constant. Localizing either Miura image inside
+its own differential fraction field cannot produce a nonconstant
+common field.
+\end{theorem}
+
+\begin{proof}
+Write $j_n=\partial^n j$. Divide the two formal screening operators
+by their free module generators to obtain ordinary derivations
+$D_\pm$ of $\mathbb C[j_0,j_1,\ldots]$:
+\begin{equation}
+ D_\pm(j_n)=(\partial\mp2j_0)^n1,
+ \qquad D_\pm\partial=(\partial\mp2j_0)D_\pm.
+ \label{wd:screening-derivations}
+\end{equation}
+Equivalently $S_\pm=E_\pm D_\pm$, where
+$\partial E_\pm=\mp2j_0E_\pm$ and $[S_\pm,\partial]=0$.
+Thus $D_\pm(T_\pm)=0$ and all their derivatives are also killed.
+The triangular changes of variables
+\begin{equation}
+ \mathbb C[j_0,\ldots,j_N]
+  =\mathbb C[j_0,T_\pm,\ldots,T_\pm^{(N-1)}]
+\end{equation}
+show that $\ker D_\pm=\mathcal M_\pm$ in the polynomial ring,
+and their rational kernels are the corresponding fraction fields.
+
+We prove that the joint rational kernel is constant. For each finite
+$N$, both derivations preserve
+$\mathcal H_N=\mathbb C[j_0,\ldots,j_N]$. Set
+\begin{equation}
+ X=D_--D_+,\qquad Y=\tfrac12(D_++D_-).
+\end{equation}
+At the zero jet, $X|_0=0$ and $Y|_0=\partial/\partial j_0$.
+The linear term of $X(j_n)$ is $4j_{n-1}$ for $n\ge1$, while
+$X(j_0)=0$. Therefore
+\begin{equation}
+ (\operatorname{ad}_X)^nY\big|_0
+    =(-4)^n\frac{\partial}{\partial j_n},
+           \qquad 0\le n\le N.
+ \label{wd:triangular-rank}
+\end{equation}
+Indeed, for any vector field $Z$,
+$[X,Z]|_0=-dX|_0(Z|_0)$, and induction gives the formula.
+These $N+1$ vector fields have a coefficient determinant nonzero
+at the origin, hence form a basis of derivations over
+$\mathbb C(j_0,\ldots,j_N)$ on a dense open set.
+A rational function killed by $D_+$ and $D_-$ is killed by their
+Lie algebra, so all its partial derivatives vanish. It is constant
+in characteristic zero. Every element of $\mathcal K$ uses finitely
+many jets, proving \eqref{wd:field-intersection}.
+\end{proof}
+
+The argument uses the origin to certify a nonzero polynomial
+determinant. It does not require a rational function under examination
+to be defined there. Hence it also proves the statement for rational
+localizations that exclude all constant jets. As a finite check,
+the homogeneous intersections are zero in every positive weight
+through weight fourteen. The proof, not that finite calculation,
+establishes the assertion in all weights.
+
+\begin{proposition}[What adjoining both branches generates]
+\label{wd:generated}
+The PVA generated by $\mathcal M_+$ and $\mathcal M_-$ is the entire
+Heisenberg PVA $\mathcal H$. The differential algebra generated by
+them is smaller:
+\begin{equation}
+ \mathcal B=\mathbb C[j_0^2]+\mathcal I,\qquad
+ \mathcal I=(j_1,j_2,\ldots)\mathcal H.
+ \label{wd:branch-differential-algebra}
+\end{equation}
+It does not contain $j_0$ as a polynomial. Its fraction field is
+$\mathcal K$, its normalization is $\mathcal H$, and its conductor
+in $\mathcal H$ is $\mathcal I$.
+\end{proposition}
+
+\begin{proof}
+The sum and difference of $T_\pm$ give $j_0^2$ and $j_1$.
+All $j_n$ with $n\ge1$ are therefore in the generated differential
+algebra. For $n\ge1$,
+\begin{equation}
+ \partial^n(j_0^2)
+   =2j_0j_n+\sum_{a=1}^{n-1}\binom na j_aj_{n-a},
+\end{equation}
+so $j_0j_n$ is also in it. Multiplication by powers of $j_0^2$
+now gives every monomial containing a positive jet. This proves
+\eqref{wd:branch-differential-algebra}; the reverse inclusion follows
+from its differential stability. Restriction to constant jets leaves
+only $\mathbb C[j_0^2]$, excluding $j_0$.
+
+In contrast, the PVA bracket gives
+\begin{equation}
+ \{j_0^2{}_{\lambda}j_1\}
+    =j_0\lambda^2+2j_1\lambda+j_2.
+ \label{wd:recover-root}
+\end{equation}
+Its $\lambda^2$ coefficient recovers $j_0$, proving the PVA assertion.
+Also $j_0=\partial(j_0^2)/(2j_1)$ in the fraction field, while
+$j_0$ is integral over $\mathcal B$. The polynomial ring
+$\mathcal H=\mathcal B[j_0]$ is integrally closed, proving the
+normalization statement. The conductor contains $\mathcal I$.
+Conversely, if $f\mathcal H\subset\mathcal B$, then both $f$ and
+$j_0f$ restrict to even polynomials on constant jets, forcing the
+restriction of $f$ to vanish. Thus $f\in\mathcal I$.
+\end{proof}
+
+Taking both branches therefore does not eliminate the cover through
+PVA generation: it recovers the root that the deck involution changes.
+Taking their intersection loses every nonconstant local field.
+
+There is a different, well-defined descended algebra:
+\begin{equation}
+ \mathcal B^\sigma=\mathcal H^\sigma.
+\end{equation}
+Every even monomial is either a pure even power of $j_0$ or contains
+a positive jet, and therefore already lies in $\mathcal B$. Thus
+taking both branches and then invariants gives the full even
+polynomial Heisenberg PVA. It contains the centerless stress $j_0^2$
+and additional fields such as $(j_1)^2$; at weight four its independent
+invariants are $j_0^4,j_0j_2,j_1^2$. It is not a recovered critical
+Virasoro Miura image. After passing to the physical regular-semisimple
+chart, expressions such as $(j_1)^2=(t')^2/(4t)$ are well-defined
+descended rational fields, with $t=j_0^2$.
+
+\subsection{The full fixed radial rational field}
+
+The preceding intersection theorem concerns the individual Miura
+images. A second obstruction treats all rational radial fields, including
+fields outside those images. For $r$ independent zero factors let
+\begin{equation}
+ \mathcal K_r=\mathbb C(j_{i,n}:1\le i\le r,\ n\ge0),\qquad
+ \{j_i{}_{\lambda}j_k\}=\tfrac12\delta_{ik}\lambda.
+\end{equation}
+Let $(\mathbb Z/2)^r$ flip the signs of the separate radial fields
+and all their derivatives. With $t_i=j_i^2$,
+\begin{equation}
+ \mathcal K_r^{(\mathbb Z/2)^r}
+    =\mathbb C(t_i,t_i',t_i'',\ldots:1\le i\le r),\qquad
+ \{t_i{}_{\lambda}t_k\}
+    =\delta_{ik}(\partial+2\lambda)t_i.
+ \label{wd:fixed-field}
+\end{equation}
+Indeed, all $j_i$ derivatives are rational in $j_i$ and the $t_i$
+jets, and the independent quadratic extensions have precisely these
+sign involutions.
+
+\begin{lemma}[Generic diagonal anisotropy]
+\label{wd:anisotropy}
+For algebraically independent $t_1,\ldots,t_r$ over $\mathbb C$,
+the forms $\langle t_1,\ldots,t_r\rangle$ and
+$\langle c,t_1,\ldots,t_r\rangle$, with $c\in\mathbb C^\times$,
+are anisotropic over $\mathbb C(t_1,\ldots,t_r)$ and over every
+purely transcendental extension of that field.
+\end{lemma}
+
+\begin{proof}
+Proceed by induction in $t_r$. If a form $q_0$ is anisotropic over
+the coefficient field, then the valuation of $q_0(x)$ at $t_r=0$
+is twice the minimum valuation of the coordinates: its leading
+residue is nonzero by anisotropy. It is therefore even. The
+valuation of $t_rx_r^2$ is odd. The two contributions cannot cancel.
+The initial one-dimensional form is anisotropic, proving the
+assertions by induction. Adjoining an extra independent variable
+also preserves anisotropy: after clearing the minimum valuation of
+an alleged isotropic vector at that variable, reduction would give
+a nonzero isotropic vector over the original field. Iterate this
+argument for every finite set of extra variables. Every rational
+expression uses only finitely many variables.
+\end{proof}
+
+\begin{theorem}[No critical Virasoro field after rational Weyl descent]
+\label{wd:no-fixed-virasoro}
+For any finite number of independent radial factors, the fixed
+differential field \eqref{wd:fixed-field} contains no field $F$
+satisfying
+\begin{equation}
+ \{F_{\lambda}F\}=(\partial+2\lambda)F+c\lambda^3,
+                    \qquad c\in\mathbb C^\times.
+ \label{wd:forbidden-virasoro}
+\end{equation}
+In particular no rational localization inside that fixed field
+admits a unital PVA map from a critical Feigin--Frenkel center with
+its nonzero spin-two central coefficient.
+\end{theorem}
+
+\begin{proof}
+Suppose $F$ depends on jets of largest order $N$. The PVA master
+formula gives the highest possible coefficient
+\begin{equation}
+ [\lambda^{2N+1}]\{F_{\lambda}F\}
+   =(-1)^N2\sum_{i=1}^r
+       t_i\left(\frac{\partial F}{\partial t_i^{(N)}}\right)^2.
+ \label{wd:highest-lambda}
+\end{equation}
+At least one indicated derivative is nonzero. By
+Lemma~\ref{wd:anisotropy}, the coefficient cannot vanish. Thus
+$N\ge2$ is incompatible with \eqref{wd:forbidden-virasoro}.
+If $N=0$, the self bracket has order at most one, so has no scalar
+$\lambda^3$ term. If $N=1$, the required coefficient would give
+\begin{equation}
+ \sum_i t_i\left(\frac{\partial F}{\partial t_i'}\right)^2
+                         =-\frac c2.
+\end{equation}
+This is forbidden by the anisotropy of
+$\langle c/2,t_1,\ldots,t_r\rangle$. The proof applies to every
+finite-jet rational expression, including those with poles on the
+constant-jet locus.
+\end{proof}
+
+The theorem concerns the radial field and the independent deck flips.
+It does not concern the full physical rational invariant algebra,
+which has additional mixed currents, group fields and covariant jets.
+Nor does it prohibit scalar coefficients in arbitrary mixed brackets:
+already $\{t^2{}_{\lambda}[-1/(4t)]\}
+=\lambda+3t'/(2t)$. Such an identity does not furnish a Heisenberg
+or critical Virasoro sub-PVA.
+
+\subsection{Descent of local functionals remains a different question}
+
+Strict field intersection does not commute with passage modulo total
+derivatives. For example
+\begin{align}
+ T_+-T_-&=2\partial j,\nonumber\\
+ T_+^2-T_-^2&=\partial\left(\tfrac43j^3\right),\nonumber\\
+ \left(T_+^3+\tfrac12(T_+')^2\right)
+ -\left(T_-^3+\tfrac12(T_-')^2\right)
+ &=\partial\left(\tfrac65j^5+2j(j')^2\right).
+ \label{wd:functional-descent}
+\end{align}
+The corresponding periodic local integrals can therefore descend even
+though no nonconstant local field lies in both rational Miura images.
+This is compatible with the established use of Miura and screening
+constructions for soliton integrals \cite{FFSolitons}. The identities
+above illustrate the all-order classical descent proved in
+Section~\ref{kd:section}. There the Darboux primitive and invariant
+averaging produce an injective physical Hamiltonian correspondence.
+Neither calculation classifies the complete quantum integral hierarchy.
+
+\section{An all-corrections obstruction on the discriminant}
+\label{ivdr:section}
+
+The discriminant localization in the formal Weyl repair is
+necessary for more than the displayed denominators.  A rank
+comparison excludes every formal radial PVA map regular at a
+constant collision configuration.  It allows arbitrarily high
+jet order across formal coefficients and makes no ansatz for the
+corrections.
+
+Let
+\begin{equation}
+ \mathcal H_N=\mathbb C[q_i^{(n)}:1\leq i\leq N,n\geq0]
+                   /(\textstyle\sum_iq_i^{(n)}),\qquad
+ \{q_i{}_{\lambda}q_j\}=(\delta_{ij}-1/N)\lambda,
+ \qquad W=S_N.
+\end{equation}
+Fix a constant Cartan jet $p=(q=q^0,q^{(n)}=0,n\geq1)$
+with $r<N$ distinct eigenvalues.  Denote by $\mathcal R_p^W$
+all $W$-invariant differential rational functions in
+$\operatorname{Frac}(\mathcal H_N)$ that are regular at this
+jet.  Invariance also makes them regular at its finite
+$W$-orbit.  Each coefficient has finite jet order; completion
+in $\epsilon$ is coefficientwise and permits unbounded orders
+over the whole series.  This target includes the full invariant
+jet algebra, not just the differential algebra generated by the
+characteristic coefficients, which need not generate it
+polynomially on the discriminant.
+
+\begin{theorem}[No regular radial map at a constant collision]
+\label{ivdr:no-map}
+For every $N\geq2$, there is no unital
+$\mathbb C[[\epsilon]]$-linear continuous PVA homomorphism
+from the unlocalized classical principal dispersion algebra
+$\mathcal W_{N,\epsilon}$ to $\mathcal R_p^W[[\epsilon]]$.
+In particular the discriminant-localized formal embedding cannot
+extend coefficientwise regularly through any constant
+discriminant configuration, including a generic double
+eigenvalue.  No near-identity or weight-preserving assumption on
+the proposed map is required.
+\end{theorem}
+\begin{proof}
+Let $U_j$, $2\leq j\leq N$, be the coefficient of
+$D^{N-j}$ in the source scalar operator, where
+$D=\epsilon\partial$; the coefficient of $D^{N-1}$ is zero.
+Write $F_j$ for their proposed images.  Every positive spatial
+derivative of $F_j$ evaluates to zero at $p$, and $F_j(p)$ is a
+formal constant.
+
+The stabilizer $W_p$ permutes within the equal-eigenvalue blocks
+of $q^0$.  Its fixed subspace in the trace-zero Cartan space has
+dimension $r-1$: a fixed vector is constant on each of the $r$
+blocks, subject to the single trace relation.  For every
+invariant field regular at $p$, its derivative with respect to
+each Cartan jet order is a $W_p$-invariant covector.  Consequently
+the evaluated Frechet matrix
+\begin{equation}
+ M_{ja}(\lambda)=\sum_{n\geq0}
+    \left.\frac{\partial F_j}{\partial q_a^{(n)}}\right|_p
+                                                    \lambda^n
+ \label{ivdr:frechet-symbol}
+\end{equation}
+in $N-1$ independent Cartan coordinates has row space of
+dimension at most $r-1$.  In the standard Hamiltonian-operator
+convention the PVA master formula at a constant jet gives
+\begin{equation}
+ H_F(p,\lambda)=M(\lambda)(\lambda\Pi_{\mathfrak h})
+                                      M(-\lambda)^{\mathsf t},
+ \label{ivdr:master-rank}
+\end{equation}
+where $\Pi_{\mathfrak h}$ is the constant nondegenerate Cartan
+metric in these independent coordinates.  At each $\epsilon$
+order the entries have finite degree in $\lambda$, so this
+matrix lies in
+$\operatorname{Mat}_{N-1}\mathbb C[\lambda][[\epsilon]]$, embedded
+in $\operatorname{Mat}_{N-1}\mathbb C(\lambda)((\epsilon))$.
+Its rank over that field is at most $r-1<N-1$.  No interchange
+of the $\lambda$ and $\epsilon$ completions is needed.
+
+The source has full rank at every formal constant value of its
+generators.  Here is an explicit uniform certificate.  The linear
+term of the ordered Miura coefficient is
+\begin{equation}
+ U_j^{\mathrm{lin}}
+ =\epsilon^{j-1}\sum_{i=1}^N
+          \binom{i-1}{j-1}q_i^{(j-1)},\qquad 2\leq j\leq N.
+ \label{ivdr:linear-miura}
+\end{equation}
+Indeed, choose the unique $q_i$ factor in the product and move
+the preceding $i-1$ copies of $D$ through it by the Leibniz rule.
+Give $q_i^{(n)}$ weight $n+1$ and $\lambda$ weight one.
+Since the unlocalized source generators have positive weights,
+$\{U_i{}_{\lambda}U_j\}$ has degree at most $i+j-1$ in
+$\lambda$, and its top coefficient has weight zero.  That
+coefficient is therefore independent of all constant source
+values.  It is computed at the zero current entirely from
+\eqref{ivdr:linear-miura}.
+
+Put $V_{ji}=\binom{i-1}{j-1}$ for $j=2,\ldots,N$, and
+$\Pi=I-\mathbf1\mathbf1^{\mathsf t}/N$.  The top coefficients
+are, up to the row or column signs from sesquilinearity,
+the Gram matrix $V\Pi V^{\mathsf t}$ with factors
+$\epsilon^{i+j-2}\lambda^{i+j-1}$.  Add the first Pascal row
+$\mathbf1^{\mathsf t}$ to obtain a square triangular matrix
+of determinant one.  The Schur complement of its squared norm
+$N$ in the full Gram matrix gives
+\begin{equation}
+ \det(V\Pi V^{\mathsf t})=\frac1N.
+ \label{ivdr:pascal-gram}
+\end{equation}
+Hence the coefficient of the highest power of $\lambda$ in
+the source Hamiltonian determinant is
+\begin{equation}
+ \det H_{\mathrm{DS}}(\lambda)
+ =\frac{(-1)^{N(N-1)/2}}{N}
+       \epsilon^{N(N-1)}\lambda^{N^2-1}
+       +\text{lower powers of }\lambda.
+ \label{ivdr:universal-leading}
+\end{equation}
+This is nonzero independently of the evaluated source values,
+so the source rank is $N-1$ over
+$\mathbb C(\lambda)((\epsilon))$.  It contradicts
+\eqref{ivdr:master-rank}.
+\end{proof}
+
+\subsection{The complete \texorpdfstring{$SL_3$}{SL3} determinant and physical witness}
+
+For $N=3$, the radial differential subalgebra generated by $S,E$
+has brackets
+\begin{align}
+ \{S_\lambda S\}&=2S\lambda+S',
+ &\{S_\lambda E\}&=3E\lambda+E',\nonumber\\
+ \{E_\lambda S\}&=3E\lambda+2E',
+ &\{E_\lambda E\}&=\frac23S^2\lambda+\frac23SS'.
+ \label{ivdr:radial-pva}
+\end{align}
+Its constant-jet Hamiltonian matrix is
+\begin{equation}
+ H_{\mathrm{rad}}(p,\lambda)=\lambda
+ \begin{pmatrix}2s_0&3e_0\\3e_0&\frac23s_0^2\end{pmatrix},
+ \qquad \det H_{\mathrm{rad}}(p,\lambda)
+                =\frac{\lambda^2}{3}(4s_0^3-27e_0^2).
+ \label{ivdr:rank-one}
+\end{equation}
+This makes the collision rank defect transparent, while the
+stabilizer proof above includes invariant jet generators beyond
+this subalgebra.
+
+In the primary source generators $T,B$, at arbitrary formal
+constant values $f,g$ the matrix is
+\begin{equation}
+ H_{\mathrm{DS}}(f,g;\lambda)=
+ \begin{pmatrix}
+ 2f\lambda-2\epsilon^2\lambda^3&3g\lambda\\
+ 3g\lambda&\frac23f^2\lambda
+      -\frac56\epsilon^2f\lambda^3+\frac16\epsilon^4\lambda^5
+ \end{pmatrix}.
+ \label{ivdr:source-matrix}
+\end{equation}
+Its complete determinant is
+\begin{equation}
+ \lambda^2\left[
+ \frac{4f^3-27g^2}{3}
+ -3f^2\epsilon^2\lambda^2
+ +2f\epsilon^4\lambda^4
+ -\frac13\epsilon^6\lambda^6\right].
+ \label{ivdr:determinant}
+\end{equation}
+If the leading symbols are the natural ones, $F=S+O(\epsilon)$
+and $G=E+O(\epsilon)$, the obstruction appears at order two
+already at a generic collision: the coefficient of
+$\epsilon^2\lambda^4$ in \eqref{ivdr:determinant} is
+$-3s_0^2\ne0$.  Thus no alternative choice of regular
+order-two corrections can remove the problem.
+
+This locus is physically realized.  Take the actual three-pole
+constraint family with all $\gamma_a=1$, common connection zero,
+and
+\begin{equation}
+ p_+=\sqrt\tau\operatorname{diag}(a,a,-2a),\qquad a\ne0.
+\end{equation}
+The interpolation of the pole currents gives $C_\infty=0$ and
+all constant-jet conditions.  Here $s_0=3a^2$, $e_0=-2a^3$,
+and the target matrix is
+$6a^2\lambda(1,-a)^{\mathsf t}(1,-a)$, visibly of rank one.
+The other zero residue can be chosen independently.  The same
+componentwise interpolation realizes every type-$A$ constant
+collision.  The theorem concerns the full Weyl-invariant radial
+jet algebra at one zero; additional nonradial physical fields
+are not included in its target.  It is therefore a sharp
+regularity boundary for the proved radial correspondence, not
+a no-go theorem for every enlarged or derived four-dimensional
+construction.
+
+\section{Why fixed dispersion requires a different construction}
+\label{ivco:section}
+
+\subsection{The necessity of unbounded jet order}
+
+\begin{proposition}[Unbounded jet order is necessary already in rank one]
+\label{ivfw:unbounded-jets}
+Let $\{t_\lambda t\}=(\partial+2\lambda)t$.  There is no
+formal series $F\in\mathbb C(t,t',\ldots,t^{(M)})[[\epsilon]]$
+for any fixed finite $M$ satisfying
+\begin{equation}
+ \{F_\lambda F\}=(\partial+2\lambda)F
+                          +c\epsilon^2\lambda^3,
+ \qquad c\in\mathbb C^\times.
+ \label{ivfw:bounded-jet-impossible}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Take $M$ minimal.  For $M\geq2$, the coefficient of
+$\lambda^{2M+1}$ is
+$(-1)^M2t(\partial F/\partial t^{(M)})^2$, and cannot vanish
+in the formal-series domain unless the highest-jet derivative is
+zero.  Thus $M\leq1$.  For $M=1$ the coefficient of $\lambda^3$
+requires $-2t(\partial F/\partial t')^2=c\epsilon^2$.
+The leading nonzero $\epsilon$ coefficient of
+$\partial F/\partial t'$ would give a rational square root of
+$-c/(2t)$ in $\mathbb C(t,t')$, which does not exist, as its
+$t$-adic valuation is odd.  Finally $M=0$ produces no cubic
+$\lambda$ term.
+\end{proof}
+In particular the formal isomorphism is not a disguised finite-jet
+formula that can simply be specialized at a numerical value of
+$\epsilon$.  This proposition concerns the rank-one invariant
+field; no analogous conclusion for an enlarged physical field
+algebra is being inferred here.
+
+% Optional supporting lemmas. These do not assert a no-go for all affine-Gaudin maps.
+
+\subsection{A finite-jet Riccati obstruction at fixed dispersion}
+
+The formal refactorization used above should not be interpreted as
+a finite-jet rational B\"acklund transformation at numerical dispersion.
+The following elementary statement makes the domain issue exact.
+
+\begin{proposition}[No finite-jet rational refactorization at fixed dispersion]
+\label{ivco:riccati}
+Let $K=\mathbb C[q_i^{(n)}:n\geq0]_{\mathrm{frac}}$ be a
+differential rational field in independent Cartan coordinates,
+subject only to $\sum_iq_i^{(n)}=0$.  Fix
+$\epsilon_0\in\mathbb C^\times$ and let $d=q_i-q_{i+1}$.
+The only $f\in K$ satisfying
+\begin{equation}
+ \epsilon_0\partial f=f^2-df
+ \label{ivco:riccati-fixed}
+\end{equation}
+is $f=0$.
+\end{proposition}
+\begin{proof}
+Every differential rational function depends on finitely many
+jets.  If $M\geq1$ is its highest jet order, the right side has
+order at most $M$, whereas the coefficient of each independent
+$(M+1)$st jet on the left is
+$\epsilon_0\partial f/\partial q_a^{(M)}$.  Thus all these
+derivatives vanish.  Descending inductively leaves a rational
+function of the undifferentiated independent Cartan fields.
+The coefficients of their first jets then force it to be a
+constant.  Since $d$ is nonconstant, the remaining equation
+$f(f-d)=0$ forces $f=0$.
+\end{proof}
+
+For comparison, where $f\ne0$ the substitution $v=f^{-1}$ gives
+\begin{equation}
+ \epsilon_0v'=dv-1,\qquad
+ v(x)=\exp D(x)\left(C-\epsilon_0^{-1}
+                         \int^x\exp[-D(y)]\,dy\right),
+ \quad D'=d/\epsilon_0.
+ \label{ivco:riccati-nonlocal}
+\end{equation}
+This expression uses nonlocal data and an integration constant.
+Periodic conditions can select the constant away from resonances,
+but can also introduce poles if $v$ vanishes.  The formal solution
+with $f_0=d$ avoids this choice order by order in $\epsilon$;
+Proposition~\ref{ivco:riccati} explains why its infinitely many
+derivative orders cannot simply be replaced by a rational local
+solution at fixed nonzero dispersion.  The assertion concerns
+this Riccati construction, not every conceivable nonlocal oper map.
+
+
+\section{Conclusions}
+\label{p3:conclusions}
+
+The regular-zero eigenvalues provide a physical Cartan realization of
+the principal classical DS algebra, but they do not by themselves
+solve the descent problem.  Their ordinary Weyl action changes an
+ordered Miura field.  The formal Poisson refactorization constructed
+here preserves that field instead.  Conjugating the two actions gives
+the comparison \eqref{p3:intro-chain}, with an independently defined
+ordinary radial source and an injective image in actual doubled
+classical cohomology.
+
+The required changes of category can be stated exactly.  On the
+ordered cover, the Miura map is a finite-jet PVA embedding.  On the
+undecorated quotient, rank-one KdV Hamiltonians descend as finite-jet
+rational local functionals, even though a critical Virasoro field
+cannot descend in that rational class.  In higher rank, the full
+classical DS field algebra descends after discriminant localization
+and coefficientwise completion in an auxiliary dispersion parameter.
+At a constant eigenvalue collision, the symbol-rank obstruction
+forbids every regular radial map from the unlocalized dispersion
+algebra.  None of these statements requires replacing the original
+residual constraint by a vanishing total left current.
+
+The explicit $SL_3$ formulas explain why the distinction matters.
+Averaging the ordinary Boussinesq Hamiltonians destroys their
+commutativity.  Keeping the cubic seed equal to $\int E$ leaves
+only the hydrodynamic polynomial centralizer
+\eqref{p3:intro-entropy}.  The formal Poisson descent changes the
+cubic by a genuine rational derivative term and preserves the full
+PVA bracket.  The independently verified order-two flux and the
+constant-collision determinant test different aspects of the result:
+the first tests an actual commuting pair, whereas the second rules
+out all regular extensions of the specified radial field map.
+
+The Hamiltonians are conserved by the complete doubled boundary
+Hamiltonian.  This follows from their strong commutation with the
+right currents and the total left current, together with the
+translation action of a quadratic charge at the same zero.
+Consequently the proper-subgroup complementary terms do not
+invalidate the construction.  The resulting hierarchy is a
+classical radial sector; it is not claimed to exhaust all physical
+local charges or to be jointly in involution with every previously
+constructed invariant-tensor hierarchy.
+
+Two remaining problems have concrete formulations.  First, at a
+fixed nonzero dispersion, the nontrivial Riccati branch requires
+integration data.  A global version must therefore specify its
+periodic monodromy, possible poles and the associated Poisson
+structure.  A formal series cannot settle these questions by
+substitution of a numerical parameter.  Second, a quantum comparison
+must construct a genuine renormalized map from the ordinary
+bulk--defect observables and identify its parameter direction.
+The classical radial map does not determine the current level shift,
+the quantum BRST differential or the multiplication of such
+observables.  The spectral-jet dressing calculation in
+Appendix~\ref{p3:spectral-ward} illustrates one local matching
+condition that remains invisible to an abstract current-algebra
+identification.
+
+The broad doubly-affine Harish--Chandra proposal therefore remains
+open at the level of the original quantum theories.  What is
+established here is a complete classical comparison in an explicit
+formal radial category, accompanied by field, functional and
+collision obstructions that identify where that comparison ceases
+to apply.
+
+\appendix
+
+\section{Spectral jets, mixed fields and scalar opers}
+\label{sp:spectral-jets}
+
+\subsection{A connection determined by the twist form}
+Set $t(z)=\varphi(z)/(2\pi)$ and $\kappa_q=k_q/(2\pi)$, so that
+$\Gamma(z)=t(z)\mathcal L(z)$. A prime on a spectral function denotes
+$\partial_z$; primes on local fields and gauge parameters denote
+$\partial_x$. Stedman's residual constraint\cite{Stedman,ClassicalCharges} gives
+\begin{equation}
+ \delta_\mu\Gamma(z)=[\Gamma(z),\mu]+t(z)\mu',
+ \qquad \mu(x)\in\mathfrak h.
+ \label{sp:eq:jet-gauge}
+\end{equation}
+At a simple zero $\zeta$, $\Gamma(\zeta)$ therefore transforms
+homogeneously. Substituting this field into a Drinfeld--Sokolov
+connection would omit its essential inhomogeneous term. Differentiating
+\eqref{sp:eq:jet-gauge} supplies a connection
+$\Gamma'(\zeta)/t'(\zeta)$, but this expression depends on the spectral
+coordinate. The twist form removes that dependence.
+
+\begin{proposition}[Intrinsic zero connection]
+\label{sp:prop:intrinsic-connection}
+Let $\boldsymbol\Gamma=\Gamma(z)dz$ be holomorphic at a simple zero
+$\zeta$ of $t(z)dz$. Let $F_\zeta$ be the local primitive of $t(z)dz$
+vanishing at $\zeta$. Then
+\begin{equation}
+ \mathfrak a_\zeta^\omega
+ =\operatorname*{res}_\zeta\frac{\boldsymbol\Gamma}{2F_\zeta}
+ =\frac{\Gamma'(\zeta)}{t'(\zeta)}
+   -\frac{t''(\zeta)\Gamma(\zeta)}{3t'(\zeta)^2}
+ \label{sp:eq:intrinsic-zero-connection}
+\end{equation}
+is independent of the spectral coordinate and obeys
+$\delta_\mu\mathfrak a_\zeta^\omega
+ =[\mathfrak a_\zeta^\omega,\mu]+\mu'$.
+\end{proposition}
+
+\begin{proof}
+The residue expression is intrinsic. Write
+$t=t_1w+t_2w^2/2+\cdots$ and
+$\Gamma=\Gamma_0+\Gamma_1w+\cdots$. Since
+$2F_\zeta=t_1w^2+t_2w^3/3+\cdots$, its residue is the displayed
+formula. The gauge inhomogeneity has coefficient
+\begin{equation}
+ \operatorname*{res}_\zeta\frac{t(z)dz}{2F_\zeta}
+   =\tfrac12\operatorname*{res}_\zeta d\log F_\zeta=1.
+\end{equation}
+Here the residual gauge transformation is independent of $z$, as
+required by the actual reduced constraint.
+\end{proof}
+
+Equivalently, choose either coordinate $\xi$ with
+$t(z)dz=\xi d\xi$ and $\xi(\zeta)=0$. The connection
+$\mathfrak a_\zeta^\omega$ is the constant Laurent coefficient of
+$\mathcal L$ and is unchanged by $\xi\mapsto-\xi$. Its residue is
+$P_\zeta=\Gamma(\zeta)/\sqrt{t'(\zeta)}$, with the corresponding sign
+ambiguity. The quadratic density is single valued and has precisely the
+zero-Hamiltonian normalization,
+\begin{equation}
+ \tfrac12\langle P_\zeta,P_\zeta\rangle
+  =\frac{\pi}{\varphi'(\zeta)}
+          \langle\Gamma(\zeta),\Gamma(\zeta)\rangle.
+ \label{sp:eq:intrinsic-zero-density}
+\end{equation}
+Odd-degree invariants of $P_\zeta$ retain the sign decoration. This is
+already an extra datum for a coordinate-independent cubic oper map.
+
+The connection does not isolate a zero from the rest of the model.
+When all finite zeros are simple, writing $j_i=\Gamma(\zeta_i)/t'(\zeta_i)$ and
+$a=\Gamma_\infty/\sum_q\kappa_q$, one has
+\begin{equation}
+ \mathcal L(z)=a+\sum_i\frac{j_i}{z-\zeta_i},\qquad
+ \frac{\Gamma'(\zeta_i)}{t'(\zeta_i)}
+  =a+\sum_{j\ne i}\frac{j_j}{\zeta_i-\zeta_j}
+       +\frac{t''(\zeta_i)}{2t'(\zeta_i)}j_i.
+ \label{sp:eq:jet-mixed-residues}
+\end{equation}
+Thus spectral differentiation introduces both the common connection and
+other zero residues. Gauge covariance alone does not make this a
+Poisson Miura transformation.
+
+This distinction can be tested before choosing an oper flag. Write
+$G_m=\partial_z^m\Gamma(\zeta)$ and $t_m=\partial_z^mt(\zeta)$.
+In an orthonormal basis with structure constants $f^{ab}{}_c$, the
+current PVA gives
+\begin{equation}
+ \{G_m^a{}_{\lambda}G_n^b\}
+  =-\frac{m!n!}{(m+n+1)!}
+       \bigl(f^{ab}{}_cG_{m+n+1}^c
+                   +t_{m+n+1}\delta^{ab}\lambda\bigr).
+ \label{sp:eq:general-zero-jet-pva}
+\end{equation}
+Thus the bracket of $\mathfrak a_\zeta^\omega$ with itself involves
+$G_2$ and $G_3$, not just the connection. Explicit intrinsic-connection
+brackets are recorded in Appendix~\ref{sp:appendix}. They provide an
+additional test of any proposed spectral Miura construction.
+
+
+\subsection{An admissible low-rank model}
+Take $G=H=SL_2(\mathbb C)$ and
+\begin{equation}
+ \omega=\left(\frac3{z+1}+\frac2z+\frac3{z-1}\right)dz
+       =\frac{2(4z^2-1)}{z(z^2-1)}dz.
+ \label{sp:eq:twozero-twist}
+\end{equation}
+Its four simple poles are $-1,0,1,\infty$, with residues $3,2,3,-8$;
+its separated simple zeros are $\zeta_\pm=\pm1/2$.
+The pole boundary conditions identify $A_{t,x}=B_{t,x}$, while the
+infinity condition remains the first-class constraint
+$C_\infty=\Gamma_\infty-\Delta_\infty$. At the zeros choose the allowed original boundary signs
+$\alpha_+=\beta_+=+1$ and $\alpha_-=\beta_-=-1$. The local PVA calculation is independent of these signs.
+All defect fields are smooth and periodic. No extra constraint
+$\Gamma_\infty=0$ or simultaneous global holomorphic gauge is imposed.
+
+Let $c=1/(2\pi)$, $\tau=3/(64c)$, $\rho=1/(8c)=8\tau/3$, and put
+$p=j_+$, $q=j_-$, $a=\Gamma_\infty/(8c)$. In the physical orthonormal
+basis $T_a=-i\sigma_a/2$, with
+$\langle X,Y\rangle=-2\operatorname{Tr}(XY)$, the structure constants are
+$\epsilon_{abc}$. The site-current interpolation is invertible:
+\begin{equation}
+ \begin{pmatrix}\Gamma_{-1}\\\Gamma_0\\\Gamma_1\end{pmatrix}
+ =c\begin{pmatrix}3&-2&-6\\2&-4&4\\3&6&2\end{pmatrix}
+  \begin{pmatrix}a\\p\\q\end{pmatrix},\qquad\det=-256c^3.
+ \label{sp:eq:twozero-interpolation}
+\end{equation}
+Writing $A_+=a+q+p/3$ and $A_-=a-p-q/3$, its current PVA is
+\begin{align}
+ \{p^a{}_{\lambda}p^b\}&=\tau(\epsilon_{abc}A_+^c+\delta^{ab}\lambda),&
+ \{q^a{}_{\lambda}q^b\}&=\tau(\epsilon_{abc}A_-^c+\delta^{ab}\lambda),\nonumber\\
+ \{p^a{}_{\lambda}q^b\}&=\tau\epsilon_{abc}(p-q)^c,&
+ \{a^a{}_{\lambda}a^b\}&=\rho(\epsilon_{abc}a^c+\delta^{ab}\lambda),\label{sp:eq:twozero-current-pva}\\
+ \{a^a{}_{\lambda}p^b\}&=\rho\epsilon_{abc}p^c,&
+ \{a^a{}_{\lambda}q^b\}&=\rho\epsilon_{abc}q^c.\nonumber
+\end{align}
+These expressions follow by linear substitution into the site current
+brackets, not by positing an affine bracket for each zero residue. The
+intrinsic connections \eqref{sp:eq:intrinsic-zero-connection} are
+\begin{equation}
+ \mathfrak a_+^\omega=a+q+p/9,\qquad
+ \mathfrak a_-^\omega=a-p-q/9.
+\end{equation}
+In particular, writing $b=\mathfrak a_+^\omega$, direct substitution gives
+\begin{equation}
+ \{b^a{}_{\lambda}b^b\}
+ =\frac{298\tau}{81}
+       (\epsilon_{abc}b^c+\delta^{ab}\lambda)
+   +\tau\epsilon_{abc}\left(-\frac{430}{729}p
+                                      +\frac{10}{9}q\right)^c.
+ \label{sp:eq:intrinsic-connection-not-affine}
+\end{equation}
+The extra term is nonzero on the actual constraint surface, where $p$
+and $q$ can be independently prescribed. The intrinsic connection is
+therefore not an autonomous affine current with the normalization fixed
+by its connection transformation law.
+
+Let $D=\partial_x+[a,\cdot]$ and define
+\begin{equation}
+ u=\tfrac12\langle p,p\rangle,\quad
+ v=\tfrac12\langle q,q\rangle,\quad m=\langle p,q\rangle,\quad
+ K=\tfrac12(\langle q,Dp\rangle-\langle p,Dq\rangle).
+\end{equation}
+All are strongly $C_\infty$ invariant. Their exact brackets include
+\begin{align}
+ \{u_{\lambda}u\}&=\tau(\partial+2\lambda)u,&
+ \{v_{\lambda}v\}&=\tau(\partial+2\lambda)v,&
+ \{u_{\lambda}v\}&=0,\nonumber\\
+ \{u_{\lambda}m\}&=\tau(\lambda m+\tfrac12m'+K),&
+ \{v_{\lambda}m\}&=\tau(\lambda m+\tfrac12m'-K),\label{sp:eq:twozero-physical-brackets}\\
+ \{m_{\lambda}m\}&=\tau(\partial+2\lambda)(u+v).&&\nonumber
+\end{align}
+In particular, distinct zero Casimirs commute even at the density level.
+The first additional structure comes from the mixed invariant $m$, whose
+bracket produces a covariant spectral jet. For $T=(u+v)/\tau$,
+$m$ and $K$ are primary of weights two and three, and
+\begin{equation}
+ [\lambda^3]\{K_{\lambda}K\}=-\tfrac\tau2(u+v).
+\end{equation}
+The full bracket, given in the computational appendix, also contains
+$\langle Dp,Dp\rangle+\langle Dq,Dq\rangle$. The two Virasoro factors
+generated by $u$ and $v$ do form a closed sub-PVA; the mixed observables
+require additional generators.
+These are physical local observables; they need not belong to the chosen
+commuting Hamiltonian subalgebra.
+
+\subsection{A differential-algebra obstruction}
+
+\begin{theorem}[Two-zero differential dimension]
+\label{sp:thm:two-zero-dimension}
+The physical local algebra of \eqref{sp:eq:twozero-twist} contains six
+differentially algebraically independent regular observables. It is
+therefore not isomorphic as a differential algebra, hence not as a PVA,
+to two principal classical $\mathcal W(sl_2)$ factors or three independent
+critical affine $sl_2$ centers.
+\end{theorem}
+
+\begin{proof}
+Add the invariants
+$J_p=\langle[p,q],Dp\rangle$ and
+$J_q=\langle[p,q],Dq\rangle$. On the constrained family
+$\gamma_{-1}=\gamma_0=\gamma_1=1$, one has
+$\Delta_r=\Gamma_r$ and $C_\infty=0$ for arbitrary currents and their
+jets. By \eqref{sp:eq:twozero-interpolation}, we may prescribe
+\begin{equation}
+ p=(r,0,0),\quad q=(s,t,0),\quad a=(A,B,C),\qquad rt\ne0,
+\end{equation}
+with six arbitrary functions of $x$. Their invariants are
+\begin{align}
+ u&=r^2/2,&v&=(s^2+t^2)/2,&m&=rs,\nonumber\\
+ K&=(sr'-rs')/2+Crt,&J_p&=-Br^2t,&J_q&=rt(At-Bs).
+ \label{sp:eq:twozero-six-function-chart}
+\end{align}
+The first three recover $r,s,t$ up to algebraic square roots, and the
+last three recover $A,B,C$ using already known derivatives. The generated
+differential field thus has transcendence degree six. Nonzero functions
+on this constrained family cannot be zero in the reduced algebra.
+Each principal classical $\mathcal W(sl_2)$ factor, and each universal
+critical $sl_2$ center, has only one differential generator\cite{DBFH,FrenkelCritical}. Their stated
+products have degrees two and three, respectively, irrespective of the
+Poisson bracket placed on them.
+\end{proof}
+
+The map from two centerless Virasoro PVAs sending their generators to
+$u/\tau$ and $v/\tau$ is nevertheless an injective PVA homomorphism.
+The same arbitrary constrained fields establish injectivity; $m$ already
+shows that its image is proper. The theorem rules out these specific
+candidate right-hand sides, not every independently defined ordinary
+four-dimensional sector. In particular, it does not equate the
+current-only algebra with the full defect BRST algebra.
+
+There is a complementary obstruction at the trivial physical
+configuration. The regular-vacuum obstruction discussed in the companion paper
+\cite{CompanionObstructions} applies to this $H=G=SL_2$ model: a classical PVA homomorphism from a
+Virasoro algebra with nonzero scalar central coefficient cannot take
+values in the physical local algebra regular at that vacuum. This
+statement does not depend on the particular choice of $u$ and $v$.
+The localization in the following construction deliberately excludes the
+vacuum, and therefore lies outside that obstruction.
+
+\subsection{A localized Miura embedding on the zero-eigenvalue cover}
+\label{sp:localized-miura}
+There is a positive repair on an explicitly specified cover. Invert
+$u$ and $v$, and adjoin $R_+,R_-$ with
+\begin{equation}
+ R_+^2=2u=\langle p,p\rangle,\qquad
+ R_-^2=2v=\langle q,q\rangle.
+ \label{sp:eq:zero-square-root-cover}
+\end{equation}
+The PVA and differential structure extend uniquely to this finite
+\'{e}tale cover. The $R_\pm$ are gauge invariant and hence classical
+BRST closed. They are proportional to the two chosen $sl_2$ eigenvalues;
+they should not be confused with the matrix eigenvalue $r$ used below.
+
+\begin{theorem}[Localized critical Miura embedding]
+\label{sp:thm:localized-miura}
+On the cover \eqref{sp:eq:zero-square-root-cover},
+\begin{equation}
+ \{R_\pm{}_{\lambda}R_\pm\}=\tau\lambda,
+ \qquad \{R_+{}_{\lambda}R_-\}=0.
+ \label{sp:eq:radial-heisenberg}
+\end{equation}
+For a choice of the constant square root of $2\tau$, the physical fields
+\begin{equation}
+ L_+=\frac{R_+^2}{2\tau}
+            +\frac{R_+'}{\sqrt{2\tau}},\qquad
+ L_-=\frac{R_-^2}{2\tau}
+            +\frac{R_-'}{\sqrt{2\tau}}
+ \label{sp:eq:localized-critical-miura}
+\end{equation}
+satisfy
+\begin{equation}
+ \{L_\pm{}_{\lambda}L_\pm\}
+      =(\partial+2\lambda)L_\pm-\tfrac12\lambda^3,
+      \qquad \{L_+{}_{\lambda}L_-\}=0.
+ \label{sp:eq:localized-critical-miura-bracket}
+\end{equation}
+They define an injective PVA map from two principal classical $sl_2$
+DS algebras with this critical-center Poisson normalization into the
+localized decorated physical algebra. The map is not onto and does not
+descend under either deck involution $R_\pm\mapsto-R_\pm$.
+\end{theorem}
+
+\begin{proof}
+The chain rule applied to
+$\{u_{\lambda}u\}=\tau(2u\lambda+u')$ gives
+\begin{equation}
+ \{R_+{}_{\lambda}R_+\}
+ =\frac{\tau}{R_+}
+       \left(R_+^2(\lambda+\partial)\frac1{R_+}
+                     +R_+R_+'\frac1{R_+}\right)
+ =\tau\lambda.
+\end{equation}
+The other self bracket is identical, and the mixed bracket vanishes
+because $\{u_{\lambda}v\}=0$. For a Heisenberg field $R$ at coefficient
+$\tau$, the PVA product and derivative rules give
+\begin{equation}
+ \left\{\left(\frac{R^2}{2\tau}+\alpha R'\right)_{\lambda}
+              \left(\frac{R^2}{2\tau}+\alpha R'\right)\right\}
+ =(\partial+2\lambda)
+       \left(\frac{R^2}{2\tau}+\alpha R'\right)
+                    -\tau\alpha^2\lambda^3.
+\end{equation}
+This proves the brackets with $\alpha=(2\tau)^{-1/2}$. The constrained
+family $\gamma_i=1$ allows $p=(R_+,0,0)$ and $q=(0,R_-,0)$ with arbitrary
+nonzero functions $R_\pm(x)$. In every finite differential polynomial
+relation among $L_\pm$, their highest derivatives contain independent
+highest jets of $R_\pm$ with nonzero coefficient $\alpha$. Thus no such
+relation exists, proving injectivity. The cover does not change the
+physical differential transcendence degree, which is at least six,
+whereas the source has degree two. Finally the two choices of a given
+$R$ give fields differing by $2\alpha R'$, so the map is not invariant
+under its deck involution.
+\end{proof}
+
+The failure of descent is stronger than the sign change of this
+particular formula. Section~\ref{wd:section} proves that the two
+Miura differential fraction fields intersect only in constants.
+More generally, the full rational radial field invariant under the
+independent sign flips at all zeros contains no Virasoro field with
+a nonzero constant central term. Thus rational radial corrections
+cannot repair the descent. This does not exclude constructions using
+the additional mixed fields of the full physical algebra.
+
+This is the ordinary rank-one Miura mechanism applied to independently
+identified physical zero invariants, with a four-dimensional domain
+and localization fixed by the boundary theory. It
+does not produce a global Harish--Chandra isomorphism. It supplies an
+explicit Poisson embedding on a cover that excludes the vacuum, where
+the regular-algebra obstruction no longer applies. In particular, the
+central term is produced by the derivative improvement, not by treating
+the original centerless zero densities as already critical.
+
+The usual screening description is also explicit in this subalgebra.
+Set $\phi=R/\sqrt{2\tau}$, so that
+$\{\phi_{\lambda}\phi\}=\lambda/2$ and $L=\phi^2+\phi'$.
+In the free differential module generated by $E$ with
+$E'=-2\phi E$, define $S(\phi)=E$ and $[S,\partial]=0$.
+Then $S(L)=0$. The triangular polynomial change of variables
+$\mathbb C[\phi,\phi',\ldots]
+ =\mathbb C[\phi,L,L',\ldots]$ makes $S=E\partial/\partial\phi$,
+so its kernel is exactly $\mathbb C[L,L',\ldots]$, the standard
+rank-one Miura image\cite{FrenkelCritical}. For two zero factors the two
+screenings have the corresponding tensor-product kernel. This
+classifies the screening kernel only inside the polynomial Heisenberg
+subalgebra, not inside the full localized physical algebra.
+
+For periodic fields on a chosen periodic eigenvalue sheet, the first
+integral is the physical quadratic zero charge with the explicit sign
+fixed by our PVA convention:
+\begin{equation}
+ \int L\,dx=\frac1\tau\int u\,dx
+       =-\int\tfrac12\langle P_+,P_+\rangle\,dx.
+\end{equation}
+Here $\tau=-1/t'(\zeta_+)$, and the minus-zero statement is identical.
+The next KdV integral already differs from an undifferentiated Evans
+power. Modulo total derivatives,
+\begin{equation}
+ \int L^2\,dx
+   =\int\left(\frac{u^2}{\tau^2}
+                    +\frac{(u')^2}{4\tau u}\right)dx.
+ \label{sp:eq:localized-miura-higher-charge}
+\end{equation}
+Thus agreement of the quadratic charge does not identify the complete
+Hamiltonian hierarchies. A periodic eigenvalue sheet is additional
+global data; the local PVA embedding itself does not require a circle
+lift of the cover. It is needed for a globally periodic Miura field.
+The Hamiltonian classes have a stronger descent property:
+Section~\ref{kd:section} gives single-valued rational representatives
+for the entire KdV hierarchy, without choosing a periodic sheet,
+and proves their injective physical descent and conservation.
+
+\subsection{A decorated local oper construction}
+The connection does give a genuine scalar-oper map\cite{BD} on an explicitly
+specified open cover. Choose an eigenline of a regular semisimple $p$,
+and use a corresponding diagonalizing frame. In that frame write
+\begin{equation}
+ p=\operatorname{diag}(r,-r),\qquad
+ \mathcal L(z)=\begin{pmatrix}A(z)&B(z)\\C(z)&-A(z)\end{pmatrix}.
+\end{equation}
+The eigenvalue obeys $r^2=\operatorname{Tr}(p^2)/2=-u/2$ with the physical
+pairing used above. On the oper transversality locus $B(z)\ne0$, set
+\begin{equation}
+ V(z)=A(z)+\tfrac12\partial_x\log B(z),\qquad
+ U(z)=V(z)^2-V'(z)+B(z)C(z).
+ \label{sp:eq:decorated-spectral-oper}
+\end{equation}
+Eliminating the second component of
+$(\partial_x+\mathcal L)\psi=0$ and writing $\psi_1=\sqrt B\,f$ gives
+$(\partial_x^2-U(z))f=0$. Under the remaining diagonal frame change,
+$A\mapsto A+\eta'$, $B\mapsto e^{-2\eta}B$, and
+$C\mapsto e^{2\eta}C$. Both $V$ and $BC$ are invariant. Transporting the
+chosen eigenline under the original full gauge group proves that the
+coefficients of $U$ are classical BRST closed. This constructs a
+pullback of differential functions on a decorated scalar-oper family
+into localized physical $H^0$. Its gauge invariance does not by itself
+give the standard Drinfeld--Sokolov Poisson structure. The following
+calculation shows an explicit failure at a fixed spectral point. The
+map is distinct from the verified zero-invariant Miura embedding of
+Section~\ref{sp:localized-miura}.
+
+For the two-zero example, put $w=z-1/2$ and write
+\begin{equation}
+ A=a_0+r/w+q_0/(w+1),\quad
+ B=a_++q_+/(w+1),\quad C=a_-+q_-/(w+1).
+\end{equation}
+Then
+\begin{equation}
+ U(z)=\frac{r^2}{w^2}+
+ \frac{2rV_0-r'}w+O(1),\qquad
+ V_0=a_0+q_0+\tfrac12\partial_x\log(a_++q_+).
+\end{equation}
+Already the next coefficient after the quadratic invariant involves the
+other zero and a connection. In the canonical twist coordinate, the
+leading coefficient is $-1/2$ times the physical density
+\eqref{sp:eq:intrinsic-zero-density}.
+
+\begin{theorem}[Failure of the pointwise oper PVA]
+\label{sp:thm:oper-nonclosure}
+For the model \eqref{sp:eq:twozero-twist}, evaluate the decorated oper
+\eqref{sp:eq:decorated-spectral-oper} at $z_*=3/2$. The differential
+polynomial algebra generated by $U(z_*)$ is not closed under the physical
+PVA bracket. Consequently the assignment of a standard one-generator
+Virasoro/Drinfeld--Sokolov field to $U(z_*)$ is not a PVA map, for any
+choice of its scalar central coefficient.
+\end{theorem}
+
+\begin{proof}
+Consider the following constant constrained backgrounds on the chosen
+eigenline cover:
+\begin{equation}
+ p=\begin{pmatrix}r&0\\0&-r\end{pmatrix},\quad
+ q=\begin{pmatrix}d&b\\e&-d\end{pmatrix},\quad a=0,\quad
+ \gamma_i=1,\qquad rb\ne0.
+ \label{sp:eq:oper-background}
+\end{equation}
+The currents and group fields are constant only when evaluating the
+\emph{already computed ambient bracket}. Transverse variations of all
+three fields, including $a$ and the frame diagonalizing $p$, must be
+retained. Appendix~\ref{sp:oper-bracket-audit} gives their complete first
+variation and the PVA calculation. At $w=z-1/2=1$ the result is
+\begin{align}
+ U_*&=r^2+dr+\tfrac14(be+d^2),\nonumber\\
+ \{U_*{}_{\lambda}U_*\}\big|_{\mathrm{background}}
+ &=\tau\left[\frac{13}{48}(be+d^2)
+              -\frac{dr}{6}-\frac{17r^2}{12}\right]\lambda
+        -\frac{43\tau}{48}\lambda^3.
+ \label{sp:eq:oper-background-bracket}
+\end{align}
+The backgrounds $(r,d,b,e)=(1,-1/4,1,15/16)$ and
+$(1/2,0,1,3)$ both satisfy $U_*=1$ and all positive $x$ derivatives of
+$U_*$ vanish. Both residues are regular semisimple and $B(z_*)=1/2$,
+so both backgrounds belong to the allowed oper chart. Yet the
+coefficient of $\lambda$ is respectively $-53\tau/48$ and $11\tau/24$.
+It cannot be a differential polynomial in $U_*$ alone. A
+Virasoro PVA has a bracket determined entirely by its generator and
+derivatives, proving the final statement.
+\end{proof}
+
+The theorem concerns the specified pointwise one-generator Poisson
+structure. It does not rule out a Poisson structure on the joint
+spectral family involving several coefficients, spectral derivatives,
+or additional mixed observables. Together with
+\eqref{sp:eq:intrinsic-connection-not-affine}, it identifies exactly what
+is missing from the implication that a gauge-invariant scalar oper
+automatically defines a standard DS Poisson map.
+
+An everywhere-defined undecorated eigenflag cannot be omitted from this
+construction. Restrict any proposed regular finite-jet, gauge-natural
+rule to $a=0$, $q=p$ with constant regular semisimple $p$, and
+$\gamma_i=1$, with all derivative jets zero. There is then no second
+independent covariant field from which to construct a flag. Constant gauge
+transformations would give an equivariant map
+$sl_{2,\mathrm{rs}}\to\mathbb P^1$. Its torus stabilizer forces an
+eigenline, hence a section of the eigenvalue double cover
+$r^2=\operatorname{Tr}(p^2)/2$. The generic Casimir is not a square, so
+there is no rational section; Weyl monodromy exchanges the lines.
+Moreover, on commuting covariantly constant data the chosen line is
+parallel, so oper transversality fails. This excludes an everywhere
+regular extension of the eigenline construction. It does not exclude
+other cyclic flags on smaller open sets, additional oper boundary data,
+or a derived or nonlocal correspondence.
+
+\section{Spectral PVA and oper calculations}
+\label{sp:appendix}
+
+\subsection{Distribution convention and the full mixed bracket}
+The PVA convention used in Section~\ref{sp:spectral-jets} is
+\begin{equation}
+ \{\Gamma_q^a{}_{\lambda}\Gamma_r^b\}
+  =\delta_{qr}\left(\epsilon_{abc}\Gamma_q^c
+              +\frac{k_q}{2\pi}\delta^{ab}\lambda\right).
+\end{equation}
+It corresponds to the distribution bracket
+$\{\Gamma_{q1}(x),\Gamma_{q2}(y)\}
+ =[C,\Gamma_{q1}(x)]\delta(x-y)
+ -\frac{k_q}{2\pi}C\partial_x\delta(x-y)$, because the PVA convention
+uses derivatives in the second argument. In particular, the affine
+coefficient at a zero is $-t'(\zeta)$, not $+t'(\zeta)$.
+
+For the model \eqref{sp:eq:twozero-twist}, set $S=u+v$, $B=[p,q]$, and
+\begin{align}
+ F&=\langle Dp,Dp\rangle+\langle Dq,Dq\rangle,\nonumber\\
+ A_1&=\tau\left(2F-\tfrac54S''
+       -\tfrac23\langle B,Dp+Dq\rangle
+       -\tfrac83\langle B,B\rangle\right).
+\end{align}
+The complete self bracket of the spin-three mixed generator is
+\begin{equation}
+ \{K_{\lambda}K\}
+ =-\frac\tau2 S\lambda^3-\frac{3\tau}4S'\lambda^2
+   +A_1\lambda+\frac12A_1'+\frac\tau8S'''.
+ \label{sp:eq:KK-full}
+\end{equation}
+All quantities on the right are strongly gauge invariant. The
+$\lambda^2$ and scalar coefficients satisfy PVA skew symmetry:
+if $a_3=-\tau S/2$, then $a_2=3a_3'/2$ and
+$a_0=A_1'/2-a_3'''/4$.
+
+For a direct check of the order-one coefficient, choose a local gauge
+$a=0$ only after computing the bracket. It becomes
+\begin{align}
+ A_1/\tau={}&\tfrac34\bigl(\langle p',p'\rangle+
+                              \langle q',q'\rangle\bigr)
+  -\tfrac54\bigl(\langle p,p''\rangle+
+                              \langle q,q''\rangle\bigr)\nonumber\\
+ &-\tfrac23\langle[p,q],p'+q'\rangle
+  -\tfrac83\langle[p,q],[p,q]\rangle.
+\end{align}
+Replacing ordinary derivatives by $D$ and using
+$S''=\langle Dp,Dp\rangle+\langle p,D^2p\rangle
+     +\langle Dq,Dq\rangle+\langle q,D^2q\rangle$
+recovers the invariant expression. This gauge is a local check on an
+already invariant coefficient; it is not used as a global gauge fixing
+of the original four-dimensional theory.
+
+
+\subsection{The intrinsic residue formula}
+A direct coordinate calculation explains why the coefficient in
+\eqref{sp:eq:intrinsic-zero-connection} is $1/3$. Under $z=f(w)$, the
+zero jets of the one-forms transform as
+\begin{equation}
+ \Gamma_{0,w}=f'\Gamma_0,\quad
+ \Gamma_{1,w}=f''\Gamma_0+f'^2\Gamma_1,\quad
+ t_{1,w}=f'^2t_1,\quad
+ t_{2,w}=3f'f''t_1+f'^3t_2.
+\end{equation}
+Thus
+$\Gamma_{1,w}/t_{1,w}-t_{2,w}\Gamma_{0,w}/(3t_{1,w}^2)
+ =\Gamma_1/t_1-t_2\Gamma_0/(3t_1^2)$.
+The finite part in an arbitrary $z$ coordinate is instead
+$\Gamma_1/t_1-t_2\Gamma_0/(2t_1^2)$ and is not intrinsic.
+The program verifies both the residue formula and these transformation
+identities, including the model values $a+q+p/9$ and $a-p-q/9$.
+
+For completeness, \eqref{sp:eq:general-zero-jet-pva} follows by
+differentiating the divided-difference current bracket
+\begin{equation}
+ \{\Gamma^a(z){}_{\lambda}\Gamma^b(w)\}
+ =-f^{ab}{}_c\frac{\Gamma^c(z)-\Gamma^c(w)}{z-w}
+    -\delta^{ab}\frac{t(z)-t(w)}{z-w}\lambda.
+\end{equation}
+It gives, with $j=G_0/t_1$ and
+$b=\mathfrak a_\zeta^\omega=G_1/t_1-t_2G_0/(3t_1^2)$,
+\begin{align}
+ \{b^a{}_{\lambda}j^b\}
+ &=f^{ab}{}_c\left(-\frac{G_2}{2t_1^2}
+                   +\frac{t_2G_1}{3t_1^3}\right)^c
+       -\frac{t_2}{6t_1^2}\delta^{ab}\lambda,\nonumber\\
+ \{b^a{}_{\lambda}b^b\}
+ &=f^{ab}{}_c\left(-\frac{G_3}{6t_1^2}
+           +\frac{t_2G_2}{3t_1^3}
+           -\frac{t_2^2G_1}{9t_1^4}\right)^c
+   +\left(-\frac{t_3}{6t_1^2}
+               +\frac{2t_2^2}{9t_1^3}\right)\delta^{ab}\lambda.
+ \label{sp:eq:intrinsic-jet-pva}
+\end{align}
+For the explicit two-zero model and $b=\mathfrak a_+^\omega$, these read
+\begin{align}
+ \{b^a{}_{\lambda}p^b\}
+  &=\tau\epsilon_{abc}
+       \left(\frac a9+\frac{100p}{27}-\frac{8q}{9}\right)^c
+                       +\frac\tau9\delta^{ab}\lambda,\nonumber\\
+ \{b^a{}_{\lambda}q^b\}
+  &=\tau\epsilon_{abc}
+       \left(a-\frac{8p}{9}+\frac{20q}{9}\right)^c
+                       +\tau\delta^{ab}\lambda,\nonumber\\
+ \{b^a{}_{\lambda}b^b\}
+  &=\tau\epsilon_{abc}
+       \left(\frac{298a}{81}-\frac{44p}{243}
+                                +\frac{388q}{81}\right)^c
+                       +\frac{298\tau}{81}\delta^{ab}\lambda.
+\end{align}
+All 27 component identities are checked directly by the program.
+
+There is a general classification behind this failure. Suppose a scalar
+linear combination $A=\sum_q w_q\Gamma_q$ has the connection
+normalization $\sum_q\kappa_qw_q=1$. If it has an autonomous affine
+bracket
+$\{A^a{}_{\lambda}A^b\}
+ =k(f^{ab}{}_cA^c+\delta^{ab}\lambda)$, independence of the site currents
+forces $w_q^2=kw_q$ for every $q$. Thus there is a nonempty subset $S$
+with $\sum_{q\in S}\kappa_q\ne0$ such that
+\begin{equation}
+ A=\frac{\sum_{q\in S}\Gamma_q}{\sum_{q\in S}\kappa_q},
+       \qquad k=\frac1{\sum_{q\in S}\kappa_q}.
+\end{equation}
+These conditions are also sufficient. In the present model the site
+weights of $\mathfrak a_+^\omega$ are
+$(1/(36c),5/(24c),1/(6c))$, all nonzero and unequal. They cannot satisfy
+the criterion. The classification concerns scalar linear combinations
+with this connection law; it does not constrain nonlinear Miura maps.
+
+There is an analytic extension of the residue construction: if
+$t(z)dz$ has a zero of order $m$, then
+\begin{equation}
+ \mathfrak a_\zeta^{(m)}
+   =\operatorname*{res}_\zeta
+        \frac{\boldsymbol\Gamma}{(m+1)F_\zeta}
+\end{equation}
+is a connection, since
+$\operatorname{res}d\log F_\zeta=m+1$. It is the constant coefficient
+in the normal coordinate $t(z)dz=\xi^m d\xi$ and is invariant under
+$\xi\mapsto e^{2\pi i/(m+1)}\xi$. This is only a local analytic
+statement. The admissibility of higher-order zero boundary conditions
+in the original four-dimensional theory is a separate question.
+
+\subsection{Scalar elimination and the eigenflag obstruction}
+For a traceless matrix connection
+$\mathcal L=\left(\begin{smallmatrix}A&B\\C&-A\end{smallmatrix}\right)$,
+its horizontal-section equations imply
+\begin{equation}
+ \psi_1''-\frac{B'}B\psi_1'
+   -\left(A^2+BC-A'+A\frac{B'}B\right)\psi_1=0.
+\end{equation}
+Substitution of $\psi_1=\sqrt B f$ gives
+$\partial_x^2f-Uf=0$ with
+\begin{equation}
+ U=\left(A+\frac{B'}{2B}\right)^2
+     -\left(A+\frac{B'}{2B}\right)'+BC.
+\end{equation}
+The coefficient is rational in the connection entries and their jets;
+no square root of $B$ is needed to define $U$. A square root appears only
+when writing a local horizontal section as a scalar function rather
+than a half-density. The necessary localization $B^{-1}$ expresses oper
+transversality. The program checks the elimination identity exactly.
+
+The other square root, selecting an eigenvalue of the zero residue,
+is a genuine decoration. For
+$p=\left(\begin{smallmatrix}a&b\\c&-a\end{smallmatrix}\right)$, it obeys
+$r^2=a^2+bc$. The polynomial $a^2+bc$ is irreducible and has odd valuation
+along its divisor, so it is not a square in $\mathbb C(a,b,c)$. The
+regular-semisimple eigenline cover has no rational section. This proves
+the no-global-eigenflag statement without assuming a conformal grading.
+A derivative-based cyclic flag may exist on a smaller open set; the
+statement concerns an everywhere-regular finite-jet rule, whose
+restriction to $a=0$, $q=p$ constant regular semisimple,
+$\gamma_i=1$, and all vanishing derivative jets would give the forbidden
+section.
+
+\subsection{The ambient bracket of the decorated oper}
+\label{sp:oper-bracket-audit}
+Here we give the first-variation computation behind
+Theorem~\ref{sp:thm:oper-nonclosure}. This is the physical bracket of
+gauge-invariant pullbacks, not a bracket obtained by imposing the slice
+$a=0$ before reduction. At the constant background
+\eqref{sp:eq:oper-background}, write
+\begin{equation}
+ A=\frac r w+\frac d{w+1},\qquad
+ B=\frac b{w+1},\qquad C=\frac e{w+1},\qquad
+ A_{\mathrm{reg}}=\frac d{w+1}.
+\end{equation}
+Write $\delta p_{\pm}$ for its off-diagonal variations and
+$\delta r$ for the diagonal variation. The infinitesimal diagonalizing
+frame has
+\begin{equation}
+ s_{12}=-\frac{\delta p_+}{2r},\qquad
+ s_{21}=\frac{\delta p_-}{2r},\qquad s_{11}=s_{22}=0.
+\end{equation}
+Indeed, a finite local diagonalizing frame for
+$p=\left(\begin{smallmatrix}h&f\\g&-h\end{smallmatrix}\right)$ is
+\begin{equation}
+ S=\frac{1}{\sqrt{2r(r+h)}}
+       \begin{pmatrix}r+h&-f\\g&r+h\end{pmatrix},
+       \qquad r^2=h^2+fg,
+\end{equation}
+which has determinant one and reduces to the identity on the chosen
+diagonal background. Using $\delta\mathcal L^S
+=\delta\mathcal L+[\mathcal L,s]+s'$ gives
+\begin{align}
+ \delta A={}&\delta a_0+\frac{\delta r}{w}
+       +\frac{\delta q_0}{w+1}
+       +\frac{B\delta p_-+C\delta p_+}{2r},\nonumber\\
+ \delta B={}&\delta a_++\frac{\delta q_+}{w+1}
+       -\frac{A_{\mathrm{reg}}\delta p_+}{r}
+       -\frac{\delta p_+'}{2r},\nonumber\\
+ \delta C={}&\delta a_-+\frac{\delta q_-}{w+1}
+       -\frac{A_{\mathrm{reg}}\delta p_-}{r}
+       +\frac{\delta p_-'}{2r}.
+ \label{sp:eq:oper-frame-linearization}
+\end{align}
+In particular, none of the transverse $\delta a$ or $\delta p_\pm$
+variations has been discarded. Since the background is constant, the
+first variation of the scalar coefficient is
+\begin{equation}
+ \delta U=2A\delta A-\delta A'
+       +\frac AB\delta B'-\frac{\delta B''}{2B}
+       +C\delta B+B\delta C.
+ \label{sp:eq:oper-scalar-linearization}
+\end{equation}
+
+Let $y=(p^1,p^2,p^3,q^1,q^2,q^3,a^1,a^2,a^3)$ and
+$\ell_{i,m}=\partial(\delta U)/\partial(\delta y_i^{(m)})$.
+The matrix entries and orthonormal vector components are related by
+\begin{equation}
+ \delta p_0=-\tfrac i2\delta p^3,\qquad
+ \delta p_+=\tfrac12(-i\delta p^1-\delta p^2),\qquad
+ \delta p_-=\tfrac12(-i\delta p^1+\delta p^2),
+\end{equation}
+and likewise for $q,a$. If $H_{ij}(\lambda)=\{y_i{}_{\lambda}y_j\}$,
+the full PVA master formula at a constant background reduces to
+\begin{equation}
+ \{U_{\lambda}U\}\big|_0
+   =\sum_{i,j,m,n}\ell_{j,n}\lambda^n
+       H_{ij}(\lambda)\big|_0(-\lambda)^m\ell_{i,m}.
+ \label{sp:eq:oper-frechet-bracket}
+\end{equation}
+The apparent orders up to seven cancel to order three. With
+$Q=be+d^2$, the nonzero coefficients at arbitrary $w$ are
+\begin{align}
+ [\lambda^3]\{U_{\lambda}U\}\big|_0
+  &=-\frac{\tau(24w^4+48w^3+2w^2-22w-9)}{12w^2(w+1)^2},
+       \label{sp:eq:oper-lambda3}\\
+ [\lambda]\{U_{\lambda}U\}\big|_0
+  &=\frac{\tau}{3w^4(w+1)^4}
+       \bigl(QP_Q(w)+drP_{dr}(w)+r^2P_r(w)\bigr),
+       \label{sp:eq:oper-lambda1}
+\end{align}
+where
+\begin{align}
+ P_Q(w)&=8w^6+24w^5+6w^4-16w^3-9w^2,\nonumber\\
+ P_{dr}(w)&=16w^6+48w^5+20w^4-40w^3-40w^2-12w,\nonumber\\
+ P_r(w)&=8w^6+24w^5+6w^4-40w^3-45w^2-18w-3.
+\end{align}
+Specializing to $w=1$ gives \eqref{sp:eq:oper-background-bracket}.
+As an independent check on the field-dependent frame, all three
+$\{a^i{}_{\lambda}U\}|_0$ vanish as rational functions of the background
+parameters and $w$.
+
+The portable program \texttt{code/oper\_bracket\_audit.py} derives
+\eqref{sp:eq:oper-frechet-bracket} from the nine-field current matrix,
+verifies both displayed coefficient formulas, tests the diagonal gauge
+brackets, and checks the two backgrounds. It also exports the complete
+first-variation coefficient list. Run from the deliverable directory
+\begin{verbatim}
+python code/verify_spectral.py
+python code/oper_bracket_audit.py
+python code/verify_localized_miura.py
+\end{verbatim}
+with Python and SymPy installed. The third program verifies the radial
+Heisenberg brackets and both improved Virasoro brackets directly in the
+ambient physical PVA, including their vanishing mixed bracket and the
+screening and charge identities. All three scripts use exact symbolic
+arithmetic and write machine-readable JSON reports beside the code.
+
+
+\section{Cartan covers and the localized rank-two Miura map}
+\label{app:cartan-miura}
+
+The square-root construction in Section~\ref{sp:localized-miura} is
+the rank-one instance of a useful local abelianization. This appendix
+proves the physical input to that construction and gives an explicit
+$\mathfrak{sl}_3$ map, with its nonlinear bracket. The Miura and
+screening identities themselves are established mathematics
+\cite{FFOriginal,FrenkelCritical}; the additional step is to identify
+their Heisenberg variables in the actual constrained four-dimensional
+current algebra, on a precisely specified cover.
+
+\subsection{Ordered eigenvalues of a zero residue}
+
+Take $G=H=\mathrm{SL}_N$ and, in this appendix, use the basic form
+$\kappa(X,Y)=\operatorname{tr}(XY)$. The twist and boundary conditions
+may be those of the three-pole model, with the group replaced by
+$\mathrm{SL}_N$. More generally let $\zeta$ be a simple regular zero,
+and set
+\begin{equation}
+ p_\zeta=\frac{\Gamma(\zeta)}{t'(\zeta)},\qquad
+ A_\zeta=\frac{\partial_z\Gamma(\zeta)}{t'(\zeta)},\qquad
+ \tau_\zeta=-\frac1{t'(\zeta)},\qquad t=\frac{\varphi}{2\pi}.
+ \label{mi:zero-data}
+\end{equation}
+Here $t'$ is a spectral derivative. The self bracket is
+\begin{equation}
+ \{p_\zeta^a{}_{\lambda}p_\zeta^b\}
+  =\tau_\zeta\bigl(f^{ab}{}_c A_\zeta^c
+                         +\kappa^{ab}\lambda\bigr).
+ \label{mi:zero-self-bracket}
+\end{equation}
+The connection $A_\zeta$ is not discarded. It is precisely its Lie
+term that the following invariant calculation eliminates.
+
+Localize where $p_\zeta$ is regular semisimple and take its ordered
+eigenvalue cover. Algebraically this is the pullback of
+$\mathfrak h_{\rm reg}\to\mathfrak h_{\rm reg}/W$ along the adjoint
+quotient. It is finite \'etale after the discriminant is inverted.
+Write the eigenvalues as $r_1,\ldots,r_N$, with $\sum_i r_i=0$.
+
+\begin{proposition}[Physical Cartan Heisenberg fields]
+\label{mi:cartan-heisenberg}
+On this cover, the ordered eigenvalues satisfy
+\begin{equation}
+ \{r_i{}_{\lambda}r_j\}
+ =\tau_\zeta\left(\delta_{ij}-\frac1N\right)\lambda.
+ \label{mi:eigenvalue-pva}
+\end{equation}
+Fields belonging to distinct simple zeros have zero mixed brackets.
+The fields and all their spatial derivatives are strongly invariant
+under the original residual local gauge group. The differential and
+classical BRST structures extend uniquely to the cover.
+\end{proposition}
+
+\begin{proof}
+Let
+\begin{equation}
+ P_i=\prod_{j\ne i}\frac{p_\zeta-r_j\mathbf1}{r_i-r_j},
+ \qquad E_i=P_i-\frac1N\mathbf1.
+\end{equation}
+The trace-form gradient of $r_i$ on traceless matrices is $E_i$.
+The $E_i$ commute and
+$\operatorname{tr}(E_iE_j)=\delta_{ij}-1/N$.
+Differentiating the projector identities gives
+$\operatorname{tr}(P_j\partial_xP_i)=0$: the derivative of a
+spectral projector has zero diagonal in the simultaneous eigenbasis.
+The PVA chain rule applied to \eqref{mi:zero-self-bracket} is therefore
+\begin{equation}
+ \{r_i{}_{\lambda}r_j\}
+ =\tau_\zeta\left(
+  \operatorname{tr}(A_\zeta[E_i,E_j])
+ +\operatorname{tr}(E_jE_i)\lambda
+ +\operatorname{tr}(E_j\partial_xE_i)\right),
+\end{equation}
+which is \eqref{mi:eigenvalue-pva}. This argument retains all
+transverse variations; it does not replace the full bracket by a
+bracket guessed on diagonal matrices.
+
+For different zeros $\zeta,\eta$, the central part of the current
+bracket is proportional to
+$(t(\zeta)-t(\eta))/(\eta-\zeta)=0$. The Lie part is a linear
+combination of $p_\zeta,p_\eta$. Pairing it with
+$[E_i(p_\zeta),E_j(p_\eta)]$ gives zero, because each gradient
+commutes with its own residue. The two residues themselves need
+not commute.
+
+At a zero, the gauge transformation is homogeneous conjugation.
+Thus the characteristic coefficients are invariant. Their ordered
+roots, spatial derivation, and BRST differential have unique lifts
+through the \'etale extension; in particular the lifted BRST
+differential kills the roots. For the current realization with
+$n$ simple finite poles and $n-1$ distinct zeros, the Cauchy
+evaluation matrix has full row rank. On the constraint-satisfying
+family $\gamma_i=1$, the zero currents, and hence their Cartan jets,
+can therefore be prescribed independently. This also proves that
+the resulting Heisenberg differential algebra embeds, rather than
+merely satisfying its brackets after imposing extra relations.
+\end{proof}
+
+Choose a constant square root of $\tau_\zeta$ and put
+$q_i=r_i/\sqrt{\tau_\zeta}$.  This agrees with the normalization
+of Proposition~\ref{p3:physical-radial} upon choosing
+$\sqrt{c_\zeta}=t'(\zeta)\sqrt{\tau_\zeta}$; the two
+formulas differ at most by a common constant sign. The bracket becomes
+$\{q_i{}_{\lambda}q_j\}=(\delta_{ij}-1/N)\lambda$.
+For the physical $\mathfrak{sl}_2$ form $-2\operatorname{tr}$ used
+in the main model, the corresponding normalization is instead
+$q_i=r_i/\sqrt{-\tau_\zeta/2}$. This gives exactly
+$L=R^2/(2\tau)+R'/\sqrt{2\tau}$ in
+\eqref{sp:eq:localized-critical-miura}; it is a change of invariant
+form, not a change of the critical Poisson coefficient.
+
+\subsection{The complete cubic map for \texorpdfstring{$\mathfrak{sl}_3$}{sl3}}
+
+At either zero of the same admissible three-pole twist, take $N=3$
+and $q_1+q_2+q_3=0$. Form the ordinary ordered Miura operator
+\begin{equation}
+ (\partial_x+q_1)(\partial_x+q_2)(\partial_x+q_3)
+     =\partial_x^3+U_2\partial_x+U_3.
+ \label{mi:sl3-operator}
+\end{equation}
+Its coefficients and a primary cubic combination are
+\begin{align}
+ T&=\tfrac12(q_1^2+q_2^2+q_3^2)+q_1'-q_3',
+       &U_2&=-T,\nonumber\\
+ U_3&=q_3''+(q_1+q_2)q_3'+(q_2'+q_1q_2)q_3,
+       &B&=U_3+\tfrac12T',\nonumber\\
+ W&=\sqrt{-\tfrac25}\,B.
+ \label{mi:sl3-fields}
+\end{align}
+In independent coordinates the cubic is
+\begin{equation}
+ B=-q_1^2q_2-q_1q_2^2-\tfrac32q_1q_2'
+       -\tfrac12q_1'q_2-q_2q_2'-\tfrac12q_2''.
+\end{equation}
+Direct application of the Heisenberg PVA master formula gives
+\begin{align}
+ \{T_\lambda T\}&=(\partial+2\lambda)T-2\lambda^3,
+       \qquad \{T_\lambda W\}=(\partial+3\lambda)W,\nonumber\\
+ \{W_\lambda W\}
+ &=-\frac{\lambda^5}{15}+\frac T3\lambda^3
+    +\frac{T'}2\lambda^2
+    +\left(\frac3{10}T''-\frac4{15}T^2\right)\lambda\nonumber\\
+ &\hspace{1em}+\frac1{15}T'''-\frac2{15}(T^2)'.
+ \label{mi:sl3-brackets}
+\end{align}
+These are the principal classical $W_3$ brackets in this normalization. The cubic leading symbol
+is $\sqrt{-2/5}\,q_1q_2q_3$; since
+$\operatorname{tr}(q^3)=3q_1q_2q_3$, the basic cubic invariant therefore has the conventional principal $W_3$ normalization.
+
+Consequently, for each zero there is a unital injective PVA map
+from the critical $\mathfrak{sl}_3$ center to the decorated physical
+algebra, sending its normalized quadratic and cubic generators to
+$T,W$. Different zeros give commuting copies. Injectivity follows
+from the ordinary Miura theorem, or directly by filtering by
+polynomial degree in the $q$-jets. The leading symbols of $T,B$
+are the two independent Chevalley invariants; their Jacobian is
+\begin{equation}
+ -(q_1-q_2)(q_1+2q_2)(2q_1+q_2),
+\end{equation}
+and the jet Jacobian is triangular. Thus no differential polynomial
+relation among the images can occur. The kernel is zero. This does
+not identify the entire physical algebra with the image.
+
+\subsection{Screenings, deck transformations and the integral hierarchy}
+
+For the two simple roots $\alpha_1=(1,-1,0)$ and
+$\alpha_2=(0,1,-1)$, introduce a formal screening module generated
+by $E_a$ with
+\begin{equation}
+ \partial_xE_a=-(\alpha_a,q)E_a,\qquad
+ \mathsf S_a(q_i)=(\alpha_a)_i E_a,
+ \qquad [\mathsf S_a,\partial_x]=0.
+\end{equation}
+The fields $T$ and $B$ are killed by both screenings, as the
+accompanying program verifies coefficient by coefficient. The
+standard kernel-intersection theorem identifies the polynomial
+Miura image inside the polynomial Cartan Heisenberg algebra
+\cite{FrenkelCritical}. This statement classifies that subalgebra,
+not the kernel of unspecified operators on every localized physical
+observable. Realizing $E_a$ as an actual exponential requires
+potentials $\partial_x^{-1}q$ and monodromy choices; these physical
+screening charges have not been constructed by merely adjoining
+the eigenvalues.
+
+\paragraph{An independent ordinary source.}
+The construction is already available in the ordinary current
+commutant \eqref{p3:ordinary-commutant}, before any doubled
+variables are introduced. Let $\mathcal H^{\rm ord}_{\omega,\mathrm{cam}}$
+be the polynomial differential subalgebra generated by the normalized
+ordered eigenvalues at the zeros, inside its discriminant cover.
+Define
+\begin{equation}
+ \mathcal W^{\rm ord}_{\omega,\mathrm{cam}}
+  =\bigcap_{\zeta,a}\ker\mathsf S_{\zeta,a}
+       \ \subset\ \mathcal H^{\rm ord}_{\omega,\mathrm{cam}}.
+ \label{mi:independent-ordinary-sector}
+\end{equation}
+Each screening acts on its own zero factor. This definition uses
+ordinary currents and their brackets, not the doubled physical
+algebra. The canonical current-sector injection extends through
+the same \'etale cover and gives the concrete composite
+\begin{equation}
+ \bigotimes_{\zeta}\mathfrak z_{\mathfrak{sl}_N}^{\rm crit,PVA}
+   \ \xrightarrow[\text{Miura}]{\ \sim\ }\
+ \mathcal W^{\rm ord}_{\omega,\mathrm{cam}}
+   \ \xhookrightarrow{\ \iota_\omega\ }\
+ \mathcal A^{\rm cl,cam}_{D,\omega},
+ \qquad N=2,3.
+ \label{mi:ordinary-to-physical-map}
+\end{equation}
+The formulas for its generators are
+\eqref{sp:eq:localized-critical-miura} and \eqref{mi:sl3-fields}.
+It preserves products, spatial derivatives and every PVA bracket;
+it has zero kernel and strongly invariant physical representatives.
+For the rank-one two-zero model its image is proper by the six-field
+differential-independence test. This is an independently defined
+ordinary \emph{center-type Poisson sector}, with explicit physical
+pullback. It is not the quantum center of the ordinary
+four-dimensional theory, and the ordinary current realization is
+not asserted to exhaust that theory's observables.
+
+The ordered Miura fields change under deck transformations. For
+example $q_1\leftrightarrow q_2$ changes $T$ by $q_2'-q_1'$.
+Only its invariant leading symbol descends without this correction.
+Moreover $\omega=k\,dz/z$ has no regular zeros. Sending the
+nonconformal twist to that limit destroys the hypotheses of the
+construction; no conformal interpolation is inferred. Finally the
+critical level here normalizes the source PVA. It does not assert
+that the physical affine pole levels have become critical.
+
+The relation to the prior local-charge hierarchy is equally precise.
+In rank one, on a periodic eigenvalue sheet,
+\begin{equation}
+ \int L\,dx=\frac1\tau\int u\,dx,\qquad
+ \int L^2\,dx=\int\left(
+       \frac{u^2}{\tau^2}+\frac{(u')^2}{4\tau u}\right)dx.
+ \label{mi:charge-comparison}
+\end{equation}
+Thus the quadratic integral is preserved up to the fixed physical
+normalization, whereas the higher KdV density includes a derivative
+correction absent from the derivative-free rank-one DS--Evans
+power. They need not belong to a common commuting hierarchy.
+For $\{R_\lambda R\}=\tau\lambda$, the functional convention
+induced by \eqref{app:master} gives the explicit witness
+\begin{equation}
+ \left\{\int R^4dx,\int L^2dx\right\}
+            =12\int R(R')^3dx.
+ \label{mi:hierarchy-obstruction}
+\end{equation}
+Taking $R=A+\sin x+b\sin2x$ on a circle of length $2\pi$, with
+$A>1+|b|$, makes the right side $36\pi A b$, nonzero for $b\ne0$.
+The cover is nonsingular throughout this example. This calculation
+prevents the localized PVA embedding from being mistaken for an
+identification of all the previously constructed commuting charges.
+
+\subsection{A concrete degeneration to the conformal twist}
+
+The absence of a claimed conformal extension can be tested explicitly.
+Let $\eta$ be a twist parameter, unrelated to the quantum critical
+parameter $\epsilon$, and consider
+\begin{equation}
+ \omega_\eta=\left(\frac{3\eta}{z+1}+\frac2z
+                           +\frac{3\eta}{z-1}\right)dz.
+ \label{mi:conformal-degeneration}
+\end{equation}
+For small $\eta\ne0$, it has the same admissible pole geometry,
+with separated zeros
+\begin{equation}
+ \zeta_\pm=\pm(1+3\eta)^{-1/2},\qquad
+ \varphi_\eta'(\zeta_\pm)
+             =-\frac{4(1+3\eta)^2}{3\eta},\qquad
+ \tau_\eta=\frac{3\pi\eta}{2(1+3\eta)^2}.
+\end{equation}
+At $\eta=0$ the two zero-pole pairs cancel and
+$\omega_0=2\,dz/z$. Keep the current at $z=1$ equal to a fixed
+regular semisimple element $X$ with $\kappa(X,X)\ne0$, all other currents zero,
+all group fields equal to one, and all spatial derivatives zero.
+This satisfies the actual residual constraint for every
+$\eta\ne0$. For the positive zero, the Miura improvement vanishes
+and
+\begin{equation}
+ L_+=-\frac{\pi\kappa(\Gamma(\zeta_+),\Gamma(\zeta_+))}
+                         {\varphi_\eta'(\zeta_+)}
+      =\frac{\pi\kappa(X,X)}{3\eta}+O(1).
+ \label{mi:no-flat-conformal-extension}
+\end{equation}
+Thus this explicitly defined localized Miura map does not extend
+regularly across the zero-pole collision at fixed physical current
+coordinates. Removing the zero-residue defects or scaling their
+currents changes the phase-space family and needs its own reduction
+argument. Equation~\eqref{mi:no-flat-conformal-extension} is a
+failure of this proposed extension, not a proof that every suitably
+rescaled conformal correspondence is impossible. In particular it
+does not replace the distinct, well-defined critical-level
+degeneration of the separate critical-level degeneration of the companion paper~\cite{CompanionObstructions}.
+
+\section{A spectral-jet dressing test}
+\label{p3:spectral-ward}
+
+The distinction between spatial and spectral jets also appears in the
+matching of quantum local charges.  We record a finite-order diagnostic
+from the local quantum descent analysis \cite{QuantumDescentNotes};
+its Gaussian and current-algebra context is developed in the companion
+paper \cite{CompanionGluing}.  This calculation is not a quantum
+anomaly theorem.  It tests the additional prescription of inserting a
+local saddle coefficient directly into an undressed four-dimensional
+field.
+
+Use the basic orthonormal convention and write the raw field as
+$j(z)=2\varphi(z)A_{x,b}(z)$.  Its classical gauge variation is
+\begin{equation}
+ \delta j=[j,c]+2\varphi\partial_xc.
+ \label{p3:raw-ward}
+\end{equation}
+At a zero $\zeta$, set $s=z-\zeta$, $a=\varphi'(\zeta)$,
+$b=\varphi''(\zeta)$ and
+$X=j|_\zeta$, $Y=\partial_zj|_\zeta$,
+$Z=\partial_z^2j|_\zeta$.  A proper gauge ghost supported near
+that zero has $c=sc_1+s^2c_2+\cdots$ and vanishes near every pole.
+Equation~\eqref{p3:raw-ward} gives
+\begin{equation}
+ \delta X=0,\qquad \delta Y=[X,c_1],\qquad
+ \delta Z=2[Y,c_1]+2[X,c_2]+4a\partial_xc_1.
+ \label{p3:raw-jet-ward}
+\end{equation}
+In the cylinder normalization of the quoted matching calculation,
+the first local quartic coefficient is
+\begin{align}
+ U_1={}&-\frac{20}{3}\langle X_x,[Y,X]\rangle
+       +\frac{20}{3}a\langle X_{xx},X\rangle
+       +\frac{P_{zz}}{6a}-\frac{bP_z}{6a^2}
+       +\frac53a\langle X,X\rangle,
+ \qquad P=\langle j,j\rangle^2 .
+ \label{p3:raw-quartic}
+\end{align}
+The spectral derivatives of $P$ are evaluated at $\zeta$.
+The last term is the fixed cylinder normal-order contribution in
+that prescription.  It is invariant under the based variation and
+does not affect the following test.
+
+\begin{proposition}[A removable based-jet remainder]
+\label{p3:dressing-repair}
+The coefficient \eqref{p3:raw-quartic} has the nonzero variation
+\begin{equation}
+ \delta U_1=-\frac{20}{3}
+       \langle X_x,[[X,c_1],X]\rangle
+       +\frac83\langle X,X\rangle\langle X,\partial_xc_1\rangle.
+ \label{p3:raw-remainder}
+\end{equation}
+Let $A=a_z^{\mathrm{dress}}|_\zeta$ be the spectral dressing
+connection in the frame $\widehat g(\zeta,x)=1$, so that
+$\delta A=c_1$.  Then the definite correction
+\begin{equation}
+ C[A]=-\frac{20}{3}\langle X_x,[[A,X],X]\rangle
+       -\frac83\langle X,X\rangle\langle X,\partial_xA\rangle
+ \label{p3:raw-repair}
+\end{equation}
+satisfies $\delta(U_1+C[A])=0$ for this based-jet variation.
+\end{proposition}
+\begin{proof}
+One has
+$P_z=4\langle X,X\rangle\langle X,Y\rangle$ and
+\[
+ P_{zz}=8\langle X,Y\rangle^2
+       +4\langle X,X\rangle
+                   (\langle Y,Y\rangle+\langle X,Z\rangle).
+\]
+Insert \eqref{p3:raw-jet-ward}.  Invariance of the bilinear
+form cancels all homogeneous commutator terms in the last two
+expressions.  The remaining variation of $P_{zz}/(6a)$ is
+$\frac83\langle X,X\rangle\langle X,\partial_xc_1\rangle$.
+The first term of \eqref{p3:raw-quartic} supplies the double
+commutator in \eqref{p3:raw-remainder}; the remaining terms are
+based invariant.  Substitution of $\delta A=c_1$ in
+\eqref{p3:raw-repair} cancels these two terms exactly.
+\end{proof}
+For a unit Cartan generator $T$, take
+$X=\cos x\,T$ and $c_1=\eta\sin x\,T$ on a circle of
+length $2\pi$, with $\eta$ an odd constant.  The commutator
+term vanishes but
+\begin{equation}
+ \delta\int U_1dx=\frac83\eta\int_0^{2\pi}\cos^4x\,dx
+                       =2\pi\eta\ne0.
+ \label{p3:raw-periodic-witness}
+\end{equation}
+Thus the remainder is not a total spatial derivative.
+
+The correction is fixed by the actual dressing relation
+\begin{equation}
+ j_{\mathrm{dress}}
+      =\widehat g^{-1}j\widehat g
+         +2\varphi\widehat g^{-1}\partial_x\widehat g,
+ \qquad a_z^{\mathrm{dress}}
+                  =-\partial_z\widehat g\,\widehat g^{-1}.
+ \label{p3:dressing-source}
+\end{equation}
+Taylor expansion gives
+\begin{align}
+ \widehat Y&=Y+[A,X],\nonumber\\
+ \widehat Z&=Z+2[A,Y]+[\partial_zA,X]
+                 +[A,[A,X]]-4a\partial_xA.
+ \label{p3:dressed-jets}
+\end{align}
+Inserting these jets in the saddle coefficient produces
+\eqref{p3:raw-repair}.  This uses a retained dressing field;
+it does not adjoin a new bare $A_z$ component to the original
+partial connection.  Once the Dolbeault equation for
+$\widehat g$ has been solved, the correction can be nonlocal
+in the original partial connection.
+
+The test is weaker than full quantum descent and stronger than a
+check involving only the common residual ghost.  The cutoff ghost
+is not globally meromorphic, so the calculation is not a variation
+of a frozen meromorphic period integral.  The quantum lifting
+condition would be $s_0U_1+s_1U_0=0$; only the specified
+$s_0U_1$ and its classical dressing repair have been computed here.
+Neither a universal quantum obstruction nor a complete renormalized
+four-dimensional lift follows from it.
+
+\section{Symbolic calculations and proof dependencies}
+\label{p3:verification}
+
+All symbolic calculations use exact arithmetic in polynomial or
+rational jet algebras.  For independent differential generators
+$u_i$ and a matrix of basic brackets $H_{ji}(\lambda)$, the
+implementation uses the PVA master formula
+\begin{equation}
+ \{f_\lambda g\}
+ =\sum_{i,j,m,n}
+ \frac{\partial g}{\partial u_j^{(n)}}
+ (\lambda+\partial)^n
+ \{u_i{}_{\lambda+\partial}u_j\}_{\longrightarrow}
+ (-\lambda-\partial)^m
+ \frac{\partial f}{\partial u_i^{(m)}}.
+ \label{app:master}
+\end{equation}
+The arrow means that every spatial derivative acts on the expression
+to its right.  A zero-jet or diagonal test configuration is substituted
+only after taking the bracket and all transverse variations.
+
+The accompanying programs have the following independent roles:
+\begin{center}
+\small
+\begin{tabular}{p{.42\textwidth}p{.5\textwidth}}
+\toprule
+Program & Identities checked\\
+\midrule
+\texttt{verify\_spectral.py} & Site-to-zero interpolation, intrinsic
+spectral connection, complete mixed-current brackets and residual
+invariance.\\
+\texttt{oper\_bracket\_audit.py} & Full moving-frame variation,
+scalar-oper bracket and the two nonclosure backgrounds.\\
+\texttt{verify\_localized\_miura.py},
+\texttt{verify\_sl3\_miura.py} & Radial Heisenberg brackets, low-rank
+Miura fields, screenings and the nonlinear cubic bracket.\\
+\texttt{verify\_weyl\_descent.py},
+\texttt{verify\_kdv\_descent.py} & Rank-one screening vector fields,
+branch primitives, invariant KdV densities and exact bracket fluxes.\\
+\texttt{verify\_sl3\_weyl\_functionals.py} & Ordered Boussinesq
+residues, cyclic and full averages, and a nonzero periodic witness.\\
+\texttt{verify\_all\_corrections.py} & Complete invariant-polynomial
+centralizer equations through weight ten.\\
+\texttt{formal\_weyl\_repair.py},
+\texttt{compact\_repair.py} & Formal refactorizations and the first
+two conjugacy orders; conversion to invariant coordinates.\\
+\texttt{verify\_formal\_weyl\_pva.py} & Every coefficient of the
+three $W_3$ brackets through order $\epsilon^2$.\\
+\texttt{verify\_rank\_two\_repair\_flux.py} & Independent exact
+cubic--quintic flux using only the invariant hydrodynamic flows.\\
+\texttt{verify\_discriminant\_obstruction.py} & Complete rank-two
+determinant and Pascal-Gram identities for $2\leq N\leq7$.\\
+\texttt{verify\_spectral\_dressing.py} & Nonabelian based-jet
+variation, its dressing cancellation and the periodic Cartan integral.\\
+\bottomrule
+\end{tabular}
+\end{center}
+The compact conversion program reads the output of the refactorization
+program.  The invariant-coordinate PVA and flux programs do not read
+that output and therefore test the displayed compact formulas
+independently.  Each program is executable with Python and SymPy;
+the package gives a sequential runner and records the source hashes,
+versions and actual execution results.
+
+Finite computations do not establish the all-order statements.  The
+rational rank-one no-go theorem uses anisotropy of a generic diagonal
+quadratic form.  The arbitrary-order polynomial rigidity theorem uses
+the conservation-law lemma and the Euler criterion.  The formal
+comparison uses factorization uniqueness and finite-group cocycle
+averaging.  The collision theorem uses the general Pascal-Gram
+determinant and stabilizer rank, rather than extrapolation from its
+low-rank checks.  These arguments are given in the text in full.
+
+\begin{thebibliography}{99}
+
+\bibitem{Stedman}
+J.~Stedman, \emph{Hamiltonian Analysis of Doubled 4d Chern--Simons},
+\href{https://arxiv.org/abs/2601.18647}{arXiv:2601.18647} (2026),
+especially sections 5.4 and 6.
+
+\bibitem{ClassicalCharges}
+W.~Zeng, Y.~He and X.~Wu,
+\emph{Physical Local Charges in Doubled Four-Dimensional
+Chern--Simons Theory and a Diagonal Coset Realization},
+unpublished manuscript (2026).
+
+\bibitem{DBFH}
+J.~de Boer, L.~Feh\'er and A.~Honecker,
+\emph{A class of $W$-algebras with infinitely generated classical limit},
+Nucl. Phys. B \textbf{420} (1994) 409--446,
+\href{https://arxiv.org/abs/hep-th/9312049}{arXiv:hep-th/9312049}.
+
+\bibitem{FrenkelCritical}
+E.~Frenkel, \emph{Wakimoto modules, opers and the center at the
+critical level}, \href{https://arxiv.org/abs/math/0210029}{arXiv:math/0210029}.
+
+\bibitem{CompanionObstructions} Wentao Zeng, \emph{Doubly Affine Harish-Chandra Obstructions in Four-Dimensional Chern-Simons Theory} (24 November 2026).
+
+\bibitem{BD}
+A.~Beilinson and V.~Drinfeld,
+\emph{Quantization of Hitchin's Integrable System and Hecke Eigensheaves},
+author manuscript,
+\href{https://math.uchicago.edu/~drinfeld/langlands/QuantizationHitchin.pdf}{University of Chicago author copy}.
+
+\bibitem{DSKVAGD}
+A.~De Sole, V.~G.~Kac and D.~Valeri,
+\emph{Adler--Gelfand--Dickey approach to classical $W$-algebras within
+ the theory of Poisson vertex algebras},
+Int. Math. Res. Not. \textbf{2015} (2015) 11186--11235,
+\href{https://doi.org/10.1093/imrn/rnv017}{doi:10.1093/imrn/rnv017},
+\href{https://arxiv.org/abs/1401.2082}{arXiv:1401.2082}.
+
+\bibitem{MukhinVarchenkoMiura}
+E.~Mukhin and A.~Varchenko, \emph{Miura opers and critical points of master functions},
+Cent. Eur. J. Math. \textbf{3} (2005) 155--182,
+\href{https://arxiv.org/abs/math/0312406}{arXiv:math/0312406},
+\href{https://doi.org/10.2478/BF02479193}{doi:10.2478/BF02479193}.
+
+\bibitem{GetzlerDarboux}
+E.~Getzler, \emph{A Darboux theorem for Hamiltonian operators in the formal calculus of variations}, Duke Math. J. \textbf{111} (2002) 535--560,
+\href{https://arxiv.org/abs/math/0002164}{arXiv:math/0002164}.
+
+\bibitem{FFOriginal}
+B.~Feigin and E.~Frenkel,
+\emph{Affine Kac--Moody algebras at the critical level and
+Gelfand--Dikii algebras}, Int. J. Mod. Phys. A \textbf{7},
+Suppl. 1A (1992) 197--215,
+\href{https://doi.org/10.1142/S0217751X92003781}{doi:10.1142/S0217751X92003781}.
+
+\bibitem{FFSolitons}
+B.~Feigin and E.~Frenkel,
+\emph{Quantization of soliton systems and Langlands duality},
+Adv. Stud. Pure Math. \textbf{61} (2011) 185--274,
+\href{https://arxiv.org/abs/0705.2486}{arXiv:0705.2486}.
+
+\bibitem{LVY}
+S.~Lacroix, B.~Vicedo and C.~A.~S.~Young,
+\emph{Affine Gaudin models and hypergeometric functions on affine opers},
+\href{https://arxiv.org/abs/1804.01480}{arXiv:1804.01480}.
+
+\bibitem{YoungAffineOpers}
+C.~A.~S.~Young, \emph{Affine opers and conformal affine Toda},
+\href{https://doi.org/10.1112/jlms.12494}{doi:10.1112/jlms.12494},
+\href{https://arxiv.org/abs/2003.14117}{arXiv:2003.14117}.
+
+\bibitem{CompanionGluing} Wentao Zeng, \emph{Affine Holonomy Gluing and Relative Gaudin Algebras in Doubled Chern-Simons Theory} (24 November 2026).
+
+\bibitem{DeSoleKacVC}
+A.~De Sole and V.~G.~Kac, \emph{Lie conformal algebra cohomology and the variational complex}, Commun. Math. Phys. \textbf{292} (2009) 667--719,
+\href{https://arxiv.org/abs/0812.4897}{arXiv:0812.4897}.
+
+\bibitem{Doyle1994}
+P.~W.~Doyle, \emph{Symmetry Classes of Quasilinear Systems in One Space Variable}, J. Nonlinear Math. Phys. \textbf{1} (1994) 225--266,
+\href{https://doi.org/10.2991/jnmp.1994.1.3.1}{doi:10.2991/jnmp.1994.1.3.1}.
+
+\bibitem{QuantumDescentNotes}
+\emph{Quantum descent of higher local charges in doubled
+four-dimensional Chern--Simons theory: controlled calculations and
+unresolved matching}, unpublished project notes (2026).
+\end{thebibliography}
+
+\end{document}

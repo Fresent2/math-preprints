@@ -1,0 +1,4157 @@
+\documentclass[11pt,a4paper]{article}
+\pdfoutput=1
+\usepackage{jheppub}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs,booktabs,array,longtable}
+\usepackage{enumitem,microtype}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\longhookrightarrow}{\lhook\joinrel\longrightarrow}
+\setlength{\emergencystretch}{3em}
+\setlist{nosep,leftmargin=*}
+\setlength{\tabcolsep}{5pt}
+\setcounter{tocdepth}{2}
+\renewcommand\afterTocRuleSpace{\clearpage}
+\makeatletter
+\renewcommand{\l@subsection}{\@dottedtocline{2}{1.5em}{3.4em}}
+\makeatother
+\hypersetup{pdftitle={Doubly Affine Harish-Chandra Obstructions in Four-Dimensional Chern-Simons Theory},pdfsubject={Classical BFV obstructions, critical degenerations and quantum level rigidity}}
+\title{Doubly Affine Harish-Chandra Obstructions in Four-Dimensional Chern-Simons Theory}
+% Author information is intentionally reserved for the project authors.
+\abstract{We study the local and quantum-deformation versions of the proposed doubly-affine Harish--Chandra correspondence for doubled four-dimensional Chern--Simons theory.  Degree zero of the actual classical residual BFV cohomology admits a vacuum augmentation when the residual reductive group has no invariant adjoint direction.  This excludes every unital Poisson vertex algebra map from an intrinsic Feigin--Frenkel center, without assuming that the constraint complex resolves its degree-zero reduction.  Higher absolute ghost classes survive both regular and invariant-localized domains; their Cartan descent detects a nonzero affine obstruction class.  We separate the fixed-residue semiclassical limit from the critical affine-level limit and construct saturated flat critical forms of the rank-one and rank-two level-one cosets, including the nonlinear $W_3$ bracket.  In a specified group-CDO reduction, critical-parameter torsion and a nonzero Bockstein obstruct center lifts even with arbitrary ghost corrections.  Independently defined critical surface defects yield scalar central characters, for which we prove transverse and ramified level-rigidity theorems.  An original-action Ward identity fixes the relative inflow required by a residue mismatch, while a fixed-point calculation excludes all regular finite-jet inner BRST lifts in a stated chiral cotangent class.  These results rule out precise local and quantum-completion interpretations.  They leave open the anomaly coefficient and the comparison map of the full four-dimensional bulk--defect theory.}
+\keywords{four-dimensional Chern--Simons theory, affine Gaudin models, Harish--Chandra correspondence, BRST cohomology, classical $W$-algebras, chiral differential operators}
+\makeatletter\gdef\@fpheader{}\makeatother
+\author{Wentao Zeng}
+\preprint{24 November 2026}
+\hypersetup{pdftitle={Doubly Affine Harish-Chandra Obstructions in Four-Dimensional Chern-Simons Theory},pdfauthor={Wentao Zeng}}
+\begin{document}
+\maketitle
+\section{Introduction}
+\label{p1:intro}
+
+A Harish--Chandra correspondence should identify structures that are
+defined before the comparison is made.  In the affine theorem, these
+structures are the critical center of an affine vertex algebra and the
+principal Drinfeld--Sokolov algebra of the Langlands dual Lie algebra.
+Their common commutative product is only part of the statement.  The
+Poisson bracket on the center is obtained by varying the affine level,
+and its nonzero central term is essential.
+
+Stedman's Hamiltonian analysis suggests a four-dimensional extension:
+the doubled Chern--Simons theory might correspond to a sector of the
+ordinary theory \cite[Section~6]{Stedman}.  The proposal is attractive
+because the doubled boundary constraints generalize diagonal coset
+reduction, while ordinary four-dimensional Chern--Simons theory gives
+affine Gaudin systems \cite{Vicedo4d}.  It also leaves two questions
+unanswered.  Which ordinary observables form the proposed sector, and
+which algebraic structure is the correspondence meant to preserve?
+A center, a current commutant, a commuting algebra of integrated
+Hamiltonians, and a BRST cohomology algebra answer different questions.
+An equality in one category need not survive passage to another.
+
+This paper determines several obstructions directly from the physical
+reduction and from independently specified quantum comparison models.
+Its first result is a local theorem.  For a connected reductive residual
+group $H$ with $\mathfrak g^H=0$, the regular physical Poisson vertex
+algebra has an augmentation at the trivial configuration.  The same is
+true of degree zero of the full classical residual BFV complex.  The
+proof uses a ghost-free edge map and requires neither smoothness of the
+constraint scheme nor vanishing of higher cohomology.  Since the
+intrinsic critical center contains a Virasoro field with a nonzero
+scalar cubic bracket, no unital PVA map from that center can exist on
+this domain.  The obstruction is stronger than a mismatch between two
+chosen stress tensors: it excludes every such map, including maps
+represented by ghost-dependent cocycles.
+
+The absolute complex retains further information.  Undifferentiated
+constant gauge ghosts give a split copy of Lie algebra cohomology.  The
+split injection persists after localization at invariant radial
+discriminants, although its localized retraction is only linear.
+For a nonzero invariant form on a simple residual factor, Cartan
+descent then proves
+\begin{equation}
+ \left[\int\kappa(c,\partial_xc)\right]\ne0
+ \quad\text{in}\quad H^2(\mathcal C_D/\partial_x\mathcal C_D,Q).
+ \label{p1:intro-ghost}
+\end{equation}
+This is a possible obstruction class in the actual classical local
+complex.  It is not a calculation of its coefficient in the quantum
+master equation of the original four-dimensional theory.
+
+The conformal example provides a second test.  At fixed nonzero
+classical levels, the diagonal $\mathfrak{sl}_2$ current coset has
+differential transcendence degree three, whereas the principal
+rank-one DS algebra has degree one.  Keeping a quantum level-one
+factor or approaching critical affine level instead requires a
+residue that scales with the four-dimensional perturbative parameter.
+These limits cannot be interchanged.  There is, however, an exact
+positive statement: the level-one quantum cosets for
+$\mathfrak{sl}_2$ and $\mathfrak{sl}_3$ admit saturated flat forms in
+the transverse critical parameter.  Their special fibers are the
+critical centers with their intrinsic Poisson brackets.  We give the
+quadratic and cubic maps and the full nonlinear bracket.  This
+construction uses the established coset theorem of
+Arakawa--Creutzig--Linshaw \cite{ACL}; it does not identify that
+chosen family with a quantum pushforward of the doubled action.
+
+Quantum reduction introduces an independent issue.  In the canonical
+single-group CDO conjugation complex, the common critical center has
+a rank-one injection into degree-zero BRST cohomology.  Nevertheless,
+its nonconstant classes do not lift along the regular level
+parameter.  A topological homotopy makes every positive-weight
+cohomology class torsion, and an explicit first Bockstein detects the
+failure of a center lift.  The first Bockstein also gives a complete
+lifting criterion in each positive conformal weight.  This supplies a
+concrete example in which taking cohomology and taking the critical
+fiber do not commute.
+
+The final part concerns objects that arise in genuine ordinary
+four-dimensional defect constructions.  We compute the exact
+central-character kernels of the critical rank-one defects of
+Khan and Ashwinkumar--Sakamoto--Yamazaki \cite{Khan,ASY}.  A fixed
+defect realizes a character of the affine center; a faithful family
+of characters lives over external background jets.  Neither fact
+turns that center into the physical local PVA of one fixed theory.
+We prove that scalar critical characters have no nontrivial separated
+transverse level thickening.  A scalar-commutant hypothesis also
+excludes flat ramified level paths.  These conclusions allow arbitrary
+regular extra correction fields subject to their stated hypotheses.
+
+The remaining distinction is between an isolated chiral reduction and
+its bulk coupling.  Varying the original doubled action determines the
+relative pole inflow produced by unequal residue coefficients.  A
+separate fixed-point calculation gives the unavoidable anomaly of an
+entire class of regular chiral cotangent BRST realizations, including
+nongraded finite-jet corrections.  The coefficient is nonzero for the
+three-pole $SL_2\times SL_2$ theory with diagonal $SL_2$.  This excludes
+that standalone completion.  Bulk inflow, or a different boundary
+observable complex produced by the actual four-dimensional
+quantization, is not covered by the exclusion.
+
+The positive relative-current, holonomy and Gaudin comparisons are
+developed in the companion paper~\cite{CompanionGluing}; formal Weyl
+descent and its discriminant boundary are treated in
+\cite{CompanionDescent}.  No theorem below depends on an unproved
+quantum identification in either companion.  Taken together, the
+results restrict the form that a doubly-affine correspondence can take.
+They do not settle the unrestricted statement with an unspecified
+ordinary sector.
+
+\paragraph{Organization.}
+Section~\ref{p1:physical} fixes the physical complex and the affine
+center convention.  Sections~\ref{p1:regular} and
+\ref{cf:section} establish the classical obstruction and the
+critical coset replacement.  Sections~\ref{p1:current} and
+\ref{p1:cdo} treat two specified quantum current completions.
+Sections~\ref{ivq:section}--\ref{p1:chiral} derive the original-action
+Ward identity, analyze actual critical defects, and prove the level
+and chiral-lift obstructions.  The appendices record global defect
+conditions, a fixed-site derivation obstruction, and exact symbolic
+certificates.
+\section{The physical reduction and the affine center}\label{p1:physical}
+\subsection{The reduced four-dimensional data}
+
+We use the simple-pole phase space of \cite{Stedman} and the normalization
+of the classical-charge construction \cite{ClassicalCharges}.
+Let $\mathfrak h\subset\mathfrak g$ be semisimple with nondegenerate
+restricted invariant form $\kappa$. Write
+$\mathfrak g=\mathfrak h\oplus\mathfrak f$ orthogonally. The bulk action
+on $\mathbb R_t\times S^1_x\times\mathbb P^1$ is
+\begin{equation}
+ S_{\rm bulk}=\frac{i}{8\pi^2}\int
+ \omega\wedge\bigl(\operatorname{CS}_{\mathfrak g}(A)
+                    -\operatorname{CS}_{\mathfrak h}(B)\bigr),
+ \qquad
+ \operatorname{CS}(A)=\kappa\bigl(A,dA+\tfrac13[A,A]\bigr).
+ \label{eq:bulk-action}
+\end{equation}
+The pole boundary coupling and differentiability improvements are part of
+the theory. In particular, the restrictions at each pole are
+\begin{equation}
+ A_t^{\mathfrak h}=B_t,\qquad A_x^{\mathfrak h}=B_x,
+ \qquad A_t^{\mathfrak f}=\varepsilon_q A_x^{\mathfrak f}.
+ \label{eq:pole-bc}
+\end{equation}
+At a simple zero $\zeta_i$, $A_t-\alpha_i A_x$ and
+$B_t-\beta_i B_x$ are regular. We retain the original allowed choices
+$\varepsilon_q,\alpha_i,\beta_i\in\{+1,-1\}$.
+
+Write
+\begin{equation}
+ \omega=\varphi(z)\,dz,\qquad
+ \varphi(z)=\sum_{i=1}^n\frac{k_i}{z-q_i},\qquad
+ K_\Sigma=\sum_i k_i\ne0.
+ \label{eq:twist-general}
+\end{equation}
+The residue of the \emph{one-form} at infinity is $-K_\Sigma$.
+After the finite defect constraints have been eliminated, independent
+variables are $(\Gamma_i,\gamma_i)$. The other moment map is composite:
+\begin{equation}
+ \Lambda_i=\operatorname{Ad}_{\gamma_i}\Gamma_i
+       -\frac{k_i}{2\pi}\gamma_i'\gamma_i^{-1},\qquad
+ \Delta_i=\Lambda_i^{\mathfrak h}.
+ \label{eq:composite-right}
+\end{equation}
+In particular the two rational currents are not freely specified copies
+of the same current algebra. Their Lax matrices are
+\begin{equation}
+ \Gamma(z)=\sum_i\frac{\Gamma_i}{z-q_i},\quad
+ \Delta(z)=\sum_i\frac{\Delta_i}{z-q_i},\quad
+ L^{\mathfrak g}=\frac{2\pi\Gamma}{\varphi},\quad
+ L^{\mathfrak h}=\frac{2\pi\Delta}{\varphi}.
+ \label{eq:lax-data}
+\end{equation}
+The levels follow from the actual defect symplectic form. With
+$\theta_i=\gamma_i^{-1}\delta\gamma_i$, the form obtained after
+eliminating the finite constraints is \cite[eq.~(5.33)]{Stedman}
+\begin{equation}
+ \Omega_i=\int_{S^1}\left[
+  \frac{k_i}{4\pi}\kappa(\theta_i\wedge\partial_x\theta_i)
+  -\kappa(\theta_i^2,\Gamma_i)
+  -\kappa(\theta_i\wedge\delta\Gamma_i)\right]dx,
+ \label{eq:defect-symplectic}
+\end{equation}
+where $\theta_i^2=\tfrac12[\theta_i\wedge\theta_i]$.
+Inverting this form gives the current level $k_i/(2\pi)$.
+The product-group invariant form restricts to the sum of its weights
+on a diagonal subgroup. This is the classical origin of the
+$(a,b,a+b)$ levels used below, prior to any quantum normalization.
+
+The left and right currents commute. Their same-sector equal-time
+brackets have opposite Lie and central terms:
+\begin{align}
+ \{\Gamma_{i1}(x),\Gamma_{j2}(y)\}
+ &=\delta_{ij}\left([C_{12},\Gamma_{i1}(x)]\delta_{xy}
+                  -\frac{k_i}{2\pi}C_{12}\partial_x\delta_{xy}\right),\nonumber\\
+ \{\Lambda_{i1}(x),\Lambda_{j2}(y)\}
+ &=\delta_{ij}\left(-[C_{12},\Lambda_{i1}(x)]\delta_{xy}
+                  +\frac{k_i}{2\pi}C_{12}\partial_x\delta_{xy}\right),
+ \qquad \{\Gamma_{i1},\Lambda_{j2}\}=0.
+ \label{eq:currents-et}
+\end{align}
+We use the equivalent left-current PVA convention
+$\{\Gamma_i^a{}_{\lambda}\Gamma_j^b\}
+=\delta_{ij}(f^{ab}{}_c\Gamma_i^c+k_i\kappa^{ab}\lambda/(2\pi))$.
+This fixes the signs in the subsequent symbolic computations.
+
+The surviving first-class constraint is
+\begin{equation}
+ C_\infty=\Gamma_\infty^{\mathfrak h}-\Delta_\infty=0,
+ \qquad \Gamma_\infty=\sum_i\Gamma_i,\quad
+ \Delta_\infty=\sum_i\Delta_i.
+ \label{eq:actual-moment}
+\end{equation}
+Its smeared action, with $\mu:S^1\to\mathfrak h$, gives
+\begin{equation}
+ \delta_\mu\Gamma(z)=[\Gamma(z),\mu]
+              +\frac{\varphi(z)}{2\pi}\mu',\qquad
+ \delta_\mu\gamma_i=\gamma_i\mu-\mu\gamma_i.
+ \label{eq:actual-gauge}
+\end{equation}
+These are the transformations from which our jet constructions and
+physicality tests are derived.
+
+
+\subsection{Local observables and the regular domain}
+Let $\mathcal P$ be the differential algebra of regular local functions
+of the current and group-field jets.  Each expression has finite spatial
+jet order.  Let $I$ be the differential ideal generated by
+$C_\infty$.  The classical ghost-free reduction is
+\begin{equation}
+ \mathcal A^{\mathrm{cl,reg}}_D=N(I)/I,
+ \qquad N(I)=\{f:\{C_a{}_{\lambda}f\}\in I[\lambda]\text{ for all }a\}.
+ \label{eq:local-physical-definition}
+\end{equation}
+We retain the connected local $H$ action and the trivial physical
+configuration.  An explicitly stated localization changes this domain.
+Formal matter series are allowed only when the bracket and evaluation
+are continuous; bounded jet order is retained before taking the union.
+The common finite center quotient does not affect the local Lie algebra
+calculation.  It remains additional data for global line sectors.
+
+The classical BFV complex is defined in Section~\ref{iv:bfv}.
+We do not assume that its degree-zero cohomology equals
+\eqref{eq:local-physical-definition}.  The edge map constructed there
+is sufficient for the obstruction.  A quantum complex requires its own
+nilpotent differential and cannot be inferred from the classical
+moment map.
+
+All coefficient algebras are autonomous: they contain no explicit
+spatial-coordinate dependence.  Local functionals form
+$\mathcal P/\partial_x\mathcal P$ with its induced Lie bracket.
+This quotient has no multiplication inherited from density
+representatives.  Products of integrated charges, when considered,
+are products of functions on a phase space.
+
+Our nonconformal test has
+\begin{equation}
+ G=SL_2\times SL_2,\quad H=SL_{2,\mathrm{diag}},\qquad
+ \omega=\left(\frac3{z+1}+\frac2z+\frac3{z-1}\right)dz.
+ \label{p1:model}
+\end{equation}
+The zeroes are $z=\pm\frac12$, and the residue of the one-form at
+infinity is $-8$.  For trace pairings on the two numerator factors,
+the restricted diagonal pairing is $\kappa_H=2\kappa_{\mathfrak{sl}_2}$.
+All statements retain the projected constraint at infinity.
+\subsection{The ordinary local current center is a different object}
+
+\begin{lemma}
+\label{iv:local-current-center}
+If every $\ell_i\ne0$, the PVA center of
+$\mathcal P_{0,\omega}=\bigotimes_i V^{\rm cl}_{\ell_i}(\mathfrak g)$ is $\mathbb C$.
+The same holds for differential rational functions wherever
+the affine current PVA bracket is defined.
+\end{lemma}
+\begin{proof}
+Let a central element depend on jets through order $N$.
+In its bracket with $J_i^a$, the coefficient of
+$\lambda^{N+1}$ is
+$\ell_i\kappa^{ab}\partial f/\partial J_i^{b,(N)}$.
+The Lie term has lower $\lambda$ degree.
+Nondegeneracy of $\kappa$ removes the order-$N$ dependence.
+Descending through the jet orders, including $N=0$, leaves
+only constants.
+\end{proof}
+
+The same induction determines the vertex center of any separated,
+$\hbar$-adically complete flat quantization with this classical current
+PVA.  A central element has scalar leading term; subtracting it and
+dividing by $\hbar$ recursively leaves only scalar formal series.
+Application to the original four-dimensional quantum theory requires
+such a quantization.  Critical-level deformations and nonlocal
+holonomy observables are separate cases.
+
+\subsection{The intrinsic affine Harish--Chandra Poisson bracket}
+\label{sec:affine-baseline}
+
+Fix a simple complex Lie algebra and the basic invariant form for which
+long roots have squared length two. Write $V^K(\mathfrak g)$ for the
+universal affine vertex algebra, with
+\begin{equation}
+ [J^a{}_{\lambda}J^b]=f^{ab}{}_cJ^c+K\kappa^{ab}\lambda.
+\end{equation}
+The vacuum critical center is
+\begin{equation}
+ \mathfrak z_{\mathfrak g}
+ =Z\bigl(V^{-h^\vee}(\mathfrak g)\bigr)
+ =\{v:J^a_{(m)}v=0\text{ for all }a,\ m\geq0\}.
+ \label{eq:vacuum-center}
+\end{equation}
+Its singular vertex products vanish. This fact does not mean that its
+canonical \emph{Poisson} bracket vanishes. In the flat affine family
+$K=-h^\vee+\epsilon$, lift two central elements to $\widetilde u$ and
+$\widetilde v$ and define
+\begin{equation}
+ \{u_{\lambda}v\}_{\rm crit}
+   =\left.\epsilon^{-1}
+       [\widetilde u_{\lambda}\widetilde v]\right|_{\epsilon=0}.
+ \label{eq:critical-poisson}
+\end{equation}
+Changing the lift by $\epsilon$ times another field changes the quotient
+by a bracket with a central field, so the specialization is well defined.
+Changing the normalization of the transverse level parameter rescales
+this bracket. The direction of deformation is therefore part of the
+statement \cite{FFOriginal,FrenkelCritical}.
+
+Principal classical Drinfeld--Sokolov reduction starts from affine
+connections, imposes the principal nilpotent character on a nilpotent
+subalgebra, and quotients by its gauge group \cite{DSKValeri}. This character and the
+inhomogeneous connection term matter. Requiring invariance under a full
+diagonal reductive group is a different reduction. In a local coordinate,
+the Feigin--Frenkel theorem is
+\begin{equation}
+ \bigl(\mathfrak z_{\mathfrak g},\{\ ,\ \}_{\rm crit}\bigr)
+ \simeq
+ \mathcal O\bigl(\operatorname{Op}_{{}^{L}G}(D)\bigr)
+ \simeq\mathcal W_{\rm cl}({}^{L}\mathfrak g)
+ \label{eq:FF-precise}
+\end{equation}
+as differential Poisson vertex algebras, with the corresponding dual
+bilinear form. The center of the \emph{completed enveloping algebra} is
+the related, but different, topological Poisson algebra of functions on
+opers on the \emph{punctured} disc $D^\times$.
+
+Here the dual form is part of the definition, not an unspecified level.
+For a transverse deformation
+$\kappa_{\rm crit}+\epsilon\kappa_0$, restrict $\kappa_0$ to
+$\mathfrak h$ and take its inverse on
+$\mathfrak h^*={}^L\mathfrak h$. The resulting Weyl-invariant form
+extends to an invariant form $\nu_0=\kappa_0^\vee$ on
+${}^L\mathfrak g$. In particular one must not independently set the
+basic-form levels of both root systems equal to the same number in a
+nonsimply laced example. An explicit definition of the right-hand
+Poisson structure is as follows \cite[Theorem~9.8 and \S12.4]{FrenkelCritical}.
+Identify $\partial_t+A(t)$ with the functional on
+$\widehat{{}^L\mathfrak g}_{\nu_0}$ given by
+\begin{equation}
+ \ell_{A}(X+bK)=\operatorname{Res}_{t=0}\nu_0(A,X)\,dt+b.
+ \label{eq:DS-hyperplane}
+\end{equation}
+The hyperplane $K^*=1$ carries the Kirillov--Kostant bracket of the
+central extension with cocycle
+$\operatorname{Res}\nu_0(\partial_tX,Y)\,dt$.
+Reduce it by ${}^LN((t))$ at the character
+\begin{equation}
+ \psi\left(\sum_i x_i(t)e_i+
+             [{}^L\mathfrak n,{}^L\mathfrak n]((t))\right)
+       =\sum_i\operatorname{Res}_{t=0}x_i(t)\,dt.
+ \label{eq:DS-character}
+\end{equation}
+This is the principal DS Poisson reduction. Its regular-disc local
+coefficient algebra, with translation, is the PVA in
+\eqref{eq:FF-precise}; its completed Fourier-mode algebra gives the
+punctured-disc Poisson algebra. The nonzero values of
+\eqref{eq:DS-character} are precisely what excludes the trivial
+zero-current configuration. This definition fixes the reduction,
+central-extension form, and character separately from any physical
+four-dimensional constraint.
+
+The Langlands dual enters through the screening operators.  The
+critical Wakimoto map places the center in a commutative Heisenberg
+algebra, and its image is the intersection of screening kernels.
+Their root and coroot dependence selects the dual root datum.
+Geometrically the Miura map forgets a horizontal Borel reduction;
+its pullback embeds oper functions into Cartan-connection functions.
+Thus screenings determine the image, Miura supplies the embedding,
+and opers describe the intrinsic parameter space.
+
+\paragraph{A normalization that detects the issue immediately.}
+Put $S=\frac12\sum_a:J^aJ_a:$. The Sugawara identity gives
+\begin{equation}
+ [S_{\lambda}S]=(K+h^\vee)
+ \left((\partial+2\lambda)S+
+           \frac{K\dim\mathfrak g}{12}\lambda^3\right).
+\end{equation}
+Consequently
+\begin{equation}
+ \{S_{\lambda}S\}_{\rm crit}
+   =(\partial+2\lambda)S-
+          \frac{h^\vee\dim\mathfrak g}{12}\lambda^3.
+ \label{eq:critical-spin-two}
+\end{equation}
+For $\mathfrak{sl}_2$ the last coefficient is $-1/2$; for
+$\mathfrak{sl}_3$ it is $-2$. A proposed Poisson map must reproduce
+these coefficients in the same deformation normalization. Agreement of
+commutative products or generator weights is insufficient.
+
+\paragraph{Globalization and integrals.}
+Beilinson--Drinfeld globalize critical-center constructions to
+critically twisted differential operators and the quantization of
+Hitchin Hamiltonians \cite{BD}. Finite Gaudin algebras arise from
+critical-center insertion and have independently defined presentations
+as commuting subalgebras of $U(\mathfrak g)^{\otimes n}$
+\cite{FrenkelGaudin}. Their elements generally fail to be central in the
+ambient enveloping algebra. Thus passage from a critical center to a
+Gaudin algebra already changes the ambient object and discards the
+claim that every image element is central there. Our finite result uses
+this well-defined Hamiltonian algebra; it does not identify the full
+physical observable algebra with its commutative image.
+\section{Regular local obstructions and absolute BFV cohomology}
+\label{p1:regular}
+\subsection{A regular vacuum obstructs a critical-center Poisson map}
+
+Let $v$ be the constant trivial configuration
+\begin{equation}
+ \Gamma_i=0,\qquad \gamma_i=1,
+ \qquad\text{all positive spatial jets zero}.
+ \label{cf:vacuum-point}
+\end{equation}
+It satisfies the original boundary conditions and $C_\infty=0$.
+We consider regular finite-jet functions near $v$, or formal power
+series involving only finitely many jet orders, and retain the original
+local PVA bracket. The union over finite jet orders is understood,
+not an unrestricted completion allowing unbounded $\lambda$ degree.
+This excludes localizations whose denominators vanish at $v$.
+
+\begin{theorem}[The regular-vacuum obstruction]
+\label{cf:vacuum}
+Assume that $H$ is connected reductive and $\mathfrak g^H=0$. The regular local
+classical physical algebra \eqref{eq:local-physical-definition} admits
+a unital PVA augmentation
+\begin{equation}
+ \operatorname{ev}_v:
+ \mathcal A^{\rm cl,reg}_{D,\omega}\longrightarrow\mathbb C,
+ \label{cf:augmentation}
+\end{equation}
+where the target has zero derivation and zero bracket. Consequently
+there is no unital PVA homomorphism from a Virasoro PVA with a nonzero
+constant central term into $\mathcal A^{\rm cl,reg}_{D,\omega}$.
+In particular there is no such map from a Feigin--Frenkel center
+endowed with its intrinsic critical-level Poisson bracket.
+No grading-preservation hypothesis is required.
+\end{theorem}
+\begin{proof}
+Write $\mathcal P$ for the ambient regular jet algebra, $\mathfrak m$
+for its maximal ideal at $v$, and $I$ for the differential constraint
+ideal. Since $v$ is constant, $\partial\mathfrak m\subset\mathfrak m$.
+Use formal coordinates $\gamma_i=\exp\xi_i$. From
+\eqref{eq:composite-right}--\eqref{eq:actual-moment},
+\begin{equation}
+ C_\infty=\sum_i\frac{k_i}{2\pi}(\xi_i')^{\mathfrak h}
+               +O(\mathfrak m^2),\qquad
+ \partial^nC_\infty=\sum_i\frac{k_i}{2\pi}
+                 (\xi_i^{(n+1)})^{\mathfrak h}
+               +O(\mathfrak m^2).
+ \label{cf:linear-constraint}
+\end{equation}
+Constant $H$ fixes $v$. Every tangent jet of $\Gamma_i$ and $\xi_i$
+is a copy of the $H$-module $\mathfrak g$. Reductivity and
+$\mathfrak g^H=0$ imply
+\begin{equation}
+ \left(\mathfrak m/(\mathfrak m^2+I)\right)^H=0.
+ \label{cf:no-linear-invariants}
+\end{equation}
+Indeed this cotangent space is a quotient of a sum of modules with
+no trivial summand by the linearized constraint submodule.
+
+Let $[f]$ be a physical class, represented in the Poisson normalizer
+of $I$. Even when $f$ is only weakly invariant, its linear part on
+the constraint scheme is invariant under constant $H$. Equation
+\eqref{cf:no-linear-invariants} therefore implies that, after subtracting
+$f(v)$, its linear part is a constant linear combination of constraint
+jets. Subtract that combination. The physical class is unchanged,
+and the representative now belongs to $\mathfrak m^2$ modulo its
+constant term. This step accounts for weak, rather than merely strong,
+invariance.
+
+The PVA Leibniz identities and $\partial\mathfrak m\subset\mathfrak m$
+give
+\begin{equation}
+ \{\mathfrak m^2{}_{\lambda}\mathfrak m^2\}
+                  \subset\mathfrak m^2[\lambda].
+ \label{cf:quadratic-bracket}
+\end{equation}
+Each term retains a factor from each quadratic product; any shifted
+spatial derivatives still vanish at $v$. Hence every coefficient of
+the bracket of two physical representatives evaluates to zero.
+Evaluation annihilates $I$, so it descends to the augmentation
+\eqref{cf:augmentation}. This argument uses neither a smooth quotient
+nor a Dirac inverse at the singular vacuum.
+
+If a Virasoro generator $L$ with central coefficient $c/12\ne0$
+mapped into the physical algebra, its composite image under
+$\operatorname{ev}_v$ would be a number $a$. Its defining bracket
+would then require $0=2a\lambda+c\lambda^3/12$, a contradiction.
+The critical center contains the spin-two element
+\eqref{eq:critical-spin-two}, so the same argument applies to it.
+\end{proof}
+
+The hypothesis holds for $H=G$ semisimple and for
+$\mathfrak g=\mathfrak g_0\oplus\mathfrak g_0$ with diagonal simple
+$\mathfrak h=\mathfrak g_0$, covering both the conformal benchmark and
+the nonconformal model \eqref{p1:model}. The common finite center quotient
+does not change this local tangent calculation. For a proper subgroup
+with $\mathfrak g^H\ne0$, invariant linear directions must instead be
+examined explicitly.
+For example, take $G=\mathrm{SL}_2\times\mathrm{SL}_2$ and let
+$H=\mathrm{SL}_2$ be the first factor. A Cartan component $j$ of a
+second-factor current is gauge invariant and satisfies
+$\{j_\lambda j\}=a\lambda$ with $a\ne0$. The regular field
+\[
+ T=\frac{j^2}{2a}+\beta j',\qquad
+ \{T_\lambda T\}=(\partial+2\lambda)T-a\beta^2\lambda^3
+\]
+has a nonzero central term when $\beta\ne0$. Its linear derivative
+term is precisely the invariant cotangent direction excluded by the
+theorem. The example shows exactly how an invariant cotangent direction
+removes the augmentation obstruction.
+
+
+The normalizer quotient need not resolve the complete absolute BFV
+complex.  The next result extends the obstruction without that assumption.
+Principal DS reduction instead imposes a nonzero nilpotent character;
+its slice excludes the vacuum used here.
+
+\subsection{A BRST obstruction without a resolution hypothesis}
+\label{iv:bfv}
+
+The residual moment map defines a classical Hamiltonian BFV complex.
+The following edge morphism compares its degree-zero cohomology with
+the normalizer quotient even when higher cohomology is present.
+
+Let $\mathcal P$ be an even differential Poisson vertex algebra over
+$\mathbb C$, and let $C_a$ be moment currents satisfying
+\begin{equation}
+ \{C_a{}_\lambda C_b\}=f_{ab}{}^c C_c .
+ \label{iv:levelzero}
+\end{equation}
+Write $I=(C_a^{(n)}:n\geq0)$ for the differential ideal, and
+\[
+ N(I)=\{f\in\mathcal P:\{C_a{}_\lambda f\}\in I[\lambda]
+                    \text{ for every }a\}.
+\]
+The standard odd ghost jets $b_a^{(n)},c^{a,(n)}$ have ghost numbers
+$-1,+1$, respectively, and $\{b_a{}_\lambda c^b\}=\delta_a^b$.
+The other ghost brackets vanish.  Put
+\begin{equation}
+ \mathcal C=\mathcal P\otimes
+ \bigwedge\bigl(b_a^{(n)},c^{a,(n)}\bigr),\qquad
+ Q=\left(c^aC_a-\frac12f_{ab}{}^c c^a c^b b_c\right)_{(0)} .
+ \label{iv:bfv-complex}
+\end{equation}
+The level-zero identity gives $Q^2=0$.  Every cochain has finite jet
+order and a finite expansion in ghost variables.
+
+\begin{theorem}[The ghost-free edge morphism]
+\label{iv:edge}
+Setting all ghosts to zero defines a unital PVA morphism
+\begin{equation}
+ e:H^0(\mathcal C,Q)\longrightarrow N(I)/I.
+ \label{iv:edge-map}
+\end{equation}
+The assertion holds without a regular-sequence, acyclicity, smoothness,
+or higher-BRST-vanishing hypothesis.  It does not assert that $e$ is
+injective or surjective.
+\end{theorem}
+
+\begin{proof}
+Let $p$ denote ghost-free projection.  A ghost-number-zero monomial
+containing ghosts contains at least one $b$ and at least one $c$.
+The classical PVA bracket makes a single contraction.  Consequently
+the bracket of two such monomials still contains ghosts.  Bracketing
+one such monomial with a ghost-free monomial also retains ghosts.
+The Leibniz and sesquilinearity identities therefore imply
+\begin{equation}
+ p(FG)=p(F)p(G),\qquad
+ p\{F{}_\lambda G\}=\{pF{}_\lambda pG\},\qquad
+ p(\partial F)=\partial p(F)
+ \label{iv:projection-identities}
+\end{equation}
+for cochains $F,G$ of ghost number zero.
+
+Suppose $QF=0$.  In its component with one $c$-jet and no antighost,
+the term from $pF$ is the infinitesimal gauge variation of $pF$.
+The only additional contributions with this ghost content arise
+when $Q$ replaces an antighost by a constraint jet.  All their
+coefficients belong to $I$.  Independence of the $c$-jets gives
+$\{C_a{}_\lambda pF\}\in I[\lambda]$, so $pF\in N(I)$.
+
+If $G$ has ghost number $-1$, every ghost-free term of $QG$ similarly
+comes from replacing its sole remaining antighost by a constraint
+jet.  Hence $p(QG)\in I$.  Thus $[F]\mapsto[pF]$ is well-defined
+on cohomology.  Equations~\eqref{iv:projection-identities} prove
+all the stated algebraic properties, including preservation of
+the unit.
+\end{proof}
+
+\begin{corollary}[Full classical BRST vacuum obstruction]
+\label{iv:bfv-augmentation}
+Use the actual simple-pole doubled phase space, the residual
+constraint
+$C=\sum_i(\Gamma_i-\Lambda_i)^{\mathfrak h}$, and the regular
+finite-jet algebra at $\Gamma_i=0,\gamma_i=1$.
+Assume $H$ is connected reductive and $\mathfrak g^H=0$.
+Then $H^0(\mathcal C,Q)$ has a unital PVA augmentation to $\mathbb C$.
+There is no unital PVA homomorphism
+\begin{equation}
+ \mathfrak z(\widehat{\mathfrak a})_{\mathrm{FF}}
+       \longrightarrow H^0(\mathcal C,Q)
+ \label{iv:no-FF-BFV}
+\end{equation}
+for a nonzero simple $\mathfrak a$, where the source carries its
+intrinsic critical-level Poisson bracket.
+\end{corollary}
+
+\begin{proof}
+Theorem~\ref{cf:vacuum} gives an augmentation of
+$N(I)/I$.  To recall the mechanism, constant $H$ fixes the vacuum and its
+cotangent jet space is a quotient of copies of $\mathfrak g$.
+Reductivity and $\mathfrak g^H=0$ leave no invariant linear cotangent
+direction.  A weakly invariant representative can consequently be
+made constant plus an element of the squared vacuum ideal by
+subtracting constraint jets.  The bracket of two such quadratic
+elements still vanishes at the vacuum.  Evaluation therefore
+defines a PVA augmentation even at this singular constraint point.
+Compose it with Theorem~\ref{iv:edge}.
+
+The critical center contains a spin-two field $S$ with
+\[
+ \{S{}_\lambda S\}=(\partial+2\lambda)S
+                   -\frac{h^\vee\dim\mathfrak a}{12}\lambda^3
+\]
+in the basic normalization.  Any augmentation would send it to a
+scalar $s$ and require
+$0=2s\lambda-h^\vee\dim\mathfrak a\,\lambda^3/12$.
+This is impossible.
+\end{proof}
+
+The corollary applies to $G=SL_2\times SL_2$ with diagonal $H=SL_2$
+and includes arbitrary ghost-dependent representatives.  It is stable
+under adjoining contractible BFV pairs when the induced cohomology
+identification preserves the PVA and unit.  A changed bracket or
+additional physical defect fields require a new comparison.
+
+\paragraph{Formal neighborhoods.}
+The same proof applies to formal power series in the matter
+coordinates with bounded spatial jet order, and a finite ghost
+expansion, whenever the bracket is defined coefficientwise and
+projection is continuous.  The union over bounded jet orders is
+understood.  Neither inverse functions vanishing at the vacuum
+nor an unbounded-$\lambda$ completion is included.  The argument
+does not exchange cohomology with an inverse limit.
+
+\paragraph{Why this is not automatically a quantum theorem.}
+Multiple Wick contractions invalidate the classical projection
+identity.  For example, for $d$ free ghost pairs with bracket
+$[b_a{}_\lambda c^b]=\hbar\delta_a^b$, the unrescaled ghost stress
+field $T_{\rm gh}=-:b_a\partial c^a:$ satisfies
+\begin{equation}
+ [T_{\rm gh}{}_\lambda T_{\rm gh}]
+ =\hbar(\partial+2\lambda)T_{\rm gh}
+       -\frac d6\hbar^2\lambda^3.
+ \label{iv:ghost-double-contraction}
+\end{equation}
+Its scalar term is a double contraction.  It disappears in the
+classical bracket obtained by division by $\hbar$ and reduction
+modulo $\hbar$, exactly as required by the preceding proof.
+A quantum correspondence with a regular classical limit to
+\eqref{iv:no-FF-BFV} is excluded if its reduction would produce that
+forbidden PVA map.  A different critical tangent, nonflat
+cohomology, extra physical fields, or singular localization requires
+a separate argument.
+
+\subsection{Actual higher absolute BFV cohomology at the regular vacuum}
+\label{ivq:actual-higher-bfv}
+
+The actual residual classical complex already has higher
+cohomology, independently of any chosen quantum current completion.
+This can be proved by a retraction, without resolving the moment
+constraint or assuming that its equations form a regular sequence.
+
+Let $\mathcal C_{D,\omega}^{\mathrm{cl}}$ be the absolute
+Hamiltonian BFV complex of \eqref{iv:bfv-complex} for the actual
+constraint \eqref{eq:actual-moment}.  Use the finite-jet algebra regular
+at
+\[
+ \Gamma_i=0,\qquad\gamma_i=1,
+ \qquad \Gamma_i^{(r)}=\gamma_i^{(r)}=0\quad(r\geq1),
+\]
+with finite ghost expansions.  Regular formal matter completions
+are also allowed whenever evaluation and $Q$ are continuous.
+No function vanishing at this vacuum is inverted.
+Write
+\[
+ \operatorname{CE}(\mathfrak h)
+   =\left(\bigwedge\mathfrak h^*,d_{\rm CE}\right),
+ \qquad
+ d_{\rm CE}\xi^a=-\frac12f_{bc}{}^a\xi^b\xi^c.
+\]
+The maps below preserve the cohomological differential $Q$.
+The notation $c^{a,(0)}$ means an undifferentiated local ghost field;
+the target discards positive spatial jets.  This is a jet evaluation,
+independent of any Fourier-mode restriction.
+
+\begin{proposition}[A split constant-ghost subcomplex]
+\label{ivq:actual-ce-retraction}
+There are morphisms of cohomological graded commutative
+differential algebras
+\begin{equation}
+ \operatorname{CE}(\mathfrak h)
+  \xrightarrow{\ i\ }
+  \mathcal C_{D,\omega}^{\mathrm{cl}}
+  \xrightarrow{\ e_{\rm CE}\ }
+  \operatorname{CE}(\mathfrak h),
+ \qquad e_{\rm CE}i=\mathrm{id},
+ \label{ivq:ce-retraction}
+\end{equation}
+where $i(\xi^a)=c^{a,(0)}$ and $e_{\rm CE}$ evaluates the
+matter fields at the displayed vacuum, kills all antighosts and
+all positive ghost jets, and sends $c^{a,(0)}$ to $\xi^a$.
+Consequently
+\begin{equation}
+ H^*(\mathfrak h,\mathbb C)
+       \longhookrightarrow
+ H^*(\mathcal C_{D,\omega}^{\mathrm{cl}},Q)
+ \label{ivq:actual-higher-injection}
+\end{equation}
+is a split injection of graded commutative algebras.
+It requires no condition $\mathfrak g^H=0$ and no higher-BFV
+vanishing assumption.
+\end{proposition}
+
+\begin{proof}
+The actual gauge law gives
+\[
+ Q\Gamma_i=[\Gamma_i,c]+\ell_i\partial c,
+ \qquad Q\gamma_i=\gamma_i c-c\gamma_i,
+ \qquad Qc^a=-\frac12f_{bc}{}^a c^b c^c.
+\]
+The first two expressions evaluate to zero: the affine
+inhomogeneous term contains a positive ghost jet, and the
+identity group element commutes with a constant ghost.
+Every positive spatial derivative of these expressions also
+evaluates to zero.  This uses the genuine affine transformation
+law, rather than discarding its derivative term.
+
+The antighost differential is its moment constraint plus terms
+linear in antighosts, with ghost coefficients.  Both kinds of
+term vanish under $e_{\rm CE}$, as do all their spatial jets.
+For $r\geq1$, each term of $Q c^{a,(r)}$ contains a positive
+ghost jet and also vanishes.  On $c^{a,(0)}$, the surviving
+differential is exactly $d_{\rm CE}$.  The derivation rule
+therefore proves $e_{\rm CE}Q=d_{\rm CE}e_{\rm CE}$ on the
+whole regular algebra.  Conversely the formula for $Qc$ shows
+that $i$ is a chain map.  Evaluation and inclusion preserve
+the graded commutative product and satisfy $e_{\rm CE}i=1$.
+Passing to cohomology proves the assertion.  For the permitted
+formal completions the same identities hold coefficientwise;
+no commutation of cohomology with an inverse limit is used.
+\end{proof}
+
+\begin{corollary}[An explicit nonzero degree-three physical class]
+\label{ivq:actual-sl2-h3}
+For the actual $G=SL_2\times SL_2$, $H=SL_{2,\mathrm{diag}}$
+model, the constant-ghost Cartan cocycle gives a nonzero class
+in $H^3(\mathcal C_{D,\omega}^{\mathrm{cl}},Q)$.
+In an epsilon basis it is represented by $c^1c^2c^3$,
+equivalently by a nonzero multiple of
+$f_{abc}c^ac^bc^c$.
+Thus this full absolute classical BFV complex cannot be
+quasi-isomorphic to an algebra concentrated in degree zero.
+\end{corollary}
+
+\begin{proof}
+In the basis $[t_a,t_b]=\epsilon_{abc}t_c$, the
+Chevalley--Eilenberg differential is
+\[
+ d\xi^1=-\xi^2\xi^3,\qquad
+ d\xi^2=-\xi^3\xi^1,\qquad
+ d\xi^3=-\xi^1\xi^2.
+\]
+It is an isomorphism from degree one to degree two and is
+zero on degree two.  Therefore
+$H^*(\mathfrak{sl}_2,\mathbb C)=
+\mathbb C\cdot1\oplus\mathbb C\cdot[\xi^1\xi^2\xi^3]$ in degrees
+zero and three.  If $c^1c^2c^3$ were a BFV boundary,
+its image under $e_{\rm CE}$ would make the nonzero top
+Chevalley--Eilenberg class a boundary, a contradiction.
+\end{proof}
+
+\begin{corollary}[The same classes survive the local-functional quotient]
+\label{ivq:actual-functional-higher}
+On the autonomous regular domain, with no explicit spatial-coordinate
+dependence in the coefficient algebra, there is also a split injection
+of graded vector spaces
+\begin{equation}
+ H^*(\mathfrak h,\mathbb C)
+  \longhookrightarrow
+ H^*\!\left(\mathcal C_{D,\omega}^{\mathrm{cl}}
+           /\partial\mathcal C_{D,\omega}^{\mathrm{cl}},Q\right).
+ \label{ivq:functional-higher-injection}
+\end{equation}
+In particular the displayed $SL_2$ degree-three class is not
+BRST exact even modulo a total spatial derivative.
+\end{corollary}
+
+\begin{proof}
+The total derivative of every autonomous jet expression has
+a positive jet in every term.  The evaluation $e_{\rm CE}$
+kills all such jets, so $e_{\rm CE}\partial=0$.  It therefore
+factors through the local-functional quotient as a linear
+chain map.  Its composite with $i$ followed by the quotient
+projection is still the identity on $\operatorname{CE}(\mathfrak h)$.
+Taking cohomology proves the split injection.  The argument
+extends coefficientwise to the stated continuous regular
+completions.  No product on the quotient by total derivatives
+is asserted; that quotient carries its local-functional Lie
+structure, not multiplication of density representatives.
+\end{proof}
+
+These maps preserve the cohomological graded-commutative structure.
+Their failure to preserve the PVA bracket is visible in
+$\{b_a{}_{\lambda}c^b\}=\delta_a^b$, and the inclusion also fails to
+intertwine spatial translation since
+$\partial i(\xi^a)=c^{a,(1)}$.  The cochain retraction is sufficient
+for the asserted higher-cohomology injection.
+
+These classes belong to the absolute residual Hamiltonian complex.
+A relative or basic complex that removes constant gauge ghosts has
+different cohomology.  The invariant radial localization can be
+analyzed directly: Proposition~\ref{ivq:localized-ce-retraction}
+constructs the required linear retraction.  Degree-zero sector
+comparisons remain compatible with these higher classes.
+
+\subsection{Constant-ghost classes survive invariant radial localization}
+\label{ivq:localized-higher-bfv}
+
+Removing the zero-current vacuum does not by itself remove the
+absolute higher-cohomology classes.  Invariant discriminant localizations admit a different
+retraction.  Its final projection is linear, rather than
+multiplicative, and uses reductivity.
+
+\begin{proposition}[A linear retraction after invariant localization]
+\label{ivq:localized-ce-retraction}
+Let $H$ be a complex reductive algebraic group and use the actual
+algebraic residual BFV jet complex, with polynomial current
+coordinates and group-coordinate functions regular at the identity.
+Localize only at finitely many nonzero $H$-invariant polynomials
+$D_\alpha$ in the undifferentiated current variables.  Suppose this
+localization admits the restriction $\gamma_i=1$ with all positive
+matter jets zero.  These hypotheses hold for the radial
+discriminants of the simple-zero residues in the three-pole model \eqref{p1:model}.  There is a split injection of graded vector spaces
+\begin{equation}
+ H^*(\mathfrak h,\mathbb C)
+ \longhookrightarrow
+ H^*\!\left(\mathcal C_{D,\omega}^{\mathrm{cl},D},Q\right).
+ \label{ivq:localized-higher-injection}
+\end{equation}
+For autonomous coefficients, the same assertion holds with the
+target replaced by
+\begin{equation}
+ H^*\!\left(
+ \mathcal C_{D,\omega}^{\mathrm{cl},D}
+       /\partial\mathcal C_{D,\omega}^{\mathrm{cl},D},Q\right).
+ \label{ivq:localized-functional-higher}
+\end{equation}
+Both statements extend coefficientwise to the formal dispersion
+completion discussed in \cite{CompanionDescent}.
+\end{proposition}
+
+\begin{proof}
+Retain the undifferentiated $\Gamma_i$ and $c^a$, but set
+\[
+ \gamma_i=1,\qquad
+ \Gamma_i^{(r)}=\gamma_i^{(r)}=0\ (r\geq1),\qquad
+ b_a^{(r)}=0\ (r\geq0),\qquad c^{a,(r)}=0\ (r\geq1).
+\]
+The resulting coefficient algebra is
+\[
+ M=\mathbb C[\Gamma_1,\ldots,\Gamma_n]
+                  [D_\alpha^{-1}],
+\]
+where each $\Gamma_i$ takes values in the relevant numerator Lie
+algebra.  In the actual phase space $\Lambda_i=\Gamma_i$ on this
+restriction, so the moment constraint and all its positive jets
+vanish identically for arbitrary retained currents.  The affine
+term in $Q\Gamma_i=[\Gamma_i,c]+\ell_i\partial c$ vanishes, while
+its constant-ghost adjoint action survives.  The group transformation
+law, positive-jet transformations, and antighost transformations
+therefore give a cochain algebra map
+\begin{equation}
+ r:\mathcal C_{D,\omega}^{\mathrm{cl},D}
+       \longrightarrow\operatorname{CE}(\mathfrak h,M).
+ \label{ivq:localized-ce-restriction}
+\end{equation}
+The localization is compatible with this map: the stipulated
+denominators restrict to the same nonzero invariant polynomials.
+For distinct simple zeros, the Cauchy evaluation matrix
+$(\zeta-q_i)^{-1}$ has full row rank.  Arbitrary semisimple zero
+currents can therefore be interpolated by the retained site currents,
+so their discriminants can be chosen simultaneously nonzero.
+
+The $H$-module $M$ is rational and locally finite.  Indeed, for
+each $f/\prod_\alpha D_\alpha^{k_\alpha}$, the invariant denominator
+is fixed and the numerator has finite-dimensional $H$-orbit span.
+Reductivity gives the Reynolds projection
+$R:M\longrightarrow M^H$ with $R(1)=1$.  One may obtain it by
+averaging each finite-dimensional orbit span over a maximal compact
+subgroup; these projections agree on intersections.  Choose any
+linear functional $\ell:M^H\to\mathbb C$ with $\ell(1)=1$.
+For example, evaluate invariant functions at any current tuple on
+which every $D_\alpha$ is nonzero.  Then
+\[
+ \lambda=\ell R:M\longrightarrow\mathbb C
+\]
+is $H$-equivariant and sends $1$ to $1$.  Applying $\lambda$ to
+coefficients gives a linear cochain map
+\[
+ \operatorname{CE}(\mathfrak h,M)
+      \longrightarrow\operatorname{CE}(\mathfrak h,\mathbb C).
+\]
+Its composite with $r$ is a left inverse to the constant-ghost
+inclusion.  This proves \eqref{ivq:localized-higher-injection}.
+
+Every total spatial derivative of an autonomous expression has a
+positive matter or ghost jet, including derivatives of the inverted
+polynomials.  Thus $r\partial=0$, and the same left inverse factors
+through the local-functional quotient.  This proves
+\eqref{ivq:localized-functional-higher}.  All maps act coefficientwise
+in the dispersion parameter.  In particular the argument uses an
+explicit cochain retraction, not an exchange of cohomology with an
+inverse limit.
+\end{proof}
+
+For $H=SL_2$, the constant-ghost cubic consequently remains nonzero
+in both targets, even with either or both radial discriminants
+inverted.  The absolute complex on precisely this localized domain
+cannot be quasi-isomorphic to an algebra concentrated in degree
+zero.  This is compatible with the formal radial DS correspondence:
+that correspondence constructs a degree-zero sector and does not
+remove the constant gauge ghosts of the full absolute complex.
+
+The splitting just constructed is not asserted to preserve products,
+spatial derivatives under inclusion, or PVA brackets.  The quotient
+by total derivatives is used only as a cochain vector space.  The
+local-finiteness argument must not be extended automatically to
+arbitrary formal completions in the retained currents or to further
+non-invariant denominators.  Relative or basic BRST cochains that
+remove constant gauge ghosts also change the hypotheses.  No quantum
+BFV or four-dimensional BV pushforward assertion is made.
+
+\begin{corollary}[Characteristic coefficients multiply nontrivial ghost classes]
+\label{ivq:spectral-coefficient-ghost-injection}
+For a chosen set $\Xi$ of simple zeros in the three-pole model \eqref{p1:model}, let $\mathcal B^{\mathrm{spec}}_\Xi$ be the algebra defined
+in the ordinary pole-current realization by the undifferentiated
+characteristic coefficients of $J(\zeta)=\sum_iJ_i/(\zeta-q_i)$, $\zeta\in\Xi$,
+and the permitted inverse discriminants.  For a product numerator,
+one may use the characteristic coefficients in the chosen simple
+factors.  Then multiplication by their physical representatives
+induces an injective homomorphism of graded commutative algebras
+\begin{equation}
+ \mathcal B^{\mathrm{spec}}_\Xi
+       \otimes H^*(\mathfrak h,\mathbb C)
+ \longhookrightarrow
+ H^*\!\left(\mathcal C_{D,\omega}^{\mathrm{cl},D},Q\right).
+ \label{ivq:spectral-coefficient-ghost-map}
+\end{equation}
+In particular, for $H=SL_2$, every nonzero element of
+$\mathcal B^{\mathrm{spec}}_\Xi$ multiplies the constant-ghost
+cubic to a nonzero physical cohomology class.
+\end{corollary}
+
+\begin{proof}
+At a twist zero the affine term in the transformation of
+$\Gamma(\zeta)$ vanishes.  Its characteristic coefficients and
+inverse discriminant are therefore strong physical BRST cocycles.
+They define a cochain algebra map
+$\mathcal B^{\mathrm{spec}}_\Xi\otimes
+\operatorname{CE}(\mathfrak h)\to
+\mathcal C_{D,\omega}^{\mathrm{cl},D}$, with zero differential on
+the first factor.  Under the restriction $r$ of
+\eqref{ivq:localized-ce-restriction}, their images lie in $M^H$.
+The full row rank of the same Cauchy evaluation matrix allows the
+chosen zero currents to vary independently and proves that
+$r:\mathcal B^{\mathrm{spec}}_\Xi\to M^H$ is injective.
+
+Represent a possible kernel element as a finite sum
+$\sum_j b_j\otimes[\alpha_j]$, with the $b_j$ linearly independent
+and the $\alpha_j$ Chevalley--Eilenberg cocycles.  Choose linear
+functionals $\ell_i:M^H\to\mathbb C$ satisfying
+$\ell_i(r(b_j))=\delta_{ij}$.  Each composition $\ell_i Rr$,
+acting on coefficients, is a cochain map to
+$\operatorname{CE}(\mathfrak h,\mathbb C)$.  If the displayed
+combination were a BFV boundary, applying these maps would make
+every $\alpha_i$ a Chevalley--Eilenberg boundary.  This proves
+injectivity; multiplication is preserved by the original cochain
+algebra map.  No computation of the full cohomology
+$H^*(\mathfrak h,M)$ is required.
+\end{proof}
+
+The coefficients in this corollary are pointwise characteristic
+functions, not Fourier zero modes.  The algebra
+$\mathcal B^{\mathrm{spec}}_\Xi$ is not closed under the spatial
+derivative.  Accordingly \eqref{ivq:spectral-coefficient-ghost-map}
+is neither a PVA nor a differential-algebra assertion, and it is
+not a tensor-product theorem for the full radial jet algebra.
+
+\subsubsection{The nontrivial affine ghost descent class}
+
+The Cartan-to-affine ghost descent is standard current-algebra
+cohomology \cite[Section~8]{BKVConformal}.  Its role here is to
+detect a nonzero
+local-functional class of the actual complex.  This is a statement
+about classical BFV cohomology; it does not compute the coefficient
+of a four-dimensional quantum anomaly.
+
+\begin{proposition}[Nontriviality of the affine ghost cocycle]
+\label{ivq:actual-affine-ghost-class}
+Let $\kappa$ be an invariant symmetric form on $\mathfrak h$ whose
+restriction to at least one simple factor is nonzero.  In either the
+regular domain of Proposition~\ref{ivq:actual-ce-retraction} or the
+invariant-localized domain of
+Proposition~\ref{ivq:localized-ce-retraction}, define
+\begin{equation}
+ \omega_2=\kappa_{ab}c^a\partial c^b,
+ \qquad
+ \omega_3=\frac16\kappa_{ad}f_{bc}{}^d c^ac^bc^c.
+ \label{ivq:ghost-descent-pair}
+\end{equation}
+Then
+\begin{equation}
+ Q\omega_2=\partial\omega_3,
+ \qquad Q\omega_3=0,
+ \qquad
+ [\omega_2]\ne0\quad\hbox{in}\quad
+ H^2(\mathcal C/\partial\mathcal C,Q).
+ \label{ivq:nonzero-ghost-descent}
+\end{equation}
+These assertions also hold coefficientwise in the specified formal
+dispersion completion.
+\end{proposition}
+
+\begin{proof}
+With $Qc^a=-f_{bc}{}^ac^bc^c/2$, invariance of $\kappa$ makes
+$f_{abc}=\kappa_{ad}f_{bc}{}^d$ completely antisymmetric.
+The odd Leibniz rule gives
+\[
+ Q\omega_2=\frac12f_{abc}c^ac^b\partial c^c
+          =\partial\omega_3.
+\]
+Jacobi and invariance give $Q\omega_3=0$.  The Cartan cocycle
+$\omega_3$ is nonzero in $H^3(\mathfrak h,\mathbb C)$: restrict to
+a root $\mathfrak{sl}_2$ in a simple factor on which $\kappa$ is
+nonzero, and use the explicit degree-three computation of
+Corollary~\ref{ivq:actual-sl2-h3}.  The corresponding retraction
+therefore proves that $\omega_3$ is not a BFV boundary on either
+of the stated domains.
+
+We need only a ghost-degree version of the differential-constant
+lemma.  If $\partial F=0$ for a finite-jet cochain, let $N$ be its
+highest occurring ghost or antighost jet order.  The independent
+new variables $c^{a,(N+1)}$ and $b_a^{(N+1)}$ in $\partial F$
+have coefficients equal, up to the exterior sign convention, to
+the corresponding derivatives of $F$ with respect to the order
+$N$ ghost variables.  These coefficients must all vanish.
+Descending on $N$ removes every ghost and antighost variable.
+Consequently $\ker\partial$ has no nonzero component of nonzero
+ghost number.  Matter-coordinate relations and matter-only
+denominators do not affect this argument, since their spatial
+derivatives create no ghost jets.
+
+If $\omega_2=QF+\partial G$ with $F$ of ghost number one and $G$
+of ghost number two, applying $Q$ would give
+\[
+ \partial(\omega_3-QG)=0.
+\]
+The parenthesis has ghost number three, so the preceding lemma
+would imply $\omega_3=QG$, a contradiction.  This proves
+\eqref{ivq:nonzero-ghost-descent}.  For the formal completion,
+apply the finite-jet argument to each coefficient; no uniform
+jet-order bound across the dispersion series is required.
+\end{proof}
+
+In the $\mathfrak{sl}_2$ basis $h,e,f$ with
+$[h,e]=2e$, $[h,f]=-2f$, $[e,f]=h$ and
+$\kappa(h,h)=2$, $\kappa(e,f)=1$, these representatives are
+\[
+ \omega_2=2c^h\partial c^h+c^e\partial c^f+c^f\partial c^e,
+ \qquad \omega_3=2c^hc^ec^f.
+\]
+Thus a nontrivial affine ghost obstruction class is already present
+in the actual classical local-functional complex, including its
+radial discriminant localization.  Conditionally, if a genuine
+quantization of this specified BFV problem has a first uncancelled
+nilpotence obstruction whose cohomology class is a nonzero scalar
+multiple of $[\omega_2]$, regular local corrections inside the same
+complex cannot remove it.  We have not computed such a coefficient
+for the original four-dimensional action.  Bulk-relative inflow,
+new physical fields, or a different BRST domain require their own
+obstruction calculation; they are not excluded by this conditional
+consequence.
+
+\section{The conformal obstruction and the critical degeneration}
+\label{cf:section}
+
+\subsection{What the classical boundary levels determine}
+
+For $\omega=k\,dz/z$, the proposed benchmark has numerator
+$G_0^{(k)}\times G_0^{(1)}$ and diagonal denominator
+$G_0^{(k+1)}$. Stedman's superscripts denote levels of the classical
+Poisson algebra, not quantum affine levels \cite{Stedman}.
+More generally, absorb the common residue and normalization into two
+nonzero classical levels $a,b$, with $a+b\ne0$. The invariant form on
+the numerator is $a\kappa\oplus b\kappa$, and its diagonal restriction
+is $(a+b)\kappa$. The actual boundary symplectic form therefore gives
+commuting left currents $J_1,J_2$ with affine levels $a,b$; the opposite
+currents have the opposite brackets. This determines the leading
+classical levels without a quantum GKO assumption.
+In this subsection the indices $1,2$ on currents and group fields
+label the two numerator group factors at the finite defect, not two
+different spectral poles. The conformal one-form still has only its
+poles at zero and infinity.
+
+The corresponding chiral current algebra is
+\begin{equation}
+ \mathcal C_{\rm cl}(a,b)=
+ \operatorname{Com}_{\rm PVA}\left(J_1+J_2,
+       \mathcal V^a_{\rm cl}(\mathfrak g_0)
+       \otimes\mathcal V^b_{\rm cl}(\mathfrak g_0)\right).
+ \label{cf:classical-coset}
+\end{equation}
+It injects into the physical reduction: its fields commute with the
+left diagonal current and, by \eqref{eq:currents-et}, with the opposite
+currents. They consequently commute with the residual moment map.
+On $\gamma_1=\gamma_2=1$ with vanishing group-field jets, the moment map
+vanishes for arbitrary numerator-current jets. Restriction to this
+constraint-satisfying family proves injectivity. It is a test family,
+not an assertion that these group fields can universally be gauge fixed
+to one.
+
+Put
+\begin{equation}
+ Q=bJ_1-aJ_2,\qquad A=\frac{J_1+J_2}{a+b},\qquad
+ D_A=\partial+[A,\cdot].
+ \label{cf:covariant-variables}
+\end{equation}
+Here $A$ transforms as a connection, and $Q,D_AQ,\ldots$ transform
+covariantly. The classical coset description of
+\cite{DBFH}, equations (2.6)--(2.11), gives
+\begin{equation}
+ \mathcal C_{\rm cl}(a,b)
+   \simeq\mathbb C[Q,D_AQ,D_A^2Q,\ldots]^{G_0}
+ \label{cf:invariant-ring}
+\end{equation}
+as graded differential algebras. One can see the converse directly:
+$A$ and the covariant jets of $Q$ form invertible jet coordinates;
+successive derivatives of the gauge parameter remove the $A$-jets,
+leaving simultaneous constant adjoint invariance on the covariant jets.
+This established invariant-theory mechanism is not a new result of the
+present work. Its consequence for the proposed four-dimensional
+benchmark is the following.
+
+\begin{proposition}[An explicit classical conformal mismatch]
+\label{cf:weight-four}
+For $\mathfrak g_0=\mathfrak{sl}_2$ and $ab(a+b)\ne0$, the classical
+coset \eqref{cf:classical-coset} is not the principal classical
+Virasoro differential algebra. In particular this applies to the
+classical levels $(k,1,k+1)$ for $k\ne0,-1$.
+\end{proposition}
+\begin{proof}
+Define
+\begin{equation}
+ T=\frac{\kappa(Q,Q)}{2ab(a+b)},\qquad
+ F=\kappa(D_AQ,D_AQ).
+ \label{cf:TF}
+\end{equation}
+Both commute with the diagonal current. Classical Sugawara gives
+\begin{equation}
+ T=\frac{\kappa(J_1,J_1)}{2a}
+    +\frac{\kappa(J_2,J_2)}{2b}
+    -\frac{\kappa(J_1+J_2,J_1+J_2)}{2(a+b)},
+ \qquad
+ \{T_\lambda T\}=(\partial+2\lambda)T.
+ \label{cf:witt}
+\end{equation}
+The last bracket has no scalar $\lambda^3$ term. Assign weight $n+1$
+to $D_A^nQ$. The adjoint invariant theory of $\mathfrak{sl}_2$ is that
+of three-dimensional rotations: pairings and alternating triple
+products generate the invariant ring. At weight four its basis is
+$T^2,\partial^2T,F$, whereas a freely generated Virasoro differential
+algebra has only the first two. For the following vector witnesses only, use the physical
+$\mathfrak{sl}_2$ basis with $f_{abc}=\epsilon_{abc}$ and
+$\kappa_{ab}=\delta_{ab}$; the basic-form convention is restored
+when discussing quantum levels. Independence is visible on the formal
+jet family
+\begin{equation}
+ A=0,\qquad Q=(1,0,0),\qquad
+ Q'=(0,t,0),\qquad Q''=(-t^2,0,0).
+\end{equation}
+The first three jets of $\kappa(Q,Q)$ are fixed, while $F=t^2$ varies.
+The physical injection just proved prevents this difference from
+being removed by the residual moment-map constraint.
+
+There is also an ungraded differential-algebra obstruction. On the
+allowed current family $Q=(r,0,0)$, $A=(0,s,0)$ with arbitrary
+functions $r,s$ and $r\ne0$, the same invariants are
+$T=r^2/[2ab(a+b)]$ and $F=(r')^2+r^2s^2$.
+The differential field generated by $r,s$ is algebraic over that
+generated by $T,F$, by solving these two quadratic equations.
+Thus $T,F$ are differentially algebraically independent, whereas
+the Virasoro differential algebra has differential transcendence
+degree one.
+\end{proof}
+
+\begin{proposition}[The complete localized rank-one differential algebra]
+\label{cf:coset-field}
+In the physical three-vector normalization used above, put
+\begin{equation}
+ \begin{gathered}
+ X_n=D_A^nQ,\qquad s=X_0\cdot X_0,\qquad F=X_1\cdot X_1,\\
+ U=\det(X_0,X_1,X_2),\qquad \Delta=sF-\frac{(s')^2}{4}.
+ \end{gathered}
+ \label{cf:coset-field-generators}
+\end{equation}
+For nonzero classical levels with \(ab(a+b)\ne0\),
+\begin{equation}
+ \mathcal C_{\rm cl}(a,b)[\Delta^{-1}]
+   =\mathbb C\{s,F,U\}[\Delta^{-1}],\qquad
+ \operatorname{Frac}\mathcal C_{\rm cl}(a,b)
+   =\mathbb C\langle s,F,U\rangle,
+ \label{cf:coset-field-presentation}
+\end{equation}
+as differential algebras and differential fields, respectively.
+Here \(\mathbb C\{s,F,U\}\) is a freely generated differential
+polynomial algebra. In particular the differential transcendence
+degree of the classical current coset is exactly three.
+\end{proposition}
+
+\begin{proof}
+On invariant functions ordinary differentiation can be computed by
+applying \(D_A\) to each vector argument. Put
+\begin{equation}
+ p=\frac{s'}2,\qquad q=\frac{s''}2-F,\qquad r=\frac{F'}2,
+ \qquad
+ \alpha=\frac{Fq-pr}{\Delta},\quad
+ \beta=\frac{sr-pq}{\Delta},\quad
+ \chi=\frac U\Delta.
+ \label{cf:frame-coefficients}
+\end{equation}
+Use the covariant frame
+\(E_0=X_0,E_1=X_1,E_2=X_0\times X_1\). Its Gram matrix and
+oriented volume are
+\begin{equation}
+ \bigl(E_i\cdot E_j\bigr)=
+ \begin{pmatrix}s&p&0\\p&F&0\\0&0&\Delta\end{pmatrix},
+ \qquad \det(E_0,E_1,E_2)=\Delta.
+\end{equation}
+Only \(\Delta\ne0\) is required; \(U\) need not be inverted.
+The metric and cross-product identities give
+\begin{align}
+ D_AE_0&=E_1,\nonumber\\
+ D_AE_1&=\alpha E_0+\beta E_1+\chi E_2,\nonumber\\
+ D_AE_2&=\chi p E_0-\chi s E_1+\beta E_2.
+ \label{cf:covariant-frame-equations}
+\end{align}
+These formulas recursively express every \(X_n\) in this frame
+with coefficients in \(\mathbb C\{s,F,U\}[\Delta^{-1}]\).
+Every pairing and alternating triple product of the \(X_n\) then
+belongs to that algebra. Such invariants generate
+\eqref{cf:invariant-ring}, proving the asserted localized generation.
+For example the first missing Gram entry is explicitly
+\begin{equation}
+ X_2\cdot X_2
+    =\frac{Fq^2-2pqr+sr^2+U^2}{\Delta}.
+ \label{cf:second-jet-norm}
+\end{equation}
+
+To prove differential independence, take three differential
+indeterminates \(\rho,\sigma,\tau\) and the allowed current family
+\begin{equation}
+ Q=(\rho,0,0),\qquad A=(0,\sigma,\tau).
+\end{equation}
+Its invariants are
+\begin{equation}
+ s=\rho^2,\qquad
+ F=(\rho')^2+\rho^2(\sigma^2+\tau^2),\qquad
+ U=\rho^3(\sigma\tau'-\tau\sigma').
+ \label{cf:three-function-witness}
+\end{equation}
+Let \(K=\mathbb C\langle s,F,U\rangle\), and set
+\(c=(F-(\rho')^2)/\rho^2\), \(d=U/\rho^3\).
+The element \(\rho\) is algebraic over \(K\), while
+\begin{equation}
+ \begin{pmatrix}\sigma'\\\tau'\end{pmatrix}
+ =\begin{pmatrix}c'/(2c)&-d/c\\d/c&c'/(2c)\end{pmatrix}
+       \begin{pmatrix}\sigma\\\tau\end{pmatrix}.
+ \label{cf:linear-reconstruction}
+\end{equation}
+Thus \(\mathbb C\langle\rho,\sigma,\tau\rangle\) is
+differentially algebraic over \(K\): all higher derivatives lie in
+\(K(\rho,\sigma,\tau)\). Its differential transcendence degree
+is three, so \(K\) also has differential transcendence degree three.
+Its three displayed differential generators are therefore
+independent. This proves the free presentation and the fraction-field
+assertion.
+\end{proof}
+
+The calculation refines the established classical invariant-theory
+description \cite{DBFH}; it is an explicit moving-frame computation
+of that description, not a new coset realization. It makes the
+ungraded discrepancy with the rank-one principal DS algebra decisive:
+the latter has differential transcendence degree one. Equation
+\eqref{cf:coset-field-presentation} describes the differential algebra;
+it does not identify its Poisson brackets with those of three free
+bosons.
+
+
+The scalar term in \eqref{eq:critical-spin-two} already obstructs a
+weight-preserving PVA map from the critical center into this coset.
+Theorem~\ref{cf:vacuum} gives the stronger, ungraded obstruction in
+the full regular physical algebra.
+
+\subsection{The three limits have different parameters}
+
+Let $\hbar$ denote the four-dimensional perturbative parameter, in the
+algebraic convention that the first quantum commutator is $\hbar$
+times the classical bracket. A fixed conversion to an $i\hbar$
+convention does not change the following scaling argument.
+Here $a$ is the current level expressed in the basic invariant form,
+after the residue and bilinear-form normalization; it is not an
+unconverted residue of $\omega$. For any affine current-algebra
+completion with physical current $j$, the necessary leading bracket is
+\begin{equation}
+ [j^a{}_{\lambda}j^b]
+  =\hbar f^{ab}{}_cj^c+\hbar a\kappa^{ab}\lambda+O(\hbar^2),
+ \qquad J=j/\hbar,\qquad
+ K=\frac a\hbar+\delta+O(\hbar).
+ \label{cf:level-dictionary}
+\end{equation}
+Here $\delta$ is a possible finite renormalization; the classical
+symplectic form does not determine it. The Sugawara shift $h^\vee$
+is not, by itself, a computation of $\delta$.
+
+At fixed nonzero $a,b$, both quantum levels grow as $\hbar^{-1}$.
+Keeping the second quantum level equal to one instead requires
+$b=O(\hbar)$. Approaching $K=-h^\vee+\epsilon$ similarly requires
+$a=O(\hbar)$ if $\epsilon$ remains bounded. No finite level shift
+changes these conclusions. In particular a classical level-one
+factor is not the simple quantum algebra $L_1(\mathfrak g)$.
+For $\mathfrak{sl}_2$, the latter already imposes
+$e_{-1}^2|0\rangle=0$, whose leading symbol is absent from the free
+classical current algebra. A Li or PBW filtration of this quotient
+cannot be substituted without proof for the fixed-residue limit
+\eqref{cf:level-dictionary}.
+
+\paragraph{A concrete level-one filtration check.}
+The difference can already be seen in the degree-zero Li quotient
+$R_{L_1}=L_1(\mathfrak{sl}_2)/C_2(L_1(\mathfrak{sl}_2))$.
+In Chevalley coordinates $[h,e]=2e$, $[e,f]=h$, the standard
+integrable singular vector $e_{-1}^2\mathbf1$ and its adjoint orbit
+give
+\begin{equation}
+ R_{L_1}\simeq
+ \frac{\mathbb C[e,h,f]}
+ {(e^2,eh,h^2-2ef,hf,f^2)},\qquad
+ \operatorname{Hilb}(R_{L_1};q)=1+3q+q^2.
+ \label{cf:level-one-C2}
+\end{equation}
+This elementary form of the integrable affine quotient uses the
+standard level-one null relation \cite{FrenkelZhu}.
+To verify equality, the displayed ideal makes every cubic monomial
+zero and leaves the basis $1,e,h,f,ef$, so it gives an upper bound
+of five on the dimension. The three weight-one currents survive.
+At weight two, $C_2$ is the adjoint space of current derivatives;
+it cannot contain the nonzero invariant Sugawara state, whose
+central charge is one. Thus the three indicated graded pieces
+survive and there is no further quotient. The program
+\texttt{verify\_level\_one\_filtration.py} checks the ideal, its
+Poisson stability and these reductions.
+
+The reduced spectrum of \eqref{cf:level-one-C2} is a point; its
+nonzero quadratic invariant is nilpotent. In contrast, the
+unconstrained classical current algebra has the polynomial
+zero-jet ring $\mathbb C[\mathfrak{sl}_2^*]$. This does not compute
+the entire Li associated graded as an arc algebra, nor assert
+that the Li quotient is the physical classical phase space. It
+exhibits explicitly why a simple quantum level-one factor, its
+filtration, and a nonzero fixed classical level cannot be
+interchanged in the proposed benchmark.
+
+
+For comparison, the established quantum theorem for simply laced
+$\mathfrak g$ is \cite{ACL}
+\begin{equation}
+ \operatorname{Com}\left(V^{K+1}(\mathfrak g),
+              V^K(\mathfrak g)\otimes L_1(\mathfrak g)\right)
+ \simeq\mathcal W^\ell(\mathfrak g),\qquad
+ \ell+h^\vee=\frac{K+h^\vee}{K+h^\vee+1},
+ \label{cf:ACL}
+\end{equation}
+for $K+h^\vee\notin\mathbb Q_{\leq0}$; its generic-family version
+will be used below. The simple admissible theorem uses simple
+numerator and $W$-algebra quotients. Neither theorem identifies the
+classical algebra \eqref{cf:classical-coset}. Furthermore, a standard
+quantum coset BRST realization requires auxiliary level
+$-(K+1)-2h^\vee$ to cancel the adjoint ghost anomaly
+\cite{HwangRhedin}. Classical level cancellation alone does not derive
+that quantum boundary normalization.
+
+\subsection{An explicit flat critical-tangent replacement}
+
+Although the fixed-residue classical identification fails, a different
+limit has a precise meaning. All brackets in this subsection are
+quantum vertex brackets until divided by the critical parameter.
+Formal families are taken weightwise: their underlying modules are the
+graded direct sums of the finite-weight modules extended to
+$R=\mathbb C[[\epsilon]]$. This convention does not silently adjoin
+infinite sums of unbounded conformal weight.
+
+\begin{theorem}[Flat critical coset forms in ranks one and two]
+\label{cf:critical-flat}
+For $\mathfrak g=\mathfrak{sl}_2$ or $\mathfrak{sl}_3$, set
+$R=\mathbb C[[\epsilon]]$ and $K=-h^\vee+\epsilon$.
+Inside $V_R^K(\mathfrak g)\otimes L_1(\mathfrak g)$ there is a flat
+$R$-vertex subalgebra whose generic fiber is the coset
+\eqref{cf:ACL} and whose special fiber is the critical vacuum center.
+The specialization is an isomorphism for the Poisson brackets obtained
+by dividing by $\epsilon$. This is a statement about the quantum-level
+parameter $\epsilon$, not the four-dimensional parameter $\hbar$.
+\end{theorem}
+\begin{proof}
+For $\mathfrak{sl}_2$, let $S_J=\frac12\sum_a:J^aJ_a:$.
+The diagonal Sugawara denominator is $1+\epsilon$, hence
+\begin{equation}
+ u=\epsilon T_{\rm coset}
+   =S_J+\epsilon(T_{L_1}-T_{\rm diag})
+ \label{cf:sl2-map}
+\end{equation}
+is regular in the ambient family. Its exact bracket is
+\begin{equation}
+ [u_\lambda u]=\epsilon\left((\partial+2\lambda)u+
+       \left(\frac\epsilon{12}-\frac1{2(1+\epsilon)}\right)
+        \lambda^3\right).
+ \label{cf:sl2-integral-bracket}
+\end{equation}
+The $R$-span of ordered normal monomials in $u$ and its derivatives
+is closed under vertex products. Its reductions are independent
+differential monomials in $S_J$, as is already seen from their PBW
+quadratic symbols on a generic Cartan jet. At each weight a relation
+therefore forces every coefficient into $\epsilon R$; iteration forces
+all coefficients to vanish, proving freeness. The same argument proves
+saturation: if $\mathcal B_R$ denotes this span and $\mathcal A_R$ the
+ambient family, then
+$\mathcal B_R\cap\epsilon\mathcal A_R=\epsilon\mathcal B_R$.
+Thus its reduction actually embeds into the ambient critical algebra.
+These images generate the rank-one center. Hence
+$u\bmod\epsilon\mapsto S_J$, with bracket
+$(\partial+2\lambda)S_J-\lambda^3/2$.
+
+For $\mathfrak{sl}_3$ we regularize the cubic coset generator of
+\cite{BaisCoset}, retaining its normalization explicitly. Use $\kappa(X,Y)=\operatorname{tr}(XY)$ and trace-dual bases
+$t_a,t^a$, and put
+\begin{equation}
+ \begin{gathered}
+ d^{abc}=\tfrac12\operatorname{tr}
+                 \bigl(t^a(t^bt^c+t^ct^b)\bigr),\\
+ (C_{300},C_{210},C_{120},C_{030})
+       =d^{abc}(:J_aJ_bJ_c:,:J_aJ_bj_c:,
+                    :J_aj_bj_c:,:j_aj_bj_c:).
+ \end{gathered}
+ \label{cf:cubic-basis}
+\end{equation}
+Here $J,j$ initially have levels $K,L$. The fully contracted fields
+are defined by the corresponding products of $(-1)$ current modes on
+the vacuum. The diagonal zero modes kill them, and modes at least two
+vanish by symmetry and tracelessness of $d$. The mode-one equations
+for coefficients $(c_{300},c_{210},c_{120},c_{030})$ are
+\begin{equation}
+ \begin{split}
+ 3(K+3)c_{300}+Lc_{210}&=0,\\
+ (2K+3)c_{210}+(2L+3)c_{120}&=0,\\
+ Kc_{120}+3(L+3)c_{030}&=0.
+ \end{split}
+ \label{cf:cubic-equations}
+\end{equation}
+With $c_{300}=1$, they give
+\begin{equation}
+ \begin{split}
+ W_{\rm raw}={}&C_{300}-\frac{3(K+3)}L C_{210}
+    +\frac{3(K+3)(2K+3)}{L(2L+3)}C_{120}\\
+ &-\frac{K(K+3)(2K+3)}{L(L+3)(2L+3)}C_{030}.
+ \end{split}
+ \label{cf:cubic-raw}
+\end{equation}
+Commuting the total Sugawara modes through these cubic states shows
+that $L_1,L_2,L_3$ kill $W_{\rm raw}$; thus it is a coset primary.
+The invariant tensor has squared norm $20/3$. Affine-mode commutation
+gives the diagonal two-point Gram matrix
+\begin{equation}
+ \operatorname{diag}\left(
+ 20K(K+3)(2K+3),\ \tfrac{20}3KL(2K+3),\
+ \tfrac{20}3KL(2L+3),\ 20L(L+3)(2L+3)\right).
+ \label{cf:cubic-gram}
+\end{equation}
+Substitution in \eqref{cf:cubic-raw} therefore gives the norm
+\begin{equation}
+ N(K,L)=\frac{20K(K+3)(2K+3)(K+L+3)(K+L+6)
+                         (2K+2L+9)}{L(L+3)(2L+3)}.
+ \label{cf:cubic-norm}
+\end{equation}
+These identities require only the affine mode algebra; the accompanying
+program checks every component, including PBW reordering signs.
+
+Now take $L=1$, $K=-3+\epsilon$. The cubic field is regular and
+$W_{\rm raw}=S_3+O(\epsilon)$, where $S_3=C_{300}$ is the critical
+cubic generator. The affine identities just computed descend through
+the unital quotient $V^1\to L_1$: scalar OPE coefficients are preserved.
+Moreover $W_{\rm raw}\bmod\epsilon=S_3\otimes\mathbf1\ne0$, so
+this field survives both that quotient and passage to the generic
+fiber. Its norm is
+$N(\epsilon)=\epsilon(\epsilon-3)(\epsilon+1)(\epsilon+4)
+(2\epsilon-3)(2\epsilon+5)$.
+The coset central charge and normalized generators are
+\begin{equation}
+ \begin{gathered}
+ c=2-\frac{24}{\epsilon(\epsilon+1)},\qquad
+ U=\epsilon T_{\rm coset},\qquad V=\alpha(\epsilon)W_{\rm raw},\\
+ \alpha(\epsilon)^2=
+ \frac{2}{3(\epsilon+1)^2(2\epsilon-3)(2\epsilon+5)}.
+ \end{gathered}
+ \label{cf:sl3-integral-generators}
+\end{equation}
+Choose either square root $\alpha(0)^2=-2/45$; it extends uniquely
+as a unit of $R$. Then $W=V/\epsilon$ has the usual $W_3$ norm $c/3$.
+By \eqref{cf:ACL}, the generic coset is the universal $W_3$ algebra.
+Its primary weight-three space is one-dimensional: the other
+weight-three state is $\partial T_{\rm coset}$, which is not primary.
+Consequently the nonzero primary $W_{\rm raw}$ spans that line, and
+the norm $c/3$ identifies $W$, up to sign, with the standard generator.
+This imports the full $W_3$ OPE, including its nonlinear term; it is
+not inferred from the norm alone in the universal two-level coset.
+
+For an explicit regular-coefficient certificate, put
+\begin{equation}
+ a_\epsilon=\frac\epsilon{180}-\frac1{15(1+\epsilon)},\qquad
+ b_\epsilon=\frac{4(1+\epsilon)}{4\epsilon(1+\epsilon)-15}.
+ \label{cf:W3-coefficients}
+\end{equation}
+The standard brackets \cite{BaisCoset} become
+\begin{align}
+ \epsilon^{-1}[U_\lambda U]
+  &=(\partial+2\lambda)U+
+       \left(\frac\epsilon6-\frac2{1+\epsilon}\right)\lambda^3,
+       \nonumber\\
+ \epsilon^{-1}[U_\lambda V]&=(\partial+3\lambda)V,\nonumber\\
+ \epsilon^{-1}[V_\lambda V]
+  &=a_\epsilon\lambda^5+\frac U3\lambda^3+
+       \frac{U'}2\lambda^2\nonumber\\
+  &\quad+\left(\frac3{10}(1-\epsilon b_\epsilon)U''
+                       +b_\epsilon:UU:\right)\lambda\nonumber\\
+  &\quad+\left(\frac1{15}-\frac{3\epsilon b_\epsilon}{20}\right)U'''
+                       +\frac{b_\epsilon}{2}\partial:UU:.
+ \label{cf:W3-integral-brackets}
+\end{align}
+All coefficients belong to $R$, proving closure and divisibility of
+the generator brackets by $\epsilon$. The critical images of the
+normal monomials are independent:
+the PBW symbols of $S_2,S_3$ are the two Chevalley invariants, and the
+jet Jacobian is triangular with generically invertible diagonal.
+The same independence-and-saturation argument as in rank one gives an
+$R$-free integral form whose special fiber embeds in the ambient one.
+By the critical-center theorem \cite{FrenkelCritical} they generate
+the entire center. The specialization is explicitly
+\begin{equation}
+ U\bmod\epsilon\longmapsto S_2,\qquad
+ V\bmod\epsilon\longmapsto\alpha(0)S_3.
+ \label{cf:sl3-map}
+\end{equation}
+Since the images are central in the ambient critical vertex algebra,
+the divided ambient bracket agrees with its intrinsic critical Poisson
+bracket. This proves the theorem.
+\end{proof}
+
+For completeness, the nonlinear rank-two brackets produced by this
+specialization are
+\begin{align}
+ \{U_\lambda U\}&=(\partial+2\lambda)U-2\lambda^3,
+ \qquad \{U_\lambda V\}=(\partial+3\lambda)V,\nonumber\\
+ \{V_\lambda V\}
+ &=-\frac{\lambda^5}{15}+\frac U3\lambda^3
+      +\frac{U'}2\lambda^2
+      +\left(\frac3{10}U''-\frac4{15}U^2\right)\lambda\nonumber\\
+ &\hspace{1em}+\frac1{15}U'''-\frac2{15}(U^2)'.
+ \label{cf:W3-poisson}
+\end{align}
+Thus the check includes the nonlinear product, not just the central
+charge. Cubic coset technology, the $W$-algebra theorem, and the
+critical-center theorem are established mathematics; our use of them
+specifies the actual maps and the distinct limit needed to repair the
+conformal motivation. We have neither specialized an unspecified whole
+commutant at an exceptional level nor inferred a four-dimensional
+quantum BV pushforward. The specified flat form is essential.
+\subsection{Normalization and Ward corrections in the paired WZW completion}
+\label{p1:inherited-quantum}
+
+Several exact quantum calculations are available in the paired WZW
+completion of the physical charge construction
+\cite{QuantumCharges,MissionC}.  They provide useful checks on the
+parameter distinction, but the chosen chiral completion is not a
+derivation of the complete four-dimensional observable algebra.
+For the compact generators $t_a=-i\sigma_a/2$ and physical form
+$\langle X,Y\rangle=-2\operatorname{Tr}_2(XY)$, the central coefficient
+of the quantum Cartesian modes is $k/\hbar$.  The conventional
+basic $\widehat{\mathfrak{sl}}_2$ level, denoted $K_{\rm bas}$ here to
+avoid confusion with the classical $\ell_i$, is therefore
+\begin{equation}
+ K_{\rm bas}=\frac{2k}{\hbar}.
+ \label{p1:compact-level}
+\end{equation}
+This factor of two is a conversion of invariant forms.  It is not
+a finite one-loop level shift.  In the two-pole product-group
+benchmark, $k=\hbar=1$ gives the specified integrable completion
+\begin{equation}
+ \operatorname{Com}\left(L_8(\mathfrak{sl}_2),
+                  L_2(\mathfrak{sl}_2)^{\otimes4}\right),
+ \qquad c=4\frac{3\cdot2}{2+2}-\frac{3\cdot8}{8+2}
+          =\frac{18}{5}.
+ \label{p1:level-two-benchmark}
+\end{equation}
+Calling this a level-one theory would change the normalization or the
+value of $\hbar$.
+
+The same comparison distinguishes a vector constraint from a
+holomorphic coset BRST complex.  Oppositely oriented left and right
+vector-current central terms cancel.  A holomorphic auxiliary current
+must instead have level $-K-2h^\vee$ when the matter diagonal level is
+$K$, because the adjoint ghosts contribute $2h^\vee$
+\cite{HwangRhedin}.  Thus the example in
+\eqref{p1:level-two-benchmark} has matter, auxiliary and ghost levels
+$(8,-12,4)$.  The auxiliary current is not obtained by simply replacing
+the opposite classical current by a holomorphic level-$-8$ current.
+
+There is also an exact Ward completion that is weaker than a Virasoro
+lift.  Let $J_i$ be independent basic-form affine currents at noncritical
+levels $K_i$, and put
+\begin{equation}\begin{gathered}
+ f_i(z)=\frac1{z-q_i},\quad
+ \varphi_K(z)=\sum_iK_i f_i(z),\quad
+ \Gamma_K(z)=\sum_i f_i(z)J_i,\\
+ T_i=\frac{:J_i\cdot J_i:}{2(K_i+h^\vee)},\quad
+ \Omega_K(z)=\sum_i f_i(z)T_i.
+ \label{p1:quantum-gaudin-data}
+\end{gathered}\end{equation}
+With $Q_K=\frac12:\Gamma_K\cdot\Gamma_K:$, the double-pole Ward
+coefficient of $J_{\rm tot}$ is
+$\varphi_K\Gamma_K-h^\vee\partial_z\Gamma_K$.  Therefore
+\begin{equation}
+ S_K(z)=Q_K(z)+h^\vee\partial_z\Omega_K(z)
+                         -\varphi_K(z)\Omega_K(z)
+ \label{p1:quantum-ward-completion}
+\end{equation}
+commutes with the total affine current.  The proof uses
+$J_{\rm tot}^a(u)T_i(v)\sim J_i^a(v)/(u-v)^2$:
+the three double poles in \eqref{p1:quantum-ward-completion}
+cancel term by term.  At a zero of $\varphi_K$, the correction is
+$-h^\vee\sum_i f_i^2T_i$.  This is the established quadratic affine
+Gaudin expression \cite{FY}, not a critical-center identification.
+In a Rees current family its correction is proportional to $\hbar$,
+with fixed classical spectral zeros.
+
+Ward closure and commutativity do not determine the physical
+normalization of a Hamiltonian.  If $K_\Sigma=\sum_iK_i\ne0$, a
+residue calculation gives
+\begin{equation}
+ \sum_{\varphi_K(\zeta)=0}
+      \frac{S_K(\zeta)}{\varphi_K'(\zeta)}
+ =-\frac{K_\Sigma+h^\vee}{K_\Sigma}
+       \left(\sum_iT_i-T_{\rm tot}\right).
+ \label{p1:quantum-translation-normalization}
+\end{equation}
+Consequently a common factor $K_\Sigma/(K_\Sigma+h^\vee)$ is needed
+when the chosen comparison requires the translation-normalized coset
+stress.  Section~\ref{p1:current} shows that Ward completion alone does
+not make an individual zero field into a regular Virasoro field.
+
+These calculations also leave global data visible.  For
+$(SU(2)\times SU(2)\times SU(2))/\langle(-1,-1,-1)\rangle$,
+a representation $(j_1,j_2;j_B)$ defines a genuine line only if
+$(-1)^{2(j_1+j_2+j_B)}=1$.  This follows by evaluating the common
+central element.  Local BRST closure cannot change that character;
+a charged endpoint, a paired line or a retained lift is additional
+operator data.  The corresponding simple-current sign obstruction
+in the parent-labelled WZW completion is discussed in
+\cite{QuantumCharges} and the companion analysis
+\cite{CompanionGluing}.
+
+Finally, a regulated relative quantum-BV pushforward has been
+constructed for the actual quadratic momentum and
+constraint-multiplier sector \cite[Section~5]{MissionC}.  It is an
+exact finite-cell Gaussian retraction over unfixed group fields on a
+regular stabilizer-free chart.  That chart excludes the identity
+configuration used in the vacuum theorem.  The remaining group,
+ghost and bulk integrations, composite-operator renormalization and
+time-translation Ward identity are not computed by that partial
+pushforward.  Its existence is therefore consistent with the
+obstructions below and should not be confused with a complete
+quantization or with the absence of all four-dimensional quantum
+calculations.
+\section{A quantum-current obstruction beyond a homogeneous ansatz}\label{p1:current}
+\label{sp:quantum-lift}
+The zeroes of the twist select classical quadratic stresses in the
+ordinary current commutant.  We ask whether the stress selected by the
+positive zero of \eqref{p1:model} can be quantized inside that current
+algebra.  This is weaker than constructing the full quantum reduction,
+but the answer is already negative in the following specified family. Introduce an algebraic
+deformation parameter $\hbar_q$, and define three universal affine
+vacuum algebras by
+\begin{equation}
+ [J_i^a(m),J_j^b(n)]
+  =\delta_{ij}\hbar_q\bigl(\epsilon_{abc}J_i^c(m+n)
+                +\kappa_i m\delta^{ab}\delta_{m+n,0}\bigr),
+       \qquad (\kappa_1,\kappa_2,\kappa_3)=(3,2,3).
+ \label{sp:eq:quantum-rees-current}
+\end{equation}
+Take the commutant of the diagonal affine currents. The invariant form
+is the dot pairing on the basis $[t_a,t_b]=\epsilon_{abc}t_c$, for which the
+Killing form is $-2\delta^{ab}$; the corresponding Sugawara denominator
+is $\kappa_i-\hbar_q$. The fixed numerical factor $1/(2\pi)$ has been
+absorbed by rescaling currents and the algebraic parameter.
+No identification of $\hbar_q$ with the four-dimensional perturbative
+parameter or a physical WZW level convention is asserted.
+
+\begin{theorem}[No regular weight-two Virasoro lift of the zero stress]
+\label{sp:thm:quantum-zero-stress}
+In the universal diagonal commutant specified by
+\eqref{sp:eq:quantum-rees-current}, there is no formal conformal-weight-two
+field $\widehat T_+=T_++O(\hbar_q)$ satisfying a Rees Virasoro bracket
+\begin{equation}
+ [\widehat T_+{}_{\lambda}\widehat T_+]
+    =\hbar_q(\partial+2\lambda)\widehat T_+
+                     +\text{a scalar multiple of }\lambda^3,
+\end{equation}
+where $T_+=Q_{M_0}$ and $M_0$ is the explicit zero-stress matrix
+in \eqref{sp:eq:quantum-zero-matrix}.
+The first-order obstruction remains nonzero under arbitrary
+first-order level shifts $\kappa_i\mapsto\kappa_i+\hbar_q\delta_i$.
+\end{theorem}
+
+\begin{proof}
+Every regular invariant weight-two field has the form
+\begin{equation}
+ Q_M=\frac12\sum_{i,j=1}^3M_{ij}\sum_{a=1}^3:J_i^aJ_j^a:,
+       \qquad M=M^t.
+\end{equation}
+There is no invariant derivative of a single adjoint current. Direct
+mode commutation gives the diagonal-current condition
+\begin{equation}
+ M\boldsymbol\kappa-\hbar_q\operatorname{diag}(M)=0.
+ \label{sp:eq:quantum-coset-matrix}
+\end{equation}
+Here $\operatorname{diag}(M)$ denotes the column of diagonal entries.
+For example, the $J_i^a(1)$ action on
+$\tfrac12\sum_bJ_i^b(-1)^2\lvert0\rangle$ is
+$\hbar_q(\kappa_i-\hbar_q)J_i^a(-1)\lvert0\rangle$.
+
+The affine--Virasoro master equation is a standard construction
+\cite{HalpernKiritsis}; the present calculation specializes it to the
+physical zero stress. The product
+$Q_M{}_{(1)}Q_N=\hbar_q Q_{P(M,N)}$ has
+\begin{align}
+ P(M,N)_{ii}
+  &=2\sum_k\kappa_kM_{ik}N_{ik}
+                         -2\hbar_qM_{ii}N_{ii},\nonumber\\
+ P(M,N)_{ij}
+  &=\sum_k\kappa_k(M_{ik}N_{kj}+N_{ik}M_{kj})\nonumber\\
+  &\quad+\hbar_q\bigl(2M_{ij}N_{ij}
+       -M_{ij}(N_{ii}+N_{jj})-N_{ij}(M_{ii}+M_{jj})\bigr),
+         \qquad i\ne j.
+ \label{sp:eq:quantum-griess}
+\end{align}
+This follows by applying
+$\sum_{ij,a}M_{ij}J_i^a(-1)J_j^a(1)
+ +\tfrac12\sum_{ij,a}M_{ij}J_j^a(0)J_i^a(0)$ to the quadratic state.
+Higher positive modes annihilate that state. A necessary Virasoro
+condition is $P(M,M)=2M$.
+
+For the zero stress the classical matrix is
+\begin{equation}
+ M_0=\begin{pmatrix}
+ 1/48&1/16&-1/16\\
+ 1/16&3/16&-3/16\\
+ -1/16&-3/16&3/16
+ \end{pmatrix},\qquad
+ M_0\boldsymbol\kappa=0,\qquad M_0DM_0=M_0,
+ \quad D=\operatorname{diag}(3,2,3).
+ \label{sp:eq:quantum-zero-matrix}
+\end{equation}
+Write $M=M_0+\hbar_qX+O(\hbar_q^2)$, $X=X^t$. The first-order
+conditions are $C=0$ and $V=0$, where
+\begin{align}
+ C&=X\boldsymbol\kappa-\operatorname{diag}(M_0),\nonumber\\
+ V&=M_0DX+XDM_0-X+Q,\nonumber\\
+ Q_{ii}&=-M_{0,ii}^2,\qquad
+ Q_{ij}=M_{0,ij}^2-M_{0,ij}(M_{0,ii}+M_{0,jj})\quad(i\ne j).
+\end{align}
+Their explicit incompatible linear combination is
+\begin{equation}
+ -\frac34C_1+\frac14C_2-3V_{11}-2V_{12}+V_{22}
+                       =-\frac3{64}.
+ \label{sp:eq:quantum-lift-obstruction}
+\end{equation}
+All six entries of $X$ cancel. With level shifts,
+$C$ acquires $M_0\boldsymbol\delta$ and $V$ acquires
+$M_0\operatorname{diag}(\boldsymbol\delta)M_0$; these contributions
+also cancel in \eqref{sp:eq:quantum-lift-obstruction}. The contradiction
+proves the theorem before any scalar fourth-pole coefficient is fixed.
+\end{proof}
+
+\begin{corollary}[Arbitrary regular current corrections]
+\label{cf:ungraded-lift}
+Give the universal affine vacuum algebra in
+\eqref{sp:eq:quantum-rees-current} its standard weight grading
+\(\mathrm{wt}(J_i^a(-n)\mathbf1)=n\), and give
+\(\hbar_q\) weight zero. There is no formal field
+\begin{equation}
+ \widehat T=T_++\sum_{r\geq1}\hbar_q^r X_r
+\end{equation}
+in the same diagonal current commutant satisfying the Rees Virasoro
+bracket of Theorem~\ref{sp:thm:quantum-zero-stress}, even when the
+regular current states \(X_r\) are not required to be homogeneous.
+The statement also holds in a completion for which the coefficientwise
+weight projections and the vertex products used below are defined.
+\end{corollary}
+
+\begin{proof}
+The leading field \(T_+\) has weight two. The first nontrivial term
+of \(J_{\mathrm{diag}}^a(1)\widehat T=0\) occurs at order
+\(\hbar_q^2\), and its prescribed defect has weight one. A
+current's \((1)\)-mode lowers weight by one, so only
+\((X_1)_{\mathrm{wt}=2}\) can cancel this defect. The diagonal
+zero-mode condition makes this weight-two correction
+\(\mathfrak{sl}_2\)-invariant. Its PBW basis consists of quadratic
+current states and single-current derivatives; the latter are adjoint
+vectors and have no invariant component. Hence the correction is
+exactly \(Q_X\) for a symmetric three-by-three matrix \(X\).
+
+For the necessary Virasoro equation
+\(\widehat T_{(1)}\widehat T=2\hbar_q\widehat T\), project the
+order-\(\hbar_q^2\) term to weight two. The \((1)\)-product of
+a weight-two state and a weight-\(r\) state has weight \(r\), so
+again only \((X_1)_{\mathrm{wt}=2}\) contributes. The two
+projected equations are precisely the coset and Griess equations
+whose inconsistent linear combination is
+\eqref{sp:eq:quantum-lift-obstruction}. Higher-weight derivatives,
+higher-degree polynomials, and nonhomogeneous corrections therefore
+cannot remove the first-order obstruction.
+\end{proof}
+
+This extension still concerns the regular current vacuum algebra with
+the fixed classical leading field \(T_+\). Rational or algebraic
+localization, weight-zero group variables, and ghost-number-zero
+ghost composites enlarge its weight-two state space and are not
+covered. Applying the result to an enlarged physical BRST reduction
+would require a separate comparison with this current commutant.
+
+
+\begin{corollary}[Classification of liftable rank-one leading directions]
+\label{sp:cor:quantum-rankone}
+Let
+\begin{equation}
+ v(\sigma)=\left(1,\sigma,-1-\frac{2\sigma}{3}\right)^t,
+ \qquad M_0(\sigma)=\frac{v(\sigma)v(\sigma)^t}
+                                  {v(\sigma)^tDv(\sigma)},
+ \qquad \Delta(\sigma)=5\sigma^2+6\sigma+9.
+\end{equation}
+For $\sigma\in\mathbb P^1$ with $\Delta(\sigma)\ne0$ in the finite
+chart, these matrices parametrize the rank-one classical quadratic
+Virasoro directions in the diagonal commutant. A direction admits a
+regular formal weight-two Virasoro lift in
+\eqref{sp:eq:quantum-rees-current} if and only if it is one of the six
+directions in the following table:
+\begin{center}
+\begin{tabular}{c|c|c}
+GKO pair & pair direction $\sigma$ & complementary direction $\sigma$\\\hline
+$12$ & $-3/2$ & $1$\\
+$13$ & $0$ & $-3$\\
+$23$ & $\infty$ & $-3/5$
+\end{tabular}
+\end{center}
+This classifies classical leading directions, not the uniqueness or
+number of full quantum branches above them. The physical plus and
+minus zero stresses have $\sigma=3$ and $\sigma=-1$, respectively, and
+both fail the criterion.
+\end{corollary}
+
+\begin{proof}
+Use the residuals $C,V$ in the preceding proof with $M_0(\sigma)$.
+An identity valid for every symmetric correction $X$ is
+\begin{align}
+ &-\sigma(2\sigma+3)C_1+(2\sigma+3)C_2
+       -6\sigma(\sigma+3)V_{11}\nonumber\\
+ &\qquad-2(5\sigma^2-9)V_{12}
+            +2(5\sigma+3)V_{22}\nonumber\\
+ &\hspace{2cm}
+ =-\frac{3\sigma(\sigma-1)(\sigma+3)(2\sigma+3)(5\sigma+3)}
+          {2\Delta(\sigma)^2}.
+ \label{sp:eq:quantum-projector-obstruction}
+\end{align}
+The five finite directions in the table are therefore necessary.
+The remaining projective point is $\sigma=\infty$.
+For sufficiency, the standard exact GKO pair matrices are
+\begin{equation}
+ M^{ij}(\hbar_q)
+   =\frac{e_ie_i^t}{\kappa_i-\hbar_q}
+       +\frac{e_je_j^t}{\kappa_j-\hbar_q}
+       -\frac{(e_i+e_j)(e_i+e_j)^t}
+                    {\kappa_i+\kappa_j-\hbar_q}.
+\end{equation}
+Their complements are $M^{\mathrm{tot}}-M^{ij}$, where
+\begin{equation}
+ M^{\mathrm{tot}}(\hbar_q)
+  =\operatorname{diag}\left(\frac1{\kappa_1-\hbar_q},
+             \frac1{\kappa_2-\hbar_q},\frac1{\kappa_3-\hbar_q}\right)
+                  -\frac{\boldsymbol1\boldsymbol1^t}{8-\hbar_q}.
+\end{equation}
+Their six leading matrices are precisely those listed in the table,
+including the limit at infinity, and these known GKO fields have exact
+Virasoro brackets. Thus all six necessary directions do lift.
+\end{proof}
+
+The independent program \texttt{code/verify\_quadratic\_quantum\_lift.py}
+derives all 36 quadratic basis products from PBW affine-mode
+commutators and verifies \eqref{sp:eq:quantum-lift-obstruction} and
+\eqref{sp:eq:quantum-projector-obstruction}. As
+normalization checks, the exact total Sugawara coset and all three GKO
+pair/complement decompositions satisfy
+\eqref{sp:eq:quantum-coset-matrix}--\eqref{sp:eq:quantum-griess}.
+This theorem is a failure of one regular conformal lift in a specified
+ordinary current algebra. It does not obstruct the existence of quantum
+commuting integrals, whose zero-mode commutativity is weaker than a
+Virasoro OPE, or a quantum lift after adjoining nonpolynomial localized
+fields. If a localized quantum radial field with
+$[R_{\lambda}R]=\hbar_q\tau\lambda$ exists, its Sugawara field
+$:RR:/(2\tau)$ cannot extend to a regular weight-two current-coset
+field with the stated classical limit: the obstruction forces
+nonregular quantum corrections somewhere in that extension. No
+existence claim for such a quantum radial field is made here.
+In particular, the theorem is not an anomaly theorem for the original
+four-dimensional doubled theory.
+
+\section{Critical torsion and lifting in group chiral differential operators}\label{p1:cdo}
+\label{cdo:relative}
+
+Canonical group chiral differential operators provide a precise comparison
+object with two commuting affine actions.  This object is defined independently
+of four-dimensional Chern--Simons theory.  In the basic-form normalization (long roots of squared length two), with
+$h^\vee>0$,
+Arkhipov--Gaitsgory construct
+\begin{equation}
+ V^K(\mathfrak g)\xrightarrow{\ l\ }
+ \mathcal D^{\mathrm{ch}}_{G,K}
+ \xleftarrow{\ r\ }V^{-K-2h^\vee}(\mathfrak g),
+ \qquad [l(V^K){}_{\lambda}r(V^{-K-2h^\vee})]=0.
+ \label{cdo:levels}
+\end{equation}
+The shift in \eqref{cdo:levels} is the Killing-form anomaly
+\cite[Theorem~3.7]{AGCDO}.  Frenkel--Gaitsgory prove that these affine images
+are mutual commutants and, at the critical level,
+\begin{equation}
+ l(\mathfrak z)=l(V^{-h^\vee})\cap r(V^{-h^\vee})=r(\mathfrak z),
+ \qquad l|_{\mathfrak z}=r|_{\mathfrak z}\circ\eta,
+ \label{cdo:gluing}
+\end{equation}
+where \(\eta\) is the Dynkin involution associated with
+\(\lambda\mapsto-w_0\lambda\)
+\cite[Lemma~5.2, Corollary~5.3 and Theorem~5.4]{FGCDO}.
+
+\begin{proposition}[Quadratic relative defect and BRST survival]
+\label{cdo:quadratic}
+Put \(h=h^\vee\), \(d=\dim\mathfrak g\), and
+\(K=-h+\varepsilon\).  Let \(S_L,S_R\) be the quadratic
+Segal--Sugawara numerators of the two commuting affine actions.  The field
+\begin{equation}
+ F_\varepsilon=\frac{S_L-S_R}{\varepsilon}
+ \label{cdo:defect}
+\end{equation}
+is regular in the flat CDO family over \(\mathbb C[[\varepsilon]]\).
+Writing \(z_2=l(S)=r(S)\) at \(\varepsilon=0\), one has
+\begin{align}
+ [F_0{}_{\lambda}F_0]&=(\partial+2\lambda)F_0+\frac{d}{6}\lambda^3,
+ \label{cdo:vir}\\
+ [F_0{}_{\lambda}z_2]&=(\partial+2\lambda)z_2-\frac{hd}{12}\lambda^3.
+ \label{cdo:mixed}
+\end{align}
+In particular the common affine critical center is not central in the
+full CDO.  For one group CDO with diagonal conjugation BRST reduction,
+the common center maps to \(H^0_{\mathrm{BRST}}\), and the image of
+\(z_2\) is nonzero.
+\end{proposition}
+
+\begin{proof}
+The involution \(\eta\) fixes the quadratic generator.  Equation
+\eqref{cdo:gluing} and flatness therefore make the numerator in
+\eqref{cdo:defect} divisible by \(\varepsilon\).
+The two affine levels are \(-h+\varepsilon\) and
+\(-h-\varepsilon\).  Their mixed brackets vanish, while
+\begin{equation}
+ [S{}_{\lambda}S]=(K+h)
+ \left((\partial+2\lambda)S+\frac{Kd}{12}\lambda^3\right).
+\end{equation}
+Substitution proves \eqref{cdo:vir}--\eqref{cdo:mixed}.
+This is the quadratic instance of the first-order relative construction
+in \cite[\S5.5 and Lemma~5.6]{FGCDO}.
+
+For the last assertion, use the positive-energy complex
+\begin{equation}
+ \mathcal D^{\mathrm{ch}}_{G,-h}\otimes bc(\mathfrak g),
+ \qquad
+ Q=\mathop{\mathrm{Res}}
+ \left(:c^a(J_{L,a}+J_{R,a}):
+ -\frac12 f^a{}_{bc}:c^bc^cb_a:\right).
+ \label{cdo:brst}
+\end{equation}
+Its matter diagonal level \(-2h\) cancels the adjoint ghost level
+\(+2h\), so \(Q^2=0\).  Elements of the common center commute with
+both currents and hence are \(Q\)-closed.  Give functions on \(G\)
+weight zero, currents and \(b\) weight one, and \(c\) weight zero.
+The weight-zero complex is the Chevalley--Eilenberg complex for the
+conjugation action on \(\mathcal O(G)\), with no negative ghost degree.
+Consequently its degree-zero cohomology is \(\mathcal O(G)^G\).
+On this space \((z_2)_{(1)}\) acts as one half of the quadratic
+Casimir of the left regular action.  For the adjoint character,
+\begin{equation}
+ (z_2)_{(1)}\chi_{\mathrm{ad}}=h\chi_{\mathrm{ad}}\ne0.
+ \label{cdo:witness}
+\end{equation}
+A \(Q\)-exact field has modes acting trivially on cohomology, so
+\eqref{cdo:witness} proves that \(z_2\) is not exact.
+\end{proof}
+
+For \(\mathfrak{sl}_2\), \eqref{cdo:witness} reads
+\((z_2)_{(1)}\chi_{\mathrm{ad}}=2\chi_{\mathrm{ad}}\).
+The accompanying program verifies this identity directly on
+\(\mathbb C[a,b,c,d]/(ad-bc-1)\).
+For rank one there is a stronger statement.
+
+\begin{corollary}[Rank-one common-center injection]
+\label{cdo:sl2-injection}
+For \(G=SL_2\) or \(PGL_2\), the common critical center embeds
+injectively as a commutative vertex algebra into the degree-zero
+cohomology of \eqref{cdo:brst}.
+\end{corollary}
+
+\begin{proof}
+Let \(T_{bc}\) be the adjoint ghost stress tensor and
+\(\nu=F_0+T_{bc}\).  The BRST current is primary of weight one
+under \(\nu\): in the ghost cubic term the possible third pole is
+proportional to \(\operatorname{Tr}(\operatorname{ad}X)=0\).
+Thus \(Q\nu=0\).  The central charges of its two summands cancel,
+but \eqref{cdo:mixed} remains its bracket with \(z_2\).
+For the common-center map
+\(\theta:\mathbb C[S,S',\ldots]\to H^0_{\mathrm{BRST}}\),
+the noncommutative Wick formula gives
+\begin{equation}
+ [\nu{}_{\lambda}\theta(P)]=\theta(\{S{}_{\lambda}P\}_{\mathrm{crit}}).
+ \label{cdo:relative-action}
+\end{equation}
+The Wick integral correction is zero because the \(z_2\) jets
+mutually commute.  Therefore \(\ker\theta\) is a differential
+ideal stable under the critical Virasoro PVA action.  That PVA is
+simple: if a nonzero ideal polynomial \(P\) has minimal total
+polynomial degree and highest jet \(S^{(N)}\), the coefficient of
+\(\lambda^{N+3}\) in \(\{S{}_{\lambda}P\}\) is
+\(-\tfrac12\partial P/\partial S^{(N)}\), a nonzero ideal element
+of smaller degree.  Thus every nonzero PVA ideal contains the unit.
+The vacuum is not BRST exact by the weight-zero argument above, so
+\(\ker\theta=0\).
+\end{proof}
+
+No full-center injectivity in higher rank is asserted.
+The deformation below proves that this BRST cohomology is in fact
+not flat in \(\varepsilon\).
+It does not contradict Theorem~\ref{cf:vacuum}: here the source is used
+as a commutative vertex algebra and the target is quantum BRST cohomology.
+The intrinsic Poisson bracket is additional deformation data, realized
+in \eqref{cdo:mixed} by a relative first-order field.  Moreover,
+\(\varepsilon\) is not the fixed-residue four-dimensional semiclassical
+parameter.  For several canonical CDO factors the diagonal ghost
+cancellation generally fails, with coefficient
+\(\operatorname{Kill}_{\mathfrak h}
+-N\operatorname{Kill}_{\mathfrak g}|_{\mathfrak h}\), as follows directly from the fixed-point calculation in
+Section~\ref{p1:chiral}.
+
+Fortuna's reduction is different from \eqref{cdo:brst}.  It applies
+principal DS reduction to each affine action on the vacuum central-support
+block and obtains
+\begin{equation}
+ (\Psi\boxtimes\Psi)(\mathcal D^{0}_{\mathrm{crit}})
+ \simeq U(\Omega^c(\mathfrak z)),
+ \qquad
+ \operatorname{gr}_{\mathrm{PBW}}U(\Omega^c(\mathfrak z))
+ \simeq\operatorname{Sym}_{\mathfrak z}\Omega^1(\mathfrak z)
+ \label{cdo:fortuna}
+\end{equation}
+\cite[Theorem~1 and \S2]{FortunaCDO}.
+The cotangent directions in \eqref{cdo:fortuna} make this a relative
+chiral enlargement of the center.  The related chiral universal
+centralizer and its generalized Miura realization have been studied in
+\cite{BeemNair}.  These established constructions suggest a concrete
+relative mechanism to test, but neither identifies a four-dimensional
+ordinary-CS sector nor supplies the missing physical quantum reduction.
+
+
+\subsection{Critical torsion and the first Bockstein}
+\label{cdo:deformation-obstruction}
+
+For the single-group conjugation reduction, the qualification about
+cohomological flatness can be sharpened to a definite obstruction.
+Throughout this paragraph use the full positive-energy ghost complex
+in \eqref{cdo:brst}, with the vacuum of ghost number zero.  Put
+\begin{equation}
+ R=\mathbb C[[\varepsilon]],\qquad
+ C_R=\mathcal D^{\mathrm{ch}}_{G,-h+\varepsilon}
+       \otimes bc(\mathfrak g),\qquad C_0=C_R/\varepsilon C_R.
+ \label{cdo:flat-complex}
+\end{equation}
+At each ghost degree $i$ and conformal weight $n$ the convention is
+$C_R^i[n]=C^i[n][[\varepsilon]]$, after a PBW trivialization of the
+flat family. Cohomology means the ordinary kernel modulo image of
+this coefficientwise completed complex, not a subsequent separated
+completion of cohomology. The underlying complex is flat over \(R\).
+Its differential
+\(Q_\varepsilon\) is nilpotent at every parameter value because the
+sum of the two matter levels remains \(-2h\). The regular CDO conformal
+field is \(F_\varepsilon\), the sum of the left and right Sugawara fields
+away from criticality; it has central charge \(2d\), functions of
+weight zero, and currents of weight one. This conformal structure
+extends to the critical fiber
+\cite[\S5, following (32)]{ArakawaClassS}.
+Define regular fields of conformal weight two by
+\begin{equation}
+ \mathcal G_\varepsilon=\frac12:b_a(J_L^a-J_R^a):,
+ \qquad
+ \nu_\varepsilon=F_\varepsilon+T_{bc},
+ \qquad
+ w_\varepsilon=:(\partial c^a)J_{L,a}:,
+ \label{cdo:three-fields}
+\end{equation}
+whose ghost numbers are \(-1,0,1\), respectively. We use
+\(T_{bc}=-:b_a\partial c^a:\).
+
+\begin{theorem}[Nonflatness and failure of a critical-center lift]
+\label{cdo:torsion-theorem}
+For a simple \(\mathfrak g\), the following statements hold for the
+specified complex.
+\begin{enumerate}
+\item The cohomology class \([\nu_\varepsilon]\) is nonzero and obeys
+\(\varepsilon[\nu_\varepsilon]=0\). Thus
+\(H^0(C_R,Q_\varepsilon)\) is not flat over \(R\).
+In fact \(\varepsilon\) annihilates every positive-conformal-weight
+cohomology group, in every ghost degree.
+\item The critical classes \([\mathcal G_0]\in H^{-1}(C_0)\) and
+\([w_0]\in H^1(C_0)\) are nonzero. The quadratic common-center class
+\(z_2\in H^0(C_0)\) has no \(Q_\varepsilon\)-closed lift even modulo
+\(\varepsilon^2\), including lifts with arbitrary ghost-dependent
+corrections.
+\item For \(\mathfrak g=\mathfrak{sl}_2\), no nonconstant element of
+the injected center in Corollary~\ref{cdo:sl2-injection} has a closed
+first-order lift. Equivalently, the kernel of the first Bockstein
+restricted to this center is exactly \(\mathbb C\mathbf1\).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The standard \(G/G\) stress-tensor homotopy, in our quadratic
+normalization, is
+\begin{equation}
+ Q_\varepsilon\mathcal G_\varepsilon
+   =S_L-S_R+\varepsilon T_{bc}
+   =\varepsilon\nu_\varepsilon.
+ \label{cdo:homotopy}
+\end{equation}
+It is the usual topological identity
+\cite[(2.14), (2.18)]{HwangRhedin}, written without dividing the
+antighost field by the critical parameter. For completeness,
+\(Qb=J_L+J_R+J_{\rm gh}\) and
+\(Q(J_L-J_R)=[c,J_L-J_R]+2\varepsilon\partial c\).
+In \(Q(:b(J_L-J_R):)\) the two ghost-current terms cancel by
+invariance of the bilinear form. The remaining quadratic current
+product is \(2(S_L-S_R)\), since the two affine actions commute;
+the derivative term is \(-2\varepsilon:b\partial c:\).
+The cancellation is exact for normal products: the ghost and matter
+systems are independent, and any reordering trace is
+\(\operatorname{Tr}(\operatorname{ad}X)=0\).
+This verifies \eqref{cdo:homotopy}, including its factor of two.
+Flatness of the complex and \(Q^2=0\) now imply
+\(Q_\varepsilon\nu_\varepsilon=0\), without any assumption about
+flatness of cohomology.
+
+At the critical point, both \(\nu_0\) and \(z_2\) are closed, and
+\begin{equation}
+ [\nu_0{}_{\lambda}z_2]
+   =(\partial+2\lambda)z_2-\frac{hd}{12}\lambda^3\mathbf1.
+ \label{cdo:torsion-mixed}
+\end{equation}
+The vacuum cannot be exact, because the conformal-weight-zero complex
+has no negative ghost degree. Hence \(\nu_0\) cannot be exact:
+otherwise the coefficient of \(\lambda^3\) in
+\eqref{cdo:torsion-mixed} would be an exact nonzero scalar.
+It follows that \([\nu_\varepsilon]\ne0\), since exactness over
+\(R\) would imply exactness after specialization. Equation
+\eqref{cdo:homotopy} makes this a nonzero \(\varepsilon\)-torsion
+class. More generally,
+\begin{equation}
+ [Q_\varepsilon,(\mathcal G_\varepsilon)_{(1)}]_+
+      =\varepsilon(\nu_\varepsilon)_{(1)}
+      =\varepsilon L_0.
+ \label{cdo:weight-homotopy}
+\end{equation}
+For a closed homogeneous state of weight \(n>0\), division by the
+nonzero integer \(n\) shows that multiplication by \(\varepsilon\)
+is null-homotopic. After inverting \(\varepsilon\), every positive
+weight complex is contractible.
+
+The affine Sugawara identity
+\([J_{L,a}{}_{\lambda}S_L]=\varepsilon\lambda J_{L,a}\)
+gives the separate exact formula
+\begin{equation}
+ Q_\varepsilon S_L=\varepsilon w_\varepsilon.
+ \label{cdo:quadratic-lift-defect}
+\end{equation}
+Therefore \(w_0\) is closed. A direct double contraction gives
+\begin{equation}
+ \operatorname{coeff}_{\lambda^3}
+ [\mathcal G_\varepsilon{}_{\lambda}w_\varepsilon]
+     =\frac{(-h+\varepsilon)d}{12}\mathbf1,
+ \qquad
+ \operatorname{coeff}_{\lambda^3}
+ [\mathcal G_0{}_{\lambda}w_0]
+     =-\frac{hd}{12}\mathbf1.
+ \label{cdo:bockstein-pairing}
+\end{equation}
+Indeed \(b(z)\partial c(w)\) contributes
+\((z-w)^{-2}\), the contraction of \(J_L-J_R\) with \(J_L\)
+contributes \((-h+\varepsilon)(z-w)^{-2}\), and the coefficient
+\(1/2\) in \(\mathcal G\), followed by the conversion of a fourth
+pole to a \(\lambda^3\) coefficient, supplies the factor \(1/12\).
+As \(Q_0\mathcal G_0=0\), exactness of \(w_0\) would make the
+nonzero scalar in \eqref{cdo:bockstein-pairing} exact. Conversely,
+closedness of \(w_0\) rules out exactness of \(\mathcal G_0\).
+If \(S_L+\varepsilon X\) were closed modulo \(\varepsilon^2\),
+\eqref{cdo:quadratic-lift-defect} would imply
+\(w_0+Q_0X_0=0\), which is impossible. Altering the representative
+of \(z_2\) by a critical coboundary does not change this obstruction.
+
+For the final assertion let
+\(\delta:H^j(C_0)\to H^{j+1}(C_0)\) be the Bockstein of
+\(0\to C_0\to C_R/\varepsilon^2C_R\to C_0\to0\).
+Explicitly, for a closed class \([a]\) and a lift \(\widetilde a\),
+\(\delta[a]=[(Q_\varepsilon\widetilde a)/\varepsilon\bmod
+\varepsilon]\). It is a derivation of all vertex products, and
+\begin{equation}
+ \delta[\mathcal G_0]=[\nu_0],\qquad
+ \delta[z_2]=[w_0].
+ \label{cdo:bockstein-fields}
+\end{equation}
+The field \(\mathcal G_0\) commutes with the common center,
+since its matter factors are currents at the critical level. Thus,
+using \eqref{cdo:relative-action}, for every rank-one center
+polynomial \(P\) one has
+\begin{equation}
+ [\mathcal G_0{}_{\lambda}\delta\theta(P)]
+    =[\nu_0{}_{\lambda}\theta(P)]
+    =\theta(\{S{}_{\lambda}P\}_{\rm crit}).
+ \label{cdo:bockstein-center}
+\end{equation}
+If \(\delta\theta(P)=0\), injectivity of \(\theta\) implies
+\(\{S{}_{\lambda}P\}_{\rm crit}=0\). For a nonconstant
+polynomial whose highest jet is \(S^{(N)}\), its
+\(\lambda^{N+3}\) coefficient is
+\(-\tfrac12\partial P/\partial S^{(N)}\ne0\). Hence only
+constants lie in the kernel.
+\end{proof}
+
+This calculation distinguishes three operations. The critical affine
+center has an intrinsic divided bracket in its affine deformation.
+Its common-center image is a commutative vertex subalgebra of the
+critical BRST cohomology. Its intrinsic Poisson action is realized
+there by the relative field \(\nu_0\). The second object does not
+extend to a flat family of closed fields under the displayed level
+deformation: the obstruction occurs already in ghost degree one.
+Thus one cannot obtain a Poisson structure on that image by assuming
+that specialization commutes with this BRST reduction. The complete
+complex supplies a valid deformation over \(R\); its cohomology is
+the nonflat object detected above.
+
+The general relation between critical-level deformation and a
+degree-one differential is established in the different setting of
+vacuum self-extensions by Frenkel--Teleman
+\cite[\S4]{FrenkelTeleman}, where it becomes the de Rham differential
+on oper forms. We do not identify their relative self-extension
+complex with \eqref{cdo:flat-complex}. In particular the latter has
+the explicit nonzero negative-ghost-degree class and singular vertex
+pairing in \eqref{cdo:bockstein-pairing}. The topological homotopy
+itself is standard; its specialization gives the concrete obstruction
+for this independently specified CDO comparison. No four-dimensional
+realization of that comparison is assumed.
+
+\begin{remark}[The obstruction is also relative]
+The fields $\mathcal G_\varepsilon,\nu_\varepsilon,w_\varepsilon$
+and the common critical center are basic for the usual relative
+constant-$\mathfrak g$ subcomplex: they are annihilated by the
+antighost zero modes and by the total-current zero modes. For $w$,
+$[b_{a,(0)},\partial c^b]=0$, while the other assertions follow
+from invariant contraction. The homotopy and central-pairing proofs
+therefore apply in that subcomplex as well. The nonflatness and
+first-order obstruction do not arise merely from retaining ghost
+zero-mode cohomology. This is a comparison of two specified BRST
+complexes, not a general assertion that absolute and relative
+cohomologies agree.
+\end{remark}
+
+\begin{corollary}[Generic cohomology of the comparison complex]
+\label{cdo:generic-cohomology}
+For the coefficientwise completed family, its generic degree-zero
+cohomology is
+\begin{equation}
+ H^0(C_R[\varepsilon^{-1}],Q_\varepsilon)
+    \simeq\mathcal O(G)^G((\varepsilon)),
+ \label{cdo:generic-H0}
+\end{equation}
+with ordinary multiplication and zero translation. In the uncompleted
+base-change convention, the right-hand side is instead
+\(\mathcal O(G)^G\otimes\mathbb C((\varepsilon))\).
+\end{corollary}
+
+\begin{proof}
+Equation \eqref{cdo:weight-homotopy} contracts every positive weight
+after \(\varepsilon\) is inverted. The weight-zero complex is the
+finite Chevalley--Eilenberg complex for conjugation on
+\(\mathcal O(G)\), extended over the same coefficient ring.
+Its degree-zero cohomology is the invariant function algebra.
+Translation takes weight zero to weight one and therefore induces
+zero on generic cohomology.
+\end{proof}
+
+\begin{remark}
+For the full, or absolute, ghost complex one can also compute all
+generic ghost degrees:
+\begin{equation}
+ H^\bullet(C_R[\varepsilon^{-1}],Q_\varepsilon)
+   \simeq \mathcal O(G)^G((\varepsilon))
+                   \otimes H^\bullet(\mathfrak g,\mathbb C).
+ \label{cdo:generic-absolute}
+\end{equation}
+Indeed \(\mathcal O(G)\) is a locally finite semisimple
+\(\mathfrak g\)-module. Its nontrivial simple summands have zero
+Chevalley--Eilenberg cohomology, while its trivial summands give the
+displayed factor. Finite-dimensionality of
+\(\bigwedge^\bullet\mathfrak g\) permits coefficientwise formal
+extension. For the standard constant-\(\mathfrak g\) relative
+subcomplex, the explicit homotopy field is basic; positive weights
+still contract, and weight zero is just \(\mathcal O(G)^G\) in
+ghost degree zero. Thus relative generic cohomology is concentrated
+in that degree. These statements fix the difference between the
+absolute ghost convention and the relative one; they do not assert
+that their critical higher cohomology vanishes.
+\end{remark}
+
+Generic reduction of related modified regular representations was
+already computed in rank one by Frenkel--Styrkas
+\cite[Corollary~2.10]{FrenkelStyrkas}, with finite Lie cohomology and
+zero translation. The generic collapse itself is therefore not a
+new mechanism. The critical-parameter torsion, explicit nonzero
+Bockstein and lifting criterion below concern the independently
+specified family \eqref{cdo:flat-complex}; we do not identify the
+entire modified-representation construction with it.
+
+\begin{proposition}[A complete positive-weight lifting criterion]
+\label{cdo:complete-lifting}
+Fix a conformal weight \(n>0\) and use the coefficientwise completed
+complex of \eqref{cdo:flat-complex}. Write
+\(H_R^i[n]=H^i(C_R)[n]\) and
+\(H_0^i[n]=H^i(C_0)[n]\). A critical class in \(H_0^i[n]\)
+has a closed lift over \(R\) if and only if its first Bockstein
+\(\beta\) vanishes. When such a lift exists, its cohomology class
+over \(R\) is unique, and is annihilated by \(\varepsilon\).
+Moreover reduction identifies
+\begin{equation}
+ H_R^i[n]\simeq\ker\bigl(\beta:H_0^i[n]\to H_0^{i+1}[n]\bigr)
+             =\operatorname{im}\bigl(\beta:H_0^{i-1}[n]
+                                             \to H_0^i[n]\bigr).
+ \label{cdo:complete-lifting-identification}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The chain modules are \(\varepsilon\)-torsion-free, and reduction
+onto their constant coefficient is surjective. Therefore there is an
+actual short exact sequence of complexes
+\(0\to C_R\xrightarrow{\varepsilon}C_R\to C_0\to0\).
+Since \(\varepsilon H_R^i[n]=0\) by
+\eqref{cdo:weight-homotopy}, its long exact sequence reduces to
+\begin{equation}
+ 0\longrightarrow H_R^i[n]\xrightarrow{\mathrm{red}}H_0^i[n]
+   \xrightarrow{\delta_R}H_R^{i+1}[n]\longrightarrow0.
+ \label{cdo:short-exact-lifting}
+\end{equation}
+The first Bockstein is
+\(\beta=\mathrm{red}\circ\delta_R\), and the next reduction map
+is injective. Hence \(\ker\beta=\ker\delta_R
+=\operatorname{im}(\mathrm{red})\), proving both existence and
+uniqueness at the cohomology-class level. Concretely, if a lift
+\(a_R\) of a critical cocycle satisfies
+\(Q a_R=\varepsilon b_R\), then \(\beta[a_0]=0\) implies
+\([b_R]=0\) in the full \(R\)-cohomology. Choose
+\(b_R=Qy_R\); the field \(a_R-\varepsilon y_R\) is an
+all-order closed lift.
+
+Finally \(\beta[\mathcal G_0]=[\nu_0]\), and the Bockstein is
+a derivation of vertex products. Thus on critical cohomology
+\begin{equation}
+ [\beta,(\mathcal G_0)_{(1)}]_+=L_0.
+ \label{cdo:bockstein-cartan}
+\end{equation}
+On weight \(n>0\), the operator
+\((\mathcal G_0)_{(1)}/n\) contracts the Bockstein complex.
+This proves \(\ker\beta=\operatorname{im}\beta\).
+\end{proof}
+
+No convergence assertion for an \(\varepsilon\)-adic spectral
+sequence is used here: \eqref{cdo:short-exact-lifting} is a long-exact-
+sequence argument for the completed complexes themselves, at each
+fixed weight. Bockstein acyclicity does not imply
+\(H_R^i[n]=0\). The nonzero classes are exactly the torsion
+survivors identified with \(\operatorname{im}\beta\) in
+\eqref{cdo:complete-lifting-identification}, and all disappear on
+inverting \(\varepsilon\). The elementary two-term complex
+\(R\xrightarrow{\varepsilon}R\), in degrees \(-1,0\), already
+has an acyclic critical Bockstein but nonzero
+\(H_R^0=R/(\varepsilon)\). The same argument applies to the
+standard relative family: removing the constant ghosts and taking
+constant-\(G\) invariants commutes with weightwise reduction, and
+the displayed homotopy field is basic.
+
+\subsection{The limitation of Zhu and relative-Virasoro detection}
+\label{cdo:higher-rank-detection}
+
+The rank-one proof uses a closed relative Virasoro field to make the
+kernel an ideal for the full rank-one critical Poisson algebra. In
+higher rank, the existence of the corresponding closed relative fields
+has not been proved for the conjugation complex. Neither testing all
+finite-dimensional characters nor retaining the relative Virasoro
+action fills this gap. The following explicit calculation makes that
+limitation precise already for $\mathfrak{sl}_3$.
+
+Use the critical normalization in \eqref{cf:W3-poisson}, and write its
+commutative differential algebra as
+\[
+ \mathcal Z_3=\mathbb C[T,T',\ldots,W,W',\ldots],\qquad
+ \{T_\lambda T\}=(\partial+2\lambda)T-2\lambda^3,
+ \quad \{T_\lambda W\}=(\partial+3\lambda)W.
+\]
+Define
+\begin{align}
+ Q_8&=WW''-\frac76(W')^2+\frac32TW^2,\\
+ P_{12}&=3WQ_8'-8W'Q_8\nonumber\\
+ &=3W^2W'''-12WW'W''+\frac{28}{3}(W')^3
+   +\frac92T'W^3-3TW^2W'.
+ \label{cdo:invisible-primary}
+\end{align}
+
+\begin{proposition}[A limitation of the relative-Virasoro and Zhu tests]
+\label{cdo:invisible-ideal}
+The differential ideal of $\mathcal Z_3$ generated by $P_{12}$ is
+nonzero and proper, is stable under the critical Virasoro action,
+and has zero image in the Zhu algebra of the commutative graded
+vertex algebra $\mathcal Z_3$. Hence these two tests alone do not
+prove injectivity of a map from the full critical center.
+\end{proposition}
+
+\begin{proof}
+The PVA Leibniz and sesquilinearity identities give
+\[
+ \{T_\lambda Q_8\}=(\partial+8\lambda)Q_8,
+ \qquad
+ \{T_\lambda P_{12}\}=(\partial+12\lambda)P_{12}.
+\]
+For the first identity, the $\lambda^2WW'$ coefficient is
+$7-6(7/6)=0$, and the $\lambda^3W^2$ coefficient is
+$3-2(3/2)=0$. For the second, the sole extra $\lambda^2WQ_8$
+coefficient is $3\cdot8-8\cdot3=0$. Thus both fields are primary,
+and the differential ideal generated by $P_{12}$ is stable under
+the Virasoro action. It is nonzero by the explicit expression and
+proper because its homogeneous generators have positive weight.
+
+For a commutative differential vertex algebra, the Zhu relations
+\cite{FrenkelZhu}
+are $[\partial a]=-(\operatorname{wt}a)[a]$ for homogeneous $a$,
+and the Zhu product is ordinary multiplication. In particular,
+writing $t=[T]$ and $w=[W]$,
+\[
+ [T^{(n)}]=(-1)^n(2)_n t,\qquad
+ [W^{(n)}]=(-1)^n(3)_n w,
+ \qquad A(\mathcal Z_3)=\mathbb C[t,w].
+\]
+Here $(a)_n$ is the rising factorial. One obtains
+\[
+ [Q_8]=\frac32(1+t)w^2,
+ \qquad
+ [P_{12}]=3w(-8[Q_8])-8(-3w)[Q_8]=0.
+\]
+Every derivative and every multiple of $P_{12}$ has zero Zhu image.
+Consequently all weight-zero module tests, including all regular
+representation characters, miss this ideal.
+\end{proof}
+
+This proposition constructs an obstruction to a proof strategy, not
+an element of the actual BRST kernel. It gives no evidence that
+$P_{12}$ is exact in the conjugation complex. Indeed it is not an
+ideal for the full critical $W_3$ Poisson structure: since the
+scalar highest-power term of $\{W_\lambda W\}$ is $-\lambda^5/15$,
+the coefficient of $\lambda^8$ in
+$\{W_\lambda P_{12}\}$ is $-W^2/5$, which cannot belong to an
+ideal whose lowest weight is twelve. A genuinely closed cubic
+relative field realizing this action would therefore supply new
+information. Constructing that field, or proving an appropriate
+chiral radial-parts comparison on the regular-semisimple locus,
+remains necessary for the higher-rank extension considered here.
+
+The independent program \texttt{cdo\_sl3\_detection\_obstruction.py}
+checks both primarity identities and the Zhu images exactly.
+
+
+\section{The coupled pole Ward identity and actual critical surface defects}
+\label{ivq:section}
+
+\subsection{A Ward identity from the original doubled action}
+
+We use Stedman's normalization~\cite[Section~2]{Stedman}, with path-integral weight
+$\exp(iS/\hbar)$ and invariant form $\kappa$ on $\mathfrak g$.
+At a simple pole $q$, write the two bulk residue coefficients as
+$k_A,k_B$ and the coefficient of the pole coupling as $c$:
+\[
+ S_{\rm bulk}=\frac{i}{8\pi^2}\int
+       (\omega_A\wedge\operatorname{CS}(A)
+       -\omega_B\wedge\operatorname{CS}(B)),\qquad
+ S_q=\frac{c}{4\pi}\int_{W_q}\kappa(A\wedge B).
+\]
+The original theory has $k_A=k_B=c=k_q$; the notation with three
+coefficients is only a device for testing counterterms.  The form on
+$\mathfrak h$ is the restricted form, so embedding indices are already
+included.  Use $\delta_\epsilon A=D_A\epsilon$ and
+$\delta_\epsilon B=D_B\epsilon$, with $\epsilon\in\mathfrak h$.
+This is the infinitesimal version of Stedman's convention after replacing
+his gauge parameter by its negative.
+
+\begin{proposition}[Coupled-pole Ward identity]
+\label{ivq:pole-ward}
+For gauge parameters supported near a pole and compactly supported in
+worldsheet time, the pole contribution to the gauge variation is
+\begin{equation}
+ \delta_\epsilon(S_{\rm bulk}+S_q)
+ =\frac1{4\pi}\int_{W_q}\kappa\bigl(
+   \epsilon, (c-k_A)dA^{\mathfrak h}+(k_B-c)dB\bigr).
+ \label{ivq:ward-general}
+\end{equation}
+In particular it vanishes for the original coefficients.  On the actual
+boundary condition $A^{\mathfrak h}=B=a$, it is
+\begin{equation}
+ \delta_\epsilon S
+   =\frac{k_B-k_A}{4\pi}\int_{W_q}\kappa(\epsilon,da).
+ \label{ivq:ward-boundary}
+\end{equation}
+The pole improvement terms in Stedman's action do not change this result
+for the common $H$ transformation.
+\end{proposition}
+
+\begin{proof}
+For $\delta A=D_A\epsilon$ one has
+$\delta\operatorname{CS}(A)=d\kappa(\epsilon,dA)$.
+Stedman's residue identity, his (2.3), gives the bulk variation
+$(-k_A\kappa(\epsilon,dA)+k_B\kappa(\epsilon,dB))/(4\pi)$.
+In the variation of $\kappa(A\wedge B)$, the two commutator terms
+cancel by invariance of $\kappa$.  Integrating the remaining derivative
+terms by parts gives $\kappa(\epsilon,dA-dB)$.
+The $\mathfrak f$ improvements at a pole are quadratic invariant pairings
+of fields transforming homogeneously under $H$.  The improvements at
+zeros depend on the leading singular coefficients; the derivatives of a
+gauge parameter regular at the zero do not change those coefficients.
+\end{proof}
+
+This is an identity of the original bulk--defect action, before a WZW or
+CDO interpretation.  It is compatible with the isotropy formulation of
+defect boundary conditions in Benini--Schenkel--Vicedo
+\cite{BSV2022}, arXiv:2008.01829, but includes Stedman's explicit cross coupling.
+Equation~\eqref{ivq:ward-boundary} also shows why a change of the cross
+coupling alone cannot cancel a residue mismatch on the physical boundary.
+
+\paragraph{The precise counterterm distinction.}
+A common finite residue counterterm
+$\omega\mapsto\omega+\hbar\eta$ shifts the left and opposite-right
+affine levels in opposite directions.  It does not change the diagonal
+inflow coefficient $k_A-k_B$.  A relative counterterm
+$\omega_A-\omega_B=\hbar\eta_{\rm rel}$ can change that coefficient;
+it changes the quantum pairing of the doubled problem and cannot be
+treated as a harmless renaming of one common residue.  Such a term may
+be required to cancel a genuine defect anomaly.  It is not prohibited
+here, and its coefficient must be derived from the quantum Ward identity.
+On $\mathbb P^1$, its residues satisfy
+$\sum_{q\in P}\operatorname{Res}_q\eta_{\rm rel}=0$.
+Thus cancelling prescribed finite-pole anomalies by a relative twist
+also fixes an infinity contribution; it cannot be silently discarded.
+No classification of all four-dimensional finite counterterms is assumed.
+
+Such a finite residue term changes a quantum coupling unless a compensating
+renormalization convention for that coupling is specified.  It is not an
+arbitrary change of an already measured current OPE coefficient.
+Conversely a two-dimensional Bardeen counterterm changes the representative
+of a consistent anomaly, not the coefficient fixed by the current double
+pole.  The one-loop flow of ordinary integrable sigma models found by
+Lacroix--Levine--Wallberg~\cite[(3.31)]{LLW}, arXiv:2505.23890, preserves simple-pole
+residues.  That RG statement does not determine the finite bare-to-current
+level identification in the doubled theory.
+
+The nontriviality of the residual two-dimensional anomaly can already
+be seen on a Cartan-valued background.  A local quadratic counterterm
+in a single abelian connection has symmetric Hessian in its two
+worldsheet components.  Its gauge variation produces a symmetric
+coefficient of $\partial_\mu a_\nu$.  It therefore cannot remove the
+antisymmetric coefficient $\epsilon^{\mu\nu}\partial_\mu a_\nu$ in
+\eqref{ivq:ward-boundary}.  Higher polynomial degree or derivative order
+cannot alter this lowest-degree, one-derivative term.  This argument
+concerns regular local defect counterterms with no additional fields;
+bulk inflow is the explicitly exhibited alternative.
+
+\subsection{Two physically different critical defects}
+
+Khan~\cite{Khan}, arXiv:2209.07387, derives a bulk framing anomaly on
+$\Sigma_{\rm top}\times C_{\rm hol}$.  His defect is
+$\{p\}\times C_{\rm hol}$.  When the Euler density of
+$\Sigma_{\rm top}$ is localized at $p$ with total Euler number one,
+the anomaly cancels that of a critical affine current algebra.
+This is an actual ordinary-four-dimensional realization of criticality,
+but its chiral derivative is $\partial_z$, not Stedman's spatial
+$\partial_x$ on $W\times\{q\}$.
+
+Ashwinkumar--Sakamoto--Yamazaki~\cite[Sections~6.2 and~7]{ASY},
+arXiv:2309.14412, instead consider curved
+$\beta\gamma$ order defects on $W\times\{q\}$.  Their Section~7
+derives the defect anomaly directly from the double pole in the current
+OPE.  In their conventions the consistent anomaly is
+\[
+ \delta W_\pm=\pm\frac{K}{4\pi}
+       \int_W\kappa(d\epsilon\wedge A),\qquad
+ \delta\omega_{\rm ASY}
+   =-\frac{\hbar}{4\pi i}\sum_q\frac{\epsilon_qK_q}{z-q}\,dz.
+\]
+Their action coefficient is $1/(2\pi\hbar)$.
+Matching it to Stedman's $i/(8\pi^2\hbar)$ by
+$\omega_{\rm ASY}=i\omega_{\rm St}/(4\pi)$ gives
+\begin{equation}
+ \delta k_q^{\rm St}=\hbar\epsilon_q K_q.
+ \label{ivq:order-inflow-normalization}
+\end{equation}
+This is an anomaly-inflow residue induced by an independently supplied
+order defect.  It is not a derivation of a universal finite shift in
+the current algebra of Stedman's disorder defect.  In particular a
+fixed critical $\mathfrak{sl}_2$ order defect has $K=-2$ and induces
+an order-$\hbar$ residue, not the fixed classical residues $(3,2,3)$.
+When it is inserted where the unperturbed twist is regular and
+nonzero, the induced pole and nearby zero coalesce in the
+classical limit, as in the explicit example
+\cite[(7.28)--(7.31)]{ASY}.
+
+\subsection{Exact central-character kernels}
+
+The following calculation uses the actual defect current fields from
+Khan~\cite[(4.29)--(4.37)]{Khan}; the same twisted-CDO formulas occur in
+Ashwinkumar--Sakamoto--Yamazaki~\cite[(6.38)--(6.40)]{ASY}.  With
+$\beta(z)\gamma(w)\sim-1/(z-w)$, put
+\begin{align}
+ e&=\beta,& h&=\chi+2:\gamma\beta:,&
+ f&=2\partial\gamma-:\beta\gamma^2:-:\chi\gamma: .
+ \label{ivq:wakimoto-critical}
+\end{align}
+For a scalar background $\chi$, these currents have level $-2$.
+The quadratic Segal--Sugawara field is exactly
+\begin{equation}
+ S=\tfrac14:hh:+\tfrac12:ef:+\tfrac12:fe:
+   =\tfrac14\chi^2-\tfrac12\partial\chi.
+ \label{ivq:scalar-sugawara}
+\end{equation}
+The verification program computes both current OPEs and the regular
+parts in this identity by independent cross-contraction enumeration.
+
+Let $\mathfrak z_2=\mathbb C[S,S',S'',\ldots]$ denote the commutative
+vertex center at critical level, before equipping it with its intrinsic
+level-tangent Poisson bracket.
+
+\begin{proposition}[Fixed defects and the constant orbit family]
+\label{ivq:character-kernels}
+For the fixed coadjoint-orbit defect $X_j$, the central map has image
+$\mathbb C1$ and differential kernel $(S-j^2)$.
+For the physical family of constant orbit parameters $j\in\mathbb A^1$,
+regarded as external couplings with $\partial j=0$, its image is
+$\mathbb C[j^2]$ and its kernel is the differential ideal $(S')$.
+Neither map preserves the intrinsic critical Poisson bracket.
+\end{proposition}
+
+\begin{proof}
+The orbit selects $\chi=2j$, so \eqref{ivq:scalar-sugawara} gives
+$S=j^2$ and all positive derivatives zero.  In the family, $j^2$ is
+algebraically independent as an element of $\mathbb C[j]$, proving the
+exact kernel.  The intrinsic bracket is
+\[
+ \{S_\lambda S\}_{\rm crit}
+       =(\partial+2\lambda)S-\tfrac12\lambda^3.
+\]
+The target parameter rings have zero bracket.  The displayed scalar
+$\lambda^3$ term excludes a Poisson map and shows that the kernels
+are not Poisson ideals.
+\end{proof}
+
+For a regular-singular scalar background $\chi=2a/w$, the character is
+$S=a(a+1)/w^2$.  Over the differential scalar field $\mathbb C(w)$,
+the family with external constant $a$ has exact differential kernel
+$(S'+2S/w)$ and image $\mathbb C(w)[a(a+1)]$.  Indeed the quotient by
+this differential ideal is the ordinary polynomial ring
+$\mathbb C(w)[S]$, and $a(a+1)$ is transcendental over $\mathbb C(w)$.
+A fixed $a$ instead has kernel $(S-a(a+1)/w^2)$.
+These are central-character families, not unrestricted local center
+fields.  In particular they retain precisely the finite Casimir
+parameter seen by the regular-singular Zhu construction.
+
+\paragraph{A genuine larger family, with no invented scalar field.}
+Khan's construction also permits a nowhere-vanishing holomorphic
+profile $j(z)$: his (4.71)--(4.74) give a sigma model with
+holomorphically varying orbit symplectic form, and his (4.75)--(4.81)
+identify the corresponding holomorphic monodromy defect.  The profile
+is prescribed coupling data, not a fluctuating field.  Thus its jet
+parameter space is a physically defined family of ordinary-4d defects.
+
+\begin{proposition}[A faithful family of critical characters]
+\label{ivq:faithful-profile-family}
+For that local family, put
+$\mathcal J=\mathbb C[j_0^{\pm1},j_1,j_2,\ldots]$ with
+$\partial j_r=j_{r+1}$.  The central-character map
+\[
+ \mathfrak z_2\longrightarrow\mathcal J,\qquad
+ S\longmapsto j_0^2-j_1
+\]
+is injective.  As ordinary algebras,
+\begin{equation}
+ \mathcal J=\mathbb C[j_0^{\pm1},S,S',S'',\ldots].
+ \label{ivq:profile-triangular}
+\end{equation}
+At every finite jet order, the map to oper-coefficient jets is a trivial
+$\mathbb G_m$ family.  Every formal regular oper coefficient has a unique
+Riccati lift after a nonzero initial value $j(0)$ has been chosen.
+\end{proposition}
+
+\begin{proof}
+For every $n\geq0$,
+\[
+ \partial^nS=\sum_{r=0}^n\binom nr j_rj_{n-r}-j_{n+1}.
+\]
+This triangular formula recursively expresses $j_{n+1}$ as a polynomial
+in $j_0,S,\ldots,\partial^nS$, and its diagonal coefficients are all
+$-1$.  It proves the assertions algebraically.  Equivalently solve
+$j'=j^2-S$ recursively.  Finite jets of nonzero profiles can also be
+realized by entire nowhere-zero functions $j=e^p$, with a polynomial
+$p$ whose Taylor jet is chosen appropriately.
+\end{proof}
+
+This is a faithful action through functions on a family of physical
+backgrounds.  It is not an injection into the local observable algebra
+of one fixed defect, and the parameter ring has no intrinsic nonzero
+PVA bracket from this argument.  Equipping its $j$ variable with a
+Heisenberg bracket would be additional structure.  The construction
+is local in Khan's holomorphic direction $z$.  Its global extension
+to Stedman's punctured spectral sphere requires conditions at the
+punctures and intersections with the existing surface defects.
+It does not automatically give an $x$-local center sector of
+ordinary four-dimensional Chern--Simons theory at the same twist.
+
+\subsection{A puncture Ward contact and the finite Harish--Chandra shift}
+
+There is a further concrete constraint on turning the holomorphic
+profiles into global meromorphic data.  Consider a local chart of the
+critical $\beta\gamma$ defect and retain a Cartan background component
+$a_{\bar w}$.  Normalize the holomorphic action by
+\[
+ I_\chi=\frac1{2\pi i}\int dw\wedge d\bar w\,
+    \bigl(\beta\partial_{\bar w}\gamma
+           +a_{\bar w}(\chi+2\gamma\beta)\bigr).
+\]
+This specifies the complex overall normalization for the following
+residue calculation.  Under
+$\delta\gamma=-2\epsilon\gamma$, $\delta\beta=2\epsilon\beta$,
+$\delta a_{\bar w}=\partial_{\bar w}\epsilon$, one obtains the
+exact local identity
+\begin{equation}
+ \delta I_\chi
+  =\frac1{2\pi i}\int dw\wedge d\bar w\,
+                  \chi\partial_{\bar w}\epsilon
+  =\sum_q\operatorname{Res}_{w=q}(\chi(w)\,dw)\,\epsilon(q)
+ \label{ivq:puncture-contact}
+\end{equation}
+for simple profile poles, using compact support and the Cauchy
+distribution convention
+$\int dw\wedge\bar\partial(1/(w-q))=-2\pi i$.
+If the same local integrand is given the $1/(2\pi)$ holomorphic
+action normalization used in Khan (2.15), (2.23), it is $iI_\chi$
+and its variation is $i\Lambda\epsilon(q)$; changing the convention
+from $\delta A=D\epsilon$ to $\delta A=-D\epsilon$ reverses its sign.
+The ordinary affine chiral anomaly proportional to the background
+connection is a separate contribution; it does not remove the
+field-independent contact term in \eqref{ivq:puncture-contact}.
+
+Thus a simple pole of residue $\Lambda$ requires a compensating
+Cartan charge $-\Lambda$, or a restriction forcing the gauge parameter
+to vanish at the puncture.  It is not a freely permitted background
+deformation with unchanged gauge data.  This is a necessary Ward
+condition; constructing a full endpoint of a quantum four-dimensional
+Wilson line additionally requires the full nonabelian and higher
+Ward identities.
+
+The familiar finite-dimensional representation already appears in
+the defect's zero modes.  With $\chi=\Lambda/w$, they act on
+polynomials in the flag coordinate as
+\begin{equation}
+ e=-\partial_\gamma,\qquad
+ h=\Lambda-2\gamma\partial_\gamma,\qquad
+ f=\gamma^2\partial_\gamma-\Lambda\gamma.
+ \label{ivq:zero-mode-action}
+\end{equation}
+They obey $[h,e]=2e$, $[h,f]=-2f$, $[e,f]=h$, and their quadratic
+Casimir is exactly
+\begin{equation}
+ \tfrac14h^2+\tfrac12(ef+fe)=\tfrac14\Lambda(\Lambda+2).
+ \label{ivq:rho-shift}
+\end{equation}
+For $\Lambda\in\mathbb Z_{\geq0}$ the subspace of degree at most
+$\Lambda$ is stable, giving the usual finite-dimensional module.
+Writing $\Lambda=2a$ recovers the coefficient $a(a+1)$ of the
+regular-singular oper.  The $\rho$ shift in
+\eqref{ivq:rho-shift} comes from the derivative term in
+\eqref{ivq:scalar-sugawara}; it is not the affine dual-Coxeter shift
+and is not a computation of a bulk one-loop level renormalization.
+For the global common-center quotient, a proposed endpoint module
+must also descend to the chosen quotient group.  The infinitesimal
+Ward identity alone does not impose or resolve that global condition.
+
+\section{Rigidity of scalar critical characters}
+\label{p1:rigidity}
+\subsection{A flat level-lifting obstruction with a nonzero contact term}
+
+The preceding central specialization has a stronger consequence than
+failure of a Poisson-map interpretation.  It obstructs the actual
+transverse deformation of the affine current action.
+
+\begin{theorem}[No regular transverse level lift of a scalar center]
+\label{ivq:scalar-center-lift}
+Let $\mathfrak g$ be simple, $h=h^\vee$, and $d=\dim\mathfrak g$.
+Let $\mathcal A_R$ be an $\epsilon$-torsion-free vertex algebra over
+$R=\mathbb C[[\epsilon]]$, with nonzero special-fiber unit.  Suppose
+there is an affine-current homomorphism at level
+$K(\epsilon)=-h+\epsilon+O(\epsilon^2)$.
+If the quadratic Segal--Sugawara field specializes in $\mathcal A_R/
+\epsilon\mathcal A_R$ to a scalar multiple of the unit, such a
+homomorphism is impossible.
+
+The same conclusion holds with scalar meromorphic backgrounds in a
+commutative differential coefficient algebra, or for a flat family of
+lower-truncated $R$-linear field representations whose critical Sugawara
+field is a scalar background operator and whose difference from that
+background is $\epsilon$ times a regular field.  It also applies to a proposed flat vertex-algebra
+BRST cohomology carrying that affine action; no restriction to a
+quadratic ansatz for correction fields is made.
+\end{theorem}
+
+\begin{proof}
+The universal current OPE gives
+\begin{equation}
+ [S_\lambda S]
+   =(K+h)\left((\partial+2\lambda)S+\frac{Kd}{12}\lambda^3\right).
+ \label{ivq:universal-sugawara}
+\end{equation}
+Let $\widetilde S$ be its image and let its critical image be
+$s\,1$.  Then $\widetilde S=s\,1+\epsilon X$ for a regular field
+$X$, and scalar backgrounds have no singular OPE with any field.
+Thus $[\widetilde S_\lambda\widetilde S]$ is divisible by
+$\epsilon^2$.  But the coefficient of $\lambda^3$ on the right of
+\eqref{ivq:universal-sugawara} is
+\[
+  -\epsilon\frac{hd}{12}\,1+O(\epsilon^2),
+\]
+which is not divisible by $\epsilon^2$ in an $\epsilon$-torsion-free
+algebra with nonzero special-fiber unit.  This is a contradiction.
+
+For a meromorphic background $s(w)$, work locally off its fixed poles,
+or in the differential scalar coefficient ring.  The Taylor expansion
+of $s(z)$ about $w$ has no negative powers of $z-w$, so the same
+fourth-order OPE pole is unchanged.  The argument concerns the
+diagonal OPE singularity, not possible singularities of the external
+background at a marked point.
+\end{proof}
+
+For $\mathfrak{sl}_2$, the leading cubic coefficient is
+$-\epsilon/2$, or $-3\epsilon$ in the fourth OPE pole.  It is
+unchanged by $K=-2+\epsilon+a_2\epsilon^2+\cdots$.
+The argument permits arbitrary regular correction fields, including
+ghost composites.  The next proposition shows that separatedness
+already forces a transverse thickening to collapse to $\epsilon=0$.
+Quantizations confined to critical level remain possible; the level
+parameter is independent of the four-dimensional $\hbar$.
+
+Ramified paths require an additional hypothesis.  For example,
+$K+2=t^2$ can be realized by adjoining a Heisenberg field and replacing
+$\chi$ by $2j+ta$ in the Wakimoto formulas.  The special-fiber
+commutant then contains $a$.  The ramified-rigidity argument below
+identifies this extra commutant as the precise escape from scalar
+character rigidity.
+
+\subsection{Scalar critical characters admit no separated transverse thickening}
+\label{ivq:separated-character}
+
+The flatness hypothesis in the transverse lifting obstruction can be
+weakened substantially.  The following uses a separated module, not a
+vanishing theorem for BRST cohomology.
+
+\begin{proposition}[Collapse of the transverse parameter]
+\label{ivq:separated-character-collapse}
+Let $R=\mathbb C[[\epsilon]]$, and let $\mathcal A$ be a unital
+$R$-linear vertex algebra such that
+$\bigcap_{m\geq1}\epsilon^m\mathcal A=0$.
+Suppose there is a regular affine-current homomorphism for a
+nonzero simple Lie algebra $\mathfrak g$ at scalar level
+\[
+ K(\epsilon)=-h^\vee+\epsilon u(\epsilon),\qquad u(0)\ne0.
+\]
+Let $S=\tfrac12\sum_a:J_aJ^a:$ be the image of the quadratic
+Segal--Sugawara numerator, in basic normalization.  If its image
+in $\mathcal A/\epsilon\mathcal A$ is a scalar $s\,1$, then
+\begin{equation}
+ \epsilon\mathcal A=0.
+ \label{ivq:parameter-collapse}
+\end{equation}
+In particular no nontrivial separated transverse thickening of
+that critical central-character action exists.  The same conclusion
+holds over every $\mathbb C[\epsilon]/(\epsilon^N)$, $N\geq2$.
+\end{proposition}
+
+\begin{proof}
+Write $S=s1+\epsilon X$.  Scalar fields have zero lambda bracket,
+so $[S_\lambda S]=\epsilon^2[X_\lambda X]$.  On the other hand
+the universal affine identity is
+\[
+ [S_\lambda S]=(K+h^\vee)
+  \left((\partial+2\lambda)S
+       +\frac{K\dim\mathfrak g}{12}\lambda^3\right).
+\]
+Taking the coefficient of $\lambda^3$ gives
+\[
+ \epsilon\,u(\epsilon)\frac{K(\epsilon)\dim\mathfrak g}{12}
+       1=\epsilon^2 C
+\]
+for a state $C\in\mathcal A$.  The scalar multiplying
+$\epsilon1$ is a unit in $R$, since $h^\vee\ne0$.
+Consequently $\epsilon1=\epsilon^2Y$ for some state $Y$.
+Take the $(-1)$-product with an arbitrary $a\in\mathcal A$:
+\[
+ \epsilon a=\epsilon^2Y_{(-1)}a\in\epsilon^2\mathcal A.
+\]
+Thus $\epsilon\mathcal A=\epsilon^2\mathcal A$, and iteration
+puts $\epsilon\mathcal A$ in every $\epsilon^m\mathcal A$.
+Separatedness proves \eqref{ivq:parameter-collapse}.
+For an Artin base the intersection vanishes after finitely many
+steps, so the same proof applies.  No associativity of the
+normally ordered product, completeness, or torsion-freeness was
+used.
+\end{proof}
+
+The proposition also applies over a commutative differential
+coefficient algebra when $s$ is a prescribed holomorphic or
+meromorphic profile that brackets trivially with the target fields.
+Its derivatives are then derivatives of background coefficients.
+
+For a flat lower-truncated field representation the same fourth
+pole proves the earlier obstruction, provided $S-s$ is
+$\epsilon$ times a regular $R$-linear field.  For arbitrary
+nonflat representations this divisibility of fields is an
+additional hypothesis, whereas divisibility of the state in
+the vertex-algebra statement follows directly from reduction
+modulo $\epsilon$.
+
+For an application to quantum BRST cohomology, the affine-current
+map must descend and the cohomology algebra itself must be separated.
+Chain-level completeness alone establishes neither property.
+Lemma~\ref{ivq:scalar-commutant-rigidity} treats ramified paths under
+an additional condition on the special-fiber commutant.
+
+Separatedness is essential to the conclusion in exactly the way
+the proof indicates.  Let $\mathcal A_\chi$ be a critical affine
+quotient with scalar $S$, and form
+\[
+ \mathcal A_\chi\times
+   V^{\,-h^\vee+\epsilon}(\mathfrak g)_{\mathbb C((\epsilon))}
+\]
+as an $R$-linear vertex algebra.  The first factor has
+$\epsilon=0$ and the second has invertible $\epsilon$.
+The special fiber is $\mathcal A_\chi$, but the entire generic
+factor lies in $\bigcap_m\epsilon^m\mathcal A$.  This unseparated
+example is not a formal quantization of the critical fiber.
+
+\subsection{A scalar commutant excludes every flat ramified level path}
+\label{ivq:ramified-rigidity}
+
+The preceding separated-thickening result requires an unramified
+level parameter.  For an actual critical beta--gamma defect a
+different argument excludes every nonconstant formal level path,
+provided the special fiber has no additional affine-current
+commutant fields.  Flatness is needed for this stronger statement.
+
+\begin{lemma}[Scalar-commutant level rigidity]
+\label{ivq:scalar-commutant-rigidity}
+Let $R=\mathbb C[[t]]$, and let $\mathcal A$ be a unital
+$t$-torsion-free $R$-linear vertex algebra with nonzero special
+fiber $\mathcal A_0=\mathcal A/t\mathcal A$.
+Suppose a regular affine-current map for a nonzero simple
+$\mathfrak g$ has level
+\[
+ K(t)=-h^\vee+t^r u(t),\qquad r\geq1,\qquad u(0)\ne0.
+\]
+If the commutant of all special-fiber affine currents in
+$\mathcal A_0$ is exactly $\mathbb C1$, such a map cannot exist.
+The same assertion holds with $\mathbb C1$ replaced by a fixed
+central commutative differential coefficient algebra, provided
+that coefficient algebra lifts centrally throughout the family.
+\end{lemma}
+
+\begin{proof}
+Write $S=\tfrac12\sum_a:J_aJ^a:$ and use the two universal
+affine identities
+\begin{align}
+ [J^a{}_{\lambda}S]&=(K+h^\vee)\lambda J^a,
+ \label{ivq:current-sugawara}\\
+ [S_{\lambda}S]&=(K+h^\vee)
+  \left((\partial+2\lambda)S
+       +\frac{K\dim\mathfrak g}{12}\lambda^3\right).
+ \label{ivq:ramified-sugawara}
+\end{align}
+The first identity shows that $S\bmod t$ belongs to the
+special-fiber commutant, so it is a scalar.  Inductively suppose
+\[
+ S=s_0+t s_1+\cdots+t^{m-1}s_{m-1}+t^m X,
+ \qquad 0\leq m<r,
+\]
+with all $s_i$ central scalar coefficients; for $m=0$ the sum
+is empty.  Torsion-freeness permits division by $t^m$ in
+\eqref{ivq:current-sugawara}, giving
+\[
+ [J^a{}_{\lambda}X]=t^{r-m}u(t)\lambda J^a.
+\]
+Reducing modulo $t$ places $X\bmod t$ in the same commutant.
+Subtract its scalar lift and repeat.  After finitely many
+steps,
+\[
+ S=s_0+t s_1+\cdots+t^{r-1}s_{r-1}+t^rY.
+\]
+Its self-bracket is divisible by $t^{2r}$.  Taking the
+$\lambda^3$ coefficient in \eqref{ivq:ramified-sugawara}
+and dividing by $t^r$ yields
+\[
+ u(t)\frac{K(t)\dim\mathfrak g}{12}\,1
+       \in t^r\mathcal A.
+\]
+The scalar on the left is a unit, since $h^\vee\ne0$.
+Hence $1\in t^r\mathcal A$, contradicting the nonzero
+special fiber.  Neither completeness nor separatedness is
+used.  For a differential coefficient algebra, its spatial
+derivatives affect only the lower lambda coefficients in
+\eqref{ivq:ramified-sugawara}; the same proof applies.
+\end{proof}
+
+\begin{proposition}[The critical rank-one defect has scalar commutant]
+\label{ivq:beta-gamma-commutant}
+In the regular local beta--gamma patch of the critical
+$SL_2$ defect~\cite{Khan,ASY}, with currents \eqref{ivq:wakimoto-critical},
+the commutant of the affine currents is exactly the fixed
+central differential coefficient algebra containing $\chi$.
+In particular it is $\mathbb C$ for a fixed constant orbit
+parameter.  Thus this defect admits no flat regular affine
+level deformation of any finite ramification order having
+that same special-fiber current commutant.
+\end{proposition}
+
+\begin{proof}
+Use completely Wick-ordered PBW coordinates
+$\beta^{(n)},\gamma^{(n)}$, with finite jet order and
+regular coefficient functions of $\gamma$.  The field
+$e=\beta$ has only a single possible contraction with any
+state $F$.  Therefore $[e_\lambda F]=0$ implies that every
+partial derivative of the PBW symbol of $F$ with respect to
+every $\gamma^{(n)}$ vanishes.  Thus $F$ depends only on the
+$\beta$ jets and the central coefficients.
+
+Now $h=\chi+2:\gamma\beta:$ also has only one possible
+contraction with $F$.  If $N$ is its largest beta-jet order,
+the coefficient of $\lambda^N$ in $[h_\lambda F]$ is
+\[
+ 2\beta\,\frac{\partial F}{\partial\beta^{(N)}}.
+\]
+Multiplication by $\beta$ is injective in the regular PBW
+coefficient algebra.  Descending in $N$ removes all positive
+jets, and the zero-mode equation
+$2\beta\,\partial F/\partial\beta=0$ removes the remaining
+beta dependence.  Conversely the stipulated central
+coefficients commute with all three currents.  This is an
+exact free-field calculation, not an associated-graded
+argument, and it already uses only $e,h$.
+Apply Lemma~\ref{ivq:scalar-commutant-rigidity}.
+\end{proof}
+
+The genuine holomorphic-profile family remains at critical
+level and has its profile algebra as central coefficients;
+its faithful family of characters is therefore unaffected.
+If that base is kept centrally fixed, it also satisfies the
+relative form of the rigidity statement.  A level deformation
+that makes the profiles into noncentral quantum fields has
+changed this hypothesis.
+
+The ramified Wakimoto example makes the boundary precise.
+For $K+2=t^2$, introduce an independent Heisenberg field $a$
+with $[a_\lambda a]=2\lambda$ and put
+$\chi=2j+t a$.  At $t=0$ the affine currents ignore $a$,
+so $a$ belongs to their special-fiber commutant.  The
+Sugawara coefficient at first order is
+$j a-\tfrac12a'$, and the scalar induction stops there.
+That construction does not deform the isolated fixed defect
+without enlarging its critical commutant.  The proposition
+does not restrict a combined bulk--defect system with different
+critical fields or a different current action.
+
+\section{A fixed-point obstruction to chiral cotangent reduction}
+\label{p1:chiral}
+\subsection{A fixed-point obstruction for every regular chiral cotangent lift}
+\label{ivq:fixed-point-subsection}
+
+The following statement concerns a class of chiral quantizations, not a
+replacement for the bulk--defect quantum master equation.  The underlying
+fixed-point trace mechanism is established: Nekrasov
+\cite[(2.122),(2.129),(2.131)]{NekrasovBetaGamma}, hep-th/0511008,
+gives the nonabelian current formula, and
+Cheung~\cite[Theorem~3.11 and Section~5.2]{CheungCDO},
+arXiv:1205.7089, describes the
+equivariant obstruction and the Killing-form BRST correction.  We give
+the local proof to make its hypotheses and application to Stedman's
+actual diagonal fixed point explicit.  Its advantage over checking one
+chosen CDO realization is that it allows every regular current
+improvement in the stated class.
+
+Let $X$ be smooth, let $\mathfrak h$ act by vector fields $V_a$, and
+suppose $x_0\in X$ is fixed.  Choose formal coordinates $q^i$ centered
+at $x_0$ and a local beta--gamma presentation
+\[
+ p_i(z)q^j(w)\sim\frac{\delta_i^j}{z-w},\qquad
+ q^j(z)p_i(w)\sim-\frac{\delta_i^j}{z-w}.
+\]
+The weights of $q,p$ are $0,1$.  Adjoin odd ghosts $c^a,b_a$ of
+weights $0,1$, ghost numbers $1,-1$, and OPE
+$b_a(z)c^b(w)\sim c^b(z)b_a(w)\sim\delta_a^b/(z-w)$.
+All coefficients below are regular formal functions at $x_0$; in
+particular no inverse coordinate vanishing at $x_0$ is allowed.
+The BRST charge is the zero mode of a weight-one, ghost-number-one
+field.  We require its action on functions and ghosts to be the
+specified geometric action and Chevalley differential:
+\begin{equation}
+ Qq^i=c^aV_a^i(q),\qquad
+ Qc^a=-\frac12 f_{bc}{}^a c^b c^c.
+ \label{ivq:fixed-geometric-action}
+\end{equation}
+Set $\rho_a=(\partial_j V_a^i)(x_0)$; the sign convention for a
+fundamental vector field does not affect $\operatorname{Tr}(\rho_a\rho_b)$.
+
+\begin{theorem}[Universal fixed-point coefficient in the chiral cotangent class]
+\label{ivq:fixed-point-anomaly}
+Under these hypotheses, a necessary condition for $Q^2=0$ is
+\begin{equation}
+ \operatorname{Killing}_{\mathfrak h}(a,b)
+       =\operatorname{Tr}_{T_{x_0}X}(\rho_a\rho_b).
+ \label{ivq:fixed-point-necessary}
+\end{equation}
+This condition is independent of every regular weight-one
+improvement of the matter currents.  It is also independent of
+the choice of local coordinates and of an equivalent formal
+beta--gamma presentation.
+\end{theorem}
+
+\begin{proof}
+The weight and ghost-number restrictions, together with
+\eqref{ivq:fixed-geometric-action}, give the most general charge
+density, modulo a total derivative,
+\begin{equation}
+ j=c^a J_a-\frac12f_{ab}{}^c:b_c c^a c^b:,
+ \qquad
+ J_a=:V_a^i(q)p_i:+\alpha_{ai}(q)\partial q^i.
+ \label{ivq:all-regular-current-lifts}
+\end{equation}
+Indeed the only other possible term is
+$u_a(q)\partial c^a$, whose integral equals
+$-c^a\partial u_a(q)$ and is already included in $\alpha$.
+A different coefficient of $p_i$ changes the action on functions;
+a different coefficient of $b_c c^a c^b$ changes the action on
+ghosts.  No additional monomial of these weights is available.
+
+The double contraction of the two vector-field currents is
+\[
+ -\frac{\partial_jV_a^i(q)\,\partial_iV_b^j(q)}{(z-w)^2}.
+\]
+The scalar part of a mixed vector-field/one-form contraction at
+$q=0$ is proportional to
+$V_a^i(0)\alpha_{bi}(0)+V_b^i(0)\alpha_{ai}(0)$, hence vanishes.
+Terms with a remaining $p$ or a positive jet of $q$ also vanish
+under this evaluation.  Thus the constant double-pole coefficient
+of the matter currents is always
+\begin{equation}
+ K_{ab}^{\rm mat}(x_0)=-\operatorname{Tr}(\rho_a\rho_b).
+ \label{ivq:matter-trace}
+\end{equation}
+This calculation uses the full regular Taylor series of $V$ and
+$\alpha$; higher Taylor coefficients cannot enter the displayed
+constant term.
+
+The fermionic Wick signs in the cubic ghost term give the
+additional Killing-form coefficient.  More explicitly, writing
+$\mathcal A_{ab}=K_{ab}^{\rm mat}(x_0)
+ +\operatorname{Killing}_{\mathfrak h}(a,b)$, the component of
+$j_{(0)}j$ obtained by setting all matter fields and their jets
+to zero is
+\begin{equation}
+ -\mathcal A_{ab}:c^a\partial c^b:.
+ \label{ivq:ghost-anomaly-polynomial}
+\end{equation}
+This is also the local Feigin-complex identity displayed in
+Cheung's Section~5.2~\cite{CheungCDO}, with the matter form $\lambda$ evaluated
+at the fixed point.
+The terms with a remaining antighost cancel by the Jacobi
+identity.  The zero mode of the displayed symmetric-form
+expression acts nontrivially on $b_a$ if $\mathcal A\ne0$;
+it is not a total derivative.  Since
+$Q^2=\tfrac12(j_{(0)}j)_{(0)}$, nilpotence requires
+$\mathcal A=0$.  A remaining matter-dependent term cannot
+cancel this coefficient: its bracket with $b_a$ still has a
+matter coefficient vanishing at $x_0$ and zero jets.
+This proves the necessary condition.  Trace invariance proves
+coordinate independence.  A regular equivalent local
+presentation merely changes the one-form improvements already
+covered by the argument.
+\end{proof}
+
+For an independent explicit sign check, take
+$[t_a,t_b]=\epsilon_{abc}t_c$.  Its Killing form is
+$-2\delta_{ab}$, and the basic $\mathfrak{sl}_2$ form is
+$-\delta_{ab}/2$.  With $r$ adjoint beta--gamma copies the
+current double pole is $2r\delta_{ab}$, while the complete
+ghost-only first pole of $j(z)j(w)$ is
+\begin{equation}
+ 2(1-r)\sum_{a=1}^3 c^a\partial c^a.
+ \label{ivq:explicit-ghost-coefficient}
+\end{equation}
+The standalone signed Wick program checks the full current OPE
+and this coefficient for $r=0,1,2,6$.  For $r=1$ it checks
+$j_{(0)}j=0$ before projection, rather than only a predicted
+anomaly coefficient.  Restoring a factor $\hbar$ in each free
+contraction makes \eqref{ivq:ghost-anomaly-polynomial} a double
+contraction of order $\hbar^2$.  With the classical normalization
+$Q=\hbar^{-1}j_{(0)}$, its action on an antighost is an
+order-$\hbar$ nilpotence obstruction.
+
+\begin{corollary}[The actual diagonal fixed point]
+\label{ivq:proper-subgroup-fixed-point}
+For the diagonal conjugation action of $H$ on $X=G^n$ at
+$(1,\ldots,1)$, every quantization in the preceding class has
+the same necessary anomaly coefficient
+\begin{equation}
+ \mathcal A
+   =\operatorname{Killing}_{\mathfrak h}
+       -n\operatorname{Killing}_{\mathfrak g}|_{\mathfrak h}.
+ \label{ivq:general-cotangent-anomaly}
+\end{equation}
+For $G=SL_2\times SL_2$, $H=\operatorname{diag}SL_2$, and
+three simple poles, this equals $-20\kappa_{\mathfrak{sl}_2}$
+in basic normalization, equivalently $-10\kappa_H$ for the
+restricted form $\kappa_H=2\kappa_{\mathfrak{sl}_2}$, so no
+such nilpotent BRST lift exists.
+\end{corollary}
+
+\begin{proof}
+The tangent representation is $\mathfrak g^{\oplus n}$ with
+the restricted adjoint action.  Each $SL_2$ adjoint copy has
+trace form $4\kappa_{\mathfrak{sl}_2}$; the proper-subgroup
+example has six copies and one adjoint ghost system.  Thus the
+coefficient is $(4-24)\kappa_{\mathfrak{sl}_2}$.
+\end{proof}
+
+The classical magnetic term in Stedman's moment current, arising
+from $\gamma'\gamma^{-1}$, is included in $\alpha$ in
+\eqref{ivq:all-regular-current-lifts}.  Although its value as a
+one-form at the identity need not vanish, the diagonal vector
+field does vanish there.  It therefore cannot change the
+constant anomaly.  This is why shifting a classical residue
+inside the same regular cotangent realization does not cure
+this particular obstruction.  The coefficient is independent of all regular lifts satisfying
+\eqref{ivq:fixed-geometric-action}.
+
+Proposition~\ref{ivq:all-jets-anomaly} extends this coefficient to
+nongraded regular inner local charges with the same geometric action.
+Its four-dimensional interpretation is discussed after that proof.
+
+\subsection{Arbitrary regular finite-jet corrections preserving the gauge action}
+\label{ivq:all-jets-fixed-point}
+
+The weight-one restriction can be removed in a specified Hamiltonian
+class.  Keep the local free beta--gamma and ghost presentation of
+Theorem~\ref{ivq:fixed-point-anomaly}, with regular formal coefficient
+functions at $q=0$.  Allow differential polynomials of arbitrary finite
+jet order and arbitrary conformal weight in $p,q,b,c$.
+The only restriction on the BRST derivation is that it be the zero
+mode of a regular ghost-number-one local field and act on $q,c$
+by the exact geometric formulas
+\eqref{ivq:fixed-geometric-action}.  No assertion about arbitrary
+outer derivations or new bulk/defect fields is included.
+
+\begin{lemma}[Relative local Hamiltonians]
+\label{ivq:relative-local-hamiltonian}
+Let $F$ be such a local field.  If $F_{(0)}q^i=0$ and
+$F_{(0)}c^a=0$ for every $i,a$, then its zero mode has a
+representative independent of $p,b$.  If $F$ has ghost number
+one, that representative can be chosen as
+\begin{equation}
+ F=\sum_a c^a u_a(q,\partial q,\ldots)
+       \pmod{\partial\mathcal V}.
+ \label{ivq:all-local-improvements}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Use completely Wick-ordered free-field monomials.  Their PBW
+identification with the supercommutative differential polynomial
+space intertwines translation with the total derivative.
+Since the second insertion is a single $q$ or $c$, its OPE
+with $F$ admits only one contraction.  Thus the zero-mode
+conditions are exactly the vanishing Euler derivatives
+\[
+ E_{p_i}F=\sum_{r\geq0}(-\partial)^r
+       \frac{\partial F}{\partial p_i^{(r)}}=0,
+ \qquad
+ E_{b_a}F=\sum_{r\geq0}(-\partial)^r
+       \frac{\partial^L F}{\partial b_a^{(r)}}=0.
+\]
+Equivalently, on the creation-mode PBW space one has
+$q^i_{(r)}=-r!\,\partial/\partial p_i^{(r)}$ for $r\geq0$;
+vertex skew-symmetry gives the displayed Euler formula.
+The corresponding odd creation-mode identity gives the
+$c,b$ formula.  This makes the assertion exact at the
+quantum level, rather than a replacement of normal products
+by their associated graded products.
+The sign convention for the odd Euler derivative is immaterial
+to its vanishing.  Scale $p,b$ by a scalar $t$ and integrate
+the scaling derivative from $0$ to $1$.  Integration by parts
+expresses $F(q,p,b,c)-F(q,0,0,c)$ modulo total derivatives
+as the integral of $p_iE_{p_i}F+b_aE_{b_a}F$, with the
+scaled arguments.  It is zero.  The remaining expression
+contains only $q,c$ and their jets.  Ghost number one allows
+exactly one $c$-jet, and integration by parts gives
+\eqref{ivq:all-local-improvements}.  No multiple contraction
+or associativity of normal products is used: both assertions
+were made in the free-field PBW vector-space presentation.
+\end{proof}
+
+\begin{proposition}[The fixed-point obstruction survives all regular local corrections]
+\label{ivq:all-jets-anomaly}
+In this class, nilpotence still requires
+\[
+ \operatorname{Killing}_{\mathfrak h}(a,b)
+       =\operatorname{Tr}_{T_{x_0}X}(\rho_a\rho_b).
+\]
+In particular the proper-subgroup three-pole model admits no
+such BRST charge, even after arbitrary nongraded regular
+finite-jet correction terms, with the original gauge action
+on functions and ghosts kept fixed.
+\end{proposition}
+
+\begin{proof}
+Subtract the canonical geometric current
+\[
+ j_*=c^a:V_a^i(q)p_i:
+       -\frac12 f_{ab}{}^c:b_c c^a c^b:.
+\]
+Its zero mode has the required action on $q,c$.
+Lemma~\ref{ivq:relative-local-hamiltonian} therefore represents
+the difference charge by $F=c^a u_a(q,\partial q,\ldots)$.
+The $q,c$ subalgebra has zero lambda brackets, so $F_{(0)}^2=0$.
+The mixed contribution to the square of the charge is
+$(Q_*F)_{(0)}$.
+
+Evaluate the matter coordinates and all their positive jets
+at the fixed point.  Because $V_a(0)=0$,
+$Q_*q^{i,(r)}=\partial^r(c^aV_a^i)$ evaluates to zero for
+every $r$.  Consequently $Q_*F$ evaluates to the
+derivative-free ghost polynomial
+\[
+ -\frac12 f_{bc}{}^a c^b c^c u_a(0).
+\]
+It contributes only undifferentiated ghosts when its zero
+mode acts on an antighost.  Matter-dependent remainders
+cannot alter this statement: an antighost contracts only
+with ghosts, so their matter coefficients still vanish.
+
+By contrast, the canonical square has the nonzero
+$\partial c$ coefficient determined by
+\eqref{ivq:ghost-anomaly-polynomial}.  Equivalently, its
+ghost-only local functional contains
+$-\mathcal A_{ab}c^a\partial c^b$, where
+$\mathcal A=\operatorname{Killing}_{\mathfrak h}
+ -\operatorname{Tr}_{T_{x_0}X}\rho^2$ is symmetric.
+This cannot be a total derivative: derivatives of
+quadratic derivative-free ghost polynomials give the
+antisymmetric coefficient subspace, whereas the displayed
+symmetric form acts nontrivially on antighosts.
+The two contributions cannot cancel, proving the claim.
+\end{proof}
+
+This strengthens the regular-lift exclusion, not its physical
+identification with four-dimensional observables.  It assumes
+a regular local beta--gamma/ghost presentation, an inner
+local BRST charge, and the unchanged geometric action on
+$q,c$.  It permits arbitrary finite jet order and conformal
+weight of the corrections.  Extra physical fields, singular
+coordinates removing the fixed point, or a quantum
+pushforward outside this presentation remain separate
+possibilities.  The equivariant-Pontryagin interpretation of
+the underlying anomaly is established machinery; the point
+here is the explicit all-corrections application to the
+specified diagonal action.
+
+The appropriate four-dimensional interpretation can be relative.
+A chiral boundary anomaly may cancel against bulk inflow, in which
+case the quantum master equation belongs to the combined
+bulk--boundary system.  Our theorem excludes an internal nilpotent
+charge in the stated standalone algebra; the combined differential
+may contain additional bulk terms.  Their coefficient must be
+derived from Stedman's coupled action.  The classical Ward identity
+specifies the available relative residue contribution, while its
+quantum coefficient remains undetermined.
+
+\section{Consequences for the four-dimensional comparison}
+\label{p1:conclusion}
+
+The local obstruction has a precise scope.  With the original reductive
+zero-moment constraint, a regular trivial configuration and no invariant
+adjoint direction, an intrinsic affine critical center cannot map
+unitally into the physical degree-zero classical BFV algebra.  The
+argument does not depend on a chosen generating set, conformal grading,
+or the absence of ghosts.  It also does not exclude a localized sector
+whose domain removes that configuration.  The formal radial
+correspondence of \cite{CompanionDescent} uses exactly such a domain.
+Nor does the theorem obstruct a commutative algebra of integrated
+charges, where the singular PVA products are not part of the proposed
+comparison.
+
+The actual absolute BFV complex carries more than its degree-zero
+algebra.  The surviving Cartan classes and their affine descent show
+that a derived comparison must retain corresponding cohomological data
+or specify a relative complex that removes them.  The nonzero class
+$[\int\kappa(c,\partial c)]$ gives a sharp conditional test: if it occurs
+with nonzero coefficient as the first uncancelled nilpotence obstruction
+in a quantization with this classical complex, regular local changes
+inside that complex cannot remove it.  The theorem supplies the class,
+not the coefficient.  Other independent anomaly classes may also occur;
+we have not computed the complete ghost-number-two cohomology.
+
+The conformal analysis explains why the known coset theorem remains
+relevant but cannot by itself settle the physical question.  The
+critical coset forms constructed in Theorem~\ref{cf:critical-flat} are
+honest flat families, and their divided brackets reproduce the
+Feigin--Frenkel structure.  Their deformation direction is the quantum
+affine level.  Fixed nonzero four-dimensional residues instead lead to
+large affine levels as $\hbar\to0$.  A true comparison must state which
+of these parameter spaces it uses and prove that the physical boundary
+conditions persist along the chosen path.
+
+The group-CDO example isolates a further danger.  A center can survive
+in one critical cohomology algebra while failing to lift even to first
+order in a flat family of complexes.  The complete positive-weight
+Bockstein criterion makes that failure explicit.  It cannot be used as
+a theorem about the original four-dimensional quantization until a map
+from its bulk--defect complex to the CDO family is constructed.
+Likewise, the no-lift theorem for the zero stress concerns the specified
+universal current commutant; additional physical group fields or
+relative bulk data change its hypothesis.
+
+Actual ordinary critical defects clarify what a physically independent
+right-hand side can mean.  A fixed orbit produces a scalar central
+character, while variable holomorphic couplings produce a faithful
+family of characters.  The rigidity theorems show that these are not
+regular transverse deformations of the full intrinsic critical PVA.
+Promoting a background coupling to a dynamical Cartan field changes the
+critical commutant and requires a new Ward map.  Meromorphic profiles
+also require puncture or intersection data, as shown in
+Appendix~\ref{p1:global-defects}.
+
+A consistent chiral boundary theory can require bulk inflow.  The
+fixed-point trace calculation excludes a standalone regular inner BRST
+completion with the specified geometric gauge action, but it does not
+exclude such a relative bulk--boundary system.  The original-action
+identity \eqref{ivq:ward-boundary} distinguishes a common twist
+renormalization from the relative residue change that can supply inflow.
+Determining the required quantum coefficient is therefore a concrete
+next problem.  It involves the two coupled bulk sectors, the defect
+measure, the residual infinity constraint and their common invariant
+form, rather than a choice of Sugawara denominator.
+
+Oper boundary conditions provide a different, established route to
+$W$-algebras.  They impose a nonzero nilpotent character and alter the
+gauge subgroup; Appendix~\ref{ivq:oper-background} identifies the exact
+hypotheses that change.  Recent three-dimensional quantization and
+classical four-dimensional homotopy-transfer results
+\cite{GWB,BSV2026,Homotopy2026} do not calculate the coupled-pole
+quantum Ward operator considered here.  The ordinary one-loop
+calculation of \cite{AY2026} is also a different boundary problem.
+These comparisons prevent known level shifts from being imported into
+the doubled theory without a matching calculation.
+
+The unrestricted doubly-affine proposal consequently remains open.
+A minimal quantum formulation must first specify an independent
+ordinary boundary or defect sector and a quantization of the original
+doubled bulk--defect complex.  It must then construct a comparison
+map, compute its first lifting obstruction, and check the behavior of
+its product and bracket under the chosen parameter specialization.
+The results here decide several possible outcomes of those tests:
+regular intrinsic-critical PVA maps are excluded; the stated critical
+coset tangent exists; the single-group CDO lift is obstructed; scalar
+critical defects are level rigid; and a standalone cotangent completion
+with the diagonal three-pole fixed point is anomalous.  None of these
+statements substitutes a conjectural equivalence for a missing map.
+\appendix
+\section{Background profiles, framing and oper boundary conditions}
+\label{p1:global-defects}
+\subsection{The bulk-Cartan identification requires an additional Ward map}
+
+In the same-orientation construction, identifying the universal TCDO
+parameter with an actual component of the bulk connection is an
+additional assertion.  An abelian Cartan probe already tests it.
+Normalize the component $a$ so that the retained holomorphic gauge
+transformation is $\delta a=\partial\epsilon$.  Then
+\begin{equation}
+ \delta\left(\tfrac14 a^2-\tfrac12 a'\right)
+       =\tfrac12a\epsilon'-\tfrac12\epsilon''\ne0.
+ \label{ivq:cartan-ward}
+\end{equation}
+The representative is therefore gauge variant in the coupled
+bulk--defect problem.  Turning the background calculation into a
+physical BRST class requires an additional invariant completion.
+
+More precisely, in the local jet complex
+\[
+ \mathbb C[a^{(n)}:n\geq0]\otimes
+   \bigwedge(c^{(n)}:n\geq0),\qquad
+ Qa^{(n)}=c^{(n+1)},\quad Qc^{(n)}=0,
+\]
+the pairs $(a^{(n)},c^{(n+1)})$ are contractible, and its cohomology
+is $\bigwedge(c^{(0)})$.  Its ghost-number-zero part consists of
+constants.  The same invariant-field conclusion follows for rational
+finite-jet expressions, because the independent gauge jets translate
+each $a^{(n)}$ separately.  Allowing a prescribed regular-singular
+principal part retains that principal part as external data; it does
+not restore all connection jets as observables.
+
+Consequently a universal family with unrestricted $\chi$ must supply
+an actual comparison of gauge actions, or extra oper/framing data.
+For example, if a nonvanishing field of Cartan weight one is adjoined,
+the combination $a-\partial\log u$ can be gauge invariant; this is an
+explicit enlargement and localization of the defect problem.
+No such field or oper boundary condition is inferred from Stedman's
+original diagonal constraint.
+
+\subsection{Meromorphic profiles require additional intersecting defect data}
+\label{ivq:profile-bianchi}
+
+The restriction to genuine holomorphic profiles has an independent
+four-dimensional meaning.  In Khan's disorder description~\cite{Khan},
+arXiv:2209.07387, (4.66),(4.81)--(4.83), the Cartan model near
+the transverse defect is
+\[
+ A_\Sigma=\frac{j(z)}{4\pi}\sigma_3\,d\theta,
+ \qquad A_{\bar z}=t(z,\bar z)\in\mathfrak h,
+ \qquad \sigma_3=\operatorname{diag}(1,-1),
+\]
+with $\theta$ the polar angle around $p\in\Sigma$.
+Use the partial differential $d'=d_\Sigma+\bar\partial$;
+the $dz$ component is absent from the Chern--Simons partial
+connection.
+Work distributionally in a local oriented real chart $(x,y)$
+and use
+\[
+ d_\Sigma d\theta=2\pi\delta_p^{(2)}\,dx\wedge dy,
+ \qquad
+ \partial_{\bar z}\frac1{z-q}=\pi\delta_q^{(2)}.
+\]
+Since the connection is Cartan valued, the relevant curvature
+components have no commutator ambiguity:
+\begin{equation}
+ F_\Sigma=\frac{j(z)}2\sigma_3\delta_p^{(2)}\,dx\wedge dy,
+ \qquad
+ F_{\bar z,\Sigma}
+      =\frac{\sigma_3}{4\pi}\bar\partial j\wedge d\theta.
+ \label{ivq:mixed-profile-curvature}
+\end{equation}
+For $j(z)=a/(z-q)$, the second expression is
+$\tfrac a4\sigma_3\delta_q^{(2)}d\bar z\wedge d\theta$.
+It is supported on the spectral-pole surface
+$\Sigma\times\{q\}$, which intersects the original
+transverse defect at $(p,q)$.
+
+The mixed term is necessary: its exterior derivative cancels
+$\bar\partial F_\Sigma$ in the Bianchi identity, because
+\[
+ d'\bigl(\bar\partial j\wedge d\theta\bigr)
+   =-2\pi\bar\partial j\wedge
+          \delta_p^{(2)}\,dx\wedge dy
+\]
+for the partial differential entering four-dimensional
+Chern--Simons theory.  Retaining Khan's equations
+$F_{x\bar z}=F_{y\bar z}=0$ as distributional equations
+without this extra support would instead require
+$\bar\partial j=0$.  Thus a pole is not an innocuous
+extension of the holomorphic-profile family.
+
+One may delete $z=q$ and prescribe additional boundary data
+there, or introduce an intersecting defect supplying the
+mixed source.  Either choice changes the global problem.
+The local Cartan Ward contact in
+\eqref{ivq:puncture-contact} is consistent with this need
+for extra data, but does not by itself construct the full
+quantum junction.  In particular the faithful family of
+ordinary critical characters proved locally cannot be
+identified with unrestricted meromorphic profiles in the
+original three-pole doubled theory without checking its
+actual pole/zero conditions and the intersection Ward
+identities.
+
+\subsection{A global consistency condition for transverse critical defects}
+\label{ivq:framing-global}
+
+Here the support is $\{p_i\}\times C_{\rm hol}$ inside
+$\Sigma_{\rm top}\times C_{\rm hol}$, as in Khan~\cite{Khan},
+arXiv:2209.07387.  It is transverse to Stedman's defects
+$W\times\{q_i\}$.  At the loop order computed in Khan's
+(3.60),(3.68),(3.69)~\cite{Khan}, the bulk and defect anomalies are
+\[
+ \mathcal A_{4d}=\frac{h^\vee}{8\pi^2}
+    \int_{\Sigma\times C}d\operatorname{vol}_\Sigma\,d^2z\,
+       R_\Sigma\kappa(\varepsilon,\partial_zA_{\bar z}),
+ \qquad
+ \mathcal A_i=\frac{K_i}{2\pi}
+    \int_{\{p_i\}\times C}d^2z\,
+       \kappa(\varepsilon,\partial_zA_{\bar z}).
+\]
+Assume $\Sigma$ is closed and oriented, that there are no other
+anomaly sources or boundary/framing counterterms, and that its
+Euler density is localized as
+\[
+ d\operatorname{vol}_\Sigma R_\Sigma
+       =4\pi\sum_i r_i\delta_{p_i}.
+\]
+Gauge parameters with independently supported values at the
+defects force
+\begin{equation}
+ K_i=-h^\vee r_i,\qquad
+ \sum_iK_i=-h^\vee\chi(\Sigma).
+ \label{ivq:framing-sum}
+\end{equation}
+The second identity is Gauss--Bonnet.  These are necessary
+conditions at the computed anomaly order, not an unproved
+all-orders quantum pushforward.  A nonzero leading anomaly
+cannot be cancelled by higher perturbative orders.
+
+For $n$ defects of the same orientation all at level
+$K_i=-h^\vee$, \eqref{ivq:framing-sum} requires
+$n=\chi(\Sigma)$.  In particular, on a connected closed
+surface with at least one such defect, the only possibility
+under these hypotheses is a sphere with two defects.
+A torus admits none of this type without additional anomaly
+data.  At fixed Euler density, a transverse change
+$K_i\mapsto K_i+\epsilon$ leaves the explicit residual
+Cartan anomaly
+$\epsilon(2\pi)^{-1}\int\kappa(\varepsilon,\partial_zA_{\bar z})$.
+The usual regular defect-local counterterms cannot remove its
+invariant anomaly coefficient; extra inflow, fields, or changed
+framing data would be required.
+
+For a noncompact surface such as the original cylinder, boundary
+or asymptotic framing contributions must be specified before an
+Euler-number formula is used.  The flat cylinder does not
+automatically contain Khan's localized-curvature defect
+mechanism.  In particular \eqref{ivq:framing-sum} is not the
+residue theorem $\sum_q\operatorname{Res}_q\omega=0$ on the
+spectral sphere: it concerns the other surface, another defect
+orientation, and a computed quantum anomaly.
+
+\subsection{Why an oper boundary can evade the obstruction, and what changes}
+\label{ivq:oper-background}
+
+Garner--Williams--Balduf~\cite{GWB}, arXiv:2611.23377, prove a genuine
+one-loop-exact bulk--boundary quantization in a different problem.
+Their Definition~2.1 and Section~2.3 require a three-dimensional
+mixed BF presentation on $\mathbb C\times\mathbb R_{\geq0}$,
+interactions at most linear in the BF $B$-field, constant-coefficient
+holomorphic differential operators, and a propagator preserving
+the $A$--$B$ splitting.  The graph bound then excludes higher-loop
+graphs with elementary boundary insertions.  Stedman's two
+four-dimensional connections called $A,B$ are two gauge sectors;
+they are not this BF conjugate pair.  His meromorphic spectral
+coupling and codimension-two coupled defects have not been shown
+to admit the same splitting, propagator, or boundary complex.
+The one-loop bound and the affine shift cannot therefore be
+transported by a change of notation.
+
+The principal $W$ construction in that work makes an additional
+essential change.  Its character satisfies
+$\chi(e_\alpha)=1$ on simple positive roots, and its reduced
+Drinfel'd--Sokolov complex is expanded around the nonzero value
+\[
+ A_{\mathfrak b_-}|=0,\qquad
+ B_\alpha|=\frac{\chi(e_\alpha)}{2\pi i}
+ \quad\text{(their (3.16)).}
+\]
+The associated extra quadratic bulk term is their (3.18).
+The anomaly-vanishing argument in Section~3.2 uses the fact that
+$\operatorname{Tr}(\operatorname{ad}x\operatorname{ad}y)=0$
+for $x,y\in\mathfrak n_+$, since both operators strictly raise
+principal degree.  A reductive diagonal $\mathfrak h$ does not
+satisfy this condition.  Their Remark~3.2 explicitly notes that
+the oper boundary condition does not preserve the full adjoint
+action.  The zero-moment fixed point is excluded, so their
+principal $W$-algebra and its nonzero central bracket do not
+contradict either the regular-vacuum theorem or
+Theorem~\ref{ivq:fixed-point-anomaly}.
+
+There is already a relevant four-dimensional antecedent, but it
+is a changed theory.  In arXiv:2109.08101, Section~5.3~\cite{StedmanGauged},
+Stedman uses $\omega=dz/z$, an $SL_N$ connection $A$, and
+additional $\mathfrak n_-$- and $\mathfrak n_+$-valued
+fields $B,C$.  Their own Chern--Simons terms vanish by isotropy.
+The defect action (5.22)--(5.26) contains nonzero constants
+$\mu\in\mathfrak n_-$ and $\nu\in\mathfrak n_+$.
+The resulting boundary conditions (5.30),(5.31) produce the
+nilpotent-gauged WZW action (5.38), with the nonzero moment
+values displayed in (5.39),(5.40).  This supplies an actual
+four-dimensional route to Toda/Drinfel'd--Sokolov data; it
+does not identify the reductive, zero-character, three-pole
+model with that route.
+
+An oper modification is consequently a plausible and already
+classically realized way to remove the obstruction, provided
+one states the extra fields, nonzero moment character, altered
+gauge subgroup and boundary terms.  A quantum comparison with
+the prescribed doubled theory would still require a compatible
+four-dimensional BV construction at all poles and zeros,
+including the infinity constraint, together with a quantum
+pushforward.  The recent classical cyclic homotopy-transfer
+maps~\cite{BSV2026,Homotopy2026} do not supply that determinant or boundary quantum
+differential.  This is the precise missing hypothesis, rather
+than a discrepancy in the known three-dimensional level shift.
+
+\section{Fixed spectral sites and the second derivation}\label{p1:spectral}
+
+Let $R=\mathbb C[w,w^{-1}]$, choose distinct nonzero sites $w_a$,
+and put $P(w)=\prod_a(w-w_a)$.  The ordinary pole-current
+realization gives the evaluation currents
+\begin{equation}
+ J^A(f)=\sum_a f(w_a)\Gamma_a^A,
+ \qquad
+ \{J^A(f)_\lambda J^B(g)\}
+ =J^{[A,B]}(fg)+\kappa(A,B)\lambda
+                     \sum_a\kappa_af(w_a)g(w_a).
+ \label{ivco:evaluation}
+\end{equation}
+The spectral evaluation kernel contains $\mathfrak g\otimes PR$.
+The spatial derivative $\partial_x$ in this PVA is independent of
+the spectral derivation $D_w=w\partial_w$.
+
+\begin{proposition}[Fixed-site derivation compatibility]
+\label{ivco:fixed-sites}
+If at least one $w_a$ is nonzero and the site currents are
+independent, the evaluation map in \eqref{ivco:evaluation} cannot
+extend to a representation of the semidirect product by $D_w$
+whose action on $J^A(f)$ is $J^A(D_wf)$, while the sites remain
+fixed.  The conclusion applies even if the proposed image of
+$D_w$ is allowed to lie in an enlarged target algebra.
+\end{proposition}
+\begin{proof}
+The zero current $J^A(P)$ would have to be sent to
+$J^A(D_wP)$.  But
+$(D_wP)(w_a)=w_aP'(w_a)\ne0$, so the latter is a nonzero
+linear combination of independent site currents.  No derivation,
+inner or outer, can send zero to a nonzero element.
+\end{proof}
+
+For the actual sites $z_a=-1,0,1$, use $w=z-2$ so that all
+evaluation sites are nonzero.  Then
+\begin{equation}
+ P(w)=(w+3)(w+2)(w+1),\qquad
+ D_wP\bmod P=-6w^2-22w-18,
+\end{equation}
+and $J^A(D_wP)=-6\Gamma_{-1}^A+2\Gamma_0^A-2\Gamma_1^A$.
+This remains nonzero on the actual doubled constraint surface:
+set all group fields to one and choose, for example,
+$\Gamma_{-1}=X$, $\Gamma_0=-X$, $\Gamma_1=0$ with $X\ne0$.
+Then the infinity constraint holds and the displayed current is
+$-8X$.
+
+This is a constraint on a proposed dictionary, not a general
+obstruction to affine Gaudin theory.  In the standard
+affine-Gaudin interpretation the inner affine loop can be the
+physical $x$-loop, whereas the outer vertex coordinate is
+spectral.  The inner grading derivation is then not the $D_w$
+in Proposition~\ref{ivco:fixed-sites}; nor does an ordinary Gaudin
+evaluation map have to intertwine vertex translation with
+$\partial_x$.  A family with moving spectral sites can also
+evade the fixed-site hypothesis.
+
+For the same reason Young's double-loop homomorphisms cannot be
+substituted for the formal $x$-Miura map of \cite{CompanionDescent} without further data.
+His Theorem~29 has outer level zero and kills the inner central
+current; Theorem~32 restores that current by adding a commutative
+Cartan factor, still at outer level zero
+\cite[Theorems~29,32 and Section~1.9]{YoungDoubleLoop}.
+Neither statement supplies the center isomorphism or a level
+deformation required for an intrinsic four-dimensional
+Harish--Chandra correspondence.  The spectral affine-oper and
+twisted-cohomology maps of \cite{YoungAffineOpers} likewise use
+their own spectral Miura data.  An identification with the
+physical-space operators of \cite{CompanionDescent} remains an additional problem.
+
+\section{Exact symbolic certificates}
+\label{p1:verification}
+
+The accompanying programs use exact rational arithmetic and SymPy.
+They verify identities that enter the proofs; they do not replace the
+arguments for arbitrary jet order, arbitrary ghost corrections or
+parameter-separated modules.  The files and their roles are as follows.
+\begin{center}\small
+\begin{tabular}{p{.48\textwidth}p{.45\textwidth}}
+\toprule
+Program & Certificate\\\midrule
+\texttt{verify\_conformal.py} & Rank-one Sugawara and critical-coset coefficients.\\
+\texttt{sl3\_cubic.py} & Cubic Ward equations and affine-mode Gram matrix.\\
+\texttt{classical\_coset\_field\_check.py} & Moving-frame differential presentation.\\
+\texttt{verify\_level\_one\_filtration.py} & The level-one $C_2$ ideal and Hilbert series.\\
+\texttt{verify\_quadratic\_quantum\_lift.py} & Quadratic current products, inconsistency and six directions.\\
+\texttt{critical\_CDO\_checks.py} & Relative Sugawara identities and character witness.\\
+\texttt{critical\_CDO\_deformation\_checks.py} & Torsion homotopy and Bockstein pairings.\\
+\texttt{cdo\_sl3\_detection\_obstruction.py} & Invisible primary and Zhu image.\\
+\texttt{verify\_bfv\_signs.py} & Classical BFV signs, edge counting and ghost descent.\\
+\texttt{verify\_ward\_and\_critical\_defect.py} & Coupled Ward coefficients and critical-defect OPEs.\\
+\texttt{verify\_fixed\_point\_anomaly.py} & Signed beta--gamma and ghost Wick contractions.\\
+\bottomrule
+\end{tabular}\end{center}
+
+The Cauchy convention stated next to \eqref{ivq:puncture-contact}
+fixes the distributional signs.  The ghost descent checker verifies
+the rank-one cocycle, and the cochain retractions prove its
+nontriviality in the full stated local complex.  Machine-readable
+execution records and source hashes accompany the programs.
+The full doubled quantum anomaly requires the separate bulk--defect
+calculation described in Section~\ref{p1:conclusion}.
+\begin{thebibliography}{99}
+\setlength{\itemsep}{4pt plus 0.2ex minus 0.05ex}
+
+\bibitem{Stedman}
+J.~Stedman, \emph{Hamiltonian Analysis of Doubled 4d Chern--Simons},
+\href{https://arxiv.org/abs/2601.18647}{arXiv:2601.18647} (2026),
+especially sections 5.4 and 6.
+
+\bibitem{Vicedo4d}
+B.~Vicedo, \emph{4D Chern--Simons theory and affine Gaudin models},
+\href{https://arxiv.org/abs/1908.07511}{arXiv:1908.07511}.
+
+\bibitem{ACL}
+T.~Arakawa, T.~Creutzig and A.~R.~Linshaw,
+\emph{$W$-algebras as coset vertex algebras}, Invent. Math. \textbf{218} (2019) 145--195,
+\href{https://doi.org/10.1007/s00222-019-00884-3}{doi:10.1007/s00222-019-00884-3},
+\href{https://arxiv.org/abs/1801.03822}{arXiv:1801.03822}.
+
+\bibitem{Khan}
+A.~Z.~Khan,
+\emph{Holomorphic Surface Defects in Four-Dimensional Chern--Simons Theory},
+\href{https://arxiv.org/abs/2209.07387}{arXiv:2209.07387 [hep-th]} (2022).
+
+\bibitem{ASY}
+M.~Ashwinkumar, J.-i.~Sakamoto and M.~Yamazaki,
+\emph{Dualities and Discretizations of Integrable Quantum Field Theories
+from 4d Chern--Simons Theory},
+Adv.\ Theor.\ Math.\ Phys.\ \textbf{29} (2025) 1509--1694,
+\href{https://doi.org/10.4310/ATMP.251118001759}{doi:10.4310/ATMP.251118001759},
+\href{https://arxiv.org/abs/2309.14412}{arXiv:2309.14412 [hep-th]}.
+
+\bibitem{CompanionGluing} Wentao Zeng, \emph{Affine Holonomy Gluing and Relative Gaudin Algebras in Doubled Chern-Simons Theory} (24 November 2026).
+
+\bibitem{CompanionDescent} Wentao Zeng, \emph{Formal Weyl Descent and Radial Drinfel'd-Sokolov Hierarchies in Four-Dimensional Chern-Simons Theory} (24 November 2026).
+
+\bibitem{ClassicalCharges}
+W.~Zeng, Y.~He and X.~Wu,
+\emph{Physical Local Charges in Doubled Four-Dimensional Chern--Simons Theory and a Diagonal Coset Realization}, unpublished manuscript (2026).
+
+\bibitem{FFOriginal}
+B.~Feigin and E.~Frenkel,
+\emph{Affine Kac--Moody algebras at the critical level and
+Gelfand--Dikii algebras}, Int. J. Mod. Phys. A \textbf{7},
+Suppl. 1A (1992) 197--215,
+\href{https://doi.org/10.1142/S0217751X92003781}{doi:10.1142/S0217751X92003781}.
+
+\bibitem{FrenkelCritical}
+E.~Frenkel, \emph{Wakimoto modules, opers and the center at the
+critical level}, \href{https://arxiv.org/abs/math/0210029}{arXiv:math/0210029}.
+
+\bibitem{DSKValeri}
+A.~De Sole, V.~G.~Kac and D.~Valeri,
+\emph{Classical $W$-algebras and generalized Drinfeld--Sokolov
+bi-Hamiltonian systems within the theory of Poisson vertex algebras},
+Commun. Math. Phys. \textbf{323} (2013) 663--711,
+\href{https://arxiv.org/abs/1207.6286}{arXiv:1207.6286}.
+
+\bibitem{BD}
+A.~Beilinson and V.~Drinfeld,
+\emph{Quantization of Hitchin's Integrable System and Hecke Eigensheaves},
+author manuscript,
+\href{https://math.uchicago.edu/~drinfeld/langlands/QuantizationHitchin.pdf}{University of Chicago author copy}.
+
+\bibitem{FrenkelGaudin}
+E.~Frenkel, \emph{Gaudin model and opers},
+\href{https://arxiv.org/abs/math/0407524}{arXiv:math/0407524}.
+
+\bibitem{BKVConformal}
+B.~Bakalov, V.~G.~Kac and A.~A.~Voronov,
+\emph{Cohomology of conformal algebras},
+Commun. Math. Phys. \textbf{200} (1999) 561--598,
+\href{https://arxiv.org/abs/math/9803022}{arXiv:math/9803022},
+\href{https://doi.org/10.1007/s002200050541}{doi:10.1007/s002200050541}.
+
+\bibitem{DBFH}
+J.~de Boer, L.~Feh\'er and A.~Honecker,
+\emph{A class of $W$-algebras with infinitely generated classical limit},
+Nucl. Phys. B \textbf{420} (1994) 409--446,
+\href{https://arxiv.org/abs/hep-th/9312049}{arXiv:hep-th/9312049}.
+
+\bibitem{FrenkelZhu}
+I.~B.~Frenkel and Y.~Zhu,
+\emph{Vertex operator algebras associated to representations of affine
+and Virasoro algebras},
+Duke Math. J. \textbf{66} (1992) 123--168,
+\href{https://doi.org/10.1215/S0012-7094-92-06604-X}{doi:10.1215/S0012-7094-92-06604-X}.
+
+\bibitem{HwangRhedin}
+S.~Hwang and H.~Rhedin,
+\emph{The BRST formulation of $G/H$ WZNW models},
+\href{https://arxiv.org/abs/hep-th/9305174}{arXiv:hep-th/9305174}.
+
+\bibitem{BaisCoset}
+F.~A.~Bais, P.~Bouwknegt, M.~Surridge and K.~Schoutens,
+\emph{Coset construction for extended Virasoro algebras},
+Nucl. Phys. B \textbf{304} (1988) 371--391,
+\href{https://doi.org/10.1016/0550-3213(88)90632-3}{doi:10.1016/0550-3213(88)90632-3}.
+
+\bibitem{QuantumCharges}
+\emph{Quantum completions of physical local charges in doubled four-dimensional Chern--Simons theory: Normalization, exact current-algebra calculations and global line-operator obstructions}, unpublished project research report (2026).
+
+\bibitem{MissionC}
+\emph{Quantum descent of higher local charges in doubled four-dimensional Chern--Simons theory: Controlled calculations and unresolved matching}, unpublished project research report (2026).
+
+\bibitem{FY}
+T.~Franzini and C.~A.~S.~Young,
+\emph{Quartic Hamiltonians, and higher Hamiltonians at next-to-leading
+order, for the affine $\mathfrak{sl}_2$ Gaudin model},
+J. Phys. A \textbf{56} (2023) 105201,
+\href{https://arxiv.org/abs/2205.15815}{arXiv:2205.15815}.
+
+\bibitem{HalpernKiritsis}
+M.~B.~Halpern and E.~Kiritsis,
+\emph{General Virasoro Construction on Affine $g$},
+Mod. Phys. Lett. A \textbf{4} (1989) 1373--1380;
+erratum ibid. 1797,
+\href{https://doi.org/10.1142/S0217732389001568}{doi:10.1142/S0217732389001568}.
+
+\bibitem{AGCDO}
+S.~Arkhipov and D.~Gaitsgory,
+\emph{Differential operators on the loop group via chiral algebras},
+Int. Math. Res. Not. \textbf{2002}, no.~4 (2002) 165--210,
+\href{https://doi.org/10.1155/S1073792802102078}{doi:10.1155/S1073792802102078},
+\href{https://arxiv.org/abs/math/0009007}{arXiv:math/0009007}.
+
+\bibitem{FGCDO}
+E.~Frenkel and D.~Gaitsgory,
+\emph{$D$-modules on the affine Grassmannian and representations
+of affine Kac--Moody algebras},
+\href{https://arxiv.org/abs/math/0303173}{arXiv:math/0303173}.
+
+\bibitem{FortunaCDO}
+G.~Fortuna,
+\emph{$W$-algebras and chiral differential operators at the critical level},
+J. Algebra \textbf{385} (2013) 164--191,
+\href{https://arxiv.org/abs/1203.4784}{arXiv:1203.4784}.
+
+\bibitem{BeemNair}
+C.~Beem and S.~Nair,
+\emph{Free Field Realisation of the Chiral Universal Centraliser},
+Ann. Henri Poincar\'e \textbf{24} (2023) 4343--4404,
+\href{https://arxiv.org/abs/2208.09343}{arXiv:2208.09343}.
+
+\bibitem{ArakawaClassS}
+T.~Arakawa,
+\emph{Chiral algebras of class $\mathcal S$ and Moore--Tachikawa
+symplectic varieties},
+\href{https://arxiv.org/abs/1811.01577}{arXiv:1811.01577}.
+
+\bibitem{FrenkelTeleman}
+E.~Frenkel and C.~Teleman,
+\emph{Self-extensions of Verma modules and differential forms on opers},
+Compos. Math. \textbf{142} (2006) 477--500,
+\href{https://arxiv.org/abs/math/0401428}{arXiv:math/0401428}.
+
+\bibitem{FrenkelStyrkas}
+I.~B.~Frenkel and K.~Styrkas,
+\emph{Modified regular representations of affine and Virasoro algebras,
+VOA structure and semi-infinite cohomology},
+\href{https://arxiv.org/abs/math/0409117}{arXiv:math/0409117}.
+
+\bibitem{BSV2022}
+M.~Benini, A.~Schenkel and B.~Vicedo,
+\emph{Homotopical Analysis of 4d Chern--Simons Theory and Integrable
+Field Theories},
+Commun.\ Math.\ Phys.\ \textbf{389} (2022) 1417--1443,
+\href{https://doi.org/10.1007/s00220-021-04304-7}{doi:10.1007/s00220-021-04304-7},
+\href{https://arxiv.org/abs/2008.01829v2}{arXiv:2008.01829v2 [hep-th]}.
+
+\bibitem{LLW}
+S.~Lacroix, N.~Levine and A.~Wallberg,
+\emph{1-loop renormalisability of integrable sigma-models from
+4d Chern--Simons theory},
+\href{https://arxiv.org/abs/2505.23890v3}{arXiv:2505.23890v3 [hep-th]}
+(2025), revised 10 October 2025.
+
+\bibitem{NekrasovBetaGamma}
+N.~A.~Nekrasov,
+\emph{Lectures on curved beta-gamma systems, pure spinors, and anomalies},
+\href{https://arxiv.org/abs/hep-th/0511008}{arXiv:hep-th/0511008} (2005).
+
+\bibitem{CheungCDO}
+P.~Cheung,
+\emph{Chiral differential operators: Formal loop group actions and
+associated modules},
+Adv.\ Math.\ \textbf{274} (2015) 323--384,
+\href{https://doi.org/10.1016/j.aim.2014.12.036}{doi:10.1016/j.aim.2014.12.036},
+\href{https://arxiv.org/abs/1205.7089v2}{arXiv:1205.7089v2 [math.QA]}.
+
+\bibitem{GWB}
+N.~Garner, B.~R.~Williams and P.-H.~Balduf,
+\emph{The holomorphic-topological Poisson sigma model and quantization
+of affine $W$-algebras},
+\href{https://arxiv.org/abs/2611.23377}{arXiv:2611.23377},
+version 1, 17 November 2026.
+
+\bibitem{BSV2026}
+M.~Benini, A.~Schenkel and B.~Vicedo,
+\emph{The homological algebra of 2d integrable field theories},
+\href{https://arxiv.org/abs/2601.19993}{arXiv:2601.19993 [hep-th]} (2026).
+
+\bibitem{Homotopy2026}
+L.~Alfonsi, L.~Borsten, M.~Jalali Farahani, H.~Kim, M.~Wolf
+and C.~A.~S.~Young,
+\emph{Integrability from Homotopy Algebras},
+Phys.\ Rev.\ D \textbf{114} (2026) 105025,
+\href{https://doi.org/10.1103/mnt5-d3k8}{doi:10.1103/mnt5-d3k8},
+\href{https://arxiv.org/abs/2603.12113v2}{arXiv:2603.12113v2 [hep-th]},
+revised 23 November 2026.
+
+\bibitem{AY2026}
+M.~Ashwinkumar and M.~Yamazaki,
+\emph{Renormalization Group Flow from 4d Chern--Simons Theory},
+\href{https://arxiv.org/abs/2611.19517}{arXiv:2611.19517 [hep-th]}
+(2026), submitted 14 November 2026.
+
+\bibitem{StedmanGauged}
+J.~Stedman,
+\emph{Four-Dimensional Chern--Simons and Gauged Sigma Models},
+\href{https://arxiv.org/abs/2109.08101v6}{arXiv:2109.08101v6 [hep-th]}
+(2021; version 6, 18 November 2025).
+
+\bibitem{YoungDoubleLoop}
+C.~Young, \emph{An analog of the Feigin--Frenkel homomorphism for
+double loop algebras},
+\href{https://arxiv.org/abs/2011.01648}{arXiv:2011.01648}.
+
+\bibitem{YoungAffineOpers}
+C.~A.~S.~Young, \emph{Affine opers and conformal affine Toda},
+\href{https://doi.org/10.1112/jlms.12494}{doi:10.1112/jlms.12494},
+\href{https://arxiv.org/abs/2003.14117}{arXiv:2003.14117}.
+\end{thebibliography}
+\end{document}

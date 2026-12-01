@@ -1,0 +1,1792 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{jheppub}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array,longtable}
+\usepackage{microtype}
+% Keep the full contents on one page and start the main text cleanly.
+\let\missiontableofcontents\tableofcontents
+\renewcommand{\tableofcontents}{{\footnotesize\missiontableofcontents}}
+\renewcommand{\afterTocRuleSpace}{\clearpage}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Kill}{\operatorname{Kill}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\CS}{\operatorname{CS}}
+\newcommand{\Hol}{\operatorname{Hol}}
+\newcommand{\Cent}{\operatorname{Cent}}
+\newcommand{\Com}{\operatorname{Com}}
+\newcommand{\gh}{\operatorname{gh}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\gfr}{\mathfrak g}
+\newcommand{\hfr}{\mathfrak h}
+\newcommand{\kfr}{\mathfrak k}
+\newcommand{\K}{K_{\mathrm{ad}}}
+\newcommand{\PROVED}{\textsf{PROVED}}
+\newcommand{\CONDITIONAL}{\textsf{CONDITIONAL}}
+\newcommand{\OPEN}{\textsf{OPEN}}
+\newcommand{\OBSTRUCTION}{\textsf{OBSTRUCTION}}
+\newcommand{\CONJECTURE}{\textsf{CONJECTURE}}
+\newcommand{\CHECKED}{\textsf{CHECKED TO ORDER}}
+\newcommand{\su}{\mathfrak{su}(2)}
+\newcommand{\slc}{\mathfrak{sl}_2(\mathbb C)}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\sgnline}{\mathscr L_{\mathrm{sgn}}}
+\providecommand{\mathscr}[1]{\mathcal{#1}}
+\title{Relative Holonomy Centers and Chiral Descent in Doubled Chern-Simons Theory}
+\abstract{We continue the Hamiltonian study of the three-pole doubled four-dimensional Chern--Simons model with $G=SL_2^2$, diagonal $H=SL_2$, and residues $(3,2,3)$. Two structural results are established. First, on a specified free regular loop domain, the actual physical reduction is a weak symplectic groupoid over an independently defined ordinary relative-current quotient. An exact periodic-operator calculation proves that its local relative Poisson center is exhausted by six site holonomy classes and one total holonomy class. We determine their shared source--target algebra, mutual local commutants, and seven-torus isotropy, including its common-center parity refinement. Second, a global mechanical-connection translation removes the classical affine magnetic cocycle on the free logarithmic configuration locus, while local bosonic CDO quantizations have the nonzero descent class $p_1(TB)=5p_1(E)$. An explicit nonabelian, spatially nonconstant family satisfying the actual unequal-level constraint detects period $-20$, and reconstructs to an allowed original-field surface family. We identify the same tangent bundle as the cokernel of the actual proper spectral family, and the regular center's conormal determinant with the nontrivial component-character line available for large-gauge implementation. We construct the gerbe of locally repaired CDO/BFV theories and prove a formal relative BRST identification with fifteen-pair CDOs. The obstruction survives finite perfect geometric BRST resolutions. These theorems identify a classical relative-center correspondence and a precise gerbe-valued chiral comparison; they do not identify the original four-dimensional quantum theory with the chosen chiral completion. The original two-source Ward transfer and physical nonabelian Wilson fusion remain open.}
+\keywords{four-dimensional Chern--Simons theory, Hamiltonian reduction, affine holonomy, chiral differential operators, BRST cohomology, symplectic groupoids}
+\makeatletter\gdef\@fpheader{}\makeatother
+\author{Wentao Zeng}
+\preprint{25 November 2026}
+\hypersetup{pdftitle={Relative Holonomy Centers and Chiral Descent in Doubled Chern-Simons Theory},pdfauthor={Wentao Zeng}}
+\begin{document}
+\maketitle
+\flushbottom
+
+% BEGIN sections/01_scope
+\section{The comparison problem and the new results}
+\label{sec:scope}
+
+The quantum proposal motivating this work asks whether suitable observables of doubled four-dimensional Chern--Simons theory admit a Harish--Chandra-type comparison with a subsector of ordinary four-dimensional Chern--Simons theory. Stedman's discussion is deliberately exploratory: the group, subgroup, twist form and observables to be compared are part of the problem \cite{Stedman}. It is not a theorem asserting an isomorphism of all operators for every choice of these data. We therefore specify the objects before testing an isomorphism.
+
+The affine precedent also has a precise scope. The Feigin--Frenkel identification compares the critical-level center with functions on Langlands-dual opers, equivalently the appropriate classical $W$-algebra; it is not an isomorphism between an entire affine enveloping algebra and a generic quantum $W$-algebra \cite{Frenkel}. In the doubled problem, a relative center, a commuting Hamiltonian algebra, a full reduced algebra and a category of line operators are different candidates. A positive result for one cannot establish a stronger assertion about another.
+
+We work with
+\begin{equation}
+ G=SL_2\times SL_2,\qquad H=SL_{2,\mathrm{diag}},\qquad
+ \omega=\left(\frac3{z+1}+\frac2z+\frac3{z-1}\right)\dd z.
+ \label{eq:model}
+\end{equation}
+The finite poles are $-1,0,1$, the zeros are $\pm\tfrac12$, and the infinity residue is $-8$. All spatial modes are retained. Compact-real domains are used for the global topological and analytic proofs; local complexification gives corresponding neighborhoods in the stated complex model. We do not claim a global smooth quotient by the complex loop group.
+
+\subsection{Independent objects and the inherited boundary realization}
+
+Let $\mathscr J$ be the six independent ordinary affine pole-current spaces at their prescribed nonzero levels. Its relative Poisson quotient by the common residual gauge group is denoted $\cQ$. It is defined without the doubled relative group fields. Separately, the doubled physical phase space $\Sigma_{\mathrm{red}}$ is defined by its actual group--current variables, its magnetic form and its actual residual moment constraint.
+
+The ordinary theory also has a \emph{full boundary realization}, containing edge group fields as well as pole currents. The inherited comparison in Trilogy Paper II identifies its classical residual BFV complex with the doubled one \cite{TrilogyII}. We retain that result. In particular, eighteen current components are not an upper bound on the full ordinary boundary theory, whose unreduced phase field count is thirty-six. The current quotient $\cQ$ is a different, smaller object.
+
+The following distinctions will be maintained throughout:
+\begin{center}
+\begin{tabular}{p{.28\textwidth}p{.65\textwidth}}
+\toprule
+Object & Meaning in this paper\\
+\midrule
+Full physical phase algebra & Regular Hamiltonian functions on the actual reduced magnetic phase space.\\
+Relative current algebra & Gauge-invariant functions of the independent ordinary currents, with their affine Poisson bracket.\\
+Local commuting charges & Selected Hamiltonians built from the Lax currents; they are neither the whole physical algebra nor its center.\\
+Relative holonomy center & Nonlocal spatial Wilson-class functions central in the relative current algebra.\\
+Chiral BFV comparison & An independently chosen formal CDO input with a specified affine lift and nilpotent relative BRST differential.\\
+Physical quantum theory & The original four-dimensional sourced amplitudes, their Ward connection, constraints and Wilson products. Its comparison with the preceding chiral input remains to be constructed.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Two structural theorems}
+
+Our first main result fills a specific gap in the inherited classical analysis. Paper II constructed six site holonomy classes and a total relative class but explicitly did not assert that they exhausted the relative center. On the free regular domain below we prove
+\begin{equation}
+ \ker\pi_{\cQ}^{\sharp}
+ =\bigoplus_{A=1}^{6}\ker D_A\ \oplus\ \iota\ker D_\infty,
+ \qquad
+ \im\pi_{\cQ}^{\sharp}=\ker\dd(t_1,\ldots,t_7).
+ \label{eq:intro-center}
+\end{equation}
+Here $D_A$ and $D_\infty$ are the full periodic covariant first-order operators, $\iota$ is the common diagonal inclusion, and $t_a$ are the seven fundamental holonomy traces on the liftable cover. The kernel has dimension seven. Its closed-image formula proves local completeness of the center without an infinite-dimensional Frobenius assumption. The reduced magnetic groupoid gives two local mutual Poisson commutants whose intersection is this center. Its generic isotropy is
+\begin{equation}
+ \left(T_\infty\times\prod_{A=1}^6T_A\right)/\mu_{2,\mathrm{diag}}.
+ \label{eq:intro-torus}
+\end{equation}
+Thus relative central functions act nontrivially on physical intertwiner angles. This is a concrete reason that the relative center is not the center of the full physical phase algebra.
+
+Our second main result concerns the free configuration quotient, which is \emph{not} $\cQ$. Let
+\begin{equation}
+ \begin{gathered}
+ U=\{(q_1,\ldots,q_6)\in\su^6:\rk(q_1,\ldots,q_6)\ge2\},\\
+ B=U/SO(3),\qquad E=U\times_{SO(3)}\su.
+ \end{gathered}
+ \label{eq:intro-B}
+\end{equation}
+One may intersect $U$ with an arbitrarily small invariant logarithmic ball. A global mechanical connection supplies an exact first-jet canonical translation of the actual magnetic constraint to the cotangent constraint. Nevertheless,
+\begin{equation}
+ TB\oplus E\simeq6E,
+ \qquad p_1(TB)=5p_1(E)\ne0.
+ \label{eq:intro-p1}
+\end{equation}
+We detect the class on an explicit four-sphere family lifted to the actual unequal-level constraint with nonzero spatial modes. In smooth CDO conventions the period is $-20$ after an orientation choice. We identify exactly this class in local CDO multiplication, the repair of its inner affine action, and overlap descent of the nilpotent standard BFV complex. The gerbe of repaired local theories is equivalent to the CDO gerbe on $B$, and its formal basic relative BRST reduction is locally a fifteen-pair CDO. No ordinary global object exists in this category on the whole free quotient. The obstruction is unchanged by bounded equivariant perfect resolutions and genuine finite geometric BRST doublets.
+
+The general CDO, group-CDO and symplectic-groupoid frameworks are established mathematics \cite{AG,GMSHomogeneous,Cheung,FOR,NiQi}. Our contributions are the exact dictionary, the full periodic kernel and image theorem, the physical free-locus topological witness, and the common descent calculation for this particular model. We do not claim a new universal construction of CDOs or symplectic reduction.
+
+\subsection{Proof status and what is not inherited as a quantum theorem}
+
+The symbols \PROVED{}, \CONDITIONAL{}, \CHECKED{}, \OBSTRUCTION{}, \CONJECTURE{} and \OPEN{} refer to the stated category and hypotheses, not to unstated physical completions. The main geometric and chiral descent results are \PROVED{}; their nonzero characteristic class is an \OBSTRUCTION{} in the ordinary bosonic CDO category. Identifying that category with the original four-dimensional quantum theory is \OPEN{}.
+
+We use the earlier Darboux form and holonomy pairing and the results on Ward transfer and Wick holonomy \cite{TrilogyI,TrilogyII,TrilogyIII,MissionVI,MissionVII}. In particular, on a curved source the original off-shell identity is $s_0S_2=-s_1S_1$, not $s_0S_2=0$. The prescribed Gaussian values $-8B$, $-20B$, and $0$ are not original four-dimensional Ward curvatures. The fact that a frozen-contraction associator has an ordinary Hochschild primitive does not prove that the primitive lifts to a source-compatible physical counterterm. No original mixed Wilson fusion rule is obtained here. These limitations are part of the result, not deferred qualifications.
+
+% END sections/01_scope
+
+
+% BEGIN sections/02_geometry
+\section{The actual loop geometry and its reduced groupoid}
+\label{sec:geometry}
+
+\subsection{Levels, forms and the two global gauge groups}
+
+Write $A=(i,r)$ for the two simple factors at each of the three finite poles. We use $\tau_a=-\ii\sigma_a/2$, so $[\tau_a,\tau_b]=\epsilon_{abc}\tau_c$ and the single-factor physical form $\kappa=-2\Tr_2$ is the Euclidean dot product. The restricted diagonal form is $\kappa_{\hfr}=-4\Tr_2$. Thus
+\begin{equation}
+ (\ell_A)=\frac1{2\pi}(3,3,2,2,3,3),\qquad
+ j(v)=\frac12\sum_{A=1}^6v_A,\qquad
+ \ell_\Sigma=\sum_{i=1}^3\ell_i=\frac4\pi.
+ \label{eq:physical-normalization}
+\end{equation}
+The map $j$ is adjoint to the common diagonal inclusion for these physical forms. The one-half must be retained in both the total current and its holonomy.
+
+The inherited coordinates and currents are
+\begin{align}
+ \gamma_i&=e^{q_i},&
+ p_i&=-E_+(\ad q_i)\Gamma_i+\ell_i g(\ad q_i)q_i',
+ \label{eq:darboux}\\
+ E_+(u)&=\frac{e^u-1}{u},&g(u)&=\frac{e^u-1-u}{u^2},\nonumber\\
+ \Lambda_i&=\Ad_{\gamma_i}\Gamma_i-\ell_i\gamma_i'\gamma_i^{-1},&
+ C_\infty&=j(\Gamma)-j(\Lambda)
+       =\sum_i([q_i,p_i]+\ell_iq_i')^{\hfr}.
+ \label{eq:actual-moment}
+\end{align}
+In six-factor notation set $\mu=\sum_A([q_A,p_A]+\ell_Aq_A')$. Then $C_\infty=(\mu/2,\mu/2)$ and its physical pairing with the diagonal parameter is exactly the pairing with $\mu$. The finite action is
+\begin{equation}
+ \Gamma_A^h=h^{-1}\Gamma_Ah+\ell_Ah^{-1}h',\qquad
+ q_A^h=h^{-1}q_Ah,\qquad
+ p_A^h=h^{-1}p_Ah-\ell_Ah^{-1}h'.
+ \label{eq:finite-action}
+\end{equation}
+In particular the affine sign in $p^h$ is negative.
+
+There are two global choices with the same infinitesimal formulas:
+\begin{equation}
+ \mathcal G_0=LSU(2)/\{\pm1\}=L_0SO(3),
+ \qquad \mathcal G=LSO(3).
+ \label{eq:global-groups}
+\end{equation}
+They must not be identified. Stedman's declared common-center bundle permits the full effective form: a common odd $SO(3)$ transformation has lifts with the same central endpoint discrepancy in the coupled factors. The relative archipelago field $\gamma=h^{-1}g$ remains periodic because the discrepancies cancel. This checks compatibility of periodic relative group fields with the full residual group; it does not select a quantum determinant phase. We state explicitly whenever a result uses $\mathcal G$ rather than $\mathcal G_0$. We do not use a splitting of the central extension of the global structure group.
+
+\subsection{Free current charts and admissible functions}
+
+Let $\mathscr J=(L(\su\oplus\su))^3$ with its fixed-level affine Poisson bracket, and put $a_A=\Gamma_A/\ell_A$. On a current chart require two differences $a_A(0)-a_C(0)$ and $a_B(0)-a_C(0)$ to be nonparallel. Their common stabilizer in $SO(3)$ is trivial. A gauge transformation fixing the tuple is then fixed at $x=0$ and the parallel-transport equation forces it to be the identity everywhere. This is freeness for the full effective group, including its disconnected component.
+
+For $s>\tfrac12$, currents lie in $H^s$ and gauge transformations in $H^{s+1}$. A frame from the two differences fixes constant transformations, and based parallel transport with a local holonomy logarithm gives local quotient charts. Smooth dependence follows from the periodic ordinary differential equation. Equivalently, a Coulomb slice at a smooth reference point is obtained by a split implicit-function theorem. We write $\mathscr U$ for the union of such charts and $\cQ=\mathscr U/\mathcal G$, with $\cQ_0$ for the liftable quotient.
+
+We use invariant smooth functionals whose $L^2$ gradient depends smoothly on $H^s$ currents with values in $H^{s+1}$, compatibly on the smooth Sobolev scale. This regular Hamiltonian algebra is denoted $\cA(\cQ)$. It is not the algebra of every Banach-smooth functional. Define
+\begin{equation}
+ D_A=\ell_A\partial_x+\ad_{\Gamma_A},\qquad
+ D_\infty=\ell_\Sigma\partial_x+\ad_{j\Gamma},\qquad
+ V\eta=(D_A\eta)_A,\qquad B\alpha=j(D\alpha)=-V^*\alpha.
+ \label{eq:operators}
+\end{equation}
+Regular quotient covectors are $\ker B\subset H^{s+1}(\su^6)$ and the reduced Poisson anchor is
+\begin{equation}
+ \pi_{\cQ}^{\sharp}\alpha=[D\alpha]
+ \quad\text{in }H^s(\su^6)/V H^{s+1}(\su).
+ \label{eq:anchor}
+\end{equation}
+An overall opposite Poisson convention reverses this anchor and no kernel or center assertion.
+
+The algebra is bracket closed. For $\{F,G\}=\langle\nabla F,D\nabla G\rangle$, differentiation gives
+\begin{equation}
+ \nabla\{F,G\}
+ =H_F(D\nabla G)-H_G(D\nabla F)+[\nabla G,\nabla F].
+ \label{eq:gradient-closure}
+\end{equation}
+Each term has the required $H^{s+1}$ regularity. There are also enough admissible functions to separate quotient tangent vectors. In a Coulomb slice at $\Gamma_0$, pair a smooth horizontal test $\nu$ with the gauge-fixed current. Its gradient on that slice is
+\begin{equation}
+ \alpha=\nu-V_0(V_\Gamma^*V_0)^{-1}V_\Gamma^*\nu.
+ \label{eq:coulomb-test}
+\end{equation}
+The inverse maps $H^s$ to $H^{s+2}$ near the smooth reference by a fixed-reference Neumann series. The varying rough coefficient is not differentiated in $V_\Gamma^*V_0$. Thus \eqref{eq:coulomb-test} is a regular covector, and smooth horizontal tests separate tangent vectors. This check is needed for the weak Poisson and commutant arguments below.
+
+\subsection{A regular reduced symplectic groupoid}
+
+The inherited magnetic arrow space has source $s(\Gamma,\gamma)=\Gamma$, target $t(\Gamma,\gamma)=\Lambda$, and composition
+\begin{equation}
+ (\Gamma,\gamma_1)\ ;\ (\Lambda_1,\gamma_2)
+ \longmapsto(\Gamma,\gamma_2\gamma_1).
+ \label{eq:composition}
+\end{equation}
+With $\theta_i=\gamma_i^{-1}\delta\gamma_i$, its physical form is
+\begin{equation}
+ \Omega=\sum_i\left\{
+ \delta\int\kappa(\Gamma_i,\theta_i)\dd x
+ +\frac{\ell_i}{2}\int\kappa(\theta_i\wedge\theta_i')\dd x
+ \right\}.
+ \label{eq:magnetic-form}
+\end{equation}
+It is multiplicative. The residual action is by groupoid automorphisms and its moment is $C_\infty=j(s)-j(t)$. Consequently
+\begin{equation}
+ C_\infty(g_2g_1)=C_\infty(g_2)+C_\infty(g_1).
+ \label{eq:multiplicative-moment}
+\end{equation}
+This uses cancellation of the two affine shifts. It does not pretend that $j$ by itself has zero affine level.
+
+\begin{theorem}[Actual reduced loop groupoid, \PROVED]
+\label{thm:groupoid}
+On the specified free smooth charts, with both source and target in $\mathscr U$,
+\begin{equation}
+ \Sigma_{\mathrm{red}}
+ =\{(\Gamma,\gamma):j(\Gamma)=j(\Lambda)\}/\mathcal G
+ \rightrightarrows\cQ
+ \label{eq:reduced-groupoid}
+\end{equation}
+is a regular weak symplectic groupoid. Its source is Poisson, target anti-Poisson and their admissible pullbacks commute. Its Lie algebroid is the regular cotangent Lie algebroid of \eqref{eq:anchor}. The statement also holds with $\mathcal G_0$ and extends locally to complex neighborhoods of the compact-real charts.
+\end{theorem}
+
+\begin{proof}
+At fixed source, a right-trivialized variation $\chi_i=\delta\gamma_i\gamma_i^{-1}$ gives $\delta\Lambda_i=-D_{\Lambda_i}\chi_i$. Thus the constraint derivative in the group direction is
+\begin{equation}
+ B_\Lambda\chi=\sum_i\pr_{\hfr}D_{\Lambda_i}\chi_i,
+ \qquad B_\Lambda^*\eta=(-D_{\Lambda_i}\eta)_i.
+ \label{eq:constraint-submersion}
+\end{equation}
+Its adjoint kernel is the common infinitesimal stabilizer and is zero. At a smooth compact reference, $B_\Lambda B_\Lambda^*$ is positive elliptic with principal symbol $(\sum_i\ell_i^2)\xi^2$. Hence $R_0=B_0^*(B_0B_0^*)^{-1}$ is a right inverse gaining one derivative. Nearby, $R_0(B_\Lambda R_0)^{-1}$ is a right inverse by the Neumann series on $H^s$. The moment locus and source and target maps are therefore split submanifolds and submersions. This avoids an unjustified uniform second-order estimate for rough varying coefficients.
+
+For composable quotient arrows there is a unique common gauge transformation aligning their middle current tuples. Compose the aligned representatives using \eqref{eq:composition}. Uniqueness gives representative independence and associativity. The restricted form is horizontal by the moment identity and invariant, so it descends. If a smooth tangent vector annihilates the constraint tangent under $\Omega$, split surjectivity writes its covector as the constraint adjoint applied to a distributional multiplier. Testing group variations makes $B_\Lambda^*\eta$ smooth; elliptic regularity for $B_\Lambda B_\Lambda^*$ then makes $\eta$ smooth. The vector is a vertical gauge vector. This proves weak nondegeneracy after quotient.
+
+Multiplicativity descends because derivatives of field-dependent alignments are vertical and annihilated by the restricted form. Source and target Poisson identities follow from the inherited paired-current brackets on invariant functions. At a unit, a source-vertical vector has $\delta\Gamma=0$ and $\chi\in\ker B$. The restricted $L^2$ pairing identifies it with a regular quotient covector; its target derivative is \eqref{eq:anchor}, up to the fixed overall sign. Complexification uses a compact reference inverse and its persistence under small complex perturbations. It requires no global complex properness theorem.
+\end{proof}
+
+We do not assert that this integration is source simply connected or covers singular strata. Its current base has fifteen local field components and its physical arrows thirty. These are differential field counts, not finite dimensions of the loop manifolds. General magnetic groupoids and reduction are discussed in \cite{FOR,NiQi}; the full periodic hypotheses above are the additional work required in this model.
+
+% END sections/02_geometry
+
+
+% BEGIN sections/03_center
+\section{The complete relative holonomy center and intertwiner isotropy}
+\label{sec:center}
+
+Restrict the free current domain further so that all six site holonomies and the total holonomy are noncentral in $SU(2)$. On a nearby complex chart require regular semisimplicity. For a connection $a$, use
+\begin{equation}
+ U'=-aU,\qquad U(0)=1,\qquad M=U(2\pi).
+ \label{eq:parallel}
+\end{equation}
+Set $a_\infty=j\Gamma/\ell_\Sigma$ and
+\begin{equation}
+ t_A=\Tr_2M_A\quad(1\le A\le6),\qquad
+ t_7=\Tr_2M_\infty.
+ \label{eq:seven-traces}
+\end{equation}
+These are well-defined on $\cQ_0$. Their behavior under the full group will be addressed below. In the original Lax dictionary, the finite-pole normalized connection is $L_A(z_i)=\Gamma_i/\ell_i$, while the constrained diagonal infinity connection is $j\Gamma/\ell_\Sigma=j\Lambda/\ell_\Sigma$. The seventh class is consequently the actual infinity source holonomy; it is not an auxiliary current inserted for counting.
+
+\subsection{Kernel, closed image and local center}
+
+Writing $M_0=M-\tfrac12\Tr(M)1$, variation of \eqref{eq:parallel} gives
+\begin{equation}
+ \delta\Tr M=-\int\Tr_2(UM_0U^{-1}\delta a)\dd x.
+ \label{eq:trace-variation}
+\end{equation}
+For the physical forms \eqref{eq:physical-normalization}, the six site gradients and the total gradient are
+\begin{equation}
+ \beta_A=\frac{1}{2\ell_A}U_A(M_A)_0U_A^{-1},\qquad
+ \eta_\infty=\frac{1}{4\ell_\Sigma}U_\infty(M_\infty)_0U_\infty^{-1}.
+ \label{eq:trace-gradients}
+\end{equation}
+The total gradient pulls back to the same $\eta_\infty$ in every factor. These are nonzero periodic covariantly constant sections, spanning the one-dimensional kernels of $D_A$ and $D_\infty$.
+
+\begin{theorem}[Seven-class completeness, \PROVED]
+\label{thm:center}
+In the regular Hamiltonian function class of section~\ref{sec:geometry}, on each sufficiently small free regular chart of $\cQ_0$,
+\begin{align}
+ \ker\pi_{\cQ_0}^{\sharp}
+ &=\bigoplus_{A=1}^6\ker D_A\ \oplus\ \iota\ker D_\infty,
+ \label{eq:exact-kernel}\\
+ \im\pi_{\cQ_0}^{\sharp}
+ &=\bigcap_{a=1}^7\ker\dd t_a.
+ \label{eq:exact-image}
+\end{align}
+The image is closed and split. The holonomy map $t=(t_1,\ldots,t_7)$ is a split submersion; its connected local fibers are the characteristic leaves. Every admissible local Casimir is a smooth function of these seven coordinates, and conversely every such smooth germ is an admissible Casimir.
+\end{theorem}
+
+\begin{proof}
+For $\alpha\in\ker B$, its anchor vanishes precisely when $D_A\alpha_A=D_A\eta$ for some common $\eta$. Thus $\alpha_A=\eta+\beta_A$ with $D_A\beta_A=0$, and horizontality gives $D_\infty\eta=0$. Conversely these equations imply vanishing anchor and horizontality. The sum is direct: if $\eta+\beta_A=0$ for every $A$, then $D_A\eta=0$ for every $A$, so the common infinitesimal stabilizer is nonzero unless $\eta=0$. Freeness eliminates it. Formula~\eqref{eq:trace-gradients} identifies the resulting seven independent directions with $\dd t_a$.
+
+For the image statement, necessity follows from skewness. To prove sufficiency, let $[v]$ be a quotient tangent annihilated by all seven differentials and choose a representative from a smoothly varying horizontal splitting. Each $D_A:H^{s+1}\to H^s$ is a periodic Fredholm operator of index zero: it is a nonzero multiple of $\partial_x$ plus a compact lower-order perturbation. The periodic ODE identifies its range with the $L^2$ annihilator of its kernel. On the regular domain its Green inverse $G_A$ on this complement varies smoothly; the same statements hold for $D_\infty$.
+
+The site conditions give $D_A G_Av_A=v_A$, and the seventh gives $D_\infty G_\infty j(v)=j(v)$. Put
+\begin{equation}
+ \alpha_A=G_Av_A-G_\infty j(v).
+ \label{eq:anchor-right-inverse}
+\end{equation}
+Then $B\alpha=j(v)-j(v)=0$ and $D\alpha$ differs from $v$ by a common gauge tangent. This is a continuous right inverse of the anchor onto the common kernel after a choice of representative. The construction gains one derivative. Gauge changes of $v$ do not affect the seven annihilator conditions because the site gradients are parallel and $j(V\xi)=D_\infty\xi$.
+
+Independence of the seven differentials gives a Banach submersion chart $(t,y)$ with finite-dimensional first factor. Formula~\eqref{eq:exact-image} identifies the characteristic distribution with the tangent distribution of the already existing fibers of this submersion. A Casimir has zero derivative in every $y$ direction and is a function of $t$ on a connected local fiber. Conversely its gradient is in \eqref{eq:exact-kernel}. No global connectedness of holonomy fibers and no infinite-dimensional Frobenius theorem is assumed.
+\end{proof}
+
+This count is a finite-dimensional nonlocal corank, not a count of local field generators. The relative current space still has fifteen independent local fields.
+
+For a nonempty regular reference take
+\begin{equation}
+ (a_1,\ldots,a_6)
+ =\tfrac14(\tau_1,\tau_2,\tau_3,\tau_1,\tau_2,\tau_3).
+ \label{eq:regular-reference}
+\end{equation}
+All site traces equal $\sqrt2$, and $a_\infty=(5\tau_1+6\tau_2+5\tau_3)/64$ is also noncentral. Two normalized connection differences do not commute. Replacing $a_1$ by $a_1+\varepsilon\cos x\,\tau_3$ and $a_2$ by $a_2-\varepsilon\cos x\,\tau_3$ preserves the total connection because these levels agree. For sufficiently small nonzero $\varepsilon$, regularity persists, while
+\begin{equation}
+ |a_1-a_2|^2=\tfrac18+4\varepsilon^2\cos^2x
+ \label{eq:nonzero-current-mode}
+\end{equation}
+is nonconstant and gauge invariant. Setting $\gamma=1$ gives $\Lambda=\Gamma$ and the actual constraint exactly. The theorem thus applies to a physical nonabelian nonzero-mode family and its full loop neighborhood.
+
+\subsection{The common-center quotient and the shared algebra}
+
+An odd $SO(3)$ gauge loop has an $SU(2)$ lift with endpoint discrepancy $-1$. Parallel transport transforms as
+\begin{equation}
+ M_a\longmapsto-\widetilde h(0)^{-1}M_a\widetilde h(0),
+ \qquad (t_1,\ldots,t_7)\longmapsto(-t_1,\ldots,-t_7).
+ \label{eq:trace-parity}
+\end{equation}
+The polynomial subalgebra generated by genuine full-group Wilson-class observables is therefore
+\begin{equation}
+ \mathscr Z_W
+ =\mathbb C[t_1,\ldots,t_7]^{\mathbb Z_2}
+ =\frac{\mathbb C[u_{ab}:1\le a\le b\le7]}{I_2(U)},
+ \qquad u_{ab}=t_at_b,\quad U=(u_{ab})=U^{\mathsf T}.
+ \label{eq:veronese}
+\end{equation}
+Here $I_2(U)$ is the ideal of all $2\times2$ minors. Every even monomial factors into quadratics, and the minor relations identify all pairings of its factors. The seven-class submersion ensures there is no additional polynomial relation before the sign quotient. Equation~\eqref{eq:veronese} is the second Veronese algebra. It describes the Wilson-generated polynomial subalgebra, not every globally defined smooth Casimir.
+
+On $t_1\ne0$, the seven invariant coordinates $u_{11},u_{12},\ldots,u_{17}$ have Jacobian $2t_1^7$ with respect to $t$. They therefore give local center coordinates on the full quotient. Any nonzero trace can play this role. At the simultaneous-zero trace vector the invariant polynomial map is singular; local regular Casimir germs are described on a chosen lift of the double cover, retaining its sign transitions. We do not claim that the quadratic invariants form local smooth coordinates there.
+
+Periodic $\gamma_A$ gives equal site traces at source and target, and $C_\infty=0$ gives equality of the total connections pointwise. Hence
+\begin{equation}
+ s^*t_a=t^*t_a\quad\text{on the liftable cover},\qquad
+ s^*u_{ab}=t^*u_{ab}\quad\text{on the full quotient}.
+ \label{eq:shared-traces}
+\end{equation}
+Units make these maps injective. The full relation ideal between the two Wilson-generated polynomial copies is consequently the diagonal ideal, in addition to each copy's relations in \eqref{eq:veronese}.
+
+\begin{proposition}[Mutual commutants and shared local center, \PROVED]
+\label{prop:commutants}
+For regular Hamiltonian germs along the units, on sufficiently small groupoid charts with connected local source and target fibers,
+\begin{align}
+ \Cent_{\cA(\Sigma_{\rm red})}(s^*\cA(\cQ))&=t^*\cA(\cQ),
+ &\Cent_{\cA(\Sigma_{\rm red})}(t^*\cA(\cQ))&=s^*\cA(\cQ),
+ \label{eq:commutants}\\
+ s^*\cA(\cQ)\cap t^*\cA(\cQ)
+ &=s^*Z_{\rm Pois}(\cA(\cQ))
+ =t^*Z_{\rm Pois}(\cA(\cQ)).
+ \label{eq:shared-center}
+\end{align}
+The center in the last line is the local seven-holonomy center of theorem~\ref{thm:center}, with the full-group qualifications above.
+\end{proposition}
+
+\begin{proof}
+Multiplicativity gives weak orthogonality $(\ker\dd s)^\Omega=\ker\dd t$. More explicitly, a source-vertical vector at $g$ is $\dd R_g(a)$ for a source-vertical unit vector $a$, and
+\begin{equation}
+ \Omega_g(v,\dd R_g a)=\Omega_{1_{t(g)}}(\dd u\,\dd t(v),a).
+ \label{eq:weak-orthogonality}
+\end{equation}
+The unit pairing is the regular tangent--cotangent pairing of section~\ref{sec:geometry}. Its separating tests make the right side vanish for every $a$ exactly when $\dd t(v)=0$. Inversion gives the other orthogonality identity.
+
+If $F$ commutes with all source pullbacks, their separating tests imply $\dd s(X_F)=0$. Therefore $\dd F$ annihilates $\ker\dd t$ and $F=t^*g$ by the split submersion chart and connected local fibers. Admissibility is preserved: at the units the source-vertical group component of $X_F$ lies in $H^{s+1}\cap\ker B$ and identifies $\dd g$ with a regular current covector, smoothly in the current. Conversely target pullbacks commute with source pullbacks. This proves \eqref{eq:commutants}. If $s^*f=t^*g$, the units give $f=g$ and differentiation along a source fiber makes $f$ a Casimir. Conversely a Casimir is constant along the local anchor leaves reached by source-fiber paths, proving \eqref{eq:shared-center}. Disconnected global fibers are not used.
+\end{proof}
+
+\subsection{Seven intertwiner angles and the exceptional parity branch}
+
+\begin{theorem}[Actual isotropy, \PROVED]
+\label{thm:isotropy}
+Fix a free current tuple with all seven holonomies noncentral. With periodic relative group fields and the full residual $LSO(3)$ action, its reduced groupoid isotropy is
+\begin{equation}
+ I_{[\Gamma]}\simeq
+ \begin{cases}
+ T^7/\mu_{2,\rm diag},&\text{if at least one }t_a\ne0,\\
+ (T^7/\mu_{2,\rm diag})\rtimes\mathbb Z_2,
+       &\text{if }t_1=\cdots=t_7=0.
+ \end{cases}
+ \label{eq:full-isotropy}
+\end{equation}
+Here $T^7=T_\infty\times\prod_AT_A$ and the exceptional involution inverts all seven circles. For the liftable residual group only the connected torus occurs. The identity torus character lattice, in $SU(2)$ circle coordinates of period $2\pi$, is
+\begin{equation}
+ \left\{(m_\infty,m_1,\ldots,m_6)\in\mathbb Z^7:
+                  m_\infty+\sum_A m_A\in2\mathbb Z\right\}.
+ \label{eq:isotropy-lattice}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Choose a source representative $\Gamma$. Freeness makes the common gauge transformation $h$ relating an isotropy arrow's target to $\Gamma$ unique. The moment equation gives $h\in\operatorname{Stab}(a_\infty)$. The site target equation says that
+\begin{equation}
+ \gamma_A=\widetilde h^{-1}\widetilde z_A,
+ \qquad \widetilde z_A\in\operatorname{Stab}(a_A).
+ \label{eq:isotropy-parameters}
+\end{equation}
+In the even component these are periodic $SU(2)$ stabilizers, each a circle. The kernel of the parameterization consists of a common element stabilizing every current. Effective freeness makes it exactly $(1,\ldots,1)$ and $(-1,\ldots,-1)$. Alignment of a second arrow before composition gives $(h,z)*(k,w)=(kh,wz)$, the product of the seven circles.
+
+An odd parallel stabilizer exists exactly when its noncentral $SU(2)$ holonomy has trace zero: its initial value must conjugate $M$ to $-M$, which is possible exactly in that case. Periodicity of every $\gamma_A$ forces $\widetilde h$ and all $\widetilde z_A$ to have the same lift parity. Consequently an odd component is available only when all seven traces vanish. Choosing an odd normalizer element in each circle gives a tuple squaring to $(-1,\ldots,-1)$, which dies in the diagonal quotient. Its conjugation inverts every circle, proving the split semidirect product. A product-torus character evaluates the kernel sign as $(-1)^{m_\infty+\sum m_A}$, proving \eqref{eq:isotropy-lattice}.
+\end{proof}
+
+The exceptional locus is populated by actual free tuples. For example,
+\begin{equation}
+ (a_1,\ldots,a_6)
+ =\left(\tfrac12\tau_1,-\tfrac12\tau_1,
+         \tfrac12\tau_3,\tfrac72\tau_3,
+         \tfrac12\tau_2,-\tfrac12\tau_2\right)
+ \label{eq:zero-trace-example}
+\end{equation}
+has all site traces zero and $a_\infty=\tau_3/2$. Two current differences do not commute. Odd parallel stabilizers in \eqref{eq:isotropy-parameters} give periodic, nonconstant, generally noncommuting $\gamma_A$, with the actual moment equation and aligned square equal to the unit. The exact Laurent-quaternion verifier checks these statements.
+
+For a pair of separately reduced current endpoints, the nonempty fiber of $(s,t)$ is a torsor for \eqref{eq:full-isotropy}. The seven shared holonomy Hamiltonians span $\ker\dd s\cap\ker\dd t$ in the identity component. Thus they generate the missing intertwiner directions. Their raw traces do not have normalized period $2\pi$; eigenangle and level factors are required for an integral angular basis. Mixed invariants of $(\Gamma,\Lambda)$ under a single common diagonal gauge action can retain relative alignment information and are not all functions of the two separately reduced endpoints.
+
+The diagonal $\mu_2$ in \eqref{eq:isotropy-lattice} is a redundancy in a connected torus parameterization. It is distinct from $\pi_0(LSO(3))$ acting on a source implementation line. Neither lattice parity nor the exceptional normalizer is a derived physical Wilson fusion rule.
+
+\begin{corollary}[A precise strict-comparison obstruction]
+On regular magnetic-cotangent charts intersecting the free current-regular domain, the whole doubled phase Poisson algebra cannot be locally Poisson-isomorphic to the ordinary relative-current algebra. The canonical reduced coordinate and momentum functionals with arbitrary smooth smearings separate all regular tangent vectors, so its center is locally constant; the current algebra has seven independent local Casimirs. Such intersecting physical charts are nonempty, as the explicit family in appendix~\ref{app:common-domain} shows. A strict isomorphism of flat formal quantizations with faithful prescribed semiclassical specializations would induce such an impossible Poisson isomorphism.
+\end{corollary}
+
+This does not obstruct the inherited comparison with the \emph{full} ordinary boundary realization, nor a correspondence between the two current actions, their centers, suitable leafwise algebras or representation categories. It also does not identify these nonlocal holonomy classes with a local Feigin--Frenkel vertex-algebra center.
+
+\subsection{The relative center's intrinsic orientation line}
+\label{sec:conormal-line}
+
+There is a further link between the classical center and global implementation data. Take the full current domain defined by rank at least two for the $3\times5$ matrix of normalized connection differences at $x=0$, and by noncentrality of all seven holonomies. Denote the rank-seven regular Casimir conormal bundle by $\mathcal N^*=\ker\pi_{\cQ}^{\sharp}$.
+
+\begin{proposition}[Conormal sign line, \PROVED]
+\label{prop:conormal-line}
+On this full regular domain, $\cQ_0\to\cQ$ is the connected double cover associated to $\pi_1(\cQ)=\mathbb Z_2$. If $\mathscr L_{\rm sgn}^{\mathbb R}$ is its real sign local system, then
+\begin{equation}
+ \mathcal N^*\simeq\mathscr L_{\rm sgn}^{\mathbb R}\otimes\mathbb R^7,
+ \qquad
+ \det\mathcal N^*\simeq\mathscr L_{\rm sgn}^{\mathbb R}.
+ \label{eq:conormal-sign}
+\end{equation}
+The trace frame defines the flat structure. Complexifying the determinant line gives the pullback of the nontrivial component-sign source line along the equivariant total-connection map $\Gamma\mapsto a_\infty$.
+\end{proposition}
+
+\begin{proof}
+On $\cQ_0$, the seven everywhere independent $\dd t_a$ give a global frame. The odd deck transformation multiplies each by $-1$. Its determinant is $(-1)^7=-1$, proving \eqref{eq:conormal-sign} as a flat associated-bundle identity.
+
+To check nontriviality rather than assume it, work in the affine Hilbert space of $H^s$ currents. The bad rank-one difference stratum has codimension eight and its rank-zero stratum codimension fifteen. Each preimage of $+1$ or $-1$ under a site holonomy map is a closed codimension-three submanifold: variation of parallel transport is surjective onto $\su$, as seen with smooth supported variations. The total map is likewise a submersion because $j$ is surjective. There are finitely many such bad sets. Any path, or filling disk of a loop, in the affine ambient space can be perturbed relative to its boundary to be transverse to all these strata. On its compact image finitely many smooth current directions suffice for the required surjections, so this is finite-parameter transversality. Since a disk has dimension two, it avoids every bad stratum. The full regular current domain is therefore path connected and simply connected.
+
+The free Sobolev gauge action is a locally trivial principal action by the slices of section~\ref{sec:geometry}. Its compact-real properness also follows directly: convergent currents and transformed currents give a convergent subsequence of gauge initial values in $SO(3)$, and the first connection's ODE gives convergence in $H^{s+1}$. The homotopy sequence therefore gives $\pi_1(\cQ)=\pi_0(LSO(3))=\mathbb Z_2$, while the liftable quotient is simply connected. This proves nontriviality of the associated sign line. Finally $a_\infty$ is equivariant with the same gauge component, so its pullback character is the one just computed.
+\end{proof}
+
+This identifies a nontrivial line intrinsically in the relative-center geometry. It does not select whether the physical state implementation uses that line or the trivial one; that still requires the original determinant and sewing. On a single local chart the line trivializes, which explains why local brackets alone cannot settle the global sign. The torus parameter kernel $\mu_{2,\mathrm{diag}}$ remains a separate construction.
+
+% END sections/03_center
+
+
+% BEGIN sections/04_magnetic_topology
+\section{Global magnetic translation and a free-locus characteristic class}
+\label{sec:topology}
+
+The current quotient $\cQ$ and the configuration quotient $B$ in \eqref{eq:intro-B} play different roles. The projection of the reduced phase space to $LB$ has Lagrangian momentum fibers after the translation below. In contrast, the groupoid source to $\cQ$ is Poisson with nonzero affine quotient tensor and generally non-Lagrangian fibers. Their common count of fifteen local fields does not make them interchangeable polarizations.
+
+\subsection{An exact global first-jet translation}
+
+On the free logarithmic locus define
+\begin{equation}
+ M(q)=\sum_A\ad_{q_A}^{2},\qquad
+ \Theta_q(\delta q)=M(q)^{-1}\sum_A[q_A,\delta q_A],
+ \qquad a(q)=\sum_A\ell_Aq_A.
+ \label{eq:mechanical}
+\end{equation}
+Since $-\eta\cdot M\eta=\sum_A|q_A\times\eta|^2$, $M$ is negative definite exactly on $U$. The infinitesimal right action is $V_\eta(q)_A=[q_A,\eta]$, so $\Theta(V_\eta)=\eta$ and constant equivariance makes $\Theta$ a global principal connection. For a spatial loop let $\Theta_x=\Theta_q(q')$. Direct differentiation gives
+\begin{equation}
+ \Theta_x(q^h)=\Ad_{h^{-1}}\Theta_x(q)+h^{-1}h'.
+ \label{eq:mechanical-transform}
+\end{equation}
+This formula uses only the $SO(3)$ Maurer--Cartan form and is valid on either loop-group component.
+
+\begin{theorem}[Global free-locus magnetic translation, \PROVED]
+\label{thm:translation}
+The single-valued functional and momentum translation
+\begin{equation}
+ F(q)=-\int_{S^1}a(q)\cdot\Theta_q(q')\dd x,
+ \qquad \pi_A=p_A-E_A(F)
+ \label{eq:global-F}
+\end{equation}
+are globally defined on the free part of the inherited logarithmic chart. They are local in the first spatial jet, preserve the exact symplectic form, make $\pi$ transform homogeneously, and give
+\begin{equation}
+ \mu=\sum_A[q_A,\pi_A].
+ \label{eq:translated-moment}
+\end{equation}
+For the full effective loop group the regular smooth-density zero reduction is the weak cotangent model $T^*LB$. For the liftable group it is $T^*\widetilde{LB}$, where $\widetilde{LB}=LU/L_0SO(3)$ is the loop-lift double cover of $LB$.
+\end{theorem}
+
+\begin{proof}
+Write $B_h(q)=\int a(q)\cdot h'h^{-1}\dd x$. Equations~\eqref{eq:finite-action} and \eqref{eq:mechanical-transform} give $\theta^h=\theta-\delta B_h$ for $\theta=\sum_A\int p_A\cdot\delta q_A\dd x$, and $F(q^h)=F(q)-B_h(q)$. Hence $\theta-\delta F$ is invariant and is the homogeneous cotangent one-form in the new momenta. Canonicality follows from $\delta^2F=0$.
+
+For the moment identity, infinitesimal variation yields
+\begin{equation}
+ \delta_\eta F=-\int a\cdot\eta'\dd x
+ =\int a'\cdot\eta\dd x
+ =-\int\eta\cdot\sum_A[q_A,E_A(F)]\dd x.
+\end{equation}
+Arbitrariness of $\eta$ proves $\sum_A[q_A,E_A(F)]=-a'$, which is exactly \eqref{eq:translated-moment}. The functional is the integral of a global one-form evaluated on $q'$, so its Euler derivative involves only first jets. Every $SO(3)$ bundle over a circle is trivial; therefore every loop in $B$ lifts to $U$ and its lifts differ by $LSO(3)$. Ordinary zero cotangent reduction gives the asserted regular cotangent model. Restricting to liftable gauge loops leaves precisely the stated double cover.
+\end{proof}
+
+The connection need not be flat. At $q_1=e_1,q_2=e_2$ with other $q_A=0$, the two horizontal variations in $q_3$ along $e_1,e_2$ give curvature $2M^{-1}e_3=-e_3$. This does not affect $\delta^2F=0$. The theorem does not extend a logarithm over the entire original group manifold, and it does not select a flat prequantum or determinant factor.
+
+An explicit formula, useful for the constrained families below, is obtained by setting $w=M^{-1}a$, $v=\Theta_x$ and $w'=M^{-1}(a'-M'w)$:
+\begin{equation}
+ E_A(F)=-\ell_Av+[[q_A,v],w]+[v,[w,q_A]]
+                 +2[w,q_A']+[w',q_A].
+ \label{eq:Euler-F}
+\end{equation}
+Substitution reduces $\sum_A[q_A,E_A(F)]+a'$ to $[Mv-\sum_A[q_A,q_A'],w]=0$. The supplied exact verifier checks this polynomial identity without a spatial cutoff. In particular $p=E(F)$ is a globally covariant section of the actual constraint over every loop in $U$.
+
+\subsection{Topology after removing every configuration stabilizer}
+
+The excluded rank-at-most-one cone in $\mathbb R^{3\times6}$ has dimension $3+6-1=8$, hence codimension ten. Relative general position extends every map $S^k\to U$, $k\le8$, to a disk avoiding the cone. Thus $U$ is eight-connected. The same argument works in an arbitrarily small invariant ball. The classifying map of $U\to B$ consequently agrees with $BSO(3)$ in the low homotopy and cohomology degrees used below.
+
+The tangent sequence gives
+\begin{equation}
+ 0\longrightarrow E\longrightarrow6E\longrightarrow TB\longrightarrow0,
+ \qquad TB\oplus E\simeq6E.
+ \label{eq:tangent-sequence}
+\end{equation}
+This is a stable bundle identity. We do not replace it by an unjustified actual frame-bundle identity $TB\simeq5E$. Let
+\begin{equation}
+ \K(X,Y)=\Kill_{\slc}(X,Y)=4\Tr_2(XY),\qquad
+ p_1(E)=-\frac{1}{8\pi^2}[\K(F_\Theta\wedge F_\Theta)].
+ \label{eq:pontryagin-normalization}
+\end{equation}
+This intrinsic Killing form is distinct from the physical pairing $-4\Tr_2$ on the diagonal gauge algebra.
+
+\begin{theorem}[Free physical characteristic obstruction, \PROVED]
+\label{thm:p1}
+For the actual free configuration quotient,
+\begin{equation}
+ p_1(TB)=5p_1(E)\ne0.
+ \label{eq:p1-result}
+\end{equation}
+There is an explicit $S^4$ family in the reduced physical phase space, locally represented by actual constraint solutions with gauge transition functions, with noncommuting root directions and nonconstant spatial profiles. The period of this class is $-20$ when the Hopf $c_2$ has period $+1$.
+\end{theorem}
+
+\begin{proof}
+Let $(u,v)\in S^7\subset\mathbb H^2$ and define six adjoint vectors by
+\begin{equation}
+ Q_a=\bar u\tau_a u,\qquad Q_{a+3}=\bar v\tau_a v
+ \quad(a=1,2,3),\qquad s=|u|^4+|v|^4.
+ \label{eq:Hopf-Q}
+\end{equation}
+The right quaternionic $SU(2)$ action conjugates the $Q_A$. At least one triple has rank three and $s\ge\tfrac12$, so the entire family is free. It defines a map $S^4=\mathbb HP^1\to B$ whose pulled-back principal $SO(3)$ bundle is the adjoint Hopf bundle. Accordingly $\int p_1(E)=-4\int c_2=-4$, and \eqref{eq:tangent-sequence} gives the period $-20$.
+
+To lift the family to the actual all-mode constraint, choose $\rho(x)=\varepsilon(1+\delta\cos x)$ with $0<|\delta|<1$ and $\varepsilon$ small enough for the logarithmic chart. Put
+\begin{equation}
+ S=\sum_A\ell_AQ_A,\qquad
+ q_A=\rho Q_A,\qquad
+ p_A=\frac{\rho'}{2\rho s}[Q_A,S].
+ \label{eq:Hopf-constraint-lift}
+\end{equation}
+The exact identity $\sum_A\ad_{Q_A}^{2}=-2s\,1$ gives
+\begin{equation}
+ \sum_A[q_A,p_A]=-\rho'S,
+ \qquad \sum_A\ell_Aq_A'=\rho'S.
+\end{equation}
+Thus the actual unequal-level $\mu$ vanishes. The transition functions of this Hopf family are independent of $x$, so the momenta have precisely the required affine gluing. The varying norm $\sum_A|q_A|^2=3s\rho(x)^2$ cannot be gauged away, and the nonzero triple brackets ensure genuine nonabelian directions. The family can be made arbitrarily small. Its momenta also equal \eqref{eq:Euler-F}, so it lies on the translated cotangent zero section.
+\end{proof}
+
+The mechanical connection gives a direct curvature check of the period. In the quaternionic chart $u=(1+r^2)^{-1/2}$, $v=y(1+r^2)^{-1/2}$, $r=|y|$, its quaternion-valued pullback is
+\begin{equation}
+ \Theta=\frac{r^2}{1+r^4}\operatorname{Im}(\bar y\dd y).
+ \label{eq:mechanical-Hopf-connection}
+\end{equation}
+Using $\tau_a$ coefficients, exact exterior algebra gives
+\begin{equation}
+ p_1(E)=-\frac{48r^4}{\pi^2(1+r^4)^4}\dd^4y,
+ \qquad
+ \int_{S^4}p_1(E)=-24\int_0^\infty\frac{t\,\dd t}{(1+t)^4}=-4.
+ \label{eq:explicit-period}
+\end{equation}
+This parameter-space curvature is not a computed worldsheet Ward curvature. Its role is an independently checked characteristic period. An initial sign error in an exploratory verifier was corrected and retained in the research record.
+
+\subsection{Integral and torsion information}
+
+The low integral groups can be derived without assuming a spin refinement. The sphere fibration $S^2\to BSO(2)\simeq\mathbb CP^\infty\to BSO(3)$ has fiber integral $\pi_!x=2$ for the Euler class $x$, since it restricts to $e(TS^2)$. Its Gysin sequence gives $H^2(BSO(3);\mathbb Z)=0$, $H^3(BSO(3);\mathbb Z)=\mathbb Z_2$, and $\pi^*p_1=x^2$ generating the degree-four group. The eight-connectivity above transfers these statements to $B$:
+\begin{equation}
+ H^3(B;\mathbb Z)=\mathbb Z_2,
+ \quad H^4(B;\mathbb Z)=\mathbb Z\,p_1(E),
+ \quad H^2(B;\mathbb R/\mathbb Z)=\mathbb Z_2,
+ \quad H^3(B;\mathbb R/\mathbb Z)=0.
+ \label{eq:low-cohomology}
+\end{equation}
+For the last two identities, $\pi_1B=0$, $\pi_2B=\mathbb Z_2$ and the integral universal coefficient theorem give $H_2(B)=\mathbb Z_2$, $H_3(B)=0$. The nonzero flat degree-two coefficient class is $\eta=\tfrac12w_2(E)$. Moreover $w_2(TB)=w_2(E)\ne0$ by \eqref{eq:tangent-sequence}, so a spin $p_1/2$ normalization cannot be imposed without additional data.
+
+The Hopf sphere pairs with $p_1(E)$ by $-4$, not by $-1$. Nevertheless it detects every degree-four class because that group is torsion-free of rank one. An independently supplied integral class $a_{\mathrm{src}}$ cancels the CDO characteristic class precisely when
+\begin{equation}
+ a_{\mathrm{src}}=-5p_1(E)
+ \quad\Longleftrightarrow\quad
+ \int_{S^4}a_{\mathrm{src}}=+20.
+ \label{eq:source-period-test}
+\end{equation}
+This is a complete characteristic-class test on this domain; it is not yet an evaluation of the original source class.
+
+
+\subsection{The all-positive chamber and a global classical chiral target}
+\label{sec:global-chiral-bridge}
+
+The nonlinear Hamiltonian identity used here is inherited, not a new
+Hamiltonian calculation. The holonomy-index paper \cite{MissionVI}, in the subsection ``The all-positive
+Hamiltonian beyond quadratic order,'' proves for the actual choice
+$\epsilon_p=\alpha_\zeta=\beta_\zeta=+1$ at every pole and zero that
+\begin{equation}
+ H_{\mathrm{all}+}
+ \equiv\sum_i\frac{\pi}{k_i}\int
+   \bigl(\kappa(\Lambda_i,\Lambda_i)
+               -\kappa(\Gamma_i,\Gamma_i)\bigr)\dd x
+ \equiv P_x:=\sum_A\int p_A\cdot q_A'\dd x
+ \pmod{C_\infty}.
+ \label{eq:inherited-global-chiral-H}
+\end{equation}
+The equality includes the infinity and zero terms; the omitted constraint
+term changes the existing residual multiplier \cite{MissionVI}. It is a
+statement about this boundary chamber. The supplied mixed chamber is not
+silently replaced by it.
+
+The new global translation makes the reduced target of this identity
+explicit. Let $\Theta$ be the mechanical connection, $a=\sum_A\ell_Aq_A$,
+and set $\vartheta=-a\cdot\Theta$, a globally defined one-form on the
+free configuration locus in the compact real form. Then
+\begin{equation}
+ F_{\mathrm{mech}}=\int\vartheta_I(q)q^{I\prime}\dd x,
+ \qquad
+ E_I(F_{\mathrm{mech}})
+   =(\partial_I\vartheta_J-\partial_J\vartheta_I)q^{J\prime},
+ \qquad
+ \sum_I E_I(F_{\mathrm{mech}})q^{I\prime}=0.
+ \label{eq:pointwise-translation-identity}
+\end{equation}
+The last identity holds pointwise, by antisymmetry, not only after
+integrating a total derivative. Consequently $\pi=p-E(F_{\mathrm{mech}})$
+preserves the translation density itself, while
+\begin{equation}
+ \sum_A\int p_A\cdot\dot q_A\dd x
+ =\sum_A\int\pi_A\cdot\dot q_A\dd x
+       +\frac{\dd}{\dd t}F_{\mathrm{mech}}[q].
+ \label{eq:chiral-kinetic-endpoint}
+\end{equation}
+
+\begin{proposition}[Global classical chiral bridge, \PROVED]
+\label{prop:global-chiral-bridge}
+In the all-positive chamber, the regular free logarithmic reduction by
+the full effective loop group has the exact cotangent chiral action
+\begin{equation}
+ S_{\mathrm{red}}
+   =\int\Pi_\alpha
+          (\partial_t-\partial_x)b^\alpha\,\dd t\,\dd x
+ \label{eq:global-reduced-chiral-action}
+\end{equation}
+on the regular weak cotangent bundle $T^*LB$. Its comparison with the
+original action in a configuration lift retains the endpoint
+$[F_{\mathrm{mech}}]$. If only liftable loops are gauged, the same statement
+holds on the specified double cover of $LB$.
+\end{proposition}
+
+\begin{proof}
+The global magnetic theorem turns the actual constraint into the vertical
+cotangent moment map. Equations~\eqref{eq:inherited-global-chiral-H} and
+\eqref{eq:pointwise-translation-identity} leave the Hamiltonian equal to
+the cotangent generator of spatial translations. At zero moment the
+tautological one-form descends, and spatial translations commute with the
+gauge action. Its descended Hamiltonian is the tautological pairing with
+$\partial_xb$, giving~\eqref{eq:global-reduced-chiral-action}.
+Equation~\eqref{eq:chiral-kinetic-endpoint} supplies the endpoint. The
+formula is the global cotangent pairing, expressed in local coordinates;
+it does not require a global coordinate chart on $B$.
+\end{proof}
+
+The endpoint is a functional on $LU$, not a descended scalar on $LB$.
+Its finite gauge law must be retained:
+\begin{equation}
+ F_{\mathrm{mech}}(q^h)=F_{\mathrm{mech}}(q)-B_h(q),
+ \qquad B_h(q)=\int a(q)\cdot h'h^{-1}\dd x.
+ \label{eq:chiral-endpoint-transition}
+\end{equation}
+Thus the reduced cotangent action is globally defined, while comparison
+with the original temporal states includes this endpoint transition.
+The proposition does not choose its quantum implementation.
+
+A holomorphic comparison can use the invariant open set
+\begin{equation}
+ W=\{q\in(\mathbb C^3)^6:
+                \rk\operatorname{Gram}(q)\ge2\},
+ \qquad X=W/SO(3,\mathbb C).
+ \label{eq:complex-stable-configuration-quotient}
+\end{equation}
+The span is either a nondegenerate two-plane or the entire three-space.
+An isometry of such spans extends to $SO(3,\mathbb C)$; at full rank its
+orientation is fixed by the triple products. Gram and triple-product
+invariants therefore show that these orbits are closed and free. Local
+holomorphic Gram--Schmidt frames of two suitable linear combinations
+give smooth quotient charts. The quotient $B$ for the compact real form embeds totally
+really, with $TX|_B\simeq TB\otimes\mathbb C$: an orthogonal complex
+matrix taking a real rank-at-least-two tuple to another is real on two
+independent vectors and their cross product. Arbitrary degenerate
+complex rank-two orbits are not included.
+
+The curved beta--gamma/CDO comparison of \cite{GGW} is relevant to this
+classical chiral target, in its stated holomorphic category and
+normalization. Applying its quantum conclusion to the original theory
+would still require a BV pushforward into that category. In particular,
+\eqref{eq:global-reduced-chiral-action} does not identify the original
+normal determinant, source connection, or temporal state. Arbitrary
+curved common sources also retain the original curvature insertion from the Ward-transfer paper~\cite{MissionVII}; the classical reduced action does not remove that Ward
+datum.
+
+% END sections/04_magnetic_topology
+
+
+% BEGIN sections/04b_spectral_family
+\subsection{An original-domain spectral realization of the same tangent bundle}
+\label{sec:spectral-family}
+
+The virtual bundle in \eqref{eq:tangent-sequence} also has a direct origin in the original proper spectral gauge problem. This statement uses the nonlinear mixed-regularity slice proved in the Ward-transfer paper \cite{MissionVII}, not an off-shell Hessian complex. It improves an inherited representation-ring index into an explicit family normal form with its actual pole domain.
+
+Let $C=\mathbb P^1$, $V=\gfr\oplus\hfr$ and $1<r<2$. The original proper ghost domain and its range are
+\begin{equation}
+ \begin{split}
+ X^r&=\{c\in H^r(C,V):c_A(p)=\iota c_B(p)
+                          \text{ at all four actual poles}\},\\
+ Y^{r-1}&=H^{r-1}(C,V\otimes\overline K_C),\qquad
+ X_b^r=\{c\in X^r:c(\infty)=0\}.
+ \end{split}
+ \label{eq:spectral-domain}
+\end{equation}
+Proper ghosts have no Laurent pole at the actual zeros. Subtracting the common infinity value gives the fixed equivariant decomposition $X^r=X_b^r\oplus\hfr_\Delta$. Use the inherited scalar disjoint spectral bumps and section
+\begin{equation}
+ Jq=(\sum_i\eta_iq_i,0),\qquad \iota_0(q)=-\bar\partial Jq.
+ \label{eq:spectral-section}
+\end{equation}
+Each bump is constant near its pole and supported away from the other marked points; $\iota_0(q)$ vanishes near all of them. Disjointness gives $[Jq,\bar\partial Jq]=0$, so \eqref{eq:spectral-section} is exactly $-\bar\partial\sigma\,\sigma^{-1}$ for $\sigma=(e^{\sum\eta_iq_i},1)$. Thus $q_i$ are the actual logarithms of the relative group fields, not surrogate finite spectral modes.
+
+The compact-curve normalized Cauchy inverse of Ref.~\cite{MissionVII} supplies bounded equivariant maps $h:Y^{r-1}\to X_b^r$ and $P:Y^{r-1}\to\gfr^3$ such that
+\begin{equation}
+ \bar\partial h+\iota_0P=1,\qquad
+ h\bar\partial|_{X_b}=1,\qquad P\iota_0=1,
+ \qquad h\iota_0=0.
+ \label{eq:spectral-contraction}
+\end{equation}
+Consequently $L_0=(\bar\partial,\iota_0):X_b^r\oplus\gfr^3\to Y^{r-1}$ is a bounded isomorphism on the full compact spectral curve.
+
+\begin{theorem}[Actual proper family normal form, \PROVED]
+\label{thm:actual-spectral}
+For a sufficiently small invariant logarithmic ball, the actual orbit derivative
+\begin{equation}
+ D_q=\bar\partial+[\iota_0(q),-]:X^r\longrightarrow Y^{r-1}
+ \label{eq:actual-Dbar}
+\end{equation}
+has the exact equivariant normal form
+\begin{equation}
+ L_q^{-1}D_q(c_b+\eta)=(c_b,T_q\eta),
+ \qquad L_q=(D_q|_{X_b},\iota_0),\qquad
+ T_q\eta=([q_i,\eta])_{i=1}^3.
+ \label{eq:spectral-normal-form}
+\end{equation}
+The based inverse $L_q^{-1}$ is uniformly bounded on a smaller closed ball, with every spectral mode retained. On the configuration-free quotient $B$ for the compact real form, the descended family has kernel zero and cokernel $TB\otimes\mathbb C$. Hence
+\begin{equation}
+ \operatorname{Ind}(D)=-[TB\otimes\mathbb C]=-5[E\otimes\mathbb C],
+ \qquad
+ \operatorname{ch}_2(\operatorname{Ind}D)=-p_1(TB).
+ \label{eq:spectral-index}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Let $A_q=[\iota_0(q),-]$. Since $q$ is a finite-dimensional parameter in the spectral problem, its smooth coefficient obeys $\|A_qh\|_{Y\to Y}\le C|q|$. Choose $C|q|<1/2$. Then
+\begin{equation}
+ L_qL_0^{-1}=1+A_qh,\qquad
+ L_q^{-1}=(h,P)(1+A_qh)^{-1}
+ \label{eq:Neumann-spectral}
+\end{equation}
+by a norm-convergent Neumann series. This is analytic, equivariant and uniform; no cutoff is involved. Since $h\iota_0=0$, the inverse still sends $\iota_0(\delta q)$ to $(0,\delta q)$. For a constant common ghost,
+\begin{equation}
+ D_q\eta=[-\bar\partial Jq,\eta]
+       =-\bar\partial J([q,\eta])=\iota_0(T_q\eta).
+\end{equation}
+The based part is sent to $(c_b,0)$ by definition, proving \eqref{eq:spectral-normal-form}.
+
+On the free compact-real domain $T_q$ is injective, and its cokernel is the complexification of the tangent quotient $T_qU/T_q(Kq)$. The family quotient is therefore $TB\otimes\mathbb C$. Kernel minus cokernel gives the sign in \eqref{eq:spectral-index}, while $\operatorname{ch}_2(W\otimes\mathbb C)=p_1(W)$ for a real bundle gives the last equality. The based family alone has class $-6[E\otimes\mathbb C]$; adjoining the retained common infinity gauge directions supplies the additional $+[E\otimes\mathbb C]$. Its finite residual map can become ill-conditioned near rank-one configurations, but the based inverse in \eqref{eq:Neumann-spectral} remains uniform.
+\end{proof}
+
+The mechanical splitting is the orthogonal splitting of this same finite map: $T_q^*T_q=-M(q)>0$. The Hopf family in theorem~\ref{thm:p1}, scaled inside the small ball and with the same nonzero spatial profile, consequently gives an actual original-domain Fredholm family whose degree-four index number is $+20$. No global unreduced frame on $S^4$ is needed; the local operators glue by the original common gauge transitions.
+
+The index in \eqref{eq:spectral-index} must not be called an independently generated inflow term. The based $6E$ cokernel and the residual $E$ used in forming this index are \emph{retained} degrees of freedom, not an acyclic normal sector to be integrated out. Its ordinary determinant line has $\operatorname{ch}_1(\operatorname{Ind}D)=0$; a degree-four number on $S^4$ is not that determinant line's first Chern number. A worldsheet product symbol, determinant statistics, connective data and temporal sewing would be needed to turn this family class into an implementation gerbe or Ward line.
+
+There is also a direct separation test. The proper ghost family \eqref{eq:actual-Dbar} is independent of the zero chiralities and pole complement signs. The inherited mixed, all-positive and positive-scalar Gaussian completions have different chiral representation indices, while sharing this same proper family. Thus the family determines neither that Gaussian index nor the original consistent Ward curvature. It does prove that the tangent bundle governing the CDO descent obstruction is present in the original spectral geometry, with a fully verified actual-domain normal form.
+
+% END sections/04b_spectral_family
+
+
+% BEGIN sections/05_chiral_descent
+\section{A joint CDO/BFV descent theorem}
+\label{sec:chiral}
+
+We now specify a quantum comparison category independently of the original path integral: graded smooth bosonic CDOs on the configuration manifold, their weight-one inner affine actions, standard adjoint $bc$ ghosts, and graded isomorphisms fixing weight-zero functions. Its formal version is the conformal-weightwise completed Rees algebra. This choice is substantive. A PBW associated graded alone does not imply these CDO coordinate-change axioms, and the actual four-dimensional counterterm class has not been identified with this category.
+
+\subsection{The exact local joint equation}
+
+The inherited flat six-adjoint beta--gamma lift on $U$ has gauge-current level $-6\K$. A group CDO has paired affine levels $\lambda$ and $-\lambda-\K$, so six original conjugation pairs yield the same result; standard adjoint ghosts add $+\K$ \cite{AG,GMSHomogeneous}. This level discrepancy is inherited from Trilogy Paper I. It is not changed by the classical canonical translation of section~\ref{sec:topology}.
+
+In the flat splitting, write a CDO's connective three-form as $H$ and its added current one-form as $h_A$, so the current lifting the fundamental vector field is $\widehat J_A=A^P+h_A$. The exact equivariant vertex-algebroid identities \cite{Cheung}, specialized to the actual six-adjoint representation, combine into
+\begin{equation}
+ \dd_K(H-2h)=\lambda+6\K,
+ \qquad \dd_K=\dd-\iota_{A^P}.
+ \label{eq:Cartan-repair-general}
+\end{equation}
+The scalar polynomial has equivariant degree four. In components this is
+\begin{equation}
+ \dd H=0,\qquad -\iota_{A^P}H-2\dd h_A=0,
+ \qquad 2h_A(A^P)=(\lambda+6\K)(A,A).
+ \label{eq:Cartan-components}
+\end{equation}
+They express the CDO Jacobi identity, compatibility of the lifted action and its full bilinear affine level. The standard BRST square vanishes at matter level $\lambda=-\K$. Thus the joint local equation is
+\begin{equation}
+ \boxed{\dd_K(H-2h)=5\K.}
+ \label{eq:joint-repair}
+\end{equation}
+This controls the multiplication and the differential together in a category specified before solving the equation. It is not a declaration that a four-dimensional physical counterterm with this effect is allowed.
+
+An invariant two-form $\beta$ gives the exact change
+\begin{equation}
+ H\mapsto H+\dd\beta,
+ \qquad h_A\mapsto h_A+\tfrac12\iota_{A^P}\beta,
+ \qquad X\mapsto X+\tfrac12\iota_X\beta.
+ \label{eq:Bfield}
+\end{equation}
+The last formula is the weight-one field map; functions and one-forms are fixed. The total change in $H-2h$ is $\dd_K\beta$, so a CDO isomorphism of this kind cannot change $\lambda$. Choosing a different equivariant lift or a different CDO connective class is an additional quantum datum. In particular, the local repair on a full gauge fiber is not asserted to be an automorphism of the inherited anomalous product CDO.
+
+\subsection{Local solutions and their actual BFV transition maps}
+
+Fix the principal connection $\Theta$ of section~\ref{sec:topology}, put $\delta\lambda=5\K$, and define
+\begin{equation}
+ \mathcal P=\delta\lambda(F_\Theta\wedge F_\Theta),\qquad
+ C=\CS_{\delta\lambda}(\Theta)
+ =\delta\lambda(\Theta\wedge F_\Theta)
+ -\tfrac16\delta\lambda(\Theta\wedge[\Theta\wedge\Theta]).
+ \label{eq:CS}
+\end{equation}
+Choose a good cover $\{B_i\}$ and $H_i^B$ with $\dd H_i^B=\mathcal P$. The Cartan Chern--Simons identities give local solutions
+\begin{equation}
+ H_i=\pi^*H_i^B-C,
+ \qquad h_{i,A}=\tfrac12\delta\lambda(A,\Theta)
+ \label{eq:local-solution}
+\end{equation}
+of \eqref{eq:joint-repair}. On overlaps choose $\beta_{ij}$ on the base with $\dd\beta_{ij}=H_j^B-H_i^B$. The corresponding field map is
+\begin{equation}
+ T_{ij}(f)=f,\quad T_{ij}(\alpha)=\alpha,
+ \quad T_{ij}(X)=X+\tfrac12\iota_X\pi^*\beta_{ij}.
+ \label{eq:transition}
+\end{equation}
+Append the standard ghosts and
+\begin{equation}
+ Q_i=\operatorname{Res}\left(:c^aJ_{i,a}:
+       -\tfrac12f_{ab}{}^c:c^ac^bb_c:\right).
+ \label{eq:BRST}
+\end{equation}
+The levels $-\K$ and $+\K$ cancel, so $Q_i^2=0$ exactly. Since $\beta_{ij}$ is basic, \eqref{eq:transition} carries every prescribed gauge current to its counterpart and fixes ghosts. Consequently
+\begin{equation}
+ T_{ij}Q_i=Q_jT_{ij}
+ \label{eq:joint-intertwining}
+\end{equation}
+holds on every generator and therefore on the full vertex algebra. This verifies the differential, rather than only the classical symbol or the action on one current.
+
+On triple overlaps the composite is the closed two-form automorphism
+\begin{equation}
+ \alpha_{ijk}=\beta_{ij}+\beta_{jk}+\beta_{ki},
+ \qquad [\alpha]\in H^2(B,\Omega^2_{\mathrm{cl}})
+                    \simeq H^4_{\mathrm{dR}}(B).
+ \label{eq:Cech-class}
+\end{equation}
+The fine de Rham resolution gives the last identification. With the explicit one-half convention in \eqref{eq:transition}, its normalized class is
+\begin{equation}
+ -\frac1{8\pi^2}[\alpha]\ \longleftrightarrow\
+ -\frac1{8\pi^2}[\mathcal P]=5p_1(E)=p_1(TB).
+ \label{eq:joint-obstruction}
+\end{equation}
+For any chosen connection on $TB$, the stable identity \eqref{eq:tangent-sequence} gives a global three-form $\chi$ with $\Tr(R_B\wedge R_B)=\mathcal P+\dd\chi$. Replacing $H_i^B$ by $H_i^B+\chi$ leaves all $\beta_{ij}$ unchanged and yields exactly the ordinary quotient CDO connective equation. This proves equality of the descent class, rather than a numerical analogy between two anomaly coefficients.
+
+\begin{theorem}[Joint descent and its stable obstruction, \PROVED{} / \OBSTRUCTION]
+\label{thm:joint-descent}
+On a subdomain of the smooth free quotient, the local multiplication, the level-$-\K$ inner quantum moment map and the nilpotent standard BFV complex admit ordinary common CDO descent if and only if $p_1(TB)$ restricts to zero in de Rham cohomology. When descent exists its quotient CDO isomorphism classes form an $H^3_{\mathrm{dR}}$ torsor. On the whole free quotient no such global object exists.
+
+The obstruction is unchanged under globally equivariant quasi-isomorphisms of bounded finite-rank geometric symbol complexes, with the usual beta--gamma/$bc$ statistics, and under adjoining genuine globally contractible geometric BRST doublets. Hence none of those changes can remove the nonzero Hopf period.
+\end{theorem}
+
+\begin{proof}
+The triple cocycle \eqref{eq:Cech-class} is precisely the obstruction to gluing the local solutions. Its vanishing gives a global primitive and consistent overlap maps; a global object conversely trivializes the cocycle. Differences of connective choices give the stated degree-three torsor. The period in theorem~\ref{thm:p1} prevents a global object here.
+
+For stability, the configuration/gauge tangent complex is $[\hfr\to TU]$ in degrees $-1,0$, with equivariant virtual bundle $6[\mathrm{ad}]-[\mathrm{ad}]=5[\mathrm{ad}]$. The double contraction giving the chiral scalar anomaly is the supertrace of this symbol. Bounded equivariant quasi-isomorphisms preserve its $K$-class; a contractible summand has class $[W]-[W]=0$. Its degree-four supertrace cancels, or differs by a Chern--Simons exact form if different compatible connections are used. The corresponding super-CDO descent formula is also established independently in \cite{CheungSuper,GMSIII}. Thus the class and its period cannot change.
+\end{proof}
+
+The symbol in this proof is the configuration/polarization tangent complex, not the full cotangent derived reduction. A nonperfect differential-operator complex with boundary, an interacting quantum equivalence without this symbol model, or an independently anomalous invertible sector is not a finite geometric doublet covered by the theorem. Ordinary differential operators on $B$, nonchiral finite-dimensional Fedosov quantization and chiral de Rham theories with additional fermions are not excluded. Nor does a single contractible formal target germ carry the global obstruction. An $\hbar$-adic CDO sheaf over the entire $B$, however, retains the nonzero class in its flat coefficient module.
+
+We use smooth CDO normalization throughout. The holomorphic convention of GMS II has class $2\operatorname{ch}_2$ \cite{GMSII}; on the compact detecting family its period is $-40$. One must choose and compare the normalization and enhancement before interpreting either integer as an original physical anomaly.
+
+\subsection{A positive equivalence of gerbes}
+
+An obstructed global object still has a well-defined gerbe of local objects. To make the positive comparison explicit, define $\mathfrak R(P)(O)$ for an open $O\subset B$ to have objects $(H,h)$ satisfying \eqref{eq:joint-repair} on $P|_O$, with $H$ invariant and $h$ equivariant, and arrows the invariant two-forms in \eqref{eq:Bfield}. Define independently $\mathfrak H_{\mathcal P}(O)$ to have objects $H_B$ with $\dd H_B=\mathcal P$ and arrows $\beta_B$ with $\dd\beta_B=H'_B-H_B$. Both are stacks with closed-two-form automorphism band. No two-morphism identifying a nontrivial $B$-field automorphism with the identity is inserted.
+
+\begin{theorem}[Gerbe-valued relative chiral correspondence, \PROVED]
+\label{thm:gerbe}
+The functor
+\begin{equation}
+ \mathfrak H_{\mathcal P}\longrightarrow\mathfrak R(P),
+ \qquad H_B\longmapsto
+ \left(\pi^*H_B-C,\tfrac12\delta\lambda(-,\Theta)\right),
+ \qquad\beta_B\longmapsto\pi^*\beta_B
+ \label{eq:gerbe-functor}
+\end{equation}
+is an equivalence preserving the $\Omega^2_{\mathrm{cl}}$ band. After the global transgression $\chi$ above, it is an equivalence with the ordinary smooth CDO gerbe on $B$. All arrows intertwine the appended nilpotent BRST differentials.
+\end{theorem}
+
+\begin{proof}
+Between two displayed normal forms, an arrow has $\iota_{A^P}\beta=0$; invariance makes it basic, hence uniquely $\pi^*\beta_B$. This proves full faithfulness.
+
+For any object set $a_A=h_A-\tfrac12\delta\lambda(A,\Theta)$. The scalar part of \eqref{eq:joint-repair} gives $a_A(B^P)+a_B(A^P)=0$. Define an invariant two-form using the connection splitting by
+\begin{align}
+ \beta(A^P,B^P)&=-2a_A(B^P),&
+ \beta(A^P,X^{\mathrm{hor}})&=-2a_A(X^{\mathrm{hor}}),&
+ \beta(X^{\mathrm{hor}},Y^{\mathrm{hor}})&=0.
+ \label{eq:normalize-h}
+\end{align}
+Antisymmetry is exactly the preceding scalar identity. The arrow sends $h$ to the displayed normal form. The remaining Cartan equation makes $H+\dd\beta+C$ horizontal and invariant, with derivative $\pi^*\mathcal P$. It is therefore $\pi^*H_B$ for a unique object of $\mathfrak H_{\mathcal P}$. This proves essential surjectivity and compatibility with restrictions. Basic arrows intertwine $Q$ by \eqref{eq:joint-intertwining}.
+\end{proof}
+
+This proof uses the actual principal bundle and local product charts. It does not apply a principal-frame theorem under the stronger, unavailable hypothesis $TB\simeq5E$. It is an equivalence of gerbes of local algebras, not a demonstrated Morita equivalence of module categories or a physical Wilson associator.
+
+\subsection{Formal basic BRST reduction and PBW identification}
+
+On a trivial principal patch $P|_O\simeq O\times K$, $K=SO(3)$, choose independently
+\begin{equation}
+ \cD_O^{\mathrm{ch}}\otimes\cD_{K,0}^{\mathrm{ch}}.
+ \label{eq:product-input}
+\end{equation}
+The second factor is the standard group CDO whose actual right action has level $-\K$ and commuting opposite action level zero. This is a local object of theorem~\ref{thm:gerbe}; its choice uses the specified connective repair. It is not defined as the image of a doubled quantum map.
+
+Let $\iota_a=b_{a,0}$ and $L_a=[Q,\iota_a]$ in unscaled notation. The constant-$K$ basic relative complex is
+\begin{equation}
+ \mathcal C_{\mathrm{bas}}=
+ \bigcap_a\ker\iota_a\ \cap\ \bigcap_a\ker L_a
+ \ \subset\ (\cD_O^{\mathrm{ch}}\otimes\cD_{K,0}^{\mathrm{ch}})\otimes bc.
+ \label{eq:basic-complex}
+\end{equation}
+These zero modes are derivations, so it is a differential vertex subalgebra. In the Rees version write $p=\hbar\beta$, $b_{\mathrm{phys}}=\hbar b$, $J_{\mathrm{phys}}=Vp+\hbar\alpha(q)q'$, and $Q=\hbar^{-1}(S_{\mathrm{phys}})_{(0)}$. The zero-mode action of $S_{\mathrm{phys}}$ is divisible by $\hbar$ on every generator, so this division defines an integral Rees derivation with limit $Q_0$. Central terms have order $\hbar^2$. Constant-ghost contraction is likewise the well-defined divided zero-mode action. We complete $\hbar$-adically at each fixed conformal weight. Using the commuting opposite level-zero currents as a momentum frame makes the constant-$K$ action geometric and filtration preserving. Compact averaging gives a flat invariant direct summand, while $\iota$ is ordinary zero-ghost contraction; consequently the basic conditions commute with specialization at $\hbar=0$.
+
+\begin{proposition}[Formal relative BRST/PBW theorem, \PROVED]
+\label{prop:relative-BRST}
+The horizontal inclusion is a quasi-isomorphism of completed Rees differential vertex algebras
+\begin{equation}
+ \widehat{\cD}^{\mathrm{ch}}_{\hbar,O}
+ \longrightarrow
+ \mathcal C_{\mathrm{bas}}
+ \left(\widehat{\cD}^{\mathrm{ch}}_{\hbar,O}
+          \widehat\otimes\widehat{\cD}^{\mathrm{ch}}_{\hbar,K,0}\right).
+ \label{eq:relative-quasiiso}
+\end{equation}
+Its only cohomology is in ghost degree zero, with fifteen coordinate--momentum pairs and their full formal jets. The overlap maps induce exactly the quotient CDO transitions. On each product patch this degree-zero algebra is also the independently defined commutant of the \emph{full vertical group CDO} in \eqref{eq:product-input}.
+\end{proposition}
+
+\begin{proof}
+Classically the vertical momenta and all their jets form independent linear variables in right-trivialized cotangent coordinates. Equivariant Koszul contraction pairs them with their antighosts and commutes with the constant basic operations. The remaining vertical complex is the de Rham complex of the formal arc group $J_\infty K$, basic for right constant $K$. Its quotient $J_\infty K/K$ is the group of identity-based arcs, via $u(t)\mapsto u(t)u(0)^{-1}$. The logarithm has positive coefficients $z_n$, $n\ge1$, with no global logarithm on $K$ required. At finite jet order they are affine unipotent coordinates; the Euler contraction $\sum_{a,n\ge1}z_n^a\partial/\partial(\dd z_n^a)$, divided by its positive total Euler degree, gives a homotopy contracting the de Rham complex to constants. Every state uses finitely many jets.
+
+At fixed conformal weight, ghost degree is bounded: antighosts have positive weight and only finitely many odd zero-weight ghosts occur. The classical contraction therefore perturbs $\hbar$-adically for $Q=Q_0+O(\hbar)$. The horizontal CDO is an actual tensor subalgebra on which $Q$ vanishes, so the inclusion, not merely a graded-dimension comparison, is a quasi-isomorphism. The local beta--gamma PBW symbols also show that the full vertical CDO has only constant center; commuting with its functions and momenta leaves precisely the horizontal tensor factor. The same leading-symbol argument and $\hbar$-adic induction give the formal commutant claim.
+\end{proof}
+
+Absolute cohomology is different. Its classical vertical de Rham factor is $H^\bullet(K;\mathbb C)$, with degrees zero and three; these classes survive in weight zero and the horizontal tensor-factor identification remains valid. Thus the absolute formal answer contains $\widehat{\cD}^{\mathrm{ch}}_{\hbar,O}\otimes H^\bullet(K;\mathbb C)$, in agreement with the regular-representation mechanism of \cite{AG}. Omitting the word ``relative'' would conceal this degree-three class.
+
+No convergence at $\hbar=1$, positive Gaussian representation, or continuous Hamiltonian-loop completion follows from this weightwise formal proof. Likewise the commutant of just the affine gauge currents is generally larger than the commutant of the full vertical CDO. The two are not substituted for one another.
+
+% END sections/05_chiral_descent
+
+
+% BEGIN sections/06_quantum_comparison
+\section{Implementation data and the remaining original quantum comparison}
+\label{sec:comparison}
+
+\subsection{A conditional integral refinement with a measurable residual sign}
+
+The additive CDO gerbe does not itself specify a unitary phase or integral normalization. Choose, as additional geometric input, a degree-four differential character
+\begin{equation}
+ \check{\mathfrak a}_{\mathrm{tot}}
+ =\widehat p_1(TB,\nabla_B)+\check a_{\mathrm{src}}
+ \in\widehat H^4(B;\mathbb Z).
+ \label{eq:integral-enhancement}
+\end{equation}
+The source term must be independently produced; none is supplied by a Gaussian index. In a differential-cocycle model, a representative $(c,h,\omega)$ obeys $\delta h=\omega-c$. A geometric trivialization with permitted three-form curving $H$ solves
+\begin{equation}
+ \delta b=c,\qquad \dd H=\omega,\qquad
+ \delta k=H-b-h.
+ \label{eq:trivialization-equations}
+\end{equation}
+Such a trivialization exists if and only if the integral characteristic class is zero; its choices form a $\widehat H^3(B;\mathbb Z)$ torsor \cite{Redden}. This permits nonzero exact curvature and is weaker than setting the differential character itself to zero. Prescribed boundary trivializations or curvings impose the corresponding relative equations as well.
+
+Combining \eqref{eq:low-cohomology} and \eqref{eq:source-period-test} makes this particularly concrete. Characteristic cancellation is equivalent to the single coefficient $a_{\mathrm{src}}=-5p_1(E)$, detected by the opposite Hopf period $+20$. If a trivialization with a specified curving exists, there are exactly two flat choices at that curving, differing by
+\begin{equation}
+ \eta=\tfrac12w_2(E)\in H^2(B;\mathbb R/\mathbb Z)=\mathbb Z_2.
+ \label{eq:flat-gerbe}
+\end{equation}
+There is no nonzero degree-four flat ambiguity at fixed curvature since $H^3(B;\mathbb R/\mathbb Z)=0$. The residual sign belongs to the \emph{degree-three difference of trivializations}, not to the flat part of the degree-four anomaly object.
+
+Spatial transgression of \eqref{eq:flat-gerbe} gives a flat line on $LB$. For a loop $c:S^1_t\to LB$ with adjoint map $F_c:T^2\to B$,
+\begin{equation}
+ \Hol_{\tau\eta}(c)
+ =\exp\left(2\pi\ii\langle\eta,(F_c)_*[T^2]\rangle\right)
+ =(-1)^{\int_{T^2}F_c^*w_2(E)}.
+ \label{eq:transgressed-sign}
+\end{equation}
+The explicit spinor sphere in appendix~\ref{app:spinor} detects the nonzero class. A degree-one collapse $T^2\to S^2$ realizes the sign on a loop of loops. Equivalently, after cutting the temporal circle and lifting over the cylinder, the ends differ by a spatial gauge loop $g$, and the exponent in \eqref{eq:transgressed-sign} is its component $w(g)\in\mathbb Z_2$. The global section $p=E(F)$ supplies an actual constrained phase lift under arbitrary spatially varying transition functions.
+
+There is also a legitimate multiplicative higher geometric enhancement. The required affine shift is $\delta\lambda=5\K=20\Tr_2$. Its normalized local repair has absolute fiber period twenty on $SU(2)$ and ten on $SO(3)$. The universal integral transgression for $SO(3)$ has image twice the generator of $H^3(SO(3);\mathbb Z)$, so an $SU(2)$ level must be divisible by four to descend multiplicatively \cite{WaldorfMult,CareyEtAl}. Twenty passes this condition. This gives a nontrivial multiplicative gerbe and its Chern--Simons two-gerbe; it does not trivialize \eqref{eq:joint-obstruction}. The repair's fiber class is the inverse of the Chern--Simons obstruction's fiber class, and the dual convention in loop transgression must be tracked before identifying a current sign. The existence of this coherent higher geometric object supplies no original Wilson exchange amplitude or quantum associator.
+
+\subsection{An independent source-line separation theorem}
+
+Let $\mathscr S$ be the affine space of residual spatial $\su$ connections and retain the full source action groupoid $\mathscr S//LSO(3)$. Flat connection-preserving equivariant lines with zero infinitesimal lift are classified by the two characters
+\begin{equation}
+ \chi_\varepsilon(g)=(-1)^{\varepsilon w(g)},\qquad
+ \varepsilon\in\{0,1\}.
+ \label{eq:source-line-characters}
+\end{equation}
+Indeed $\mathscr S$ is contractible; in a global parallel trivialization, connection preservation makes the gauge multiplier source independent, while zero infinitesimal lift makes it constant on the identity component. The two components yield \eqref{eq:source-line-characters}.
+
+Nontriviality has an explicit stabilizer test. Let $H=\operatorname{diag}(1,-1)$, $a=\ii H/4$, $U(x)=e^{-\ii xH/4}$, and $h_0=\ii(E+F)$. Then $\widetilde g(x)=U(x)h_0U(x)^{-1}$ is antiperiodic in $SU(2)$, defines an odd $SO(3)$ loop, and obeys $\widetilde g'=\widetilde g a-a\widetilde g$. Thus $a^g=a$. The sign line acts by $-1$ on this stabilizer, so it cannot be equivariantly trivialized. The actual phase point $\gamma=1$, $\Gamma_A=\Lambda_A=\ell_Aa$ satisfies the physical constraint. The spinor construction additionally detects the sign on the configuration-free phase quotient. Discrete equivariant choices in related diagonal $SO(3)$ models are already established in \cite{GSW}; the present calculation fixes the source and constraint dictionary.
+
+\begin{proposition}[Implementation information is not determined by the algebra, \PROVED]
+\label{prop:implementation}
+Tensoring a compatible state family over $\mathscr S$ by the nontrivial line in \eqref{eq:source-line-characters} changes its large-gauge implementation sign but preserves its local connection, infinitesimal generators, endomorphism-algebra connection and equivariant action on endomorphisms. Suppose two independently defined implementations belong to the same fixed global anomaly category and their ratio is already a genuine equivariant line on $\mathscr S//LSO(3)$. After their complete curvatures and infinitesimal lifts match, the remaining line-level comparison is exactly the odd-stabilizer sign test.
+\end{proposition}
+
+\begin{proof}
+The modified transport is $T'_g=\chi_1(g)T_g$. The character cancels in conjugation of every endomorphism and has zero infinitesimal derivative. Its nontriviality follows from the fixed-source odd stabilizer. Under the stated genuine-ratio hypothesis, the ratio of two lines with the same full curvature and infinitesimal lifts is flat and belongs to the classification \eqref{eq:source-line-characters}; matching that stabilizer is therefore necessary and sufficient for the ratio to be trivial. Matching infinitesimal data alone does not identify arbitrary projective implementations or their global central extensions. This is a statement about the lines in the fixed category, not a sufficient test for equality of complete quantum theories.
+\end{proof}
+
+Pullback along the equivariant mechanical-source map $LU\to\mathscr S$, $q\mapsto\Theta_x(q)$, identifies this sign line with \eqref{eq:transgressed-sign}. Restriction to $L_0SO(3)$ trivializes it. Its relation to the conditional integral refinement is therefore exact, while neither the original determinant's refinement nor its sign is selected by the present calculation. A source implementation line is also different from the multiplicative prequantum line on phase-space arrows; an arbitrary character twist of the latter need not preserve groupoid multiplication.
+
+\begin{proposition}[The same flat line on a common physical domain, \PROVED]
+\label{prop:common-physical-line}
+Let $\mathcal M\subset\Sigma_{\rm red}$ be the domain where $q(x)\in U$
+for every $x$ and both current endpoints belong to the full free regular
+domain of proposition~\ref{prop:conormal-line}. Use the full effective
+loop group, and write
+$\rho:\mathcal M\to LB$, $\rho([q,p])=[q]$.
+Let $\mathscr T_\eta$ be the flat line of
+\eqref{eq:transgressed-sign}, and let $\mathscr L_1$ be the source line
+with character $\chi_1$ in \eqref{eq:source-line-characters}. Then
+\begin{equation}
+ s^*(\det\mathcal N^*)_{\mathbb C}
+ \simeq t^*(\det\mathcal N^*)_{\mathbb C}
+ \simeq\rho^*\mathscr T_\eta
+ \simeq a_\infty^*\mathscr L_1
+ \label{eq:common-physical-line}
+\end{equation}
+as flat lines. Here $a_\infty=j\Gamma/\ell_\Sigma=j\Lambda/\ell_\Sigma$
+on the actual constraint; its last pullback is the equivariant one
+along $\mathcal M\to\mathscr S//\mathcal G$, not an ordinary
+gauge-invariant map to the affine connection space.
+\end{proposition}
+
+\begin{proof}
+The unreduced domain underlying $\mathcal M$ is a principal
+$\mathcal G$ space. Quotienting it by $\mathcal G_0$ gives one double
+cover of $\mathcal M$. Equivariance identifies this cover with the
+pullbacks of $\cQ_0\to\cQ$ along both endpoints and of
+$LU/\mathcal G_0\to LB$ along $\rho$. Each line in
+\eqref{eq:common-physical-line} is associated to its sign character:
+for the conormal determinant this is \eqref{eq:conormal-sign}, and for
+$\mathscr T_\eta$ it is the $w_2$ clutch formula
+\eqref{eq:transgressed-sign}. The equivariant total connection yields
+the last identification.
+\end{proof}
+
+This identifies associated flat lines, not the bases $B$ and $\cQ$.
+No nontriviality after restriction to every such $\mathcal M$ or smaller
+chart is asserted, and no physical implementation phase is selected.
+On a fixed-trace open set $t_a\ne0$, choosing $t_a>0$ trivializes the
+current double cover; its global nontriviality concerns the full domain.
+
+\subsection{An independent chiral suspension and the missing product symbol}
+\label{sec:independent-suspension}
+
+Fix the determinant-index convention
+\begin{equation}
+ \operatorname{Det}_{\mathrm{ind}}D
+   =\det\ker D\otimes(\det\operatorname{coker}D)^{-1},
+ \qquad
+ c_1(\operatorname{Det}_{\mathrm{ind}}D)
+   =\operatorname{ch}_1(\operatorname{Ind}D).
+ \label{eq:determinant-index-convention}
+\end{equation}
+The determinant convention in \cite[eq.~(3)]{Freed} is its dual. This
+choice is recorded before assigning a sign to any amplitude or inflow
+line; the word ``determinant'' alone does not fix it.
+
+Let $\Sigma$ be a fixed closed connected Riemann surface and
+$f:S\times\Sigma\to B$ a smooth finite-dimensional family of maps.
+Fix a compatible metric on $\Sigma$. Choose an oriented metric
+connection on $TB$ and its unitary
+complexification on $TB\otimes\mathbb C$.
+Its $(0,1)$ component defines a Dolbeault operator on each curve, since
+there is no $(0,2)$ curvature component in complex dimension one. The
+actual spectral cokernel now defines an independent mathematical line
+\begin{equation}
+ \mathscr L_{\mathrm{susp}}(f)
+  =\left(\operatorname{Det}_{\mathrm{ind}}
+       \bar\partial_{\Sigma,f^*(TB\otimes\mathbb C)}\right)^{-1}.
+ \label{eq:independent-suspension-line}
+\end{equation}
+Equivalently it is the determinant-index line of the virtual coefficient
+$\operatorname{Ind}_C D=-[TB\otimes\mathbb C]$. It is defined from an
+elliptic family, rather than by prescribing a desired Chern number.
+
+\begin{proposition}[Surface class of the independent suspension, \PROVED]
+\label{prop:suspension-line}
+The line~\eqref{eq:independent-suspension-line} satisfies
+\begin{equation}
+ c_1(\mathscr L_{\mathrm{susp}}(f))
+       =-\int_\Sigma f^*p_1(TB).
+ \label{eq:suspension-class}
+\end{equation}
+On the degree-one $S^2\times T^2\to S^4$ Hopf test family its Chern
+number is $+20$ in the fixed orientation $\int_{S^4}c_2=1$.
+\end{proposition}
+
+\begin{proof}
+Families Riemann--Roch gives
+$\operatorname{ch}(\operatorname{Ind}\bar\partial)
+ =\int_\Sigma\operatorname{Td}(T\Sigma)
+                  \operatorname{ch}(f^*(TB\otimes\mathbb C))$.
+The curve is fixed, $\operatorname{ch}_1(TB\otimes\mathbb C)=0$, and
+$c_1(T\Sigma)^2=0$ on this fixed product. The degree-two part on $S$
+is therefore $\int_\Sigma f^*p_1(TB)$. This initially proves the equality
+rationally. It also holds integrally: the oriented complexification has
+an $SU(15)$ structure, and
+$\operatorname{Map}(\Sigma,BSU(15))$ is simply connected with
+$H^2(-;\mathbb Z)\simeq\mathbb Z$. Indeed, $BSU(15)$ is
+three-connected with four-type $K(\mathbb Z,4)$, so the mapping space has
+$\pi_1=0$ and $\pi_2=H^2(\Sigma;\mathbb Z)=\mathbb Z$.
+The universal determinant class has no degree-two torsion ambiguity;
+its rational equality therefore fixes its integral class, and naturality
+pulls that equality back to $S$. Taking the inverse determinant
+line proves~\eqref{eq:suspension-class}. The Hopf period is $-20$, so
+fiber integration on the degree-one surface family gives $+20$.
+The metric and connection specify the associated geometric determinant
+connection, with dualizations as in~\eqref{eq:determinant-index-convention}
+\cite{Freed}.
+\end{proof}
+
+The symbol used in this construction is specifically
+\begin{equation}
+ [\sigma_{\bar\partial_\Sigma}]\otimes\operatorname{Ind}_C D.
+ \label{eq:chosen-product-symbol}
+\end{equation}
+It includes a chiral orientation and a determinant choice. It is not
+automatically the original relative normal symbol. The cokernel supplying
+its coefficient is retained physical data; interpreting
+\eqref{eq:independent-suspension-line} as an additional normal inflow
+without a comparison theorem would count those modes a second time.
+
+The full selected Gaussian BV symbol gives a precise separation test.
+For its four actual coefficient sheaves $E_j$, the perturbations
+$\bar\partial_{E_j,q}=\bar\partial_{E_j}+[\iota_0(q),-]$ are smooth
+zeroth-order perturbations on the declared resolved domains, supported
+away from every marked point. The equivariant homotopy $q\mapsto tq$
+therefore preserves their family indices. With $E_{\mathbb C}=E\otimes
+\mathbb C$ and $r=I_h+I_f$, these are
+\begin{equation}
+ \chi_0=-5E_{\mathbb C},\qquad \chi_2=5E_{\mathbb C},
+ \qquad\chi_+=rE_{\mathbb C},\qquad\chi_-=-rE_{\mathbb C}.
+ \label{eq:full-spectral-family-classes}
+\end{equation}
+Keeping the worldsheet rotation weight $t$ gives
+\begin{equation}
+ \chi_0-t\chi_+-t^{-1}\chi_-+\chi_2
+            =(t^{-1}-t)rE_{\mathbb C}.
+ \label{eq:full-family-rotation-character}
+\end{equation}
+The proper family cancels against its cyclic top dual in this character.
+The independent zero and pole chirality assignments enter through
+$E_\pm$. The inherited values $r=2,5,0$ in the mixed, all-positive and
+positive-scalar Gaussian completions thus share the same proper family.
+This calculation does not turn an off-shell Hessian into a cochain
+complex: curved background vertices are lower order for the symbol,
+but remain necessary in the original source identity.
+
+Consequently an original quantum comparison must construct the actual
+normal super-Hessian with its paired proper-ghost domains, identify its
+\emph{relative polarized} product symbol and statistics after all retained
+modes are separated, and then compare the resulting connections and
+temporal sewing. Equality of the degree-four class is a necessary
+topological test; it does not supply the two-source contact, permitted
+local counterterm, or discrete implementation choice. Neither
+\eqref{eq:independent-suspension-line} nor the CDO gerbe is asserted to be
+the source-selected original line.
+
+\subsection{What has actually been identified}
+
+The intrinsic classical structure on the regular domain is an arrow space with two independent ordinary relative-current actions, local mutual commutants, a complete seven-holonomy relative center and nontrivial intertwiner isotropy. The independently chosen geometric chiral completion is a gerbe of local fifteen-pair CDOs, obtained by a nilpotent relative BFV reduction after a specified change of equivariant connective data. Its obstruction class and, after an integral enhancement, the possible flat implementation ambiguity are now explicit.
+
+The finite-pole local charges inherited from the user's local-charge analysis arise from the full target currents $\Lambda$ and their complementary components, while infinity charges use the source infinity current \cite{LocalCharges}. They are not the seven holonomy Casimirs: their local density brackets and commuting-integral constructions are different. The full $G$ target current must not be substituted for the $H$-valued $B$ field; only the prescribed projection is identified. We do not claim quantum lifts of all those charges in the repaired local CDO, because simultaneous quantization of the original source, target and group-field relations has not been proved.
+
+A strict full-algebra/current-sector isomorphism is excluded under the semiclassical hypotheses stated after theorem~\ref{thm:isotropy}. A classical relative-center correspondence and a formal gerbe-valued relative chiral correspondence are proved. A quantum bimodule, derived equivalence, Morita equivalence or physical Wilson-category equivalence remains a stronger, separate problem. In particular, a gerbe of local choices is not by itself an $A_\infty$ algebra of physical observables.
+
+\paragraph{An intrinsic quantum-center gate.}
+The seven classical relative holonomy Casimirs do not automatically
+lift to a quantum center. Suppose an independently defined relative
+current observable algebra has first undergone an actual nilpotent
+quantum reduction and has an associative product
+\begin{equation}
+ a\star b=ab+\hbar B_1(a,b)+\hbar^2B_2(a,b)+\cdots,
+ \qquad B_1(a,b)-B_1(b,a)=\{a,b\}.
+\end{equation}
+For a classical Casimir $C$, put
+$D_C(a)=B_2(C,a)-B_2(a,C)$.
+The commutator Leibniz identity at order $\hbar^2$ makes $D_C$ a
+derivation; its Jacobi identity at order $\hbar^3$ makes it a Poisson
+derivation. A correction $C+\hbar C_1$ is central modulo $\hbar^3$
+precisely when
+\begin{equation}
+ D_C+\{C_1,-\}=0.
+ \label{eq:future-center-obstruction}
+\end{equation}
+Thus $[D_C]\in H^1_\pi$ is the first obstruction in the declared
+observable category. An equivalent product with
+$T=1+\hbar T_1+\cdots$ changes it only by the Hamiltonian derivation
+$\{T_1C,-\}$. Before passage to quantum cohomology, BRST closure has
+the separate condition $Q_0C_1=-Q_1C$. The same permitted correction
+must solve both equations; separate vanishing of their obstruction
+classes does not by itself establish a joint lift.
+
+The flat PBW algebra $[x,y]=\hbar^2$ has zero first semiclassical
+bracket but $D_x=\partial_y\ne0$; its center is only
+$\mathbb C[[\hbar]]$. This gives an exact counterexample to inferring
+quantum central lifts from flatness and a classical center alone.
+For the original relative-current problem the requisite $B_2$ and
+quantum BRST data have not been constructed. This general criterion
+therefore specifies a falsifiable next calculation, not a new
+original quantum result or a claim about the center of the full
+symplectic physical algebra. On the full $LSO(3)$ quotient it must
+also respect the holonomy sign transitions. Vanishing at this order
+does not by itself prove all-orders centrality or fusion.
+
+The same calculation gives an intrinsic secondary bracket on the
+classical center sheaf,
+\begin{equation}
+ \kappa_2(C,C')=D_C(C')=B_2(C,C')-B_2(C',C).
+ \label{eq:secondary-center-bracket}
+\end{equation}
+It takes values in the center because $D_C$ is Poisson, is a
+biderivation, and obeys Jacobi by the order-$\hbar^4$ commutator
+Jacobi identity. The unknown order-three inner terms cannot contribute
+there: their outer bracket with a classical Casimir starts at order
+$\hbar^2$. Near-identity product equivalences leave $\kappa_2$ unchanged.
+Thus a nonzero value forbids commuting lifts of the corresponding
+classical generators; vanishing is weaker than the full
+$H^1_\pi$ condition. For example, on $T^2_{x,y}\times\mathbb R_c$ the
+formal Moyal product with bivector
+$\partial_x\wedge\partial_y+\hbar\partial_c\wedge\partial_x$
+has $\kappa_2=0$ on functions of $c$, but $D_c=\partial_x$ would
+require the nonexistent periodic primitive $\partial_y C_1=1$.
+
+If the bracket acts on the local smooth Casimir sheaf, it defines
+transverse Poisson data in the seven holonomy coordinates. Compatible
+odd-deck equivariance gives
+$\kappa_{2,ab}(-t)=\kappa_{2,ab}(t)$ in corresponding local Casimir charts; closure of the polynomial
+Veronese ring additionally requires polynomial coefficients.
+On a constant-rank-$2r$ stratum, at most $7-2r$ independent leading
+central coordinates can survive. Writing $E=\mathcal N^*\otimes\mathbb C$
+and $K=\ker\kappa_2$, the symplectic quotient $E/K$ has trivial
+determinant, hence $\det K\simeq\det E$ is the restricted sign line.
+A real orientation conclusion requires a real-compatible bracket.
+These are conditional algebraic and bundle consequences; the original
+$B_2$, the secondary rank, and quantum central lifts remain uncomputed.
+
+\paragraph{A conditional quantum two-action test.}
+There is a sharper link to the actual compact intertwiner geometry.
+Suppose flat formal algebras $A_\hbar,P_\hbar$ have a homomorphism
+$s_\hbar:A_\hbar\to P_\hbar$ and an antihomomorphism
+$t_\hbar:A_\hbar\to P_\hbar$ with commuting images and the prescribed
+faithful classical source and target maps. For a shared classical
+Casimir $C$, define the first defect by
+\begin{equation}
+ (s_\hbar-t_\hbar)(C)=\hbar\Delta_C+O(\hbar^2).
+ \label{eq:shared-lift-defect}
+\end{equation}
+Comparison of commutators at order $\hbar^2$ gives, with both signs positive,
+\begin{equation}
+ s_0D_C(a)=\{\Delta_C,s_0a\},\qquad
+ t_0D_C(a)=\{\Delta_C,t_0a\}.
+ \label{eq:defect-center-identity}
+\end{equation}
+Indeed $[s_\hbar C,s_\hbar a]=
+[(s_\hbar-t_\hbar)C,s_\hbar a]$; the second identity uses the
+antihomomorphism sign. For the corresponding germ algebras, the local mutual-commutant theorem
+makes \eqref{eq:future-center-obstruction} solvable precisely when
+$\Delta_C\in s_0A+t_0A$, with additive membership; no associative-ideal quotient is assumed.
+A global $H^1_\pi$ conclusion would require a global commutant theorem.
+Matching both lifts modulo $\hbar^2$ is already stronger:
+it requires $\Delta_C+(s_0-t_0)C_1=0$. A common near-identity PBW
+change adds $(s_0-t_0)T_1C$ to the defect; independent left and right
+identifications need not preserve the matched-lift condition.
+
+If these quantum data and the single-valued smooth $\Delta_C$ extend
+to a neighborhood of an entire connected compact isotropy torus of
+theorem~\ref{thm:isotropy}, then
+\begin{equation}
+ \boxed{\kappa_2(C,t_a)=0\quad\text{at its base point},
+              \qquad a=1,\ldots,7.}
+ \label{eq:compact-isotropy-gate}
+\end{equation}
+Work on the liftable cover, or with real local trace germs whose
+pullbacks extend over that whole fiber. The real Hamiltonian field
+$X_{s_0t_a}=\{s_0t_a,-\}$ is tangent to this torus and complete.
+By \eqref{eq:defect-center-identity},
+$X_{s_0t_a}\Delta_C=-s_0\kappa_2(C,t_a)$ is constant there.
+A single-valued smooth function is bounded on the compact fiber;
+linear growth along a complete flow therefore forces the constant
+to vanish. No periodicity of each trace flow is needed.
+
+This conditional mechanism ties the possible transverse quantum
+bracket to global intertwiner monodromy. It is unavailable on a mere
+unit germ or free logarithmic chart. Nonzero $\kappa_2$ would exclude
+this globally single-valued commuting two-action completion, while
+zero still leaves leafwise $H^1_\pi$, shared central mismatches,
+BRST and sewing obstructions. Computing a first embedding defect
+does not dispense with verifying quantum commutativity at the required
+order. The original theory has not supplied these quantum actions.
+The supplementary shared-lift note proves the normalizer-quotient
+formulation and gives an exact noncompact model with nonzero
+$\kappa_2$, whose angle-linear defects cannot descend to a torus.
+The compactness conclusion itself needs less: the source and target
+may quantize distinct products $A_{s,\hbar}$ and $A_{t,\hbar}$ with
+the same prescribed classical algebra and shared labels. Their own
+homomorphism and antihomomorphism identities give
+\eqref{eq:defect-center-identity} with $D_C^s$ and $D_C^t$ respectively;
+the same bounded-flow argument forces both secondary brackets to
+vanish. No quantum isomorphism between those two products is assumed.
+The stronger common-correction and matched-residual statements above
+retain their common-algebra hypotheses. In particular, the inherited
+paired affine level shift must be accounted for before identifying
+the actual quantum source and target algebras.
+
+\subsection{The original source comparison as a structural target}
+
+The Ward-transfer paper \cite{MissionVII} derived the actual regulated two-source expression
+\begin{equation}
+ \Pi_N(u,v)=\tfrac12\operatorname{STr}
+ \bigl(G_NS_{tx}-G_NV_tG_NV_x\bigr)
+ +\Pi_{\mathrm{coord}}+\Pi_\partial,
+ \label{eq:original-two-source}
+\end{equation}
+with proper ghosts, curvature-source vertices, coordinate terms and temporal endpoints retained \cite{MissionVII}. Its bubble and the complete complex phase cannot be replaced by the already vanishing direct seagull. The original Ward difference and the mixed quantum Wilson product remain \OPEN{}.
+
+\paragraph{A concrete original-domain family test.}
+Appendix~\ref{app:surface-family} sharpens the characteristic test to a
+two-sphere of allowed original field configurations. For a chosen
+integral unitary refinement of $p_1(TB)$, surface transgression gives
+a line with Chern number $-20$; the entire family has exact
+$C_\infty=0$, satisfies all original pole and zero conditions, and
+admits a relative-cylinder formulation with its endpoint clutch
+retained. It varies the retained fields together with their induced
+sources. Consequently it is not itself the fixed-field two-source
+response \eqref{eq:original-two-source}. An original BV--BFV comparison
+would still have to identify the resulting quantum line, its connection
+and its sewing with this chosen geometric line, or compute an opposite
+contribution. Classical reconstruction and the opposite proper-family
+index in section~\ref{sec:spectral-family} do not establish that
+identification.
+
+The next decisive comparison can now be posed as one source-compatible geometric lifting problem. Construct the original relative BV--BFV pushforward on the stated pole, zero, Laurent and temporal domains, including physical insertions, and determine whether its local quantum outputs land in the geometric chiral category of section~\ref{sec:chiral}. If they do, identify the independent bulk/source anomaly object and its allowed trivialization. The characteristic part must pass \eqref{eq:source-period-test}; after complete connective matching, the remaining fixed-curving sign must pass \eqref{eq:transgressed-sign}. The quantum source and target actions must lift the shared center and actual holonomy pairing, and their intertwiner composition must arise from sourced amplitudes or sewing. These are necessary tests, not a theorem that the original construction satisfies them.
+
+Relative formality offers a framework for coisotropic deformation \cite{CF}, and quantum BV--BFV supplies a framework for compatible boundary states and gluing \cite{CMR}. Neither automatically establishes the actual meromorphic-domain hypotheses, the permitted original counterterm image, or the off-shell curvature-source vertices here. The recent direct four-dimensional renormalization calculation \cite{AYRG} treats a different original problem and likewise does not supply this comparison. Our literature search through the execution date found these useful frameworks but does not establish an exhaustive novelty claim.
+
+The positive local construction, the global obstruction and the source-line separation fit together without identifying their distinct degrees. A nonzero target characteristic class can require relative or additional anomaly data; a local Ward coefficient alone cannot select a global implementation; and a classical holonomy center alone cannot determine a nonabelian fusion product. Establishing the original pushforward with all three structures is the remaining essential problem.
+
+% END sections/06_quantum_comparison
+
+\appendix
+
+% BEGIN sections/appendices
+\section{A common physical chart and exact verification conventions}
+\label{app:common-domain}
+
+The current-free and configuration-free domains used in the main text have a nonempty physical intersection. Use the regular reference \eqref{eq:regular-reference}, let
+\begin{equation}
+ \begin{gathered}
+ (c_1,\ldots,c_6)=(2,1,3,-3,-1,-2),\qquad f(x)=1+\delta\cos x>0,\\
+ q_A=\varepsilon c_Af(x)a_A,\qquad \gamma_A=e^{q_A},\qquad\Gamma_A=\ell_Aa_A.
+ \end{gathered}
+ \label{eq:common-chart}
+\end{equation}
+The actual unequal weights satisfy $\sum_A\ell_Ac_Aa_A=0$. Each $q_A$ commutes with its $\Gamma_A$ and derivative, so the exact Darboux formula gives
+\begin{equation}
+ p_A=-\ell_Aa_A+\frac{\ell_A}{2}q_A',\qquad
+ \Lambda_A=\Gamma_A-\ell_Aq_A',\qquad C_\infty=0.
+ \label{eq:common-chart-momenta}
+\end{equation}
+The six $q_A$ span three dimensions at every spatial point. For sufficiently small $\varepsilon$, the source and target current tuples remain free and regular. Their site holonomies are related by periodic $\gamma_A$, their total current is identical, and the configuration norms have genuine nonzero modes. Thus the physical center obstruction is not obtained by comparing disjoint domains.
+
+At the constant reference, exact Fourier-symbol checks give
+\begin{equation}
+ \det(\ell_A^{-1}D_A|_n)=-\ii n(n^2-1/16),\qquad
+ \det(\ell_\Sigma^{-1}D_\infty|_n)
+     =-\ii n(n^2-43/2048).
+ \label{eq:all-integer-symbols}
+\end{equation}
+They are nonzero for every nonzero integer $n$. These identities are supplementary checks of an explicitly regular point, not the proof of the full periodic Green-operator theorem. The latter used periodic ODEs and bounded inverses with all modes present.
+
+\section{An explicit local group-CDO dictionary}
+\label{app:CDO}
+
+This appendix makes the chosen chiral input testable. It is a verification of established paired group-CDO levels and of the actual extra datum used in section~\ref{sec:chiral}; it is not a new derivation of the original quantum current algebra.
+
+On a Gauss patch let
+\begin{equation}
+ g=n_-(y)\operatorname{diag}(e^t,e^{-t})n_+(x),\qquad
+ \beta_i(z)q^j(w)\sim\frac{\delta_i^j}{z-w},
+ \qquad q=(x,t,y).
+\end{equation}
+Write a current as $J(V,\alpha)=:V^i\beta_i:+\alpha_i\partial q^i$, and set $z_0=e^{-2t}$. Right multiplication and inverse left multiplication have the following exact fields, with $k$ denoting the coefficient of $B=\Tr_2$, not a silently identified physical residue:
+\begin{center}
+\begin{tabular}{ccll}
+\toprule
+Action & Generator & $V$ & $\alpha$\\
+\midrule
+Right & $E$ & $(1,0,0)$ & $(0,0,0)$\\
+ & $H$ & $(-2x,1,0)$ & $(0,k+2,0)$\\
+ & $F$ & $(-x^2,x,z_0)$ & $(k,(k+2)x,0)$\\
+Inverse left & $E$ & $(-z_0,-y,y^2)$ & $(0,(k+2)y,k+4)$\\
+ & $H$ & $(0,-1,2y)$ & $(0,k+2,0)$\\
+ & $F$ & $(0,0,-1)$ & $(0,0,0)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Direct matrix differentiation checks $\delta_R g=gA$ and $\delta_Lg=-Ag$. The double pole of two such fields is
+\begin{equation}
+ -\Tr(\partial V\,\partial W)+V\cdot\beta+W\cdot\alpha,
+\end{equation}
+and the simple one-form term is the flat vertex-algebroid expression
+\begin{equation}
+ -\partial_a\partial_jV^i\,\partial_iW^j\,\dd q^a
+       +\mathcal L_V\beta-\iota_W\dd\alpha.
+\end{equation}
+The supplied program checks every vector, one-form and scalar component for all ordered $E,H,F$ pairs and all mixed pairs. It obtains levels $kB$ and $(-k-4)B$, with mutually commuting actions. Six conjugation copies have level $-24B$, standard ghosts give $+4B$, and the inherited total is $-20B$. The selected vertical group CDO instead has matter level $-4B$, requiring the explicitly declared shift $+20B$. A nonzero unit-valued central coefficient cannot be removed by merely restricting classical constraint functions. None of these OPE identities determines the original sourced Wilson products.
+
+\section{A spinor sphere and its transgressed sign}
+\label{app:spinor}
+
+For $z=(a+\ii b,c+\ii d)\in S^3\subset\mathbb C^2$, put
+\begin{equation}
+ \begin{aligned}
+ Q_1&=\tau_3,&Q_2&=a\tau_1-b\tau_2,&Q_3&=b\tau_1+a\tau_2,\\
+ Q_4&=c\tau_1-d\tau_2,&Q_5&=d\tau_1+c\tau_2,&Q_6&=0.
+ \end{aligned}
+ \label{eq:spinor-Q}
+\end{equation}
+Then $\sum_AQ_AQ_A^{\mathsf T}=1$ in adjoint coordinates and $\sum_A\ad_{Q_A}^2=-2$. The Hopf circle action $z\mapsto ze^{\ii\theta}$ is conjugation by $e^{\theta\tau_3}$ with the convention of \eqref{eq:finite-action}. Thus the associated rank-three bundle over $S^2$ is a trivial line plus the real Hopf plane, and evaluates $w_2$ nontrivially. The family stays on the free locus.
+
+For an $x$-independent local lift take $q=\rho(x)Q$ and
+\begin{equation}
+ p_A=\frac{\rho'}{2\rho}[Q_A,\sum_B\ell_BQ_B].
+\end{equation}
+The same double-commutator identity proves the actual constraint. For arbitrary spatially dependent gauge transitions, $p=E(F)$ from \eqref{eq:Euler-F} supplies the globally covariant replacement; it transforms with the negative affine term in \eqref{eq:finite-action}. The sphere detects the flat gerbe class $\eta$, while a torus mapped with degree one to the sphere detects the holonomy of its transgressed line. A flat line pulled directly back to $S^2$ would have no nontrivial loop holonomy; these two statements are not confused.
+
+\section{A supplementary differential-growth obstruction}
+\label{app:growth}
+
+The independent audit also supplies an exact local field-count obstruction, using a method inherited from the earlier trilogy. In a finite-cover logarithmic gauge slice
+\begin{equation}
+ q_1=aH,\qquad q_2=bH+rE+dF,\qquad ar\ne0,
+\end{equation}
+the gauge Jacobian is $8ra^2$. The actual magnetic constraint solves three momentum components with minor $-4ra^2$, retaining its entire derivative source $\sum_A\ell_Aq_A'$. Fifteen configuration and fifteen momentum fields, with all their jets, remain freely variable. A rational group-coordinate version uses the actual group fields
+\begin{equation}
+ \gamma_1=\operatorname{diag}(z,z^{-1}),\qquad
+ \gamma_2=\begin{pmatrix}b&r\\ d&(1+rd)/b\end{pmatrix},
+\end{equation}
+whose constraint minor is $r(1+rd)(z^2-1)^2/(bz^2)$. The rational Koszul--Tate contraction pairs the actual constraint and antighost jets equivariantly and commutes with the Chevalley--Eilenberg differential. Thus it computes degree-zero BFV invariants rather than merely setting a noninvariant polynomial to zero.
+
+The resulting rational differential transcendence degrees are thirty for the full reduced physical field and fifteen for the independent relative-current field; the unreduced current field has eighteen. A faithful flat $\hbar$ specialization cannot give an isomorphism contradicting those classical degrees. This argument is confined to rational differential fields or the stated finite-order geometric category. It is not an assertion about unrestricted formal coefficient extensions, nonlocal transforms or the full ordinary boundary algebra, which already contains the edge group fields and has the same thirty-field classical reduction.
+
+\section{An original-domain surface-family diagnostic}
+\label{app:surface-family}
+
+Fix a chosen degree-four differential character
+$\check{\mathfrak a}_B=\widehat p_1(TB,\nabla_B)$.
+For any smooth finite-dimensional family
+$\Phi:S\times T^2\to B$, differential fiber integration
+\cite[section~3.5]{Redden} defines a Hermitian line with connection by
+\begin{align}
+ \check L_\Phi&=\int_{T^2}\Phi^*\check{\mathfrak a}_B,\qquad
+ c_1(L_\Phi)=\int_{T^2}\Phi^*p_1(TB),\nonumber\\
+ \mathcal R(\nabla^{L_\Phi})
+       &=\int_{T^2}\Phi^*\operatorname{curv}(\check{\mathfrak a}_B).
+ \label{eq:surface-transgression}
+\end{align}
+Here $\mathcal R$ is normalized real curvature representing $c_1$;
+with $F_\nabla=\nabla^2$ and $c_1=[\ii F_\nabla/(2\pi)]$ it is
+$\mathcal R=\ii F_\nabla/(2\pi)$.
+The choice of $\check{\mathfrak a}_B$ is additional comparison data,
+not an identification of an original quantum amplitude.
+
+Embed an oriented four-ball in
+$S^2_{\rm par}\times T^2_{t,x}$ and collapse its complement to a point.
+A smooth radial representative, constant on a boundary collar, gives
+a degree-one map $r:S^2\times T^2\to S^4$; precomposition with a
+reflection fixes the sign relative to the Hopf orientation already
+chosen. Compose with the Hopf map to $B$ in \eqref{eq:Hopf-Q}, and
+rescale every local $Q_A$ by
+$\rho(x)=\varepsilon(1+d\cos x)$, $0<|d|<1$.
+Positive radial rescaling preserves its class and small $\varepsilon$
+keeps it uniformly in the logarithmic domain. Thus
+\begin{equation}
+ \boxed{\int_{S^2}c_1(L_\Phi)
+ =\int_{S^2\times T^2}\Phi^*p_1(TB)=-20.}
+ \label{eq:surface-period}
+\end{equation}
+The pulled-back Hopf $SU(2)$ bundle has $c_2$-period one, so the family
+has local matrix representatives $q_\alpha$, not a single global
+six-tuple. On contractible parameter patches its worldsheet bundle
+is trivial; transitions are periodic $SU(2)$ maps
+$h_{\alpha\beta}(s,t,x)$. Each individual worldsheet bundle is
+trivial. This family therefore works for either permitted global
+gauge form.
+
+Set $p=E(F)(q)$ using \eqref{eq:global-F}. Theorem~\ref{thm:translation}
+gives the actual constraint and the exact gluing
+$p_A^h=\Ad_{h^{-1}}p_A-\ell_Ah^{-1}\partial_xh$.
+Use the inverse of \eqref{eq:darboux} to obtain $\Gamma_i$ and
+\eqref{eq:actual-moment} to obtain $\Lambda_i$; put
+$\Delta_i=\pr_{\hfr}\Lambda_i$.
+Choose the VII scalar spectral bumps $\eta_i$, equal to one near
+$z_i=(-1,0,1)$, with disjoint supports avoiding the zeros and infinity.
+For $\varphi=3/(z+1)+2/z+3/(z-1)$, reconstruct
+\begin{equation}
+ \begin{aligned}
+ \sigma&=\exp\!\left(\sum_i\eta_iq_i\right),&
+ A_{\bar z}&=-\bar\partial\sigma\,\sigma^{-1}
+             =-\bar\partial\sum_i\eta_iq_i,\quad B_{\bar z}=0,\\
+ L_A&=\frac{2\pi}{\varphi}\sum_i\frac{\Gamma_i}{z-z_i},&
+ L_B&=\frac{2\pi}{\varphi}\sum_i\frac{\Delta_i}{z-z_i},\\
+ A_x&=\sigma L_A\sigma^{-1}-\partial_x\sigma\,\sigma^{-1},&
+ B_x&=L_B .
+ \end{aligned}
+ \label{eq:surface-spatial-fields}
+\end{equation}
+The transverse equality is exact because the bump supports are
+disjoint. At every finite pole,
+$A_x(z_i)=\Lambda_i/\ell_i$ and $B_x(z_i)=\Delta_i/\ell_i$.
+At infinity their common $\hfr$ value is
+$a_x=j\Gamma/\ell_\Sigma=j\Lambda/\ell_\Sigma$.
+Only the permitted simple poles at $\zeta_\pm=\pm1/2$ remain, with
+residues
+\begin{equation}
+ r_{A,\zeta}=\frac{2\pi}{\varphi'(\zeta)}
+                   \sum_i\frac{\Gamma_i}{\zeta-z_i},\qquad
+ r_{B,\zeta}=\frac{2\pi}{\varphi'(\zeta)}
+                   \sum_i\frac{\Delta_i}{\zeta-z_i},\qquad
+ \varphi'(\zeta_\pm)=-64/3 .
+ \label{eq:surface-zero-residues}
+\end{equation}
+These are physical residues since $\sigma=1$ near the zeros.
+Meromorphicity of $L_A,L_B$ gives the spatial Gauss laws off the zeros;
+their delta terms are killed by $\varphi(\zeta)=0$.
+
+The temporal fields can satisfy every physical boundary condition
+without imposing the temporal equations of motion. Let
+$\epsilon_p,\alpha_\zeta,\beta_\zeta\in\{\pm1\}$ be the original
+chosen pole and zero chirality signs. Put
+$a_t=\Theta_q(\partial_tq)$ and
+$c_p=A_x(p)^{\mathfrak f}$ for every actual pole $p$, including infinity.
+Choose mutually disjoint scalar bumps $\chi_p,\chi_\zeta$, equal to one
+near their marked points, using $1/z$ at infinity. Set
+\begin{align}
+ A_t&=\iota a_t+\sum_{p\in P}\chi_p\epsilon_pc_p
+       +\sum_{\zeta\in Z}\chi_\zeta
+                          \frac{\alpha_\zeta r_{A,\zeta}}{z-\zeta},
+ \nonumber\\
+ B_t&=a_t+\sum_{\zeta\in Z}\chi_\zeta
+                          \frac{\beta_\zeta r_{B,\zeta}}{z-\zeta}.
+ \label{eq:surface-temporal-fields}
+\end{align}
+At each pole, $A_t^{\hfr}=B_t=a_t$ and
+$A_t^{\mathfrak f}=\epsilon_pA_x^{\mathfrak f}$.
+At each zero, $A_t-\alpha_\zeta A_x$ and
+$B_t-\beta_\zeta B_x$ are regular. These are precisely the original
+point and smooth-numerator Laurent conditions \cite{Stedman,MissionVII}.
+The fields lie in the VII mixed domain for $1<r_{\rm spec}<2$.
+
+For any transition $h(s,t,x)$, the residues and $c_p$ transform
+adjointly, while
+$a_t^h=\Ad_{h^{-1}}a_t+h^{-1}\partial_th$.
+Also $\sum_i\ell_i/(z-z_i)=\varphi/(2\pi)$ gives the affine spatial
+law for $L_A,L_B$, and hence for
+\eqref{eq:surface-spatial-fields}. The formulas therefore glue as
+connections in the original common-center bundle, extended trivially
+in the spectral direction. They are spatially constrained and
+generally off shell in time; all curvature-source BV vertices remain
+necessary.
+
+Finally the four-ball can lie in a proper temporal interval. Cutting
+the torus gives the original cylinder with fixed quotient end fields
+and a specified common $SU(2)$ clutch. Its family bundle is absolutely
+trivial on $S^2\times\mathbb R\times S^1$, but relative to the chosen
+end trivializations it retains $c_2=1$.
+The endpoint sewing and its implementation line cannot be dropped;
+differential fiber integration with boundary includes the corresponding
+Stokes term. No trace amplitude or sum over sectors is assumed.
+Equation~\eqref{eq:surface-period} is consequently a precise test for
+a future source-compatible quantum comparison, not a computation of
+the original Ward curvature. The family may also leave the separately
+restricted seven-holonomy regular-current open set.
+
+\section{Reproducibility and status ledger}
+\label{app:reproducibility}
+
+The original research archive records the inputs, proof notes, internal reviews, symbolic programs and their execution results. The paper's proofs, not finite tests, establish the all-mode and global assertions. Programs check the following concrete identities:
+\begin{center}
+\begin{tabular}{p{.34\textwidth}p{.59\textwidth}}
+\toprule
+Check family & Exact target\\
+\midrule
+Reduced composition & Actual source--target formula, gauge alignment and multiplicative moment.\\
+Current center & Physical half-projection, seven independent gradient directions, regular all-integer symbols, nonzero-mode witness and invariant Jacobian.\\
+Mechanical translation & Complete first-jet Euler identity, finite affine sign, pointwise translation density and nonzero mechanical curvature.\\
+Hopf and spinor probes & Actual unequal-level constraints, free ranks, nonzero modes, $p_1$ normalization and $w_2$ clutch.\\
+CDO and descent & Full ordered root-current OPEs, mixed actions, exact Cartan/Chern--Simons normalization and the declared level shift.\\
+Exceptional isotropy & Periodic nonconstant relative fields built from odd stabilizers, actual constraint and aligned order two.\\
+Local growth & Gauge and constraint minors, rational group-field slice and equivariant contraction.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Independent review explicitly tested circular sector definitions, hidden zero-mode truncations, missing affine shifts, weak versus strong cotangent assumptions, global gauge form, absolute versus relative BRST, ordinary versus gerbe descent, and original versus comparison-model quantum claims. Rejected sign attempts are retained as exploratory records and excluded from the passed verifier suite.
+
+The final provenance file and machine-readable claims ledger distinguish inherited results, new \PROVED{} statements, \CONDITIONAL{} source comparisons, the \OBSTRUCTION{} in the specified chiral category, possible \CONJECTURE{}-level quantum extensions, and \OPEN{} original Ward/fusion tasks. No newly proved original quantum coefficient is reported as \CHECKED{} merely because a comparison-model program passed. Research time is recorded from observed execution timestamps, without adding concurrent branch time or inferring time from document length.
+
+% END sections/appendices
+
+
+
+\providecommand{\href}[2]{#2}\begingroup\raggedright\begin{thebibliography}{10}
+
+\bibitem{Stedman}
+J.~Stedman, \emph{Hamiltonian analysis of doubled 4d {Chern--Simons}},
+  \href{https://arxiv.org/abs/2601.18647v1}{{\ttfamily 2601.18647v1}}.
+
+\bibitem{Frenkel}
+E.~Frenkel, \emph{Wakimoto modules, opers and the center at the critical
+  level}, {\emph{Advances in Mathematics} {\bfseries 195} (2005) 297}
+  [\href{https://arxiv.org/abs/math/0210029}{{\ttfamily math/0210029}}].
+
+\bibitem{TrilogyII} Wentao Zeng, \emph{Affine Holonomy Gluing and Relative Gaudin Algebras in Doubled Chern-Simons Theory} (24 November 2026).
+
+\bibitem{AG}
+S.~Arkhipov and D.~Gaitsgory, \emph{Differential operators on the loop group
+  via chiral algebras},  \href{https://arxiv.org/abs/math/0009007}{{\ttfamily
+  math/0009007}}.
+
+\bibitem{GMSHomogeneous}
+V.~Gorbounov, F.~Malikov and V.~Schechtman, \emph{On chiral differential
+  operators over homogeneous spaces},
+  \href{https://arxiv.org/abs/math/0008154v2}{{\ttfamily math/0008154v2}}.
+
+\bibitem{Cheung}
+P.~Cheung, \emph{Chiral differential operators: Formal loop group actions and
+  associated modules},  \href{https://arxiv.org/abs/1205.7089v2}{{\ttfamily
+  1205.7089v2}}.
+
+\bibitem{FOR}
+R.L.~Fernandes, J.-P.~Ortega and T.S.~Ratiu, \emph{The momentum map in
+  {Poisson} geometry}, {\emph{American Journal of Mathematics} {\bfseries 131}
+  (2009) 1261} [\href{https://arxiv.org/abs/0705.0562}{{\ttfamily 0705.0562}}].
+
+\bibitem{NiQi}
+D.~Ni and K.~Qi, \emph{Magnetic cotangent groupoids},
+  \href{https://arxiv.org/abs/2606.22288v3}{{\ttfamily 2606.22288v3}}.
+
+\bibitem{TrilogyI} Wentao Zeng, \emph{Doubly Affine Harish-Chandra Obstructions in Four-Dimensional Chern-Simons Theory} (24 November 2026).
+
+\bibitem{TrilogyIII} Wentao Zeng, \emph{Formal Weyl Descent and Radial Drinfel'd-Sokolov Hierarchies in Four-Dimensional Chern-Simons Theory} (24 November 2026).
+
+\bibitem{MissionVI} Wentao Zeng, \emph{Holonomy Pairing and Gaussian One-Loop Anomaly Indices in Doubled Chern-Simons Theory} (24 November 2026).
+
+\bibitem{MissionVII} Wentao Zeng, \emph{Ward Transfer, Current Rigidity and Wick Holonomy in Doubled Chern-Simons Theory} (25 November 2026).
+
+\bibitem{GGW}
+V.~Gorbounov, O.~Gwilliam and B.R.~Williams, \emph{Chiral differential
+  operators via {Batalin--Vilkovisky} quantization},
+  \href{https://arxiv.org/abs/1610.09657v3}{{\ttfamily 1610.09657v3}}.
+
+\bibitem{CheungSuper}
+P.~Cheung, \emph{Chiral differential operators on supermanifolds},
+  \href{https://arxiv.org/abs/1009.5479v3}{{\ttfamily 1009.5479v3}}.
+
+\bibitem{GMSIII}
+V.~Gorbounov, F.~Malikov and V.~Schechtman, \emph{Gerbes of chiral differential
+  operators. {III}},  \href{https://arxiv.org/abs/math/0005201v2}{{\ttfamily
+  math/0005201v2}}.
+
+\bibitem{GMSII}
+V.~Gorbounov, F.~Malikov and V.~Schechtman, \emph{Gerbes of chiral differential
+  operators. {II}},  \href{https://arxiv.org/abs/math/0003170v2}{{\ttfamily
+  math/0003170v2}}.
+
+\bibitem{Redden}
+C.~Redden, \emph{Trivializations of differential cocycles},
+  \href{https://arxiv.org/abs/1201.2919v2}{{\ttfamily 1201.2919v2}}.
+
+\bibitem{WaldorfMult}
+K.~Waldorf, \emph{Multiplicative bundle gerbes with connection},
+  {\emph{Differential Geometry and its Applications} {\bfseries 28} (2010) 313}
+  [\href{https://arxiv.org/abs/0804.4835v4}{{\ttfamily 0804.4835v4}}].
+
+\bibitem{CareyEtAl}
+A.L.~Carey, S.~Johnson, M.K.~Murray, D.~Stevenson and B.-L.~Wang, \emph{Bundle
+  gerbes for {Chern--Simons} and {Wess--Zumino--Witten} theories},
+  {\emph{Communications in Mathematical Physics} {\bfseries 259} (2005) 577}
+  [\href{https://arxiv.org/abs/math/0410013v2}{{\ttfamily math/0410013v2}}].
+
+\bibitem{GSW}
+K.~Gawedzki, R.R.~Suszek and K.~Waldorf, \emph{Global gauge anomalies in
+  two-dimensional bosonic sigma models},
+  \href{https://arxiv.org/abs/1003.4154}{{\ttfamily 1003.4154}}.
+
+\bibitem{Freed}
+D.S.~Freed, \emph{Determinant line bundles revisited},
+  \href{https://arxiv.org/abs/dg-ga/9505002}{{\ttfamily dg-ga/9505002}}.
+
+\bibitem{LocalCharges}
+{User-supplied project manuscript}, ``Physical local charges in doubled
+  four-dimensional {Chern--Simons} theory and a diagonal coset realization.''
+  Supplied PDF, included as a separate input to this research package; no
+  publication status is assumed.
+
+\bibitem{CF}
+A.S.~Cattaneo and G.~Felder, \emph{Relative formality theorem and quantisation
+  of coisotropic submanifolds}, {\emph{Advances in Mathematics} {\bfseries 208}
+  (2007) 521} [\href{https://arxiv.org/abs/math/0501540v3}{{\ttfamily
+  math/0501540v3}}].
+
+\bibitem{CMR}
+A.S.~Cattaneo, P.~Mnev and N.~Reshetikhin, \emph{Perturbative quantum gauge
+  theories on manifolds with boundary}, {\emph{Communications in Mathematical
+  Physics} {\bfseries 357} (2018) 631}
+  [\href{https://arxiv.org/abs/1507.01221v2}{{\ttfamily 1507.01221v2}}].
+
+\bibitem{AYRG}
+M.~Ashwinkumar and M.~Yamazaki, \emph{Renormalization group flow from 4d
+  {Chern--Simons} theory},
+  \href{https://arxiv.org/abs/2611.19517v1}{{\ttfamily 2611.19517v1}}.
+
+\end{thebibliography}\endgroup
+
+\end{document}

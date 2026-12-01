@@ -1,6 +1,17 @@
-# 数学预印本 · Wentao Zeng
+# 数学预印本
 
-本仓库收录署名 **Wentao Zeng** 的数学与数学物理预印本，稿件由生成式 AI 辅助形成。点击篇名可阅读 PDF，源码目录包含编译所需的文件。表中列出原稿日期。
+本仓库收录数学与数学物理预印本。稿件由生成式 AI 辅助形成。点击篇名可阅读 PDF，源码目录包含编译所需的文件。表中列出原稿日期。
+
+## 双仿射 Harish–Chandra 对应与边界几何
+
+| 文章（PDF） | 原稿日期 | 研究内容 | 源码 |
+| --- | --- | --- | --- |
+| [Doubly Affine Harish-Chandra Obstructions in Four-Dimensional Chern-Simons Theory](articles/doubly-affine-obstructions/Doubly%20Affine%20Harish-Chandra%20Obstructions%20in%20Four-Dimensional%20Chern-Simons%20Theory.pdf) | 2026-11-24 | 用真空增广、临界层级退化和 BRST 挠性，刻画双仿射 Harish–Chandra 对应在指定模型中的障碍。 | [LaTeX](articles/doubly-affine-obstructions/) |
+| [Affine Holonomy Gluing and Relative Gaudin Algebras in Doubled Chern-Simons Theory](articles/affine-holonomy-gaudin/Affine%20Holonomy%20Gluing%20and%20Relative%20Gaudin%20Algebras%20in%20Doubled%20Chern-Simons%20Theory.pdf) | 2026-11-24 | 保留 holonomy 的交织矩阵，求常数扇区的有限 Gaudin 约化，并确定哪些二次方向可以提升为局域荷。 | [LaTeX](articles/affine-holonomy-gaudin/) |
+| [Formal Weyl Descent and Radial Drinfel'd-Sokolov Hierarchies in Four-Dimensional Chern-Simons Theory](articles/radial-weyl-descent/Formal%20Weyl%20Descent%20and%20Radial%20Drinfel%27d-Sokolov%20Hierarchies%20in%20Four-Dimensional%20Chern-Simons%20Theory.pdf) | 2026-11-24 | 在判别式非零处构造形式 Weyl 下降，证明秩一 KdV 荷的单值性，并给出特征值碰撞处的正则延拓障碍。 | [LaTeX](articles/radial-weyl-descent/) |
+| [Holonomy Pairing and Gaussian One-Loop Anomaly Indices in Doubled Chern-Simons Theory](articles/gaussian-anomaly-indices/Holonomy%20Pairing%20and%20Gaussian%20One-Loop%20Anomaly%20Indices%20in%20Doubled%20Chern-Simons%20Theory.pdf) | 2026-11-24 | 从边界手征性和椭圆 BV 指标计算高斯实现线的一圈仿射反常系数。 | [LaTeX](articles/gaussian-anomaly-indices/) |
+| [Ward Transfer, Current Rigidity and Wick Holonomy in Doubled Chern-Simons Theory](articles/ward-transfer-wick-holonomy/Ward%20Transfer%2C%20Current%20Rigidity%20and%20Wick%20Holonomy%20in%20Doubled%20Chern-Simons%20Theory.pdf) | 2026-11-25 | 计算非平直源背景上的 Ward 余项，并分析 Wick holonomy 的重整化与混合接触项。 | [LaTeX](articles/ward-transfer-wick-holonomy/) |
+| [Relative Holonomy Centers and Chiral Descent in Doubled Chern-Simons Theory](articles/relative-holonomy-centers/Relative%20Holonomy%20Centers%20and%20Chiral%20Descent%20in%20Doubled%20Chern-Simons%20Theory.pdf) | 2026-11-25 | 确定正则扇区的七个相对 holonomy 中心变量，并计算手征微分算子下降的特征类。 | [LaTeX](articles/relative-holonomy-centers/) |
 
 ## 双重 Chern–Simons 理论的量子约化与缺陷
 
