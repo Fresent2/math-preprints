@@ -1,0 +1,603 @@
+\documentclass[UTF8,11pt,a4paper,fontset=fandol]{ctexart}
+\usepackage[top=25mm,bottom=23mm,left=25mm,right=25mm,headheight=16pt]{geometry}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{amsmath,amssymb,mathtools,booktabs,tabularx,array,enumitem,fancyhdr,xcolor,needspace,microtype}
+\usepackage[colorlinks=true,linkcolor=teal!48!black,urlcolor=teal!55!black,citecolor=teal!55!black,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={双端 Nahm 边界的单值拼合与量子零模障碍},pdfsubject={秩一 oper、局域电流与量子 DS 约化}}
+\definecolor{inkblue}{HTML}{19495A}
+\ctexset{section={format=\Large\sffamily\bfseries\color{inkblue},beforeskip=14pt,afterskip=6pt},subsection={format=\large\sffamily\bfseries,beforeskip=10pt,afterskip=4pt}}
+\pagestyle{fancy}\fancyhf{}\lhead{\small 双端 Nahm 边界的单值拼合与量子零模障碍}\rhead{\small 研究工作稿}\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parskip}{3.0pt plus 0.5pt}\setlength{\parindent}{2em}
+\setlist{nosep,topsep=4pt,leftmargin=2.3em}
+\setlength{\emergencystretch}{2.4em}\raggedbottom
+\newcommand{\C}{\mathbb C}\newcommand{\R}{\mathbb R}\newcommand{\Z}{\mathbb Z}
+\DeclareMathOperator{\Tr}{Tr}\newcommand{\avg}[1]{\langle #1\rangle}
+\newcommand{\One}{\mathbf 1}
+\allowdisplaybreaks[2]
+\author{Wentao Zeng}
+\hypersetup{pdfauthor={Wentao Zeng}}
+\begin{document}
+\thispagestyle{empty}
+\begin{flushleft}
+{\small\sffamily 量子三维 \(W\) 代数研究\quad / \quad 2026 年 11 月 25 日}\par
+\vspace{10mm}
+{\fontsize{25}{36}\selectfont\bfseries 双端 Nahm 边界的单值拼合\\与量子零模障碍}\par
+\vspace{4mm}
+{\large 秩一 oper、实方向的因子化下降与谱电流}\par
+\vspace{2mm}
+\makeatletter{\normalsize\@author\par}\makeatother
+\end{flushleft}
+\vspace{2mm}\noindent{\color{inkblue}\rule{\linewidth}{1pt}}
+\paragraph{摘要}
+四维 Chern--Simons 理论的两个 Nahm 端点可以各自携带一个 oper，但平坦性约束它们的单值矩阵。我们在光滑正规标架、固定法向留数的复 \(SL_2\) 模型中给出非线性拼合分类。真空端点固定时，另一端实、无节点分支的零模恰等于周期 Hill 算子基态能量的相反数。这个约束在量子化中可直接检验。我们从秩一 DS 括号构造一个满足 Jacobi 恒等式的全纯电流顶点代数候选。把裸零模设为零会使它在变形参数可逆时成为零代数；保持中心性所需的首个二次修正正好是经典拼合约束的 Hessian，而该修正超出材料采用的高斯 Hilbert 态空间。用对称 Fourier 截断保留这个修正，会产生一个系数按截止频率三次方发散的二阶真空双极点。
+\par 对冻结背景的自由理论，我们构造三维可观测量复形并证明 Weiss 下降，计算圆周推前后出现的中心及互补区间之间的对易缺口。Hill 判别式的各阶谱参数给出互相无奇异 OPE 的线性电流；在任一非常数实三角多项式背景上，这个族在固定中心之后仍有无限秩。有限单元上的量子 DS 则提供另一个可算的比较，能显式定位严格细分规则失败的中心项。
+\paragraph{与原始物理问题的距离}
+[A] 的两篇论文固定了带源高斯归一化，并发现朴素非线性谱荷的量子交换缺陷。[B] 给出了双端光滑解的线性分类、实方向平移障碍和微观 Weyl 代数。这两套输入在下文承担不同的作用。本文从四维场方程证明经典拼合，随后在明确给定的电流乘积和自由量子模型中证明量子结论。原始边界的相互作用 BV--BFV 量子主方程（QME）、角点测度及物理源映射仍待确定。APT 原文式 (3.55) 的量子中心系数也仍待计算 \cite{APT}。
+\par\smallskip\noindent\textbf{阅读顺序}\quad 第 1 节给出拼合定理。第 2 节的零模提升计算是连接经典几何和量子可容许性的核心。后文分别计算局域推前、谱电流和相对 DS；末节逐项回答六个问题。
+\newpage
+
+\section{两端 Nahm 条件的非线性单值匹配}
+\label{sec:two-end-gluing}
+
+固定复规范群 $SL_2(\mathbb C)$、谱平面上的小圆盘 $U$ 和长度 $\ell=2\pi$ 的定向圆。左端取 $r_L=r$，右端取 $r_R=r-2\operatorname{Im}z$。四维 CS 的偏微分 $d'$ 忽略 $dz$ 分量，故 $d'r_L=dr$、$d'r_R=dr-i\,d\bar z$。这是原模型两端相反极化的实坐标表述\cite{APT}。两端分别采用主三元组 $(e,h,f)$ 和 $(-f,-h,-e)$，其中 $e=E_{12}$、$f=E_{21}$、$h=\operatorname{diag}(1,-1)/2$。计算单值矩阵时，两个圆都按 $r$ 增大的方向绕行。
+
+\subsection{正规标架、端点标架和区间平行输运}
+
+用 $s$ 表示至所在端点的距离，$h_i$ 为该端的主分次元。取各端奇异标架与正规标架的关系为 $A_{\rm sing}=A_{\rm reg}^{s^{h_i}}$，采用 $A^g=g^{-1}Ag+g^{-1}d'g$。在所在端的三元组基底下写
+\[
+ A_{\rm reg}=a_s\,ds+B\,dr_i+c\,d\bar z,\qquad
+ B|_{s=0}\in e_i+\mathfrak b_{-,i},\quad
+ c|_{s=0}\in\mathfrak n_{-,i},\quad
+ s(A_{\rm sing})_s\longrightarrow h_i .
+\]
+要求正规标架系数光滑至边界，背景主丛平凡。允许的规范变换在正规标架光滑，在原奇异标架趋向单位元，并保持上述场域。研究的是此场域中的复经典偏平坦连接。材料 [B] 已在相同光滑渐近下分类非零 Fourier 模的线性变形，并在 Miura 图中计算了单端零能单值矩阵。
+
+\textbf{定理（带端点标架的两端分类）。}
+平坦连接模上述规范变换局部等价于三元组 $(q_L,q_R,C)$。这里 $q_i(r_i,z)$ 对 $r_i$ 光滑且周期，在固定 $r_i$ 时对 $z$ 全纯。令
+\[
+ B_i=e_i+q_i f_i,\qquad F_i'=-B_iF_i,\qquad F_i(0,z)=1,\qquad H_i(z)=F_i(\ell,z).
+\]
+矩阵 $C:U\to SL_2(\mathbb C)$ 全纯，并满足
+\begin{equation}
+ H_L C=C H_R .\label{eq:two-end-intertwiner}
+\end{equation}
+对给定可配对的 $q_L,q_R$，输运 $C$ 构成右中心化群 $Z_{SL_2}(H_R)$ 的挠子，即任意两个输运之间恰差唯一一个与 $H_R$ 对易的右乘矩阵。
+
+\textit{证明。}
+先取一端并在其自己的基底中计算。固定法向留数给出 $(a_s)_{12}=O(s)$。解 $\partial_s k=-a_s k$，$k(0)=1$，得到 $k_{12}=O(s^2)$、$k_{21}=O(s)$、$k_{jj}=1+O(s)$。因此 $s^{-h_i}ks^{h_i}\to1$，时间规范属于允许的规范变换。偏平坦性随即给出 $B,c$ 与 $s$ 无关。若 $B=\left(\begin{smallmatrix}u&1\\v&-u\end{smallmatrix}\right)$，常沿 $s$ 延拓的下三角变换 $\left(\begin{smallmatrix}1&0\\-u&1\end{smallmatrix}\right)$ 同样允许，且唯一地给出 $B_i=e_i+q_i f_i$，$q_i=v+u^2-\partial_{r_i}u$。此时 $c$ 仍在 $\mathfrak n_{-,i}$ 中，平坦方程的 Cartan 分量强制 $c=0$，余下分量给出 $\partial_{\bar z}|_{r_i}q_i=0$。保持这个规范形的允许变换独立于 $s$，端值只能在下三角幺幂群中。保持 $B$ 的零对角线又强制端值为单位元，故整个端部规范形中的标架已固定。
+
+在圆的万有覆叠上，把左右水平标架从各自端部沿法向平行延拓。两者的过渡常数满足 $d'C=0$，所以 $C$ 仅全纯依赖 $z$。圆周周期性正好给出式~\eqref{eq:two-end-intertwiner}。反过来，给定该式的解，
+\[
+ k(r,z,\bar z)=F_L(r,z)\,C(z)\,F_R(r_R,z)^{-1}
+\]
+是周期矩阵，把左连接变成右连接。这里右标架的偏微分含 $dr-i\,d\bar z$，从而也满足 $\bar z$ 方向的平坦条件。在两个端部之间从单位元光滑插值到 $k$，使插值在各端部沿法向为常数；这可由 $S^1\times U$ 收缩到圆及 $SL_2(\mathbb C)$ 单连通得到。对左连接施此变换，再恢复两个固定奇异标架，即得全局平坦解。不同插值相差在两端部恒等的规范变换；相同三元组给出的解因而规范等价。\hfill$\square$
+
+当 $H_i\ne\pm1$，二阶矩阵为循环矩阵，式~\eqref{eq:two-end-intertwiner} 在足够小的 $U$ 上等价于 $\operatorname{tr}H_L=\operatorname{tr}H_R$。事实上，取循环基 $(w_i,H_iw_i)$，共同的迹与行列式使两者的伴随矩阵相同，再取行列式的局部全纯平方根即可规范化交织矩阵。若 $H_i=\pm1$，中心化群维数由一升至三。例中 $q=0$ 给出非平凡幺幂单值矩阵，$q=-1$ 给出单位矩阵，两者的迹均为二。穿过中心层时应保留矩阵方程。
+
+\textbf{带基点约束的横截性。}
+在单端标准基底中，将 $F'=-BF$ 作常矩阵共轭即可用 Hill 方程 $y''=q y$ 的规范化基本矩阵 $Y$ 计算。设首行为 $(y_1,y_2)$，Wronskian 为一，$H=Y(\ell)$。变常数公式给出
+\begin{equation}
+ H^{-1}\delta H=\int_0^\ell\delta q(r)
+ \begin{pmatrix}-y_1y_2&-y_2^2\\y_1^2&y_1y_2\end{pmatrix}\,dr .
+ \label{eq:based-hill-differential}
+\end{equation}
+若一个 $\mathfrak{sl}_2$ 上的线性泛函消去所有右端，在 $y_1\ne0$ 的区间上便有一个次数至多二的多项式恒消于 $y_2/y_1$。由 $(y_2/y_1)'=1/y_1^2$，其全部系数均为零。在固定谱切片取势的 $C^j$ Banach 空间（整数 $j\geq0$）；微分为分裂满射，可选三个固定光滑试函数给出连续右逆，并在谱圆盘缩小后使右逆随 $z$ 全纯。因此 $(q_L,q_R,C)\mapsto H_L C H_R^{-1}C^{-1}$ 在单位值处横截，连 $H_i=\pm1$ 亦如此。由隐函数定理，局部可取三个群坐标作为独立法向约束；其 Koszul 复形在正同调次数正合。光滑切片沿用同一有限维右逆。这给出显式矩阵匹配的无过剩交；完整边界 BV 复形与该导出零点的比较仍需独立证明。
+
+\subsection{零模补偿与实真空分支}
+
+令 $\langle u\rangle=\ell^{-1}\int_0^\ell u(r)dr$，$q_n=\langle q e^{-inr}\rangle$。记 $\Delta(q)=\operatorname{tr} H(q)$。自由传播子为 $1+r e$，故 Dyson 级数的一次项为 $\ell\int q$，二次项为
+\[
+ \int_{s<t}(t-s)(\ell-t+s)q(t)q(s)\,ds\,dt .
+\]
+核 $x(\ell-x)$ 在非零频率 $n$ 的 Fourier 系数为 $-2/n^2$。对称化积分得
+\begin{equation}
+ \Delta(q)=2+\ell^2 q_0+\frac{\ell^4}{12}q_0^2
+  -\ell^2\sum_{n\ne0}\frac{q_nq_{-n}}{n^2}
+  +O(\|q\|_\infty^3).
+ \label{eq:compensated-discriminant}
+\end{equation}
+在有限圆周上 Dyson 级数关于有界势一致绝对收敛，给出所写余项。两端的一次匹配只要求均值相同，任意非零模在此阶独立；式~\eqref{eq:compensated-discriminant} 显示两端的二次项已经通过均值耦合。Hill 单值与 Virasoro 轨道之间的经典联系见文献\cite{Balog}。
+
+\textbf{定理（实真空分支的精确补偿）。}
+取右端 $q_R=0$，左端 $q_L=m+v$，其中 $v$ 实光滑且 $\langle v\rangle=0$。把具有处处正的周期标量水平解的分支称为实真空分支。在此分支上，唯一容许的均值为
+\begin{equation}
+ m_*(v)=-\lambda_{\min}(-\partial_r^2+v)_{\rm per}
+       =\left\langle\big((\log p)'\big)^2\right\rangle ,
+ \label{eq:ground-compensation}
+\end{equation}
+$p$ 是周期正基态。每个振幅均有 $m_*(v)>0$（$v\ne0$）。若 $\delta=\|v\|_\infty<1$，令 $S=\sum_{n\ne0}|v_n|^2/n^2$，则
+\[
+ \frac{S}{1+2\delta}\ \le\ m_*(v)\ \le\ \frac{S}{1-\delta}.
+\]
+
+\textit{证明。}
+周期 Schrödinger 算子的最低特征值单重且有处处正的本征函数。令 $m$ 为该特征值的相反数，即得 $p''=(m+v)p$。第二个解为 $p(r)\int_0^rp(s)^{-2}ds$，沿圆周增加 $p(r)\int_0^\ell p^{-2}ds$，所以单值确为非平凡幺幂，与真空端共轭。反之，处处正的周期解必为基态。常数试函数给出 $\lambda_{\min}\le0$；若取等号，常数本身是本征函数，迫使 $v=0$。平均 $p''/p$ 给出式~\eqref{eq:ground-compensation} 的第二个等号。大振幅可能出现有节点的其他周期分支。在 $\delta<1$ 时，极小极大原理保证第二个周期本征值至少为 $1-\delta>0$，故任何非零零均值 $v$ 都不能以 $m=0$ 与真空端匹配。
+
+取 $\langle p\rangle=1$，令 $Q$ 投影到零均值函数，$K=-\partial_r^2|_Q\ge1$。把方程分别投影到常数及其正交补，得到
+\[
+ m=\langle v,(K+QvQ+m)^{-1}v\rangle_{L^2(dr/\ell)} .
+\]
+这里 $v$ 在 $QvQ$ 中表示乘法算子。由 $0\le m\le\delta$，中间算子满足 $(1-\delta)K\le K+QvQ+m\le(1+2\delta)K$，取逆便得双边估计。\hfill$\square$
+
+例如 $v=a\cos nr$，取 $n\ge1$。用基态 Fourier 系数 $c_k$ 展开频率 $kn$，令 $c_0=1$、$c_{-k}=c_k$、$\lambda=-m$。则 $\lambda=a c_1$ 且 $(n^2k^2-\lambda)c_k=-a(c_{k-1}+c_{k+1})/2$。写 $c_1=-a/(2n^2)+O(a^3)$、$c_2=a^2/(16n^4)+O(a^4)$，代回即得
+\[
+ m_*(a\cos nr)=\frac{a^2}{2n^2}-\frac{7a^4}{32n^6}+O(a^6).
+\]
+简单基态的解析微扰保证局部幂级数成立，且平移半个势周期把 $a$ 变为 $-a$。取 $a=0.4,n=1$ 时，独立 Fourier 截断与基本矩阵积分给出 $m_*=0.07509820107$；原迹约为 $-1.1166928383$，补偿后的迹与二相差约 $1.4\times10^{-13}$。
+
+
+
+\section{秩一量子电流候选与固定零模的障碍}
+\subsection{从规范切片得到括号}
+以下取圆长 \(2\pi\)，\(R=\partial_r\)，\(\langle a\rangle=(2\pi)^{-1}\int_0^{2\pi}a\,dr\)。把谱面上一点处的势记为 \(q(r)\)。在左端取 \(B=\bigl(\begin{smallmatrix}0&1\\q&0\end{smallmatrix}\bigr)\)。保持 DS 切片的剩余变换由任意 \(s(r)\) 确定。将矩阵代入 \(\delta B=R\eta+[B,\eta]\) 得
+\begin{equation}
+ \eta_s=\begin{pmatrix}s'/2&s\\qs-s''/2&-s'/2\end{pmatrix},\qquad
+ \delta_s q=-\tfrac12 P_qs,\qquad P_q=R^3-4qR-2q'.
+ \label{eq:P}
+\end{equation}
+配对 \(\mathrm{tr}(\eta_s\,\delta B)=s\,\delta q\) 确定约化括号至一个整体常数。这是经典 Virasoro 共伴随作用 \cite{Balog,AM}。定义
+\[
+ b(f,g)=2(f'g-fg'),\qquad c(f,g)=\langle fg'''\rangle,\qquad
+ \omega_q(f,g)=\langle fP_q g\rangle=c(f,g)+\langle q\, b(f,g)\rangle .
+\]
+\(P_q\) 形式反对称。\(b\) 是圆周向量场括号的常数倍；分部积分给出 \(\sum_{\rm cyc}c(b(f,g),h)=0\)。第二项是改变背景带来的余边界。这里的三阶导数沿 \(r\)，复坐标 \(z\) 是 OPE 变量。材料 [A, 论文一 §2] 的零背景非零模带源核正比于 \(R^3\delta_{2\pi}(r-s)/(z-w)\)，其系数为 \(\hbar_{\rm can}(G^{(1)})^{-1}/(4\pi b_{\rm CS})\)。下文采用归一化的圆周平均，把这个整体耦合吸收进量子参数；全文不拟定 APT 的 \(k\)。
+
+\subsection{一个满足全阶 Jacobi 恒等式的候选}
+\textbf{构造。} 固定光滑周期 \(q\)。以线性电流 \(X_f\) 为生成元，\(\partial_z\) 为平移，设零阶乘积及全部生成元的奇异 OPE 为
+\begin{equation}
+  X_f(z)X_g(w)\ \sim\
+   \frac{\omega_q(f,g)\One+tX_{b(f,g)}(w)}{z-w}.
+  \label{eq:family}
+\end{equation}
+例如 \(t=0\) 给出冻结泊松张量的自由量子电流。令 \(J_f=\langle qf\rangle\One+tX_f\)，则
+\([J_f{}_\lambda J_g]=t^2\{c(f,g)\One+J_{b(f,g)}\}\)。这个等式不依赖背景 \(q\)，\(t^2\) 计数物理电流的括号。式中 \(\lambda\) 仅编码全纯极点。
+    
+\textbf{存在与平坦性。} 取电流模 \(X_{f,m}\), \(m\in\mathbb Z\)，定义
+\[
+ [X_{f,m},X_{g,n}]=t X_{b(f,g),m+n}
+       +\omega_q(f,g)\delta_{m+n,-1}\One .
+\]
+由 \(b\) 的 Jacobi 及上述标量余循环立即得到模代数 Jacobi。让 \(m\ge0\) 的模消灭真空，并令中心元作用为 \(1\)。Poincaré--Birkhoff--Witt 定理给出负模有序单项式基，有限粒子代数在 \(\C[t]\) 上自由。生成场互局域且满足平移协变，真空重构给出所需顶点代数 \cite{DSK}。这是平滑测试函数作为标签的代数型包络。后面的 Hilbert 检验只使用其 \(t=0\) 高斯纤维。对不交的实支撑，两项逐项为零。
+
+\textbf{可检验的三流 Ward 系数。} 记 \(e_n(r)=e^{inr}\)、\(X_n=X_{e_n}\)，下标 \(0\) 表示常数实模。取 \(q=0\) 并按先 \(z_1\to z_2\) 再 \(z_2\to z_3\) 的次序取单极留数。三流 \(X_1,X_2,X_{-3}\) 的结果为
+\[
+ (X_1{}_{(0)}X_2)_{(0)}X_{-3}=54t\One+24t^2X_0 .
+\]
+在物理电流 $J=tX$ 的零背景归一化中，真空分量为 $54t^4$。单独的高斯两点函数无法检出这个系数。原始四维理论若在同一归一化下给出这一候选，必须能在相应物理源上重现这个有序留数。此处没有把等时交换子直接识别为全纯 OPE。
+
+\textbf{中心项的有限范围唯一性。}
+设非中心括号已取为 \(J_{b(f,g)}\)，其余允许项为旋转不变、连续、有限阶的标量 \(\sum_{j=0}^N\lambda^j a_j(f,g)\)。这组假设给出一个简单的分类。在中心 Jacobi 中，\((\lambda+\mu)^j a_j(b(f,g),h)\) 的混合单项式迫使 \(a_j(b(f,g),h)=0\) 对所有 \(j\ge2\) 成立。Witt 模张成的子代数完美且稠密，故这些项全消失。\(a_1\) 必须是对称不变形式。取 \(L_m=e_m/(2i)\)，则 \(b(L_m,L_n)=(m-n)L_{m+n}\)；旋转不变性给 \(a_1(L_m,L_n)=d_m\delta_{m,-n}\)。不变性分别作用于 \((L_m,L_{-m},L_0)\) 和 \((L_1,L_1,L_{-2})\)，得 \(d_m=-2d_0\ (m\ne0)\)、\(d_1=0\)。故无二阶全纯中心极点。最后 \(a_0(L_m,L_n)=a_m\delta_{m,-n}\)，\(a_{-m}=-a_m\)，Jacobi 给
+\[
+ (m-n)a_{m+n}-(m+2n)a_m+(2m+n)a_n=0 .
+\]
+取 \(n=1\)，由 \(a_1,a_2\) 递推得 \(a_m=A m^3+B m\)。线性项可由平移常数背景吸收，立方项正是横向 Gelfand--Fuchs 类。此结论约束标量局域项，允许额外生成元或非中心的全纯导数会改变分类问题。
+
+\subsection{量子零模约束的首个提升}
+\textbf{定理。} 在 \(q=0\) 的族 \eqref{eq:family} 中，设 \(I\) 为裸零模 \(X_0\) 生成的顶点理想。则 \(t\One\in I\)。此外，若 \(Z=X_0+tY+O(t^2)\) 与所有线性电流的奇异 OPE 到一阶为零，\(Y\) 的旋转不变、无全纯导数的二粒子部分，在非零模上被唯一迫使为
+\begin{equation}
+ Y_{\rm req}=-\sum_{n\ne0}\frac{1}{n^2}:X_n X_{-n}: .
+ \label{eq:Y}
+\end{equation}
+这给出逐个外模有效的形式解。它不属于光滑双核态空间，也不属于 \(\|X_n\|^2=|n|^3\) 的高斯二粒子 Hilbert 空间。
+
+\textbf{证明。}
+\(X_0{}_{(0)}X_m=-2imtX_m\)，故所有 \(m\ne0\) 都有 \(tX_m\in I\)。再与 \(X_{-m}\) 取零阶乘积，得 \(t(-im)^3\One+4imt^2X_0\in I\)。在 \(t\ne0\) 的每个纤维理想包含真空。对中心提升可以先做圆周旋转平均，因其零阶项不变。将 \(Y_{(0)}X_m\) 投影到冻结理论的无全纯导数一粒子部分，只有二粒子态的一次收缩能贡献。若被收缩的场带 \(z\) 导数，取单极留数需在剩余场上作相应 Taylor 展开，输出带导数。写其余投影为 \(\sum_{n\ne0}a_n:X_nX_{-n}:\)，其中 \(a_{-n}=a_n\)。一阶中心条件即
+\[
+ -2im+2a_m(im)^3=0 .
+\]
+因此 \(a_m=-m^{-2}\)。光滑双变量核的 Fourier 系数必须快速下降。高斯范数则满足
+\[
+ \|Y_{\rm req}^{\,|n|\le N}\|^2\ \asymp\
+ \sum_{n=1}^N n^{-4}(n^3)^2=\frac{N(N+1)(2N+1)}{6}.
+\]
+等价的固定整体归一化不改变发散。自由度如 \(:X_0^2:\) 对这个投影无影响。有限截断对每个固定外模的中心条件最终精确成立，却无 Hilbert 态极限。定理也排除了具有一般非旋转不变修正的光滑解，因为取旋转平均保持光滑性。
+
+\textbf{为何这正是单值约束。} 在前节的真空分支将物理势写成 \(t x\)，\(X_n\) 对应 \(\langle xe_n\rangle\)。零能量拼合给
+\[
+ \frac{\langle tx\rangle-m_*(t(x-\langle x\rangle))}{t}
+   =X_0-t\sum_{n\ne0}\frac{X_nX_{-n}}{n^2}+O(t^2).
+\]
+因而从四维平坦性得到的首个必需修正，与顶点 Jacobi 兼容所要求的中心提升在系数和符号上逐模吻合。经典光滑场可求值这个二次泛函；把它作为量子局域源时要检验二粒子范数。在这个指定完成中两种条件不同。[A] 已发现旋转生成元的 Hilbert 障碍；这里把它识别为非线性单值约束的提升系数，并给出裸约束商含 \(t\)-挠的精确判据。该证明没有排除扩大的分布空间、其他约束复形或额外边界场。
+
+
+\paragraph{平坦商也遇到相同的阻碍。}
+实际上 \(I=(t,X_0)\)，在 \(t=0\) 的纤维只杀掉 \(X_0\) 及其导数。该商非零，因此这里的挠是真实的。若要求变形后的商无 \(t\)-挠、特化时以原来的生成元识别成 \(V_0/(X_0)\)，即使只令 \(Z=X_0+tY+O(t^2)\) 在商中消失，也仍然需要式~\eqref{eq:Y}。事实上 \(Z_{(0)}X_m=tS_m\) 在商中为零；消去 \(t\) 并取特殊纤维，得 \(-2imX_m+Y_{(0)}X_m=0\bmod(X_0)\)。该理想在无导数的非零模一粒子分量上投影为零，前述计算遂逐项适用。对完成空间要求这些投影及特化连续。
+    
+进一步，即使允许分布核，也不能把这个首阶二次修正选成沿横向对角线支撑的局域反项。旋转平均保持对角支撑；任何这样的旋转不变二点分布都是有限个 \(\delta^{(j)}(r-s)\) 的常系数线性组合，乘子是 \(n\) 的多项式。式~\eqref{eq:Y} 的非零模系数是 \(-1/n^2\)；零模上的自由度无法使它成为多项式。由此可分别定位全边界局域性和指定 Hilbert 态空间的障碍。
+
+
+\paragraph{二阶真空双极点}
+令一阶二粒子修正的对称截断为 $Y_N=-\sum_{0<|n|\le N}n^{-2}:X_nX_{-n}:$。用 $X_{p,j}$ 表示实 Fourier 标签为 $p$、全纯模指标为 $j$ 的算子。于是
+\[
+ [X_{0,1},X_{n,-1}]=-2int X_{n,0},\qquad
+ [X_{n,0},X_{-n,-1}]=in^3\One+4int X_{0,-1}.
+\]
+让 $X_{0,1}$ 作用在 $X_{n,-1}X_{-n,-1}|0\rangle$ 上，两次对易立即给出双极点。等价地，非交换 Wick 公式的两个正规序项相消，积分项给出
+\[
+ [X_0{}_{\lambda}:X_nX_{-n}:]=\lambda(2tn^4\One+8t^2n^2 X_0).
+\]
+故对每个有限 $N$ 有精确恒等式
+\[
+ [X_0{}_{\lambda}(X_0+tY_N)]
+   =-2t^2\lambda\sum_{0<|n|\le N}n^2\One-16N t^3\lambda X_0 .
+\]
+二阶真空双极点的系数为 $-\tfrac23N(N+1)(2N+1)$。对称非负阻尼 $w_N(n)$ 把该系数换成 $-2\sum_{n\ne0}w_N(n)n^2$。只要每个 $N$ 时此和有定义，且每个固定 $n$ 上 $w_N(n)\to1$，就可在任意固定频带取下极限，得到该负系数趋于 $-\infty$。
+
+在每个截断上加入常规 $t^2 Z_{2,N}$ 不改变二阶真空项，因为 $t=0$ 时 $X_0$ 与所有态的奇异乘积均为零。一阶代表元中完全由 $X_0$ 及其全纯导数组成的自由项与 $X_0$ 精确对易。更一般地，对有限 PBW 态，此真空系数只读取无全纯导数且两实频相反的二粒子分量。第一次对易给一个 $t$；余下需恰有一次冻结标量收缩。若首次被对易的负模为 $-1-k$，新模指标为 $-k$，它与第二个负模能有标量收缩仅当 $k=0$ 且第二个模为 $-1$。更高粒子数会留下粒子。本计算定位了给定 OPE 中正截断的失效；变号的高频修正、重新定义的接触项及额外边界场须另行检验。
+
+
+\subsection{固定一个线性稳定子即产生单位理想}\label{sec:stabilizer-ideal}
+
+设 $0\ne k\in\ker P_q$，$c\in\mathbb C$。在族
+$[X_f{}_{\lambda}X_g]=\omega_q(f,g)\mathbf1+tX_{b(f,g)}$ 中，包含 $X_k-c\mathbf1$ 的任一顶点理想 $J$ 都含 $t\mathbf1$。因而对任意固定的非零 $t$，这样的商代数为零。这刻画了冻结配对与恢复非线性括号之后对同一线性约束的不同响应。
+
+记 $[f,g]_0=fg'-f'g$，故 $b=-2[\, ,\,]_0$。在 $k$ 无零点的一段弧内取实光滑非零紧支函数 $\chi$，令 $A=\chi/k$ 并延拓为零。置
+\[
+ g_n=Ae^{inr},\qquad h_n=[k,g_n]_0=e^{inr}(B+in\chi),\qquad B=kA'-k'A .
+\]
+由 $\omega_q(k,g_n)=0$，将约束与 $X_{g_n}$ 取零阶乘积可得 $tX_{h_n}\in J$。再与 $X_{h_{-n}}$ 取零阶乘积可得
+$t\omega_q(h_n,h_{-n})\mathbf1+t^2X_{b(h_n,h_{-n})}\in J$。
+指数相消后，$b(h_n,h_{-n})$ 是 $n$ 的至多三次奇多项式。由 $P_q$ 的反对称性，$\omega_q(h_n,h_{-n})$ 是至多五次的奇多项式；唯有三阶主部贡献五次项，其系数为 $i\langle\chi^2\rangle\ne0$，其中 $\langle\cdot\rangle$ 表示圆周平均。取 $n=1,2,3$，权重为 $5,-4,1$，则一次、三次矩消失，五次矩为 $120$，故 $120i\langle\chi^2\rangle t\mathbf1\in J$。
+
+同一计算对 $t=1$ 的仿射 Lie--Poisson 括号也成立。因此其任何平坦形式量子化，若有非零且完备的平坦商，就不能在经典极限强制 $X_k=c$：饱和理想的经典像是 Poisson 理想，而上述计算使该理想含单位元。固定非线性 monodromy 不变量只要求其微分在给定背景取稳定子方向，两种约束的经典方程不同。
+
+
+\paragraph{非线性族的有限粒子中心。}
+对固定 $t\ne0$，PBW 顶点包络的中心只有标量。此结论也适用于分次符号由光滑多变量核构成的有限粒子扩充。若中心态的最高非零粒子数 $p>0$，固定各槽的全纯喷射标签，记其符号为 $F(r_1,\ldots,r_p)$。$X_s$ 的零阶乘积为导子且与 $T$ 交换，其最高粒子作用由各槽的 Witt 括号相加给出，故
+\[
+ \sum_{i=1}^p\big(s(r_i)\partial_iF-s'(r_i)F\big)=0
+ \qquad\text{对所有 }s\in C^\infty(S^1).
+\]
+在任意两两不同的 $r_i$ 处，取 $s(r_i)=0$，并令 $s'(r_1)=1$、其余 $s'(r_i)=0$，即得 $F=0$。互异配置稠密，光滑性推出处处为零。因而冻结时的多项式稳定子中心在恢复该非线性括号后全部消失。一个非恒定的非线性 monodromy 中心元若能实现，其表达必须超越这里的有限粒子光滑核。
+
+
+
+
+
+\section{圆周推前、中心与零模约束}\label{sec:real-weiss}
+
+固定圆周上的光滑背景 $q$，记 $R=\partial_r$，
+$P=P_q=R^3-4qR-2(Rq)$。本节也适用于原材料中精确阿贝尔电流的 $P=R$。
+两者在圆周上均形式反对称。给定双线性配对
+\begin{equation}
+ \omega_P(f,g)=\frac{1}{2\pi}\int_{S^1} fPg\,dr ,
+ \label{eq:descent-pairing}
+\end{equation}
+可以构造一个三维自由模型，计算其在圆周方向的推前，并测试只保留一个全局零模扇区后的下降性。构造采用自由可观测量的因子化方法\cite{CG,GRW}。这里的输入是冻结的配对；原始相互作用规范理论到此模型的比较映射仍需另外建立。
+
+\subsection{三维测试形式复形的推前}
+
+令 $W\subset S^1\times\mathbb C$ 为任意开集。以沿复平面的紧支光滑 $(0,a)$ 型测试形式为线性生成元，赋上同调次数 $a-1$。在粒子数 $p$ 取 $W^p$ 上这类测试形式外张量丛的全部紧支光滑截面，再取带 Koszul 符号的 $S_p$ 余不变量。记各 $p\ge0$ 的直和为 $\mathcal F_P(W)$，零粒子分量为标量。这一选择允许光滑多变量核；每个元素的粒子数有界。以下运算在固定紧支集的光滑核空间上连续，互不相交开集的乘法为对称化外积，核的张量积按紧支光滑外积核理解。
+
+取微分 $d=\bar\partial+\hbar\Delta_P$。在一对生成元上，收缩为
+\begin{equation}
+ \Delta_P(\alpha\beta)=(-1)^a\frac{1}{2\pi}\int_W dr\wedge dz\wedge\alpha\wedge P\beta,
+ \qquad \alpha\in\Omega^{0,a},\quad \beta\in\Omega^{0,b},\quad a+b=1 .
+ \label{eq:descent-delta}
+\end{equation}
+其余次数配对为零。可将处处相同的 Cauchy 核归一化常数吸收入 $\Delta_P$。在一般核上，对每一对变量先在一槽施加 $P$，再限制到该对角线、积分，带分次符号求和。这给出次数一的二阶算子。$P$ 的反对称性给出移位后的分次对称性，Stokes 公式和 $[P,\bar\partial]=0$ 给出 $[\bar\partial,\Delta_P]=0$。两次收缩作用在四个不同槽时，两种次序符号相反，故 $\Delta_P^2=0$。支集不交时没有跨因子的对角收缩，因而外积是链映射。
+
+\textbf{下降与推前。} 对任意 Weiss 覆盖 $\{W_i\}$，即任意有限点集同属于某个 $W_i$，增广的 Čech 复形到 $\mathcal F_P(W)$ 是拟同构。按粒子数过滤后，只余 $\bar\partial$。在第 $p$ 层，$\{W_i^p\}$ 是 $W^p$ 的普通开覆盖，且交集交换于取 $p$ 次幂。用从属于该覆盖的局部有限光滑单位分解，并对 $S_p$ 平均；在 Čech 链前插入新指标 $i$ 并乘上对应的分割函数，收缩了每一行的增广复形。紧支性保证每条链只出现有限项。分割函数无须全纯，此处先取 Čech 同调，而固定 $p$ 的 Dolbeault 次数有界。对有限粒子过滤归纳，再取正合的递增并，即得原微分下的结论。采用含单位约定 $\mathcal F_P(\varnothing)=\mathbb C[\hbar]$，Čech 复形取全部指标元组，容许空交。于是对空配置 $p=0$，指标集上的增广常数链也可收缩。可在 $\mathbb C[\hbar]$ 上证明，或固定 $\hbar$。
+
+令 $\pi(r,z)=z$。按推前定义，对每个开集 $D\subset\mathbb C$，
+\begin{equation}
+ (\pi_*\mathcal F_P)(D)=\mathcal F_P(S^1\times D).
+ \label{eq:descent-pushforward}
+\end{equation}
+右边逐项为 $D^p$ 上紧支的 Dolbeault 核，系数是 $C^\infty((S^1)^p)$；配对先在圆周执行式~\eqref{eq:descent-pairing}，再执行二维 Dolbeault 收缩。两边的微分和不交乘法相同，得到链级识别。$\{D_i\}$ 为 Weiss 覆盖时，$\{S^1\times D_i\}$ 也是其逆像的 Weiss 覆盖，故推前保持下降。选取平面 Cauchy 基本解时，两不交小圆盘中以 $z,w$ 为中心的单位质量径向测试函数对 $1/(u-v)$ 积分，连续两次使用全纯平均值公式得到 $1/(z-w)$。这验证了线性源的奇异配对 $C\omega_P(f,g)/(z-w)$，其中 $C\ne0$ 吸收物理常数。它也明确了下述有限喷射场与三维模型的比较范围。
+
+\subsection{正规电流的中心及固定扇区的下降缺陷}
+
+另取实开集 $U\subset S^1$ 上的有限粒子、有限全纯喷射电流态 $\mathcal V_P(U)$。其 $p$ 粒子系数是 $C_c^\infty(U^p)$ 的核，各槽附 $\partial_z^a j$ 标签，按槽同时对称化。用线性极点 $C\omega_P(f,g)/(z-w)$ 定义 Wick 乘积。每个匹配的一对槽只收缩一次，各收缩对角线使用不同的变量，输出仍为紧支光滑核。固定极点系数或固定正规乘积系数时只涉及有限项。Wick 恒等式可先对可分离核验证，再由其在光滑核空间的稠密性逐系数延拓。这里比较线性 OPE 并显式构造其正规 Wick 扇区，不要求它穷尽某个圆盘上的全部复形上同调。对实 Weiss 覆盖，同一单位分解证明 $\mathcal V_P$ 的增广 Čech 复形逐粒子、逐喷射正合。
+
+令 $K=\ker(P:C^\infty(S^1)\to C^\infty(S^1))$，并记 $T=\partial_z$。整个圆周上电流态的顶点中心为
+\begin{equation}
+ Z\big(\mathcal V_P(S^1)\big)=\operatorname{Sym}\big(K\otimes\mathbb C[T]\big).
+ \label{eq:descent-global-center}
+\end{equation}
+事实上，用左侧线性场 $j_f(z)$ 与任意态配对，$(z-w)^{-a-1}$ 极点只收缩喷射阶为 $a$ 的槽，系数带非零因子 $a!$。按其余喷射标签和粒子数取分量，且令 $f$ 任意，可知中心态在每一槽均满足 $P$ 的齐次方程。由于 $K$ 有限维，选取一组对偶线性泛函逐槽展开，即得式~\eqref{eq:descent-global-center}；反向包含由配对直接给出。此结论针对固定非零的量子配对常数。
+
+固定这批中心电流为零，所杀去的恰为顶点理想 $\mathcal I=(T^a j_k\mid k\in K,\ a\ge0)$。取到 $K$ 的光滑有限秩投影 $\Pi$，在每一粒子层，$1-(1-\Pi)^{\otimes p}$ 的像正由在至少一槽插入 $K$ 的核组成。中心场的正规乘积即对称张量乘积，这也证明了商映射核恰为 $\mathcal I$。对任一真开集，紧支的 $P$-零解延拓为圆周上的光滑解，且在支集之外的一个邻域消失，由常微分方程唯一性只能为零。考虑 Weiss 覆盖 $U_x=S^1\setminus\{x\}$。每个非空有限交均为真开集，因而在这些开集上执行同样的中心零模约束对数据无影响。它们的 Čech 复形仍重构 $\mathcal V_P(S^1)$；到固定扇区的增广映射在零次同调的核正是 $\mathcal I$。这给出一个可检测的障碍，条件是保留原来的真开集值及其结构映射。
+
+在 $P=R$ 的精确阿贝尔源模型中，$K=\mathbb C\cdot1$。取支于真开弧的单位分解 $\sum_i f_i=1$，则 $\sum_i j_{f_i}=j_1$ 在下降所得的扇区中非零，而固定零模后为零。对于 $P_q$，相同推理描述冻结的稳定子电流。是否应在原始 Nahm 物理边界上固定全部这些电流，是另一个需由边界条件判定的问题。上述核空间是光滑多点测试源的空间；奇异对角核和辅助 Hilbert 完备化需要各自的定义域分析。
+
+
+
+\section{单值稳定子、互补支撑与谱电流}
+\subsection{测量不到的电流有多少}
+令 \(K_q=\ker P_q\) 为周期解。对 Hill 方程 \(y''=qy\) 的任意两个解，直接求导得到 \(P_q(y_1y_2)=0\)。Wronskian 非零时，\(y_1^2,y_1y_2,y_2^2\) 线性独立，它们给出三阶方程的全体局部解。故
+\[
+ K_q\simeq(\operatorname{Sym}^2\C^2)^{H(q)}
+ \simeq\mathfrak{sl}_2^{\operatorname{Ad}H(q)},\qquad
+ d_q=\dim K_q=\begin{cases}3,&H(q)=\pm I,\\1,&H(q)\ne\pm I.\end{cases}
+\]
+第二个同构来自标准二维表示的体积形式。由此，第 1 节两端拼合中剩余的无穷小输运自由度，和第 3 节冻结推前的原始中心标签，是同一有限维表示的不变部分。只比较维数不能将两种量子观测量直接等同。
+
+
+\paragraph{固定单值共轭类的辛叶。}
+在一个谱切片，基于点的单值映射为下沉映射。因而固定共轭类在势空间中的切空间余维是 \(d_q\)，对中心矩阵也成立。由 \eqref{eq:P}，\(\operatorname{im}P_q\) 的每个向量只使单值发生无穷小共轭。反过来，在圆周上一维椭圆算子 \(P_q\) 具有闭像；对任一 Sobolev 阶 \(s\)，它从 \(H^{s+3}\) 到 \(H^s\) 的余核与形式转置核对偶，正合条件为与 \(K_q\) 的双线性配对为零，光滑右端由椭圆正则性得到光滑解。故像也有余维 \(d_q\)，两切空间相同。在这一归一化下，叶上的弱辛形式可以写成
+\[
+ \Omega_q(P_qf,P_qg)=\langle fP_qg\rangle .
+\]
+两侧都与 \(f,g\) 的稳定子代表无关；其核为零。闭性由共伴随轨道的 Kirillov--Kostant 公式给出，也可将三个向量场代入 \(d\Omega\)，由 \(b\) 的 Jacobi 与 \(c\) 的循环恒等式逐项消去。这里只确定每个切片的局部辛叶。实提升单值、同伦分支及整个四维问题的 BV 辛比较须另外指定 \cite{AM,AGD2026}。
+
+
+
+\textbf{区间对易缺口。} 令 \(U\) 为 \(k\ge1\) 段互不相接、闭包互离的非空开弧，每段之间的补弧有正长度。固定中心后的一粒子空间为 \(E=C^\infty(S^1)/K_q\)。定义 \(D(U)\) 为其中与所有 \(C_c^\infty(U)\) 标签的电流无奇异 OPE 的类。以 \(L_{\rm out}\) 表示由在 \(U\) 上恒为零的光滑测试函数给出的类。则有自然的正合描述
+\[
+ D(U)/L_{\rm out}\simeq
+  \left(\bigoplus_{a=1}^k\ker(P_q|_{U_a})\right)\big/\operatorname{res}_U K_q,
+ \qquad \dim D(U)/L_{\rm out}=3k-d_q .
+\]
+事实上，反对称性给出 \(D(U)=\{[f]\mid P_q f|_U=0\}\)。每段上的解可稍加延拓，再以光滑截断在互离的邻域中延伸到整个圆周，故限制满射。其核在取商之前是所有在 \(U\) 上恒零的函数。常微分方程唯一性使 \(K_q\) 的限制为单射。\(L_{\rm out}\) 允许支撑触及端点；它等于真开补弧中紧支测试函数的像取光滑闭包所得的空间，因为在开弧上为零的光滑函数在端点各阶都平坦。若不取闭包，端点可出现额外的无限维商。这里计算的是电流一粒子对易子；没有使用 Hilbert 空间的算子代数对偶性。
+    
+在 [A] 的主真空带源高斯核中，不同主指数 \(m_i\) 的非退化块为 \(G_m^{-1}R^{2m+1}\)。常矩阵不改核，弧上齐次解为次数至多 \(2m\) 的多项式，圆上仅余常数。同一计算在该背景上给出
+\[
+ \sum_i\big(k(2m_i+1)-1\big)=k\,\dim\mathfrak g-\operatorname{rank}\mathfrak g .
+\]
+这里用的是主 \(\mathfrak{sl}_2\) 分解；没有将 \(P_q\) 在一般 \(q\) 处的秩一公式推广到所有李代数。
+
+\subsection{冻结量子电流中的判别式}
+令 \(\Delta_q(\lambda)\) 为 \(L=-R^2+q\) 在能量 \(\lambda\) 的圆周单值矩阵之迹。谱参数 \(\lambda\) 与时空坐标 \(z\) 相互独立。取
+\[
+ Y'=\begin{pmatrix}0&1\\q-\lambda&0\end{pmatrix}Y,\quad Y(0)=I,\quad
+ M=Y(2\pi),\quad F_\lambda(r)=(Y(r) M Y(r)^{-1})_{12}.
+\]
+变常数得 \(\delta\Delta_q(\lambda)=\int F_\lambda\,\delta q\,dr\)。\(F_\lambda\) 周期，并是基本解两两乘积的线性组合，故
+\begin{equation}
+ (P_q+4\lambda R) F_\lambda=0.
+ \label{eq:pencil}
+\end{equation}
+对于 \(\lambda\ne\mu\)，将两个方程分别与另一解配对，运用 \(P_q,R\) 的反对称性即得
+\[
+ (\lambda-\mu)\langle F_\lambda R F_\mu\rangle=0,\qquad
+ \omega_q(F_\lambda,F_\mu)=0 .
+\]
+同参数时由反对称性也成立。因此在 \eqref{eq:family} 的 \(t=0\) 纤维，所有 \(X_{F_\lambda}\) 之间没有任何奇异 OPE。它们的全纯导数与有限 Wick 多项式组成交换微分顶点子代数。这个结论用到了真正的单值判别式的一阶变分，以及冻结量子模型的精确乘积。经典判别式与 KdV 的泊松对合有更早的一般理论 \cite{GD}。
+
+\textbf{无限秩定理。} 若 \(q\) 是任意非常数实三角多项式，则
+\(\operatorname{span}\{[F_\lambda]\in C^\infty(S^1)/K_q\}\) 无限维。常势时，\(F_\lambda\) 都是常数，固定中心后的这组线性场恰好为零。因而定理探测到的是非平凡背景上新增的、彼此独立的量子电流。
+
+\textit{证明。} 在谱下方取 \(\lambda=-\kappa^2\)，记 \(G_\kappa(r)\) 为 \((L+\kappa^2)^{-1}\) 相对于 \(dr\) 的对角核。周期 Green 函数构造给出
+\[
+ G_\kappa(r)=F_{-\kappa^2}(r)/(\Delta_q(-\kappa^2)-2).
+\]
+可在 \(r\) 处切开圆，记 \(M_r=Y(r)MY(r)^{-1}\)。Green 列在切点连续，导数跨切点跳 \(-1\)。切点右侧初值 \(v\) 满足 \((I-M_r)v=(0,-1)^{\mathsf T}\)，故第一分量为 \((M_r)_{12}/(\Tr M_r-2)\)。分母对所有充分大的 \(\kappa\) 非零。
+
+设 \(d>0\) 是 \(q\) 的最高 Fourier 频率，\(q_d\ne0\)，\(D_n=(n^2+\kappa^2)^{-1}\)，\(Q=\sum_n|q_n|\)。当 \(\kappa^2>Q\) 时，用 Neumann 级数计算 \(G_\kappa\) 的频率 \(jd\)（\(j\ge1\)）。少于 \(j\) 次势插入不能到达该频率；恰 \(j\) 次时只能沿 \(d,d,\dots,d\) 的路径，得到
+\[
+ \widehat G_\kappa(jd)=
+ \frac{(-q_d)^j}{2\pi}\sum_{n\in\mathbb Z}\prod_{l=0}^{j}D_{n+ld}
+ +O_j(\kappa^{-2j-3}).
+\]
+对高阶路径保留首个 \(D_n\)，其余各以 \(\kappa^{-2}\) 估计，总尾以
+\((2\pi)^{-1}\sum_n D_n\,(Q/\kappa^2)^{j+1}/(1-Q/\kappa^2)\) 控制。主项令 \(n/\kappa=s\) 得收敛 Riemann 和；固定 \(j,d\) 时移位有统一可积的多项式衰减。因而
+\[
+ \widehat G_\kappa(jd)\sim (-q_d)^j
+ \frac{\binom{2j}{j}}{2\cdot 4^j}\,\kappa^{-2j-1}.
+\]
+不同 \(j\) 给出不同的首个非零幂，作为 \(\kappa\) 的函数线性独立。若所有 \(G_\kappa\) 张成有限维空间，则评价这些 Fourier 系数也至多给出同样有限维的函数空间，矛盾。乘以只依赖谱参数的非零标量不改变张成空间，商掉有限维 \(K_q\) 仍为无限维。这也证明交换子代数中存在任意多个线性无关的生成元；自由纤维的 PBW 性质保证其有限正规多项式没有额外代数关系。\hfill\(\square\)
+
+\textbf{离开冻结背景会发生什么。}
+在 \(t\ne0\) 的候选代数中，同一对裸线性电流还留下 \(tX_{b(F_\lambda,F_\mu)}\)。三角多项式势使这些标签实解析。若 \(b(F,G)=0\) 且 \(F\) 非零，则 \(G/F\) 在 \(F\ne0\) 的区间为常数，解析延拓使两标签成比例。因此这个无限族中任意线性独立的两支都无法以原来的裸线性表达相互对易。构造非线性量子谱荷需要额外修正；上一轮 [A,B] 的热核与 resolvent 交换缺陷已在特定 Wick 处方中给出独立证据。
+
+\subsection{零能量拼合并不延拓为共同的谱参数族}
+\label{sec:obstruct-first-spectral-sewing}
+
+本节采用能量约定 $(-\partial_r^2+q)y=\lambda y$，记 $\Delta_q(\lambda)$ 为绕圆一周的单值矩阵的迹。因此前文的 $\Delta(q)=\Delta_q(0)$，能量的一阶变化等于势沿常数方向变化的相反数。取 $q_R=0$，$q_L=m_*(v)+v$ 为式~\eqref{eq:ground-compensation} 的任一实真空分支解。经典四维平坦连接在 $\lambda=0$ 已经拼合。若存在随 $\lambda$ 可微的可逆交织矩阵，使两端按同一普通 Hill 能量参数继续拼合至一阶，则必有 $\Delta'_{q_L}(0)=\Delta'_0(0)$。
+
+取左端正周期解 $p$，选基本解 $(p,p\int_0^r p^{-2})$。在这组基底中，零能单值矩阵的上三角元为 $\int_0^\ell p^{-2}$，对角线为一。式~\eqref{eq:based-hill-differential} 中能量变化对应 $\delta q=-\delta\lambda$，变分矩阵的左下元为 $-\int_0^\ell p^2$。故
+\begin{equation}
+ \Delta'_{q_L}(0)=-\left(\int_0^\ell p^2\right)
+                         \left(\int_0^\ell p^{-2}\right),
+ \qquad \Delta'_0(0)=-\ell^2 .
+ \label{eq:sewing-first-energy}
+\end{equation}
+当 $p$ 非常数，严格 Cauchy--Schwarz 不等式给出 $\Delta'_{q_L}(0)<-\ell^2$。因此每一个非常数实真空分支解都为同参数谱拼合给出一阶障碍。[B] 已给出了 Miura 图上的单端导数公式。这里的两端分类把导数差落实到满足四维偏平坦方程和两端边界条件的解上。任何以这对普通 Hill 系统作为经典主符号的量子交织关系，都须先处理这一经典失配。
+
+例如取 $p=e^{a\cos r}$，则 $q_L=p''/p=-a\cos r+a^2\sin^2 r$、$\langle q_L\rangle=a^2/2$。以 $I_0(x)=\langle e^{x\cos r}\rangle$ 表示修正 Bessel 函数。可直接比较
+\[
+ \Delta_{q_L}(0)=\Delta_0(0)=2,\qquad
+ \Delta'_{q_L}(0)=-\ell^2 I_0(2a)^2 .
+\]
+在 $a=1/2$ 时，左端斜率约为 $-63.28$，右端约为 $-39.48$。附带程序分别积分能量灵敏度方程并计算 $I_0$ 的幂级数，独立核对上述导数。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[name=L,width=.44\textwidth,height=4.5cm,xlabel={$r$},ylabel={$q(r)$},
+xmin=0,xmax=6.284,xtick={0,3.14159,6.28318},xticklabels={$0$,$\pi$,$2\pi$},
+ytick={-.5,0,.5},grid=major,grid style={gray!20},axis line style={gray!60},
+tick label style={font=\small},label style={font=\small}]
+\addplot[inkblue,very thick,no marks] table[x=r,y=q]{figure_data.dat};
+\addplot[orange!80!black,thick,dashed,domain=0:6.28318]{0};
+\end{axis}
+\begin{axis}[at={(L.east)},anchor=west,xshift=13mm,width=.44\textwidth,height=4.5cm,
+xlabel={$\lambda$},ylabel={$\Delta_q(\lambda)$},xmin=-.04,xmax=.04,
+xtick={-.04,0,.04},ytick={0,2,4},grid=major,grid style={gray!20},
+axis line style={gray!60},tick label style={font=\small},label style={font=\small}]
+\addplot[inkblue,very thick,no marks] table[x=energy,y=left]{figure_data.dat};
+\addplot[orange!80!black,thick,dashed,no marks] table[x=energy,y=right]{figure_data.dat};
+\addplot[only marks,mark=*,mark size=1.8pt,black] coordinates {(0,2)};
+\end{axis}
+\end{tikzpicture}
+\caption{一对能在零能量拼合的端点。实线是 \(p=e^{\cos r/2}\) 所给左端，虚线是真空右端。左图为势，右图为判别式。两条曲线经过 \((0,2)\)，在那里具有不同斜率。左端曲线用周期基本矩阵积分，右端用常系数精确解。}
+\end{figure}
+
+
+
+
+
+
+
+
+\section{横向细分下的量子 DS 约化}
+\subsection{所有单李代数的中心荷判据}
+取复单李代数 $\mathfrak g$，长根平方长为 $2$，记 $d=\dim\mathfrak g$，
+$h=h^\vee$，$x=\rho^\vee$。考虑一个可明确检验的方案。把一个横向区间分为 $n$
+块，每块放置万有主约化 $W^{k_i}(\mathfrak g)$，不同块的场彼此具有正则 OPE。
+粗区间电流嵌入为各块电流之和，故 $k=\sum_i k_i$。要求粗区间的应力张量在细
+区间张量积中保持权二，并在每块产生通常的全纯平移。这是从粗层到细层的重构条件。
+它比对互不相交开集给出乘法这一要求更强。以下只取各次约化均非临界的能级。
+
+\textbf{命题。} 对于均匀的 $n$ 等分，细、粗应力张量所需的中心荷之差为
+\begin{equation}
+ D_{\mathfrak g,n}(k)=(n-1)
+ \left[G_{\mathfrak g}+\frac{d k^2}{(k+nh)(k+h)}\right],
+ \qquad
+ G_{\mathfrak g}=-2\sum_{\alpha>0}(6m_\alpha^2-6m_\alpha+1),
+ \quad m_\alpha=\alpha(x).
+\end{equation}
+严格重构要求 $D_{\mathfrak g,n}=0$。二等分和三等分不能在同一能级同时满足此条件。
+
+\textit{证明。} 主 DS 的应力张量由 Sugawara 项、$\partial J^x$ 及每个正根的一对
+带电鬼场组成。三者分别给出
+\[
+ c_{\mathfrak g}(k)=\frac{dk}{k+h}-12k(x,x)+G_{\mathfrak g}.
+\]
+鬼场的权为 $m_\alpha$ 和 $1-m_\alpha$，且每个正根的高度 $m_\alpha\geq1$，
+故 $G_{\mathfrak g}<0$。主约化的 PBW 定理给出的生成元权重是指数加一。
+指数 $1$ 的重数为一，故每个细块的权一空间为零，权二空间由 $T_i$ 张成
+\cite{KRW}。张量积的任意权二场都形如 $\sum_i a_iT_i$。
+与 $T_j$ 的一阶极点为 $a_j\partial T_j$，所以 Ward 归一化逐块固定 $a_j=1$。
+四阶极点遂要求 $c_{\mathfrak g}(k)=\sum_i c_{\mathfrak g}(k_i)$。
+代入 $k_i=k/n$ 即得公式。两个等分条件相减迫使 $k=0$，
+但该值的差为 $(n-1)G_{\mathfrak g}$。若某一层为临界能级，
+该非临界重构方案本身在那里没有定义。\hfill$\square$
+
+对于 $\mathfrak{sl}_2$，$c(k)=1-6(k+1)^2/(k+2)$。
+由于所得代数是万有 Virasoro 代数，中心荷相等对上述应力张量映射也充分。
+固定 $n\geq2$ 时满足条件的能级恰为 $2(n+1)\pm2\sqrt{n^2+4n+1}$。
+一般秩中，此处仅从应力张量得到必要条件。任意二分的差
+$D(a,b)=c(a)+c(b)-c(a+b)$ 满足
+$D(a,b)+D(a+b,c)=D(b,c)+D(a,b+c)$。
+它在加性能级上的表达式是余边界。Vir 真空代数没有用于改进应力张量的权一场。
+数值上抵消全部细分差的解析单块修正 $b(k)$ 必须在零附近满足
+$c(k)+b(k)=\gamma k$，这是解析加性函数的直接推论。
+引入额外的界面场会改变该假设。
+
+\subsection{秩一的两阶段量子 BRST 复形}
+在 $\bigotimes_i V^{k_i}(\mathfrak{sl}_2)$ 取
+$(e,f)=1$，$(h_0,h_0)=2$，$[h_0,e]=2e$。令 $E_i=e_i-\chi_i$，
+其中每个 $\chi_i$ 及其和均非零。加上 $n$ 对 $b_i,c_i$ 鬼场后，
+$Q=\operatorname{Res}_z\sum_i E_i c_i$。取新的约束基和对偶鬼场基，得到
+\[
+ Q_D=\operatorname{Res}_z\Big(\sum_i E_i\Big)c_1,\qquad
+ Q_R=\operatorname{Res}_z\sum_{i=2}^n E_i(c_i-c_1),\qquad Q=Q_D+Q_R .
+\]
+反鬼场按约束基同向变换即可保持配对。所有 $e_i e_j$ 和 $c_i c_j$
+的 OPE 均正则，因此两个微分平方为零且反对易。在每个改进后的定权空间内，
+鬼次数上下有界，零权反鬼场只有有限多个。故这个双复形有收敛到总上同调的
+逐权谱序列。经坐标逆变换，总复形就是各块 DS 复形的张量积，
+其上同调集中于次数零并给出 $\bigotimes_i \mathrm{Vir}_{c(k_i)}$。
+
+只保留对角约束和其一对鬼场时，零权部分是
+$\mathbb C[e_1,\ldots,e_n]\otimes\bigwedge(b_D)$，
+$d b_D=\sum_i E_i$。故零次零权上同调保留 $n-1$ 个独立坐标。
+独立约化各块后，零权仅余真空。对角阶段总应力张量分解为对角 DS
+应力张量加上与对角电流对易的陪集应力张量
+$T_{\rm cos}=\sum_i T^{\rm Sug}_i-T^{\rm Sug}_{\rm diag}$ \cite{GKO}。
+从而
+\[
+ \sum_i c(k_i)-c(k)=
+ \sum_i\frac{3k_i}{k_i+2}-\frac{3k}{k+2}-2(n-1).
+\]
+最后一项逐一计数新增的鬼场对。前两项来自随能级改变的陪集。
+这个构造给出可实施的有限分块量子约化，同真实边界之间仍需一个保持源与
+横向导数的比较映射。
+
+链层面的分解还能推广到所有单李代数。正幂零约束代数的直和满足
+$\mathfrak n_+^n=D\ltimes R$，其中 $D$ 是对角子代数，
+$R=0\oplus\mathfrak n_+^{n-1}$ 是理想。对偶鬼场换基后，
+线性约束项及 $[D,D]$、$[D,R]$ 的三次鬼场项分别按其对角次数和
+相对次数分组。其中对角约束与这两类三次项具有双次数 $(1,0)$，
+相对约束与 $[R,R]$ 三次项具有 $(0,1)$。
+由于原总微分平方为零，按不同双次数比较即得两组微分分别平方为零且反对易。
+较高秩的 $[D,R]$ 项明确记录了对角规范变换对相对鬼场的作用。
+这里对高秩只使用代数复形上的等式。
+\subsection{圆周绕数排除有限系数代数，以及一项可构造的修复}
+来稿的秩一线性源在实圆周上给出一阶全纯极点，系数正比于
+$B(f,g)=\int_{S^1} f\,dg$。令 $u=e^{ir}$，则 $B(u^{-1},u)=2\pi i$。
+设一个非阿贝尔电流正则化取有限维复交换含幺代数 $A$，
+保持电流括号的乘法，中心项为 $(X,Y)B_A(f,g)$。
+Jacobi 要求 $B_A$ 交替且
+$B_A(fg,p)+B_A(gp,f)+B_A(pf,g)=0$。
+这等价于 $B_A(f,g)=\ell([f\,dg])$，
+其中 $\ell$ 作用于 $\Omega_A^1/dA$ \cite{Kassel}。
+交替性消去全微分，循环恒等式恰给出 Leibniz 关系。
+
+\textbf{命题。} 任意 $a\in A^\times$ 都满足 $B_A(a^{-1},a)=0$。
+事实上 $A$ 分解为局部 Artin 代数的直积。在每个因子内写
+$a=a_0(1+v)$，其中 $a_0\in\mathbb C^\times$，$v$ 幂零。
+有限多项式 $\log(1+v)$ 满足 $a^{-1}da=d\log(1+v)$。
+故任何准确表示 $u$ 与其乘法逆元的此类模型，其绕数中心配对都为零。
+这个结论使用了非阿贝尔提升的循环恒等式。单纯阿贝尔模型只要求交替性。
+
+圆周上取 $N$ 个节点，$\Delta f_i=f_{i+1}-f_i$，指标按周期延拓。
+线性插值给出
+\[
+ B_N(f,g)=\tfrac12\sum_i(f_i+f_{i+1})\Delta g_i,\qquad
+ B_N(u^{-1},u)=iN\sin(2\pi/N).
+\]
+$B_N$ 严格交替。若采用节点逐点乘法，它的循环恒等式误差精确等于
+\[
+ B_N(fg,p)+B_N(gp,f)+B_N(pf,g)
+ =\tfrac12\sum_i\Delta f_i\Delta g_i\Delta p_i .
+\]
+例如 $N=3$ 并取 $f=g=p=(0,1,3)$，误差为 $-9$。
+对 $C^1$ 输入，误差绝对值至多为
+$\pi(2\pi/N)^2\|f'\|_\infty\|g'\|_\infty\|p'\|_\infty$。
+
+令 $I$ 为节点线性插值，$0\leq s\leq1$ 为单边坐标。缺失的边内形状为
+$I(fg)-(If)(Ig)=s(1-s)\Delta f_i\Delta g_i$。
+同 $d(Ip)$ 积分，每条边贡献 $\Delta f_i\Delta g_i\Delta p_i/6$，
+三次循环恰好给出上式误差。因此保留真实的二次边乘积就能严格恢复此次
+Jacobi 检验。所有次数合在一起得到连续分段多项式代数，
+$B_P(F,G)=\sum_e\int_e F\,dG$ 在每次细分下相容，循环恒等式由
+$\int_{S^1}d(FGp)=0$ 给出。固定次数和网格阶段是有限维的，乘法使次数相加。
+节点上的逆 Fourier 对在线性插值后不再逐点互逆。若要在单个阶段已经保留
+$u$ 与 $u^{-1}$，可用在节点连续、在各边为 $u$ 的 Laurent 多项式的无限维代数。
+两种修复都只确立电流中心项及乘法的一致性。
+
+
+
+
+\section{六个问题的结论与可区分的物理预言}
+\begin{enumerate}[label=\arabic*.,leftmargin=2.2em,itemsep=4pt]
+\item \textbf{四维 CS 产生的量子代数（S+）。}
+经典秩一 DS 切片固定了 \eqref{eq:P}。式~\eqref{eq:family} 给出其一个代数上完全自洽的量子候选。裸线性稳定子商在非零 \(t\) 时丢失真空；要求保持经典真空单值约束则已在第一阶超出既定源空间。原始双端理论是否给出这组线性电流乘积，仍需检查相互作用的有序三流留数以及保持物理源的量子推前。其余李代数的非线性 \(W\) 生成场没有由此构造。
+\item \textbf{边界内在几何（S+）。}
+规定的秩一复光滑场域由两端 oper 和全纯区间输运描述。带基点的矩阵匹配横截，忘掉输运后其纤维由单值中心化群控制。把一端固定在真空，另一端的实无节点分支满足式~\eqref{eq:ground-compensation}。经典单值群胚与周期 Riccati 对应已有一般理论 \cite{AM,AGD2026,KT}；这里检验的是双端四维极化、允许规范群以及物理模式的显式补偿。
+\item \textbf{额外方向的量子 DS（S+）。}
+在有限分块的仿射电流模型上可以先约对角约束再约相对约束。若额外要求每个粗单元的应力张量在所有子单元上生成规范化平移，独立主 DS 的二等分与三等分无法同时相容。这个判据适用于任一复单李代数及所述非临界能级。它定位了有限构造中必须保留的相对自由度；向真实连续边界的比较仍然开放。
+\item \textbf{三维到二维的推前（S）。}
+第 3 节对任意三维开集证明了冻结自由模型的 Weiss 下降；圆周推前在链上保留所有实方向平滑模式。二维有限喷射 Wick 态的整体中心恰为稳定子各阶全纯喷射的对称代数。在保持真开集数据时，事先把这些中心置零会破坏下降。额外的全局关系及 \(3k-d_q\) 个线性对易缺口可分别测量。
+\item \textbf{中心项与局域障碍（S）。}
+同一横向三阶算子控制了中心配对、单值稳定子和区间对易缺口。恢复非中心电流括号后，真空叶的提升要求横向逆二阶核。它的非局域支撑和 \(N^3\) 的平方范数发散可由不同测试区分。这是特定代数中共同的几何来源。实际四维规范反常的上同调类或系数没有在本文计算。
+\item \textbf{所有守恒荷的谱几何（A+）。}
+非平凡三角势的冻结电流含无限秩交换子代数；恢复非中心项后裸谱梯度已不再两两对易。另有真正满足两端边界条件的一族经典解，普通 Hill 谱参数在两端的第一次导数即不匹配。这排除了以这对未修正端点符号作共同谱交织的方案。完整量子 monodromy、传递矩阵、Bethe 子代数及守恒荷完备性仍未得到。
+\end{enumerate}
+
+\paragraph{原材料与复核范围。}
+[A] 指“文章”包中 \textit{Locality Obstructions and Global Quantum Symmetries} 与 \textit{Quantum Corrections to Nonlocal Spectral Charges}，重点为前者 §2、§6--7，后者的带源约化与首次轮廓缺陷。[B] 指“材料2”原包中 \textit{Boundary Geometry and Spectral Obstructions} 的双端、局域性与谱比较章节，以及 \textit{UV Oper Heat Fields} 的微观代数与实区间子代数章节；其结论范围见随包的中文评估及结论清单。随本文附的程序重新验证有限算例、有理恒等式和截断收敛。一般定理依赖正文证明。尚无独立同行评审或完整优先权鉴定。
+
+\clearpage\begin{thebibliography}{99}\small
+\bibitem{APT} M. Ashwinkumar, K.-S. Png, M.-C. Tan, \emph{4d Chern-Simons Theory as a 3d Toda Theory, and a 3d-2d Correspondence}, JHEP 09 (2021) 057, §§2--3. \href{https://arxiv.org/abs/2008.06053}{arXiv:2008.06053}.
+\bibitem{Balog} J. Balog, L. Fehér, L. Palla, \emph{Coadjoint orbits of the Virasoro algebra and the global Liouville equation}. \href{https://arxiv.org/abs/hep-th/9703045}{hep-th/9703045}.
+\bibitem{AM} A. Alekseev, E. Meinrenken, \emph{On the coadjoint Virasoro action}. \href{https://arxiv.org/abs/2211.06216}{arXiv:2211.06216}.
+\bibitem{AGD2026} A. Khazaeipoul, \emph{The symplectic groupoid for Adler-Gelfand-Dikii Poisson structure}. \href{https://arxiv.org/abs/2601.08632}{arXiv:2601.08632}.
+\bibitem{KT} T. Kappeler, P. Topalov, \emph{Riccati map on \(L^2_0(\mathbb T)\) and its applications}, J. Math. Anal. Appl. 309 (2005) 544--566. \href{https://doi.org/10.1016/j.jmaa.2004.09.061}{期刊版}.
+\bibitem{DSK} A. De Sole, V. G. Kac, \emph{Freely generated vertex algebras and non-linear Lie conformal algebras}. \href{https://arxiv.org/abs/math-ph/0312042}{math-ph/0312042}.
+\bibitem{CG} K. Costello, O. Gwilliam, \emph{Factorization algebra}. \href{https://arxiv.org/abs/2310.06137}{arXiv:2310.06137}.
+\bibitem{GRW} O. Gwilliam, E. Rabinovich, B. R. Williams, \emph{Factorization algebras and abelian CS/WZW-type correspondences}. \href{https://arxiv.org/abs/2001.07888}{arXiv:2001.07888}.
+\bibitem{GD} I. M. Gel'fand, L. A. Dikii, \emph{Asymptotic behaviour of the resolvent of Sturm--Liouville equations and the algebra of the Korteweg--de Vries equations}, Russian Math. Surveys 30:5 (1975) 77--113. \href{https://doi.org/10.1070/RM1975v030n05ABEH001522}{期刊版}.
+\bibitem{KRW} V. G. Kac, S.-S. Roan, M. Wakimoto, \emph{Quantum reduction for affine superalgebras}, \href{https://arxiv.org/abs/math-ph/0302015}{math-ph/0302015}. V. G. Kac, M. Wakimoto, \emph{Quantum reduction and representation theory of superconformal algebras}, 定理 4.1, \href{https://arxiv.org/abs/math-ph/0304011}{math-ph/0304011}.
+\bibitem{GKO} P. Goddard, A. Kent, D. Olive, \emph{Virasoro algebras and coset space models}, Phys. Lett. B 152 (1985) 88--92. \href{https://doi.org/10.1016/0370-2693(85)91145-1}{期刊版}.
+\bibitem{Kassel} C. Kassel, \emph{Kähler differentials and coverings of complex simple Lie algebras extended over a commutative algebra}, J. Pure Appl. Algebra 34 (1984) 265--275. \href{https://irma.math.unistra.fr/~kassel/pub01CK.html}{作者文献目录}.
+\end{thebibliography}
+
+
+
+\end{document}

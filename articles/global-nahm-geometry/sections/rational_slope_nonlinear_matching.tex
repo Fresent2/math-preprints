@@ -1,0 +1,303 @@
+\section{Full nonlinear matching at every rational polarization}
+\label{sec:m4-rational-nonlinear-matching}
+
+The canonical square polarization is one instance of a more general
+rational problem.  The global oper coordinate then winds several
+times around the original circle, and its fundamental monodromy must
+be distinguished from the original circle holonomy.  Keeping this
+distinction gives a complete ordinary matching criterion.
+
+Fix
+\begin{equation}
+ a=\frac{r+ip}{q},\qquad
+ p,r\in\mathbb Z,\quad q\in\mathbb Z_{>0},\quad
+ (p,r)\ne(0,0),\quad \gcd(p,r,q)=1.
+ \label{eq:m4-rational-polarization}
+\end{equation}
+Here $q$ is the least common positive denominator, and $p$ or $r$
+may vanish or be negative.  On the square three-torus put
+\[
+ t_+=q\tau+px+ry,\qquad t_-=q\tau-px-ry,
+ \qquad d=\frac{i\bar a}{2}.
+\]
+These are circle-valued coordinates of period $2\pi$.
+The Fourier kernel calculation and the proper companion gauge show
+that every admitted polarized endpoint trace has the form
+\[
+ A_L=B_L(t_+)d\tau+d B_L(t_+)d\bar z,\qquad
+ A_R=B_R(t_-)d\tau-d B_R(t_-)d\bar z,
+\]
+with arbitrary smooth periodic traceless companion matrices $B_j$.
+Indeed the left scalar kernel has Fourier indices
+$(n,k,l)=m(q,p,r)$, and the right kernel has
+$(n,k,l)=m(q,-p,-r)$.  Minimality in
+\eqref{eq:m4-rational-polarization} is what makes the integer
+$m$ unrestricted.
+
+Define the fundamental matrices and their \emph{oper-circle}
+monodromies by
+\begin{equation}
+ U_j'(t)=-q^{-1}B_j(t)U_j(t),\qquad U_j(0)=1,
+ \qquad U_j(t+2\pi)=U_j(t)M_j.
+ \label{eq:m4-rational-oper-monodromy}
+\end{equation}
+Thus $M_j\in SL_n(\mathbb C)$.  The original $\tau$-circle
+holonomy is conjugate to $M_j^q$, and need not determine $M_j$.
+Set
+\begin{equation}
+ \Gamma_{p,r}=
+ \exp\left(\frac{2\pi}{r-ip}(\mathbb Z+i\mathbb Z)\right)
+        \subset\mathbb C^\times.
+ \label{eq:m4-rational-character-lattice}
+\end{equation}
+The denominator is nonzero under
+\eqref{eq:m4-rational-polarization}.
+
+\begin{theorem}[Rational-polarization nonlinear matching]
+\label{thm:m4-rational-nonlinear-matching}
+Let $n\geq2$ and use the fixed trivial bundle, proper gauge group,
+and smooth normal domain of the preceding geometric sections.
+Two arbitrary smooth polarized $SL_n$ companion opers at
+\eqref{eq:m4-rational-polarization} admit a global two-ended
+solution if and only if the following conditions hold.
+
+First, both fundamental monodromies $M_L,M_R$ are semisimple.
+Second, on their ordered eigenvalue lists allow the edge $i\to j$
+precisely when
+\begin{equation}
+  (\lambda_i^L)^q=(\lambda_j^R)^q,
+  \qquad \lambda_i^L\lambda_j^R\in\Gamma_{p,r}.
+ \label{eq:m4-rational-eigenvalue-matching}
+\end{equation}
+This graph must have a perfect matching, including multiplicities.
+For fixed admissible endpoint opers, all bridges form a torsor
+for a group isomorphic to $Z_{SL_n}(M_L)$, equivalently to
+$Z_{SL_n}(M_R)$.  Every bridge is null-homotopic and extends
+through the two Nahm ends.  These are distinct proper relative
+framing classes once the endpoint companion gauges are fixed.
+\end{theorem}
+
+\begin{proof}
+\emph{The three global period equations.}
+On the universal cover every bridge is uniquely of the form
+\begin{equation}
+ G(\tau,z)=U_L(t_+)C(z)U_R(t_-)^{-1},
+ \label{eq:m4-rational-bridge-form}
+\end{equation}
+where $C$ is an entire $SL_n$-valued function.  To see this,
+differentiate $U_L(t_+)^{-1}GU_R(t_-)$: the bridge equations
+make both its $\tau$ derivative and its $\bar z$ derivative
+zero, since $\partial_{\bar z}t_+=qd$ and
+$\partial_{\bar z}t_-=-qd$.  The three actual periods are
+equivalent to
+\begin{align}
+ M_L^q C(z)&=C(z)M_R^q,
+ \label{eq:m4-rational-tau-period}\\
+ C(z+2\pi)&=M_L^{-p}C(z)M_R^{-p},
+ \label{eq:m4-rational-x-period}\\
+ C(z+2\pi i)&=M_L^{-r}C(z)M_R^{-r}.
+ \label{eq:m4-rational-y-period}
+\end{align}
+In particular the first equation compares $q$th powers.
+Replacing it by $M_LC=CM_R$ would incorrectly discard
+valid solutions when $q>1$.
+
+\emph{Excluding all nontrivial unipotent parts.}
+Conjugate the right monodromy by $C(0)$ and replace $C(z)$
+by $C(z)C(0)^{-1}$.  Write the resulting monodromies as
+$A,B$.  Then $C(0)=1$ and $A^q=B^q$.  The multiplicative
+Jordan decompositions have a common unipotent part:
+\[
+ A=A_s U,\qquad B=B_s U.
+\]
+Indeed the unipotent parts have equal $q$th powers, and the
+$q$th-power map on unipotent matrices is injective by the
+finite logarithm.  Both $A_s$ and $B_s$ commute with $U$.
+Moreover $C(z)$ commutes with $A^q$, so it commutes with
+the unipotent part of $A^q$ and hence with $U$.
+
+Let $g=\gcd(|p|,|r|)>0$ and choose integers $u,v$ such that
+$up+vr=g$.  The two complex periods
+\[
+ \ell_0=\frac{2\pi(r-ip)}{g},\qquad
+ \ell_1=2\pi(u+iv)
+\]
+form a basis of the square elliptic lattice; the determinant
+of their integer coefficient matrix is one.  The period
+equations imply
+\[
+ C(z+\ell_0)=C(z),\qquad
+ C(z+\ell_1)=A^{-g}C(z)B^{-g}.
+\]
+Expand in the first period,
+$C(z)=\sum_{m\in\mathbb Z}C_m e^{2\pi imz/\ell_0}$.
+On the space of matrices commuting with $U$, the second
+translation acts as
+\[
+ T=L_{U^{-2g}}S,
+ \qquad S(X)=A_s^{-g}XB_s^{-g}.
+\]
+Here $S$ is semisimple, $L_{U^{-2g}}$ is unipotent, and
+they commute.  Each nonzero $C_m$ is an eigenvector of $T$.
+An eigenvector of a product of commuting semisimple and
+unipotent operators lies in the fixed space of the unipotent
+operator.  Thus $UC_m=C_m$ for every $m$.  One may also
+note that only finitely many $C_m$ occur: the eigenvalues
+$e^{2\pi im\ell_1/\ell_0}$ are all distinct, because
+\[
+ \operatorname{Im}(\ell_1/\ell_0)
+       =\frac{g^2}{p^2+r^2}>0,
+\]
+whereas $T$ has only finitely many eigenvalues.  Summing at
+$z=0$ gives $U C(0)=C(0)$, so $U=1$.  Therefore both
+original monodromies are semisimple.  This argument covers
+$p=0$ or $r=0$ without division by either one separately.
+
+\emph{The character lattice and perfect matching.}
+Diagonalize $M_L$ and $M_R$ separately.  An entry $f=C_{ij}$
+can be nonzero only if
+$(\lambda_i^L)^q=(\lambda_j^R)^q$.  With
+$\mu=\lambda_i^L\lambda_j^R$ its two spectral periods are
+\[
+ f(z+2\pi)=\mu^{-p}f(z),\qquad
+ f(z+2\pi i)=\mu^{-r}f(z).
+\]
+The preceding $\ell_0$ Fourier expansion shows that any
+nonzero such scalar entry is a constant times one exponential
+$e^{\kappa z}$: the $\ell_1$ multiplier allows at most one
+Fourier index.  Choose a logarithm $\zeta$ of $\mu$.
+Its two multipliers are equivalent to
+\[
+ 2\pi\kappa=-p\zeta+2\pi i k,\qquad
+ 2\pi i\kappa=-r\zeta+2\pi i l,
+ \qquad k,l\in\mathbb Z.
+\]
+Eliminating $\kappa$ gives
+\begin{equation}
+ \zeta=\frac{2\pi(k+il)}{r-ip},\qquad
+ \kappa=\frac{i(kr-pl)}{r-ip}.
+ \label{eq:m4-rational-scalar-character}
+\end{equation}
+This is exactly $\mu\in\Gamma_{p,r}$.  Changing the
+logarithm by $2\pi i m$ changes $(k,l)$ by $(pm,rm)$
+and leaves $\kappa$ unchanged.  Thus an allowed entry is
+a unique character times its arbitrary constant coefficient.
+These arguments prove necessity of
+\eqref{eq:m4-rational-eigenvalue-matching} and of a perfect
+matching in the determinant expansion.
+
+Conversely choose a perfect matching, put the corresponding
+nonzero entries equal to $c_i e^{\kappa_i z}$, and set the
+other entries to zero.  Tracelessness of the ODE gives
+$\det M_L=\det M_R=1$.  Therefore the determinant of this
+monomial matrix has both original periods.  Its exponent
+satisfies
+$e^{2\pi\sum\kappa_i}=e^{2\pi i\sum\kappa_i}=1$,
+which forces $\sum\kappa_i=0$.  Choose the nonzero constants
+so that the determinant is one.  This constructs an entire
+$C$ satisfying all three period equations and hence a
+periodic bridge.
+
+\emph{All bridge fibers and actual interval extension.}
+Choose traceless logarithms $K_j$ with
+$e^{2\pi K_j}=M_j$.  Since $M_j$ is semisimple, logarithm
+branches can be chosen independently on its eigenvectors.
+Their integer shifts first impose $\operatorname{Tr}K_j=0$
+and can then make all eigenvalues distinct: add a sufficiently
+large integer multiple of a trace-zero integer vector with
+pairwise distinct entries.  Only finitely many choices of
+that integer produce a collision.  Thus $K_j$ may be taken
+regular semisimple even when $M_j$ has repeated eigenvalues.
+
+The Floquet factors
+\[
+ F_j(t)=U_j(t)e^{-tK_j}
+\]
+are smooth periodic $SL_n$ loops.  Gauging by $F_j(t_\pm)$
+identifies the endpoint partial connection with the constant
+one having $B_j^{\mathrm{const}}=-qK_j$ and the same sign
+of polarization.  Consequently every bridge factors as
+\[
+ G=F_L(t_+)\,G_{\mathrm{const}}\,F_R(t_-)^{-1}.
+\]
+The middle factor is a constant-oper bridge in the sense of
+Proposition~\ref{prop:m4-constant-bridge-torsor}.  That
+proposition proves it is null-homotopic.  Each outer factor
+is the pullback of an $SL_n(\mathbb C)$ loop, and every
+such loop is null-homotopic.  Hence every $G$ is
+null-homotopic.  The smooth interval interpolation, stationary
+in the collars, gives the required partial-flat connection;
+reattaching the singular principal frames restores the fixed
+Nahm residues.  The Floquet transformations here are a tool
+for classifying bridges; they are not declared proper gauge
+equivalences of endpoint opers.
+
+For completeness, the resonance subgroup of the original
+polarization is $\Lambda_a=q\mathbb Z$, by
+$\gcd(p,r,q)=1$.  In the constant Floquet frame two
+eigenvalues $\beta_i=-q(K_L)_i$ belong to the same joint
+class precisely when $(K_L)_i-(K_L)_j\in i\mathbb Z$,
+equivalently when the eigenvalues of $M_L$ agree.  Thus
+the automorphism group in
+Proposition~\ref{prop:m4-constant-bridge-torsor} is
+$Z_{SL_n}(M_L)$, and its action is the full fixed-endpoint
+bridge torsor.  The right endpoint gives the isomorphic
+group $Z_{SL_n}(M_R)$.  Proper companion uniqueness then
+proves the last assertion of the theorem.
+\end{proof}
+
+There is also a direct eigenvalue explanation of the equal
+centralizer types.  If $\rho\in\Gamma_{p,r}$ and
+$\rho^q=1$, its scalar exponential character has both
+period multipliers of modulus one.  Those two conditions
+force its exponent to be zero, hence $\rho^p=\rho^r=1$.
+Together with $\gcd(p,r,q)=1$ this gives $\rho=1$.
+Consequently one left eigenvalue cannot have two distinct
+right eigenvalues as allowed partners: their ratio would
+belong to $\Gamma_{p,r}$ and have $q$th power one.
+The same holds with left and right exchanged.  Thus the
+perfect matching pairs equal-multiplicity eigenvalue blocks,
+even though the eigenvalues of the two fundamental
+monodromies need not themselves agree.
+
+At $q=1,p=0,r=1$, the edge condition is
+$\lambda_i^L=\lambda_j^R$ and
+$(\lambda_i^L)^2\in e^{2\pi\mathbb Z}$.
+Thus it reduces to the earlier canonical classification
+$\lambda=\pm e^{\pi k}$.  For $q>1$ the fundamental
+monodromies can differ.  An explicit rank-one example is
+\begin{equation}
+ a=\tfrac12,\quad q=2,\ p=0,\ r=1,\qquad
+ \beta_L=-1-\tfrac i2,\quad
+ \beta_R=-1+\tfrac i2,
+ \qquad u_L=\tfrac34+i,\quad u_R=\tfrac34-i.
+ \label{eq:m4-rational-distinct-monodromy-example}
+\end{equation}
+In the ordered eigenbases take
+$B_j=\operatorname{diag}(\beta_j,-\beta_j)$.
+The fundamental eigenvalue lists are
+\[
+ M_L:\ (i e^\pi,-i e^{-\pi}),\qquad
+ M_R:\ (-i e^\pi,i e^{-\pi}).
+\]
+Their traces are $2i\sinh\pi$ and $-2i\sinh\pi$, so
+they are not conjugate.  Their squares agree in these
+eigenbases.  Nevertheless
+\[
+ C(z)=\operatorname{diag}(e^{iz},e^{-iz}),\qquad
+ G=\operatorname{diag}(e^{i(\tau+x)},e^{-i(\tau+x)})
+\]
+satisfy all the required equations; constant diagonalizers
+return to the two companion opers $B(u_L),B(u_R)$.
+This example explains why retaining only a fundamental
+monodromy-conjugacy condition would be wrong away from
+the canonical denominator-one polarization.
+
+All conclusions in this section concern ordinary complex solutions
+in the stated global-frame normal domain.  They do not choose a
+five-dimensional real integration cycle, identify a quantum boundary
+algebra, or prove a global resonant shifted-cotangent theorem.
+The standard monodromy/Floquet and principal-gauge tools
+are used to solve the simultaneous global periods explicitly.
+Semisimplicity is a condition on $M_j$; the instantaneous companion
+matrix $B_j(t)$ need not be semisimple at every $t$.

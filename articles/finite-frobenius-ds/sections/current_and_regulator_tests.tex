@@ -1,0 +1,846 @@
+% Mission IV algebra route.  Standalone section body, not a complete document.
+% Written from primary-source checks and the explicit calculations below.
+
+\section{The two scalar central directions of a circle current algebra}
+\label{sec:m4-current-centers}
+
+Let $\mathfrak g$ be a finite-dimensional complex simple Lie algebra,
+and fix an invariant form $\kappa$.  The normalization of its dual
+Coxeter number is
+\begin{equation}
+ \sum_a [[x,x_a],x^a]=2h^\vee x,
+ \qquad \kappa(x_a,x^b)=\delta_a{}^b.
+ \label{eq:m4-casimir-convention}
+\end{equation}
+The auxiliary circle has length $2\pi$.  Put
+$A=\mathbb C[t,t^{-1}]$, $D(t^n)=nt^n$, and
+$\tau(t^n)=\delta_{n,0}$; thus $D=(1/i)\partial_r$ if $t=e^{ir}$.
+The same local formulas make sense for smooth circle functions, with
+$\tau=(2\pi)^{-1}\int dr$.  Write $T=\partial_z$ for vertex translation.
+It is essential that $D$ and $T$ are different derivations.
+
+The following result concerns an algebraic comparison model.  It does
+not identify a fully renormalized Nahm-boundary path integral with that
+model.  Its hypotheses specify exactly what a scalar-current ansatz can
+accommodate.
+
+\begin{theorem}[Scalar local central terms]
+\label{thm:m4-two-centers}
+Suppose a holomorphic Lie conformal algebra has even primitive currents
+$J_x(f)$, linear in $x\in\mathfrak g$ and $f\in A$, with fixed field part
+\begin{equation}
+ [J_x(f){}_{\lambda}J_y(g)]
+ =\hbar J_{[x,y]}(fg)
+   +\hbar\kappa(x,y)\tau\bigl(fP(\lambda,D)g\bigr)\mathbf1.
+ \label{eq:m4-P-ansatz}
+\end{equation}
+Assume that the scalar term is invariant under circle translations and
+the constant $G$ action, is local with finitely many circle derivatives,
+and has finitely many holomorphic poles.  Equivalently,
+$P\in\mathbb C[\lambda,D]$ (coefficientwise in $\hbar$, if desired).
+Then skew-symmetry and Jacobi hold if and only if
+\begin{equation}
+ P(\lambda,D)=k_z\lambda-k_rD.
+ \label{eq:m4-two-central-polynomial}
+\end{equation}
+In Fourier notation this is
+\begin{equation}
+ [J_x(n){}_{\lambda}J_y(m)]
+ =\hbar J_{[x,y]}(n+m)
+ +\hbar\kappa(x,y)(k_r n+k_z\lambda)
+       \delta_{n+m,0}\mathbf1.
+ \label{eq:m4-current-LCA}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Integration by parts writes any translation-invariant scalar local
+bilinear differential functional as $\tau(fP(\lambda,D)g)$.
+Simplicity and $G$ invariance leave only the tensor $\kappa$.
+For $f=t^n,g=t^m,h=t^{-n-m}$, take $x,y,z$ with
+$\kappa([x,y],z)\ne0$.  The scalar part of Jacobi becomes
+\begin{equation}
+ P(\lambda+\mu,-n-m)=P(\lambda,-n)+P(\mu,-m).
+ \label{eq:m4-additive-polynomial}
+\end{equation}
+This identity for all integers $n,m$ is a polynomial identity in both
+integer variables.  Setting $m=\mu=0$ gives $P(0,0)=0$; setting
+$m=0$ and then $\lambda=0$ splits $P(\lambda,x)$ into a polynomial
+in $\lambda$ and a polynomial in $x$.  Each polynomial is additive,
+and hence linear in characteristic zero.  Conversely the two terms
+in \eqref{eq:m4-two-central-polynomial} obey Jacobi.  Their
+skew-symmetries follow respectively from $T\mathbf1=0$ and
+$\tau(fDg)=-\tau((Df)g)$.
+\end{proof}
+
+The theorem permits a finite $\hbar$-dependent shift of either level.
+It excludes higher-derivative scalar primitive corrections only while
+the field part, central target, covariance, and locality hypotheses
+remain fixed.  Additional central fields or field-valued corrections
+are outside its scope.  In particular it is not a classification of all
+quantizations of the original four-dimensional boundary theory.
+
+\begin{proposition}[A PBW comparison quantization]
+\label{prop:m4-PBW-comparison}
+For arbitrary $k_r,k_z\in\mathbb C[[\hbar]]$, the Lie conformal algebra
+\eqref{eq:m4-current-LCA} has a nonzero universal $\hbar$-adic vertex
+envelope with scalar vacuum center and PBW module
+\begin{equation}
+ \operatorname{Sym}\!\left(\bigoplus_{j\ge0}
+           T^j(\mathfrak g\otimes A)\right)[[\hbar]].
+ \label{eq:m4-PBW-space}
+\end{equation}
+Every finite normally ordered product of finitely smeared currents is
+defined in this algebra.  This statement imposes no Hilbert norm and
+does not adjoin circle-diagonal infinite sums.
+\end{proposition}
+
+\begin{proof}
+First retain the two central generators in the current Lie conformal
+algebra, with $T$ acting trivially on them.  The standard universal
+enveloping vertex construction applies to its Jacobi identity.  Its
+ordered creation modes have the ordinary PBW basis.  Setting the two
+central creation states equal to $k_r\mathbf1$ and $k_z\mathbf1$ and
+their positive derivatives to zero gives the displayed ordered basis;
+in particular the quotient does not kill the vacuum.  Equivalently one
+may construct the induced vacuum module of the mode Lie algebra.
+The central commutator of modes is
+\begin{equation}
+ [J_x(n)_{(p)},J_y(m)_{(q)}]_{
+m cent}
+ =\hbar\kappa(x,y)\delta_{n+m,0}
+ \bigl(k_r n\delta_{p+q,-1}+k_zp\delta_{p+q,0}\bigr).
+ \label{eq:m4-mode-centers}
+\end{equation}
+The nonnegative modes form the vacuum annihilator, and PBW applies.
+\end{proof}
+
+These universal constructions and the connection with
+$\Omega^1_A/dA$ are established prior theory; see
+Szczesny--Walters--Williams, especially \S2 and \S5
+\cite{SWWToroidal}, and the conformal cohomology framework of
+Bakalov--Kac--Voronov \cite{BakalovKacVoronov1999}.
+The useful comparison here is that the $r$-cocycle is a \emph{simple}
+holomorphic pole with the shifted mode condition $p+q=-1$, whereas the
+$z$-affine cocycle is a double pole with $p+q=0$.
+They cannot be interchanged by relabeling a spectral parameter.
+
+\subsection{What scalar specialization forgets: toroidal central fields}
+
+For comparison, keep central fields $K_r(n)$ and $K_z(n)$ with
+\begin{equation}
+ TK_z(n)=nK_r(n),\qquad
+ [K_\bullet(n){}_\lambda -]=0.
+ \label{eq:m4-toroidal-relation}
+\end{equation}
+Then the brackets
+\begin{equation}
+ [J_x(n){}_\lambda J_y(m)]
+ =\hbar J_{[x,y]}(n+m)
+  +\hbar\kappa(x,y)
+       \bigl(nK_r(n+m)+\lambda K_z(n+m)\bigr)
+ \label{eq:m4-toroidal-LCA}
+\end{equation}
+define a Lie conformal algebra.  In the skew-symmetry check, the
+opposite ordering gives
+$-mK_r(n+m)+(\lambda+T)K_z(n+m)$, which equals the displayed
+central part by \eqref{eq:m4-toroidal-relation}.  Jacobi uses
+$n+m=n+m$ and $\lambda+\mu=\lambda+\mu$ in its two central
+directions.  This is the usual toroidal central-field mechanism,
+written in a convention with the differential on the first argument.
+
+More concretely, let
+$R=\mathbb C[t,t^{-1},z,z^{-1}]$ and write
+\begin{equation}
+ k_r(n,\ell)=\overline{t^nz^\ell\,dt/t},\qquad
+ k_z(n,\ell)=\overline{t^nz^\ell\,dz/z}
+ \quad\hbox{in }\Omega_R^1/dR.
+\end{equation}
+The exact-form relation is
+$nk_r(n,\ell)+\ell k_z(n,\ell)=0$.
+Identify the field modes by
+$K_r(n)_{(p)}=k_r(n,p)$ and
+$K_z(n)_{(p)}=k_z(n,p+1)$.  Vertex translation of the latter is
+$-p k_z(n,p)=n k_r(n,p)$, precisely
+\eqref{eq:m4-toroidal-relation}.  The current-mode central bracket is
+\begin{equation}
+ \hbar\kappa(x,y)
+ \bigl(nk_r(n+m,p+q)+pk_z(n+m,p+q)\bigr),
+ \label{eq:m4-toroidal-mode}
+\end{equation}
+which is the K\"ahler-differential cocycle
+$\overline{(t^mz^q)d(t^nz^p)}$.  Changing its overall sign gives the
+equivalent common convention with the differential on the second
+argument.  This construction is established toroidal theory
+\cite[\S\S2.2, 2.4.2, 5.2]{SWWToroidal}.
+
+The scalar algebra \eqref{eq:m4-current-LCA} is obtained by the
+consistent specialization
+\begin{equation}
+ K_r(n)=k_r\delta_{n,0}\mathbf1,\qquad
+ K_z(n)=k_z\delta_{n,0}\mathbf1.
+ \label{eq:m4-central-specialization}
+\end{equation}
+Thus a failure of the scalar ansatz need not be a failure of every
+toroidal comparison: retaining nonconstant central fields is a
+different algebraic problem.  Neither this observation nor the
+existence of the toroidal vacuum module identifies which central
+specialization the original boundary path integral realizes.
+
+\subsection{What the four-dimensional classical boundary fixes}
+
+The circle cocycle can be seen before introducing a Toda field.
+Work locally with $\omega=dz$ and analytically continued canonical
+time $u=\bar z$.  At a finite boundary cutoff, take
+$\Sigma=I_\sigma\times S^1_r\times\Gamma_z$ and choose orientation
+so that the Chern--Simons presymplectic form is
+\begin{equation}
+ \Omega_\Sigma
+ =2b\int_{\Sigma}dz\,d\sigma\,dr\,
+       \kappa(\delta A_\sigma\wedge_{\mathrm{field}}\delta A_r).
+ \label{eq:m4-CS-symplectic}
+\end{equation}
+For a field-independent gauge parameter $\varepsilon$,
+$\delta_\varepsilon A=d'_A\varepsilon$, integration by parts gives
+\begin{equation}
+ \iota_{\delta_\varepsilon}\Omega_\Sigma
+ =2b\int_{\partial I\times S^1\times\Gamma}
+       dz\,dr\,\kappa(\varepsilon,\delta A_r)
+  -2b\int_\Sigma dz\,d\sigma\,dr\,
+       \kappa(\varepsilon,\delta F_{\sigma r}).
+ \label{eq:m4-moment-map-variation}
+\end{equation}
+Here the two interval ends have opposite induced orientations.
+On $F_{\sigma r}=0$, the nonvanishing boundary parameters therefore
+have charge
+$Q_\varepsilon=2b\int_{\partial I}dz\,dr\,
+\kappa(\varepsilon,A_r)$.
+With the Hamiltonian bracket convention
+$\{Q_\varepsilon,Q_\eta\}=\delta_\varepsilon Q_\eta$, one obtains
+\begin{equation}
+ \{Q_\varepsilon,Q_\eta\}
+ =Q_{[\varepsilon,\eta]}
+    +2b\int_{\partial I\times S^1\times\Gamma}
+       dz\,dr\,\kappa(\partial_r\varepsilon,\eta).
+ \label{eq:m4-boundary-charge-cocycle}
+\end{equation}
+This calculation fixes the Lie term and circle-derivative cocycle
+without using a reduced Toda action.  It also explains the opposite
+signs at the two ends.  Boundary parameters that vanish have zero
+charges; the extension to the actual singular Nahm proper-gauge
+domain requires the specified asymptotics and the resulting
+restriction/reduction of this parent phase space.
+There is no $\partial_z$ central term in this classical canonical
+calculation.
+
+For the disk boundary condition $A_{\bar z}|=0$, integrating the flat
+$(\sigma,r)$ connection gives the three-dimensional chiral WZW action.
+Ashwinkumar computes its symplectic form and current bracket in
+\cite[eqs.~(2.9), (2.18), (2.21)--(2.27)]{AshwinkumarHolography}.
+His Noether current is $J_r=-\partial_rgg^{-1}/(\pi\hbar_{\rm CWY})$,
+and his Fourier convention is
+$J_r=(2\pi)^{-1}\sum_n J^n e^{inr}$.
+At leading canonical order the mode commutator has Lie term
+$iJ_{[x,y]}^{n+m}\delta(z-w)$ and central term
+$2n\kappa(x,y)\delta_{n+m,0}\delta(z-w)/\hbar_{\rm CWY}$.
+For action coefficient $b=1/(2\pi\hbar_{\rm CWY})$ this is
+$4\pi b\,n\kappa(x,y)$ in that Fourier convention.
+The sign changes with boundary orientation and with the definition of
+the current/Poisson bracket.  The quantum Planck parameter is distinct
+from $\hbar_{\rm CWY}$, as the paper itself emphasizes.
+
+APT's canonical construction instead uses the chiral coordinate
+$x^-$ as time and $\xi=x^+$ as the spatial derivative in its
+current bracket \cite[eqs.~(3.44)--(3.48)]{APT}.
+Identifying that locally sheared direction with a global physical
+circle needs a separate geometric comparison; a local change of
+canonical coordinates does not settle global periodicity or the
+two Nahm polarizations.
+
+This is the classical origin of the $r$-central direction.  Replacing
+the equal-time delta function by a Cauchy singularity is an additional
+holomorphic quantization/comparison step; it is not proved by canonical
+equal-time brackets alone.  The cited paper leaves derivative quantum
+corrections as an ellipsis.  APT likewise derives its classical reduced
+bracket before proposing a quantum extension
+\cite[eqs.~(3.54)--(3.55)]{APT}.
+Accordingly, \eqref{eq:m4-current-LCA} is a precise candidate algebra and
+a set of necessary comparison tests, not an assertion that the
+uncomputed physical boundary corrections vanish.
+
+\section{A nonabelian Ward coefficient detects the circle diagonal}
+\label{sec:m4-casimir-ward}
+
+Let $w_m$ have finite support and put
+\begin{equation}
+ Q_w=\frac12\sum_m w_m\sum_a
+              :J_{x_a}(m)J_{x^a}(-m):,
+ \qquad L_w=\sum_mw_m.
+ \label{eq:m4-Qw}
+\end{equation}
+This is an actual state of the PBW envelope.
+
+\begin{theorem}[Exact finite-smear quantum Ward identity]
+\label{thm:m4-casimir-ward}
+In \eqref{eq:m4-current-LCA},
+\begin{equation}
+ [J_x(0){}_{\lambda}Q_w]
+ =\bigl(\hbar k_z w_0+\hbar^2h^\vee L_w\bigr)
+                \lambda J_x(0).
+ \label{eq:m4-casimir-ward}
+\end{equation}
+There are no omitted higher $\hbar$ terms in this comparison algebra.
+In particular, for $w_m=\mathbf1_{|m|\le N}$ the adjoint correction is
+$\hbar^2h^\vee(2N+1)$.
+\end{theorem}
+
+\begin{proof}
+Use the noncommutative Wick identity
+\begin{equation}
+ [a{}_{\lambda}:bc:]
+ =:[a{}_{\lambda}b]c:+:b[a{}_{\lambda}c]:
+       +\int_0^\lambda [[a{}_{\lambda}b]{}_{\mu}c]\,d\mu.
+ \label{eq:m4-Wick-identity}
+\end{equation}
+In the first two terms, the field-dependent contributions cancel by
+invariance of the Casimir tensor, separately for each $m$.
+The $r$-cocycle vanishes because the first input has circle mode zero.
+The $z$-central contributions occur only at $m=0$ and give
+$\hbar k_z w_0\lambda J_x(0)$.
+The field part of the integral is
+$\hbar^2\lambda\sum_aJ_{[[x,x_a],x^a]}(0)/2$, for each $m$.
+Equation~\eqref{eq:m4-casimir-convention} gives the required result.
+The remaining central terms in the integral are proportional to
+$\sum_a\kappa([x,x_a],x^a)=\operatorname{Tr}(\operatorname{ad}x)=0$.
+\end{proof}
+
+This is a nonabelian normal-ordering calculation.  It is not obtained
+from the Gaussian double contraction of a Cartan current.  Its finite
+dimensional $w=\delta_0$ special case is the usual Sugawara correction;
+the circle-diagonal family exposes the multiplicity $L_w$ that must be
+controlled in a genuine boundary comparison.
+
+\begin{proposition}[An order-$\hbar$ source improvement cannot remove
+the fixed-level Ward class]
+\label{prop:m4-casimir-counterterm}
+Assume $k_z=0$.  If $L_w\ne0$, no correction
+$\widehat Q_w=Q_w+\hbar C+O(\hbar^2)$ with $C$ a PBW differential
+polynomial can make
+$[J_x(0){}_{\lambda}\widehat Q_w]=O(\hbar^3)$ for every
+$x\in\mathfrak g$.  The conclusion also holds in a completion for which
+the projection to PBW degree one and each circle/jet block remains
+defined and continuous.
+\end{proposition}
+
+\begin{proof}
+At classical order the action of $J_x(0)$ has no scalar part and
+preserves polynomial degree.  Thus only the degree-one part of $C$ can
+cancel the degree-one coefficient in \eqref{eq:m4-casimir-ward}.
+Write that part as $\sum_{j,n} T^jJ_{v_{j,n}}(n)$.  Sesquilinearity
+gives $(T+\lambda)^jJ_{[x,v_{j,n}]}(n)$.  Projecting to circle mode zero,
+jet degree zero and the coefficient of $\lambda$ requires
+$[x,v_{1,0}]=-h^\vee L_w x$ for every $x$.  The left side is an inner
+derivation with trace zero; the right side is a nonzero scalar multiple
+of the identity.  This is impossible.  Scalars and higher PBW degrees
+cannot affect this projection.
+\end{proof}
+
+The conclusion concerns a lift invariant under the full holomorphic
+\emph{zero-circle-mode} current action.  It does not say that a DS
+class, invariant under a nilpotent subalgebra, cannot exist.  If one
+allows $k_z=\hbar k_z^{(1)}+O(\hbar^2)$, the same projection instead
+requires
+\begin{equation}
+ k_z^{(1)}w_0+h^\vee L_w=0.
+ \label{eq:m4-critical-family}
+\end{equation}
+For $w_0=1$ and $w_m\to1$ on successively larger symmetric mode
+windows, no fixed finite $k_z^{(1)}$ satisfies this relation uniformly.
+A regulator-dependent level renormalization, extra fields, changed
+source, or a different completion/comparison may change the problem.
+
+\section{A necessary quantum DS derivation test at rank one}
+\label{sec:m4-rankone-derivation}
+
+The reduced rank-one presentation in ordinary quantum DS has even
+fields $H,F$ and an odd field $\psi$.  Its three-dimensional analogue
+suggests the following \emph{comparison} Lie conformal algebra:
+\begin{align}
+ [H_n{}_{\lambda}H_m]&=2\hbar(k_rn+k_z\lambda)
+                                  \delta_{n+m,0},\\
+ [H_n{}_{\lambda}F_m]&=-2\hbar F_{n+m},\\
+ [H_n{}_{\lambda}\psi_m]&=-2\hbar\psi_{n+m},
+ \label{eq:m4-small-LCA}
+\end{align}
+with all remaining generator brackets zero, or obtained by
+skew-symmetry.  It is a well-defined Lie conformal superalgebra.
+At the classical level the candidate DS differential has
+$QH=-2\psi$, $Q\psi=0$, and
+$QF=\psi H-k_rD\psi+k_zT\psi$.
+The pointwise product $\psi H$ is the circle diagonal which needs a
+quantum definition.
+
+\begin{theorem}[The full diagonal is forced by covariance and nilpotency]
+\label{thm:m4-diagonal-necessary}
+Suppose an odd, circle-degree-preserving vertex derivation $Q$ satisfies
+$QH_s=-2\psi_s$ and $Q\psi_s=0$.  Suppose the degree-two, zero-$T$-jet
+component of $QF_s$ is
+\begin{equation}
+ A_s=\sum_{m\in\mathbb Z}W_s(m):\psi_m H_{s-m}:.
+ \label{eq:m4-general-diagonal}
+\end{equation}
+Assume this component and its coefficient projections are defined,
+and that the corresponding projection of $Q^2F_s$ receives no
+contribution from other components.  This last assumption holds for
+the quadratic ansatz $QF_s=A_s+a_s\psi_s+b_sT\psi_s$, and at the
+classical associated-graded level for differential-polynomial
+corrections of other PBW degrees.
+
+The derivation identity for $[H_n{}_\lambda F_s]$ and the condition
+$Q^2=0$ force $W_s(m)$ to be one constant, independent of both
+$s$ and $m$.  In particular, if every $A_s$ is finitely supported,
+then this quadratic component is zero.  A nonzero DS quadratic term
+therefore cannot belong to the finite-polynomial, finitely smeared
+current vertex algebra.
+\end{theorem}
+
+\begin{proof}
+Project the $H_n,F_s$ derivation identity to PBW degree two and
+zero $T$-jet.  Neither the scalar contractions nor the Wick integral
+contributes to that projection.  Since $[QH_n{}_\lambda F_s]=0$,
+one obtains
+\begin{equation}
+ W_{s+n}(p)=W_s(p-n).
+ \label{eq:m4-weight-covariance}
+\end{equation}
+Hence $W_s(m)=\phi(s-m)$ for a single function $\phi$.
+The odd Leibniz rule gives
+\begin{equation}
+ Q A_s=2\sum_mW_s(m):\psi_m\psi_{s-m}:.
+ \label{eq:m4-Qsq-projection}
+\end{equation}
+The $\psi$ fields have zero mutual bracket, so their normally ordered
+products are exterior generators:
+$:\psi_m\psi_l:=-:\psi_l\psi_m:$.
+For $m\ne s-m$, independence of the exterior PBW monomials forces
+$W_s(m)=W_s(s-m)$.  The same equality is tautological at
+$2m=s$.  Thus $\phi(s-m)=\phi(m)$ for every $s,m$.
+Taking $s=m+l$ shows $\phi(l)=\phi(m)$ for arbitrary integers
+$l,m$, so $\phi$ is constant.  A nonzero constant is not finitely
+supported.
+\end{proof}
+
+This is an admission obstruction, already visible at classical
+associated-graded order.  It does not establish a quantum anomaly of
+the original gauge theory: a suitable space of distributional
+circle-diagonal composites might admit the required term.
+It does show why independently checking the formal generator equation
+$Q^2=0$ is insufficient when the proposed $Q$ is not a derivation of
+the admitted vertex algebra.
+
+For a symmetric Fourier projection let
+\begin{equation}
+ I_N(s)=\{m\in\mathbb Z:|m|\le N, |s-m|\le N\},\qquad
+ A_{N,s}=\sum_{m\in I_N(s)}:\psi_mH_{s-m}:,
+ \label{eq:m4-ANS}
+\end{equation}
+so $L_N(s):=|I_N(s)|=2N+1-|s|$ for $|s|\le2N$.
+We test an assignment on generators
+\begin{equation}
+ Q_NH_s=-2\psi_s,\qquad Q_N\psi_s=0,\qquad
+ Q_NF_s=A_{N,s}-k_r s\psi_s+b_{N,s}T\psi_s.
+ \label{eq:m4-QN-assignment}
+\end{equation}
+It is deliberately called an assignment: preservation of all vertex
+relations has not been assumed.
+
+\begin{theorem}[Forced circle multiplicity in the derivation Ward test]
+\label{thm:m4-DS-Ward}
+For $|s|\le N$, compatibility of
+\eqref{eq:m4-QN-assignment} with the single bracket
+$[H_0{}_{\lambda}F_s]=-2\hbar F_s$ forces
+\begin{equation}
+ b_{N,s}=k_z-2\hbar L_N(s).
+ \label{eq:m4-forced-b}
+\end{equation}
+This is an exact necessary condition in the comparison algebra, not a
+proof that $Q_N$ is a derivation of every bracket.
+\end{theorem}
+
+\begin{proof}
+For each summand, \eqref{eq:m4-Wick-identity} gives
+\begin{align}
+ [H_0{}_{\lambda}:\psi_mH_{s-m}:]
+ ={}&-2\hbar:\psi_mH_{s-m}:
+      +2\hbar k_z\lambda\delta_{s-m,0}\psi_m
+      -4\hbar^2\lambda\psi_s.
+ \label{eq:m4-one-ghost-Wick}
+\end{align}
+The last term is the integral of
+$[-2\hbar\psi_m{}_{\mu}H_{s-m}]=-4\hbar^2\psi_s$.
+Summing over $I_N(s)$, using $s\in I_N(s)$, and applying
+sesquilinearity to $b_{N,s}T\psi_s$ leaves the derivation defect
+\begin{equation}
+ [H_0{}_{\lambda}Q_NF_s]-Q_N[H_0{}_{\lambda}F_s]
+ =2\hbar\bigl(k_z-b_{N,s}-2\hbar L_N(s)\bigr)
+                     \lambda\psi_s.
+ \label{eq:m4-DS-Ward-defect}
+\end{equation}
+Since $[Q_NH_0{}_{\lambda}F_s]=0$, the displayed coefficient must
+vanish.
+\end{proof}
+
+The $N=0$, $s=0$ test gives $b=k_z-2\hbar$, precisely the ordinary
+rank-one reduced-presentation correction.  Garner--Williams--Balduf
+derive it from a genuine three-dimensional bulk quantization and also
+from vertex-derivation compatibility
+\cite[eqs.~(4.32)--(4.34)]{GWB2026}.  Our calculation displays the
+additional circle trace; it does not import their bulk determinant
+into a four-dimensional Nahm problem.
+
+There is an explicit obstruction to upgrading this necessary
+coefficient to a cutoff differential.  For $N\ge1$, insert
+\eqref{eq:m4-forced-b} into the derivation identity for
+$[H_1{}_\lambda F_0]$.  Its full defect is
+\begin{equation}
+ [H_1{}_\lambda Q_NF_0]-Q_N[H_1{}_\lambda F_0]
+     -[Q_NH_1{}_\lambda F_0]
+ =-2\hbar:\psi_{N+1}H_{-N}:
+       +4\hbar^2T\psi_1.
+ \label{eq:m4-DS-edge-witness}
+\end{equation}
+Indeed the first Wick term shifts the ghost indices of $A_{N,0}$
+from $[-N,N]$ to $[1-N,N+1]$, whereas $A_{N,1}$ has indices
+$[1-N,N]$.  The one unmatched term gives the displayed quadratic
+edge.  The $T\psi_1$ coefficient is
+$2\hbar(b_{N,1}-b_{N,0})=4\hbar^2$.
+The remaining scalar-$\psi_1$ and $\lambda\psi_1$ terms cancel.
+In particular, changing only a scalar derivative coefficient cannot
+remove the degree-two edge.  Formal nilpotency on the generators
+would not repair this failure to preserve a defining bracket.
+
+At the same finite-mode algebraic level,
+\begin{equation}
+ :H_m\psi_{s-m}:-:\psi_{s-m}H_m:
+ =-2\hbar T\psi_s.
+ \label{eq:m4-ghost-quasicomm}
+\end{equation}
+Consequently a putative derivation with
+\eqref{eq:m4-forced-b} would make the expression
+\begin{equation}
+ U_{N,s}=F_s+\frac14\sum_{m\in I_N(s)}:H_mH_{s-m}:
+       -\frac{k_r}{2}sH_s
+       +\frac{k_z-\hbar L_N(s)}2 TH_s
+ \label{eq:m4-oper-improvement}
+\end{equation}
+closed at the generator/Wick-Leibniz level.  This is a
+\emph{necessary representative formula}.  Other current brackets have
+Fourier-edge defects, so it must not be advertised as a constructed
+finite-mode quantum BRST cohomology class.
+
+\subsection{Sharp and heat cutoffs have different finite Ward parts}
+
+The count in \eqref{eq:m4-forced-b} has the finite difference
+\begin{equation}
+ L_N(s)-L_N(0)=-|s|.
+ \label{eq:m4-sharp-finite}
+\end{equation}
+Thus subtracting its common divergent constant leaves a Fourier
+multiplier $|D|$.  It cannot be represented by a circle differential
+operator of any fixed finite order, since no polynomial in $s$ equals
+$|s|$ on all integers.
+
+For a heat-smoothed diagonal, the corresponding Wick-integral count is
+\begin{equation}
+ L_\epsilon(s)=\sum_{m\in\mathbb Z}
+      e^{-\epsilon m^2-\epsilon(s-m)^2}
+ =e^{-\epsilon s^2/2}\sqrt{\frac\pi{2\epsilon}}
+       \sum_{j\in\mathbb Z}e^{-\pi^2j^2/(2\epsilon)}e^{i\pi js}.
+ \label{eq:m4-heat-count}
+\end{equation}
+For each fixed integer $s$,
+\begin{equation}
+ L_\epsilon(s)-L_\epsilon(0)
+ =-\frac{s^2}{2}\sqrt{\frac\pi2}\sqrt\epsilon
+       +O_s(\epsilon^{3/2})
+       +O\!\left(\epsilon^{-1/2}e^{-\pi^2/(2\epsilon)}\right)
+ \longrightarrow0.
+ \label{eq:m4-heat-finite}
+\end{equation}
+The Poisson remainder in the normalized theta sum is bounded by
+$2e^{-\pi^2/(2\epsilon)}/(1-e^{-3\pi^2/(2\epsilon)})$.
+Hence a circle-translation-invariant cutoff is not enough to specify a
+local renormalized DS differential: sharp symmetric projection retains
+a nonlocal finite multiplier that heat smoothing does not retain.
+This is a comparison of the necessary Wick Ward coefficients.  It does
+not select the regulator of the original four-dimensional theory,
+prove full Ward consistency of either regulator, or preclude additional
+edge/bulk/ghost contributions.
+
+\section{Finite circle regulators and exact derivations}
+\label{sec:m4-regulator-algebra}
+
+\begin{proposition}[No finite exact circle-function regulator]
+\label{prop:m4-no-finite-circle}
+Let $B$ be a finite-dimensional unital associative algebra over a characteristic-zero
+field and $\mathcal D$ a derivation.  There is no invertible $u\in B$
+with $\mathcal Du=cu$ for $c\ne0$.
+\end{proposition}
+\begin{proof}
+Left multiplication satisfies
+$[\mathcal D,M_u]=M_{\mathcal Du}=cM_u$.
+Multiplication by $M_u^{-1}$ and taking traces gives
+$0=\operatorname{Tr}(\mathcal D-M_u\mathcal DM_u^{-1})
+=c\dim B$, a contradiction.
+\end{proof}
+
+Thus an exact finite unital regulator cannot retain simultaneously the
+invertible Fourier generator, its nonzero circle derivative, and
+Leibniz.  A finite semisimple algebra of lattice functions has no
+nonzero derivations at all.  This is a short algebraic form of the
+standard lattice Leibniz obstruction; compare
+\cite{M4KatoSakamotoSo2008}, whose locality and translation hypotheses
+are different from the finite-algebra statement above.  It is a
+regulator constraint, not a new general no-go claim about quantum
+field theory.
+
+For the sharp Fourier product
+$t^n\star_Nt^m=\mathbf1_{|n+m|\le N}t^{n+m}$ on
+$|n|,|m|\le N$, associativity already fails:
+\begin{equation}
+ (t^N\star_Nt)\star_Nt^{-1}=0,
+ \qquad t^N\star_N(t\star_Nt^{-1})=t^N.
+ \label{eq:m4-cutoff-associator}
+\end{equation}
+Consequently projecting the nonabelian current bracket is not a harmless
+finite-dimensional restriction.  For $\mathfrak{sl}_2$ with
+$[H,E]=2E$, $[E,F]=H$, the projected Jacobiator of
+$H\otimes t^N$, $E\otimes t$, $F\otimes t^{-1}$ is
+\begin{equation}
+ [[H_N,E_1]_N,F_{-1}]_N+
+ [[E_1,F_{-1}]_N,H_N]_N+
+ [[F_{-1},H_N]_N,E_1]_N=-2H_N\ne0.
+ \label{eq:m4-projected-Jacobi}
+\end{equation}
+Central extensions do not repair this field-valued defect.  Our
+finite-mode Wick tests always retain the full primitive current algebra
+and truncate only a specified composite state; they do not assume the
+projected bracket defines a Lie algebra.
+
+\section{A finite matrix comparison with an exact BRST differential}
+\label{sec:m4-matrix-regulator}
+
+There is a useful positive comparison if one changes the finite
+regulator algebra.  It quantizes a larger matrix theory exactly, while
+making explicit why its circle-cocycle limit is singular.
+Let $V_M$ have basis $v_0,\ldots,v_{M-1}$ and define
+\begin{equation}
+ D_M v_j=\left(j-\frac{M-1}{2}\right)v_j,\qquad
+ S_n v_j=
+ \begin{cases}
+ v_{j+n},&0\le j+n<M,\\
+ 0,&\text{otherwise}.
+ \end{cases}
+ \label{eq:m4-Toeplitz}
+\end{equation}
+Then $[D_M,S_n]=nS_n$ exactly.  The $S_n$ do not multiply as
+Laurent monomials: boundary matrix units occur in their products.
+Keeping the full matrix algebra preserves associativity and the
+derivation, at the cost of adding these edge degrees of freedom.
+
+\begin{theorem}[An exact matrix coboundary with a nontrivial circle limit]
+\label{thm:m4-matrix-cocycle}
+Let $\mathfrak l_M=\mathfrak{gl}(\mathbb C^r\otimes V_M)$,
+$\mathsf D=I_r\otimes D_M$, and set
+\begin{equation}
+ B_M(X,Y)=\frac1M\operatorname{Tr}(XY),\qquad
+ \ell_M(X)=\frac1M\operatorname{Tr}(\mathsf D X),\qquad
+ b_M(X,Y)=\frac1M\operatorname{Tr}([\mathsf D,X]Y).
+ \label{eq:m4-matrix-form}
+\end{equation}
+Then $b_M(X,Y)=\ell_M([X,Y])$ is a Lie-algebra two-coboundary
+(up to the sign convention for the Chevalley--Eilenberg differential).
+The current vertex algebra
+\begin{equation}
+ [J_X{}_\lambda J_Y]
+ =\hbar J_{[X,Y]}
+   +\hbar k_r b_M(X,Y)\mathbf1
+   +\hbar k_z B_M(X,Y)\lambda\mathbf1
+ \label{eq:m4-matrix-LCA}
+\end{equation}
+is isomorphic to the ordinary affine current algebra by
+\begin{equation}
+ \widetilde J_X=J_X+k_r\ell_M(X)\mathbf1.
+ \label{eq:m4-matrix-shift}
+\end{equation}
+Nevertheless, for fixed integers $n,m$ and $M>\max(|n|,|m|)$,
+\begin{equation}
+ b_M(a\otimes S_n,b\otimes S_m)
+ =\operatorname{Tr}_r(ab)\,
+   n\left(1-\frac{|n|}{M}\right)\delta_{n+m,0}.
+ \label{eq:m4-Toeplitz-cocycle}
+\end{equation}
+Its fixed-mode limit is the nontrivial scalar circle cocycle.
+\end{theorem}
+
+\begin{proof}
+Cyclicity of trace gives
+$\operatorname{Tr}([\mathsf D,X]Y)
+=\operatorname{Tr}(\mathsf D[X,Y])$.
+It is alternating and its Jacobi identity is immediate from the
+ordinary matrix Jacobi identity.  Substitution of
+\eqref{eq:m4-matrix-shift} removes the simple-pole scalar term,
+without changing the double-pole form.  Finally,
+$\operatorname{Tr}(S_nS_m)
+=(M-|n|)\delta_{n+m,0}$ in the stated range, and
+$[D_M,S_n]=nS_n$ proves
+\eqref{eq:m4-Toeplitz-cocycle}.
+For nontriviality of the limit on the loop algebra, take a Cartan
+element $a$ with $\operatorname{Tr}_r(a^2)\ne0$ and the commuting
+pair $at^n,at^{-n}$, $n\ne0$.  Every two-coboundary vanishes on
+commuting pairs, but the limiting cocycle has value
+$n\operatorname{Tr}_r(a^2)\ne0$.
+\end{proof}
+
+The limit does not contradict the coboundary statement.  For
+$0<n<M$,
+\begin{equation}
+ [S_n,S_{-n}]=P_{\mathrm{last}\ n}-P_{\mathrm{first}\ n},
+ \qquad
+ \frac1M\operatorname{Tr}
+   \bigl(D_M[S_n,S_{-n}]\bigr)
+   =n\left(1-\frac nM\right).
+ \label{eq:m4-edge-cocycle}
+\end{equation}
+For $M\ge2n$, the commutator has normalized trace norm
+$2n/M\to0$ but its
+$D_M$-weighted trace tends to $n$.  The cochains $\ell_M$ are
+not uniformly continuous for that topology:
+$\|D_M\|_{\mathrm{op}}=(M-1)/2$ grows.  Thus an edge term invisible
+to a weak fixed-mode product limit carries the entire limiting
+central charge.  No interchange of a quotient by edge terms with
+central extension is justified by fixed-mode convergence alone.
+
+\begin{theorem}[The finite matrix BRST comparison is rectangular DS]
+\label{thm:m4-matrix-BRST}
+Take $r=2$, $f=F\otimes I_M$, and the even good grading with
+positive subalgebra
+\begin{equation}
+ \mathfrak n_M=E\otimes\operatorname{Mat}_M,\qquad
+ \chi(E\otimes A)=\operatorname{Tr}_M A,
+ \label{eq:m4-matrix-constraint}
+\end{equation}
+where $[H,E]=2E$, $[E,F]=H$.
+Adjoin $M^2$ odd ghost pairs $b_\alpha,c^\alpha$ with
+$[b_\alpha{}_\lambda c^\beta]=\hbar\delta_\alpha{}^\beta$,
+and zero brackets with the currents.  If $u_\alpha$ is any basis
+of $\mathfrak n_M$, set
+\begin{equation}
+ q_M=\sum_\alpha:c^\alpha(J_{u_\alpha}-\chi(u_\alpha)\mathbf1):,
+ \qquad Q_M=\hbar^{-1}(q_M)_{(0)}.
+ \label{eq:m4-matrix-q}
+\end{equation}
+This is a well-defined square-zero vertex derivation over
+$\mathbb C[[\hbar]]$.  The current shift
+\eqref{eq:m4-matrix-shift} extends to an isomorphism of BRST
+complexes with ordinary quantum DS reduction for
+$\mathfrak{gl}_{2M}$ and nilpotent partition $(2^M)$.
+Its degree-zero cohomology is therefore the Rees version of the
+established rectangular affine $W$-algebra, with semiclassical
+affine form $(k_z/M)\operatorname{Tr}_{2M}$, rather than a new
+circle-current $W$-algebra.  At $\hbar=1$ its ordinary trace-normalized
+level is $k_z/M$.  The simple-pole parameter $k_r$ has been removed
+by this finite-dimensional isomorphism.
+\end{theorem}
+
+\begin{proof}
+Since $E^2=0$, $\mathfrak n_M$ is abelian and both
+$B_M$ and $b_M$ restrict to zero on
+$\mathfrak n_M\otimes\mathfrak n_M$.
+Consequently the constrained currents mutually commute in the
+vertex sense.  The $c$ ghosts mutually commute in the super sense
+and have no brackets with the currents.  Every contraction in
+$[q_M{}_\lambda q_M]$ is therefore zero:
+\begin{equation}
+ [q_M{}_\lambda q_M]=0
+ \quad\Longrightarrow\quad Q_M^2=0.
+ \label{eq:m4-matrix-Q2}
+\end{equation}
+All generator brackets with $q_M$ are divisible by $\hbar$;
+thus $\hbar^{-1}(q_M)_{(0)}$ preserves the formal power-series
+module, and its zero mode is a derivation.
+
+Moreover $\ell_M(E\otimes A)=0$, because
+$\operatorname{Tr}_2E=0$.  Hence the current shift fixes every
+constraint and $q_M$ itself, while acting trivially on the ghosts.
+It identifies the complete complexes, not merely their cohomology.
+After that identification, \eqref{eq:m4-matrix-q} is the standard
+quantum DS complex for the indicated even grading; there is no
+cubic ghost term because its positive Lie algebra is abelian.
+The nilpotent has $M$ Jordan blocks of size two.  This is precisely
+the established rectangular reduction
+\cite{M4ArakawaMolev2014}.
+\end{proof}
+
+This supplies an honest finite nonabelian quantum complex with
+$Q_M^2=0$ to every order.  It does not supply a quantum comparison
+map from the original four-dimensional Nahm boundary to that
+complex, nor a controlled $M\to\infty$ reduction.  The diverging
+cochains in \eqref{eq:m4-edge-cocycle}, the added matrix edge
+fields, and the growing number of rectangular generators are
+precisely data that such a comparison would have to retain.
+
+Two normalization points matter.  Our character in
+\eqref{eq:m4-matrix-constraint} uses the ordinary trace and hence
+corresponds to $f=F\otimes I_M$ for that form; replacing it by
+$M^{-1}\operatorname{Tr}A$ instead gives the nonzero scalar multiple
+$M^{-1}f$, in the same finite-dimensional nilpotent orbit.
+If one inverts $\hbar$ and rescales $J$ to $J/\hbar$ to make its
+Lie term unscaled, the ordinary affine level is
+$k_z/(M\hbar)$ and the character rescales as well.
+This is different from specializing $\hbar=1$.
+Finally $\mathfrak{gl}_{2M}=\mathfrak{sl}_{2M}\oplus\mathbb C I$ is
+an orthogonal decomposition for the trace form, and the BRST
+charge lies in the first factor.  The surviving central current
+satisfies
+\begin{equation}
+ [J_I{}_\lambda J_I]=2\hbar k_z\lambda.
+ \label{eq:m4-gl-central-factor}
+\end{equation}
+Thus the full cohomology includes this separate abelian current
+factor; at $k_z\ne0$ it is a Heisenberg factor.
+
+There is also a quantitative obstruction to calling this enlarged
+matrix model a proved ultraviolet regulator of the original
+circle theory.  It has $M^2$ coefficient-matrix directions, while
+a Fourier window has only $O(M)$ circle modes.
+On $\mathfrak{sl}_{2M}$ the form $B_M=\operatorname{Tr}_{2M}/M$
+has adjoint Casimir coefficient
+\begin{equation}
+ \sum_\alpha[[X,X_\alpha],X^\alpha]
+ =4M^2X,\qquad h^\vee_{B_M}=2M^2.
+ \label{eq:m4-matrix-Casimir-scaling}
+\end{equation}
+Indeed the ordinary trace-normalized value is $2M$, and the
+dual basis acquires the extra factor $M$.
+This differs from the fixed-$\mathfrak g$ circle multiplicity
+$h^\vee_{\mathfrak g}(2N+1)$ in
+\eqref{eq:m4-casimir-ward}.  Convergence of the Toeplitz central
+cocycle alone therefore supplies no quantum equivalence of
+the two regulators.
+
+\subsection{Scope of the algebraic results}
+
+Theorems~\ref{thm:m4-two-centers}, \ref{thm:m4-casimir-ward}, and
+\ref{thm:m4-DS-Ward} supply exact algebraic tests.  The first theorem is a
+restricted central classification; the second exhibits the nonabelian
+circle multiplicity in an actual finite-smear product; the third
+identifies a required rank-one quantum differential coefficient before
+the diagonal completion is asserted.  Their universal vertex algebra
+and finite-dimensional DS ingredients are established mathematics.
+The physical work still needed is to derive the renormalized
+primitive algebra, the admissible diagonal product and the boundary
+BRST differential from the original four-dimensional two-ended theory.
+No full nonabelian QME, no new interacting three-dimensional $W$
+algebra, and no regulator-independent quantum level are inferred from
+these tests alone.

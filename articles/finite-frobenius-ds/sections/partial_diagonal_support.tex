@@ -1,0 +1,243 @@
+\section{Partial diagonals, admissible products, and the physical scope}
+\label{sec:m4-partial-diagonal}
+
+The previous algebraic obstruction has a distributional counterpart.  We
+state it for a class of genuine smoothing kernels rather than infer
+nonexistence from a failed sufficient wavefront criterion.  The numerical
+divergence coefficients depend on the smoothing kernel.  Their nonvanishing
+and support on the circle diagonal away from holomorphic coincidence do
+not.
+
+\subsection{A regulator-independent support obstruction}
+
+Let $k\in\mathcal S(\mathbb R)$ be real, even, and satisfy
+$\int k(x)\,dx=1$.  Its circle-periodized approximation to the delta
+distribution is
+\begin{equation}
+ K_\epsilon(x)=\sum_{\ell\in\mathbb Z}
+        \epsilon^{-1}k((x+2\pi\ell)/\epsilon),\qquad \epsilon>0.
+\end{equation}
+The coordinate $x$ has period $2\pi$, and derivatives of the periodic
+delta act with the usual distributional sign convention.
+
+\begin{proposition}[The square of a smoothed transverse delta derivative]
+\label{prop:m4-general-mollifier-square}
+For every integer $d\geq0$, set
+$\mu_{2j}^{(d)}=\int_{\mathbb R}x^{2j}(k^{(d)}(x))^2\,dx$.
+Then, as periodic distributions,
+\begin{equation}
+ (\partial_x^dK_\epsilon(x))^2
+  =\sum_{j=0}^{d}\epsilon^{2j-2d-1}
+      \frac{\mu_{2j}^{(d)}}{(2j)!}\,
+                \delta_{2\pi}^{(2j)}(x)+O_{\mathcal D'}(\epsilon).
+ \label{eq:m4-general-mollifier-square}
+\end{equation}
+The leading coefficient $\mu_0^{(d)}$ is strictly positive.
+Pointwise positivity of $k$ is not required; its reality is essential
+to this assertion about the ordinary square rather than an absolute square.
+\end{proposition}
+
+\begin{proof}
+On one coordinate neighborhood of the circle diagonal, the nonzero
+periodic images and their cross terms contribute $O(\epsilon^M)$ for
+every prescribed $M$, by the Schwartz estimates.  Away from that
+neighborhood the same estimate applies to the entire kernel.
+The remaining local pairing against a test function $f$ is
+\begin{equation}
+ \epsilon^{-2d-1}\int_{\mathbb R}
+       (k^{(d)}(u))^2f(\epsilon u)\,du.
+\end{equation}
+Taylor expansion through order $2d+1$ gives the displayed terms.
+The square is even, so the odd Taylor coefficients vanish.
+The next Taylor remainder is bounded by $C_f\epsilon^{2d+2}$
+times an integrable moment, giving $O(\epsilon)$ after the prefactor.
+Finally $k^{(d)}$ cannot vanish identically: a Schwartz function with
+vanishing $d$-th derivative is zero when $d>0$, while for $d=0$ the
+normalization already excludes zero.  Hence its real square has a
+strictly positive integral.
+\end{proof}
+
+For $d=1$, the two divergent terms are
+\begin{equation}
+ (K'_\epsilon)^2
+   =\epsilon^{-3}\mu_0^{(1)}\delta_{2\pi}
+       +\tfrac12\epsilon^{-1}\mu_2^{(1)}\delta_{2\pi}''
+       +O_{\mathcal D'}(\epsilon).
+ \label{eq:m4-first-derivative-square}
+\end{equation}
+This contains the earlier heat-kernel calculation as one choice of $k$,
+with heat time proportional to $\epsilon^2$.
+
+Let $M=S^1_r\times C_z$, and work in a product coordinate chart away
+from $z=w$.  Write $D_r=\{r=s\}\subset M\times M$ and
+$\Delta_M=\{r=s,z=w\}$.  Consider the regulated scalar contraction
+\begin{equation}
+ C_\epsilon(r,z;s,w)
+   =a(z,w)\,\partial_r^dK_\epsilon(r-s),
+ \qquad a(z,w)\ne0,
+ \label{eq:m4-factorized-regulated-contraction}
+\end{equation}
+with $a$ smooth on the chosen separated holomorphic chart.  The physical
+Gaussian current example is $d=1$ and $a(z,w)=\hbar\kappa/(z-w)$,
+with convention-dependent nonzero constants absorbed into $\kappa$.
+
+\begin{corollary}[Full-diagonal scalar counterterms cannot cancel this limit]
+\label{cor:m4-partial-support-counterterms}
+No family of scalar pairwise counterterms supported on $\Delta_M$ makes
+$C_\epsilon^2$ converge in $\mathcal D'(M\times M)$ on this chart.
+The divergent terms are supported on $D_r$, including points with
+$z\ne w$.
+\end{corollary}
+
+\begin{proof}
+Restrict to a relatively compact open set with $z\ne w$.  Every
+distribution supported on $\Delta_M$ restricts to zero there, including
+derivatives of arbitrary finite order and coefficients depending on
+$\epsilon$.  To make the test explicit, take nonnegative compactly
+supported functions $\psi(s)$ and $\eta(z,w)$, supported where
+$a\ne0$, and a transverse cutoff $\theta$ with $\theta(0)=1$.
+Use the complex-valued test function
+$\theta(r-s)\psi(s)\eta(z,w)\overline{a(z,w)^2}$.
+Its leading pairing is
+$\mu_0^{(d)}\int\psi(s)\eta(z,w)|a(z,w)|^4\,ds\,dz\,dw>0$,
+where $dz\,dw$ here denotes the local real coordinate density.
+Complex test functions are allowed in the space of complex distributions.
+This gives the nonzero
+$\epsilon^{-2d-1}$ leading coefficient of
+Proposition~\ref{prop:m4-general-mollifier-square}.  Therefore the
+restricted sequence does not converge, proving the claim.
+\end{proof}
+
+This is a statement about the stated counterterm support.  Subtracting the
+terms in \eqref{eq:m4-general-mollifier-square} on the larger partial
+diagonal does produce a finite distributional limit for these kernels.
+For this symmetric self-similar regularization the displayed minimal finite
+part is zero; additional finite partial-diagonal terms are possible.
+Such a choice is a change of the pairwise product on $D_r$ and is nonlocal
+in the separated holomorphic variables.  It is not a counterterm supported
+on the full three-dimensional coincidence locus.
+The general extension-of-distributions framework distinguishes the chosen
+singular submanifold and the allowed extension ambiguities
+\cite[Sections 5--6]{BrunettiFredenhagen2000}.
+
+\subsection{What the wavefront set does and does not prove}
+
+On the same chart the unregulated contraction
+$a(z,w)\delta^{(d)}(r-s)$ has wavefront set
+\begin{equation}
+ \{(r,z;s,w;\xi,0;-\xi,0):r=s,\ \xi\ne0\}.
+ \label{eq:m4-partial-conormal-wavefront}
+\end{equation}
+It contains opposite transverse covectors at every point of its support.
+Consequently the usual sufficient condition for multiplying two
+distributions fails.  Failure of that condition alone is not a
+nonexistence theorem; the product theorem explicitly has no general
+converse \cite[Theorem 13 and its remarks]{BrouderDangHelein2014}.
+Here the independent scaling calculation proves failure of the specified
+regularized limit, while the support argument proves failure of the
+specified full-diagonal subtraction.  It does not rule out every
+renormalized multiplication on a larger algebra of distributions.
+
+The same distinction matters for factorization.  The calculation does not
+show that a factorization algebra of the full gauge theory is impossible.
+It shows that its source domain cannot be enlarged by this fixed classical
+quadratic diagonal source using these contractions and only the stated
+local scalar subtractions.  A source defined by a smooth two-point kernel,
+a completed smeared algebra, a different BV pushforward, or additional
+fields requires its own product and comparison theorem.
+
+\subsection{The nonabelian quadratic test and the missing physical input}
+
+There is a color-independent extension of the leading scalar test.  Suppose
+the PBW semiclassical current bracket for a finite-dimensional quadratic
+Lie algebra $(\mathfrak g,\eta)$ is
+\begin{equation}
+ [J^a_n{}_{\lambda}J^b_m]
+   =\hbar f^{ab}{}_cJ^c_{n+m}
+      +\hbar\kappa\eta^{ab}n\delta_{n+m,0}\mathbf1
+      +O(\hbar^2),
+ \label{eq:m4-conditional-nonabelian-leading-current}
+\end{equation}
+with no order-$\hbar$ holomorphic central double pole.
+This is an explicit hypothesis about the leading current algebra, not an
+all-order identification with a particular four-dimensional path integral.
+The cutoff below restricts the source sum, not the ambient current
+Lie algebra or its bracket.  Define the finite state
+\begin{equation}
+ \mathsf T_0^{(N)}=\frac1{2\kappa}
+    \sum_{n\in I_N}\eta_{ab}:J^a_nJ^b_{-n}:.
+\end{equation}
+
+\begin{proposition}[Nonabelian stationary scalar coefficient]
+\label{prop:m4-nonabelian-stationary-scalar}
+Under \eqref{eq:m4-conditional-nonabelian-leading-current}, the scalar
+order-$\hbar^2$ double-pole coefficient of
+$[\mathsf T_0^{(N)}{}_{\lambda}\mathsf T_0^{(N)}]$ is
+\begin{equation}
+ (\dim\mathfrak g)\,\hbar^2\lambda B_N(0)\mathbf1.
+ \label{eq:m4-nonabelian-scalar-dimension}
+\end{equation}
+It is unchanged by arbitrary formal source lifts
+$\widehat{\mathsf T}_0^{(N)}=\mathsf T_0^{(N)}+
+\sum_{j\geq1}\hbar^jF_j^{(N)}$ in which every $F_j^{(N)}$ is a
+finite differential polynomial in the same current generators.
+The coefficients may depend on $N$.  The scalar projection is the
+chosen PBW evaluation at zero current.
+\end{proposition}
+
+\begin{proof}
+At order $\hbar^2$, a scalar can arise from the four source currents
+only by two contractions using the leading central bracket.  A Lie term
+leaves a current and cannot make a scalar at this order.  The two pairings
+give the same Fourier sum as in \eqref{eq:m4-Bn}, while contraction of
+the inverse metrics gives $\dim\mathfrak g$.  An order-$\hbar^2$
+correction to a primitive current bracket would leave two currents
+after one contraction and also cannot contribute a scalar at this order.
+
+For a quantum source lift the additional order-$\hbar^2$ terms are
+classical Poisson brackets of the stationary quadratic source with
+the order-$\hbar$ lift.  The differential of that classical source
+vanishes at zero current.  Hence their scalar evaluation at zero is
+zero, even though the full affine current Poisson structure itself
+has a nonzero central value there.
+\end{proof}
+
+In real-circle coordinates, write the Gaussian contraction as
+$\hbar\gamma\eta^{ab}K'_\epsilon(r-s)/(z-w)$ and the quadratic
+source density as $\rho\eta_{ab}:J^aJ^b:/2$.  The nonzero constants
+$\gamma,\rho$ keep all Fourier-measure and $i$ conventions explicit.
+The corresponding leading connected quadratic response is
+\begin{equation}
+ \big\langle \mathsf T_\epsilon(r,z)
+       \mathsf T_\epsilon(s,w)\big\rangle_{c,\hbar^2}
+ =\frac{\hbar^2\rho^2\gamma^2\dim\mathfrak g}{2(z-w)^2}
+        (K'_\epsilon(r-s))^2,
+ \label{eq:m4-nonabelian-leading-response}
+\end{equation}
+in these real-space conventions.  A nonzero ordinary
+bosonic color multiplicity therefore does not cancel the partial-diagonal
+term.  This says nothing about a supertrace cancellation in an enlarged
+BRST field space unless the source and contraction are actually extended
+to that space.
+
+The distinction between an algebraic test and an actual boundary theorem
+is essential.  Ashwinkumar's boundary-current computation identifies the
+classical bracket and writes quantum higher-order terms as undetermined
+corrections \cite[Section 2.1, equations (23)--(31)]{AshwinkumarHolography}.
+Moreover, the spectral-small-volume gauge used in the four-dimensional
+bulk reduction is explicitly too singular for quantum use in
+\cite[discussion after equation (2.6)]{CY3}.  These statements prevent
+deducing a gauge-independent nonabelian no-go solely from a formal axial
+propagator.  In the abelian relative model treated previously,
+$p=-\int A_\sigma d\sigma$ is an off-shell invariant of proper gauge
+transformations, and the finite source-preserving Gaussian pushforward
+provides a separate check of its physical source pairing.  That model
+changes the nonabelian gauge group and the right boundary polarization;
+its result is not automatically the result for two opposite principal
+Nahm boundaries.
+
+For the actual nonabelian theory the unresolved step is a relative
+propagator and source map preserving both Nahm domains and the appropriate
+quantum Ward identities.  The exact nonabelian current calculation and
+the finite-regulator edge tests elsewhere in this paper provide concrete
+conditions for such a construction.  They do not replace it.

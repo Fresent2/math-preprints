@@ -1,0 +1,150 @@
+\subsection{Smooth monodromy fibers and the ordinary global moduli}
+\label{sec:m4-monodromy-submersion}
+
+The role of monodromy in the local geometry of periodic opers is
+classical.  Ovsienko--Khesin identify monodromy-preserving tangent
+directions, compute the corresponding centralizer codimension,
+and compare versal deformations with matrix monodromy
+\cite[\S2.2, Theorem~2 and Corollary~1; \S2.3, Theorem~3]{M4OK1990}.
+We give a short proof for the based monodromy map in the exact
+companion framing used here.  Its purpose is to make the smooth
+ordinary geometry of the two-ended correspondence explicit;
+the monodromy foliation itself is not claimed as new.
+
+Let $\mathcal Q=C^\infty(S^1,\mathbb C^{n-1})$ be the
+companion coefficient space, and define
+\[
+ \mathfrak M:\mathcal Q\longrightarrow SL_n(\mathbb C),
+ \qquad \mathfrak M(q)=U_q(2\pi),\quad
+ U_q'=-B_qU_q,\quad U_q(0)=1.
+\]
+The normalization makes this a matrix-valued based monodromy map,
+before quotienting by conjugacy.
+
+\begin{proposition}[A split submersion in the fixed companion framing]
+\label{prop:m4-monodromy-submersion}
+For every smooth companion oper, $d\mathfrak M$ is surjective
+and has a continuous finite-rank right inverse.  The monodromy
+map has smooth local sections and smooth local product charts
+on the Fr\'echet coefficient space.
+Consequently the inverse image of a semisimple conjugacy orbit
+$\mathcal C\subset SL_n$ is a split smooth submanifold of
+complex codimension
+\[
+ \dim Z_{SL_n}(M)=\sum_\lambda d_\lambda^2-1,
+ \qquad M\in\mathcal C.
+\]
+\end{proposition}
+
+\begin{proof}
+Variation of the fundamental matrix gives
+\[
+ M^{-1}\delta M=-\int_0^{2\pi}
+               U(r)^{-1}\delta B(r)U(r)\,dr.
+\]
+The allowed independent variations $\delta B$ span the last-row
+matrices $E_{n,j}$, $1\le j<n$, with arbitrary smooth periodic
+coefficients; their overall companion signs do not affect
+surjectivity.  Suppose a traceless matrix $Y_0$ annihilates the
+image under the trace pairing.  Then
+\[
+ Y(r)=U(r)Y_0U(r)^{-1}
+\]
+satisfies $Y'+[B,Y]=0$.  Testing against coefficient variations
+supported in any subinterval of $(0,2\pi)$ gives
+\[
+ \operatorname{Tr}(Y(r)E_{n,j})=Y_{j,n}(r)=0
+           \quad(1\le j<n).
+\]
+Thus $Y(r)e_n=\alpha(r)e_n$.
+
+Put $\nabla=\partial_r+B$ on column sections.  The companion
+shape makes
+\[
+ e_n,\ \nabla e_n,\ \ldots,\ \nabla^{n-1}e_n
+\]
+a frame: its $k$th vector has leading term $e_{n-k}$ and only
+higher-index corrections.  Since $Y$ is parallel,
+\[
+ Y\nabla^ke_n
+   =\nabla^k(Ye_n)
+   =\sum_{j=0}^k\binom{k}{j}\alpha^{(j)}
+                                      \nabla^{k-j}e_n.
+\]
+In this cyclic frame the matrix of $Y$ is triangular with
+all diagonal entries $\alpha$.  Therefore
+$0=\operatorname{Tr}Y=n\alpha$, so $\alpha=0$ and then
+$Y=0$.  Hence $Y_0=0$.  Nondegeneracy of the finite-dimensional
+trace pairing proves that $d\mathfrak M$ is onto.
+
+Choose $n^2-1$ smooth coefficient variations whose images form
+a basis of the target tangent space.  They can be chosen as
+finite bump controls inside $(0,2\pi)$: the pointwise conjugates
+$U^{-1}E_{n,j}U$ span the target by the annihilator argument,
+and sufficiently narrow bumps preserve linear independence.
+Their span $V$ gives a continuous finite-rank right inverse and
+a splitting $\mathcal Q=\ker d\mathfrak M\oplus V$.
+
+For the local product assertion, extend the coefficient space
+temporarily to the Banach space $C^0(S^1,\mathbb C^{n-1})$.
+The integral equation for $U$ makes monodromy a smooth, in fact
+complex-analytic, map on that space.  Keep $V$ finite-dimensional
+and solve for its coefficients in
+$\mathfrak M(q+v)=m$ using the ordinary parameter-dependent
+implicit-function theorem, with $q$ in the Banach complement
+and $m$ in a finite-dimensional matrix chart.  The derivative
+in $v$ is invertible.  If $q$ is smooth, the correction is a
+linear combination of the fixed smooth controls, hence smooth.
+Restricting these charts to the smooth coefficient subspace
+gives the asserted Fr\'echet charts and sections.  No general
+Fr\'echet inverse-function theorem is being invoked.
+
+A semisimple conjugacy orbit is a smooth embedded submanifold
+of $SL_n$ with codimension $\dim Z_{SL_n}(M)$.  Pulling it back
+through the local product charts proves the last assertion.
+\end{proof}
+
+Fix an allowed semisimple conjugacy orbit from
+Theorem~\ref{thm:m4-rankn-nonlinear-matching} and put
+$\mathcal Q_{\mathcal C}=\mathfrak M^{-1}(\mathcal C)$.
+The corresponding ordinary two-ended moduli is a smooth
+locally trivial bridge bundle over
+\[
+ \mathcal Q_{\mathcal C,L}\times\mathcal Q_{\mathcal C,R},
+\]
+with fiber $Z_{SL_n}(M_0)$ for any reference $M_0\in\mathcal C$.
+Globally the precise statement is a torsor for the centralizer
+group bundle pulled back from one endpoint; equivalently each
+bridge fiber is the bitorsor of intertwiners between $M_L$ and
+$M_R$.  A global trivialization by one fixed matrix group would
+require choosing conjugating frames and is not automatic.
+Over fixed \emph{based} monodromies $M_L=M_R=M_0$, the product
+with $Z_{SL_n}(M_0)$ is canonical in the selected eigenblock
+coordinates.  For a central monodromy the conjugacy orbit is a
+point and the centralizer is the constant group $SL_n$.
+
+The proper gauge action has no stabilizer on these solutions.
+An automorphism of an admitted field extends regularly by its
+normal gauge ODE.  In companion gauge its left endpoint value
+lies in $N_-$ and preserves the same companion connection.
+Uniqueness of the companion gauge forces this value to be the
+identity.  The normal ODE then forces the automorphism to be
+the identity on the entire interval.  In particular, the
+centralizer of the \emph{ambient} boundary connection is not
+a remaining proper gauge stabilizer.  With the endpoint
+normalizations fixed, its action changes the relative bridge.
+At the two rank-one compact representatives this accounts
+respectively for the $\mathbb C^*$ and $SL_2$ bridge directions
+associated with the one- and three-dimensional auxiliary
+gauge kernels.
+
+In rank one this recovers the local ordinary models already
+seen by explicit lifts.  Near $\beta=1/2$ each endpoint orbit
+fiber has codimension one and is modeled on the zero-mean
+circle functions.  Near $\beta=iN/2$ the central fiber has
+codimension three and is modeled on $\mathcal V_N$; its bridge
+factor is $SL_2$.  These are statements about ordinary smooth
+moduli.  The degree-one equation sectors of the cyclic tangent
+complex still have to be retained, and this submersion argument
+does not establish an infinite-dimensional shifted-cotangent
+formality theorem.

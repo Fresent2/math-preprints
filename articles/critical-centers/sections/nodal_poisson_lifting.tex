@@ -1,0 +1,354 @@
+% Complete classical-center base change for the critical nodal oscillator.
+\section{Every nodal Poisson-central class has a quantum lift}
+\label{sec:m5-nodal-poisson-lifting}
+
+The center theorem determines a specific integral lattice, so it is
+meaningful to ask whether its reduction exhausts the classical center.
+This is not a general consequence of flatness: invariants can increase
+under specialization.  For the present critical nodal oscillator the
+answer is positive, by a direct restricted-dual calculation.
+The underlying node arc algebra and its charge character occur in
+\cite[Section 5.3, Theorems 5.10 and 5.13]{M5HaoLi2020}; the result
+here concerns its singular Poisson center and the specific critical
+Rees lattice, not a new arc-character formula.
+
+Let
+\[
+ B=R_0[h_n\mid n\ge1],\qquad
+ h_n=\frac{T^{n-1}H}{(n-1)!},
+\]
+with the Poisson vertex bracket obtained by dividing the quantum
+bracket by $s$ and reducing modulo $s$:
+\begin{equation}
+ \{H_\lambda H\}=0,\qquad
+ \{H_\lambda X\}=-X,\qquad
+ \{H_\lambda Y\}=Y,\qquad
+ \{X_\lambda Y\}=\{X_\lambda X\}=\{Y_\lambda Y\}=0.
+ \label{eq:m5-nodal-classical-bracket}
+\end{equation}
+Write $Z_{\rm PVA}(B)$ for the joint kernel of all nonnegative current
+modes.  Give $x_j,y_j$ ordinary jet weight $j$, give $h_n$ weight $n$,
+and count the number of $h$ factors separately as $H$-degree.  The
+charge-zero condition selects charged bidegrees $(d,d)$, called pair
+degree $d$.
+
+\begin{theorem}[Exact specialization of the nodal center]
+\label{thm:m5-nodal-poisson-center-lifting}
+For the critical nodal oscillator with its full differential $XY$
+ideal and the finite-polynomial coefficient convention,
+\begin{equation}
+ \begin{aligned}
+ \frac{Z(\mathcal O_{\rm pol})}{sZ(\mathcal O_{\rm pol})}
+ &\xrightarrow{\ \sim\ }
+ \frac{Z(\mathcal O)}{sZ(\mathcal O)}\\
+ &\xrightarrow{\ \sim\ }Z_{\rm PVA}(B)
+ \simeq\operatorname{gr}_F A_\star
+ \simeq\operatorname{gr}_F\mathcal E^0 .
+ \end{aligned}
+ \label{eq:m5-nodal-center-base-change}
+\end{equation}
+as commutative differential algebras.  In particular every classical
+central polynomial has a polynomial quantum-central lift; no infinite
+parameter series is needed merely for existence of a lift.
+
+The multigraded Hilbert series, with $t$ counting pair degree, $q$
+counting total jet weight, and $u$ counting $H$-degree, is
+\begin{equation}
+ \operatorname{Hilb}\bigl(Z_{\rm PVA}(B);t,q,u\bigr)
+   =\sum_{d\ge0}
+       \frac{t^d q^{d^2}}
+        {\displaystyle\prod_{j=1}^d(1-q^j)(1-uq^j)}.
+ \label{eq:m5-nodal-poisson-hilbert}
+\end{equation}
+The term $d=0$ is $1$, so there are no nonconstant pure-$H$
+central polynomials.
+\end{theorem}
+
+\begin{proof}
+The proof compares finite homogeneous pieces throughout.  Thus all
+duals below are restricted graded duals, and no infinite-dimensional
+duality or completion is being exchanged with an invariant kernel.
+In each homogeneous source component, the dual of a joint kernel is
+the quotient of the full source dual by the sum of all transposed
+images.  We first quotient by the $H$ images and then by the images
+of the other transposes in that quotient.  This procedure does not
+assume that an $X$ or $Y$ mode preserves the $H$-invariant subspace.
+
+\paragraph{The already constructed quantum injection.}
+The center is $s$-saturated in the torsion-free PBW module: if $sz$
+is central, then $s[a_\lambda z]=0$ for every generator $a$, hence
+$z$ is central.  Consequently reduction gives an injection
+\[
+ Z(\mathcal O_{\rm pol})/sZ(\mathcal O_{\rm pol})
+                  \hookrightarrow B.
+\]
+Quantum centrality implies Poisson centrality after division by $s$.
+The Rees description identifies the domain with
+$\operatorname{gr}_F A_\star$.  The proved density and strictness of
+the polynomial center in its intrinsic completion identify its
+reduction with $Z(\mathcal O)/sZ(\mathcal O)$ as well.
+It remains to prove surjectivity of this injection.
+
+\paragraph{The quantum-image dimension.}
+Fix pair degree $d$.  Set
+\[
+ \mathscr S_d=\mathbb C[\mathbf a]^{\mathfrak S_d}\otimes
+                       \mathbb C[\mathbf b]^{\mathfrak S_d},\qquad
+ \Delta_{d,d}=\prod_{i,j}(b_j-a_i),
+\]
+where $\mathfrak S_d$ is the symmetric group.
+The restricted dual of $(R_0)_{d,d}$ is
+$\Delta_{d,d}\mathscr S_d$, as proved in
+\eqref{eq:m5-node-restricted-dual}.  On this dual the transpose of
+$\delta_n$ is multiplication by
+\[
+             p_n(\mathbf b)-p_n(\mathbf a),\qquad n\ge1.
+\]
+By the Newton identities, the ideal of all these differences is
+\begin{equation}
+ J_d=(e_j(\mathbf b)-e_j(\mathbf a)\mid1\le j\le d).
+ \label{eq:m5-diagonal-ideal}
+\end{equation}
+It is the regular diagonal ideal in the polynomial ring on the two
+sets of elementary symmetric functions.  Therefore
+\begin{equation}
+ \bigl((F_kA/F_{k-1}A)_{d,d}\bigr)^*
+   \simeq\Delta_{d,d}\,J_d^k/J_d^{k+1},
+ \qquad
+ \operatorname{gr}_{J_d}\mathscr S_d
+   \simeq R_d[\zeta_1,\ldots,\zeta_d],
+ \label{eq:m5-quantum-symbol-dual}
+\end{equation}
+where $R_d=\mathbb C[e_1(\mathbf a),\ldots,e_d(\mathbf a)]$
+and $\zeta_j$ has weight $j$ and filtration degree one.
+Indeed, $F_k$ is the annihilator of $J_d^{k+1}$ in each finite
+weight, directly from its definition by all words of $k+1$
+positive-loop derivations.  Thus the quantum image has Hilbert
+series given by the $d$th summand of
+\eqref{eq:m5-nodal-poisson-hilbert}.
+
+\paragraph{The classical invariant dual.}
+For clarity allow unequal charged bidegrees $(a,b)$ temporarily.
+Exactly the same full-ideal argument as in
+\eqref{eq:m5-node-restricted-dual} gives
+\begin{equation}
+ (R_0)_{a,b}^*
+   \simeq
+  \Bigl(\prod_{i=1}^a\prod_{j=1}^b(b_j-a_i)\Bigr)
+  \bigl(\mathbb C[\mathbf a]^{\mathfrak S_a}\otimes
+             \mathbb C[\mathbf b]^{\mathfrak S_b}\bigr).
+ \label{eq:m5-unequal-charged-dual}
+\end{equation}
+The proof uses only that annihilating the differential $XY$ ideal
+means vanishing on every $a_i=b_j$, whose distinct linear factors
+are pairwise coprime.  No charged quotient is replaced by its
+reduced ring.
+
+Use the spanning state series
+\[
+ \mathsf S(\mathbf a;\mathbf b;\mathbf c)
+   =\prod_{i=1}^d X(a_i)\prod_{j=1}^dY(b_j)
+                         \prod_{r=1}^kH(c_r),
+ \qquad H(c)=\sum_{n\ge1}h_n c^{n-1}=e^{cT}H.
+\]
+The pairing convention is exactly
+$F_\ell(\mathbf a;\mathbf b;\mathbf c)=\ell(\mathsf S)$, with
+$X(a)=\sum_jx_ja^j/j!$ and $Y(b)=\sum_jy_jb^j/j!$.
+There is no factorial in the displayed expansion of $H(c)$ because
+it is already absorbed into $h_n$.  Thus a homogeneous functional of
+total weight $W$ produces a parameter polynomial of degree $W-k$.
+Symmetrization of the $k$ identical $H$ parameters may be normalized
+by $1/k!$; the characteristic-zero normalization does not change any
+of the image submodules below.
+The $H_0$ action first forces equal charged degrees.  In these
+balanced components the positive classical $H$ modes act by
+\begin{equation}
+ H_m\mathsf S=(p_m(\mathbf b)-p_m(\mathbf a))\mathsf S,
+ \qquad m\ge1.
+ \label{eq:m5-classical-H-action}
+\end{equation}
+Hence their invariant kernel has restricted dual
+\begin{equation}
+ \Delta_{d,d}\,(\mathscr S_d/J_d)\otimes
+                    \mathbb C[c_1,\ldots,c_k]^{\mathfrak S_k}
+ \simeq
+ \Delta_{d,d}\,R_d\otimes
+                    \mathbb C[c_1,\ldots,c_k]^{\mathfrak S_k}.
+ \label{eq:m5-H-invariant-dual}
+\end{equation}
+An $H(c_r)$ factor contributes weight one in addition to its
+parameter degree, which must be retained in the final Hilbert
+series.
+
+The remaining classical modes have the exact actions
+\begin{align}
+ X_m\mathsf S
+   &=\sum_{r=1}^k c_r^m
+       \mathsf A(\mathbf a,c_r;\mathbf b)
+                         \prod_{\ell\ne r}H(c_\ell),\\
+ Y_m\mathsf S
+   &=-\sum_{r=1}^k c_r^m
+       \mathsf A(\mathbf a;\mathbf b,c_r)
+                         \prod_{\ell\ne r}H(c_\ell),
+ \qquad m\ge0.
+ \label{eq:m5-classical-charged-actions}
+\end{align}
+For example, $X_mH(c)=c^mX(c)$ follows directly from
+$X_mh_n=x_{n-m-1}/(n-m-1)!$ for $n>m$, and zero otherwise.
+
+Put
+\[
+                  P_{\mathbf a}(c)=\prod_{i=1}^d(c-a_i).
+\]
+Divide the common formal factor $\Delta_{d,d}$ out of the dual
+and then pass to $\mathscr S_d/J_d$; this is a free-module identification,
+not a substitution in a field-valued distribution.  By
+\eqref{eq:m5-unequal-charged-dual}, transposed $X_m$ images have
+the form
+\[
+ \sum_{r=1}^k c_r^m\prod_{j=1}^d(b_j-c_r)\,
+ F(\mathbf a,c_r;\mathbf b;\mathbf c_{\widehat r}).
+\]
+Here $F$ is separately symmetric in its $d+1$ first variables,
+its $d$ second variables, and its $k-1$ remaining $H$ variables.
+After identifying the elementary symmetric functions of
+$\mathbf b$ with those of $\mathbf a$, these images are
+symmetrizations of one-factor multiples of
+$P_{\mathbf a}(c)$; the overall sign $(-1)^d$ has no effect on
+their linear span.
+
+Conversely, all such one-factor multiples occur already for $X_0$.
+The restriction map
+\begin{equation}
+ \mathbb C[\mathbf a,c]^{\mathfrak S_{d+1}}
+       \otimes\mathbb C[\mathbf b]^{\mathfrak S_d}
+       \longrightarrow R_d[c],\qquad
+              e_j(\mathbf b)\longmapsto e_j(\mathbf a)
+ \label{eq:m5-restriction-surjectivity}
+\end{equation}
+is surjective: its image contains all $e_j(\mathbf a)$ through
+the second factor and contains
+$c=e_1(\mathbf a,c)-e_1(\mathbf b)$.  The remaining $H$
+parameters can carry an arbitrary symmetric polynomial.
+Thus the $X_0$ images span the entire one-factor-relation
+submodule.  Every $X_m$ and $Y_m$ image lies in this same
+submodule; for $Y_m$ use the factor
+$\prod_i(c-a_i)=P_{\mathbf a}(c)$.  They impose no further
+relations on the quotient.
+
+Consequently the full classical central kernel in pair degree
+$d$ and $H$-degree $k$ has restricted dual
+\begin{equation}
+ \Delta_{d,d}\,
+    \operatorname{Sym}_{R_d}^{k}
+         \bigl(R_d[c]/(P_{\mathbf a}(c))\bigr).
+ \label{eq:m5-classical-center-dual}
+\end{equation}
+Here symmetric tensors identify with symmetric polynomials in
+the $k$ parameters over the characteristic-zero base.  Quotienting
+by the symmetrizations with one factor in $P_{\mathbf a}(c)R_d[c]$
+is exactly the defining quotient for the displayed symmetric power.
+
+The polynomial $P_{\mathbf a}$ is monic of degree $d$, so its
+quotient is a free graded $R_d$-module with basis
+$1,c,\ldots,c^{d-1}$.  Restoring the one unit of weight for each
+$H$ factor, the $k$th symmetric power has generator weights
+$1,\ldots,d$.  Including the base weights $1,\ldots,d$ and the
+factor $\Delta_{d,d}$ of weight $d^2$ gives exactly
+\eqref{eq:m5-nodal-poisson-hilbert}.  At $d=0$ this module is
+zero because $P_{\mathbf a}=1$, so only $k=0$ survives.
+
+Every finite homogeneous piece of the classical center now has
+the same dimension as the already injected quantum image.
+Surjectivity follows in every such piece.  Both maps are the
+natural differential-algebra maps, so the resulting bijection
+is an isomorphism of differential algebras, not just an equality
+of Hilbert series.  The exterior-model isomorphism completes
+\eqref{eq:m5-nodal-center-base-change}.
+\end{proof}
+
+\paragraph{An explicit lifting prescription.}
+If $f\in F_kA$, define its highest $H$ symbol by
+\begin{equation}
+ \sigma_k(f)=
+ \sum_{|\alpha|=k}
+   \frac{h^\alpha\delta^\alpha f}
+        {\alpha!\prod_{n\ge1}n^{\alpha_n}}.
+ \label{eq:m5-symbol-lifting-map}
+\end{equation}
+It depends only on the class of $f$ in $F_k/F_{k-1}$, and the
+theorem says that these maps exhaust the homogeneous classical
+center.  A polynomial quantum lift is
+\begin{equation}
+ p_s(s^kf)=
+ \sum_{|\alpha|\le k}
+  \frac{s^{k-|\alpha|}h^\alpha\delta^\alpha f}
+       {\alpha!\prod_{n\ge1}n^{\alpha_n}}.
+ \label{eq:m5-explicit-central-lift}
+\end{equation}
+All sums are finite for a polynomial $f$.  A different representative
+of $F_k/F_{k-1}$ changes the lift by an $s$-multiple of a central
+state, so this prescription does not assert a canonical algebra
+section of specialization.
+
+\begin{corollary}[The lowest filtration is the arc algebra of a doubled point]
+\label{cor:m5-lowest-filtration-fat-point}
+The filtration-zero subalgebra is
+\begin{equation}
+ F_0\mathcal E^0
+   =\mathbb C[q,Tq,T^2q,\ldots]
+   \simeq
+  \frac{\mathbb C[q_j\mid j\ge0]}
+       {(T^n(q_0^2)\mid n\ge0)},\qquad q=\xi_0\eta_0.
+ \label{eq:m5-lowest-filtration-fat-point}
+\end{equation}
+Under the center dictionary this is the differential algebra
+generated by $Q$ alone.  Its exterior embedding is the established
+$m=2$ fat-point embedding of
+\cite[Section 4.1, Proposition 4.2]{M5AitElManssourPogudin2024};
+the additional conclusion here is that it exhausts $F_0$ for the
+specific positive-loop filtration.
+\end{corollary}
+
+\begin{proof}
+All $\delta_n$ annihilate $q$, and their commutators with $T$
+show that they annihilate every $T^jq$.  Thus the displayed
+differential algebra lies in $F_0\mathcal E^0$.
+The cited exterior embedding says that its only differential
+relation is $q^2=0$.  Its tensor-product exterior convention and
+the single exterior-algebra convention used here differ by the
+degree-dependent sign $(-1)^{d(d-1)/2}$ on pair degree $d$,
+which leaves the kernel unchanged.
+
+For completeness, the charge-$d$ restricted dual of the doubled-point
+arc ring consists of $\Delta(\mathbf c)^2$ times symmetric
+polynomials in $d$ variables.  The relation $q(c)^2=0$ imposes
+vanishing at $c_i=c_j$; symmetry makes each such vanishing of even
+order, hence gives divisibility by the squared Vandermonde.
+With $q_j$ of weight $j+1$, its Hilbert series is therefore
+$q^{d^2}/\prod_{j=1}^d(1-q^j)$.  Formula
+\eqref{eq:m5-quantum-symbol-dual} gives exactly the same series
+for $F_0\mathcal E^0$.  Equality of the finite homogeneous
+dimensions proves that the inclusion is onto.
+\end{proof}
+
+\paragraph{Geometric content and scope.}
+The two descriptions
+\eqref{eq:m5-quantum-symbol-dual} and
+\eqref{eq:m5-classical-center-dual} exhibit the exact reason why
+there is no lifting obstruction in this model.  On the quantum side
+one sees the conormal powers of the diagonal in two copies of
+$\operatorname{Sym}^d\mathbb A^1$.  On the classical side one sees
+symmetric powers of the rank-$d$ algebra of the universal monic
+degree-$d$ polynomial.  These are statements about the indicated
+restricted-dual homogeneous modules.  They do not identify the
+entire Poisson-center algebra with an ordinary conormal coordinate
+ring across different pair degrees; its full product remains the
+associated-graded exterior product described above.
+
+This result is specific to the stated critical oscillator algebra
+and its full, nonreduced arc relation.  It does not assert base change
+of centers for arbitrary vertex algebras, arbitrary self-pairing
+coefficients, reduced arc spaces, or additional jet completions.
+It also does not identify this finite coefficient model with the
+continuous-circle Nahm observable algebra.

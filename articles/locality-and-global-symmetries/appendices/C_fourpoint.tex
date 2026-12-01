@@ -1,0 +1,141 @@
+\section{Connected cycles and the nonprincipal source test}
+\label{app:fourpoint}
+
+\subsection{The alternating four-cycle coefficient}
+
+For finite quadratic Gaussian currents, a connected normal-ordered Wick graph has degree two at each insertion and is a single cycle. Four insertions give three unoriented cycles. In the alternating order $W,V,W,V$, let
+\begin{equation}
+ T_{\mathrm{alt}}=\Tr(M_WM_VM_WM_V),\qquad
+ T_{\mathrm{pair}}=\Tr(M_W^2M_V^2).
+\end{equation}
+The first cycle has coefficient $T_{\mathrm{alt}}$ and the other two have coefficient $T_{\mathrm{pair}}$. Their rational kernels obey
+\begin{equation}
+ \frac1{z_{12}z_{23}z_{34}z_{41}}
+ +\frac1{z_{12}z_{24}z_{43}z_{31}}
+ +\frac1{z_{13}z_{32}z_{24}z_{41}}=0.
+ \label{eq:cycle-kernel-identity}
+\end{equation}
+Since
+\begin{equation}
+ T_{\mathrm{alt}}-T_{\mathrm{pair}}
+       =\tfrac12\Tr[M_W,M_V]^2,
+\end{equation}
+the full alternating connected coefficient is
+\begin{equation}
+ \left\langle H_W(z_1)H_V(z_2)H_W(z_3)H_V(z_4)\right\rangle_{c,\nu^4}
+  =\frac{\nu^4}{2}
+       \frac{\Tr[M_W,M_V]^2}{z_{12}z_{23}z_{34}z_{41}}.
+ \label{eq:cycle-trace}
+\end{equation}
+For the matrices~\eqref{eq:subregular-matrices}, a single $p$ block gives
+\begin{equation}
+ T_{\mathrm{alt}}=\frac{p^2}{8b^4},\qquad
+ T_{\mathrm{pair}}=-\frac{p^2}{4b^4},\qquad
+ \tr[M_W,M_V]^2=\frac{3p^2}{4b^4}.
+\end{equation}
+Both $p=ik$ and $p=-ik$ contribute. Thus
+\begin{equation}
+ \Tr_{V_N}[M_W,M_V]^2
+       =-\frac3{2b^4}\sum_{k=1}^{N}k^2,
+\end{equation}
+and $\nu=\hc/(2\pi)$ gives~\eqref{eq:subregular-fourpoint}.
+
+The combinatorics can also be read directly from eight Gaussian legs. There are $105$ pairings in total. Normal ordering and connectivity retain $48$, with $16$ realizations for each of the three cycles. The factors $(1/2)^4$ from the quadratic insertions leave the cycle coefficient used in~\eqref{eq:cycle-trace}. This check keeps the symmetric source Hessians and the actual antisymmetric covariance, rather than inferring a sign from a formal current algebra.
+
+\subsection{A fixed test away from all spectral diagonals}
+
+A separated test must remove possible holomorphic additions to the propagator as well as local contact terms. Set
+\begin{equation}
+ u=z_1-z_2,\qquad v=z_3-z_4,\qquad
+ s=z_2-z_4,\qquad b_0=z_4.
+\end{equation}
+Choose fixed radii $\rho_1,\rho_2,R_0$ with
+$R_0>3\max(\rho_1,\rho_2)$, all inside a common spectral neighborhood. Define
+\begin{align}
+ \mathcal L F={}&\frac1{(2\pi i)^3}
+ \oint_{|s|=R_0}s\,\dd s
+ \oint_{|v|=\rho_2}\dd v
+ \oint_{|u|=\rho_1}\dd u\nonumber\\
+ &\hspace{15mm}\times
+ F(b_0+s+u,b_0+s,b_0+v,b_0).
+ \label{eq:fourpoint-test}
+\end{align}
+Every pairwise separation stays nonzero on these contours. The $u$ and $v$ residues require the Cauchy edges $12$ and $34$. The final $s^{-2}$ coefficient requires the two remaining Cauchy edges. A term with a jointly holomorphic covariance factor cannot survive. No bound on the size of that regular factor is needed, only a common domain of holomorphy independent of the cutoff.
+
+The Laurent coefficient of the cycle kernel~\eqref{eq:cycle-trace} is $-1$. Consequently,
+\begin{equation}
+ \mathcal L\langle H_WH_VH_WH_V\rangle_{c,\nu^4}
+   =-\frac{\nu^4}{2}\Tr_{V_N}[M_W,M_V]^2
+   =\frac{3\nu^4}{4b^4}\sum_{k=1}^{N}k^2.
+ \label{eq:fourpoint-tested}
+\end{equation}
+Average each contour over a small fixed radial interval and average $b_0$ against a compact smooth function. Cauchy's theorem preserves the coefficient. The resulting functional is one smooth compactly supported test away from every spectral diagonal, fixed independently of $N$. It annihilates all local contact distributions and proves that~\eqref{eq:subregular-fourpoint} has no distributional limit in the stated class.
+
+\subsection{The proper BFV source extension}
+
+The four-point coefficient is already present after proper reduction. One can also verify that it is not cancelled by the finite linearized nilpotent gauge sector.
+
+For an unrestricted affine orbit fluctuation $q\in\mathfrak{sl}_3$, write
+$a=(q_{11}-q_{22})/2$, $j=(q_{11}+q_{22})/2$ and $t=q_{32}$. The off-slice sources~\eqref{eq:subregular-invariants} give
+\begin{align}
+ M_W^{\mathrm{full}}q
+   &=\frac{[q,E_{32}]}{2b},\nonumber\\
+ M_V^{\mathrm{full}}q
+   &=\frac{[q,E_{13}]}{2b}+(R+\ad e)\eta_V^{(1)}(q),\nonumber\\
+ \eta_V^{(1)}(q)
+   &=-\frac{t\diag(1,0,-1)+(a+3j)E_{23}}{2b}.
+ \label{eq:full-source-matrices}
+\end{align}
+The last term comes from the actual invariant $V$ and must be retained. Both maps are symplectic for the unreduced orbit form, preserve the coisotropic constraint and preserve its null space $(R+\ad e)\mathfrak n$.
+
+At finite Fourier cutoff, use a symplectic Darboux splitting with physical coordinates $h$, proper gauge coordinates $x$ and their conjugates $p$, so the constraint is $p=0$. A preserving source has quadratic part
+\begin{equation}
+ H^{\mathrm{full}}=H^{\mathrm{phys}}
+     +p^{\mathsf T}C'h+p^{\mathsf T}A'x
+                        +\tfrac12p^{\mathsf T}D'p.
+ \label{eq:coisotropic-source}
+\end{equation}
+Introduce the proper ghost quartet with
+$Qx=-\gamma$, $Q\beta=p$, and
+$Qh=Qp=Q\gamma=0$. The extension is
+\begin{equation}
+ H^{\mathrm{ext}}-H^{\mathrm{phys}}
+  =Q\left(
+   \normal{\beta^{\mathsf T}C'h}
+   +\normal{\beta^{\mathsf T}A'x}
+   +\tfrac12\normal{\beta^{\mathsf T}D'p}\right).
+ \label{eq:bfv-exact-source}
+\end{equation}
+Applying $Q$ produces the three bosonic terms of~\eqref{eq:coisotropic-source} and the proper ghost source. The exact finite Gaussian Ward identity therefore identifies the connected extended-source and physical correlators.
+
+For the present two sources the induced matrices on the proper gauge parameters $(E_{21},E_{31})$ are
+\begin{equation}
+ A_W=\begin{pmatrix}0&0\\-1/(2b)&0\end{pmatrix},
+ \qquad A_V=0.
+ \label{eq:gauge-source-matrices}
+\end{equation}
+Every gauge word containing $V$ vanishes and $A_W^2=0$. In particular, the gauge traces of $WW$, $VV$, $WV$, $WVWV$ and $WWVV$ vanish. The proper ghost extension cannot remove the physical alternating four-point coefficient.
+
+This is a finite linearized BFV comparison for specified sources. It does not assert that a Fourier cutoff closes the nonlinear gauge algebra or solves the interacting four-dimensional quantum master equation.
+
+\subsection{The general Lie-word test}
+
+Let $A$ denote the action on test labels, so a finite quadratic Gaussian current satisfies
+\begin{equation}
+ J_A(z)J_B(w)\sim
+   -\frac{\nu^2\Tr(AB)}{2(z-w)^2}
+                 +\nu\frac{J_{[A,B]}(w)}{z-w}.
+ \label{eq:finite-quadratic-current}
+\end{equation}
+Coordinate-column matrices use the opposite convention for the Hamiltonian bracket; the even trace tests above are unchanged.
+
+Let $U,V$ be bracketed Lie words of lengths $r,s$ in a fixed finite list of candidate matrices. Fuse the leaves of each word by successive simple-pole residues, then take the double-pole coefficient between the two resulting roots. The resulting functional satisfies
+\begin{equation}
+ \mathcal L_{U,V}
+ \langle J_{i_1}(z_1)\cdots J_{i_{r+s}}(z_{r+s})\rangle_c
+       =-\frac{\nu^{r+s}}2\Tr\bigl(U(A)V(A)\bigr).
+ \label{eq:lie-word-test}
+\end{equation}
+To see this directly, a connected quadratic Wick graph is a cycle. A simple-pole fusion selects a Cauchy edge and leaves a connected cycle with one fewer vertex, with the matrix commutator in~\eqref{eq:finite-quadratic-current}. An intermediate central contraction would split off a proper component and is absent from the connected correlator. After $r+s-2$ such fusions, the last double contraction gives the trace in~\eqref{eq:lie-word-test}. Every selected edge is a Cauchy edge, so holomorphic additions vanish.
+
+Choose descendant contour radii much smaller than ancestor radii and keep them all inside one fixed spectral patch. Every leaf-to-leaf difference is controlled by its first separating ancestor and stays away from zero. Radial averaging, as above, gives a fixed smooth test away from all diagonals. Hence convergence of all connected correlators requires convergence of the trace pairing for every two fixed Lie words. The nonprincipal example uses $U=V=[M_W,M_V]$ and fails this necessary condition at four points.

@@ -1,0 +1,351 @@
+\section{Artin matching and pointwise classical formality at two resonant seeds}
+\label{sec:m4-formal-Artin-matching}
+
+The ordinary monodromy classification can be strengthened in
+the nilpotent directions needed for formal deformation theory.
+This is a classical statement in the already specified regular
+normal domain.  In particular, smoothness of a reduced set of
+complex solutions is not substituted for smoothness of its
+full Artin deformation functor.
+
+\subsection{The period equations over an Artin base}
+
+Let $R$ be a finite-dimensional local Artin
+$\mathbb C$-algebra with maximal ideal $\mathfrak m$ and
+residue field $\mathbb C$.  Consider deformations over $R$
+of a fixed allowed square-period solution from
+Theorem~\ref{thm:m4-rankn-nonlinear-matching}.
+Smooth functions and holomorphic functions with coefficients
+in $R$ mean the tensor product of the corresponding scalar
+spaces with this finite-dimensional algebra.
+Fundamental matrices, Laurent expansions and the interval
+normal-gauge construction are therefore defined
+coefficientwise.  Write $M_{L,0},M_{R,0}$ for the fixed
+residue monodromies, and choose their common semisimple
+representative $M_0$.
+
+\begin{theorem}[No nilpotent thickening of the allowed monodromy orbit]
+\label{thm:m4-Artin-period-rigidity}
+An invertible holomorphic bridge satisfying the three
+square-period equations over $R$ forces $M_L$ and $M_R$
+to be conjugate over $SL_n(R)$ to the fixed matrix $M_0$.
+In particular, their eigenvalues have no nilpotent variation,
+and no infinitesimal Jordan part is admitted.
+After choosing local determinant-one conjugating frames,
+the bridges are exactly
+\begin{equation}
+ C(z)=\bigoplus_\lambda e^{ik_\lambda z}C_\lambda,
+ \quad C_\lambda\in GL_{d_\lambda}(R),
+ \quad\prod_\lambda\det C_\lambda=1,
+ \label{eq:m4-Artin-bridge-blocks}
+\end{equation}
+with the same fixed eigenvalues
+$\lambda=\delta_\lambda e^{\pi k_\lambda}$ as the residue
+solution.  The statement is functorial in local Artin
+base change, although a choice of conjugating frames is
+not canonical.
+\end{theorem}
+
+\begin{proof}
+The period equations are
+\begin{equation}
+ M_LC=CM_R,\qquad C(z+2\pi)=C(z),\qquad
+ C(z+2\pi i)=M_L^{-1}C(z)M_R^{-1}.
+\end{equation}
+The invertible matrix $C(0)$ conjugates $M_R$ to $M_L$.
+After this constant change of frame, use a common matrix
+$M$ and write $C$ for the correspondingly changed bridge.
+It commutes with $M$ and satisfies
+$C(z+2\pi i)=M^{-2}C(z)$.
+Put $A=M^{-2}$ and expand
+$C(z)=\sum_{k\in\mathbb Z}C_ke^{ikz}$.
+The coefficient equations are
+\begin{equation}
+       (A-e^{-2\pi k}\mathbf1)C_k=0.
+ \label{eq:m4-Artin-Laurent-equations}
+\end{equation}
+
+Let $S$ be the finite set of integers whose constants
+$e^{-2\pi k}$ occur in the residue spectrum of $A$.
+For $k\notin S$, the matrix
+$A-e^{-2\pi k}\mathbf1$ has invertible residue and hence
+is invertible over $R$.  Therefore $C_k=0$ exactly.
+There is no convergence estimate to prove for the remaining
+expansion: only the finite set $S$ survives.
+For the square-free polynomial
+\begin{equation}
+ p(t)=\prod_{k\in S}(t-e^{-2\pi k}),
+\end{equation}
+equation \eqref{eq:m4-Artin-Laurent-equations} implies
+$p(A)C_k=0$ for every surviving $k$.
+Consequently $p(A)C(0)=0$, and invertibility gives
+\begin{equation}
+                              p(A)=0
+ \label{eq:m4-Artin-squarefree-polynomial}
+\end{equation}
+over $R$, not only modulo $\mathfrak m$.
+
+The Lagrange polynomials for the distinct complex roots
+of $p$ define mutually orthogonal idempotents
+$E_k\in\operatorname{End}_R(R^n)$ with sum one and
+$AE_k=e^{-2\pi k}E_k$.
+Their images are finite projective $R$-modules, hence
+free because $R$ is local.  Their ranks equal the fixed
+residue ranks.
+Since $M$ commutes with $A$, it preserves each image,
+and there $M^2=e^{2\pi k}\mathbf1$.
+The two roots $\pm e^{\pi k}$ differ by a unit.
+The corresponding two spectral idempotents further
+split each image, and $M$ acts by the fixed scalar
+$\delta e^{\pi k}$ on each resulting free summand.
+This excludes all nilpotent eigenvalue and Jordan
+corrections.  It also separates the two signs when
+their squared eigenvalues agree.
+
+Choose bases of these summands lifting bases at the
+residue point.  They give a $GL_n(R)$ conjugator to
+$M_0$.  Its determinant can be corrected by multiplying
+one basis vector in an eigenblock by the inverse
+determinant; this correction centralizes $M_0$.
+The conjugator can therefore be taken in $SL_n(R)$.
+Commutation with $M_0$ now makes $C$ block diagonal on
+equal-eigenvalue summands, and
+\eqref{eq:m4-Artin-Laurent-equations} leaves precisely
+the single exponent $k_\lambda$ in each block.
+The determinant exponential is one because the fixed
+residue ranks obey $\sum_\lambda d_\lambda k_\lambda=0$.
+This proves \eqref{eq:m4-Artin-bridge-blocks}, including
+its determinant condition.
+Conversely those blocks obey all period equations.
+The polynomial projectors and the equations commute
+with Artin base change, proving the functorial assertion
+before making the noncanonical frame choices.
+\end{proof}
+
+\begin{corollary}[Formal smoothness of the ordinary solution functor]
+\label{cor:m4-Artin-ordinary-smoothness}
+In the fixed square-period monodromy stratum, the ordinary
+proper-solution functor over local Artin bases is formally
+smooth at every point covered by the companion-framed
+normal domain and the monodromy submersion charts.
+Locally, after choosing conjugating frames, its Artin
+points are the product of two monodromy-orbit fibers and
+the smooth centralizer $Z_{SL_n}(M_0)$.
+There is no additional nilpotent thickening of these
+factors hidden in the period constraints.
+\end{corollary}
+
+\begin{proof}
+The split monodromy charts of
+Proposition~\ref{prop:m4-monodromy-submersion} arise from
+a finite-dimensional implicit-function problem with
+smooth bump controls.  Their coefficient maps are
+complex analytic on the intermediate $C^0$ Banach
+space and preserve smooth functions.
+Their Taylor series can therefore be evaluated on every
+nilpotent Artin ideal, with finitely many terms.
+The conjugacy orbit of the fixed semisimple $M_0$ and
+its determinant-one block centralizer are smooth
+complex algebraic varieties.  Local orbit sections
+and group charts have the same formal base-change
+property.
+Theorem~\ref{thm:m4-Artin-period-rigidity} identifies
+the entire period-constrained Artin functor with
+these factors.  Each factor lifts across every small
+Artin extension, so their product does also.
+
+This description gives actual admitted bulk fields.
+The residue bridge already has a fixed null-homotopy.
+An $R$-valued bridge divided by its residue lift is
+congruent to the identity modulo $\mathfrak m$, so
+its logarithm is a finite nilpotent matrix polynomial.
+Its trace is zero because the ratio has determinant one,
+so exponentiating a scalar multiple stays in $SL_n(R)$.
+The path obtained by multiplying that logarithm by
+a collar cutoff extends the deformation of the
+bridge through the interval.
+The normal-gauge and proper-companion constructions
+likewise use finite nilpotent ODE recursions.
+Their uniqueness excludes proper stabilizers over
+Artin bases, just as over $\mathbb C$.
+Thus the product describes the ordinary truncation
+of the specified formal relative problem, rather
+than merely an auxiliary monodromy parameter space.
+\end{proof}
+
+\subsection{What formal smoothness implies for a minimal model}
+
+We use the cohomological convention in which the tangent
+complex has $V$ in degree zero and $W$ in degree one.
+Its controlling dg Lie algebra has $V$ in degree one
+and $W$ in degree two.
+The transfer and the nilpotent Maurer--Cartan comparison
+are standard homotopical perturbation theory; see
+Getzler \cite[Theorem~1]{M4GetzlerHPT2018} and
+\cite[Proposition~4.9]{M4GetzlerLie2009}.
+The following elementary argument states exactly the
+extra conclusion supplied by ordinary Artin smoothness
+when these are the only two cohomological degrees.
+
+\begin{lemma}[A two-degree minimal model with smooth Artin functor]
+\label{lem:m4-Artin-smooth-minimal}
+Let a continuous formal $L_\infty$-model be defined on
+$V[{-1}]\oplus W[{-2}]$, meaning $V$ has Lie degree one
+and $W$ Lie degree two, with zero unary bracket and
+zero curvature.  Suppose its ordinary Maurer--Cartan
+functor on finite local Artin $\mathbb C$-algebras is
+formally smooth.  Then every higher bracket vanishes.
+The assertion remains true for infinite-dimensional
+$V,W$ provided the brackets are defined continuous
+multilinear maps and the model realizes the stated
+Artin functor.
+\end{lemma}
+
+\begin{proof}
+An $n$-ary Lie bracket has cohomological degree $2-n$.
+If any input lies in $W$, its output has degree at
+least three and must vanish.
+The only possible operations are consequently
+\begin{equation}
+ F_n:\operatorname{Sym}^nV\longrightarrow W,
+                         \qquad n\geq2.
+ \label{eq:m4-residual-higher-brackets}
+\end{equation}
+There is no degree-zero Lie part and hence no residual
+gauge quotient of this Maurer--Cartan set.
+Suppose $n$ is the least arity with $F_n\ne0$.
+Polarization in characteristic zero gives $v\in V$
+with $F_n(v,\ldots,v)\ne0$.
+The element $tv$ solves the Maurer--Cartan equation
+over $\mathbb C[t]/(t^n)$.
+Any lift to $\mathbb C[t]/(t^{n+1})$ has the form
+$tv+t^nw$.  Its equation at order $t^n$ is
+\begin{equation}
+                    \frac{t^n}{n!}F_n(v,\ldots,v)=0.
+\end{equation}
+The correction $t^nw$ cannot change this term; all
+other operations have larger arity.
+This contradicts formal smoothness for that small
+extension.  Hence no first nonzero operation exists.
+Polarization uses only a finite span of input vectors,
+so the same proof applies to the stated continuous
+infinite-dimensional model.
+\end{proof}
+
+If a separately constructed cyclic model writes
+$F=dS$ in degree-zero/degree-minus-one BV coordinates,
+the lemma gives $dS=0$, so its formal effective
+potential is constant.  It is not enough to know
+only reduced complex points: the formal critical
+locus of $S(x)=x^3$ has a smooth reduced point but
+the first-order solution $x=t$ over
+$\mathbb C[t]/(t^2)$ does not lift over
+$\mathbb C[t]/(t^3)$.
+
+\subsection{Application at the two explicitly split rank-one seeds}
+
+\begin{corollary}[Pointwise continuous classical homotopy abelianity]
+\label{cor:m4-resonant-pointwise-formality}
+At the $R$-fixed spectral-bridge seeds
+$\beta=1/2$ and $\beta=iN/2$ with
+$N\in\mathbb Z\setminus\{0\}$, $a=1$,
+the specified continuous classical proper relative
+deformation problem is homotopy abelian at the point.
+More explicitly, it has a continuous formal
+$L_\infty$ quasi-isomorphism to its cohomology with
+all higher brackets zero.
+The tangent/equation spaces are exactly the $V,W$
+of \eqref{eq:m4-resonant-all-mode-cohomology} or
+\eqref{eq:m4-resonant-central-cohomology}, respectively.
+\end{corollary}
+
+\begin{proof}
+Use the actual proper bulk dg Lie algebra and the
+interval comparison of
+Proposition~\ref{prop:m4-relative-interval-comparison}.
+The proofs of
+Theorems~\ref{thm:m4-resonant-all-modes} and
+\ref{thm:m4-resonant-central-tangent} give continuous
+homotopy splittings, not just vector-space cohomology
+identifications.
+The source Fourier inverse is bounded away from its
+kernel by the nonzero lattice gap; its projection
+onto the polarized circle is continuous on smooth
+functions.
+The ambient elliptic contraction and harmonic
+projection are continuous, the remaining cone
+reductions are finite-rank linear operations, and
+the regular interval integration/cutoff homotopy
+preserves the admitted normal domain.
+Their composition is a continuous contraction of
+the actual tangent complex onto the displayed
+$H^0=V$, $H^1=W$, with all other degrees absent.
+Standard normalization of its side conditions uses
+only compositions and sums of these continuous maps.
+
+The bulk Lie bracket is continuous on this smooth
+domain, including the endpoint trace subalgebras.
+Transfer along the contraction is therefore defined:
+each fixed arity is a finite sum over rooted trees,
+whose vertices use the bracket and whose edges use
+the contraction.  Every term is a continuous
+multilinear map.  Over an Artin ideal
+$\mathfrak m^r=0$, only arities below $r$ occur, so
+there is no unproved convergence of an infinite
+analytic tree sum.
+The same finite nilpotent recursion gives the
+Maurer--Cartan equivalence with the actual proper
+formal problem; all homotopies and gauge parameters
+remain in that domain.
+
+The transferred Lie degrees are one and two, with
+zero unary bracket.  By
+Corollary~\ref{cor:m4-Artin-ordinary-smoothness}, its
+entire ordinary Artin functor is formally smooth.
+Lemma~\ref{lem:m4-Artin-smooth-minimal} therefore kills
+every transferred operation.
+This proves the asserted pointwise continuous formal
+homotopy abelianity.
+\end{proof}
+
+The contractions at these $R$-fixed seeds can be chosen
+$R$-equivariant, as in the stated tangent splittings.
+The finite-tree transfer is then $R$-equivariant as well.
+Its abelian formal model retains the nonzero Fourier
+weights of the physical circle action; formality does
+not provide an $R$-null-homotopy.
+The degree-one tangent/equation classes also remain.
+They are the residual derived directions, while the
+minimal nonlinear obstruction maps into them vanish;
+the corollary does not replace the derived problem
+by its ordinary truncation.
+
+\paragraph{What the corollary does not identify.}
+This is a statement about the chosen classical formal
+moduli problem at the two specified seeds.  It does
+not supply a single global trivialization over all
+monodromy strata, a quantum formality theorem, or a
+five-dimensional localization measure.
+The contraction and resulting quasi-isomorphism are
+generally nonlocal: they use Fourier inverses, an
+elliptic Green operator and interval transport.
+They are not asserted to be local differential
+operators or maps of local factorization systems.
+Homotopy abelianity of this pointwise deformation
+problem therefore neither abelianizes the physical
+boundary PVA/Poisson bracket nor proves local
+factorization formality.
+Nor does it automatically give a perfect
+$T^*[-1]$ description in the usual derived-stack
+category.  The inherited cyclic pairing identifies
+equation modes with the declared smooth density
+dual; the full continuous dual of smooth functions
+contains distributions and is a different space.
+The transfer just used was not asserted to be a
+cyclic Darboux transformation for that weak pairing.
+A global symplectic/shifted-cotangent identification
+therefore remains an additional question.
+The result does, however, exclude nontrivial
+classical minimal higher products as an obstruction
+at these two actual periodic seeds in the specified
+continuous formal category.

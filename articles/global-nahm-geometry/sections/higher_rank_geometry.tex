@@ -1,0 +1,376 @@
+\section{Constant oper bridges in higher rank}
+\label{sec:m4-higher-rank-bridges}
+
+The compact-curve obstruction and the physical bridge coordinate are
+not restricted to rank one.  This section proves a constant-oper
+matching criterion for $SL_n$, gives an explicit $SL_3$ example, and
+explains the proper classical DS slice used in the comparison.
+It does not construct a quantum $W_3$ OPE.
+
+\subsection{A global companion slice using only differential polynomials}
+
+Let $e=\sum_{j=1}^{n-1}E_{j,j+1}$, and let
+\[
+ h=\operatorname{diag}\left(\frac{n-1}{2},\frac{n-3}{2},
+                   \ldots,-\frac{n-1}{2}\right).
+\]
+Consider $B\in e+\mathfrak b_-$ and $c\in\mathfrak n_-$ on
+$Y=S^1_\tau\times E_0$, with flatness
+$D_aB-(R+\operatorname{ad}B)c=0$.  The gauge convention is
+$B^g=g^{-1}Bg+g^{-1}Rg$, and similarly for $c$ with derivative $D_a$.
+
+\begin{proposition}[Proper global companion gauge]
+\label{prop:m4-companion-gauge}
+There is a unique lower unipotent gauge transformation $g(B)$ taking
+$B$ to a companion matrix
+\begin{equation}
+ B_{\rm comp}=
+ \begin{pmatrix}
+ 0&1&0&\cdots&0\\
+ 0&0&1&\cdots&0\\
+ \vdots&&\ddots&\ddots&\vdots\\
+ 0&0&\cdots&0&1\\
+ -q_n&-q_{n-1}&\cdots&-q_2&0
+ \end{pmatrix}.
+ \label{eq:m4-companion}
+\end{equation}
+Its entries and the $q_j$ are differential polynomials in the entries
+of $B$ and finitely many $R$ derivatives.  They are therefore globally
+defined whenever $B$ is globally smooth.
+In this gauge, the polarized flatness equations are exactly
+$c^g=0$ and $D_aq_j=0$ for $2\le j\le n$.
+The transformation is proper in the principal singular frame.
+\end{proposition}
+
+\begin{proof}
+Starting from the row vector $\ell_0=(1,0,\ldots,0)$, define
+\[
+ \ell_{j+1}=\ell_j B-R\ell_j,\qquad 0\le j<n.
+\]
+Because $B$ has unit superdiagonal and no entries above it, $\ell_j$
+has support in its first $j+1$ entries and its $(j+1)$st entry is one.
+The matrix $G$ with rows $\ell_0,\ldots,\ell_{n-1}$ is thus lower
+unipotent.  For $g=G^{-1}$,
+\[
+ B^g=(GB-RG)G^{-1}
+\]
+has the displayed first $n-1$ rows.  Its trace is zero, because
+$\operatorname{Tr}B^g=\operatorname{Tr}B-R\log\det G=0$.
+This gives the last zero entry and defines the remaining $q_j$.
+The recursion also proves uniqueness: the first row of any lower
+unipotent $G$ is $\ell_0$, and its next row is forced by the
+companion requirement.
+
+The transformed $c^g$ remains strictly lower triangular.  In the
+first row of flatness, $D_aB_{\rm comp}$ and the first row of
+$c^g$ vanish, forcing the second row of $c^g$ to vanish.
+Inductively the $(j+1)$st row vanishes once the first $j$ rows do.
+Therefore $c^g=0$, and the last row of flatness is $D_aq_j=0$.
+Conversely these equations imply all components of flatness.
+
+Finally, each matrix entry of $\log g$ lies in negative principal
+grade.  Undoing the regular frame multiplies a grade-$(-m)$
+entry by $\sigma^m$, $m>0$, so $g_{\rm sing}\to1$ at the Nahm
+pole.  Smoothness on the compact boundary makes this limit uniform.
+This is properness in the original frame, rather than merely
+membership in a chosen nilpotent trace algebra.
+\end{proof}
+
+The companion-gauge construction is the usual classical DS mechanism.
+Its role here is to check globality and the actual singular-frame
+gauge condition in the polarized four-dimensional boundary.
+There is also a formal derived statement.  Change field coordinates
+from $B$ to $(G,q_2,\ldots,q_n)$ and from $c$ to $c^g$.  Gauge
+coordinates and their ghosts form contractible pairs.  The first
+$n-1$ rows of curvature eliminate the entries of $c^g$ by a
+triangular system with unit pivots; the corresponding Koszul
+generators give a second collection of contractible pairs.
+The residual equations are the independent linear equations
+$D_aq_j=0$.  This gives, in the polynomial/formal Koszul--BRST
+model, $n-1$ copies of the scalar trace complex.  No inverse of
+$D_a$ is used in this reduction.  In particular, on a nonresonant
+elliptic polarization every globally smooth classical oper
+coefficient is constant, whether or not the Diophantine bound
+holds.  Its derived obstruction space can nevertheless depend
+on that bound.
+
+% Optional insertion into the higher-rank geometry section.
+% This strengthens the rank-one proper radial lemma by an explicit estimate.
+
+\begin{lemma}[Proper radial gauge in every $SL_n$ principal grade]
+\label{lem:m4-rankn-proper-radial}
+Let
+$h=\operatorname{diag}((n-1)/2,(n-3)/2,\ldots,-(n-1)/2)$,
+$S=\sigma^h$, and suppose the regular-frame connection
+$\widetilde A=A^{S^{-1}}$ is smooth up to the left endpoint.
+Assume that the original normal leading residue is fixed:
+$\sigma(A_\sigma-h/\sigma)\to0$.
+There is a smooth radial gauge $k$, $k(0)=1$, such that
+$\widetilde A^k_\sigma=0$, and its original-frame counterpart
+$g=S^{-1}kS$ tends to the identity.  It preserves the regular
+tangential trace.  All estimates hold uniformly in smooth tangential
+parameters.  The opposite endpoint has the same statement in its
+opposite principal grading.
+\end{lemma}
+
+\begin{proof}
+For an upper entry $i<j$, conjugation by $S^{-1}$ multiplies
+$(\widetilde A_\sigma)_{ij}$ by $\sigma^{-(j-i)}$.
+The residue condition therefore says
+$(\widetilde A_\sigma)_{ij}=o(\sigma^{j-i-1})$.
+Smoothness improves this to $O(\sigma^{j-i})$.
+All diagonal and lower entries are $O(1)$.
+
+Solve $k'=-\widetilde A_\sigma k$, $k(0)=1$.
+The Peano--Baker expansion for its $(i,j)$ entry is a sum over
+matrix paths $i=i_0,i_1,\ldots,i_r=j$ with $r\ge1$.
+The corresponding product has order at least
+\[
+ \sigma^{\sum_{s=0}^{r-1}\max(i_{s+1}-i_s,0)},
+\]
+and its $r$ ordered integrations supply a further factor
+$\sigma^r/r!$ in the uniform estimate.  When $i<j$, the exponent
+in the sum is at least $j-i$.  Summing the convergent expansion gives
+\[
+ k_{ij}=O(\sigma^{j-i+1})\quad(i<j),\qquad
+ k_{ii}-1=O(\sigma),\qquad
+ k_{ij}=O(\sigma)\quad(i>j).
+\]
+The same bounds for tangential derivatives follow from the
+parameter-dependent ODE or by differentiating the uniformly
+convergent expansion.  Since
+$g_{ij}=\sigma^{i-j}k_{ij}$, every upper off-diagonal entry of $g$
+is $O(\sigma)$; the lower entries vanish at least as fast, and the
+diagonal tends to one.  Thus the gauge is genuinely proper.
+Its regular endpoint value is the identity, so the trace is
+unchanged.  For a flat connection radial gauge makes the regular
+tangential coefficients independent of $\sigma$.
+\end{proof}
+
+For a gauge intertwining two admitted regular-frame connections,
+the normal equation is the smooth matrix ODE
+$k'=k\widetilde A'_\sigma-\widetilde A_\sigma k$.
+It extends $k$ smoothly and invertibly to the endpoint without an
+extra smoothness assumption on the gauge.  If $S^{-1}kS\to1$,
+its regular boundary matrix is lower unitriangular.  After both
+fields are radialized the normal equation sets $k'=0$.
+Thus the residual trace gauge group is exactly $N_-$ in this
+domain, as required by the companion reduction.
+
+The extra normal-domain hypothesis matters for high grades:
+an upper grade-$m$ normal coefficient must be $O(\sigma^m)$,
+not merely $O(\sigma)$.  This follows from the fixed leading residue
+only because smoothness in the regular frame was assumed.
+The lemma and the unique proper companion gauge justify the
+constant-endpoint reduction in this specified smooth normal domain.
+They do not classify arbitrary weighted Nahm domains.
+
+\subsection{A lattice matching criterion for semisimple constant opers}
+
+Let $B_L,B_R$ be regular semisimple constant companion matrices
+with eigenvalues
+$\beta_1^L,\ldots,\beta_n^L$ and
+$\beta_1^R,\ldots,\beta_n^R$, each list summing to zero.
+Use ordered eigenbases on the two sides.  A normalized periodic
+bridge is a smooth map $G:Y\to SL_n(\mathbb C)$ satisfying
+\begin{equation}
+ \partial_\tau G=GB_R-B_LG,\qquad
+ \partial_{\bar z}G
+       =-\frac{i\bar a}{2}(B_LG+GB_R).
+ \label{eq:m4-rankn-bridge-equations}
+\end{equation}
+These equations compare the original opposite polarizations
+$A_{\bar z}^{L}=i\bar a B_L/2$ and
+$A_{\bar z}^{R}=-i\bar a B_R/2$.
+They refer to a fixed product bundle and fixed normalized endpoint
+frames.
+
+\begin{theorem}[Perfect-matching criterion]
+\label{thm:m4-rankn-matching}
+Form a bipartite graph whose left and right vertices are the two
+ordered eigenvalue lists.  Allow the edge $i\to j$ precisely when
+there exist integers $N_{ij},K_{ij},L_{ij}$ such that
+\begin{equation}
+ \beta_j^R-\beta_i^L=iN_{ij},\qquad
+ \bar a(\beta_j^R+\beta_i^L)=-K_{ij}-iL_{ij}.
+ \label{eq:m4-rankn-lattice}
+\end{equation}
+There exists a periodic bridge \eqref{eq:m4-rankn-bridge-equations}
+if and only if this graph has a perfect matching.
+For each such matching there is a monomial bridge, with the
+nonzero entry on its $i$th matched edge proportional to
+\begin{equation}
+ \exp\bigl(i(N_i\tau+K_ix+L_iy)\bigr).
+ \label{eq:m4-rankn-character}
+\end{equation}
+The spectral permutation matrix in the eigenbasis is distinct from the fixed principal Weyl normalization of the original Nahm residue. These bridges are null-homotopic as maps to $SL_n(\mathbb C)$
+and hence extend across the interval to smooth complex flat
+connections with the corresponding exact Nahm collars.
+\end{theorem}
+
+\begin{proof}
+In the chosen eigenbases the bridge equations decouple entry by
+entry.  The first equation forces the $\tau$ Fourier index to
+satisfy $\beta_j^R-\beta_i^L=iN$.  The second, on a character
+$e^{i(Kx+Ly)}$, requires
+\[
+ \frac{iK-L}{2}
+       =-\frac{i\bar a}{2}(\beta_i^L+\beta_j^R),
+\]
+which is precisely the second condition in
+\eqref{eq:m4-rankn-lattice}.  For an allowed edge there is exactly
+one such Fourier character, up to its constant coefficient.
+For a forbidden edge the entry vanishes identically.
+Since $\det G=1$, at least one term in the determinant expansion
+is nonzero, and its edges give a perfect matching.
+
+Conversely take a perfect matching, with corresponding
+permutation $w$.  Tracelessness gives
+\[
+ \sum_iN_i=\sum_iK_i=\sum_iL_i=0.
+\]
+The product of the matched characters is consequently one.
+Choose nonzero constants $c_i$ with
+$\prod_i c_i=\operatorname{sgn}(w)$.
+The matrix with entries
+$G_{i,w(i)}=c_i e^{i(N_i\tau+K_ix+L_iy)}$
+and all other entries zero has determinant one and satisfies both
+equations.
+
+The diagonal character matrix of determinant one factors as a
+product of matrices having $\chi_i,\chi_i^{-1}$ in positions
+$i,n$ and ones elsewhere.  Each factor is the composite of a
+map to $S^1$ and the diagonal loop
+$S^1\to SL_2(\mathbb C)\subset SL_n(\mathbb C)$.
+That loop is null-homotopic.  Contracting the factors and the
+constant determinant-one permutation matrix gives a smooth
+homotopy of the bridge to the identity.  Use this homotopy as
+an interval gauge interpolation of the left flat partial
+connection, constant in each collar.  The endpoint bridge
+equation makes the right endpoint connection the required one.
+Finally reattach the singular principal frames.  Flatness is
+preserved under this gauge construction, and the leading poles
+are exactly the prescribed poles.
+\end{proof}
+
+The existence criterion is a statement about complex classical
+solutions.  It does not select a real moment-map solution or the
+five-dimensional localization cycle.  Regular semisimplicity
+also matters: substituting zero eigenvalues into this criterion
+does not classify a nonzero nilpotent Jordan block.
+
+\subsection{The universal opposition branch and its physical torus}
+
+Take equal endpoint spectra
+\begin{equation}
+ \beta_i=i\rho_i,\qquad
+ \rho_i=\frac{n+1-2i}{2},\qquad 1\le i\le n.
+ \label{eq:m4-principal-spectrum}
+\end{equation}
+The circle monodromy is central, since all $\rho_i$ differ by
+integers.  The reverse permutation $w_0(i)=n+1-i$ has
+$\beta_{w_0(i)}=-\beta_i$, so it satisfies the matching criterion
+for every $a\ne0$, with $K_i=L_i=0$ and $N_i=-2\rho_i$.
+Fix a determinant-one monomial representative $W_0$ of the
+reverse permutation.  The bridges
+\begin{equation}
+ G_{\boldsymbol c}(\tau)
+   =\operatorname{diag}
+       (c_i e^{-2i\rho_i\tau})\,W_0,\qquad
+ \prod_i c_i=1,
+ \label{eq:m4-rankn-torus-bridge}
+\end{equation}
+form a torus $T\simeq(\mathbb C^\times)^{n-1}$.
+Once the endpoints are in their unique proper companion gauges,
+proper transformations have trivial stabilizer there and do not
+identify different $\boldsymbol c$.
+Circle translation acts by
+\begin{equation}
+ c_i\longmapsto e^{-2i\rho_i s}c_i,\qquad
+ R=-2i\sum_i\rho_i c_i\frac{\partial}{\partial c_i},
+ \label{eq:m4-rankn-translation}
+\end{equation}
+with the vector field tangent to $\prod c_i=1$.
+Thus a global physical circle charge survives even when every
+endpoint oper coefficient is constant.
+
+For example, in $SL_3$ take
+\begin{equation}
+ B=
+ \begin{pmatrix}
+ 0&1&0\\0&0&1\\0&-1&0
+ \end{pmatrix},\qquad
+ \det(\lambda-B)=\lambda^3+\lambda,\qquad
+ (\beta_1,\beta_2,\beta_3)=(i,0,-i).
+ \label{eq:m4-sl3-example}
+\end{equation}
+In an eigenbasis choose
+$W_0=\left(\begin{smallmatrix}0&0&1\\0&-1&0\\1&0&0\end{smallmatrix}\right)$.
+Then the bridge has weights $(-2,0,2)$ on its three diagonal
+parameters, subject to their product being one.
+This is a genuinely higher-rank geometric example; it is
+independent of any unproved quantization of the nonlinear
+$W_3$ composite field.
+
+\subsection{Formal derived consequences on the opposition component}
+
+There is a direct higher-rank version of the rank-one finite
+formal model, provided the same classical cyclic deformation
+problem and normal domain are used.
+For nonresonant $a$, the joint circle--Dolbeault complex of each
+root is acyclic at \eqref{eq:m4-principal-spectrum}.
+Indeed its covariant circle derivative is invertible except at
+one nonzero integer circle mode, and at that mode its remaining
+Dolbeault operator is one of the nonresonant scalar operators.
+The constant Cartan complex therefore gives a strict
+quasi-isomorphism to the ambient deformation dg Lie algebra.
+
+The companion reduction supplies $n-1$ scalar DS complexes.
+Near a regular spectrum the change from companion coefficients
+to ordered eigenvalues is invertible, with Vandermonde
+Jacobian.  The right endpoint must first be identified using
+the actual longest Weyl permutation: it acts on the full
+Cartan by $w_0$, which is not $-1$ in rank greater than one.
+With $d=i\bar a/2$, the right map in the left chart is
+\[
+ \beta_R\longmapsto w_0\beta_R+2\beta_0,\qquad
+ c_R\longmapsto-d\,w_0\beta_R .
+\]
+Its tangent column is $(w_0\delta\beta_R,-d\,w_0\delta\beta_R)$;
+the equation coordinate transforms by the same $w_0$.
+After this invertible relabeling of the right Cartan, the
+two endpoint maps have slopes $+d$ and $-d$ in every Cartan
+direction.  They are transverse.  As in rank one,
+the isomorphism fiber over the ambient Cartan stabilizer
+contributes the physical torus $T$, and one odd equation
+coordinate remains in each Cartan direction.
+For a nonresonant Diophantine polarization this yields the
+formal classical model
+\begin{equation}
+ \widehat{\mathfrak M}_{\rm opp}
+    \simeq \widehat{T^*[-1]T}_{\,T}.
+ \label{eq:m4-rankn-shifted-cotangent}
+\end{equation}
+The hat denotes transverse formal completion along the
+displayed bridge component, not an identification of every
+component of the analytic moduli problem.
+The cyclic pairing is the transgression of
+$2b\,\operatorname{Tr}$ and pairs the Cartan bridge variations
+with the residual equation coordinates.
+
+For a nonresonant non-Diophantine polarization the same
+classical bridge torus remains, but the tangent obstruction
+space has in addition
+\begin{equation}
+ \mathfrak t\otimes(K_a\oplus K_{-a}),\qquad
+ K_{\pm a}=\ker\Pi/
+                   D_{\pm a}C^\infty(Y).
+ \label{eq:m4-rankn-extra-obstructions}
+\end{equation}
+These quotients are infinite dimensional and non-Hausdorff.
+Consequently the smooth classical derived problem in that
+completion is not represented near this component by the
+finite perfect model \eqref{eq:m4-rankn-shifted-cotangent}.
+This is a completion-dependent statement about the specified
+classical deformation problem, not a new general theorem
+replacing shifted symplectic geometry.

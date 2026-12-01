@@ -1,0 +1,321 @@
+\section{The quadratic correction and its commuting completion}
+\label{sec:quadratic}
+
+The defect has a solvable resonant part. Its paired Fourier configurations are controlled by a commuting-matrix construction, but only after the actual heat tensor has been identified with that construction. We first prove the infinite-mode operator statement and then translate it into a physical first-jet field. The finite matrix ansatz is established \cite{OwusuWaghYuzbashyan2009,YuzbashyanShastryScaramazza2016}; the continuum limit and its heat-tensor normalization are essential here.
+
+\subsection{The paired fourth tensor is a Loewner matrix off the diagonal}
+
+Use the unscaled heat function
+$F_t=\operatorname{Tr}(e^{tL_h}-e^{tR^2})$ and its Taylor tensor
+$T_t=T_{t,4}$.  For positive integers $a,b$ define
+\begin{equation}
+ A_t(a,b)=\frac{T_t(a,-a,b,-b)}{ab},
+ \qquad
+ g_t(a)=\frac23t\,\partial_t C_t(a),
+ \label{eq:heat-Loewner-definitions}
+\end{equation}
+where $C_t$ is the exact quadratic coefficient, with its even-mode
+confluent term retained.  The resonance-safe heat-resolvent calculation
+in appendix~\ref{app:loewner} gives
+\begin{equation}
+ \boxed{A_t(a,b)
+ =ab\,\frac{g_t(a)-g_t(b)}{a^2-b^2},
+ \qquad a\ne b.}
+ \label{eq:heat-Loewner-offdiagonal}
+\end{equation}
+For distinct odd $a,b$ this follows directly from the reindexed
+fourth-tensor formula: its numerator is the time derivative of the
+quadratic resolvent sum.  For even modes the confluent contributions
+are essential; the resolvent proof treats them before taking the
+inverse Laplace transform.  The coincident entry $A_t(a,a)$ is always
+the original fourth Taylor tensor.  It must not be obtained by setting
+$b=a$ in a formula derived for distinct integer external frequencies.
+
+The heat-symbol estimate and its time derivatives give
+$g_t(a)=O_t(a^{-2})$, uniformly on compact positive-time intervals.
+The bounded Fourier Taylor-tensor estimate gives
+$A_t(a,a)=O_t(a^{-2})$.  These two estimates are sufficient for the
+operator construction below.
+
+\subsection{An infinite commuting family with an absolutely convergent diagonal}
+
+Let $g=(g_a)_{a\geq1}$ be any real sequence with
+$M_g=\sup_a a^2|g_a|<\infty$, and let $u\in\mathbb R$.  Define
+an operator $\mathsf H_u(g)$ on $\ell^2(\mathbb N)$ by
+\begin{align}
+ \mathsf H_u(g)_{ab}
+ &=ab\,\frac{g_a-g_b}{a^2-b^2},\qquad a\ne b,\nonumber\\
+ \mathsf H_u(g)_{aa}
+ &=\left(u-\frac14\right)g_a
+       +\sum_{\substack{j\geq1\\j\ne a}}
+                    \frac{j^2g_j}{a^2-j^2}.
+ \label{eq:heat-infinite-Gaudin}
+\end{align}
+The displayed diagonal sum is absolutely convergent.  No assignment to
+a divergent physical trace is made in this definition.
+
+\begin{proposition}\label{prop:infinite-gaudin}
+The operators $\mathsf H_u(g)$ are self-adjoint Hilbert--Schmidt
+operators, and
+\begin{equation}
+ [\mathsf H_u(g),\mathsf H_u(h)]=0
+ \label{eq:heat-infinite-Gaudin-commutation}
+\end{equation}
+for every two sequences in the stated class and one common $u$.
+\end{proposition}
+
+\begin{proof}
+For $a<b<2a$, the off-diagonal entry is bounded by
+$5M_g/[2a(b-a)]$; for $b\geq2a$ it is bounded by a constant times
+$M_g/(ab)$.  These estimates make the squared off-diagonal sum finite.
+The diagonal satisfies
+\begin{equation}
+ |\mathsf H_u(g)_{aa}|
+ \leq |u-\tfrac14|M_g a^{-2}
+       +M_g\sum_{j\ne a}|a^2-j^2|^{-1}
+ =O_u\!\left(M_g\frac{1+\log a}{a}\right),
+\end{equation}
+so its squared sum is finite as well.  The matrix is real symmetric,
+hence defines a bounded self-adjoint Hilbert--Schmidt operator.
+
+For a rigorous commutation proof, use the finite matrices
+\begin{align}
+ \mathsf H^{(N)}(g)_{ab}
+ &=ab\,\frac{g_a-g_b}{a^2-b^2},\qquad a\ne b,\nonumber\\
+ \mathsf H^{(N)}(g)_{aa}
+ &=(-N+u)g_a
+   -\sum_{\substack{1\leq j\leq N\\j\ne a}}
+           j^2\frac{g_a-g_j}{a^2-j^2}.
+ \label{eq:heat-finite-Gaudin}
+\end{align}
+These are the standard finite commuting matrices, with
+$\epsilon_a=a^2$ and $\gamma_a=a$.
+Commutation also follows directly: in an off-diagonal commutator,
+the terms proportional to the common parameter cancel; the
+$a,b$ terms cancel; and each remaining internal index cancels by
+the three-denominator Cauchy identity.  Thus the finite commutator
+vanishes exactly for arbitrary input sequences.
+
+The elementary identity
+\begin{equation}
+ \sum_{j\ne a}\frac1{a^2-j^2}=-\frac3{4a^2}
+\end{equation}
+shows that the finite diagonal converges to
+\eqref{eq:heat-infinite-Gaudin}.  More precisely, for $a\leq N$,
+\begin{equation}
+ \mathsf H^{(N)}(g)_{aa}-\mathsf H_u(g)_{aa}
+ =\sum_{j>N}\frac{a^2g_a-j^2g_j}{a^2-j^2}.
+ \label{eq:heat-diagonal-error}
+\end{equation}
+For $a\leq N/2$ its absolute value is $O(M_g/N)$.
+For $N/2<a\leq N$, the identity
+\[
+ \sum_{j>N}\frac1{j^2-a^2}
+ =\frac{H_{N+a}-H_{N-a}}{2a}
+\]
+bounds it by $O(M_g\log N/N)$.
+Consequently the sum of the squared diagonal errors is
+$O(M_g^2\log^2N/N)$.
+The omitted diagonal and off-diagonal tails tend to zero because
+the infinite operator is Hilbert--Schmidt.
+Extending the finite matrices by zero therefore gives
+\begin{equation}
+ \mathsf H^{(N)}(g)\longrightarrow\mathsf H_u(g)
+ \quad\hbox{in Hilbert--Schmidt norm}.
+\end{equation}
+Products converge in trace norm.  Passing the exact finite commutator
+to this limit proves \eqref{eq:heat-infinite-Gaudin-commutation}.
+\end{proof}
+
+Apply the proposition to $g_t$.  The absolutely defined diagonal
+correction
+\begin{equation}
+ D_t(a)=\mathsf H_u(g_t)_{aa}-A_t(a,a)
+ \label{eq:heat-defined-diagonal-correction}
+\end{equation}
+belongs to $\ell^2$, and the off-diagonal identity gives
+\begin{equation}
+ A_t+\operatorname{diag}D_t=\mathsf H_u(g_t),\qquad
+ [A_t+\operatorname{diag}D_t,\,
+  A_s+\operatorname{diag}D_s]=0.
+ \label{eq:heat-completed-matrix-family}
+\end{equation}
+This is an infinite-mode operator identity.  It does not follow merely
+from a numerical finite-cutoff commutator.
+
+\subsection{The physical first-jet correction and its precise scope}
+
+Write the primitive Fourier pairing as
+$\Omega_{a,-a}=c/a$, where $c=i/(8\pi\kappa)$.
+Use the curl convention
+$\mathrm C(\beta)_{ab}=\partial_b\beta_a-\partial_a\beta_b$.
+For the unscaled heat functions, the coefficient of
+$\phi_{-a}\phi_{-b}$ in the naive order-$\eta^2$ curl is
+\begin{equation}
+ -576c^2ab[A_t,A_s]_{ab},\qquad a\ne b.
+ \label{eq:heat-raw-matrix-curl}
+\end{equation}
+The factor $576$ includes the two signs of the internal circle
+frequency and the $288$ fourth-tensor curl multiplicity.
+
+An invariant quadratic one-form with
+$\mathrm C(\beta_t)_{a,-a}=d_t(a)$ contributes
+\begin{equation}
+ 24cab\left[
+ \left(\frac{d_s(a)}a-\frac{d_s(b)}b\right)A_t(a,b)
+ -
+ \left(\frac{d_t(a)}a-\frac{d_t(b)}b\right)A_s(a,b)
+ \right].
+\end{equation}
+This follows from
+$X_F^a=-cF_{-a}/a$ and
+$(\mathcal L_{X_F}\mathrm C(\beta))_{ab}
+=c(d_t(a)/a-d_t(b)/b)F_{ab}$.
+Choosing $d_t(a)=24caD_t(a)$ turns the sum into
+\begin{equation}
+ -576c^2ab
+ [A_t+\operatorname{diag}D_t,\,
+  A_s+\operatorname{diag}D_s]_{ab}=0.
+\end{equation}
+A representative of the required correction to the unscaled Wick
+heat field is
+\begin{equation}
+ B_t^{F}
+ =12c\sum_{a>0}aD_t(a)
+ :\bigl(\phi_{-a}\partial_z\phi_a
+             -\phi_a\partial_z\phi_{-a}\bigr):.
+ \label{eq:heat-unscaled-jet-correction}
+\end{equation}
+For the physical $\mathcal Q_t=2\pi F_t$ this becomes
+\begin{equation}
+ \boxed{
+ \widehat{\mathcal Q}_t
+ =\widehat{\mathcal Q}^{\,W}_t+\eta B_t^{Q}+O(\eta^2),
+ \qquad
+ B_t^{Q}=\frac{3i}{\kappa}\sum_{a>0}aD_t(a)
+ :\bigl(\phi_{-a}\partial_z\phi_a
+             -\phi_a\partial_z\phi_{-a}\bigr):.}
+ \label{eq:heat-physical-jet-correction}
+\end{equation}
+The squared norm of this fixed-jet quadratic state is, up to fixed
+normalization, $\sum_a|D_t(a)|^2$: the two primitive Hilbert factors
+supply $a^{-2}$ and cancel the $a^2$ in the coefficient.
+Thus the correction is an admitted field in the same Gaussian
+completion.  It is not a formal divergent counterterm.
+
+The quadratic correction introduces no earlier paired curl:
+the linear heat flow has opposite weights on $a$ and $-a$, so its
+Lie derivative on this invariant constant two-form vanishes.
+A quartic one-form correction under the linear flow is invisible in
+the selected $(a,b,-a,-b)$ resonance because the sum of the four
+linear weights is zero.  The diagonal completion therefore solves
+precisely the necessary resonant equation that survives this test.
+
+The conclusion is deliberately narrower than full quantum
+integrability.  It cancels every paired quartic order-$\eta^2$ curl
+coefficient for all positive $a\ne b$ and all positive heat times.
+Changing either external sign gives the same diagonal-channel equation;
+the two mixed channels again cancel by simultaneous reflection of
+the internal indices.  When the two external indices are $a,-a$,
+both pairs of channels cancel and the correction is zero because
+$d_t(-a)/(-a)=d_t(a)/a$.
+Thus all partitions of the paired frequency multiset
+$(a,-a,b,-b)$ are covered.
+The remaining nonpaired configurations require a quartic correction. We next isolate that residual before constructing the correction in section~\ref{sec:quartic}.
+
+\subsection{Auxiliary Robin spectral geometry}
+
+The commuting completion has a useful spectral interpretation.
+For $g_\lambda(a)=(a^2-\lambda)^{-1}$ put
+\begin{equation}
+ v_\lambda(a)=\frac{a}{a^2-\lambda},\qquad
+ s_u(\lambda)=u+\lambda\sum_{a\geq1}\frac1{a^2-\lambda}
+ =u+\frac12-\frac{\pi\sqrt\lambda}{2}
+                         \cot(\pi\sqrt\lambda).
+\end{equation}
+Direct partial fractions give
+\begin{equation}
+ \mathsf H_u(g_\lambda)
+ =s_u(\lambda)\operatorname{diag}(a^2-\lambda)^{-1}
+                          -v_\lambda v_\lambda^T.
+\end{equation}
+In the normalized sine basis of $L^2(0,\pi)$,
+the Dirichlet resolvent is the diagonal term.  The function
+\[
+ f_\lambda(x)=
+ \frac{\sin(\sqrt\lambda(\pi-x))}{\sin(\pi\sqrt\lambda)}
+\]
+has Fourier coefficients $\sqrt{2/\pi}\,v_\lambda(a)$ and
+$f_\lambda'(0)=-\sqrt\lambda\cot(\pi\sqrt\lambda)$.
+Solving the one boundary equation for a rank-one correction to the
+Dirichlet Green function shows that
+\begin{equation}
+ \frac{\mathsf H_u(g_\lambda)}{s_u(\lambda)}
+ =(-\partial_x^2-\lambda)^{-1}_{\,
+ f(\pi)=0,\ f'(0)=-(2u+1)f(0)/\pi}.
+ \label{eq:heat-Robin-resolvent}
+\end{equation}
+The equality holds off the relevant spectra and then meromorphically.
+This is an auxiliary interval representation of the commuting
+operators.  It does not replace the original four-dimensional
+boundary condition by a Robin condition or select a physical
+five-dimensional contour.
+
+
+\subsection{An admitted quadratic current algebra}
+
+The infinite matrices also define ordinary fields in the boundary completion. Set, for $a>0$,
+\begin{equation}
+ X_a=\sqrt{\frac{2\pi\kappa}{a}}\,j_a,
+ \qquad Y_a=-i\sqrt{\frac{2\pi\kappa}{a}}\,j_{-a}.
+\end{equation}
+Then $X_a(z)Y_b(w)\sim\eta\delta_{ab}/(z-w)$, with the reversed pairing carrying a minus sign. For a Hilbert--Schmidt matrix $H$, define $J_H=-i:X^tH^tY:$. Lemma~\ref{lem:wick-continuity} and two contractions give
+\begin{equation}
+ J_H(z)J_K(w)\sim
+ \frac{\eta^2\Tr(HK)}{(z-w)^2}
+       -\frac{i\eta J_{[H,K]}(w)}{z-w}.
+ \label{eq:gaudin-current-algebra}
+\end{equation}
+The trace is an ordinary trace of a trace-class product. For the commuting matrices $\mathsf H_u(g_t)$ the simple pole vanishes, giving an exact abelian family of admitted quadratic currents. This is distinct from involution of the full nonlinear heat fields: the latter still has nonpaired fourth-degree terms.
+
+\subsection{A certified residual beyond the paired sector}
+\label{sec:nonpaired-residual}
+
+For a zero-sum quartet of nonzero integers that is not paired,
+\begin{equation}
+ T_t(\mathbf k)=U(\mathbf k)E_t(\mathbf k),\qquad
+ U(\mathbf k)=\frac{\prod_i k_i}{\sum_i k_i^3},
+ \qquad E_t(\mathbf k)=\sum_i k_iC_t(k_i).
+ \label{eq:nonpaired-tensor}
+\end{equation}
+The denominator vanishes precisely on paired multisets, since
+$\sum k_i^3=-3(k_1+k_2)(k_1+k_3)(k_2+k_3)$.
+To prove the identity, use classical involution with
+\begin{equation}
+ I=\frac1{2\pi}\int(h'^2+h^4)\,dr
+   =\frac1{2\pi}\int(h^2-h')^2\,dr.
+\end{equation}
+Its quadratic and quartic primitive tensors are $\sum k^4\phi_k\phi_{-k}$ and $\sum_{\sum k_i=0}(\prod k_i)\prod\phi_{k_i}$. The linear flows of $I_2$ and $F_{t,2}$ have weights $-2ck^3$ and $-2ckC_t(k)$. The fourth-degree equation $\{I,F_t\}=0$ is exactly \eqref{eq:nonpaired-tensor}.
+
+Let $R_{ts}(a,b;l,m)$ be the sum of \eqref{eq:four-channels} with weight $1/(ij)$, including all four channels. After the quadratic correction, the curl divided by $288c^2$ is
+\begin{align}
+ \mathcal R_{ts}^u(a,b;l,m)=R_{ts}(a,b;l,m)+2\bigl[&
+ (D_s^u(|a|)-D_s^u(|b|))T_t(a,b,l,m)\notag\\
+ &-(D_t^u(|a|)-D_t^u(|b|))T_s(a,b,l,m)\bigr].
+ \label{eq:residual-curl}
+\end{align}
+Here $D_t^u$ uses the same real parameter for all heat times. Appendix~\ref{app:diagonal} gives a convergent thermal formula for this diagonal, and appendix~\ref{app:certificates} controls the whole current tail in the following test.
+
+\begin{proposition}[The quadratic completion is insufficient]
+\label{prop:B2-insufficient}
+At $t=2/5,s=1$, no common parameter $u$ in the family \eqref{eq:heat-infinite-Gaudin} cancels all fourth-degree curl coefficients. The coefficient with $(a,b,l,m)=(1,2,3,-6)$ can vanish only if
+\begin{equation}
+ -3.269581048<u<-3.175446247,
+\end{equation}
+whereas the coefficient with $(a,b,l,m)=(1,3,4,-8)$ requires
+\begin{equation}
+ -4.374630769<u<-4.123387159.
+\end{equation}
+\end{proposition}
+
+The intervals are disjoint. This is a failure of the particular quadratic Gaudin-jet family to solve the entire deformation equation. It leaves open, and in fact requires, a correction of higher field degree. The next section constructs that correction with a convergent infinite-mode definition.

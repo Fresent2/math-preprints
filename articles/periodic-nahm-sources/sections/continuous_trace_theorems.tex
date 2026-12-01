@@ -1,0 +1,346 @@
+% Mission V continuous branch. Section body for the parent manuscript.
+% All statements below concern specified source complexes and regulators.
+% They do not construct the quantum observable algebra of the Nahm theory.
+\section{Source complexes, regulated wheels, and relative trace cancellation}
+\label{sec:m5-source-traces}
+
+The finite Frobenius calculation uses a closed coevaluation twice in
+different ways: its multiplication gives the Euler element, while its
+operator closure gives a trace.  A proposed continuous replacement must
+therefore specify more than a value for a divergent diagonal.  It must
+specify which operators represent the sources, whether they commute
+with the differential, and on which domain cyclicity of the regulated
+trace is valid.  We establish exact tests for these requirements.
+They refine the earlier fixed bosonic-source obstruction by allowing
+graded source complexes and their possible relative completions.
+
+The basic trace-on-cohomology principle is the usual Hopf supertrace
+identity, and contractible-pair invariance is established BRST
+technology; compare \cite{M5Quadri2002}.  The contribution here is the
+explicit regulated defect formula, its source-dependent circle
+asymptotics, and its use together with the framed relative cocycle
+below.  We make no priority claim for the underlying trace identity.
+
+\subsection{The exact homotopy defect}
+
+Let $(E,Q)$ be a graded complex and let
+\begin{equation}
+ (H,0)\mathop{\rightleftarrows}^{i}_{p}(E,Q),\qquad
+ pi=1,\quad Qi=pQ=0,\quad
+ Qh+hQ=1-\Pi,\qquad \Pi=ip
+ \label{eq:m5-sdr}
+\end{equation}
+be a strong deformation retract; $|Q|=1$, $|h|=-1$.
+For finite-dimensional $E$ every trace below exists.  In an infinite
+dimensional application we require the displayed products to be trace
+class and require graded cyclicity for each exchange used in the proof.
+These are hypotheses, not consequences of formal acyclicity.  An
+explicit admissible circle domain is supplied below.
+
+\begin{theorem}[Source-sensitive supertrace identity]
+\label{thm:m5-source-supertrace}
+For every admissible even endomorphism $X$,
+\begin{equation}
+ \operatorname{Str}_E X-
+ \operatorname{Str}_H(pXi)
+   =\operatorname{Str}_E\bigl(h[Q,X]\bigr).
+ \label{eq:m5-source-supertrace}
+\end{equation}
+In particular, if $B_f,B_g,R_\epsilon$ are even admissible
+operators, then the regulated two-wheel
+$W_\epsilon(f,g)=\operatorname{Str}_E(B_fR_\epsilon
+B_gR_\epsilon)$ satisfies
+\begin{align}
+ W_\epsilon(f,g)
+ -\operatorname{Str}_H(pB_fR_\epsilon B_gR_\epsilon i)
+ &=\operatorname{Str}_E\bigl(
+ h[Q,B_f]R_\epsilon B_gR_\epsilon\bigr)\notag\\
+ &\quad+\operatorname{Str}_E\bigl(
+ hB_f[Q,R_\epsilon]B_gR_\epsilon\bigr)\notag\\
+ &\quad+\operatorname{Str}_E\bigl(
+ hB_fR_\epsilon[Q,B_g]R_\epsilon\bigr)\notag\\
+ &\quad+\operatorname{Str}_E\bigl(
+ hB_fR_\epsilon B_g[Q,R_\epsilon]\bigr).
+ \label{eq:m5-wheel-defect}
+\end{align}
+If all three operators commute with $Q$, the right hand side
+vanishes, and the left cohomology term is the wheel of the induced
+operators on $H$.  The same conclusion holds for every admissible
+word in even chain endomorphisms.
+\end{theorem}
+
+\begin{proof}
+Use $1-\Pi=Qh+hQ$ and graded cyclicity:
+\begin{align*}
+ \operatorname{Str}_E((1-\Pi)X)
+ &=\operatorname{Str}_E(QhX+hQX)\\
+ &=-\operatorname{Str}_E(hXQ)+\operatorname{Str}_E(hQX)
+  =\operatorname{Str}_E(h[Q,X]).
+\end{align*}
+Moreover $\operatorname{Str}_E(\Pi X)=
+\operatorname{Str}_H(pXi)$.  Expanding $[Q,X]$ for
+$X=B_fR_\epsilon B_gR_\epsilon$ gives
+\eqref{eq:m5-wheel-defect} with no suppressed term.
+If $A,B$ are even chain maps, then
+\[
+ pABi-pAi\,pBi=pA(Qh+hQ)Bi=0.
+\]
+Indeed $pAQ=pQA=0$ and $QBi=BQi=0$.
+Repeated use of this identity identifies the cohomology expression
+with the product of the induced maps.
+\end{proof}
+
+\begin{corollary}[What acyclic additions cannot change]
+\label{cor:m5-acyclic-source}
+In the domain of Theorem~\ref{thm:m5-source-supertrace}, a
+source-equivariant acyclic direct summand contributes zero to every
+regulated word in chain-map sources and a chain-map regulator.
+More generally the word trace depends only on the induced source
+representation on cohomology.  A change $B_f\mapsto B_f+[Q,S_f]$
+with $|S_f|=-1$ leaves such traces unchanged whenever the other
+factors are chain maps and all products remain admissible.
+\end{corollary}
+
+\begin{proof}
+On an acyclic summand $\Pi=0$, so
+\eqref{eq:m5-source-supertrace} is zero for a chain map.
+For a homotopy change, the trace of the changed word is a sum of
+supertraces of graded commutators with $Q$; these vanish by
+cyclicity.  Equivalently the induced cohomology maps are unchanged.
+\end{proof}
+
+Neither result says that an arbitrary BRST doublet is absent from
+an actual Feynman diagram.  In a gauge-fixed theory the operator in
+a wheel is typically a propagator composed with a source Hessian.
+It need not be a chain map, even when the source satisfies its
+classical Ward identity.  The four terms in
+\eqref{eq:m5-wheel-defect} are exactly the terms that must then be
+computed.  They must not be dropped by appealing to the Euler
+characteristic of the field complex.
+
+\subsection{A fully controlled circle domain and its local coefficient}
+
+Put $D=-i\partial_r$ on a circle of period $2\pi$, and use
+$\tau(f)=(2\pi)^{-1}\int_0^{2\pi}f(r)\,dr$.
+Let $(V,q)$ be a finite-dimensional graded complex.  Let
+$\rho:\mathfrak l\to\operatorname{End}^0(V)$ be an even
+representation commuting with $q$.  Write
+\begin{equation}
+ \kappa_V(x,y)=\operatorname{Str}_V(\rho(x)\rho(y)),\qquad
+ \kappa_H(x,y)=\operatorname{Str}_{H(V,q)}
+                    (\rho_H(x)\rho_H(y)).
+ \label{eq:m5-source-trace-forms}
+\end{equation}
+These are invariant symmetric bilinear forms.  They may be zero,
+degenerate, or complex; no positivity assumption is imposed.
+Take $E=C^\infty(S^1)\otimes V$, $Q=1\otimes q$, and the
+constant-fiber contraction induced by any finite contraction of $V$.
+For $\epsilon>0$ let $R_\epsilon=e^{-\epsilon D^2}\otimes1$ and
+\begin{equation}
+ B_{f,x}=M_fD\otimes\rho(x),\qquad
+ W_\epsilon(fx,gy)=\operatorname{Str}_E
+                   (B_{f,x}R_\epsilon B_{g,y}R_\epsilon).
+ \label{eq:m5-explicit-wheel}
+\end{equation}
+For smooth $f,g$ every displayed product has a rapidly decaying
+Fourier matrix.  Its trace and the cyclic exchanges in
+Theorem~\ref{thm:m5-source-supertrace} are absolutely convergent.
+One can equivalently complete to $L^2(S^1)\otimes V$: the heat
+factors make these finite-order differential products trace class.
+
+\begin{theorem}[Cohomological coefficient of the derivative wheel]
+\label{thm:m5-heat-wheel}
+In this circle model $\kappa_V=\kappa_H$, and
+\begin{equation}
+ W_\epsilon(fx,gy)
+ =\kappa_H(x,y)\sum_{k,n\in\mathbb Z}
+   f_k g_{-k}\,n(n+k)
+       e^{-\epsilon(n^2+(n+k)^2)}.
+ \label{eq:m5-exact-wheel-fourier}
+\end{equation}
+As $\epsilon\downarrow0$,
+\begin{align}
+ W_\epsilon(fx,gy)
+ =\frac{\sqrt\pi}{2^{5/2}}\kappa_H(x,y)
+ \left(
+ \epsilon^{-3/2}\tau(fg)
+ -\frac32\epsilon^{-1/2}\tau(fD^2g)
+ \right)+O_{f,g}(\epsilon^{1/2}).
+ \label{eq:m5-heat-wheel-expansion}
+\end{align}
+The remainder is bounded on bounded sets of sufficiently many
+smooth seminorms.  Consequently the two displayed divergent
+coefficients vanish for every pair of admitted sources if and
+only if $\kappa_H=0$ on the source Lie algebra.  A
+source-equivariant contractible completion cannot change this
+condition.
+\end{theorem}
+
+\begin{proof}
+The finite-dimensional case of
+Theorem~\ref{thm:m5-source-supertrace}, applied to
+$\rho(x)\rho(y)$, gives $\kappa_V=\kappa_H$.
+Taking the Fourier trace of
+$M_fDR_\epsilon M_gDR_\epsilon$ gives
+\eqref{eq:m5-exact-wheel-fourier}; changing $k$ to $-k$
+does not change its inner sum.  Put $a=k/2$ and complete the square:
+\begin{align*}
+ S_\epsilon(k)
+ &=\sum_n n(n+k)e^{-\epsilon(n^2+(n+k)^2)}\\
+ &=e^{-\epsilon k^2/2}
+    \sum_n\left((n+a)^2-\frac{k^2}{4}\right)
+                         e^{-2\epsilon(n+a)^2}.
+\end{align*}
+Poisson summation and differentiation in $\epsilon$ give the exact
+formula
+\begin{equation}
+ S_\epsilon(k)=
+ \frac{\sqrt\pi}{2^{5/2}\epsilon^{3/2}}
+ e^{-\epsilon k^2/2}
+ \sum_{j\in\mathbb Z}
+ \left(1-\epsilon k^2-\frac{\pi^2j^2}{\epsilon}\right)
+ e^{-\pi^2j^2/(2\epsilon)}e^{i\pi jk}.
+ \label{eq:m5-poisson-wheel}
+\end{equation}
+The $j=0$ factor satisfies, uniformly for $x\ge0$,
+\[
+ e^{-x/2}(1-x)=1-\frac32x+O(x^2).
+\]
+Its remainder after multiplication by $\epsilon^{-3/2}$ is
+bounded by a constant times $\epsilon^{1/2}k^4$.
+The sum of $|f_kg_{-k}|k^4$ is finite.  The nonzero $j$ terms
+are exponentially small after summing the rapidly decreasing
+Fourier coefficients; polynomial powers of $\epsilon^{-1}$
+do not affect this conclusion.  Finally
+$\sum_k f_kg_{-k}=\tau(fg)$ and
+$\sum_k k^2f_kg_{-k}=\tau(fD^2g)$.
+This proves the expansion and the seminorm estimate.
+If $\kappa_H$ is nonzero, take $x,y$ with nonzero pairing and
+$f=g=1$: the leading term is nonzero.  Conversely its vanishing
+makes the exact expression zero, not merely its leading terms.
+\end{proof}
+
+This is a theorem about the explicitly defined regulated wheel.
+It becomes a Feynman-diagram statement only when a field theory
+provides the same propagator, source Hessians, statistics and
+normalization.  No full quantum master equation is inferred from
+\eqref{eq:m5-heat-wheel-expansion}.  In particular, the theorem
+does not establish that the two-ended Nahm sources act by the
+chain maps used here.
+
+\subsection{Independent endpoints and the meaning of cancellation}
+
+Suppose a source space has two independently adjustable components,
+$\mathcal S_L\oplus\mathcal S_R$.  For a block-diagonal free
+model with endpoint propagator factors $\sigma_L,\sigma_R$,
+the self-wheel coefficient is the bilinear form
+\begin{equation}
+ \mathcal K((x_L,x_R),(y_L,y_R))
+ =\sigma_L^2\kappa_{H_L}(x_L,y_L)
+  +\sigma_R^2\kappa_{H_R}(x_R,y_R).
+ \label{eq:m5-endpoint-wheel-form}
+\end{equation}
+For nonzero $\sigma_L,\sigma_R$, cancellation for all independent
+sources requires both summand forms to vanish.  In particular
+$\sigma_R=-\sigma_L$ alone does not cancel a quadratic wheel.
+This follows by setting either source component to zero.  If the
+full source matrix contains cross terms, its restriction to a
+single endpoint still determines the same necessary diagonal
+condition; a cross term cannot cancel a nonzero quadratic form
+on a source subspace where the other source is zero.
+
+This statement is deliberately conditional on the actual source
+quadratic form.  A relative bulk system can change its diagonal
+blocks by new fields or source Ward defects.  Also a gluing
+constraint can restrict the admitted source space to a diagonal.
+Both are changes that have to be constructed.  Neither follows
+from the two endpoint orientation signs alone.  The finite
+polarized central class considered next has a different sign
+mechanism: reversing a polarization reverses that class itself.
+
+\subsection{Acyclic and cotangent counterexamples to automatic cancellation}
+
+On the acyclic complex $V^0=\mathbb C$, $V^1=\mathbb C$ take
+\begin{equation}
+ q=\begin{pmatrix}0&0\\1&0\end{pmatrix},\qquad
+ h=\begin{pmatrix}0&1\\0&0\end{pmatrix},\qquad
+ X=\begin{pmatrix}a&0\\0&b\end{pmatrix}.
+ \label{eq:m5-two-term-example}
+\end{equation}
+Then $qh+hq=1$, but
+\begin{equation}
+ \operatorname{Str}X=a-b
+ =\operatorname{Str}(h[q,X]).
+ \label{eq:m5-two-term-defect}
+\end{equation}
+Thus acyclicity alone does not make a source-weighted trace zero.
+For the degree-one perturbation $v=q$, one has
+$[q,v]_{\mathrm{gr}}=0$, while the propagator-composed operator
+$R=hv=\operatorname{diag}(1,0)$ is not a chain map and
+$\operatorname{Str}R^m=1$ for every $m\ge1$.
+
+There is a direct finite BV realization of this distinction.
+Take coordinates $x,\psi$ of degrees $0,1$ and their odd cotangent
+partners $x^+,\psi^+$ of degrees $-1,-2$.
+With the canonical odd bracket choose
+\begin{equation}
+ S=x^+\psi,\qquad F=-xx^+,
+ \qquad \{S,F\}=S,\quad\Delta F=-1,\quad\Delta S=0.
+ \label{eq:m5-bv-example}
+\end{equation}
+Use the BV convention $Q=\{S,-\}$ and quantum differential
+$Q+\hbar\Delta$.  The action obeys the quantum master equation.
+On the linear Lagrangian with coordinates $(x^+,\psi)$ the
+Berezin Gaussian integral is elementary.  Fix the integration
+orientation by $\int x^+\psi=1$.  Then
+\begin{equation}
+ \frac{Z(t)}{Z(0)}
+ =\frac{\int\exp((1+t)x^+\psi/\hbar)}
+        {\int\exp(x^+\psi/\hbar)}
+ =1+t,
+ \qquad W(t)=\hbar\log(1+t).
+ \label{eq:m5-bv-one-loop}
+\end{equation}
+This is an exact formal source response in the parameter $t$.
+It is one-loop in the effective-action convention $W=\hbar\log Z$;
+the successive powers of $t$ are not successive loop orders.
+The source $S$ is classically exact, while the quantum exact lift is
+\begin{equation}
+ (Q+\hbar\Delta)F=S-\hbar.
+ \label{eq:m5-quantum-source-lift}
+\end{equation}
+Accordingly $\langle S\rangle=\hbar$, as the same integral verifies.
+The one-loop factor is the Jacobian information omitted by the
+classical contraction.  This is a standard finite BV mechanism,
+included as a counterexample to an invalid general cancellation
+argument, not as a model of the physical Nahm measure.
+
+There is a second useful check.  For a representation
+$\rho$ on a purely even finite-dimensional vector space $V$,
+its odd cotangent doubling has representation
+\begin{equation}
+ \rho_{\rm cot}(x)=
+ \begin{pmatrix}\rho(x)&0\\0&-\rho(x)^{\mathsf t}\end{pmatrix}
+ \quad\hbox{on }V\oplus V^*[1].
+ \label{eq:m5-cotangent-representation}
+\end{equation}
+Its quadratic supertrace form is identically zero:
+\begin{equation}
+ \operatorname{Str}(\rho_{\rm cot}(x)\rho_{\rm cot}(y))=0.
+ \label{eq:m5-cotangent-quadratic-zero}
+\end{equation}
+This cancellation preserves a nontrivial degree-zero representation;
+it need not kill physical circle modes.  But an actual BV pushforward
+integrates a gauge-fixing Lagrangian, not an unconstrained product of
+all fields and antifields.  It is therefore incorrect to insert the
+full cotangent supertrace into a propagator wheel without proving
+that it is the diagram's actual source operator.  Nor does the
+quadratic cancellation imply vanishing of every higher word trace:
+the cubic supertrace is
+\begin{equation}
+ \operatorname{Tr}(\rho(x)\rho(y)\rho(z))
+ +\operatorname{Tr}(\rho(z)\rho(y)\rho(x)),
+ \label{eq:m5-cotangent-cubic}
+\end{equation}
+which need not vanish.  The full BV source and measure, rather than
+a parity count alone, must decide the physical cancellation.

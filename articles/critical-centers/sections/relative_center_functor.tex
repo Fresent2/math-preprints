@@ -1,0 +1,472 @@
+% New follow-up; the previously frozen scalar-character sources are unchanged.
+\section{The center over finite Artin coefficient thickenings}
+\label{sec:m5-relative-center-functor}
+
+The scalar discrete-valuation-ring theorem does not by itself
+identify a center sheaf whose formation commutes with base change.
+The distinction can be made exact in a category that keeps the
+original parameter topology.  Put $R=\mathbb C[[s]]$.  Let $D$ be
+a finite-dimensional local Artin $\mathbb C$-algebra with residue
+field $\mathbb C$, and set
+\[
+ A=D[[s]],\qquad \mathfrak m_A=(s,\mathfrak m_D).
+\]
+Only the $s$-adic completion of finite PBW polynomials is used.
+Since $\mathfrak m_D$ is nilpotent, this topology agrees with the
+$\mathfrak m_A$-adic topology.  The coefficient ring $A$ is finite
+free over $R$, and $s$ is a non-zero-divisor.
+
+Choose $\kappa,c\in\mathfrak m_A$.  Let $M_A$ be the completed
+oscillator quotient with brackets
+\eqref{eq:m5-formal-oscillator-brackets} and central relation
+$:XY:-2\kappa H=c$.  Denote the exact nodal algebra over $R$
+by $M_0$ and its previously determined complete center by
+$Z_0=Z(M_0)$.  Thus $Z_0$ is the intrinsic completed Rees algebra
+of the positive-loop filtration on $\mathcal E^0$.  Define
+\begin{equation}
+ I=(\kappa,c)\subset A,
+ \qquad J=\operatorname{Ann}_A(I)
+       =\operatorname{Hom}_A(A/I,A).
+ \label{eq:m5-relative-character-annihilator}
+\end{equation}
+Completed tensors below are over the stated parameter topology.
+For the complete modules used here, tensoring with a finite
+$R$-module already gives a complete module in that topology.
+
+\begin{theorem}[The relative center in the finite Artin coefficient category]
+\label{thm:m5-finite-Artin-relative-center}
+The algebra $M_A$ is topologically free and flat over $A$, and
+$\ker(T:M_A\to M_A)=A$.  There is a canonical injection
+\begin{equation}
+ \iota:J\widehat\otimes_R M_0\longrightarrow M_A
+ \quad\text{with image }JM_A.
+ \label{eq:m5-annihilator-module-identification}
+\end{equation}
+Its restriction gives the entire center:
+\begin{equation}
+ Z(M_A)=A+\iota(J\widehat\otimes_R Z_0),
+ \qquad A\cap\iota(J\widehat\otimes_R Z_0)=J.
+ \label{eq:m5-Artin-relative-center}
+\end{equation}
+In particular, there is a canonical isomorphism of $A$-modules
+\begin{equation}
+ Z(M_A)/A\simeq
+ J\widehat\otimes_R(Z_0/R).
+ \label{eq:m5-relative-nonscalar-center}
+\end{equation}
+The quotient on the left is a module quotient, not a quotient
+algebra by the scalar subring.
+
+For the full ring structure, equip
+$A\oplus(J\widehat\otimes_R Z_0)$ with multiplication
+$(a,u)(b,v)=(ab,av+bu+uv)$, where the last product multiplies
+the $J$ coefficients in $A$ and the $Z_0$ coefficients in $Z_0$.
+Then the center is the quotient by the relations
+$(-j,j\otimes1)$, $j\in J$.  This description requires no
+choice of a complement to the scalars.
+\end{theorem}
+
+\subsection{Flatness, topology, and a universal divided derivation}
+
+First construct an auxiliary universal algebra over
+\[
+ U=\mathbb C[[s,K,C]],\qquad \mathfrak n=(s,K,C),
+\]
+using the $\mathfrak n$-adic completion of finite PBW states.
+This auxiliary completion is explicitly different from an
+unproved identification with $\mathbb C[K,C][[s]]$.
+At the residue point the central translated relations are the
+full nodal arc relations.  Their ordinary infinite Koszul complex
+is acyclic in positive degrees.  Choose a split contraction over
+$\mathbb C$ and extend all its maps $U$-linearly to the completed
+free modules.  The quantum perturbation raises $\mathfrak n$
+order.  The proof of Lemma~\ref{lem:m5-central-Koszul-flatness},
+using the standard perturbation lemma \cite{M5Crainic2004},
+therefore applies verbatim with this ideal: every coefficient of
+the perturbation series has only finitely many contributions,
+and the degree-zero homotopy identifies the image with a closed
+kernel.  It gives a topologically free universal quotient
+$M_U$.  The same construction over $A$, with all maps extended
+$A$-linearly, gives
+\begin{equation}
+ M_A\simeq B\widehat\otimes_{\mathbb C}A
+       \simeq A\otimes_R B[[s]]
+ \label{eq:m5-Artin-PBW-module}
+\end{equation}
+as topological $A$-modules, where $B$ is the classical nodal
+PBW quotient.  In the second isomorphism, finite $R$-freeness of
+$A$ is used.  The $R$-module $B[[s]]$ is torsion free and hence
+flat \cite{M5StacksFlatPID}; consequently $M_A$ is flat over
+$A$ as well.
+
+Substitution $K\mapsto\kappa$, $C\mapsto c$ is continuous.
+At any fixed $s$ order only finitely many terms of the universal
+series survive: sufficiently many factors from $\mathfrak m_D$
+vanish.  Thus each resulting coefficient is still a finite PBW
+polynomial.
+The universal generator map from completed base change of $M_U$
+to $M_A$ is an isomorphism: modulo $\mathfrak m_A$ it is the
+identity on $B$, and after the displayed module identifications
+its inverse is the parameter-order Neumann inverse.  Thus base
+change here is justified by the split Koszul construction,
+rather than by assuming exactness of an arbitrary completed
+quotient.  Finite coefficient quotients, in particular reduction
+modulo $I$, have the same generator-and-relation identification.
+
+The translation-kernel argument also extends.  On the associated
+graded module for $\mathfrak m_A$, the operator is the nodal
+translation tensored with $\operatorname{gr}A$, whose kernel is
+the scalar summand by Lemma~\ref{lem:m5-translation-kernel}.
+Successively removing the scalar coefficient at every parameter
+order, and using completeness and separation, proves
+\begin{equation}
+                         \ker T=A.
+ \label{eq:m5-Artin-translation-kernel}
+\end{equation}
+One may choose a topological $A$-module splitting with the vacuum
+as one basis vector.  In particular $M_A/A$ is topologically free.
+
+In $M_U$, the already computed exact formulas
+\eqref{eq:m5-general-V-zero-modes} show that
+$V_{(0)}+sCT$ sends the generators into $sK M_U$.
+This is a continuous vertex derivation, and $sK M_U$ is closed.
+It therefore has this property on every state.  Since $M_U$
+is topologically free and $sK$ is regular in $U$, division gives
+a unique continuous $U$-linear operator
+\begin{equation}
+ S=\frac{V_{(0)}+sCT}{sK}.
+ \label{eq:m5-universal-divided-derivation}
+\end{equation}
+The division loses at most two orders of $\mathfrak n$-adic
+filtration.  Cancelling the regular scalar $sK$ in the derivation
+identity proves that $S$ itself is a vertex derivation; it
+annihilates $U$.  The construction is made before specialization,
+so it remains meaningful after $K$ becomes a zero divisor.
+Continuous base change gives on $M_A$
+\begin{equation}
+             D_{(0)}=4s\kappa T,
+ \qquad V_{(0)}=-scT+s\kappa S.
+ \label{eq:m5-relative-zero-mode-identities}
+\end{equation}
+
+\subsection{Proof of the relative center formula}
+
+Let $z\in Z(M_A)$.  The first identity in
+\eqref{eq:m5-relative-zero-mode-identities}, $s$-regularity, and
+\eqref{eq:m5-Artin-translation-kernel} imply
+$\kappa z\in A$.  Since $S$ annihilates scalars,
+$\kappa Sz=S(\kappa z)=0$.  The second identity now gives
+$cTz=0$, hence $cz\in A$.  Thus
+\begin{equation}
+                  I\,(z\bmod A)=0.
+ \label{eq:m5-character-annihilates-extra-center}
+\end{equation}
+
+The ideal $J$ is a finite free $R$-module.  It is also
+$s$-saturated in $A$: if $sa\in J$, $s$-regularity gives
+$Ia=0$, hence $a\in J$.  A finite $R$-basis of $J$ can
+therefore be extended to an $R$-basis of $A$.  With the
+topological $A$-basis of $M_A/A$, coefficientwise extraction
+gives
+\[
+ \operatorname{Ann}_{M_A/A}(I)=J(M_A/A).
+\]
+The saturation observation guarantees that the extracted
+coefficients still tend to zero in the admitted topology.
+It follows that every central state is a scalar plus an element
+of $JM_A$.
+
+Flatness identifies multiplication by the coefficient ideal with
+an injection $J\otimes_A M_A\to M_A$.  Because $IJ=0$,
+\begin{align*}
+ J\otimes_A M_A
+ &\simeq J\otimes_{A/I}(M_A/IM_A)\\
+ &\simeq J\widehat\otimes_R M_0.
+\end{align*}
+The second isomorphism uses the exact nodal presentation after
+setting $I=0$.  All coefficient modules involved are finite over
+$R$; Smith normal form over $R$ shows that their images and
+quotients in the completed PBW modules are closed.  Thus this
+step does not conceal an infinite-completion exactness claim.
+The resulting injection is canonical: multiply any nodal lift
+by its $J$ coefficient; changing the lift by $IM_A$ changes the
+product by zero.  It also respects products in the manner stated
+in the theorem.
+
+Finally choose a finite $R$-basis of $J$.  Under this injection,
+the generator modes act on its coefficients exactly as on $M_0$.
+Independence of that basis proves
+\[
+ Z(M_A)\cap JM_A
+      =\iota(J\widehat\otimes_R Z_0).
+\]
+The scalar intersection is $J$, by the module splitting containing
+the vacuum.  This proves every assertion of
+Theorem~\ref{thm:m5-finite-Artin-relative-center}.
+
+\subsection{A minimal counterexample to center base change}
+
+Take
+\begin{equation}
+ A=R[\epsilon]/(\epsilon^2),\qquad
+ \kappa=\epsilon,\qquad c=0,
+ \qquad M_\epsilon=M_A.
+ \label{eq:m5-dual-number-character}
+\end{equation}
+The two topologies agree explicitly:
+$\mathfrak m_A^{N+1}\subset s^N A\subset\mathfrak m_A^N$.
+Topological $A$-freeness implies
+$\operatorname{Ann}_{M_\epsilon}(\epsilon)=\epsilon M_\epsilon$
+and $M_\epsilon/\epsilon M_\epsilon=M_0$.  Thus
+\[
+ \iota:M_0\longrightarrow M_\epsilon,
+ \qquad \bar z\longmapsto\epsilon z
+\]
+is a canonical injective differential $R$-module map.  Its image
+has square-zero multiplication.  A state $\iota(\bar z)$ is
+central if and only if $\bar z$ is central: for every generator
+mode, $\epsilon a_{(n)}z=0$ is equivalent to
+$a_{(n)}z\in\epsilon M_\epsilon$.
+
+Consequently the full center has the particularly simple form
+\begin{equation}
+ Z(M_\epsilon)\simeq R\oplus\iota(Z_0),\qquad
+ (r,u)(r',v)=(rr',rv+r'u),\qquad
+ \epsilon=(0,\iota(1)).
+ \label{eq:m5-dual-number-full-center}
+\end{equation}
+In particular $\epsilon Q\ne0$ is central, although the formal
+character is nonzero.  This invalidates the replacement of
+``nonzero scalar'' by ``nonzero element of a local base'' in the
+DVR proof: multiplication by $\epsilon$ is not injective.
+
+The canonical comparison with the center of the reduced
+coefficient fiber is
+\begin{equation}
+ Z(M_\epsilon)/\epsilon Z(M_\epsilon)\longrightarrow Z_0.
+ \label{eq:m5-dual-number-center-base-change}
+\end{equation}
+Its image is exactly $R$, and its kernel is canonically
+$Z_0/R$, with square-zero multiplication.  Indeed,
+$\epsilon Z(M_\epsilon)=\iota(R)$, whereas the whole
+$\iota(Z_0)$ maps to zero in $M_0$.  Thus the comparison is
+neither injective nor surjective.
+
+The center itself is not $A$-flat, despite the flatness of the
+ambient vertex algebra.  The standard periodic free resolution
+of $A/(\epsilon)=R$, with every differential multiplication by
+$\epsilon$, gives
+\begin{equation}
+ \operatorname{Tor}_i^A(R,Z(M_\epsilon))
+   =\frac{\operatorname{Ann}_{Z(M_\epsilon)}(\epsilon)}
+          {\epsilon Z(M_\epsilon)}
+   \simeq Z_0/R\ne0\qquad(i\ge1).
+ \label{eq:m5-dual-number-center-Tor}
+\end{equation}
+
+\subsection{A first obstruction for every nonscalar nodal central state}
+
+Let $\mathfrak l_R$ have basis $H,X,Y$ and brackets
+$[H,X]=-X$, $[H,Y]=Y$, $[X,Y]=0$, and put
+$\mathfrak g_R=\mathfrak l_R[t]$.  On the $s$-regular modules
+above, the scaled nonnegative modes
+$\rho(a t^n)=a_{(n)}/s$ represent this fixed Lie algebra.
+The scalar $XY$ bracket contributes no commutator between two
+nonnegative modes, and the $HH$ central cocycle also vanishes
+on such pairs.  Thus this Lie algebra is independent of the
+dual-number character.
+
+There is an exact sequence of $\mathfrak g_R$-modules
+\begin{equation}
+ 0\longrightarrow M_0\xrightarrow{\ \iota\ }
+ M_\epsilon\longrightarrow M_0\longrightarrow0.
+ \label{eq:m5-dual-number-current-extension}
+\end{equation}
+It is split as a topological $R$-module sequence: choose a
+topological $A$-basis of $M_\epsilon$ and lift the coefficients
+of its reduced $R$-basis coefficientwise.  This section need
+not intertwine the current action.
+
+Use ordinary $R$-linear Chevalley--Eilenberg cochains
+\[
+ C_R^p(\mathfrak g_R,N)
+       =\operatorname{Hom}_R(\Lambda_R^p\mathfrak g_R,N).
+\]
+The current algebra remains polynomial in $t$; it is not
+completed in mode number.  Each cochain value lies in the
+admitted parameter-complete module.  Since the displayed module
+sequence is $R$-split, applying these Hom functors gives an exact
+sequence of cochain complexes; the splitting acts pointwise,
+including for the countable exterior basis.  Its long exact
+sequence starts with the current invariants, which here equal
+the vertex centers.  The connecting map therefore satisfies
+\begin{equation}
+ \ker\bigl(\delta:Z_0\to H_R^1(\mathfrak g_R,M_0)\bigr)=R,
+ \qquad
+ Z_0/R\hookrightarrow H_R^1(\mathfrak g_R,M_0).
+ \label{eq:m5-all-central-states-first-obstruction}
+\end{equation}
+Indeed, its kernel is the image of $Z(M_\epsilon)\to Z_0$,
+already proved to be precisely $R$.
+
+For $Q=:XTY:$, take the connecting-cocycle convention
+$\delta Q(a)=\iota^{-1}(\rho(a)Q)$.
+Packaging its current modes with
+$\delta Q(a;\lambda)=\sum_{n\ge0}\lambda^n\delta Q(a t^n)/n!$
+gives
+\begin{equation}
+ \delta Q(H;\lambda)=2\lambda H-s\lambda^2,
+ \qquad \delta Q(X;\lambda)=2\lambda X,
+ \qquad \delta Q(Y;\lambda)=-2TY.
+ \label{eq:m5-infinitesimal-kappa-Q-cocycle}
+\end{equation}
+Changing a lift changes the cocycle by a coboundary.  Equation
+\eqref{eq:m5-all-central-states-first-obstruction} proves that
+every nonscalar quantum nodal central state has a nonzero first
+infinitesimal character obstruction.  This is current-algebra
+cohomology over $R$, not classical Poisson-vertex cohomology and
+not a physical BV anomaly identification.
+
+\subsection{What the formal jump locus does characterize}
+
+Formula~\eqref{eq:m5-relative-nonscalar-center} describes the
+extra-center module through the annihilator of the character
+ideal, rather than through a claim of flat center base change.
+It is functorial for continuous local $R$-algebra maps between
+the stated finite Artin coefficient rings: such a map sends
+$\operatorname{Ann}(I)$ into the annihilator of the extended
+character ideal.  Annihilator formation need not commute with
+base change, exactly as the example demonstrates.
+
+The reduced multi-parameter base already shows the failure of
+surjective center base change.  In the auxiliary universal family,
+the same associated-graded translation argument gives
+$\ker(T:M_U\to M_U)=U$.  The coefficient $sK$ is regular,
+so $D_{(0)}=4sKT$ implies $Z(M_U)=U$.  Its scalar pullback to
+$K=C=0$ is only $R$, whereas the center of that completed fiber
+is $Z_0$.  Thus the fiberwise-center functor is not the ordinary
+pullback functor of the universal center module.  This does not
+deny that one can form a sheaf of kernels on the universal base;
+it identifies the failure of that sheaf to have the asserted
+fiberwise base-change property.  The dual-number example also
+exhibits a nonzero kernel of the comparison map.
+
+There is nevertheless an exact intrinsic liftability statement.
+Suppose the character reduces to the exact nodal character under
+$A\to A/\mathfrak m_D A=R$.  If $I\ne0$, then
+\begin{equation}
+                         J\subset\mathfrak m_D A.
+ \label{eq:m5-annihilator-in-coefficient-radical}
+\end{equation}
+To see this, an element of $A$ with nonzero image in $R$ becomes
+a unit in the finite Artin algebra
+$D\otimes_{\mathbb C}\mathbb C((s))$.  If it annihilates $I$,
+then $I\otimes_R\mathbb C((s))=0$, and $R$-torsion freeness
+of $A$ implies $I=0$.  This localization concerns only the
+finite-rank coefficient ring; no completed vertex algebra is
+localized in this argument.
+
+It follows that, when $I\ne0$, the image
+$Z(M_A)\to Z_0$ is exactly $R$.  Therefore a fixed nonscalar
+state of $Z_0$ admits a central lift over the coefficient
+thickening if and only if $\kappa=c=0$ in $A$.
+This realizes the exact zero-character locus as a liftability
+subfunctor on the stated Artin coefficient category.  It is
+compatible with the existence of nilpotent central states such
+as $\epsilon Q$, whose reduction is zero.
+
+\subsection{Quantum-parameter torsion and the exact depth functor}
+
+Artin quotients that make $s$ nilpotent require a separate
+statement.  For example, in $M_0/s^N M_0$ every state in
+$s^{N-1}M_0$ is central, because every nonnegative vertex product
+is divisible by $s$.  For $N=2$, the nonzero central state $sX$
+does not lie in the image of $Z_0/s^2Z_0$: the integral nodal
+center has zero charged weight, whereas $sX$ does not.  Thus
+even the exact nodal character has extra torsion centers after
+this base change.  The hypothesis that $s$ is regular cannot
+be omitted from Theorem~\ref{thm:m5-finite-Artin-relative-center}.
+
+For a scalar DVR path through the node define only its classical
+lifting image
+\[
+ \mathcal L_N(\kappa,c)=
+ \operatorname{im}\bigl(Z(\mathcal O_{\kappa,c}/s^N)
+                                     \longrightarrow B\bigr),
+ \qquad N\ge1.
+\]
+This deliberately forgets central states supported solely in
+the highest parameter orders.  Set
+$m=\min(\operatorname{ord}_s\kappa,\operatorname{ord}_s c)\ge1$,
+with $m=\infty$ on the exact nodal path.
+
+\begin{proposition}[The complete classical lifting-image filtration]
+\label{prop:m5-exact-depth-functor}
+For the critical scalar family,
+\begin{equation}
+ \mathcal L_N(\kappa,c)=
+ \begin{cases}
+ B,&N=1,\\
+ Z_{\mathrm{PVA}}(B),&2\le N\le m+1,\\
+ \mathbb C,&N\ge m+2\text{ and }m<\infty.
+ \end{cases}
+ \label{eq:m5-exact-depth-filtration}
+\end{equation}
+Equivalently, for any fixed nonscalar
+$f\in Z_{\mathrm{PVA}}(B)$ and $N\ge2$, a central lift modulo
+$s^N$ exists if and only if
+$\kappa,c\in s^{N-1}\mathbb C[[s]]$.
+\end{proposition}
+
+\begin{proof}
+For $N\ge2$, dividing generator brackets by $s$ and reducing
+shows that any classical lifting image belongs to the Poisson
+vertex center.  Conversely every such polynomial has a finite
+polynomial quantum-central lift in $M_0$, by
+Theorem~\ref{thm:m5-nodal-poisson-center-lifting}.  Use the same
+finite normally ordered expression in $M_U$.  Its generator
+brackets belong to both $sM_U$ and $(K,C)M_U$: the first because
+the universal reduction modulo $s$ is commutative, the second
+because its exact nodal specialization is central.  Universal
+topological freeness gives
+\[
+ sM_U\cap(K,C)M_U=s(K,C)M_U.
+\]
+After substitution along a path of contact order $m$, every
+bracket is divisible by $s^{m+1}$.  This proves the whole middle
+range, including all finite orders on the exact nodal path.
+The last range is
+Corollary~\ref{cor:m5-finite-order-character-detection}; higher
+order centrality implies centrality at its detecting order.
+At $N=1$ the vertex algebra is commutative, so its center is all
+of $B$.
+\end{proof}
+
+The proposition recovers the contact order with the character
+ideal from the first order at which nonscalar classical central
+lifts disappear.  These finite-order liftability equations and
+the Artin coefficient theorem are precise relative statements.
+They do not identify the underived center with a flat module
+over the full universal formal base, and do not address arbitrary
+coefficient rings, unrestricted jet completion, or physical BV
+cohomology.
+
+For a larger complete local coefficient category, a specific
+remaining step is the comparison
+\[
+\begin{aligned}
+ &J\widehat\otimes_R\bigcap_{a\in\{H,X,Y\},\,n\ge0}
+          \ker(a_{(n)}:M_0\to M_0)\\
+ &\qquad\longrightarrow
+ \bigcap_{a\in\{H,X,Y\},\,n\ge0}
+          \ker(1\otimes a_{(n)}:J\widehat\otimes_RM_0
+                                      \to J\widehat\otimes_RM_0).
+\end{aligned}
+\]
+Finite $R$-freeness of $J$ proves this isomorphism in the category
+above.  It cannot be replaced without argument by flatness of a
+coefficient ring: the kernel is a countable intersection, and
+the tensor is completed.  An extension must also prove the
+corresponding closed annihilator and quotient identifications
+in its chosen topology.  These are the explicit remaining
+hypotheses for a broader relative-center theorem.

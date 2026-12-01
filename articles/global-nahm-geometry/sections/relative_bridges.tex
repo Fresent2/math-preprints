@@ -1,0 +1,442 @@
+\section{The properly framed interval and its derived bridge geometry}
+\label{sec:m4-relative-bridges}
+
+\subsection{A physical circle action retained by relative framing}
+\label{sec:m4-bridge-circle-action}
+
+The boundary trace and the full two-ended moduli problem retain
+different information.  This can be proved on a global complex saddle,
+without extending the locally constructed nilpotent saddle.
+
+\begin{theorem}[Circle-charged bridge modulus]
+\label{thm:m4-circle-charged-bridge}
+For every nonzero integer $N$ and every $a\ne0$, the two equal opers
+$u_L=u_R=-N^2/4$ admit the bridge family
+\begin{equation}
+ H_c(\tau)=
+ \begin{pmatrix}
+  0&c e^{-iN\tau}\\
+  -c^{-1}e^{iN\tau}&0
+ \end{pmatrix},\qquad c\in\mathbb C^*,
+ \label{eq:m4-circle-bridge-family}
+\end{equation}
+in the eigenbasis of $B$ with $\beta=iN/2$.  These define distinct
+properly framed interval-holonomy data.  Circle translation acts by
+\[
+ c\longmapsto e^{-iNs}c,
+ \qquad R=-iN c\partial_c.
+\]
+In particular the full proper two-ended solution problem has a
+nontrivial circle action even when the global endpoint oper traces
+are constant and their reduced trace complex admits a translation
+homotopy.
+\end{theorem}
+
+\begin{proof}
+This is the antidiagonal branch of
+\eqref{eq:m4-entry-resonance}, with $n=-N$ and $k=l=0$.
+It is therefore independent of the elliptic polarization slope and
+has an explicit bulk realization.  Proper radial and DS gauges put
+each endpoint into its unique principal DS slice.  Any remaining
+proper gauge transformation has regular endpoint value in $N_-$;
+preservation of $b_0=0$ forces that value to be the identity.  It
+therefore cannot change the regularized, DS-normalized interval
+holonomy.  In particular it cannot change $c$.
+
+An explicit source extracting the modulus is
+\[
+ \mathcal C(G)=\frac1{(2\pi)^3}
+     \int_{S^1\times E}e^{iN\tau}
+       (P_\beta^{-1}GP_\beta)_{+,-}\,d\tau\,dx\,dy.
+\]
+It equals $c$ on the family.  Integration by parts, or direct
+translation of \eqref{eq:m4-circle-bridge-family}, gives
+$R\mathcal C=-iN\mathcal C$.  Thus the circle action is detected by a
+proper-gauge-invariant interval-holonomy source.  Quotienting further
+by endpoint centralizers would remove this modulus, but those are
+improper boundary transformations in this problem.
+\end{proof}
+
+The source is nonlocal along the interval and should not be relabeled
+as a new point-local boundary generator.  Its nonzero on-shell circle
+variation obstructs a proper classical BV translation homotopy in any
+source complex containing it.  The conclusion concerns the full
+nonlinear moduli/action rather than an eigen-endomorphism of a
+single fixed-background tangent complex: a generic point of the
+$\mathbb C^*$ family is not fixed by circle translation.  It also
+does not identify the source with a five-dimensional supersymmetry
+class on the localization cycle.
+
+\begin{corollary}[Oper and holonomy spectra do not separate framed solutions]
+\label{cor:m4-spectral-nonseparation}
+On the bridge component \eqref{eq:m4-circle-bridge-family} both
+endpoint opers equal $q=-N^2/4$ and the circle holonomy is the fixed
+central matrix $(-1)^N\mathbf 1$.  Therefore all functionals that
+depend only on the endpoint oper coefficients and conjugacy-invariant
+circle-holonomy data are constant on this component.  The proper
+physical solutions nevertheless vary with $c\in\mathbb C^*$ and are
+separated by the interval-holonomy source $\mathcal C$.
+\end{corollary}
+
+\begin{proof}
+The eigenvalues of $B$ are $\pm iN/2$, so
+$\exp(-2\pi B)=(-1)^N\mathbf 1$.  Bulk flatness identifies all
+circle holonomies along the interval by conjugation.  Neither this
+conjugacy class nor the two fixed DS coefficients depends on $c$.
+Theorem~\ref{thm:m4-circle-charged-bridge} supplies the distinct proper
+framing classes and the source taking value $c$ on them.
+\end{proof}
+
+The source also has an off-shell definition on the admitted smooth
+normal field domain.  Choose once and for all a smooth regular
+trivialization whose right endpoint frame includes the fixed
+principal-Weyl normalization.  In this common frame, inverse
+parallel transport solves
+$\partial_\sigma U(\sigma)=U(\sigma)\widetilde A_\sigma$,
+$U(0)=1$.  Write $U_{LR}=U(1)$ for its endpoint value.
+Under a gauge transformation
+with regular endpoint values $k_L,k_R$, it transforms as
+$U_{LR}\mapsto k_L^{-1}U_{LR}k_R$.
+Let $g_j(B_j)=\exp(-b_{0,j}f/2)$ be the unique endpoint proper DS
+dressing.  Its covariance is
+$g_j(B_j^{k_j})=k_j^{-1}g_j(B_j)$ for $k_j\in N_-$.
+Consequently
+\begin{equation}
+ G_{\mathrm{DS}}=
+       g_L(B_L)^{-1}U_{LR}g_R(B_R)
+ \label{eq:m4-offshell-dressed-holonomy}
+\end{equation}
+is proper-gauge invariant off shell.  Substitute this expression for
+$G$ in the Fourier matrix coefficient defining $\mathcal C$, using
+the fixed reference diagonalizer $P_{\beta_0}$.  It gives an off-shell
+invariant source whose restriction to the component is exactly $c$.
+The endpoint dressings are local differential data; the interval
+transport remains nonlocal.  This proves spectral nonseparation of
+the specified classical sources, not a quantum-integrability no-go
+theorem or a statement about a spectral construction that also
+retains framed interval transport.
+
+\subsection{The relative classical deformation problem}
+\label{sec:m4-relative-formal-problem}
+
+We now specify the derived completion used in the following results.
+This specification is essential: an ordinary set of flat connections
+does not by itself prescribe a fermionic boundary domain.  Use the
+regular smooth normal domain of
+Lemma~\ref{lem:m4-proper-radial-gauge}, with regular representatives
+constant in collars, and retain the cyclic classical tangent complexes
+$\mathcal L_L,\mathcal L_R$ of
+\eqref{eq:m4-nahm-trace-subcomplex}.  In unshifted degrees $0,1,2$
+these are differential graded Lie subalgebras of the boundary partial
+de Rham algebra.  Indeed, $\mathfrak n_-$ is a Lie subalgebra,
+$[\mathfrak b_-,\mathfrak n_-]\subset\mathfrak n_-$, and the only
+product of the two tangential one-form directions has coefficient
+in $\mathfrak b_-$.  The differential preserves them by the
+principal-root calculation already given.
+
+The formal moduli problem is the Maurer--Cartan problem for the bulk
+partial de Rham algebra with those endpoint subalgebras, shifted by
+one to obtain its tangent complex.  Equivalently one may use regular
+forms constant in a collar, with normal components supported away
+from the ends.  In the original singular frame their endpoint ghosts
+are proper.  Radial parallel transport and its linear interval
+homotopy respect the stronger normal asymptotics: the positive-root
+primitive is $O(\sigma^2)$ in the regular frame, as in the proof of
+Lemma~\ref{lem:m4-proper-radial-gauge}.  This identifies the ordinary
+flat-connection and gauge groupoid in the stated domain with the
+ordinary truncation of this formal problem.  No assertion about a
+different weighted domain or a five-dimensional fermion complex is
+included.
+
+\begin{proposition}[Actual interval comparison]
+\label{prop:m4-relative-interval-comparison}
+At a specified bridge $G$, the tangent of this classical formal
+problem is continuously quasi-isomorphic to
+\begin{equation}
+ \mathcal K_G=
+ \operatorname{Cone}\!\left(
+     \mathcal L_L\oplus\mathcal L_R
+       \xrightarrow{\ i_L-\operatorname{Ad}_G i_R\ }
+       \mathcal E_L\right)[-1].
+ \label{eq:m4-relative-homotopy-fiber}
+\end{equation}
+The adjoint transport includes the derivative terms in the gauge
+identification of the two background covariant derivatives.  At the
+nonlinear formal level the same interval construction is a homotopy
+fiber product of the two actual boundary trace maps.
+\end{proposition}
+
+\begin{proof}
+Trivialize the regular flat connection along the interval, starting
+with the left frame.  Its right endpoint identification is precisely
+$G$.  The bulk cochain complex is then the interval de Rham complex
+with coefficients in $\mathcal E_L$, with the two allowed endpoint
+subcomplexes just displayed.  Endpoint evaluation on smooth interval
+forms is degreewise surjective; a fixed smooth cutoff is a continuous
+right inverse.  Integration of the normal component gives the
+standard continuous interval homotopy.  Hence this pullback computes
+the homotopy pullback of the diagonal
+$\mathcal E_L\to\mathcal E_L\oplus\mathcal E_L$ and the two endpoint
+inclusions.  Its usual cone model is
+\eqref{eq:m4-relative-homotopy-fiber}.  The homotopy can be chosen
+constant near the endpoints, and the weighted primitive estimate
+ensures properness in the original frame.  Over an Artinian
+nilpotent coefficient algebra, the same ODE and gauge transport are
+finite algebraic recursions.  They prove the corresponding formal
+Maurer--Cartan comparison, not merely an equality of cohomology
+dimensions.
+\end{proof}
+
+This supplies the missing relative complex directly from the interval
+problem.  General transgression and derived Lagrangian-intersection
+theorems provide the appropriate language, but are not substitutes
+for this boundary-domain calculation.
+For the general relative-orientation framework see
+Calaque~\cite[Definition~2.8 and Theorems~2.9, 2.11]{M4Calaque}.
+
+\subsection{A uniform odd-cotangent model of the Weyl bridge component}
+\label{sec:m4-odd-cotangent-component}
+
+Write $d=i\bar a/2$, $\beta_0=iN/2$ with $N\ne0$, and let
+$T\cong\mathbb C^*$ be the Cartan centralizer.  Assume throughout
+this subsection that the scalar polarization is nonresonant and
+Diophantine in the sense of
+Theorem~\ref{thm:m4-scalar-completion}.  The assumptions concern the
+smooth completion, not only individual Fourier modes.
+
+\begin{theorem}[Formal odd cotangent along a full bridge component]
+\label{thm:m4-odd-cotangent-bridge}
+The classical formal moduli problem of
+Proposition~\ref{prop:m4-relative-interval-comparison}, completed
+transversely along the entire bridge family
+\eqref{eq:m4-circle-bridge-family}, is equivalent to
+\begin{equation}
+ T^*[-1]\mathbb C^*
+   =\mathbb C^*\times\operatorname{Spec}\Lambda(\eta),
+ \qquad |\eta|=-1,\qquad d_{\mathrm{cdga}}=0.
+ \label{eq:m4-odd-cotangent-model}
+\end{equation}
+This is uniform in $c\in\mathbb C^*$; it is not merely a formal
+coordinate at one $c_0$.  In the normalization described below the
+degree $-1$ symplectic form is
+\begin{equation}
+ \Omega_{\mathrm{res}}=4bV_\omega\,d\log c\,d\eta,
+ \qquad
+ V_\omega=\int_{S^1\times E}\omega\wedge d\tau\wedge d\bar z.
+ \label{eq:m4-residual-odd-symplectic}
+\end{equation}
+In particular the ordinary bridge parameter and the degree-one
+equation obstruction are dual.  The statement is about the specified
+classical formal completion; it computes no quantum effective density.
+\end{theorem}
+
+\begin{proof}
+We first describe the ambient formal model.  Diagonalize the left
+background to
+$A_\tau=\beta_0 H$, $A_{\bar z}=d\beta_0 H$.
+The Cartan summand of its partial de Rham algebra has cohomology the
+constant forms $1,d\tau,d\bar z,d\tau\wedge d\bar z$.
+The root summands have commuting Fourier operators
+\[
+ \partial_\tau\pm iN,\qquad
+ \partial_{\bar z}\mp\frac{N\bar a}{2}.
+\]
+Their joint kernel would require
+$N(\operatorname{Im}a,\operatorname{Re}a)\in\mathbb Z^2$.
+Nonresonance excludes this.  The two-operator complex is elliptic on
+the real compact three-torus: its principal symbol is the Koszul
+complex of $(i\xi_\tau,(i\xi_x-\xi_y)/2)$, which vanishes
+simultaneously only at the zero covector.  Thus the root complexes
+are continuously contractible.  The inclusion of the constant Cartan
+algebra is a strict quasi-isomorphism of differential graded Lie
+algebras.  The Cartan algebra is abelian.  Retaining its actual residual
+centralizer, rather than pointing every automorphism at the identity,
+gives the finite formal neighborhood of the residual gerbe
+\begin{equation}
+ X_{\mathrm{fin}}=
+ \widehat{\mathbb C}^{\,2}_{x,y}\times BT
+                  \times\operatorname{Spec}\Lambda(\theta),
+ \qquad |\theta|=-1.
+ \label{eq:m4-ambient-abelian-model}
+\end{equation}
+Here $x=\beta-\beta_0$ and $y=c_{\bar z}-d\beta_0$ are local
+logarithmic holonomy and Dolbeault coordinates.  The $BT$ factor
+retains the genuine constant centralizer.  Its presence is not
+removed by passing to the coarse $(x,y)$ chart.
+
+Next, the exact rank-one DS normal form reduces either source to
+$q\xrightarrow{D_\pm}\text{equation}$.  The continuous Diophantine
+contraction reduces this \emph{linear} equation model to its two
+constant classes, so the source has one even and one odd coordinate.
+Put $q=\beta^2$, choosing the branch near $\beta_0\ne0$.  Projection
+of the equation generator to the Cartan multiplies it by
+$1/(2\beta)$, since the Cartan component of
+$P_\beta^{-1}fP_\beta$ is $H/(2\beta)$.
+After this invertible rescaling the source odd coordinate maps to
+$\theta$.  The other components map into the continuously
+contractible root summands and may be removed by that contraction.
+This constructs the formal maps, including the equation coordinate;
+it is stronger than identifying their ordinary curves.
+
+Use the reference bridge $H_1$ to put the right chart in the left
+frame.  It sends $H$ to $-H$ and changes the logarithmic circle
+coordinate by
+$\beta_R\mapsto iN-\beta_R$.
+Consequently, with $t=\beta_L-\beta_0$ and
+$s=\beta_R-\beta_0$, the two maps to
+\eqref{eq:m4-ambient-abelian-model} are
+\begin{equation}
+ (t,\eta_L)\longmapsto(t,dt,\eta_L),\qquad
+ (s,\eta_R)\longmapsto(-s,ds,-\eta_R),
+ \label{eq:m4-linearized-full-formal-maps}
+\end{equation}
+and both have the specified trivialization in the $BT$ factor.
+These expressions are exact formal maps: the even coordinate was
+changed from $q$ to $\beta$, the equation coordinate was rescaled,
+and the source has no higher odd monomial or stabilizer that could
+supply an additional term.
+
+The two even matching equations are
+$t+s=0$ and $d(t-s)=0$.  Their matrix has determinant $-2d\ne0$,
+so their Koszul complex is contractible away from its constant
+class.  On the odd factor both maps are isomorphisms onto
+$\Lambda(\theta)$, with opposite signs.  The derived tensor product
+therefore retains one free odd coordinate, rather than creating a
+second odd constraint.  Finally,
+$\mathrm{pt}\times_{BT}^{h}\mathrm{pt}=T$.
+This proves \eqref{eq:m4-odd-cotangent-model} as a formal equivalence.
+The reference bridge trivializes its isomorphism torsor globally;
+the Cartan adjoint action on the surviving equation line is trivial.
+Thus the model is uniform along the whole $T$ component and its
+function algebra is $\mathbb C[c,c^{-1}]\otimes\Lambda(\eta)$.
+The construction is circle-equivariant: the scalar and ambient
+Fourier contractions commute with translation, and the Cartan acts
+trivially on the equation line.  Hence
+$Rc=-iNc$ and $R\eta=0$ in this model.
+No assertion about all other components of the analytic moduli space
+is made.
+
+For completeness, fix the symplectic normalization.  Let $\chi$ be
+zero near the left end and one near the right end.  In the left
+parallel frame the tangent to $\log c$ has representative
+$\chi'(\sigma)H\,d\sigma$.  Choose the surviving equation
+coordinate $\eta$ so that its natural partial two-form has Cartan
+component $-\eta H\,d\tau\wedge d\bar z$; the minus sign agrees
+with the equation convention
+$F=\nabla_D\alpha-\nabla_R\gamma$ in
+\eqref{eq:m4-full-trace-tangent}.
+Root-valued exact corrections make this representative satisfy the
+two endpoint equation subspaces.  They exist by the root contraction
+and do not pair with $H$.  The bulk cyclic pairing is
+$2b\int\omega\wedge\operatorname{Tr}(a\wedge b_2)$.
+Using $\operatorname{Tr}(H^2)=2$,
+$\int\chi'\,d\sigma=1$, and
+$\omega\wedge d\sigma=-d\sigma\wedge\omega$, it is
+$4bV_\omega\,d\log c\,d\eta$.
+It is nondegenerate and closed; equivalently it is the residue
+pairing of the two strict cyclic Lagrangian maps.  The general
+existence theorem for this residue pairing is
+\cite[Theorem~2.9]{M4PTVV}; here the finite formal maps and
+nondegeneracy have been computed explicitly.  Reversing the
+choice of $\eta$ reverses the displayed coefficient, as expected
+for a coordinate convention.  For the chosen square coordinates
+and orientation $d\tau\wedge dx\wedge dy$,
+$V_\omega=16i\pi^3w$.
+\end{proof}
+
+\subsection{Identical ordinary bridges, different completed derived geometry}
+\label{sec:m4-liouville-derived-geometry}
+
+The ambient ellipticity used above is independent of the Diophantine
+condition.  The source operator $D_\pm$ is not elliptic on the
+three-torus, and this distinction changes the relative problem.
+Let
+\[
+ \mathcal F_0=\{f\in C^\infty(S^1\times E):\langle f\rangle=0\},
+ \qquad
+ K_{\pm a}=\mathcal F_0/D_\pm\mathcal F_0,
+ \qquad D_\pm=\partial_{\bar z}\mp\frac{i\bar a}{2}R,
+\]
+with the quotient topology, without replacing the image by its
+closure.
+
+\begin{theorem}[Completion-sensitive relative obstruction space]
+\label{thm:m4-completion-sensitive-relative}
+Assume only nonresonance and keep the universal Weyl bridge family
+at $\beta_0=iN/2$, $N\ne0$.  Its ordinary local solution component
+in the specified smooth domain is still $\mathbb C^*$.
+At every point of that component its continuous tangent complex is
+homotopy equivalent to
+\begin{equation}
+ \begin{aligned}
+ \mathcal K_G\simeq{}&
+   \bigl(\mathbb C[0]\oplus\mathbb C[-1]\bigr)
+   \oplus[\mathcal F_0\xrightarrow{D_+}\mathcal F_0]\\
+ &\oplus[\mathcal F_0\xrightarrow{D_-}\mathcal F_0],
+ \end{aligned}
+ \label{eq:m4-full-completion-splitting}
+\end{equation}
+where the two brackets occupy tangent degrees $0,1$, and
+$\mathbb C[-1]$ occupies degree $1$.  Consequently
+\begin{equation}
+ H^0=\mathbb C,\qquad
+ H^1=\mathbb C\oplus K_a\oplus K_{-a},\qquad
+ H^j=0\quad(j\ne0,1).
+ \label{eq:m4-full-completion-cohomology}
+\end{equation}
+The isomorphism in degree one respects the quotient topologies.
+For Diophantine slope the two $K$ terms vanish and one recovers the
+perfect odd-cotangent model.  For nonresonant Liouville slope they
+are infinite-dimensional non-Hausdorff obstruction spaces.  Thus
+the ordinary component and its circle action do not determine the
+completed classical derived geometry.
+\end{theorem}
+
+\begin{proof}
+The exact DS normal form and the global scalar kernel theorem imply
+that both ordinary endpoint opers are constant, for every
+nonresonant slope.  The matching theorem then describes their
+ordinary solutions.  Near the chosen pair the resonant Fourier
+integers are fixed: bounded $\beta_L,\beta_R$ bound their difference
+integer $n$ and the two spectral integers $k,l$.  The two local
+matching equations are the transverse equations used in
+\eqref{eq:m4-linearized-full-formal-maps}.  There are no additional
+nearby ordinary endpoint directions.  The bridge torsor is $T$.
+
+For the tangent calculation retain the exact source complexes before
+inverting $D_\pm$.  Split each continuously as its constant two-term
+complex plus $[\mathcal F_0\xrightarrow{D_\pm}\mathcal F_0]$.
+The full ambient boundary complex has a continuous elliptic
+retraction onto the finite Cartan complex in degrees $-1,0,1$,
+with dimensions $(1,2,1)$.  Its composite with either source map is
+the mean projection: at degree zero this gives the appropriate
+column $(1,d)$ or $(-1,d)$ after changing from $q$ to $\beta$;
+at degree one it is the mean of the equation divided by $2\beta_0$,
+with the Weyl sign on the right.  The remaining source map is
+continuously null-homotopic by the ambient elliptic Green operator.
+No inverse of the source operator $D_\pm$ is required here.
+
+Taking the homotopy fiber now splits off the two zero-mean source
+complexes.  In its finite part the degree-zero matching matrix is
+invertible, while the degree-one matching map is a surjection from
+two one-dimensional spaces to one.  Its kernel is one-dimensional.
+The ambient degree-minus-one stabilizer supplies the other
+one-dimensional class, in relative degree zero.  This gives
+\eqref{eq:m4-full-completion-splitting} by continuous elementary
+contractions.  Nonresonance makes both $D_\pm$ injective on
+$\mathcal F_0$, proving
+\eqref{eq:m4-full-completion-cohomology}.
+The last assertions use
+Theorem~\ref{thm:m4-scalar-completion}, with the established
+leafwise Dolbeault small-divisor dichotomy credited there.
+\end{proof}
+
+Taking reduced cohomology, which divides by the closure of the image,
+would discard both $K$ terms and erase precisely this distinction.
+That is a different completion convention.  The formal density
+pairing of Proposition~\ref{prop:m4-cyclic-lagrangian} still exists
+in the Liouville case, but it does not make the resulting
+non-Hausdorff tangent complex perfect.  In particular the finite
+shifted-Lagrangian theorem cannot be applied there solely from the
+ordinary $\mathbb C^*$ picture.
+

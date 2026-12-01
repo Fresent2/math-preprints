@@ -1,0 +1,156 @@
+\section{The nonlinear heat family}
+\label{sec:heat}
+
+Let $h=R\phi=j/2$ and
+\begin{equation}
+ \begin{aligned}
+ L_h&=(R-h)(R+h)=R^2+h'-h^2=R^2-q,
+ &q&=h^2-h',\\
+ F_t&=\Tr(e^{tL_h}-e^{tR^2}),
+ &\mathcal Q_t&=2\pi F_t.
+ \end{aligned}
+ \label{eq:heat-definition}
+\end{equation}
+For real smooth mean-zero $h$, $L_h=-(R+h)^\dagger(R+h)$ is nonpositive. Its zero mode is $e^{-\phi}$. The partner operator obtained by replacing $h$ by $-h$ has the same nonzero spectrum and one zero mode. Hence $F_t$ is even in $\phi$. This is an identity of the scalar factorization; it does not invoke a physical supersymmetric cancellation.
+
+\subsection{Classical involution with the inherited normalization}
+
+The current Poisson operator is $\kappa^{-1}R$. Under $q=h^2-h'$ its image is
+\begin{equation}
+ P_q=\kappa^{-1}(h-R/2)R(h+R/2)
+       =-\frac1{4\kappa}(R^3-4qR-2q').
+ \label{eq:q-poisson}
+\end{equation}
+For completeness, write $P=R^3-4qR-2q'$ and let $g_\lambda(r)$ be the diagonal kernel of $(\lambda-L_h)^{-1}$. The scalar resolvent equation gives
+\begin{equation}
+ Pg_\lambda=4\lambda Rg_\lambda.
+ \label{eq:diagonal-resolvent}
+\end{equation}
+This identity follows by expressing the Green kernel as a product of two solutions of $(R^2-q-\lambda)y=0$: differentiating their product three times eliminates the second derivatives and produces \eqref{eq:diagonal-resolvent}. The periodic Green normalization is independent of $r$.
+
+Since $P$ and $R$ are skew under integration over the circle,
+\begin{equation}
+ 4\mu\int g_\lambda Rg_\mu
+ =\int g_\lambda Pg_\mu
+ =4\lambda\int g_\lambda Rg_\mu.
+\end{equation}
+The integral vanishes for distinct resolvent parameters, and then by analytic continuation at coincidence. The heat variation is
+$\delta\mathcal Q_t/\delta q=-2\pi t\,e^{tL_h}(r,r)$.
+Resolvent functional calculus now gives
+\begin{equation}
+ \{\mathcal Q_t,\mathcal Q_s\}=0.
+ \label{eq:classical-involution}
+\end{equation}
+This is the classical Gelfand--Dikii mechanism for the heat family \cite{AvramidiHeat2014,DSKV,DSKVAdler}. We have included the calculation to fix the Poisson normalization inherited from the bulk.
+
+\subsection{An analytic extension that controls every Taylor degree}
+
+The Schr\"odinger potential in \eqref{eq:heat-definition} contains derivatives of $\phi$, but the trace has a more regular description. Put $w=e^{-2\phi}$ for $\phi$ in a sufficiently small complex ball of $L^\infty(S^1)$. On the fixed form domain $V=H^1(S^1)\subset H=L^2(S^1)$ define
+\begin{equation}
+ a_w(u,v)=\int wu'\overline{v'},\qquad
+ m_w(u,v)=\int wu\overline v,
+ \qquad A_w=-R(wR),\qquad B_\phi=M_w^{-1}A_w.
+ \label{eq:weighted-form}
+\end{equation}
+The operator $A_w$ is associated to the closed sectorial form, and $B_\phi$ is closed on its possibly variable operator domain $D(A_w)$. For smooth $\phi$,
+\begin{equation}
+ B_\phi=e^\phi(-L_h)e^{-\phi}=-w^{-1}R(wR).
+ \label{eq:weighted-similarity}
+\end{equation}
+Thus $\Tr(e^{-tB_\phi}-e^{tR^2})$ agrees with the physical heat functional. Equation~\eqref{eq:weighted-form}, rather than a formal rough potential $h'-h^2$, defines its extension.
+
+\begin{proposition}[Trace holomorphy and state convergence]
+\label{prop:heat-admission}
+For every $t>0$, the map $\phi\mapsto e^{-tB_\phi}$ is trace-norm holomorphic and locally bounded on a small complex $L^\infty$ ball. Every fixed homogeneous Taylor component of $F_t$ defines a state in $\mathcal V_H$.
+\end{proposition}
+\begin{proof}
+Fix $0<\vartheta<\pi/2$. For $\zeta=\rho e^{i\theta}$ with $|\theta|\ge\vartheta$, equip $V$ with $\|u\|_\rho^2=\|u'\|_2^2+\rho\|u\|_2^2$. At $w=1$ the normalized pencil $a_1-\zeta m_1$ is diagonal with entries $(n^2-\zeta)/(n^2+\rho)$; its inverse norm is at most $\sin(\vartheta/2)^{-1}$. The perturbation has norm at most $\|w-1\|_\infty$, because
+\begin{equation}
+ |(a_w-a_1)(u,v)-\zeta(m_w-m_1)(u,v)|
+ \le\|w-1\|_\infty\|u\|_\rho\|v\|_\rho.
+\end{equation}
+Choose the ball so that $\|w-1\|_\infty<\tfrac12\sin(\vartheta/2)$. The normalized inverse $T_{w,\zeta}^{-1}$ is then uniformly bounded and holomorphic on fixed form spaces. With $j_\rho:V_\rho\to H$ the embedding,
+\begin{equation}
+ (B_\phi-\zeta)^{-1}=j_\rho T_{w,\zeta}^{-1}j_\rho^*M_w,
+ \qquad
+ \|j_\rho\|_2^2=\sum_n\frac1{n^2+\rho}
+       =\frac\pi{\sqrt\rho}\coth(\pi\sqrt\rho).
+ \label{eq:trace-factorization}
+\end{equation}
+For $\rho\ge1$, the resolvent has trace norm $O(\rho^{-1/2})$ and operator norm $O(\rho^{-1})$, uniformly on the ball. A common sectorial Dunford contour with rays at angles $\pm\vartheta$ and a fixed arc to the left of zero therefore gives trace-norm holomorphy of the heat operator by dominated Bochner integration. The zero eigenspace may equivalently be separated through the holomorphic projection
+$P_\phi f=(\int wf)/(\int w)\,\mathbf1$, whose trace is one. This verifies the trace-ideal version of the standard form-resolvent holomorphy mechanism \cite{VogtVoigt2017}.
+
+Let $u_n=e^{inr}$ and define
+\begin{equation}
+ f_{t,p}(n_1,\ldots,n_p)=D^pF_t(0)[u_{n_1},\ldots,u_{n_p}].
+\end{equation}
+Each $u_n$ has $L^\infty$ norm one. A multivariable Cauchy estimate gives $|f_{t,p}|\le M_{t,p}$ uniformly in all labels for fixed $p$; for example $M_{t,p}\le C_t(p/\delta)^p$ on a ball of radius $\delta$ with bound $C_t$. Translation invariance forces $\sum n_i=0$, and constant-shift invariance kills every coefficient with a zero label. In the factorial tensor norm,
+\begin{equation}
+ \left\|\frac1{p!}\sum f_{t,p}(\mathbf n)
+                    :\phi_{n_1}\cdots\phi_{n_p}:\right\|^2
+ \le\frac{C_pM_{t,p}^2}{p!}
+       \sum_{\substack{\sum n_i=0\\n_i\ne0}}\frac1{|n_1\cdots n_p|}.
+\end{equation}
+The sum is finite by \eqref{eq:primitive-convolution}. This proves admission at every fixed degree.
+\end{proof}
+
+The analytic extension is used to bound Taylor kernels. A log-correlated quantum primitive is not being inserted as a bounded classical function into the heat operator. The nonlinear quantum family has the coefficientwise meaning specified by \eqref{eq:rees-rule}.
+
+\subsection{Quadratic and quartic Taylor tensors}
+
+Write
+\begin{equation}
+ F_t(\phi)=\sum_{p\ge2}\sum_{\sum n_i=0}
+          T_{t,p}(n_1,\ldots,n_p)\phi_{n_1}\cdots\phi_{n_p},
+ \qquad T_{t,p}=\frac1{p!}D^pF_t(0).
+ \label{eq:taylor-convention}
+\end{equation}
+Only even $p$ occur. The second Duhamel coefficient is
+\begin{align}
+ F_{t,2}&=\sum_{k\ne0}k^2C_t(k)\phi_k\phi_{-k},\\
+ C_t(k)&=t\left[-S_0(t)+\frac{k^2}{2}\Phi_t(k)\right],
+ \qquad S_0(t)=\sum_n e^{-tn^2},\\
+ \Phi_t(k)&=\sum_n\frac{e^{-tn^2}-e^{-t(n+k)^2}}{(n+k)^2-n^2}.
+ \label{eq:heat-hessian}
+\end{align}
+At $n=-k/2$ the quotient is $te^{-tk^2/4}$. An independent drift calculation uses $e^\phi L_he^{-\phi}=R^2-2hR$ and gives
+$C_t(k)=-2t\sum_n n(n+k)(e^{-tn^2}-e^{-t(n+k)^2})/((n+k)^2-n^2)$.
+After integer reindexing,
+\begin{equation}
+ C_t(k)=8t\sum_{\substack{n>0\\2n\ne |k|}}
+       \frac{n^2e^{-tn^2}}{k^2-4n^2}
+ +\mathbf1_{2\mid k}\,t\left(\frac{tk^2}{2}-\frac32\right)e^{-tk^2/4}.
+ \label{eq:heat-thermal}
+\end{equation}
+In particular, with $S_j(t)=\sum_n n^je^{-tn^2}$,
+\begin{equation}
+ C_t(k)=\frac{4tS_2(t)}{k^2}
+       +\frac{16tS_4(t)}{k^4}+O_t(k^{-6}).
+ \label{eq:heat-tail}
+\end{equation}
+Splitting at $|n|=|k|/4$ proves the expansion: the low modes admit a geometric expansion, while integer separation and the Gaussian factor bound the high modes and the exceptional even term. Time derivatives satisfy the same type of bounds on compact positive-time intervals.
+
+For reference, the quadratic part of the physical charge is $\mathcal Q_{t,2}=\tfrac14\int jC_t(R)j\,dr$, with linear Hamiltonian action $M_t=(2\kappa)^{-1}RC_t(R)$. Two contractions give the finite central pairing
+\begin{equation}
+ \left.\langle\mathcal Q_t(z)\mathcal Q_s(w)\rangle_c\right|_{\hbar_{\rm can}^2}
+ =\frac{\hbar_{\rm can}^2}{16\pi^2\kappa^2(z-w)^2}
+           \sum_{k\ge1}k^2C_t(k)C_s(k).
+ \label{eq:heat-central}
+\end{equation}
+Its convergence does not decide nonlinear contour involution.
+
+The fourth tensor $T_t=T_{t,4}$ will be needed with all repeated frequencies retained. A drift vertex taking $n$ to $n+k$ is $2kn\phi_k$. Cyclicity of the trace gives
+\begin{equation}
+ T_t(k_1,k_2,k_3,k_4)
+ =\frac{2t}{3}\left(\prod_{a=1}^4k_a\right)
+ \sum_{\pi\in S_3}\sum_{n\in\mathbb Z}
+ \left(\prod_{a=0}^3m_a\right)
+ \mathscr D_t(m_0^2,m_1^2,m_2^2,m_3^2),
+ \label{eq:fourth-tensor}
+\end{equation}
+where $m_0=n$ and successive momenta follow $(k_1,k_{\pi(2)},k_{\pi(3)},k_{\pi(4)})$. The simplex factor
+\begin{equation}
+ \mathscr D_t(E_0,E_1,E_2,E_3)
+   =\int_{s_a\ge0,\,\sum s_a=t}e^{-\sum s_aE_a}\,d^3s
+\end{equation}
+is the confluent exponential divided difference. Thus \eqref{eq:fourth-tensor} includes every heat resonance and external-frequency collision, without a separate limiting prescription.

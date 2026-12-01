@@ -1,0 +1,299 @@
+% A flat formal character with the same classical node but only scalar center.
+\section{A formal central character can destroy every extra central lift}
+\label{sec:m5-formal-character-smoothing}
+
+The exact lifting theorem fixes the formal character $XY=0$, not
+merely its classical value.  The distinction is essential.  Keep
+the critical brackets
+\[
+ [H_\lambda H]=-s^2\lambda,\qquad
+ [H_\lambda X]=-sX,\qquad [H_\lambda Y]=sY,
+\]
+with all charged brackets zero, but impose
+\begin{equation}
+                           :XY:=s\mathbf1.
+ \label{eq:m5-smoothing-character}
+\end{equation}
+Let $\mathcal O^{\rm sm}$ be the parameter-adic completion of this
+polynomial quotient.  Its existence, flatness and precise classical
+limit are part of the next theorem, rather than assumptions inferred
+from the generic fiber.
+
+\begin{theorem}[Same classical Poisson algebra, different quantum centers]
+\label{thm:m5-formal-character-smoothing}
+The algebra $\mathcal O^{\rm sm}$ is topologically free over
+$\mathbb C[[s]]$, with classical Poisson vertex algebra
+$B=R_0[h_n]$ and bracket
+\eqref{eq:m5-nodal-classical-bracket}.  Nevertheless
+\begin{equation}
+                         Z(\mathcal O^{\rm sm})=\mathbb C[[s]].
+ \label{eq:m5-smoothing-scalar-center}
+\end{equation}
+Thus its center-specialization map has image only the constants in
+$Z_{\rm PVA}(B)$, whereas the fixed nodal character $XY=0$
+specializes onto the entire Poisson center.
+
+In particular $q=x_0y_1$ has no regular quantum-central lift along
+\eqref{eq:m5-smoothing-character}.  Its first lifting obstruction is
+already a nonzero class in $H^1(\mathfrak l[t],B)$ for the scaled
+nonnegative-mode action.  This example changes the formal central
+character while keeping the critical bracket and the classical
+Poisson algebra fixed.
+\end{theorem}
+
+\subsection{Flatness of the relative arc algebra}
+
+Introduce an independent polynomial parameter $c$ and the charged
+relative arc algebra
+\begin{equation}
+ R_c=\frac{\mathbb C[c,x_j,y_j\mid j\ge0]}
+ {\bigl(r_n\mid n\ge0\bigr)},\qquad
+ r_n=\sum_{j=0}^n\binom nj x_jy_{n-j}-\delta_{n0}c.
+ \label{eq:m5-relative-charged-arcs}
+\end{equation}
+The translation operator fixes $c$ and raises each jet index.
+For $N\ge0$, let $R_{c,N}$ use only jets through $N$ and relations
+$r_0,\ldots,r_N$.
+
+\begin{lemma}
+\label{lem:m5-relative-arcs-flat}
+Every $R_{c,N}$ is flat over $\mathbb C[c]$, and so is $R_c$.
+The ring $R_c$ embeds in its polynomial localization at $c$.
+The completion of $R_c[h_n]$ at $(c)$ is $c$-torsion-free and
+has reduction $R_0[h_n]$.
+\end{lemma}
+
+\begin{proof}
+For $c=\lambda\ne0$, the constant coefficient $x_0$ is a unit
+and all $y_j$ are determined recursively.  Hence the fiber of
+$R_{c,N}$ is the smooth variety $\mathbb G_m\times\mathbb A^N$,
+of dimension $N+1$.
+
+For $c=0$, consider the two truncated exponential Taylor series
+in $\mathbb C[t]/(t^{N+1})$.  If their orders are $a,b$, with
+$0\le a,b\le N+1$ and order $N+1$ meaning the zero series,
+their product vanishes exactly when $a+b\ge N+1$.
+The corresponding locally closed stratum has dimension
+$2(N+1)-a-b\le N+1$.  Strata with $a+b=N+1$ attain this
+dimension.  Therefore the zero fiber also has dimension $N+1$;
+this dimension calculation does not discard its nilpotent scheme
+structure in the subsequent ring argument.
+
+The ambient polynomial ring has dimension $2N+3$, and the total
+relative space has dimension $N+2$.  The $N+1$ defining equations
+therefore have the expected height and form a complete intersection.
+Its ring is Cohen--Macaulay and unmixed; these are the standard
+dimension and associated-prime consequences of a regular sequence
+\cite{M5StacksRegularSequence,M5StacksCMAssociated}.
+If $c-\lambda$ were a zero divisor, an associated component of
+dimension $N+2$ would lie in its fiber, contrary to that fiber's
+dimension $N+1$.  Thus every $c-\lambda$ is regular.  Factoring
+polynomials over $\mathbb C$ shows that $R_{c,N}$ is torsion-free
+over the PID $\mathbb C[c]$, hence flat
+\cite{M5StacksFlatPID}.
+
+Filtered colimits preserve flatness, so $R_c$ is flat as well.
+In particular $c$ is regular and the localization map at $c$ is
+injective.  Explicitly,
+\begin{equation}
+ R_c[c^{-1}]
+  \simeq\mathbb C[c,c^{-1},x_0,x_0^{-1},x_1,x_2,\ldots].
+ \label{eq:m5-polynomial-smoothing-chart}
+\end{equation}
+This statement concerns the polynomial ring before completion.
+
+Put $M=R_c[h_n]$ and $\widehat M=\varprojlim M/c^NM$.
+If $c\widehat m=0$, a representative of its component modulo
+$c^N$ lies in $c^{N-1}M$, because $M$ is $c$-torsion-free.
+Its image modulo $c^{N-1}$ is consequently zero.  This holds for
+all $N$, proving that $\widehat M$ is $c$-torsion-free.
+The projection to $M/cM$ is surjective.  If a compatible system
+has zero image there, divide its component modulo $c^{N+1}$ by
+$c$ to obtain a unique compatible component modulo $c^N$;
+torsion freeness makes the division well-defined.  Hence its
+kernel is exactly $c\widehat M$, and
+$\widehat M/c\widehat M\simeq R_0[h_n]$.
+\end{proof}
+
+The state $:XY:$ is central in the universal oscillator vertex
+algebra: its two $H$ charges cancel, and the charged brackets are
+zero.  Ordering all $H$ creation operators to the left identifies
+the polynomial central-character quotient with the PBW module
+$R_c[h_n]$ after setting $c=s$.  Indeed, the ideal generated by the
+central state $:XY:-c$ consists exactly of its charged differential
+relations multiplied by ordered PBW creation monomials; commuting
+the central relation past an $H$ creator creates no extra term.
+Lemma~\ref{lem:m5-relative-arcs-flat} therefore proves the required
+torsion freeness and classical reduction of the vertex algebra.
+
+A complete separated torsion-free $\mathbb C[[s]]$-module with
+reduction $B$ is topologically isomorphic to $B[[s]]$ after choosing
+linear lifts of a $\mathbb C$-basis of $B$: subtract the lifted
+residue, divide by $s$, and repeat.  The recursion proves both
+surjectivity and uniqueness.  This gives the claimed topological
+freeness, without choosing a canonical PBW identification across
+the smoothed and nodal characters.  Dividing brackets by $s$ and
+reducing recovers exactly the nodal Poisson bracket.
+
+\subsection{An integral argument removes all Heisenberg variables}
+
+In the smoothed algebra set
+\begin{equation}
+                              J=:YTX:.
+ \label{eq:m5-smoothing-numerator-current}
+\end{equation}
+This is an integral state, not a logarithm or a localized field.
+In fact $J=-Q$, since translating $XY=s\mathbf1$ gives
+$YTX+XTY=0$.  The nodal central class thus becomes the current
+which detects $H$ dependence in the smoothed family.
+The ordinary Wick calculation in the commutative charged sector
+gives
+\begin{equation}
+ [H_\lambda J]=[J_\lambda H]=-s^2\lambda,\qquad
+ [J_\lambda X]=[J_\lambda Y]=0.
+ \label{eq:m5-smoothing-numerator-brackets}
+\end{equation}
+The first identity follows from
+$[H_\lambda TX]=-s(T+\lambda)X$ and $XY=s$.
+There are no integral correction terms because all charged
+singular products vanish.
+
+For $n\ge1$, commuting $J_{(n)}$ through ordered $H$ creators
+therefore gives the exact operator
+\begin{equation}
+                     J_{(n)}=-s^2n\frac{\partial}{\partial h_n}
+ \label{eq:m5-smoothing-H-elimination}
+\end{equation}
+on the PBW module.  This formula is continuous for the parameter
+topology and does not require a largest $H$ degree in a complete
+series.  If $z$ is central, every $J_{(n)}z$ vanishes.  Torsion
+freeness implies that all its $h_n$ derivatives vanish, so it lies
+in the completed charged algebra.  One can see this coefficientwise
+in the ordered $h$ monomials, which have finite support modulo each
+parameter power.  Characteristic zero then eliminates every
+nonconstant $h$ monomial.
+
+The equation $H_{(0)}z=0$ next forces charge zero.  The charge
+decomposition is diagonal with integer weights, and $c$ has charge
+zero, so its zero-weight summand commutes with the parameter
+completion.  We have reduced the center to the completion of the
+polynomial neutral charged subalgebra
+\[
+                             S=R_c^{\mathbb C^\times}.
+\]
+
+\subsection{A faithful neutral completion and its current invariants}
+
+The polynomial chart \eqref{eq:m5-polynomial-smoothing-chart}
+introduces auxiliary coordinates
+\begin{equation}
+        j_0=\frac{x_1}{x_0},\qquad j_\ell=T^\ell j_0\quad(\ell\ge0).
+ \label{eq:m5-smoothing-log-jet-coordinates}
+\end{equation}
+The triangular change of jet coordinates identifies the chart with
+$\mathbb C[c^{\pm1},x_0^{\pm1},j_0,j_1,\ldots]$.
+Its neutral subring is $\mathbb C[c^{\pm1},j_0,j_1,\ldots]$.
+We use this only to describe the polynomial neutral ring, then
+prove the required statement about its completion separately.
+
+Give $c$ pair degree one and give each $x_j,y_j$ degree $1/2$.
+All relative arc relations are homogeneous; neutral components
+have nonnegative integral pair degree.  The expressions
+\[
+ x_i=x_0B_i(\mathbf j),\qquad
+ y_j=cx_0^{-1}\widetilde B_j(\mathbf j)
+\]
+use ordinary differential Bell polynomials and follow recursively
+from $T x_0=x_0j_0$ and $T(c/x_0)=-(c/x_0)j_0$.
+Thus every neutral pair-degree-$d$ polynomial maps to
+$c^df_d(\mathbf j)$ with no negative power of $c$.  Injectivity of
+the polynomial chart identifies
+\begin{equation}
+ S=\bigoplus_{d\ge0}c^dV_d
+   \ \subset\mathbb C[c,\mathbf j],\qquad
+ V_0=\mathbb C,\quad V_d\subset V_{d+1}.
+ \label{eq:m5-neutral-smoothing-Rees}
+\end{equation}
+The inclusions follow from multiplication by the element $c=XY$.
+Here the $V_d$ are actual subspaces of $\mathbb C[\mathbf j]$;
+no description of them beyond this proved embedding is needed.
+
+There is an injective extension
+\begin{equation}
+                  \widehat S^{\,(c)}
+                       \hookrightarrow\mathbb C[\mathbf j][[c]].
+ \label{eq:m5-neutral-completion-injection}
+\end{equation}
+To prove it, take $V_e=0$ for $e<0$.  The degree-$d$ component of
+$S/c^NS$ is $c^d(V_d/V_{d-N})$.  For $N>d$ it records the exact
+coefficient $f_d\in V_d$.  Compatibility therefore associates to
+an intrinsic completion element a well-defined series
+$\sum_dc^df_d$ in the displayed target.  If all $f_d$ vanish,
+every component of its residue modulo every $c^N$ vanishes, so the
+element itself is zero.  This also proves multiplicativity by
+polynomial approximation.  The image need not be all series with
+$f_d\in V_d$: finite support modulo each intrinsic power is still
+required.  In particular no inversion of $c$ after completion has
+been used.
+
+On the polynomial chart the scaled positive $H$ action is
+\begin{equation}
+    \delta_nj_\ell=-n!\,\delta_{\ell,n-1},\qquad
+    \delta_n=-n!\frac{\partial}{\partial j_{n-1}}\quad(n\ge1).
+ \label{eq:m5-smoothing-translation-actions}
+\end{equation}
+For example $[H_\lambda (TX/X)]=-s\lambda$; applying $T^\ell$
+gives the factorial in \eqref{eq:m5-smoothing-translation-actions}.
+Equivalently, one can derive it from the charged derivations
+$\delta_nx_j=-(j)_nx_{j-n}$ and
+$\delta_ny_j=(j)_ny_{j-n}$.
+These actions preserve pair degree and are continuous in $c$, so
+the faithful completion embedding intertwines them coefficientwise.
+
+A central $z$ has $H_{(n)}z=s\delta_nz=0$, hence all its
+$\delta_n$ derivatives vanish.  Its image in
+$\mathbb C[\mathbf j][[s]]$ therefore has constant polynomial
+coefficient at every parameter order.  It belongs to
+$\mathbb C[[s]]$.  Injectivity of
+\eqref{eq:m5-neutral-completion-injection} proves
+\eqref{eq:m5-smoothing-scalar-center}; scalar series are plainly
+central.  This completes the scalar-center proof on the admitted
+complete algebra itself.
+
+\subsection{The first obstruction is visible at the classical origin}
+
+Use the scaled representation \eqref{eq:m5-scaled-mode-action}
+and a topological module splitting lifting $q$ to the state
+$Q=:XTY:$ and lifting $1$ to the vacuum.  The same nonnegative-mode
+commutators give the fixed Lie algebra $\mathfrak l[t]$.
+The exact relations in the smoothed character are
+\begin{equation}
+                H_{(1)}Q=s^2\mathbf1,\qquad
+                a_{(n)}Q=0
+   \quad\text{for all other generator modes }a_{(n)},\ n\ge0.
+ \label{eq:m5-smoothing-Q-obstruction}
+\end{equation}
+Consequently the first cocycle $c_Q(a)=\rho_1(a)q$ has
+\begin{equation}
+                     c_Q(Ht)=1,\qquad c_Q(a)=0
+                      \text{ on the other current basis elements}.
+ \label{eq:m5-smoothing-obstruction-cocycle}
+\end{equation}
+It is a Chevalley--Eilenberg cocycle by expansion of the
+representation identity, as in the preceding section.
+
+Let $\epsilon:B\to\mathbb C$ evaluate all charged and $H$ jets
+at zero.  Every classical current action has zero constant term,
+so $\epsilon\rho_0(a)f=0$ for all $a,f$.  In particular every
+coboundary evaluates to zero at $Ht$, whereas
+$\epsilon(c_Q(Ht))=1$.  Thus $[c_Q]\ne0$, and the obstruction
+already prevents a first regular correction to $Q$.  A different
+module splitting changes this cocycle only by a coboundary.
+
+The scalar-center theorem and this explicit obstruction make
+different logical points.  The former rules out every nonconstant
+regular central series in this one complete family.  The latter
+locates the failure of a specified nodal class at the first
+Chevalley--Eilenberg obstruction stage.  Neither statement is a
+physical BV anomaly claim.  No classification for arbitrary formal
+characters $c(s)$ or other moving central parameters is implied.

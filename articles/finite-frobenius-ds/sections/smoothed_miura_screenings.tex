@@ -1,0 +1,313 @@
+\section{Closure of three smoothed Miura modes}
+\label{sec:m4-smoothed-Miura-screening}
+
+The finite-edge calculation could be suspected of depending entirely on
+the abrupt end of a Fourier interval.  A different mechanism gives a
+related obstruction for smooth regulators with no missing Fourier modes.
+It uses only three circle modes and a spectral gap of a bounded operator
+on fixed-particle states.  The conclusion concerns the regulated Miura
+source and continuous screening kernels; it does not rule out a
+screening defined only after removing the regulator.  The main theorem
+fixes the primitive circle zero mode to zero.  A screening which changes
+that zero mode or a charge sector is a different comparison problem;
+we do not assume that an unregulated screening acts within this fixed
+sector.  The central-character extension below makes this restriction
+and its exceptional charges explicit.
+
+\subsection{A precise, limited completion}
+
+Use primitives $j_n$, $n\in\mathbb Z\setminus\{0\}$, with
+\eqref{eq:m4-finite-Weyl}, now without a cutoff.  The zero circle mode
+is fixed to zero.  Equip their span with the auxiliary Hilbert norm
+\begin{equation}
+ \langle j_n,j_m\rangle_{\rm aux}=|n|\delta_{nm},
+ \label{eq:m4-current-Hilbert-norm}
+\end{equation}
+and call its completion $H$.  The physical skew pairing
+$\Omega(j_n,j_m)=\kappa n\delta_{n+m,0}$ is bounded on $H$.
+The auxiliary norm controls convergence; it is not asserted to be a
+positive physical vacuum pairing.
+
+At fixed particle number $p$ and fixed finite holomorphic jet indices,
+use the Hilbert symmetric tensor completion of the PBW block.  We need
+only their finite Hilbert direct sum
+$F_{\leq2}=\mathbb C\mathbf1\oplus H\oplus\operatorname{Sym}^2H$
+in the spectral argument.
+Normal products and derivatives of finite Fourier polynomials are the
+usual Weyl operations.  The statements below require the displayed
+zeroth-product actions on the completed blocks and closedness of the
+candidate kernel there.  They do not assume that an arbitrary
+completion over unbounded particle number is an ordinary vertex algebra
+or that all of its products are continuous.
+
+Let $a_n=a_{-n}>0$ be a real sequence satisfying
+\begin{equation}
+ a_1>a_2\geq a_3\geq\cdots>0,
+ \qquad \sum_{n\geq1}n^2a_n^4<\infty.
+ \label{eq:m4-smoothing-hypotheses}
+\end{equation}
+Define the smoothed current modes and Miura modes by
+\begin{equation}
+ j_n^a=a_nj_n,\qquad
+ T_n^a=\frac1{2\kappa}
+    \sum_{\substack{k+l=n\\k,l\ne0}}a_ka_l:j_kj_l:,
+ \qquad U_n^a=T_n^a+\alpha n a_nj_n.
+ \label{eq:m4-general-smoothed-Miura}
+\end{equation}
+For $n=0,\pm1$ the quadratic series converge in their Hilbert PBW
+blocks.  For $T_0^a$ this is precisely the square summability in
+\eqref{eq:m4-smoothing-hypotheses}; for $T_1^a$ it follows from
+Cauchy--Schwarz applied to $n a_n^2$ and its shift.
+Heat smoothing is the example $a_n=e^{-tn^2/2}$, $t>0$.
+
+\subsection{Three smoothed modes recover every primitive}
+
+\begin{theorem}[Spectral separation of the smoothed Miura terms]
+\label{thm:m4-smoothed-Miura-generation}
+Assume $\alpha\kappa\hbar\ne0$ and
+\eqref{eq:m4-smoothing-hypotheses}.  Let $\mathcal K$ be a linear
+subspace of the stated source domain which contains $1,U_{-1}^a,U_0^a,U_1^a$,
+is stable under the zeroth-product actions of these three states, and has
+$\mathcal K\cap F_{\leq2}$ closed in $F_{\leq2}$.  Then $\mathcal K$ contains every
+primitive $j_n$.  If it is also a vertex subalgebra on its domain, it
+contains every finite PBW polynomial and its holomorphic derivatives.
+\end{theorem}
+
+\begin{proof}
+Set $b_n=a_n^2$, $f_n=nb_n$ for $n>0$, and
+\begin{equation}
+ L_a=\hbar^{-1}(T_0^a)_{(0)}.
+\end{equation}
+One contraction gives
+\begin{equation}
+ L_a j_n=-na_n^2j_n.
+ \label{eq:m4-smoothed-diagonal-action}
+\end{equation}
+The zeroth product is a derivation of normal products and commutes with
+holomorphic translation.  Thus on a $p$-particle PBW block $L_a$ is
+diagonal and has norm at most
+$p\sup_{n>0}|f_n|<\infty$.  It therefore has a well-defined bounded
+operator exponential for every finite value of its real parameter on
+each such block.
+
+The primitive part of $U_1^a$ is $\alpha a_1j_1$ and has eigenvalue
+$-b_1$.  The quadratic part has the explicit expansion
+\begin{equation}
+ T_1^a=\kappa^{-1}\sum_{m\geq1}
+      a_ma_{m+1}:j_{m+1}j_{-m}:,
+\end{equation}
+whose $m$-th summand has eigenvalue
+\begin{equation}
+ \Delta_m=f_m-f_{m+1}.
+\end{equation}
+Monotonicity gives
+\begin{equation}
+ f_{m+1}-f_m
+  =(m+1)b_{m+1}-mb_m
+  =b_{m+1}+m(b_{m+1}-b_m)\leq b_2.
+\end{equation}
+Therefore
+\begin{equation}
+ \Delta_m+b_1\geq b_1-b_2=:\delta_a>0
+ \qquad(m\geq1).
+ \label{eq:m4-regulator-spectral-gap}
+\end{equation}
+The quadratic summands are mutually orthogonal in the auxiliary Hilbert
+block.  It follows that
+\begin{align}
+ e^{-s(L_a+b_1)}U_1^a&\longrightarrow\alpha a_1j_1,
+       \label{eq:m4-positive-mode-projection}\\
+ \big\|e^{-s(L_a+b_1)}T_1^a\big\|_{
+       \operatorname{Sym}^2H}
+       &\leq e^{-s\delta_a}\|T_1^a\|_{
+       \operatorname{Sym}^2H},\qquad s\to+\infty.
+ \label{eq:m4-projection-rate}
+\end{align}
+For each fixed $s$, the exponential is the norm limit of polynomials
+in $L_a$.  Every such polynomial applied to $U_1^a$ belongs to
+$\mathcal K$, because $U_0^a=T_0^a$ belongs to $\mathcal K$ and
+$\hbar$ is a fixed nonzero scalar.  Closedness first admits the
+exponential and then the limit, hence $j_1\in\mathcal K$.
+
+For the negative mode the primitive $-\alpha a_1j_{-1}$ has
+eigenvalue $+b_1$ and the quadratic summands have eigenvalues
+$-\Delta_m$.  The mirrored projection has the opposite sign:
+\begin{equation}
+ e^{s(L_a-b_1)}U_{-1}^a\longrightarrow-\alpha a_1j_{-1}.
+ \label{eq:m4-negative-mode-projection}
+\end{equation}
+The same estimate gives convergence and $j_{-1}\in\mathcal K$.
+
+Finally, for $m>0$,
+\begin{equation}
+ \hbar^{-1}(U_1^a)_{(0)}j_m
+       =-m a_ma_{m+1}j_{m+1},
+\end{equation}
+with a nonzero coefficient.  The linear Miura piece has no contraction
+with these positive labels.  The corresponding $U_{-1}^a$ action shifts
+negative labels down by one, also with nonzero coefficient and no
+linear--linear contraction.  Induction recovers every primitive.
+The final statement follows from the vertex-subalgebra property.
+\end{proof}
+
+The theorem does not claim that the three modes strongly generate every
+state by finite normal products and derivatives.  The first extraction
+uses a Hilbert limit of iterated zeroth products.  That closure hypothesis
+is precisely why the result constrains a continuous screening kernel.
+
+\begin{corollary}[Smooth-kernel topology]
+\label{cor:m4-smooth-kernel-projection}
+For heat weights $a_n=e^{-tn^2/2}$, the two projections
+\eqref{eq:m4-positive-mode-projection} and
+\eqref{eq:m4-negative-mode-projection} converge in the Fr\'echet
+topology of smooth Fourier kernels at fixed particle number.
+Consequently the same generation conclusion holds if closedness is
+assumed in that topology instead of the auxiliary Hilbert topology.
+\end{corollary}
+
+\begin{proof}
+Replace \eqref{eq:m4-current-Hilbert-norm} by any weighted seminorm
+$\|j_n\|_q^2=|n|\langle n\rangle^{2q}$, $q\geq0$, and use
+the product weights on the quadratic block.  The heat coefficients
+belong to every such block.  The diagonal operator $L_t$ commutes
+with all these weights and has the same bound
+$p\sup_n|n e^{-tn^2}|$ in each $p$-particle seminorm.
+The spectral-gap estimate
+\eqref{eq:m4-projection-rate} therefore holds in every weighted
+seminorm.  The intersection of these spaces is the space of rapidly
+decreasing Fourier kernels, equivalently smooth kernels on the
+corresponding finite product of circles.  Polynomial approximation
+to the bounded exponential and the subsequent projection limit
+both converge in all these seminorms.
+\end{proof}
+
+\begin{corollary}[No continuous screening of these smoothed Miura fields]
+\label{cor:m4-smoothed-screening}
+At fixed nonzero $\hbar$, a linear map whose kernel is a vertex
+subalgebra on the admitted domain, has the closedness required by
+Theorem~\ref{thm:m4-smoothed-Miura-generation}, and contains
+$1,U_{-1}^a,U_0^a,U_1^a$ vanishes on every finite PBW state.
+The same conclusion holds for a
+$\mathbb C[[\hbar]]$-linear screening into an $\hbar$-torsion-free
+separated module if its kernel is a vertex subalgebra and has the
+stated Hilbert-block closedness on the constant-series copy of
+$F_{\leq2}$ (or the corresponding coefficientwise topology).
+Additional continuity extends the
+vanishing to whichever completed domain is actually used.
+\end{corollary}
+
+\begin{proof}
+For a fixed parameter use the theorem.  In the formal case,
+$\hbar v\in\ker\mathsf S$ implies $v\in\ker\mathsf S$ by
+torsion-freeness.  Consequently every normalized zeroth product used
+above preserves the kernel, although division by $\hbar$ is not
+allowed as an operation on the ambient integral algebra.  On the
+one- and two-particle vectors in the proof these normalized actions
+are exactly the $\hbar$-independent operator $L_a$.
+The assumed Hilbert-block closedness therefore admits the same
+polynomial-exponential limits.  Every primitive is in the kernel;
+its vertex-subalgebra property gives all finite PBW states.
+\end{proof}
+
+\begin{corollary}[Central characters and exceptional charges]
+\label{cor:m4-smoothed-central-character}
+Reinstate the central primitive mode and fix $j_0=q\mathbf1$, with
+$a_0=1$.  If
+\begin{equation}
+ (q/\kappa+\alpha)(q/\kappa-\alpha)\ne0,
+ \label{eq:m4-nonresonant-charge}
+\end{equation}
+the three-mode generation theorem remains valid.  At
+$q=\alpha\kappa$ or $q=-\alpha\kappa$, with $\alpha\ne0$, the
+three regulated modes instead lie in a proper closed vertex
+subalgebra whenever the admitted domain is a vertex algebra;
+in the limited domain above they lie in a proper closed subspace
+stable under all the specified zeroth products.
+Thus the nonresonance hypothesis cannot be removed
+from this central-character version.
+\end{corollary}
+
+\begin{proof}
+The extra term $q^2/(2\kappa)$ in $U_0^a$ is scalar and does not
+change $L_a$.  The other two modes become
+\begin{equation}
+ U_{\pm1}^a=T_{\pm1}^a
+          +a_1(q/\kappa\pm\alpha)j_{\pm1},
+\end{equation}
+where $T_{\pm1}^a$ here denotes the quadratic sum over nonzero
+circle labels.  The same spectral projections recover those two
+linear terms.  Under \eqref{eq:m4-nonresonant-charge} both
+coefficients are invertible complex numbers, and the proof proceeds
+unchanged.
+
+For the exceptional charges, assign charge $+1$ to every $j_n$ with
+$n>0$, and charge $-1$ to every $j_n$ with $n<0$.  All contractions
+pair opposite charges, so every vertex product preserves the sum
+of charges.  The nonzero-mode quadratic terms in
+$U_0^a,U_1^a,U_{-1}^a$ have charge zero.  If $q=\alpha\kappa$,
+the linear part of $U_{-1}^a$ vanishes, while the remaining linear
+part has positive charge.  The three fields therefore lie in the
+closed subspace of nonnegative charges, which excludes every
+negative primitive.  At $q=-\alpha\kappa$ use nonpositive charges.
+These charge subspaces are closed in the stated Fourier-kernel
+topologies and stable under every vertex product defined on the
+chosen domain.  If that domain is a vertex algebra, projection to
+the quotient by either proper charge subalgebra is, for example,
+a nonzero continuous linear map with that vertex-subalgebra kernel.
+This is a linear quotient, not a quotient vertex algebra or a
+physical screening operator.
+\end{proof}
+
+If $j_0$ is retained as a central field rather than specialized,
+the projections yield
+$(j_0/\kappa+\alpha)j_1$ and
+$(j_0/\kappa-\alpha)j_{-1}$.  Dividing by those central fields
+requires a separately specified localization; it is not permitted
+in the original polynomial vertex algebra.
+
+\paragraph{A sharp Sobolev-smoothing dichotomy.}
+For $a_n=(1+n^2)^{-\sigma/2}$, the zero-mode quadratic source is
+admitted in the stated Hilbert block if and only if
+\begin{equation}
+ \sum_{n\geq1}n^2(1+n^2)^{-2\sigma}<\infty,
+ \qquad\text{equivalently}\qquad \sigma>\tfrac34.
+\end{equation}
+This is also exactly the finiteness condition for its scalar double
+contraction, whose coefficient is
+$-\hbar^2\lambda\sum_{n\geq1}n^2a_n^4$.
+Whenever $\sigma>3/4$, the monotonicity and gap hypotheses of the
+theorem hold.  Thus within this regulator family, insufficient
+smoothing leaves the quadratic source outside the stated domain,
+whereas sufficient smoothing makes its three Miura modes generate
+all primitives under the stated closed-kernel operations.  Neither
+side of this dichotomy is a claim about every possible source
+completion or a regulator preserving different classical constraints.
+
+For heat smoothing the proven lower bound on the gap is
+\begin{equation}
+ \delta_t=e^{-t}-e^{-4t}=3t+O(t^2),\qquad t\downarrow0.
+ \label{eq:m4-heat-gap-closes}
+\end{equation}
+At the unregulated formal value $t=0$, both the linear and quadratic
+pieces of $U_1$ have the same eigenvalue $-1$ under circle rotation.
+The $m=1$ quadratic component gives an upper bound $2\delta_t$ on
+the distance of the linear eigenvalue to the quadratic spectrum, so
+the actual gap also tends to zero.
+Smoothing each primitive changes the quadratic Hamiltonian to the
+damped generator with eigenvalues $-n e^{-tn^2}$, separates those
+pieces, and permits the projection above.  As $t\to0$, the spectral
+gap closes and the projection is not uniform.  One therefore cannot
+pass this screening obstruction to an unregulated continuum algebra
+without proving the necessary uniform topology and source comparison.
+
+\paragraph{Regulating a source is not an algebra homomorphism.}
+The theorem concerns $U(P_a j)$, namely forming the Miura expression
+after smoothing each primitive.  Smoothing only the external circle
+mode of the formal composite, $P_aU(j)$, is a different operation.
+For its zero mode the external multiplier is constant and does not
+damp the internal sum $\sum_{n>0}:j_nj_{-n}:$ at all.
+Thus that alternative does not admit the quadratic diagonal source
+in the Hilbert block under discussion.  Smoothness of an external
+test function cannot substitute for control of the internal
+contractions.  This is the concrete obstruction a Ward-compatible
+regulator or a different source domain must overcome.

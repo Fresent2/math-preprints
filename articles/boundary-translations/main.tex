@@ -1,0 +1,2283 @@
+\documentclass[11pt,a4paper]{article}
+\pdfoutput=1
+\usepackage{jheppub}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{xcolor}
+\usepackage{mathtools,amsthm,amssymb,mathrsfs,bm}
+\usepackage{booktabs,array,longtable,tabularx}
+\usepackage{enumitem}
+\usepackage[expansion=false]{microtype}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{assumption}[theorem]{Assumption}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\ad}{ad}
+\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\HS}{HS}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\nminus}{\mathfrak n_-}
+\newcommand{\nplus}{\mathfrak n_+}
+\newcommand{\bminus}{\mathfrak b_-}
+\newcommand{\cA}{c_A}
+\newcommand{\eA}{e_A}
+\newcommand{\calC}{\mathcal C}
+\newcommand{\ketvac}{|0\rangle}
+\newcommand{\normal}[1]{\mathopen{:}#1\mathclose{:}}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cD}{\mathcal D}
+\setlength{\emergencystretch}{3em}
+\setlist{topsep=4pt,itemsep=3pt,parsep=0pt}
+\setcounter{tocdepth}{2}
+\allowdisplaybreaks[2]
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,
+urlcolor=blue!55!black}
+\makeatletter
+\gdef\@fpheader{Research working paper}
+\makeatother
+\let\MissionOriginalContents\tableofcontents
+\renewcommand{\tableofcontents}{\begingroup\small\MissionOriginalContents\endgroup}
+\renewcommand{\afterTocRuleSpace}{\clearpage}
+
+\preprint{Mission III / 24 November 2026}
+\hypersetup{pdftitle={Physical Boundary Translations and Quantum Spectral Obstructions in Four-Dimensional Chern-Simons Theory},pdfsubject={Relative boundary geometry, spectral comparison, and source-preserving reduction},pdfauthor={Wentao Zeng}}
+\title{Physical Boundary Translations and Quantum Spectral\\
+Obstructions in Four-Dimensional Chern--Simons Theory}
+\author{Wentao Zeng}
+\abstract{We examine the quantum meaning of real-circle translations,
+spectral generating functionals, and reduction at a Nahm boundary.
+An explicit contraction of the relative principal Drinfel'd--Sokolov
+tangent complex gives a nonzero translation remainder on physical
+boundary classes. An exact abelian Ward test and a local heat-regulated
+Wick-square response distinguish this sector from a topological real
+direction and show that a composite-source obstruction can be detected
+before circle pushforward. For the rank-one oper resolvent we derive
+an exact nonzero first quantum contour commutator, retaining the
+repeated-frequency terms and all internal modes. The same abelian
+four-dimensional realization nevertheless has identical normalized
+sourced functionals under linear reduction before or after Gaussian
+quantization. We compare these results with genuine three-dimensional
+holomorphic-topological algebras, quantum Drinfel'd--Sokolov reduction,
+and the five-dimensional supersymmetric origin. Every conclusion is
+scoped to its actual differential, boundary conditions, and source;
+a full nonabelian quantum boundary theory remains open.}
+\begin{document}
+\maketitle
+\flushbottom
+\section{Introduction and scope}
+
+Classical integrability and a topological bulk action do not by
+themselves determine the quantum geometry of a physical boundary.
+The four-dimensional Chern--Simons realization of three-dimensional
+Toda theory~\cite{APT} makes this issue particularly sharp. Its
+boundary oper differentiates along a real circle, while the quantum
+Cauchy kernel and contour residues use a distinct complex coordinate.
+Boundary gauge transformations with nonzero boundary values can be
+physical symmetries rather than redundancies.
+
+This manuscript gives two concrete tests and one controlled comparison.
+First, in the relative principal Drinfel'd--Sokolov tangent complex,
+real-circle translation has a nonzero cohomological remainder. An
+explicit two-ended complex flat background lifts both endpoint oper
+sectors to independent classes of the full linearized problem modulo
+actual proper gauge. The physical statement is a split injection;
+an exact classification requires additional normal asymptotics.
+An explicit contraction computes the translation remainder, and an
+exact abelian Ward test detects the same distinction. Second, ordinary
+Wick quantization of the rank-one oper resolvent has a nonzero
+quantum contour commutator. Its paired quartic coefficient is computed
+in closed form, including the repeated-frequency contribution, and
+has a nonzero large-spectral-parameter asymptotic. Third, the same
+abelian model admits an exact source-preserving reduction comparison
+with zero discrepancy. Quantum spectral noninvolution therefore
+does not, by itself, diagnose failure of quantization to commute
+with reduction.
+
+The limitations are part of the statements. The relative DS
+differential is not automatically the full five-dimensional
+supersymmetry differential. The abelian comparison is not a theorem
+for the original interacting nonabelian Nahm theory. The resolvent
+obstruction rules out the specified naive Wick prescription, not
+every quantum transfer matrix. No source-dependent five-dimensional
+one-loop determinant is supplied by a formal replacement of a trace
+with a supertrace.
+
+The companion ultraviolet paper~\cite{UVCompanion} proves a
+full-frequency nonlinear central limit for the specified Gaussian
+model, including an amplitude Borel germ and a spatially local
+limiting vacuum algebra. The present results explain why that
+Gaussian calculation is physically useful while remaining distinct
+from the construction of a complete quantum boundary theory.
+
+\subsection{Inherited physical input}
+
+We use the two-ended geometry
+$I_\sigma\times S^1_\tau\times C_z$, the action
+\[
+ S_4=b\int dz\wedge\operatorname{Tr}
+       \left(A\wedge d'A+\frac23A^3\right),
+ \qquad
+ A=A_\sigma d\sigma+A_\tau d\tau+A_{\bar z}d\bar z,
+\]
+and the actual opposite APT polarizations. Proper gauge transformations
+have the prescribed vanishing boundary values. The real shear
+$r=\tau+\operatorname{Im}z$ is kept explicit. Earlier physical-source
+normalizations and exact abelian collar formulas are taken from
+the supplied first and second research packages~\cite{FirstRound,PreviousPackage};
+they are not promoted to a nonabelian quantum master equation.
+
+The two-ended geometric calculation uses the actual opposite APT
+polarizations. The exact abelian comparison is a separately specified
+model with $c_\partial|_0=0$ and $B|_L=0$, as in the preceding package;
+it changes the gauge algebra and boundary condition. Its role is an
+exact source/reduction test, not an abelianization theorem for the APT
+boundary, whose right polarization is $c_\partial=-iB$ after the shear.
+
+The rank-one primitive field has no zero mode and obeys
+\[
+ \phi_n(z)\phi_m(w)\sim
+ \frac{i\hbar_{\rm can}}{16\pi^2\kappa n}
+       \frac{\delta_{n+m,0}}{z-w},
+\]
+Here $\kappa=b$ in the principal orbit Gaussian and $\kappa=2b$
+in the exact abelian collar.
+The positive auxiliary one-particle norm is proportional to
+$1/|n|$; it is not this signed bilinear OPE pairing. The oper is
+$L_h=(R-h)(R+h)$, $h=R\phi$, $R=\partial_r$.
+The physical spectral source is $2\pi$ times the relative heat or
+resolvent trace. Its auxiliary parameter is independent of the
+holomorphic spacetime coordinate $z$.
+
+The classical spectral hierarchy is covered by the
+Adler--Gelfand--Dickey framework~\cite{DSKVAdler}. The quantum
+monodromy of BLZ~\cite{BLZ1996} provides a stronger structure than
+a replacement of classical products with Wick products. Bulk Wilson
+line exchange relations in four-dimensional Chern--Simons
+theory~\cite{CWY1,CWY2,CY3} are another possible source of a quantum
+transfer mechanism. Passing from those bulk line observables to the
+present two-ended Nahm boundary, with its physical sources, is an
+additional construction. The computation below supplies a test
+that any proposed comparison must pass.
+% Section draft. Requires amsmath, amssymb and theorem environments.
+% Bibliography keys: APT, GW_Raviolo, AKY_Raviolo, ChenLiniado,
+% AshwinkumarHolography, GWB2026, PreviousPackage,
+% AT2019, GaiottoTeschner.
+
+\section{Physical circle translations at a Nahm boundary}
+\label{sec:physical-circle-translation}
+
+The extra real direction at the boundary is not automatically topological.
+This can be tested before constructing a quantum algebra: a translation
+homotopy must preserve proper gauge transformations and must act trivially
+on the cohomology containing the physical sources. We compute its failure
+on the specified smooth relative principal Nahm source complex and
+realize its classes as two-ended solutions of the linearized bulk equations. The obstruction is a
+physical boundary symmetry, rather than a gauge anomaly.
+
+\subsection{The real shear and the two polarizations}
+
+The APT boundary conditions use
+\begin{equation}
+ \partial_\pm=\frac12(\partial_\tau\mp2i\partial_{\bar z}),
+ \qquad A_\pm=\frac12(A_\tau\mp2iA_{\bar z}),
+ \qquad A_-|_0=0,\quad A_+|_L=0.
+ \label{eq:mission3-apt-polarizations}
+\end{equation}
+These are equations (2.10)--(2.18) of~\cite{APT}. On the physical real
+slice, set $r=\tau+\operatorname{Im}z$, $R=\partial_r$, and
+$D=\partial_{\bar z}|_r$. Modulo the $dz$ component of the partial
+connection, put $B=A_\tau$ and $c=A_{\bar z}-iA_\tau/2$. Directly,
+\begin{equation}
+ \partial_-=iD,\qquad \partial_+=R-iD,\qquad
+ A_-=ic,\qquad A_+=B-ic.
+ \label{eq:mission3-real-shear}
+\end{equation}
+The left polarization is therefore $c=0$, whereas the right one is
+$c=-iB$. The right-adapted coordinate
+$r_R=\tau-\operatorname{Im}z$ has $D_R=D+iR$.
+This elementary distinction prevents a single-collar computation from
+silently imposing the same polarization at both ends. It is not itself
+an anomaly or an obstruction to quantizing the two-ended theory.
+
+\subsection{An explicit boundary translation remainder}
+
+In the regular left principal frame the boundary connection lies in
+$e+\mathfrak b_-$ and proper boundary ghosts lie in $\mathfrak n_-$.
+The linear deformation complex is
+\begin{equation}
+ \mathcal C^0=C^\infty(S^1)\otimes\mathfrak n_-
+ \xrightarrow{\ d=R+\operatorname{ad}e\ }
+ \mathcal C^1=C^\infty(S^1)\otimes\mathfrak b_-.
+ \label{eq:mission3-boundary-complex}
+\end{equation}
+We tensor this complex with the Dolbeault resolution on the spectral
+patch. These are deformation-complex degrees; dual observables carry
+the corresponding shifted BRST grading. In particular, the following
+statement concerns the smooth relative complex retaining the physical
+boundary coefficients. It does not apply to a source-free completion in
+which those coefficients have been removed.
+
+For $\mathfrak{sl}_2$, use $[h,e]=e$ and $[e,f]=2h$, and write
+$b=b_hh+b_ff$. Define
+\begin{equation}
+ d\rho=(2\rho,R\rho),\qquad
+ P(b_h,b_f)=b_f-\frac12Rb_h,\qquad
+ Iq=(0,q),\qquad K(b_h,b_f)=\frac12b_h.
+ \label{eq:mission3-rank-one-retract}
+\end{equation}
+The invariant $q=P b$ is the linear oper coefficient. The identities
+$PI=1$, $Pd=0$, $Kd=1$, and $dK=1-IP$ follow immediately.
+Consequently $G_r=RK$ obeys
+\begin{equation}
+ \boxed{\quad [d,G_r]-R=-IRP.\quad}
+ \label{eq:mission3-boundary-remainder}
+\end{equation}
+On $q_n(z)e^{inr}$ the induced remainder is $-in q_n(z)e^{inr}$.
+In the endomorphism complex with differential $\delta T=[d,T]$, its
+class is $-[R]$. Any other attempted homotopy preserving the same
+complex changes the remainder by $\delta(\Delta G_r)$. Its nonzero
+action on cohomology therefore cannot be removed by such an
+improvement. It is a degree-zero physical symmetry class, not a
+ghost-number-one gauge anomaly.
+
+\begin{theorem}[Circle translation is a physical boundary operation]
+\label{thm:mission3-no-circle-homotopy}
+On the smooth principal Nahm deformation complex retaining nonzero
+Fourier oper classes, circle translation has no degree-minus-one
+null-homotopy. Its action on each principal-exponent summand of
+cohomology is the ordinary derivative $R$. This remains an obstruction
+to a homotopy regular in the quantum parameter in any formal
+quantization preserving these classical classes.
+\end{theorem}
+
+\begin{proof}
+For a principal spin-$m$ summand let $F$ be a lowest-weight vector and
+set $v_j=(\operatorname{ad}e)^jF$, $0\leq j\leq2m$.
+Proper ghosts have components $\rho_0,\ldots,\rho_{m-1}$, while boundary
+fields have components $b_0,\ldots,b_m$. Thus
+\begin{equation}
+ (d\rho)_0=R\rho_0,\quad
+ (d\rho)_j=R\rho_j+\rho_{j-1}\quad(1\leq j<m),\quad
+ (d\rho)_m=\rho_{m-1}.
+\end{equation}
+The finite differential operators
+\begin{align}
+ P_mb&=\sum_{j=0}^{m}(-R)^jb_j,&
+ I_mq&=(q,0,\ldots,0),\nonumber\\
+ (K_mb)_i&=\sum_{j=i+1}^{m}(-R)^{j-i-1}b_j,
+ &&0\leq i<m,
+ \label{eq:mission3-principal-retract}
+\end{align}
+satisfy $P_md=0$, $K_md=1$, $dK_m=1-I_mP_m$, and $P_mI_m=1$.
+It follows that $H^1(\mathcal C)$ is a copy of $C^\infty(S^1)$ for
+each principal exponent, with translation $R$. A commutator $[d,G]$
+induces the zero map on cohomology, whereas $R$ does not. This proves
+the assertion without a choice of inverse or of Hilbert norm. The maps
+commute with the Dolbeault differential, so holomorphic representatives
+give the same conclusion on the total complex. Finally, the leading
+coefficient of an $\hbar$-regular quantum homotopy would be the
+classical homotopy just excluded.
+\end{proof}
+
+At a fixed nonzero Fourier mode this has an explicit relative
+interpretation. The unrestricted connection complex
+$\mathcal D_n=[\mathfrak g\xrightarrow{in+E}\mathfrak g]$ is acyclic,
+and $\mathcal C_n$ is a subcomplex. The connecting map identifies
+\begin{equation}
+ H^0(\mathcal D_n/\mathcal C_n)\simeq H^1(\mathcal C_n).
+\end{equation}
+The physical class $qF$ comes from the improper boundary parameter
+$(in+E)^{-1}qF$. The unrestricted translation contraction
+$G_{\rm all}=in(in+E)^{-1}$ has first forbidden, grade-zero term
+$(-1)^m qE^mF/(in)^m$. In rank one it reads
+\begin{equation}
+ G_{\rm all}(qf)=qf-\frac{2q}{in}h-\frac{2q}{(in)^2}e.
+\end{equation}
+The Cartan and raising components are not proper ghosts. Gauging them
+would erase the boundary class; it is not an allowed use of the bulk
+contraction in the original physical complex.
+
+The nonlinear rank-one calculation identifies the missing gauge
+parameter. For $B=e+qf$ let $u=ae+bh+cf$ and impose that
+$\delta B=Ru+[B,u]$ remain in DS gauge. One obtains
+\begin{equation}
+ b=Ra,\qquad c=qa-\frac12R^2a,\qquad
+ \delta_aq=aRq+2qRa-\frac12R^3a.
+ \label{eq:mission3-nonlinear-translation}
+\end{equation}
+At $a=1$, the parameter is $u=B$ and $\delta q=Rq$.
+Its positive-grade component is improper; in the singular frame it
+contains $e/\sigma$. The on-shell bulk Cartan formula thus expresses
+translation as a gauge transformation only after admitting a physical
+boundary transformation into the gauge group. That changes the
+boundary theory.
+
+\subsection{A two-ended classical realization and the linear BV obstruction}
+\label{sec:mission3-full-linearized-scope}
+
+There are three different differentials in this discussion: the relative
+Drinfeld--Sokolov differential on boundary data, the four-dimensional
+gauge--BV differential resolving flat partial connections, and the
+five-dimensional twisted supersymmetry differential.  The following
+result concerns the first two.  Its final comparison with the third is
+conditional and is stated separately.
+
+Work on $(0,L)\times S^1_r\times U$, where $U$ is a complex coordinate
+disc, and set $d'=d\sigma\,\partial_\sigma+dr\,R+d\bar z\,D$.
+We use the complexified classical field space.  The gauge convention is
+$A^g=g^{-1}Ag+g^{-1}d'g$.  Choose a principal triple with
+$[h,e]=e$, $[h,f]=-f$, and $[e,f]=2h$.  An explicit flat connection with
+both opposite APT polarizations exists.  In rank one, let
+\begin{equation}
+ W=\exp\!\left(\frac\pi2(e-f)\right),\qquad W^{-1}eW=-f.
+\end{equation}
+Choose a smooth function $\chi$ equal to zero near $0$ and one near $L$,
+put $t=L-\sigma$, and define
+\begin{align}
+ g_0(\sigma)&=
+ \exp\!\left(\frac\pi2\chi(\sigma)(e-f)\right)
+ \exp\!\left(\big[(1-\chi(\sigma))\log\sigma
+                  -\chi(\sigma)\log t\big]h\right),\nonumber\\
+ g(\sigma,z,\bar z)&=\exp(-i\chi(\sigma)\bar z e)g_0(\sigma),\qquad
+ A^0=g^{-1}(e\,dr)g+g^{-1}d'g.
+ \label{eq:mission3-explicit-two-end-background}
+\end{align}
+The same formula can be applied through a principal $SL_2$ embedding.
+Its curvature vanishes because the constant connection $e\,dr$ is flat.
+It is independent of $r$ and has the exact endpoint forms
+\begin{align}
+ A^0&=\frac{h\,d\sigma+e\,dr}{\sigma}
+       &&\text{near }0,\nonumber\\
+ A^0&=\frac{h\,d\sigma-f\,dr+i f\,d\bar z}{t}
+      =\frac{-h\,d\sigma+f(dr-i\,d\bar z)}{\sigma-L}
+       &&\text{near }L.
+ \label{eq:mission3-two-end-endpoint-forms}
+\end{align}
+Thus $c=0$ on the left and $c=-iB$ on the right.  Modulo the omitted
+$dz$ component, $dx^+=dr$ and $dx^-=dr-i\,d\bar z$, so these are the
+two opposite principal poles of APT, after constant normalization of
+the residues.  More generally one can replace the first exponential
+in $g_0$ by a smooth path to a constant group element $W$ satisfying
+$W^{-1}eW=-f_R$, for any chosen conjugate principal right residue.
+This constructs a complex classical saddle; it does not prove that
+the saddle belongs to the five-dimensional localization cycle or
+satisfies that theory's real moment-map condition.
+
+Here are the domain requirements for the physical class test.  Write
+$\nabla=d'+[A^0,-]$.  Near the left end, transform fluctuations and
+ghosts to the regular frame by $\widetilde a=\sigma^{\operatorname{ad}h}a$
+and $\widetilde u=\sigma^{\operatorname{ad}h}u$.  Require the physical
+boundary traces
+\begin{equation}
+ \widetilde a_r|_0\in\mathfrak b_-,\qquad
+\widetilde a_{\bar z}|_0\in\mathfrak n_-.
+ \label{eq:mission3-trace-domain}
+\end{equation}
+The singular-frame fluctuations must also preserve the fixed leading
+Nahm residues; the solutions constructed below have zero normal
+component near the poles and satisfy this condition directly.
+Proper infinitesimal gauge transformations must tend to zero in the
+\emph{original singular frame}, and must preserve the field domain.
+Whenever their regular trace exists it lies in $\mathfrak n_-$,
+but that trace condition is not a sufficient replacement for properness.
+For example, a regular-frame positive-grade component
+$\widetilde u_j=\sigma v_j$ gives
+$u_j=\sigma^{1-j}v_j$, which does not tend to zero for $j\ge1$.
+
+In the right-adapted coordinate $r_R=r-2\operatorname{Im}z$, use the
+analogous conditions for $h_R=-h$, $e_R=-f$, with regular frame
+$\widetilde a^{\,R}=t^{-\operatorname{ad}h}a$.  An existing proper
+ghost trace lies in $\mathfrak n_+$ in the original grading, and the
+$d\bar z$ coefficient is that of $a_{\bar z}+ia_r$.
+We require a source domain retaining these tangential traces and
+containing the smooth collar solutions below.  The following split
+injection does not classify every weighted or fermionic boundary
+domain compatible with a leading Nahm pole.
+
+Let $H^1_{\mathrm{lin}}$ denote solutions of the full linearized
+flatness equation $\nabla a=0$, including the $\bar z$ equation, modulo
+proper variations $\nabla u$ in this domain.  For each principal
+spin-$m$ summand, write $F$ for its lowest vector and $E=\operatorname{ad}e$.
+The projection
+\begin{equation}
+ P_m b=\sum_{j=0}^{m}(-R)^j b_j,
+ \qquad b=\sum_{j=0}^{m}b_jE^jF,
+ \label{eq:mission3-full-bv-projection}
+\end{equation}
+annihilates $(R+E)\mathfrak n_-$.
+
+\begin{proposition}[Two physical endpoint sectors in linearized cohomology]
+\label{prop:mission3-full-linearized-classes}
+On the complex classical saddle
+\eqref{eq:mission3-explicit-two-end-background}, at Fourier mode
+$n\ne0$ the full linearized solution cohomology admits a split injection
+\begin{equation}
+ \bigoplus_m\left(\mathcal O(U)\oplus
+                    e^{n\bar z}\mathcal O(U)\right)
+ \lhook\joinrel\longrightarrow H^1_{\mathrm{lin},n}.
+ \label{eq:mission3-two-end-cohomology}
+\end{equation}
+The two summands are the left and right DS coefficients, respectively;
+the second is equivalently holomorphic at fixed $r_R$.
+In particular the left vector space
+\begin{equation}
+ \mathcal V_\partial=
+ \bigoplus_m\big(\mathcal O(U)\widehat\otimes
+ C^\infty_0(S^1)\big)F_m
+ \label{eq:mission3-physical-linear-subspace}
+\end{equation}
+is a split subspace of $H^1_{\mathrm{lin}}$.  Here the subscript $0$
+means zero circle average.  The splitting and projection commute with
+$R$, and $R$ acts as ordinary circle differentiation on this subspace.
+Consequently $R$ has no null-homotopy on any linear gauge--BV realization
+whose physical deformation cohomology is this solution/source problem.
+\end{proposition}
+
+\begin{proof}
+For a closed fluctuation, the regular left tangential equation is
+\begin{equation}
+ D\widetilde a_r-(R+E)\widetilde a_{\bar z}=0.
+\end{equation}
+Applying $P_m$ shows that $q_m=P_m\widetilde a_r|_0$ is holomorphic.
+For a proper ghost its change is
+$P_m(R+E)\widetilde u|_0=0$.  There is no assumption here that every
+ghost with a nilpotent regular trace is proper.  At $n\ne0$, if its
+variation has an admitted finite trace, then
+$\widetilde u=(in+E)^{-1}\widetilde a_r$ has a finite trace too;
+vanishing in the singular frame forces that trace to lie in
+$\mathfrak n_-$.  Thus the zero-average part of $q_m$
+defines a well-defined projection from $H^1_{\mathrm{lin}}$ to
+$\mathcal V_\partial$.  At the right end the same argument uses
+$D_R=D+iR$ and $E_R=\operatorname{ad}(-f)$; at Fourier mode $n$
+it gives $(D-n)q_m^R=0$.  Its solutions are
+$q_m^R=e^{n\bar z}h_m(z)$.
+
+For $q=e^{inr}q_n(z)F$, $n\ne0$, let
+\begin{equation}
+ \xi_n=(in+E)^{-1}q_nF
+       =\sum_{j=0}^{2m}\frac{(-E)^j}{(in)^{j+1}}q_nF.
+\end{equation}
+Choose $\rho(\sigma)$ equal to one near the left end and supported
+inside its exact canonical collar, and put
+\begin{equation}
+ a[q]=\nabla\big(\sigma^{-\operatorname{ad}h}
+                     \rho(\sigma)e^{inr}\xi_n\big).
+ \label{eq:mission3-full-linearized-section}
+\end{equation}
+This is a global linearized solution because $\nabla^2=0$ and the
+bracketed expression is smooth on the open interval and vanishes before
+leaving that collar.  Near the left end it equals
+$\sigma^m e^{inr}q_nF\,dr$; both its normal and $d\bar z$ components
+vanish there.  It is identically zero near the right end.  Thus it obeys
+both actual homogeneous endpoint polarizations and all linearized
+bulk equations.  The trace projection gives exactly $q$.
+
+Changing $\rho$ changes the bracketed parameter by one supported away
+from both boundaries, hence changes $a[q]$ by a proper gauge variation.
+All operators commute with $R$.  The inverse on nonzero Fourier modes
+is a finite sum of powers of $R^{-1}$, so the construction extends
+continuously to smooth zero-average $q$.  Its improper parameter is
+periodic; the monodromy therefore changes only by infinitesimal
+conjugation.  This is compatible with fixing its conjugacy orbit,
+though it need not fix a chosen framed monodromy matrix.
+
+The projection followed by this section is the identity on
+$\mathcal V_\partial$.  The analogous right-collar construction has
+zero left trace, and the two cutoffs can have disjoint support.  Thus
+the combined trace map is a left inverse to the combined collar
+extension.  This proves the split injection
+\eqref{eq:mission3-two-end-cohomology}.  It does not assume that every
+zero-trace bulk fluctuation is proper exact.
+
+Every
+commutator of a differential with a homotopy induces zero on
+cohomology, whereas $R$ acts by $in$ on its nonzero Fourier subspaces.
+The claimed null-homotopy is therefore impossible.
+\end{proof}
+
+The proposition is stronger than the boundary gauge-quotient
+calculation: its witnesses solve the full linearized bulk equations and
+have holomorphic spectral dependence.  It is still a smooth classical
+statement with a specified trace domain.  In particular it does not
+construct a closed cyclic Hilbert domain or a nonlinear quantum master
+equation for the singular boundary.
+
+\paragraph{An exact classification in a separately specified smooth domain.}
+One can strengthen the split injection to an isomorphism if all
+regular-frame coefficients are smooth up to each end and the normal
+component preserves the fixed leading pole:
+$\sigma a_\sigma\to0$ at the left and $t a_\sigma\to0$ at the right.
+These smooth normal asymptotics are extra domain data in the
+classification statement, not a consequence of the tangential trace
+conditions alone.  In the left principal grade $j$, with
+$\alpha_j=(\sigma^{\operatorname{ad}h}a_\sigma)_j$, smoothness and
+the fixed normal residue imply
+\[
+ \alpha_j=O(\sigma^j)\quad(j\ge0),\qquad
+ \alpha_j=O(1)\quad(j<0).
+\]
+Indeed $\sigma a_{\sigma,j}=\sigma^{1-j}\alpha_j\to0$ removes
+the Taylor coefficients of $\alpha_j$ through degree $j-1$ when
+$j\ge1$.
+
+For a closed mode put $u=\nabla_r^{-1}a_r$, using the finite inverse
+of $in+\operatorname{ad}A_r^0$.  Flatness implies $\nabla u=a$.
+If both DS projections vanish, the regular ghost traces lie in the
+nilpotent subspaces.  The normal equation gives
+$\partial_\sigma\widetilde u_j=\alpha_j$.
+For $j\ge0$ its boundary value is zero, so
+$\widetilde u_j=O(\sigma^{j+1})$ and $u_j=O(\sigma)$.
+For $j<0$, boundedness of $\widetilde u_j$ already implies
+$u_j=O(\sigma^{-j})\to0$.  The right-end argument is the same in
+the $h_R$ grading.  Thus this $u$ really is proper, proving the
+isomorphism in this restricted smooth, fixed-normal-residue domain.
+Without those normal asymptotics, the split class statement above is
+the conclusion used in the physical obstruction.
+
+There is a precise observable formulation that also addresses
+antifields.  Consider a standard linear BV/Koszul--Tate resolution of
+the same proper-gauge solution problem, and suppose the physical trace
+functionals used above are admitted as sources.  Let $\ell$ be a
+nonzero finite combination of circle-Fourier and spectral point/jet
+evaluations, admitted in the chosen source space, and define
+$\mathcal O_\ell(a)=\ell(P\widetilde a_r|_0)$.  This functional is
+closed under the linear gauge--BV differential.  If it were exact,
+its on-shell evaluation would vanish: the differential of an antifield
+is a linearized equation of motion, while ghosts and antifields vanish
+at an ordinary solution.  But the section
+\eqref{eq:mission3-full-linearized-section} gives
+$\mathcal O_\ell(a[q])=\ell(q)$, which is nonzero for a suitable $q$.
+Hence these admitted observables are not exact.
+
+This argument can be formalized without assuming an integrable
+finite-amplitude family.  The first-order point
+$A^0+\epsilon a[q]$ over $\mathbb C[\epsilon]/(\epsilon^2)$ solves
+flatness and the boundary conditions.  On-shell evaluation at this
+point is a chain map to a complex with zero differential, and an exact
+observable has zero image.  Thus no claim about nonlinear integration
+of the cutoff gauge parameter, which is improper at the pole, is
+needed.  Additional contractible nonminimal BV pairs cannot change
+this test.  An enlarged supersymmetric differential can change the
+test, and is not covered by this argument.
+
+\subsection{What the linear obstruction implies for a formal nonlinear homotopy}
+\label{sec:mission3-nonlinear-homotopy-scope}
+
+The linear result has a formal nonlinear consequence, but its
+filtration hypothesis must be explicit.  Let $\widehat{\mathcal A}$
+be a completed algebra of classical BV observables near the
+$r$-invariant saddle $A^0$, with augmentation ideal $\mathfrak m$.
+Assume its admitted linear source complex is the one tested above.
+Let $Q_{\rm cl}$ be a degree-one derivation with
+$Q_{\rm cl}^2=0$, $Q_{\rm cl}(A^0)=0$, and linear part $Q_1$.
+The translation $R$ fixes $A^0$ and preserves the field-degree
+filtration.
+
+\begin{proposition}[Filtration-preserving formal obstruction]
+\label{prop:mission3-filtered-nonlinear-obstruction}
+There is no degree-minus-one operator $G_0$ preserving every
+$\mathfrak m^k$ and satisfying $[Q_{\rm cl},G_0]=R$ on this
+completed source algebra.  More generally, there is no homotopy
+$G_\hbar=G_0+\hbar G_1+\cdots$ with this leading filtration property
+and no negative powers of $\hbar$, for any formal quantum
+differential $Q_\hbar=Q_{\rm cl}+O(\hbar)$ satisfying
+$[Q_\hbar,G_\hbar]=R$ and preserving the stated classical
+linearized source problem.
+\end{proposition}
+
+\begin{proof}
+First pass to the coefficient of $\hbar^0$, when present, and then
+to $\mathfrak m/\mathfrak m^2$.  The hypothesized identity becomes
+\[
+ [Q_1,g_1]=R_1.
+\]
+Every commutator with $Q_1$ acts trivially on its cohomology.
+The admitted linear oper source classes are not exact, as shown by
+their evaluation on the actual first-order collar solutions, while
+$R_1$ acts by $in$ on their nonzero Fourier modes.  This is a
+contradiction.  The argument does not require that every linear
+class lift to a nonlinear or quantum cocycle: an identity on the
+whole filtered algebra would already induce the impossible linear
+identity.
+\end{proof}
+
+For a derivation it is enough that $G_0$ vanish at the background:
+then $G_0\mathfrak m\subset\mathfrak m$, and the Leibniz rule
+preserves every power.  Formal power-series regularity alone is
+not enough.  For example on $\mathbb C[[x]]\otimes\Lambda(\theta)$,
+with $|x|=0$, $|\theta|=1$, take
+\[
+ Q=\theta x\partial_x,\qquad G=\partial_\theta,
+ \qquad [Q,G]=x\partial_x.
+\]
+Here $Q^2=0$ and its linearization at $x=\theta=0$ is zero, but the
+nonlinear homotopy exists because $G\theta=1$ does not preserve
+the augmentation.  The quadratic part of $Q$ acting on this constant
+piece contributes to the linear part of the commutator.
+
+In the minimal four-dimensional gauge--BV field content, actual
+properness removes this loophole for formal vector-field homotopies.
+There is no nonzero covariantly constant proper gauge parameter at
+the background used here.  Indeed, near the left pole
+$\nabla u=0$ implies that $\widetilde u=\sigma^{\operatorname{ad}h}u$
+is independent of $\sigma$.  Its original singular-frame limit
+$u\to0$ forces $\widetilde u\in\mathfrak n_-$.
+The remaining equation is $(R+E)\widetilde u=0$; the explicit DS
+left inverse $K(R+E)=1$ on $\mathfrak n_-$ implies
+$\widetilde u=0$.  Parallel continuation gives $u=0$ everywhere.
+
+Now suppose $G_0$ is a degree-minus-one formal vector field on this
+minimal BV space, preserving the proper gauge domain.  At an ordinary
+ghost-free background its only possible constant component is a
+value $G_0c=u_0$ in the ghost direction; fields and antifields have
+nonpositive cohomological degrees.  Since $Q_{\rm cl}(A^0)=0$ and
+$R(A^0)=0$, evaluation of $[Q_{\rm cl},G_0]=R$ at the background
+requires $\nabla u_0=0$.  Properness and the preceding argument
+give $u_0=0$.  Thus $G_0$ is augmentation preserving and the
+proposition applies.  In particular the bulk choice
+$G_0c=A^0_r$ is not a counterexample: its pole is improper and it
+does not belong to this gauge domain.
+
+This last argument concerns minimal gauge--BV formal vector fields,
+not arbitrary filtration-lowering nonlocal operators.  Contractible
+extensions require a compatible based contraction before invoking
+the filtered statement.  No claim is made for homotopies singular
+in $\hbar$, for a completion that removes the physical sources,
+or for an enlarged five-dimensional supersymmetry complex with
+additional fermionic directions.  Establishing the latter comparison
+is still a separate physical problem.
+
+
+\subsection{The five-dimensional comparison is a separate theorem to prove}
+\label{sec:mission3-five-dimensional-conditional-bridge}
+
+APT use $Q_5=Q_L-Q_R$ on
+$I\times\mathbb R_+\times S^1\times\Sigma$ and require the tangential
+complex connections to be $Q_5$-invariant at their boundaries
+\cite[\S\S2.1--2.3]{APT}.  This scalar supersymmetry is different
+from the gauge--BV differential above.  The off-shell transformations
+in the parent construction give $Q_t^2$ equal to a gauge transformation
+by a scalar, before imposing the appropriate boundary restrictions
+\cite[eqs.~(3.5)--(3.9)]{AT2019}.  Neither identity states
+that a vector supercharge preserving the two corners provides an
+$r$-translation homotopy on their physical source complex.
+
+The quantum status of their boundary algebra must also be distinguished
+from its classical derivation.  APT compute the classical bracket in
+eq.~(3.54), then propose the quantum central extension in eq.~(3.55)
+by analogy with the two-dimensional case, with its coefficient $k$
+still to be determined.  That proposal is not a construction of a
+renormalized local three-dimensional quantum OPE, and is not used here
+as one.
+
+The two faces must be used together in discussing source closure.
+The endpoint statement $Q_5 a_F|_{\sigma=0}=0$ alone would not imply
+\begin{equation}
+ Q_5\!\left(\lim_{\sigma\to0}\sigma^{-m}a_F\right)=0.
+ \label{eq:mission3-supercharge-trace-gap}
+\end{equation}
+For example $Q_5 a_F=\sigma^m\psi$ has vanishing ordinary endpoint
+value for $m>0$, but its extracted coefficient is $\psi$.
+However, APT impose the stronger condition
+$Q_5\mathcal A_\sigma=Q_5\mathcal A_\tau=
+Q_5\mathcal A_{\bar z}=0$ on the entire NS5 face $x^2=0$, for every
+interior $\sigma>0$ (eq.~(2.9)).  Thus the counterexample just given
+violates their full boundary conditions.  On the formal smooth NS5
+boundary algebra, with a fixed singular frame and the Nahm
+coefficients retained, $Q_5$ acts as zero on the connection before
+the coefficient is extracted.  The classical oper coefficients are
+therefore formally $Q_5$-closed.  This observation does not establish
+their renormalized composite source lifts, the boundary-field-dependent
+pushforward measure, or a compatible trace on a chosen bulk Hilbert
+completion.  Those quantum and analytic statements remain separate.
+
+The same APT paragraph assigns Neumann conditions to the tangential
+complex connection, and (2.21) integrates its values.  It is not fixed
+external data.  A useful conditional statement is nevertheless exact
+at a finite regulator: if the entire NS5 connection $a$ is retained
+and the source is a pure pullback $F(a)$, conditioning on $a$ makes all
+vertical source derivatives vanish.  Integrating only those vertical
+variables gives
+\[
+ Z[J]=\int da\,\rho(a)e^{-S_4(a)/\hbar+\langle J,F(a)\rangle}.
+\]
+Here $\rho$ is independent of $J$ but may depend on $a$; its
+localization limit can be supported on a thimble.  This does not say
+that all normal localization modes have zero boundary trace, or impose
+a new Dirichlet condition.  A field-dependent $\rho$ still affects
+sourced expectations.  Under a regular semiclassical measure with the
+same retained tree Hessian, no extra residual sector, and unchanged
+stationary classical sources, it cannot change their leading
+$\hbar^2$ connected Gaussian double contraction.  The exact conditional
+identity, power counting, and missing corner-domain data are stated in
+Appendix~\ref{app:q5-boundary-source-pushforward}.  This is an elementary
+comparison criterion, not a computed five-dimensional determinant.
+
+An exact conditional test identifies what a five-dimensional
+completion must decide.  Suppose a nilpotent total physical
+differential $\mathcal Q$ satisfies all of the following:
+\begin{enumerate}
+ \item there are closed boundary sources $\mathscr O_n(z)$ mapping to
+ the specified nonzero Fourier physical currents;
+ \item localization or pushforward preserves their separated-point
+ correlators and commutes with $R$;
+ \item the vacuum obeys the $\mathcal Q$ Ward identity for the
+ proposed homotopy insertions;
+ \item their two-point function has a nonzero leading coefficient
+ $\langle\mathscr O_n(z)\mathscr O_{-n}(w)\rangle
+ =\hbar\,c_n/(z-w)+O(\hbar^2)$ for some $n\ne0$.
+\end{enumerate}
+Then no homotopy $G$ with $[\mathcal Q,G]=R$ can act on these sources.
+Indeed, closedness would give
+$in\,\mathscr O_n=\mathcal Q(G\mathscr O_n)$; the Ward identity,
+paired with the other closed insertion at $z\ne w$, would force its
+two-point function to vanish, contradicting the displayed coefficient.
+The same proof is exact in the abelian source model, where
+\begin{equation}
+ c_n=\frac{in}{8\pi^2 b},\qquad
+ \langle j_n(z)j_{-n}(w)\rangle
+ =\frac{\hbar_{\rm can}\,in}{8\pi^2 b(z-w)}.
+ \label{eq:mission3-exact-ward-fourier-normalization}
+\end{equation}
+The first three hypotheses have not been established for the full
+five-dimensional Nahm-corner theory.  The implication is thus a
+comparison constraint, not a claim that a missing supersymmetric
+mechanism has been excluded.
+
+\subsection{A nearby corner construction with a different dimension}
+\label{sec:mission3-gaiotto-teschner-comparison}
+
+Gaiotto--Teschner provide a useful independent comparison
+\cite[\S\S2.3.2--2.3.3, 5--5.2 and Figs.~1, 8]{GaiottoTeschner}.
+Their four-dimensional Kapustin--Witten theory is defined on a
+two-dimensional strip or half-disk times a complex curve $C$.
+Segment reduction gives complex holomorphic--topological BF theory
+on $\mathbb R\times C$ at $\Psi=0$, and ordinary complex
+Chern--Simons theory when $\Psi\ne0$.  Their Nahm or Dirichlet
+boundary meets a holomorphic/antiholomorphic Neumann boundary at
+codimension-two corners.  The critical affine currents and their
+quantum DS reductions live on the two-dimensional corner $C$.
+Turning on $\Psi$ makes the affine level noncritical.
+
+In the same discussion the four-dimensional Dirichlet currents are
+BRST-exact away from the corners, whereas their holomorphic components
+survive at the corners (\S5, footnote~20 in the arXiv version).
+This illustrates why boundary conditions on the homotopy matter and
+why no universal claim that a Nahm pole destroys topological
+translations is justified.  It does not supply the missing
+three-dimensional APT corner source map: the APT corner retains the
+additional $S^1$ direction.  Likewise the recent gauge-theoretic
+quantum DS theorems for a three-dimensional bulk with a two-dimensional
+oper boundary \cite{GWB2026} do not by themselves furnish that map.
+
+
+\subsection{What this excludes about a raviolo interpretation}
+
+Raviolo vertex algebras organize local operators with one topological
+real direction and one holomorphic complex direction~\cite{GW_Raviolo}.
+Their regular degree-zero products and possibly singular descendant
+products must be distinguished. The cochain-level conformal-block
+construction of~\cite{AKY_Raviolo} refines this geometry; it does not
+remove its physical input. Theorem~\ref{thm:mission3-no-circle-homotopy}
+therefore excludes a translation-compatible quasi-isomorphism to an
+$r$-topological complex which preserves the physical nonzero Fourier
+oper classes. Such an equivalence would force their translation action
+on cohomology to vanish.
+
+This is not a prohibition of every derived or raviolo sector in the
+five-dimensional theory. A meaningful comparison may change the
+observables to descendants, take a subquotient, or use an enlarged
+differential. Those operations require a specific physical map and
+cannot be inferred from the dimension of the boundary. In particular,
+the Lie-2-algebra model of~\cite{ChenLiniado} contains an additional
+one-form matter field and is a different starting theory. The
+analytically continued toroidal current algebra already derived
+in~\cite{AshwinkumarHolography} is closer to the extra-circle physical
+current structure, but does not by itself provide a quantum Nahm DS
+reduction.
+
+\section{A locality test before circle pushforward}
+\label{sec:local-before-pushforward}
+
+The trace obstruction of the earlier work was detected with
+circle-integrated physical sources. It can be localized to an arbitrary
+small circle interval in the exact abelian four-dimensional model. This
+distinguishes a failure of a boundary-local Wick product from a failure
+caused only by circle pushforward or by a particular Hilbert norm.
+
+Let the actual current covariance be
+\begin{equation}
+ \langle j(r,z)j(s,w)\rangle
+ =C\,\frac{\partial_r\delta_{2\pi}(r-s)}{z-w},\qquad
+ C=\frac{\hbar_{\rm can}}{4\pi b}=\frac\eta\kappa,
+ \quad\kappa=2b.
+ \label{eq:mission3-local-current}
+\end{equation}
+The equality is exact in the abelian collar of~\cite{PreviousPackage}.
+Put $j_t=e^{tR^2/2}j$ and $\mathcal H_t=\tfrac12:j_t^2:$.
+If $K_t$ is the periodic heat kernel, Wick's theorem gives
+\begin{equation}
+ \langle\mathcal H_t(r,z)\mathcal H_t(s,w)\rangle_c
+ =\frac{C^2}{2(z-w)^2}[K_t'(r-s)]^2.
+ \label{eq:mission3-local-wick-response}
+\end{equation}
+
+\begin{proposition}[Characteristic local divergence]
+\label{prop:mission3-characteristic-divergence}
+In periodic distributions,
+\begin{equation}
+ [K_t']^2=\frac{t^{-3/2}}{8\sqrt{2\pi}}\delta_{2\pi}
+ +\frac{3t^{-1/2}}{16\sqrt{2\pi}}\delta_{2\pi}''
+ +O_{\mathcal D'}(t^{1/2}).
+ \label{eq:mission3-local-distribution-expansion}
+\end{equation}
+Consequently the connected two-point function of the fixed classical
+Wick-square source has a nonzero divergent coefficient on compact
+overlapping circle supports and separated spectral points. It cannot
+be canceled by counterterms local on the full three-dimensional
+boundary, with ordinary nonnegative quantum powers and the same
+classical stationary quadratic source.
+\end{proposition}
+
+\begin{proof}
+The image representation of $K_t$ reduces the computation to the
+Euclidean kernel up to exponentially small terms. Its derivative is
+\begin{equation}
+ K_t'(x)=-\frac{x}{2t}(4\pi t)^{-1/2}e^{-x^2/(4t)}.
+\end{equation}
+After squaring and Taylor expanding a test function at zero, the
+zeroth and second Gaussian moments give the two displayed constants.
+Odd moments vanish. The Taylor remainder is bounded by a constant
+times $t^{1/2}\|f^{(4)}\|_\infty$, proving the distributional error
+estimate. For $a,b$ supported in any small circle interval,
+\begin{align}
+ \langle\mathcal H_t(a,z)\mathcal H_t(b,w)\rangle_c
+  =\frac{C^2}{16\sqrt{2\pi}(z-w)^2}
+   \left[t^{-3/2}\int ab
+       +\frac32t^{-1/2}\int ab''\right]+O(t^{1/2}).
+ \label{eq:mission3-local-smearing-response}
+\end{align}
+Take $a=b\ne0$ and pair the spectral variables with a fixed annular
+test at $z\ne w$. A local source counterterm is supported also at
+$z=w$, so its pairing with this test is zero. Identity changes of
+normal ordering do not change connected correlators. A quantum
+improvement preserving the classical stationary quadratic source
+cannot alter its leading double-contraction coefficient: mixed
+linear--quadratic Gaussian terms vanish, and higher quantum corrections
+begin at a later order. This proves the stated obstruction.
+\end{proof}
+
+The corresponding linear observable is well-defined. For smooth
+circle test functions,
+\begin{equation}
+ j(f,z)j(g,w)\sim\frac{C}{z-w}\int fRg.
+ \label{eq:mission3-linear-pushforward-comparison}
+\end{equation}
+Disjoint circle supports have zero contraction; Fourier smearings
+covering the circle retain the nonzero symplectic pairing. Equation
+\eqref{eq:mission3-linear-pushforward-comparison} is an explicit
+comparison between local boundary smearings and circle-nonlocal
+spectral observables. Proposition
+\ref{prop:mission3-characteristic-divergence} shows why the same
+comparison cannot simply assume the existence of every local quadratic
+product.
+
+The Fourier modes of these linear fields also give the exact quantum
+Ward test in~\eqref{eq:mission3-exact-ward-fourier-normalization};
+that test does not require adjoining the divergent quadratic product.
+
+The locality restriction in Proposition
+\ref{prop:mission3-characteristic-divergence} means an integral over
+one boundary point of a local function of finitely many source and
+field jets. Its second source derivative is supported on the full
+diagonal $r=s,z=w$, even when its coefficients depend on the regulator.
+A subtraction proportional to $\delta(r-s)/(z-w)^2$ away from $z=w$
+is bilocal in the spectral plane. The proposition does not prohibit
+such a different generalized product or an actual additional sector
+with the compensating response.
+
+\paragraph{An exact regular prefactorization sector.}
+For an open circle interval $U$, put $V_U=C_c^\infty(U)$ and
+$\omega_U(f,g)=\int_U fRg$. The ordinary Weyl vertex algebra generated
+by $a_f(z)$, linear in $f$, with
+\begin{equation}
+ [a_f{}_{\lambda_z}a_g]=C\omega_U(f,g)\mathbf1
+\end{equation}
+is realized by the exact boundary sources $B(0)$. Its algebraic fields
+are finite normally ordered products of finitely many smeared currents
+and their $z$-derivatives. Finite Wick sums define their products;
+antisymmetry and centrality of $\omega_U$ give skew symmetry and
+Jacobi, and the free-field construction gives associativity.
+
+Extension by zero preserves $\omega_U$. Disjoint interval supports are
+symplectically orthogonal, so tensor products over disjoint intervals map compatibly
+into the algebra of any larger interval. This gives an explicit
+prefactorization sector, without claiming a descent theorem or equality
+with all renormalized boundary observables. It is not locally constant:
+a new smearing supported in $V\setminus U$ pairs nontrivially with
+another smearing there, and is not generated by the algebra of $U$.
+At the whole circle one uses $C^\infty(S^1)/\mathbb C$, since the
+current zero mode is fixed. Circle pushforward gives the ordinary
+smooth-smearing spectral vertex sector; its Hilbert completion is a
+further operation. The diagonal kernel $a(r)\delta(r-s)$ defining the
+Wick square lies outside the algebraic regular sector. Proposition
+\ref{prop:mission3-characteristic-divergence} identifies the obstacle
+to adjoining that kernel with the stated finite-correlator and locality
+requirements.
+
+\paragraph{What a five-dimensional correction would have to do.}
+Writing $C=\hbar c_0+\hbar^2c_1+\cdots$, a quantum level shift changes
+$C^2$ first at order $\hbar^3$. It cannot cancel the order-$\hbar^2$
+term in~\eqref{eq:mission3-local-wick-response}. A genuine additional
+five-dimensional sector would need a same-order source response with
+the same circle distributions and separated $(z-w)^{-2}$ kernel.
+This is a necessary matching condition, not a computation of that
+sector.
+
+For the Noether-normalized rotation density
+$\mathcal T_t=\kappa\mathcal H_t$, the factor $C^2$ in the response is
+replaced by $\eta^2$. In particular the prefactor in
+\eqref{eq:mission3-local-smearing-response} becomes
+$\hbar_{\rm can}^2/(64\pi^2\sqrt{2\pi}(z-w)^2)$.
+The exact off-shell four-dimensional representative is
+$\mathcal T(a)=\frac\kappa2\int a(Rp)^2$, where
+$p=-\int_0^L A_\sigma\,d\sigma$. Proper gauge transformations vanish
+at both interval ends, so $sp=0$ without equations of motion and the
+exact abelian Gaussian pushforward passes this source through unchanged.
+Equivalently one may source the boundary-local current $B(0)$:
+the exact split gives $B(0)=Rp-\int_0^L u\,d\sigma$, and integrating
+the source-independent multiplier $c'$ imposes $u=0$. The holonomy
+representative spanning the interval is therefore compatible with the
+boundary-local interpretation used in the proposition.
+
+The APT localization formula retains a Lefschetz integration cycle
+and is stated up to normalization~\cite[eqs.~(2.21)--(2.22)]{APT}.
+It does not give the complete corner fluctuation domains and
+boundary-field-dependent pushforward measure needed for the selected
+renormalized sources.  For a pure boundary pullback the fixed-boundary
+fast source Hessian instead vanishes, as explained above. Likewise, the level shift proved in
+\cite[Theorems~2.2 and~3.3]{GWB2026} pertains to a three-dimensional
+bulk with a two-dimensional boundary. It is important prior art for
+quantum reduction, but is not a substitute for the missing source
+comparison in the four-dimensional Nahm problem.
+% Self-contained section draft. Requires amsmath, amssymb, amsthm.
+\section{A direct resolvent test of quantum spectral generation}
+\label{sec:resolvent-test}
+
+The classical spectral parameter is not a quantization prescription. We
+make this distinction explicit for the actual rank-one oper. The new
+calculation in this section is a closed resolvent formula for a quantum
+commutator, including the repeated-frequency contribution. It uses the
+same primitive field, source normalization, and Gaussian completion as
+the earlier heat calculation. It does not identify that completion with
+the full nonabelian Nahm-boundary theory.
+
+Set $R=\partial_r$ on a circle of length $2\pi$, let
+$h=R\phi$ with $\phi$ periodic and mean zero, and write
+\[
+ L_h=(R-h)(R+h),\qquad
+ \mathcal R_\lambda(\phi)=
+ \operatorname{Tr}\big((\lambda-L_h)^{-1}-(\lambda-R^2)^{-1}\big),
+ \qquad \lambda>0.
+\]
+The source used below is $\mathcal Q_\lambda=2\pi\mathcal R_\lambda$.
+The auxiliary resolvent parameter $\lambda$ is distinct from the
+holomorphic spacetime coordinate $z$. The Gaussian OPE is
+\[
+ \phi_n(z)\phi_m(w)\sim
+ \frac{\eta c}{n(z-w)}\delta_{n+m,0},\qquad
+ c=\frac{i}{8\pi\kappa},\qquad
+ \eta=\frac{\hbar_{\mathrm{can}}}{2\pi}.
+\]
+Here $\kappa=2b$ in the exact abelian collar, and $\kappa=b$ in the
+principal rank-one orbit Gaussian. All claims concern formal quantum
+order and fixed Taylor degree. No convergence of the full nonlinear
+Wick series is required or asserted.
+
+\subsection{Definition and admission without a heat transform}
+
+For real smooth $h$, $L_h=-(R+h)^*(R+h)$ is nonpositive, so every
+$\lambda>0$ is in its resolvent set. For complex, merely bounded
+$\phi$ near zero, put $w=e^{-2\phi}$ and define $B_\phi$ by the fixed
+form pencil
+\[
+ a_w(u,v)=\int w u'\overline{v'},\qquad
+ m_w(u,v)=\int w u\overline v,\qquad u,v\in H^1(S^1).
+\]
+For smooth fields, $B_\phi=e^\phi(-L_h)e^{-\phi}$. The pencil
+$a_w+\lambda m_w$ is uniformly coercive after a sufficiently small
+complex perturbation of $w=1$. With $H^1$ equipped with norm
+$\|u'\|_2^2+\lambda\|u\|_2^2$, its inverse gives
+\[
+ (B_\phi+\lambda)^{-1}
+   =j_\lambda T_{w,\lambda}^{-1}j_\lambda^*M_w,
+ \qquad
+ \|j_\lambda\|_2^2=\sum_{n\in\mathbb Z}\frac1{n^2+\lambda}<\infty.
+\]
+Thus the resolvent is trace-class and holomorphic in a small
+$L^\infty$ ball, with locally uniform trace norm. This proves that
+$\mathcal R_\lambda$ is a bounded holomorphic functional on every
+smaller ball. Cauchy estimates on the unit-norm Fourier directions
+$e^{inr}$ bound each fixed Taylor coefficient uniformly in all labels.
+Translation and constant-shift invariance impose respectively
+$\sum n_i=0$ and $n_i\ne0$. Therefore the same primitive norm estimate
+\[
+ \sum_{\substack{n_i\ne0\\\sum n_i=0}}
+ \frac1{|n_1\cdots n_p|}<\infty
+\]
+proves admission of each Taylor Wick state. This argument defines the
+resolvent directly; it never exchanges an improper heat integral,
+normal ordering, and an internal Fourier sum.
+
+\subsection{The exact paired fourth tensor}
+
+Let $T_\lambda(a,-a,b,-b)$ be the symmetric fourth Taylor coefficient
+of $\mathcal R_\lambda$, including $1/4!$, and write
+\[
+ A_\lambda(a,b)=\frac{T_\lambda(a,-a,b,-b)}{ab},\qquad a,b>0.
+\]
+Introduce
+\begin{align}
+ V(\lambda)&=\pi\sqrt\lambda\coth(\pi\sqrt\lambda),
+ & C(\lambda)&=\pi^2\lambda\operatorname{csch}^2(\pi\sqrt\lambda),\\
+ g_\lambda(a)&=-\frac83\partial_\lambda
+       \left[\lambda\partial_\lambda
+             \frac{V(\lambda)}{a^2+4\lambda}\right].
+ \label{eq:resolvent-g}
+\end{align}
+For distinct positive integer labels the direct resolvent loop sum gives
+\begin{equation}
+ A_\lambda(a,b)=ab\frac{g_\lambda(a)-g_\lambda(b)}{a^2-b^2},
+ \qquad a\ne b.
+ \label{eq:resolvent-offdiag}
+\end{equation}
+The diagonal is a separate coefficient. With $x=a^2$, it is
+\begin{align}
+ A_\lambda(a,a)&=
+ x\partial_x\left[-\frac83\partial_\lambda
+  \left(\lambda\partial_\lambda\frac{V(\lambda)}{x+4\lambda}\right)\right]
+       +d_\lambda(a),\\
+ d_\lambda(a)&=-\frac43a^2\partial_\lambda
+           \frac{C(\lambda)}{(a^2+4\lambda)^2}.
+ \label{eq:resolvent-diagonal}
+\end{align}
+In particular, substituting $b=a$ into the analytic divided difference
+misses $d_\lambda(a)$.
+
+Here is a direct derivation of that term. The similarity transform of
+$L_h$ is $R^2-2\phi'R$; a Fourier vertex taking $n$ to $n+k$ has
+coefficient $2kn\phi_k$. The four-vertex resolvent trace has six cyclic
+orderings. Denote their sum without the exterior factor by
+$\mathcal A_{ab}(\lambda)$. Then
+\[
+ T_\lambda(a,-a,b,-b)
+       =-\frac23a^2b^2\partial_\lambda\mathcal A_{ab}(\lambda).
+\]
+For $a\ne b$, elementary rational partial fractions give
+\[
+ \mathcal A_{ab}(\lambda)
+   =-4\lambda\partial_\lambda
+       \frac{V(\lambda)}{(a^2+4\lambda)(b^2+4\lambda)}.
+\]
+For $a=b$, reflection and integer reindexing reduce the six loops to
+twice the following three loops, summed over $n\in\mathbb Z$:
+\[
+ \frac{n^2(n+a)^2}{(n^2+\lambda)^2((n+a)^2+\lambda)^2},\qquad
+ \frac{n^2(n+a)(n-a)}{(n^2+\lambda)^2((n+a)^2+\lambda)((n-a)^2+\lambda)},
+\]
+\[
+ \frac{n(n+a)^2(n+2a)}{(n^2+\lambda)((n+a)^2+\lambda)^2((n+2a)^2+\lambda)}.
+\]
+All sums are absolutely convergent. Put $\rho=\sqrt\lambda$. Their
+partial fractions have poles only at integer translates of
+$\pm i\rho$, with order at most two. The first-pole coefficient is
+\[
+ \frac{2\rho(-a^2+12\rho^2)}{(a^2+4\rho^2)^3},
+\]
+and the second-pole coefficient is
+$4\rho^2/(a^2+4\rho^2)^2$. The first agrees with the off-diagonal
+continuation; the second is twice that continuation. The standard
+coth and csch sums consequently give
+\begin{equation}
+ \mathcal A_{aa}(\lambda)=
+ \left.\mathcal A_{ab}(\lambda)\right|_{b^2=a^2}
+       +\frac{2C(\lambda)}{(a^2+4\lambda)^2}.
+ \label{eq:resolvent-collision}
+\end{equation}
+Differentiation proves \eqref{eq:resolvent-diagonal}. The accompanying
+symbolic program checks both pole coefficients independently, and a
+separate evaluator checks the original six-loop sum.
+
+\subsection{An exact first quantum commutator}
+
+For a decaying sequence $g_a=O(a^{-2})$, use the previously established
+commuting Hilbert--Schmidt completion
+\begin{align}
+ \mathsf H_u(g)_{ab}&=ab\frac{g_a-g_b}{a^2-b^2},&&a\ne b,\\
+ \mathsf H_u(g)_{aa}&=(u-\tfrac14)g_a+
+             \sum_{j\ne a}\frac{j^2g_j}{a^2-j^2}.
+\end{align}
+The resolvent sequence has the required decay. Define
+$D_\lambda(a)=\mathsf H_u(g_\lambda)_{aa}-A_\lambda(a,a)$.
+The elementary sum
+\[
+ \sum_{j\ne a}\frac1{a^2-j^2}=-\frac3{4a^2},\qquad
+ \sum_{j\ge1}\frac1{j^2+s}
+      =\frac{\pi\coth(\pi\sqrt s)}{2\sqrt s}-\frac1{2s}
+\]
+evaluates this diagonal correction exactly:
+\begin{equation}
+ D_\lambda(a)=
+ -\frac83\partial_\lambda\left[\lambda\partial_\lambda
+  \frac{V(\lambda)(u+\tfrac12-
+          \pi\sqrt\lambda\coth(2\pi\sqrt\lambda))}{a^2+4\lambda}
+                       \right]-d_\lambda(a).
+ \label{eq:resolvent-D-exact}
+\end{equation}
+This is an ordinary convergent sum, not a finite part assigned to a
+local current trace.
+
+The fourth-degree curl of the double-contraction residue is measured by
+\begin{equation}
+ K_{ab}(\lambda,\mu)=\sum_{i\ge1}\frac{
+ T_\lambda(i,-i,a,-a)T_\mu(i,-i,b,-b)
+ -T_\lambda(i,-i,b,-b)T_\mu(i,-i,a,-a)}{i^2}.
+ \label{eq:resolvent-K}
+\end{equation}
+Both mixed channels cancel by circle reflection; the quadratic--sextic
+channels have zero curl. These are algebraic identities for the
+reflection-invariant spectral tensors, not heat-specific estimates.
+Hilbert--Schmidt composition and commutativity of $\mathsf H_u$ give
+the following closed formula for the complete infinite sum:
+\begin{equation}
+ K_{ab}(\lambda,\mu)=ab\left[
+ (D_\mu(a)-D_\mu(b))A_\lambda(a,b)
+ -(D_\lambda(a)-D_\lambda(b))A_\mu(a,b)\right].
+ \label{eq:resolvent-K-closed}
+\end{equation}
+The common parameter $u$ cancels. Thus the expression does not depend
+on the homogeneous freedom in this quadratic completion.
+
+To expose its nonzero part, use
+$\coth x\coth(2x)=1+\tfrac12\operatorname{csch}^2x$ in
+\eqref{eq:resolvent-D-exact}. At fixed $a$,
+\begin{align}
+ D_\lambda(a)&=(u+\tfrac12)g_\lambda(a)
+ +\frac{8\pi^2}{3}\frac{a^2(a^2-4\lambda)}{(a^2+4\lambda)^3}
+ +E_\lambda(a),\\
+ E_\lambda(a)&=\frac43\partial_\lambda\left[
+ \lambda\partial_\lambda\frac{C(\lambda)}{a^2+4\lambda}
+ +\frac{a^2C(\lambda)}{(a^2+4\lambda)^2}\right].
+ \label{eq:resolvent-D-separated}
+\end{align}
+$E_\lambda(a)$ is exponentially small as $\lambda\to+\infty$.
+Moreover, for fixed labels,
+\[
+ g_\lambda(a)=-\frac\pi6\lambda^{-3/2}
+ +\frac{3\pi a^2}{8}\lambda^{-5/2}
+ -\frac{25\pi a^4}{96}\lambda^{-7/2}
+ +O(\lambda^{-9/2}).
+\]
+It follows that, for $s>0$ fixed,
+\begin{equation}
+ K_{ab}(\lambda,s\lambda)=
+ -\frac{a^2b^2\pi^3(a^2-b^2)}{16}
+       (s^{-2}-s^{-5/2})\lambda^{-9/2}
+       +O(\lambda^{-11/2}).
+ \label{eq:resolvent-obstruction-asymptotic}
+\end{equation}
+In particular,
+\begin{equation}
+ \boxed{K_{13}(\lambda,4\lambda)
+       =\frac{9\pi^3}{64}\lambda^{-9/2}
+                 +O(\lambda^{-11/2}).}
+ \label{eq:resolvent-positive-obstruction}
+\end{equation}
+This is an analytic nonvanishing proof, independent of a numerical
+cutoff. Numerical evaluation of the exact formula gives
+$K_{13}(1,4)=0.08473140593955639717\ldots$; this decimal is a
+cross-check, not an interval certificate.
+
+For the physically normalized sources $\mathcal Q_\lambda$, the
+corresponding coefficient of
+$\phi_{-1}\phi_{-3}$ in
+$\partial_{\phi_3}\alpha_1-\partial_{\phi_1}\alpha_3$ is
+$36K_{13}/\kappa^2$, and the OPE residue carries $\eta^2$.
+Thus the physical large-$\lambda$ curl is
+\[
+ \frac{81\pi\hbar_{\mathrm{can}}^2}{64\kappa^2}
+       \lambda^{-9/2}+O(\hbar_{\mathrm{can}}^2\lambda^{-11/2}).
+\]
+A nonzero curl is not a total $z$ derivative and acts nontrivially
+through the nondegenerate primitive pairing. To make the contour
+statement explicit, for a one-jet density
+$A=\alpha_i(\phi)\partial_z\phi_i$ its variational derivative is
+\[
+ \frac{\delta\oint A}{\delta\phi_j}
+   =\sum_i(\partial_j\alpha_i-\partial_i\alpha_j)
+                                      \partial_z\phi_i.
+\]
+The leading OPE action of its contour zero mode on $\phi_k$ is
+$\eta\sum_j\Omega_{jk}\,\delta\oint A/\delta\phi_j$.
+The primitive pairing is nondegenerate on the retained nonzero
+Fourier modes, and the jet variables are algebraically independent.
+The displayed nonzero curl coefficient therefore gives a nonzero
+action on some primitive field. This also rules out a hidden
+zero-mode identity beyond the total-derivative test.
+Hence the naive Wick resolvent has a nonzero order-$\eta^2$
+residue-bracket class of field degree four. Its zero-mode action on a
+primitive first appears at order $\eta^3$ in the unrescaled
+representation, so the associated contour operators do not commute.
+Analyticity makes this failure generic in the positive two-parameter
+domain. The stated residue order and its induced action are exact
+in the abelian collar and are Gaussian in the nonabelian model.
+It is an obstruction to this spectral quantization prescription,
+not an obstruction to every corrected quantum transfer algebra.
+
+\subsection{Consequences and the admitted first repair}
+
+A derivative-free order-$\eta$ change of the sources has
+holomorphic jet degree zero in its single-contraction residue. It
+cannot cancel the non-exact jet-degree-one term just found. Replacing
+heat time by a classical resolvent parameter therefore does not
+remove the need for spectral-coordinate derivatives.
+
+The diagonal correction itself is admitted: the exact formula gives
+$D_\lambda(a)=O_\lambda(a^{-2})$. In the physical normalization,
+\[
+ B_{\lambda,2}=\frac{3i}{\kappa}\sum_{a>0}aD_\lambda(a)
+ :\bigl(\phi_{-a}\partial_z\phi_a-
+               \phi_a\partial_z\phi_{-a}\bigr):
+\]
+has squared state norm proportional to $\sum_a|D_\lambda(a)|^2$.
+Adding $\eta B_{\lambda,2}$ cancels the complete paired quartic
+curl, because it replaces $A_\lambda$ by $\mathsf H_u(g_\lambda)$.
+This is a parameter-uniform paired-sector repair. It is not a proof
+of the nonpaired, sixth-degree, or higher-quantum-order equations.
+
+There is also a useful determinant corollary with no improper
+integral. Fix $\lambda_0>0$ and set
+\[
+ \mathcal G_\lambda=\int_{\lambda_0}^{\lambda}
+                      \mathcal R_s\,ds.
+\]
+This finite-interval integral is admitted degreewise. For smooth
+fields it is the difference of the classical logarithms of relative
+periodic determinants at $\lambda$ and $\lambda_0$. If all naive Wick
+contour charges of $\mathcal G_\lambda$ commuted, differentiating once
+in each parameter would make all resolvent contour charges commute,
+contradicting \eqref{eq:resolvent-positive-obstruction}. Thus this
+logarithmic determinant packaging also fails without a quantum
+correction. No assertion about a nonlinear operator determinant,
+BLZ monodromy, or every possible ordering follows from this argument.
+
+\subsection{An independent continuum-mode proof of the asymptotic}
+
+There is an independent proof of
+\eqref{eq:resolvent-obstruction-asymptotic} directly from the infinite
+sum \eqref{eq:resolvent-K}. It identifies its physical frequency
+region and does not use the commuting matrix completion.
+Ignoring exponentially small winding terms for a moment, direct
+differentiation of $V(\lambda)=\pi\sqrt\lambda$ gives
+\[
+ g_\lambda(a)=\pi\lambda^{-3/2}G(a^2/\lambda),\qquad
+ G(q)=-\frac{2(q^2-24q+16)}{3(q+4)^3}.
+\]
+Define
+\[
+ U(q)=G(q)-G(0),\quad G(0)=-\tfrac16,\quad G'(0)=\tfrac38,
+ \qquad V_1(q)=\frac{U(q)}q-G'(0).
+\]
+For an internal frequency $i$, put $q=i^2/\lambda$. If the fixed
+external label is $a$, the divided-difference tensor has expansion
+\[
+ T_\lambda(i,-i,a,-a)=
+ a^2\pi\lambda^{-3/2}\left[U(q)
+              +\frac{a^2}{\lambda}V_1(q)
+              +O\!\left(\lambda^{-2}\min(q,1)\right)\right].
+\]
+The bound is uniform in $i$. Indeed, it is the Taylor expansion in
+$e=a^2/\lambda$ of the regular rational function
+\[
+ F(q,e)=q\frac{G(q)-G(e)}{q-e}.
+\]
+For $0\le e\le e_0$, its first three $e$ derivatives are bounded by
+$C\min(q,1)$: use the integral divided difference for bounded $q$
+and the explicit rational expression for large $q$. At $q=e$ the
+quotient is its removable derivative. The actual diagonal correction
+in \eqref{eq:resolvent-diagonal}, and the replacement of coth by one,
+have bounds polynomial in $\lambda$ times
+$e^{-2\pi\sqrt\lambda}$. Their contributions are smaller than every
+power required here.
+
+For the second spectral parameter $s\lambda$, introduce
+\[
+ U_s(q)=s^{-3/2}U(q/s),\qquad
+ V_s(q)=s^{-5/2}V_1(q/s).
+\]
+The leading product cancels in the antisymmetrization. With
+$a^2=A$, $b^2=B$, the remaining Riemann sum is
+\[
+ K_{ab}(\lambda,s\lambda)=
+ AB(A-B)\pi^2\lambda^{-9/2}
+ \left\{\lambda^{-1/2}\sum_{i\ge1}
+ f_s(i/\sqrt\lambda)\right\}
+ +O(\lambda^{-11/2}),
+\]
+where
+\[
+ f_s(y)=\frac{V_1(y^2)U_s(y^2)-U(y^2)V_s(y^2)}{y^2}
+ =\frac38\frac{s^{-5/2}U(y^2)-s^{-3/2}U(y^2/s)}{y^2}.
+\]
+This is smooth and even, vanishes at zero, and has integrable second
+derivative on the half-line. The trapezoidal error is $O(\lambda^{-1})$.
+The preceding Taylor remainder is summable with the same order,
+since $\min(y^2,1)^2/y^2$ is integrable. Thus the Riemann sum can be
+replaced by its ordinary integral with the stated remainder.
+
+Finally,
+\[
+ J=\int_0^\infty\frac{U(y^2)}{y^2}\,dy
+   =\int_0^\infty\frac{y^4+8y^2+144}{6(y^2+4)^3}\,dy
+   =\frac\pi6,
+\]
+and change of variable $y=\sqrt s\,v$ gives
+\[
+ \int_0^\infty f_s(y)\,dy
+     =\frac\pi{16}(s^{-5/2}-s^{-2}).
+\]
+This proves \eqref{eq:resolvent-obstruction-asymptotic} directly. The
+nonzero coefficient is produced by the continuum region
+$i\asymp\sqrt\lambda$. It is not a repeated-mode artifact or a
+finite-mode truncation effect.
+% Bibliography keys: BLZ1996, CWY1, CWY2, CY3, BittlestonSkinner2019,
+% Vitchev2026, AshwinkumarYamazaki2026.
+\section{Why existing transfer constructions require a new comparison map}
+\label{sec:transfer-comparison}
+
+The resolvent obstruction concerns a specified quantization and does
+not preclude a transfer-matrix construction. However, neither the BLZ
+oscillator algebra nor a bulk Wilson-line RTT algebra is obtained by
+renaming the Fourier labels of the present boundary vertex algebra.
+There is an elementary algebraic test of that proposed identification.
+
+\subsection{The two mode indices and a precise substitution obstruction}
+
+The physical primitive pairing is
+\[
+ \phi_n(z)\phi_m(w)\sim
+     \frac{\eta c}{n}\frac{\delta_{n+m,0}}{z-w},
+ \qquad c=\frac{i}{8\pi\kappa},\quad n,m\ne0.
+\]
+Here $n$ is a Fourier index for $r$, while the vertex-algebra modes are
+defined by
+\[
+ \phi_n(z)=\sum_{k\in\mathbb Z}\phi_{n,(k)}z^{-k-1}.
+\]
+The ordinary vertex-algebra commutator formula gives exactly
+\begin{equation}
+ [\phi_{n,(k)},\phi_{m,(l)}]
+       =\frac{\eta c}{n}\delta_{n+m,0}\delta_{k+l,-1}\,\mathbf1.
+ \label{eq:two-index-primitive-mode-algebra}
+\end{equation}
+Indeed only the zeroth product of the primitive fields is nonzero,
+and the vacuum has modes $\mathbf1_{(j)}=\delta_{j,-1}\,\mathrm{id}$.
+In particular, the holomorphic contour modes $\phi_{n,(0)}$ commute.
+
+\paragraph{Proposition (uniform mode substitution fails).}
+Fix an integer $k$. For any scalar normalization $s_n$, the assignment
+$a_n\mapsto s_n\phi_{n,(k)}$ cannot represent a nonzero-level
+Heisenberg algebra $[a_n,a_m]=\alpha n\delta_{n+m,0}$ with
+$\alpha\ne0$.
+
+\begin{proof}
+The proposed images commute because $2k=-1$ has no integer solution.
+Rescaling by powers of $n$ changes this neither at $k=0$ nor at any
+other common integer mode.
+\end{proof}
+
+This proposition is deliberately narrower than a claim that no
+Heisenberg algebra can embed in the mode algebra. For example, for
+$n>0$ one can choose
+\[
+ a_n=s_n\phi_{n,(0)},\qquad
+ a_{-n}=t_n\phi_{-n,(-1)},\qquad
+ s_nt_n=\frac{\alpha n^2}{\eta c}.
+\]
+These operators have the desired oscillator commutator and the first
+annihilates the vertex vacuum. This uses different holomorphic modes
+for opposite circle frequencies. It is not a map of local holomorphic
+fields, and it is not invariant under holomorphic translations:
+\[
+ [T_z,\phi_{n,(0)}]=0,\qquad
+ [T_z,\phi_{-n,(-1)}]=\phi_{-n,(-2)}.
+\]
+Consequently an abstract oscillator embedding does not transport the
+given $z$-dependent sources or their OPEs. A proposed physical
+identification must specify how both independent derivations act,
+\[
+ R\phi_n=in\phi_n,\qquad T_z\phi_n=\partial_z\phi_n,
+ \qquad [R,T_z]=0,
+\]
+and how the state, normal ordering, and fixed zero-mode sector are
+transported.
+
+BLZ use circle oscillators
+$[a_n,a_m]=\tfrac12\beta^2n\delta_{n+m,0}$ and
+$[Q,P]=i\beta^2/2$, with $a_n|p\rangle=0$ for $n>0$
+\cite[eqs.~(31)--(35)]{BLZ1996}.
+Their screening exponentials shift the momentum sectors; the ordered
+monodromy is defined on their direct sum, satisfies an RLL identity,
+and produces commuting transfer operators
+\cite[eqs.~(41)--(53)]{BLZ1996}. The direct-integral construction in
+that paper is restricted to $c<-2$. These are substantive input data,
+not consequences of a classical Miura factorization. In particular,
+the proven mode obstruction prevents the literal replacement of their
+$a_n$ by the common contour modes of $n\phi_n(z)$.
+
+There is a second useful check before attempting screening formulas.
+At a finite circle cutoff, write
+$\Phi_M(r,z)=\sum_{0<|n|\le M}\phi_n(z)e^{inr}$. Its formal Wick
+contraction is
+\[
+ \Phi_M(r,z)\Phi_M(r',w)\sim
+ \frac{\eta c}{z-w}\sum_{0<|n|\le M}\frac{e^{in(r-r')}}n.
+\]
+For $0<\theta=r-r'<2\pi$, the Abel limit of the circle kernel is
+$i(\pi-\theta)$. The Wick factor between exponentials therefore
+depends on $(z-w)^{-1}$ as well as the circle variables. This is not
+the one-coordinate oscillator contraction entering the BLZ screening
+exchange relation. The cutoff calculation does not assert admission
+of a pointlike $\Phi(r,z)$ or its exponential. It identifies the
+kernel that any proposed screening comparison would actually have
+to intertwine.
+
+\subsection{What the gauge-theory RTT statement supplies}
+
+In CWY I, Wilson lines lie in the topological surface at a fixed point
+of the holomorphic curve; more general lines couple to finitely many
+holomorphic jets and classically carry representations of
+$\mathfrak g[[z]]$ \cite[\S3.3, eqs.~(3.16)--(3.21)]{CWY1}.
+Their crossing and line-deformation arguments give Yang--Baxter
+relations, with a framing correction for curved lines
+\cite[\S\S3.4, 6]{CWY1}.
+
+CWY II defines $T^i{}_j(z)$ as an operator on the state space of a
+horizontal Wilson line by crossing it with an auxiliary fundamental
+line. Its expansion coefficients couple to $\partial_z^k A/k!$;
+$k$ is a holomorphic jet index, not a circle Fourier label.
+The exact crossing relation is the RTT presentation
+\cite[eqs.~(2.1)--(2.11)]{CWY2}. In the rational fundamental case,
+$R(z)=1+\hbar P/z$ (eq.~(2.12)); extra invariant-tensor relations
+and framing shifts impose the relevant quantum determinant for
+other gauge groups. Thus these results construct a line-operator
+algebra and its representations. They do not identify the crossing
+operator with the local boundary field $\widehat{\mathcal T}(\lambda,z)$
+of the present problem.
+
+Costello--Yamazaki III derives Lax operators for two-dimensional
+theories coupled through surface defects. The conserved trace of
+monodromy and its BRST version are given in
+eqs.~(3.16)--(3.22), and the Wilson-line origin is explicit
+\cite[\S3.3]{CY3}. Its introduction explicitly restricts the paper's
+integrability results to the classical theory and leaves possible
+quantum anomalies to further work. Even its classical spectral curve
+keeps two variables: eq.~(3.24) has the holomorphic location $z$ and
+a distinct eigenvalue variable. That eigenvalue is a monodromy
+eigenvalue and is not automatically the auxiliary differential-oper
+parameter used here.
+
+Boundary RTT results must also be matched at the boundary. For example,
+Bittleston--Skinner use the orbifold involution
+$(x,y,z)\mapsto(-x,y,-z)$ and an involution of $\mathfrak g$;
+their gauge fields and gauge parameters obey the induced reflection
+conditions \cite[\S2.2, eqs.~(2.3)--(2.9)]{BittlestonSkinner2019}.
+The resulting twisted Yangian is an explicit boundary-integrability
+construction. Its reflection domain is different from the two
+opposite principal Nahm traces and proper gauge transformations fixed
+in this problem. An identification of the two cannot be inferred
+from the presence of a boundary in both constructions.
+
+\subsection{The precise missing comparison}
+
+There is a classical obstruction to using plain characters of the
+undeformed boundary circle holonomy as the whole spectral generator.
+It uses exactly the rank-one oper identification in the baseline heat
+construction, not an assumed quantum Miura equivalence. Set
+$q=h^2-h'$, $h=\phi'$, and introduce
+$\chi=(R+h)\psi$. The equation $L_h\psi=\lambda\psi$ is equivalent to
+\begin{equation}
+ R\binom{\psi}{\chi}
+ =B_\lambda\binom{\psi}{\chi},\qquad
+ B_\lambda=\begin{pmatrix}-h&1\\ \lambda&h\end{pmatrix}.
+ \label{eq:transfer-oper-auxiliary-system}
+\end{equation}
+The periodic matrix
+$G=\left(\begin{smallmatrix}1&0\\-h&1\end{smallmatrix}\right)$ gives
+\[
+ G B_\lambda G^{-1}+G'G^{-1}
+       =\begin{pmatrix}0&1\\q+\lambda&0\end{pmatrix}.
+\]
+At $\lambda=0$ this is precisely $B_{\rm DS}=e+qf$ in the normalized
+fundamental representation. Thus its ordinary finite-dimensional
+characters agree with those of the original DS holonomy.
+
+At zero auxiliary parameter the fundamental solution is elementary.
+Define
+\[
+ D(r)=\operatorname{diag}(e^{-\phi(r)},e^{\phi(r)}).
+\]
+Since $\phi$ is periodic, the monodromy is
+\begin{equation}
+ M_h(0)=D(0)
+ \begin{pmatrix}1&\displaystyle\int_0^{2\pi}e^{2\phi(r)}\,dr\\0&1\end{pmatrix}
+ D(0)^{-1}.
+ \label{eq:transfer-zero-parameter-monodromy}
+\end{equation}
+Near $\phi=0$ the upper-right entry is nonzero, so this lies in the
+regular-unipotent conjugacy class. In every finite-dimensional
+algebraic $SL_2$ representation $V$,
+\[
+ \operatorname{Tr}_V M_h(0)=\dim V.
+\]
+The zero-energy monodromy is already used in the baseline reduced
+determinant calculation; the present use is a comparison test for a
+proposed Wilson-loop generator, not a new monodromy formula.
+
+In contrast, the fixed oper heat source is nonconstant on the same
+mean-zero Miura chart. For $\phi(r)=a\cos r$ its quadratic term is
+\[
+ F_t[a\cos r]=\frac{a^2}{2}C_t(1)+O(a^4),\qquad
+ C_t(1)=8t\sum_{k\ge1}\frac{k^2e^{-tk^2}}{1-4k^2}<0.
+\]
+The sum converges absolutely and every summand is negative.
+The physical normalization multiplies this by $2\pi$ and changes
+none of the conclusion. Therefore the algebra generated by plain
+undeformed holonomy characters cannot contain this spectral family,
+even at the classical level. A first nontrivial datum already requires
+varying the auxiliary system: direct variation gives
+\[
+ \left.\partial_\lambda\operatorname{Tr}_{\mathbf2}M_h(\lambda)
+                                  \right|_{\lambda=0}
+ =\left(\int_0^{2\pi}e^{2\phi}\right)
+  \left(\int_0^{2\pi}e^{-2\phi}\right),
+\]
+as in the baseline determinant normalization. This datum is absent
+from the zero-parameter characters themselves.
+
+The statement is about conjugacy-invariant characters on the fixed
+regular-unipotent orbit. It does not rule out framed matrix elements,
+insertions, endpoints, or an auxiliary-$\lambda$ defect. It does not
+identify an arbitrary Miura parameterization with every choice of a
+fully framed nonlinear boundary domain. What it requires of a Wilson
+construction is concrete: it must realize the $\lambda$ deformation
+in \eqref{eq:transfer-oper-auxiliary-system}, or another spectral
+construction with the same classical source. Moving a Wilson line's
+holomorphic location $z$ does not supply that deformation by itself.
+
+Suppose a transfer construction is proposed for this source family.
+The mathematical claim to establish is a map from its admitted
+quantum line/defect algebra to the completed boundary observable
+algebra, with classical symbol the specified oper spectral function.
+It must preserve the quantum product, carry the chosen state and
+normal ordering, and specify its action on $R$ and $\partial_z$.
+The two-ended proper gauge conditions must make every line endpoint,
+deformation, and framing operation used in the exchange proof valid.
+An RTT identity in an auxiliary representation is insufficient until
+its transfer trace becomes the stated $z$-local, circle-integrated
+source, with its original normalization.
+
+There is also an immediate quantitative gate. The map's first jet
+expansion must cancel the nonzero resolvent contour curl proved above.
+It may produce a representative differing from the previous $B_2,B_4$
+by an admitted homogeneous correction; the repeated-frequency theorem
+shows why insisting on literal coefficient equality would be too
+restrictive. Conversely, no candidate with only derivative-free Wick
+ordering passes that gate. This turns the comparison into a checkable
+source-and-product statement without asserting that an unknown map
+does not exist.
+
+The latest primary literature checked in this study does not remove
+this distinction. Vitchev's 2026 reconstruction starts with the
+ordinary free-boson double-pole pairing and proves explicitly stated
+low-spin or identified-hierarchy results
+\cite[\S\S2--6]{Vitchev2026}; it is not the simple-pole algebra
+\eqref{eq:two-index-primitive-mode-algebra}.
+Ashwinkumar--Yamazaki derive the one-loop RG flow for order-defect
+models and the PCM by four-dimensional diagrams and analytic torsion
+\cite[\S\S2, 3.4--3.5]{AshwinkumarYamazaki2026}. Their introduction
+still identifies integrable quantization of nonultralocal defect
+theories as open; the PCM result is a beta function, not a transfer
+algebra for principal Nahm boundaries. These scope checks exclude
+neither a future Wilson-line construction nor a different source
+completion. They prevent known results in different observable
+algebras from being counted as the missing construction here.
+\section{A source comparison in which reduction does commute}
+\label{sec:abelian-source-comparison}
+
+The resolvent defect does not by itself diagnose a failure of quantum
+reduction. The exact abelian model provides a controlled test with the
+same source on both sides. This is linear Hamiltonian reduction of the
+specified abelian two-ended collar, not nonabelian Drinfel'd--Sokolov
+reduction of the original APT boundary.
+
+In the separately specified abelian model, impose $c|_0=0$, $B|_L=0$,
+and proper gauge parameters vanishing at both ends. To distinguish the bulk coefficient
+from the oper spectral parameter, write $\Lambda=2ib$. The off-shell
+holonomy coordinate
+\[
+ p=-\int_0^L a\,d\sigma
+\]
+is proper-gauge invariant. The exact linear change of variables is
+\[
+ a=-p/L+\partial_\sigma\xi,\qquad
+ u=\partial_\sigma B-Ra,\qquad
+ c'=c-D\xi+(\sigma/L)Dp,
+ \qquad \xi(0)=\xi(L)=0.
+\]
+It gives the already established split
+\begin{equation}
+ S_4=\Lambda\int dr\,d\mu_C\,(Rp)Dp
+          -2\Lambda\int d\sigma\,dr\,d\mu_C\,c'u.
+ \label{eq:comparison-exact-abelian-split}
+\end{equation}
+The proper ghost satisfies $s\xi=c_{\rm gh}$; $p,u,c'$ are invariant.
+The nonminimal sector is contractible, and the Dirichlet gauge-fixing
+operator is the source-independent $\partial_\sigma^2$.
+
+Take sources for the same physical observables
+$\mathcal Q_\lambda[p]=2\pi\mathcal R_\lambda[p/2]$, with the residual
+zero mode of $p$ fixed in both descriptions. Route A imposes $u=0$ and
+quotients $\xi$ classically, then performs Gaussian quantization of the
+remaining $p$ theory. Route B quantizes the full split and integrates the
+constraint and proper-ghost sectors. At each compatible finite
+regulator, their normalized sourced functionals satisfy
+\begin{equation}
+ \frac{Z_{B,N}[J]}{Z_{B,N}[0]}
+       =\frac{Z_{A,N}[J]}{Z_{A,N}[0]}.
+ \label{eq:abelian-source-equality}
+\end{equation}
+Indeed the source depends only on $p$ and is unchanged by the displayed
+linear transformation. Integrating $c'$ imposes $u=0$. All remaining
+Jacobians and proper-ghost determinants are independent of $J$, so they
+cancel in the normalized ratio. There is no uncomputed source-dependent
+Schur complement in this calculation.
+
+Use the same normal-ordering prescription for the $p$ insertions on
+both sides. At fixed source order, quantum order, and Taylor degree,
+the previously proved Hilbert contraction estimates remove the circle
+cutoff. Equality therefore passes coefficientwise to the admitted
+resolvent observables. In particular,
+\begin{equation}
+ \Delta_{\lambda,\mu}(z,w)=
+ \left.\frac{\delta^2(W_B-W_A)}
+ {\delta J_\lambda(z)\delta J_\mu(w)}\right|_{J=0}=0
+ \label{eq:abelian-Delta-zero}
+\end{equation}
+with the same physical source and spectral contact convention. This is
+an equality of formal relative Gaussian functionals; no nonperturbative
+probability measure or unrestricted nonlinear Taylor sum is asserted.
+
+Nevertheless the naive Wick resolvent contour charges have the nonzero
+order-$\eta^2$ curl in
+\eqref{eq:resolvent-positive-obstruction}. Thus, in an actual controlled
+four-dimensional realization, quantum spectral noninvolution coexists
+with a source-preserving quantum reduction. The defect is a property
+of the selected composite observables in the reduced chiral algebra.
+It cannot logically be attributed to noncommutation of reduction and
+quantization on the evidence of that defect alone.
+
+The corresponding comparison for the original two-ended nonabelian
+Nahm boundary remains open. Its multiplier, ghost, domain, and source
+lift data have not been replaced by this abelian example.
+
+\section{Quantum reduction and the required source data}
+\subsection{What a reduction comparison can and cannot cancel}
+
+The recent three-dimensional result of Garner, Williams and Balduf~\cite{GWB2026}
+provides a useful example of a real quantum comparison. Their
+Chern--Simons theory is defined on $\mathbb C\times\mathbb R_{\ge0}$;
+its oper-boundary algebra is two-dimensional and is
+$W_{k-h^\vee\hbar}(\mathfrak g)$. In rank one their normalized
+quantum cocycle is
+\[
+ T=k^{-1}\left(f+\tfrac14: h^2:
+                         +\tfrac12(k-\hbar)\partial_z h\right),
+\]
+with central charge $-6k+13\hbar-6\hbar^2/k$. The corresponding
+chiral-gravity presentation has central charge $c+13\hbar$.
+Consequently the two holomorphic-gauge quantizations match at
+\[
+ c(\hbar)=-6\left(k(\hbar)+\frac{\hbar^2}{k(\hbar)}\right),
+\]
+not by imposing the classical relation without its quantum correction.
+At fixed $c=-6k$, the difference of normalized $T$ two-point poles
+is $-3\hbar^3/[k(z-w)^4]$. This last expression is a consequence of
+that paper's equations (4.26) and (4.35); it is not a newly computed
+four-dimensional response.
+
+The example distinguishes an equivalence of spaces of quantizations
+from equality of two uncalibrated choices. It also shows why a
+classical source must be completed as a quantum cocycle: their
+rank-one differential contains
+$Q_\hbar f=:\!\psi h\!:+(k-2\hbar)\partial\psi$.
+Neither its coefficient nor the level shift can be transferred to a
+Nahm boundary without identifying the actual field complex, derivative,
+source, and boundary conditions. In their model the oper derivative is
+$\partial_z$; here the oper derivative is $\partial_r$ and the
+boundary has an additional real circle.
+
+A limited protection statement is nevertheless elementary and useful.
+Consider any finite, cyclic BRST Gaussian truncation and a stationary
+classical physical source. Assume that both source Hessians define
+chain maps and the two descriptions use the same classical source.
+The first connected two-source coefficient is the supertrace of the
+product of their Hamiltonian linearizations. This supertrace equals
+the trace on physical cohomology: in a decomposition into cohomology
+and acyclic pairs, the two members of every pair have the same
+induced diagonal action and opposite parity. The statement applies
+to products of chain maps even when the individual maps mix the
+chosen splitting. It is independent of a source-preserving cyclic
+change of variables.
+
+Ordinary perturbative power counting gives the same protection against
+higher interactions. Rescaling a fluctuation by $\sqrt\hbar$ makes
+each stationary quadratic source order $\hbar$. The leading connected
+two-source term is therefore order $\hbar^2$ and uses only the Gaussian
+Hessian and the classical source Hessians. A positive-order quantum
+counterterm, or a source lift with the same classical part, first
+changes the result at a higher order; a new classical source coupling
+to an additional physical sector is different input. This assumes a
+regular nonnegative-power perturbative expansion and a fixed saddle.
+
+These facts explain why replacing a physical trace by a formal
+supertrace, or quoting a quantum level shift, does not demonstrate a
+cancellation. In the actual infinite-dimensional Nahm problem one
+still has to establish compatible closed domains, a cyclic
+propagator, and a regulator that preserves the source chain maps.
+Without those hypotheses the finite statement is neither a full
+quantization-commutes-with-reduction theorem nor an infinite-dimensional
+no-cancellation theorem.
+\section{Comparison with adjacent quantum constructions}
+\label{sec:literature-comparison}
+
+The relevant literature supplies several different quantum objects.
+Their differences are mathematical inputs to a comparison, not
+terminological choices. Table~\ref{tab:primary-comparison} records
+the primary-source distinctions used in this work.
+
+\small
+\begin{longtable}{p{.22\textwidth}p{.34\textwidth}p{.34\textwidth}}
+\caption{Primary-source comparison and the missing map for the present
+problem. Statements of new results in this manuscript refer to the
+specified boundary model, not to the general constructions in this table.}
+\label{tab:primary-comparison}\\
+\toprule
+Source & Actual construction & Consequence for the Nahm source problem\\
+\midrule
+\endfirsthead
+\toprule Source & Actual construction & Consequence for the Nahm source problem\\
+\midrule
+\endhead
+APT~\cite{APT} & Four-dimensional CS on an interval times a real circle
+and a complex curve, with opposite Nahm polarizations; classical
+three-dimensional Toda and a five-dimensional origin. & Supplies the
+geometry and physical classical boundary data. Its classical symmetry
+does not itself specify the renormalized quantum sources or their
+circle-smearing completion.\\[4pt]
+Garner--Williams; Alfonsi--Kim--Young~\cite{GW_Raviolo,AKY_Raviolo}
+& Raviolo local-operator geometry with a topological real direction,
+including cochains and conformal blocks. & A comparison retaining
+our physical nonzero circle modes must intertwine the actual
+differential and translation. The explicit relative obstruction
+tests precisely that requirement.\\[4pt]
+Chen--Liniado~\cite{ChenLiniado} & A three-dimensional
+topological-holomorphic symmetry construction with its own
+higher-gauge/Lie-2 input and distinguished one-form. & Its field
+content and radial quantization cannot be transferred by identifying
+only the spacetime dimension.\\[4pt]
+Ashwinkumar~\cite{AshwinkumarHolography} & Four-dimensional CS
+boundary currents, toroidal structure, and Wilson-line correlation
+functions. & Provides related current and line geometry. It does
+not by itself construct the required two-ended quantum DS source
+map or a completed nonlinear heat observable.\\[4pt]
+Khan--Zeng~\cite{KhanZeng} & A three-dimensional gauge-theoretic
+mechanism associated to a Poisson vertex algebra. & Explains how
+PVA data enter a three-dimensional bulk construction. The oper
+derivative, boundary polarization, and quantum completion must
+still be matched to the present source.\\[4pt]
+Garner--Williams--Balduf~\cite{GWB2026} & Quantum affine and oper
+boundary algebras of a three-dimensional bulk; a genuine quantum
+DS theorem with level $k-h^\vee\hbar$. & The boundary is
+two-dimensional. Its rank-one source correction and level shift
+are established prior results, and cannot be used as unexplained
+four-dimensional cancellation terms.\\[4pt]
+BLZ~\cite{BLZ1996} & Quantum monodromy and transfer matrices with
+commuting Hamiltonians. & Exchange relations are additional
+quantum data. Ordinary Wick quantization of a classical heat,
+resolvent, or determinant functional is tested and fails here.\\[4pt]
+De Sole--Kac--Valeri~\cite{DSKVAdler} & Classical
+Adler--Gelfand--Dickey and Lenard--Magri hierarchy in the PVA
+framework. & Establishes the classical spectral organization;
+it does not supply the holomorphic-jet quantum corrections.\\[4pt]
+Costello--Witten--Yamazaki~\cite{CWY1,CWY2,CY3} & Bulk line
+operators and quantum exchange structures in gauge theory. & A
+Nahm-compatible line/defect construction with the same boundary
+source would be a candidate uniform mechanism. That comparison
+is not established by the present resolvent calculation.\\[4pt]
+Gaiotto--Teschner~\cite{GaiottoTeschner} & Quantum affine and
+$W$ structures on two-dimensional corners of a KW strip
+construction, and analytic-Langlands quantization. & A
+nearby genuine Nahm/corner construction; its reduced segment
+geometry has no retained APT circle. It prevents a universal
+claim that every Nahm boundary has the same translation obstruction.\\
+\bottomrule
+\end{longtable}
+\normalsize
+
+\subsection{Recent results and the scope of the priority check}
+
+APT derive the classical bracket in their equation (3.54). Their
+quantum expression (3.55) is explicitly proposed by analogy with
+two-dimensional Moyal quantization, with its coefficient $k$ left
+undetermined. This distinction matters here: that discussion is
+valuable physical motivation, but is not a calculation of the
+renormalized separated-point products or source-dependent measure
+studied in the present boundary problem.
+
+Theorem~5.3 of the November 2026 preprint~\cite{ZhaoQuantumKdV2026}
+gives explicit commuting local-functional classes in the universal
+Virasoro vertex algebra at every central charge. Its finite inverse
+acts on each conformal-weight space; conservation and commutativity
+are proved using its classical KdV exactness and the Jacobi identity.
+This is important recent prior art for a uniform quantum construction.
+Our problem still requires a representation that preserves its
+translation, source normalization, and admissible state space while
+distinguishing $R$ from $\partial_z$. We do not claim to have supplied
+that representation.
+
+The all-order ultraviolet finiteness theorem of Wang and
+Williams~\cite{WangWilliams} concerns topological-holomorphic theories
+on the model manifold $\mathbb R^{d'}\times\mathbb C^d$.
+Its bulk quantization result does not fix a Nahm boundary source
+domain or the extension of a characteristic composite product at
+that boundary. Thus it is compatible with the specific local-source
+test in section~\ref{sec:local-before-pushforward}. A boundary
+application requires a relative propagator and observable
+renormalization problem, not just the boundaryless action theorem.
+
+For the ultraviolet companion, abstract Gaussian limits of fixed
+Wiener chaoses are established prior mathematics~\cite{NualartPeccati}.
+The oper-specific full-frequency bounds, spatial scaling comparison,
+exact signed kernels, and admitted jet tests are the calculations
+whose priority would need to be assessed independently. Targeted
+current searches and the primary texts listed here did not identify
+the same combination of results. This is a bounded literature check,
+not a proof of world-first priority or an independent peer review.
+
+\subsection{Why other supplied four-dimensional models are not substitutions}
+
+The supplied manuscript on quantum circle reduction and the
+Perelman--Hitchin Hamiltonian uses meromorphic twist data, pole
+orbits, and finite-dimensional quantum Gaudin reductions. It
+separates its explicitly computed circle determinant and
+constant-map sigma-model Gaussian from the still missing
+constrained four-dimensional relative determinant. Its scalar
+curvature or ordering coefficients therefore cannot simply be
+inserted into the Nahm problem.
+
+The supplied manuscript on local one-loop counterterms and
+faithful spectral flow uses separated simple chiral zeros,
+double-pole Dirichlet numerator ideals, and a specified smooth
+elliptic numerator complex. Its local residue-determinant
+identities retain their domain and current data. The interval
+Nahm trace and its opposite boundary polarization are different
+analytic boundary conditions. A transfer of that method would
+require constructing the appropriate relative numerator complex,
+cyclic domain, and source-dependent comparison in the present
+geometry. No curvature coefficient, phase, or determinant from
+either supplied manuscript is used as if that construction had
+already been carried out.
+
+\section{Conclusions}
+The physical source sector supplies two independent obstructions: a
+nontrivial action of real translation in a specified relative complex,
+and a nonzero quantum commutator for naive Wick spectral functionals.
+Neither obstruction is removed by changing algebraic terminology.
+Neither is a universal no-go theorem for a different supersymmetry
+differential, a derived sector, or a quantum monodromy construction.
+
+The exact abelian source comparison gives a useful counterexample
+to one proposed explanation: spectral noninvolution is present even
+where linear reduction and Gaussian quantization commute with the
+same source. The original nonabelian comparison requires its own
+quantum complex and source lift. A five-dimensional cancellation
+would likewise have to be computed in a source-compatible localized
+complex. The ultraviolet results of~\cite{UVCompanion} offer a
+controlled, explicitly calculable limiting algebra while those
+additional physical data are being constructed.
+
+\appendix
+\section{What boundary-source localization would imply before a corner determinant is computed}
+\label{app:q5-boundary-source-pushforward}
+
+This is a conditional finite-regulator comparison, extracted from the
+actual source geometry.  It is not a calculation of the five-dimensional
+Nahm-corner determinant or a new general localization theorem.  Write
+$\hbar=\hbar_{\rm can}$ for the canonical loop-counting parameter below;
+no further identification of the primary papers' coupling conventions
+is assumed.
+
+\subsection{The boundary connection is integrated, not fixed external data}
+
+APT impose $Q_5\mathcal A_{\sigma}=Q_5\mathcal A_{\tau}
+=Q_5\mathcal A_{\bar z}=0$ on the NS5 face.  The same paragraph
+explicitly assigns \emph{Neumann} conditions to these tangential
+fields~\cite[eqs.~(2.9a,b)]{APT}.  Their localized formula integrates
+$D\mathcal A$ over the thimble~\cite[eqs.~(2.21)--(2.22)]{APT}.
+Thus $Q_5$-closedness is not a Dirichlet condition freezing their values.
+In the parent construction, generalized Neumann conditions and
+supersymmetry invariance likewise occur together
+\cite[\S3.2, eqs.~(3.21)--(3.22)]{AT2019}.
+The discussion following (4.2) claims cancellation of bulk one-loop
+determinants under its anomaly assumption; (4.14) and (4.17) retain an
+integral over the boundary connection.  Boundary Wilson insertions
+are already considered in (4.23).  None of these passages lists a full
+paired fluctuation domain for the two additional APT Nahm corners.
+
+There are two distinct meanings of a fast fluctuation.  A normal
+direction to the localization locus need not have zero boundary trace.
+If instead one \emph{conditions on the complete NS5 boundary connection},
+the remaining vertical variations have zero trace by definition.
+This conditional decomposition does not replace the Neumann physical
+boundary problem by a Dirichlet problem: its boundary values are still
+integrated in the outer integral.  Its continuum elliptic realization
+requires proof; no simultaneous Dirichlet/Neumann domain is asserted.
+
+\subsection{An exact conditional sourced identity}
+
+Fix a finite regulator $N$ and a compatible local gauge-fixing chart.
+Assume its field space and measure admit disintegration over the
+retained boundary connection
+\[
+ \pi_N:\Phi\longmapsto a=\mathcal A|_{\mathrm{NS5}},
+ \qquad \Phi=(a,y),
+\]
+with source-independent integration domains and measure
+$d\mu_N=d\mu_{\partial,N}(a)\,d\nu_{N,a}(y)$.
+For a supersymmetry interpretation also assume that the regulated
+differential preserves this decomposition and that the relevant Ward
+identities hold.  Those requirements are hypotheses, not an assigned
+set of corner ghost or fermion conditions.
+
+Suppose the regulated source is an actual pullback
+$F_N(\Phi)=F_N(\pi_N\Phi)$, and the action has the form
+\[
+ S_N(\Phi)=S_{\partial,N}(a)+S_{\mathrm{fast},N}(a,y).
+\]
+Then in the adapted coordinates
+\begin{equation}
+ \partial_y F_N=0,\qquad \partial_y^2F_N=0,
+ \label{eq:q5-vertical-source-zero}
+\end{equation}
+and, exactly at this regulator,
+\begin{equation}
+ \frac{Z_N[J]}{Z_N[0]}
+ =\frac{\displaystyle\int d\mu_{\partial,N}(a)\,
+       \rho_N(a)e^{-S_{\partial,N}(a)/\hbar}
+                                  e^{\langle J,F_N(a)\rangle}}
+        {\displaystyle\int d\mu_{\partial,N}(a)\,
+       \rho_N(a)e^{-S_{\partial,N}(a)/\hbar}},
+ \qquad
+ \rho_N(a)=\int d\nu_{N,a}(y)e^{-S_{\mathrm{fast},N}(a,y)/\hbar}.
+ \label{eq:q5-conditional-source-identity}
+\end{equation}
+The proof is disintegration of the integral: the source factor is
+constant on every fiber.  It applies coefficientwise to formal source
+power series.  In particular the fast source Hessian is exactly zero;
+there is no explicit $J$-dependent fast determinant for this
+\emph{pure pullback} source.  An oper functional may be nonlinear or
+nonlocal within the boundary and still have this property.
+
+If a localization parameter is included in $S_{\mathrm{fast},N}$,
+its limiting pushforward can be a distribution supported on a thimble
+$\Gamma_N$.  One must then identify the induced measure on $\Gamma_N$;
+one cannot assume a smooth density on the entire unreduced boundary
+space.  A sufficiently strong source-localization statement is the
+measure identity, tested on the chosen source polynomials,
+\begin{equation}
+ (\pi_N)_*d\mu_{5,N}^{\mathrm{loc}}
+   =C_N\,\iota_{\Gamma_N*}
+               \bigl(d\mu_{4,N}(a)e^{-S_{4,N}(a)/\hbar}\bigr),
+ \label{eq:q5-needed-pushforward-measure}
+\end{equation}
+with $C_N$ independent of $a$.  It immediately gives all normalized
+sourced identities at that regulator.  Equality of the unsourced
+partition functions alone would not imply
+\eqref{eq:q5-needed-pushforward-measure}.
+Thus, if the primary papers' formal boundary-measure prescription is
+accepted and the unrenormalized oper is a well-defined boundary
+functional, its formal insertion localizes to the same $F(a)$.
+An additional $J$-dependent fast Hessian is not required to make that
+formal prediction.  The unresolved issue is its realization with the
+corner domain and regulator/source limits under control.
+
+The distinction between source independence and field independence
+matters.  A weight $\rho_N(a)$ can be independent of $J$ yet change
+every sourced expectation because $a$ is integrated.  For example, a
+one-dimensional Gaussian of variance $\hbar$ reweighted by
+$1+\alpha a^2$ has, for $F=a^2/2$,
+\[
+ \operatorname{Cov}_{\rho}(F,F)
+       =\tfrac12\hbar^2+2\alpha\hbar^3+O(\hbar^4).
+\]
+The weight changes the response, although it has no explicit source
+dependence.  Only a field-independent factor cancels from every
+normalized source functional by normalization alone.
+
+\subsection{The elementary Gaussian block comparison}
+
+At quadratic order, take retained coordinates $x$ and invertible fast
+coordinates $y$ after the assumed gauge and residual-mode treatment:
+\[
+ S_2(x,y)=\tfrac12x^{\mathsf T}Ax+x^{\mathsf T}By
+                       +\tfrac12y^{\mathsf T}Cy,
+ \qquad F_i(x)=\tfrac12x^{\mathsf T}H_i x.
+\]
+Completing the square in $y$ gives the retained tree Hessian
+$K=A-BC^{-1}B^{\mathsf T}$.  With the same source convention as in
+\eqref{eq:q5-conditional-source-identity}, the determinant factorization is
+\begin{equation}
+ \det\begin{pmatrix}A-\hbar\sum_iJ_iH_i&B\\B^{\mathsf T}&C\end{pmatrix}
+ =\det C\;\det\left(K-\hbar\sum_iJ_iH_i\right).
+ \label{eq:q5-sourced-schur-factorization}
+\end{equation}
+The fast determinant is independent of $J$.  Source-independent
+Gaussian ghost factors do not alter this statement.  A calculation
+that integrates all variables at once can of course display a
+$J$-dependent total determinant; its retained Schur block is exactly
+the physical Gaussian source response, not an extra fast cancellation.
+This is elementary block Gaussian integration, already underlying the
+finite BRST and exact abelian comparisons in the preceding packages.
+Its relevance here is to locate the missing comparison data.
+
+\subsection{Protection of the leading stationary quadratic response}
+
+There is a useful elementary power-counting consequence.  Work at a
+fixed regulator around a regular saddle $a_0$ on a specified
+semiclassical cycle.  Assume the retained tree Hessian $K$ is the same
+as in the proposed boundary comparison and is nondegenerate after
+the agreed treatment of residual modes.  Suppose the pushed measure
+has a smooth, nonvanishing one-loop factor
+$\rho(a;\hbar)=\rho_0(a)+O(\hbar)$, with $\rho_0(a_0)\ne0$.
+There is no additional $1/\hbar$ effective action and no new
+unsuppressed residual sector.  Let the actual source lift have the
+ordinary expansion
+\[
+ F_i(a;\hbar)=F_i^{(0)}(a)+\hbar F_i^{(1)}(a)+\cdots,
+ \qquad dF_i^{(0)}(a_0)=0,
+ \qquad d^2F_i^{(0)}(a_0)=H_i.
+\]
+Then, for the normalized connected expectation with linear source
+coupling,
+\begin{equation}
+ \boxed{\quad
+ \langle F_iF_j\rangle_c
+ =\frac{\hbar^2}{2}
+       \operatorname{Tr}(K^{-1}H_iK^{-1}H_j)+O(\hbar^3).
+ \quad}
+ \label{eq:q5-leading-stationary-protection}
+\end{equation}
+This remains an ordinary complex Gaussian/Wick formula; positivity
+of $K$ is not required when the semiclassical cycle is defined.
+
+To prove it, put $a=a_0+\sqrt\hbar\,\xi$ in local saddle coordinates.
+After removing constants, each classical source starts as
+$\hbar\xi^{\mathsf T}H_i\xi/2$.  The constant $\rho_0(a_0)$ cancels
+in normalized expectations.  Its nonconstant Taylor terms, the smooth
+cycle Jacobian, and interactions beyond the tree Hessian start at
+order $\sqrt\hbar$; the candidate odd-order Gaussian contributions
+vanish.  They affect the connected quadratic response only at order
+$\hbar^3$ or later.  A smooth order-$\hbar$ source improvement has
+an order-$\hbar$ constant, which is disconnected, followed by an
+order-$\hbar^{3/2}$ linear term.  Its cross term with the leading
+quadratic source is odd and again contributes no order-$\hbar^2$
+coefficient.  The remaining Gaussian double contraction is precisely
+\eqref{eq:q5-leading-stationary-protection}.
+
+For separated source points, strictly local source-contact
+counterterms do not change this coefficient.  A separately added
+bilocal quadratic source functional would change the source problem.
+The statement is coefficientwise at fixed regulator.  It does not
+authorize interchanging a singular ultraviolet limit with the
+semiclassical or localization limit.
+
+Consequently, a proposed five-dimensional cancellation of this leading
+coefficient must identify a failure of one of the stated assumptions:
+a changed tree Gaussian or classical source (possibly with additional
+classical fermionic source components), an extra unsuppressed residual
+sector, a singular or vanishing measure, noncommuting limits, or a
+failure of the specified source map.  No such extra component is
+constructed or assumed here.
+
+\subsection{The first regular measure correction in an exactly Gaussian model}
+
+The first coefficient that the leading protection statement leaves open
+can be located explicitly in a restricted residual model.  This is a
+diagnostic for missing measure data, not an evaluation of that data in
+the five-dimensional theory.
+
+\begin{proposition}[First boundary-measure contribution]
+\label{prop:q5-first-regular-measure-response}
+Suppose the retained action is exactly
+$x^{\mathsf T}Kx/2$, the sources are exactly
+$F_i(x)=x^{\mathsf T}H_i x/2$, and the only modification is a
+regular, nonvanishing weight $\rho_0(x)$ independent of $\hbar$.
+Let the normalized expectation be taken with
+$\exp[-x^{\mathsf T}Kx/(2\hbar)]\rho_0(x)$ on a specified cycle
+admitting the Gaussian/Wick expansion.  Write
+\[
+ C=K^{-1},\qquad
+ \ell=\partial\log\rho_0(0),\qquad
+ M=\partial^2\log\rho_0(0),
+\]
+where $K,H_i,H_j,M$ are symmetric.  Then, coefficientwise in the
+Gaussian expansion,
+\begin{align}
+ \langle F_iF_j\rangle_{c,\rho_0}
+ &=\frac{\hbar^2}{2}\operatorname{Tr}(H_iCH_jC)
+   +\hbar^3\mathcal R_{ij}+O(\hbar^4),\nonumber\\
+ \mathcal R_{ij}
+ &=\operatorname{Tr}(H_iCH_jCMC)
+       +\ell^{\mathsf T}CH_iCH_jC\ell.
+ \label{eq:q5-first-regular-measure-response}
+\end{align}
+All contractions are complex bilinear; ${\mathsf T}$ denotes
+transpose, not Hermitian adjoint.  The coefficient is symmetric in
+$i,j$ without assuming that the matrices commute.
+\end{proposition}
+
+\begin{proof}
+Put $x=\sqrt\hbar\,\xi$, with centered Gaussian covariance $C$,
+and let $q_i=\xi^{\mathsf T}H_i\xi/2$.  The normalized weight has
+the Taylor expansion
+\[
+ \frac{\rho_0(\sqrt\hbar\,\xi)}{\rho_0(0)}
+ =1+\sqrt\hbar\,\ell^{\mathsf T}\xi
+  +\frac\hbar2\xi^{\mathsf T}A\xi+O(\hbar^{3/2}),
+ \qquad A=M+\ell\ell^{\mathsf T}.
+\]
+For every even polynomial $g$, odd Gaussian moments vanish, and
+division by the partition function gives
+\[
+ \langle g\rangle_{\rho_0}
+ =\langle g\rangle_0+
+ \hbar\operatorname{Cov}_0
+       \left(g,\tfrac12\xi^{\mathsf T}A\xi\right)
+       +O(\hbar^2).
+\]
+Applying this to $g=q_iq_j,q_i,q_j$ and subtracting the product
+of the two normalized means shows that the first covariance
+correction is the joint cumulant
+\[
+ \operatorname{Cum}_0
+  \left(q_i,q_j,\tfrac12\xi^{\mathsf T}A\xi\right)
+       =\operatorname{Tr}(H_iCH_jCAC).
+\]
+The equality follows directly from Wick's rule: the connected
+three-quadratic contractions form a triangle, and its eight
+contractions cancel the factor $2^{-3}$.  Cyclicity and transpose
+make the two orientations equal.  Multiplication by $\hbar^2$
+from $F_iF_j=\hbar^2q_iq_j$, followed by
+$A=M+\ell\ell^{\mathsf T}$, gives
+\eqref{eq:q5-first-regular-measure-response}.  This calculation
+includes the normalization subtraction.  Every odd Taylor term
+of $\rho_0$, including its cubic term, has odd total degree in
+these expectations and vanishes.  Terms of total Taylor degree
+four or higher can first affect this covariance at order
+$\hbar^4$.
+
+As an independent check, replace the weight by its quadratic
+logarithmic approximation
+$\exp(\ell^{\mathsf T}x+x^{\mathsf T}Mx/2)$.
+The resulting Gaussian has covariance
+$\Sigma=(K/\hbar-M)^{-1}=\hbar C+\hbar^2CMC+O(\hbar^3)$
+and mean $\mu=\Sigma\ell$.
+Its exact quadratic covariance is
+\[
+ \tfrac12\operatorname{Tr}(H_i\Sigma H_j\Sigma)
+       +\mu^{\mathsf T}H_i\Sigma H_j\mu,
+\]
+whose order-$\hbar^3$ coefficient is the same expression.
+\end{proof}
+
+For $\rho_0=e^{-I_1}$, this identifies
+$\ell=-dI_1(0)$ and $M=-d^2I_1(0)$ as the relevant first measure
+data in this restricted test.  For example $K=H_i=H_j=1$ and
+$\rho_0(x)=1+\alpha x^2$ give $\mathcal R_{ij}=2\alpha$,
+consistent with the earlier normalized example.  Cubic or higher
+tree interactions, nonquadratic classical sources, quantum source
+corrections, additional residual sectors, and regulator limits can
+contribute other order-$\hbar^3$ terms and are excluded from this
+proposition.  Neither $\ell$ nor $M$ has been computed for the actual
+Nahm-corner pushforward here.
+
+\subsection{The concrete unresolved term}
+
+If a compatible invertible fast Gaussian family
+$K_{\mathrm{fast},N}(a)$ and its Jacobian $\mathcal J_N(a)$ were
+actually supplied, its one-loop density would have the form
+\[
+ I_{1,N}(a)=-\log\rho_N^{\mathrm{1-loop}}(a)
+       =\tfrac12\operatorname{STr}\log K_{\mathrm{fast},N}(a)
+                         -\log\mathcal J_N(a),
+\]
+with the supertrace multiplicities chosen for that specified Gaussian
+complex.  On a common finite-dimensional fast space its second
+variation would be
+\begin{equation}
+ (I_{1,N})_{vw}
+ =\tfrac12\operatorname{STr}\left(
+    K^{-1}K_{vw}-K^{-1}K_vK^{-1}K_w\right)
+              -(\log\mathcal J_N)_{vw}.
+ \label{eq:q5-unresolved-field-measure-hessian}
+\end{equation}
+This is a boundary-field-dependent measure test, not a presumed
+source-dependent fast Hessian.  Its evaluation requires the actual
+corner fluctuation operators, paired domains, and residual-mode
+treatment; none has been invented here.  A separate task is to prove
+that the renormalized oper source remains the claimed pullback when
+the regulator and Nahm traces are removed.  The primary papers'
+formal boundary localization motivates both tests, but does not
+perform them for these renormalized two-ended corner sources.
+
+\paragraph{Primary locators.}
+APT: \url{https://arxiv.org/abs/2008.06053}, v3, \S\S2.2--2.3,
+eqs.~(2.9a,b), (2.13)--(2.18), (2.21)--(2.22).
+Ashwinkumar--Tan: \url{https://arxiv.org/abs/1910.01134}, v3,
+\S3.2 and \S4, eqs.~(3.21)--(3.22), discussion following (4.2),
+anomaly assumption immediately before (4.14), and (4.14)--(4.23).
+Their half-line normal coordinate is $x^3$, whereas APT use $x^2$;
+neither is the Nahm interval coordinate in the boundary trace map.
+
+\bibliographystyle{unsrt}
+\bibliography{references}
+\end{document}

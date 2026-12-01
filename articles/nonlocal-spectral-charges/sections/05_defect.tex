@@ -1,0 +1,79 @@
+\section{The first quantum contour defect}
+\label{sec:defect}
+
+We now quantize each admitted Taylor component by ordinary Wick ordering in \eqref{eq:primitive-covariance}. The resulting fields exist, but their contour charges need not inherit \eqref{eq:classical-involution}. The first distinction appears in two contractions.
+
+For derivative-free functions $F,G$ of the primitive modes, the double-contraction product is
+\begin{equation}
+ \frac{\eta^2}{2(z-w)^2}
+ :F_{ij}(\phi(z))\Omega_{ik}\Omega_{jl}G_{kl}(\phi(w)):.
+\end{equation}
+Its simple pole is
+\begin{equation}
+ \eta^2:\alpha_a(\phi)\partial_z\phi_a:,
+ \qquad \alpha_a=\frac12F_{ij,a}\Omega_{ik}\Omega_{jl}G_{kl}.
+ \label{eq:oneform-defect}
+\end{equation}
+Repeated Fourier indices are summed over all nonzero integers. The one-contraction simple pole vanishes for the heat family by classical involution. A one-form field integrates to zero around a spectral contour if its coefficient is an exact polynomial one-form. A nonzero curl is therefore a direct obstruction.
+
+At fourth output field degree in \eqref{eq:oneform-defect}, the curl comes only from $F_{t,4}$ and $F_{s,4}$. The quadratic--sextic contributions are present, but their curl vanishes because the third derivative of a quadratic function is zero. The raw quartic double-contraction factor is $12\cdot12/2=72$, and its curl has factor $24\cdot24/2=288$ per ordered remaining pair. For form labels $a,b$ and polynomial labels $l,m$, the tensor combination is
+\begin{align}
+ &T_t(i,j,a,l)T_s(-i,-j,b,m)
+  +T_t(i,j,a,m)T_s(-i,-j,b,l)\notag\\
+ &\hspace{5mm}-T_t(i,j,b,l)T_s(-i,-j,a,m)
+  -T_t(i,j,b,m)T_s(-i,-j,a,l),
+ \label{eq:four-channels}
+\end{align}
+summed with $1/(ij)$ and the covariance factors. Each tensor imposes its own momentum conservation. These formulas use symmetric polarized tensors; a two-form coefficient with two remaining labels is reconstructed with the factor $1/2!$. This convention also covers repeated labels.
+
+\subsection{A nonzero coefficient with a controlled infinite tail}
+
+For $(a,b,l,m)=(1,3,-1,-3)$, the two mixed channels cancel under $(i,j)\mapsto(-i,-j)$, using reflection invariance $T_t(-\mathbf n)=T_t(\mathbf n)$. The other channels give the absolutely convergent quantity
+\begin{equation}
+ K(t,s)=\sum_{i\ge1}\frac1{i^2}
+ \left[T_t(i,-i,1,-1)T_s(i,-i,3,-3)
+       -T_t(i,-i,3,-3)T_s(i,-i,1,-1)\right].
+ \label{eq:defect-K}
+\end{equation}
+For the physical fields $\mathcal Q_t=2\pi F_t$, let $\alpha^Q$ denote the one-form in \eqref{eq:oneform-defect}. Then
+\begin{equation}
+ [\phi_{-1}\phi_{-3}]
+ \left(\partial_{\phi_3}\alpha^Q_1-
+       \partial_{\phi_1}\alpha^Q_3\right)
+       =\frac{36}{\kappa^2}K(t,s).
+ \label{eq:physical-curl}
+\end{equation}
+The actual simple-pole coefficient has the further factor $\eta^2$.
+
+\begin{proposition}[Failure of naive Wick involution]
+\label{prop:naive-defect}
+The Wick-ordered heat fields at $t=2/5$ and $s=1$ have noncommuting contour charges. Their order-$\eta^2$, fourth-degree defect satisfies
+\begin{equation}
+ -1.789560574<K(2/5,1)<-1.725324323.
+ \label{eq:certified-K}
+\end{equation}
+The selected curl is nonzero on an open dense set of positive heat-time pairs.
+\end{proposition}
+\begin{proof}
+Appendix~\ref{app:certificates} evaluates the confluent formula \eqref{eq:fourth-tensor} with interval arithmetic through current mode $64$. It then bounds the complete omitted current and thermal tails. The result is \eqref{eq:certified-K}, not an extrapolation of a cutoff sequence. The nonzero curl proves that the residue is not a total spectral derivative. More concretely, the contour of $:\alpha_a\partial_z\phi_a:$ acts on a primitive field with a coefficient proportional to $\Omega_{cb}(\partial_c\alpha_a-\partial_a\alpha_c)\partial_z\phi_a$. Nondegeneracy of $\Omega$ makes this action nonzero. This action contains one additional contraction; the defect in the contour-bracket field itself is at order $\eta^2$.
+
+The form proof of Proposition~\ref{prop:heat-admission} is uniform in a small complex neighborhood of a compact positive-time interval. Its Fourier Taylor bound and the factor $i^{-2}$ make \eqref{eq:defect-K} locally uniformly convergent there. Thus $K$ is real analytic on the connected domain $(0,\infty)^2$. Since it is not identically zero, its nonzero locus is open and dense. Antisymmetry still gives $K(t,t)=0$; the assertion does not require every distinct pair to be nonzero.
+\end{proof}
+
+\subsection{Why a holomorphic jet is necessary}
+
+Assign total jet degree zero to $\phi_a$ and degree $r$ to $\partial_z^r\phi_a$. Suppose one changes a Wick field by $\eta B_t+O(\eta^2)$, with no explicit $z$ dependence. If $B_t$ is derivative free, its contribution at order $\eta^2$ arises from one contraction and has jet degree zero. The defect \eqref{eq:oneform-defect} has jet degree one and nonzero curl, so it cannot become a total derivative by such a correction. A correction within this translation-covariant Gaussian algebra must contain a holomorphic jet.
+
+For a first-jet correction $B_t=:\beta_{t,a}(\phi)\partial_z\phi_a:$, the single-contraction action of a derivative-free Hamiltonian is its Lie derivative on one-forms. With $X_t$ the Hamiltonian field of the unscaled $F_t$ for $\Omega$, the equation is
+\begin{equation}
+ \alpha_{ts}+\mathcal L_{X_t}\beta_s
+       -\mathcal L_{X_s}\beta_t=d\gamma_{ts},
+ \label{eq:deformation-equation}
+\end{equation}
+or, after taking the exterior derivative on primitive-field space,
+\begin{equation}
+ d\alpha_{ts}+\mathcal L_{X_t}d\beta_s
+       -\mathcal L_{X_s}d\beta_t=0.
+ \label{eq:curl-equation}
+\end{equation}
+The $X_t$ commute classically. Equations~\eqref{eq:deformation-equation}--\eqref{eq:curl-equation} concern their action on observable one-forms modulo exact forms. The proper-gauge BRST identity of section~\ref{sec:bulk} remains intact.

@@ -1,0 +1,139 @@
+\section{Why a circle Fock polarization is a different comparison}
+\label{sec:m4-Hardy-comparison}
+
+A familiar alternative deserves a direct test. Positive-frequency
+normal ordering on the circle does produce well-defined Virasoro
+operators. It does not, by itself, define the problematic composite
+of the specified holomorphic current fields. This distinction can
+be seen both at the level of scalar distributions and at the level
+of the two different algebraic products.
+
+Use normalized circle integration $dr/(2\pi)$ and write
+$\delta_0(r)=\sum_{n\in\mathbb Z}e^{inr}$, so
+$D\delta_0=\sum_n n e^{inr}$ for $D=\partial_r/i$.
+For $\epsilon>0$ put
+\begin{equation}
+ K_{+,\epsilon}(r)=\sum_{n>0}n e^{-\epsilon n}e^{inr},
+ \qquad
+ K_\epsilon(r)=K_{+,\epsilon}(r)-K_{+,\epsilon}(-r).
+ \label{eq:m4-Hardy-splitting}
+\end{equation}
+The second kernel converges to the fixed odd circle contraction.
+
+\begin{proposition}[One-sided multiplication and the mixed divergence]
+\label{prop:m4-Hardy-square}
+The distributions $K_{+,\epsilon}^2$ have a limit, with Fourier
+coefficients
+\begin{equation}
+ K_+^2(r)=\sum_{N>0}\frac{N^3-N}{6}e^{iNr}.
+ \label{eq:m4-Hardy-square}
+\end{equation}
+The mixed product has zero Fourier coefficient
+\begin{equation}
+ \left(K_{+,\epsilon}(r)K_{+,\epsilon}(-r)\right)_0
+  =\sum_{n>0}n^2e^{-2\epsilon n}
+  \sim\frac{1}{4\epsilon^3}.
+ \label{eq:m4-Hardy-mixed}
+\end{equation}
+Thus the one-sided multiplication result does not give a
+distributional limit for $K_\epsilon^2$ with its specified source.
+\end{proposition}
+
+\begin{proof}
+At output frequency $N>0$, the one-sided convolution has only
+the finitely many pairs $n,N-n>0$ and equals
+\[
+ e^{-\epsilon N}\sum_{n=1}^{N-1}n(N-n)
+   =e^{-\epsilon N}\frac{N^3-N}{6}.
+\]
+These coefficients have a uniform cubic bound, so dominated
+convergence against every rapidly decreasing test sequence proves
+the distributional limit. In the mixed convolution, infinitely many
+opposite-frequency pairs contribute to each fixed output frequency.
+At zero frequency their sum is
+$q(1+q)/(1-q)^3$, $q=e^{-2\epsilon}$, which gives the stated
+asymptotic. The two one-sided squares have zero constant Fourier
+coefficient, whereas that of $K_\epsilon^2$ is minus twice
+\eqref{eq:m4-Hardy-mixed}; it diverges already on the constant test.
+\end{proof}
+
+The sign here reflects $D=\partial_r/i$; for a real derivative
+kernel the corresponding square has the opposite sign. The
+support and nonexistence of the stated unrenormalized limit do not
+depend on that normalization. One-sided multiplication is a valid
+positive control. Deleting the mixed term changes the prescribed
+bilinear contraction rather than adding a counterterm supported
+only on the full three-dimensional diagonal.
+
+There is a further algebraic restriction. The bosonic holomorphic
+current bracket
+\begin{equation}
+ [j_n{}_{\lambda}j_m]=\hbar n\delta_{n+m,0}\mathbf1
+ \label{eq:m4-Hardy-z-current}
+\end{equation}
+requires an antisymmetric circle coefficient by vertex
+skew-symmetry. Replacing $D\delta_0$ by $K_+$ as the coefficient
+of this same simple holomorphic pole violates that condition,
+because $K_+(r)+K_+(-r)\ne0$.
+A polarized two-point function whose antisymmetric part is
+$D\delta_0$ is a possible \emph{representation} datum for the
+circle oscillator algebra. It is not the same object as replacing
+the displayed $\lambda$-bracket.
+
+For comparison, let $a_n$ be oscillator operators with
+$[a_n,a_m]=\hbar n\delta_{n+m,0}$, take $a_0=0$, and let
+$a_n$ annihilate the vacuum for $n>0$.
+On the polynomial Fock module
+$\mathbb C[x_1,x_2,\ldots][[\hbar]]$ one may take
+$a_{-n}=x_n$ and $a_n=\hbar n\partial_{x_n}$.
+The circle-normal-ordered operators
+\begin{equation}
+ L_s=\frac12\sum_{m\in\mathbb Z}:a_{s-m}a_m:_r
+ \label{eq:m4-circle-Sugawara}
+\end{equation}
+are well-defined coefficientwise: each polynomial is acted on by
+only finitely many summands. They satisfy the standard free-boson
+Virasoro relation
+\begin{equation}
+ [L_s,L_t]=\hbar(s-t)L_{s+t}
+       +\frac{\hbar^2}{12}(s^3-s)\delta_{s+t,0}\mathbf1.
+ \label{eq:m4-circle-Virasoro}
+\end{equation}
+This is the ordinary one-boson construction; see, for example,
+\cite[Example~5.22]{M4Arakawa2017} for its vertex form.
+For the normalization here, one contraction gives
+$[L_s,a_n]=-\hbar n a_{s+n}$.
+The difference between the commutator and its Witt field part
+commutes with the oscillators. Its value on the vacuum is killed
+by all annihilators, and torsion-freeness forces that value to be
+a scalar formal series. Commutation with all creation operators
+then makes the difference scalar on the entire polynomial module;
+$\hbar$-adic continuity extends this conclusion to the completion.
+The vacuum expectation for
+$s>0,t=-s$ is
+\[
+ \frac{\hbar^2}{2}\sum_{n=1}^{s-1}n(s-n)
+   =\frac{\hbar^2}{12}(s^3-s).
+\]
+Degree conservation gives zero unless $s+t=0$. All the operators
+and this argument preserve the integral formal module; no inverse
+$\hbar$ is needed.
+
+In \eqref{eq:m4-circle-Sugawara}, the $a_n$ are oscillator
+operators and the product is circle Fock normal ordering.
+In \eqref{eq:m4-Hardy-z-current}, each $j_n(z)$ is itself a
+holomorphic field with all its vertex modes. Merely reordering
+its coefficient labels does not alter the holomorphic normal
+product: quasi-commutativity gives
+\[
+ :j_nj_m:-:j_mj_n:
+ =\int_{-T}^{0}[j_n{}_{\lambda}j_m]\,d\lambda
+ =\hbar n\delta_{n+m,0}T\mathbf1=0.
+\]
+Consequently the circle Fock formula is not a construction of
+the divergent infinite holomorphic quadratic state by relabeling
+its summands. A map preserving the physical currents, source,
+translation and product would still have to be built. The
+standard Virasoro representation is a useful alternative control,
+not a counterexample to the fixed-source partial-diagonal theorem
+and not a supplied three-dimensional boundary quantization.

@@ -1,0 +1,140 @@
+\section{The relative boundary source problem}
+\label{app:source}
+
+This appendix derives the physical Gaussian as a response to an external boundary source. The calculation uses the boundary potential and proper gauge group of section~\ref{sec:boundary}. It also explains why a homogeneous bulk graph inverse alone would not justify the observable.
+
+\subsection{The source branch and its bulk lift}
+
+Keep the regular-frame operators $D_r=R+E$ and $D=\partial_{\bar z}$. For a lowest vector $F_i$ in an exponent-$m$ block, define the finite source lift
+\begin{equation}
+ \mathcal S_i(R)\mu_i
+   =\sum_{a=0}^{2m}(-1)^aR^{2m-a}\mu_iE^aF_i.
+ \label{eq:source-lift}
+\end{equation}
+The nilpotent identity gives
+\begin{equation}
+ D_r\mathcal S_i(R)\mu_i=R^{2m+1}\mu_iF_i.
+ \label{eq:source-telescoping}
+\end{equation}
+Its highest-weight coefficient in the basis $E^{2m}F_i$ is $\mu_i$.
+
+Prescribe the class of $a_{\bar z}$ modulo $\nminus$ to be the class of $\sum_i\mathcal S_i\mu_i$, while retaining the oper condition on $a_r$. This is an affine translate of the original Lagrangian BFV polarization. It is prescribed source data, not an additional dynamical field. In DS gauge, $a_r=\sum_iq_iF_i$, and tangential flatness becomes
+\begin{equation}
+ Dq_i=R^{2m+1}\mu_i,\qquad
+ q_i=R^{2m+1}D^{-1}\mu_i,
+ \label{eq:source-ward}
+\end{equation}
+with the fixed projected Cauchy inverse.
+
+The entire linearized solution is explicit. Put
+\begin{equation}
+ \eta=\sum_iD_r^{-1}(q_iF_i),\qquad
+ \epsilon_\mu=\sigma^{-\ad h}\chi(\sigma)\eta,\qquad
+ a_\mu=Q\epsilon_\mu.
+ \label{eq:source-bulk-lift}
+\end{equation}
+The components are
+\begin{align}
+ a_{\mu,r}&=\sigma^{-\ad h}\chi\sum_iq_iF_i,\nonumber\\
+ a_{\mu,\bar z}&=\sigma^{-\ad h}\chi\sum_i\mathcal S_i\mu_i,\nonumber\\
+ a_{\mu,\sigma}&=\sigma^{-\ad h}\chi'\eta.
+ \label{eq:source-components}
+\end{align}
+The fluctuation is covariantly closed, fixes the normal residue and vanishes at the outer end. The response has branch $\sigma^mF_iq_i$; the source includes the branch $\sigma^{-m}E^{2m}F_i\mu_i$. The parameter $\epsilon_\mu$ is improper and is never divided out. A change of $\chi$ changes it by a proper parameter supported away from both endpoints.
+
+For $\mathfrak{sl}_2$, $EF=2h$ and $E^2F=-2e$, so
+\begin{equation}
+ \mathcal S(R)\mu=R^2\mu\,f-2R\mu\,h-2\mu\,e,\qquad
+ (R+E)\mathcal S\mu=R^3\mu\,f.
+ \label{eq:rank-one-source}
+\end{equation}
+The nonnormalizable source branch is visible already in this example.
+
+\subsection{Polarization action and the exact Gaussian response}
+
+After the character primitive removes the background affine term, the left boundary potential is
+\begin{equation}
+ \vartheta_0=\lambda\int
+       \kappa(a_{\bar z}\delta a_r-a_r\delta a_{\bar z}).
+\end{equation}
+Adding
+\begin{equation}
+ S_{\mathrm{pol}}=-\lambda\int\kappa(a_ra_{\bar z})
+ \label{eq:source-polarization}
+\end{equation}
+changes it to $-2\lambda\int\kappa(a_r\delta a_{\bar z})$, appropriate for fixed source class. Variations of the nilpotent part of $a_{\bar z}$ pair trivially with $a_r\in\bminus$.
+
+The quadratic bulk action on~\eqref{eq:source-bulk-lift} vanishes because $Qa_\mu=0$. The on-shell action is the polarization term. Invariance of $\kappa$ cancels the singular-frame factors, and grade balance gives
+\begin{align}
+ S_{\mathrm{cl}}[\mu]
+ &=-\lambda\sum_m\int q_iG^{(m)}_{ij}\mu_j\,\dd r\,\dd\mu_C\nonumber\\
+ &=-\lambda\sum_m\int
+       \mu_iG^{(m)}_{ij}R^{2m+1}D^{-1}\mu_j\,\dd r\,\dd\mu_C.
+ \label{eq:source-onshell}
+\end{align}
+It is independent of the radial cutoff and of $\chi$. Since $R^{2m+1}D^{-1}$ is formally symmetric,
+\begin{equation}
+ \delta S_{\mathrm{cl}}
+      =-2\lambda\int q_iG^{(m)}_{ij}\delta\mu_j.
+\end{equation}
+Define the physical linear source
+\begin{equation}
+ J_i=-2\lambda G^{(m)}_{ij}\mu_j.
+ \label{eq:linear-source-normalization}
+\end{equation}
+Then $\delta S_{\mathrm{cl}}=\int q_i\delta J_i$ and
+\begin{equation}
+ S_{\mathrm{cl}}[J]=-\frac12\int JK^{-1}J,\qquad
+ K=2\lambda G^{(m)}R^{-(2m+1)}D.
+ \label{eq:source-effective-action}
+\end{equation}
+
+This source also couples correctly before choosing the slice. For a proper nilpotent parameter $\epsilon$,
+\begin{equation}
+ \int\kappa(D_r\epsilon,\mathcal S\mu)=0
+ \label{eq:source-proper-invariance}
+\end{equation}
+by integration by parts, equation~\eqref{eq:source-telescoping}, and
+$\kappa(\nminus,F_i)=0$. Thus the source measures the DS-invariant projection of $a_r$ and does not promote a proper gauge coordinate to an observable.
+
+The normalized relative Gaussian functional is
+\begin{equation}
+ \frac{Z[J]}{Z[0]}
+     =\exp\left[-\frac{i}{2\hc}\int JK^{-1}J\right].
+ \label{eq:relative-gaussian}
+\end{equation}
+The linearized determinant is source independent. Differentiating~\eqref{eq:relative-gaussian} gives
+\begin{equation}
+ \langle q_i(r,z)q_j(s,w)\rangle_c
+     =i\hc(K^{-1})_{ij}
+     =\frac{\hc}{4\pi b}(G^{(m)})^{-1}_{ij}
+                 \frac{R^{2m+1}\delta_{2\pi}(r-s)}{z-w}.
+ \label{eq:source-covariance}
+\end{equation}
+This agrees with direct inversion of the boundary Hessian. The source formulation is an affine Gaussian variational problem; it need not be interpreted as a Cameron--Martin translation inside a homogeneous bulk Hilbert space.
+
+\subsection{Why the boundary trace needs separate analytic data}
+
+The relative formulation matters because the simplest bulk graph norm need not control the DS trace. Let $F$ have principal weight $-m$ and consider near the pole
+\begin{equation}
+ a_\epsilon=\chi(\sigma/\epsilon)\sigma^mF\,\dd r,
+ \label{eq:trace-sequence}
+\end{equation}
+with fixed tangential modes understood. Use the original-frame radial $L^2(\dd\sigma)$ graph norm. Its regular-frame boundary coefficient is one, whereas the original-frame estimates are
+\begin{equation}
+ \|a_\epsilon\|^2=O(\epsilon^{2m+1}),\qquad
+ \|Qa_\epsilon\|^2
+     =O(\epsilon^{2m-1})+O(\epsilon^{2m+1}).
+ \label{eq:trace-graph-estimate}
+\end{equation}
+For every principal $m\geq1$, the graph norm tends to zero while the trace does not. The physical boundary coefficient is therefore not a closable trace in that completion.
+
+At fixed tangential modes, one can instead choose constrained regular-frame Sobolev spaces $G\subset H^{s+1}$ for proper ghosts and $V\subset H^s$ for fields, with $s$ larger than the required boundary-jet order plus $1/2$. For a positive principal grade $j$, the regular ghost has jets of orders $0,\ldots,j$ zero at the pole, so its original-frame representative tends to zero. The field jet conditions ensure that the actual covariant gauge map preserves the fixed residues. In these spaces the Hessian defines a cyclic variational chain
+\begin{equation}
+ G\xrightarrow{\,d_0\,}V\xrightarrow{\,K\,}V'
+                    \xrightarrow{\,-d_0'\,}G',
+ \label{eq:variational-chain}
+\end{equation}
+where the primes denote actual continuous duals, including boundary distributions. Proper gauge invariance gives $Kd_0=0$, and the boundary character makes $K$ symmetric. This supplies a meaningful source functional but does not by itself give a bounded Green operator. At fixed tangential modes, a first-order bulk form maps $H^s$ through $H^{s-1}$ into $H^{-s}$; for $s>1/2$ the last embedding is compact. After finite boundary-jet corrections, an infinite-rank operator of this kind has no bounded inverse on its range with the full dual norm.
+
+These facts do not rule out a scale of spaces, a specified unbounded inverse, or additional boundary variables. They explain why the finite source response~\eqref{eq:source-covariance} and a complete closed-domain cyclic BV propagator are distinct assertions. The results in the main text require the former.

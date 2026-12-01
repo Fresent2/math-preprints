@@ -1,0 +1,368 @@
+\section{Proper radial ghosts with interval holonomy retained}
+\label{sec:m5phys:proper-ghost-followup}
+
+This follow-up concerns the actual proper gauge group of the periodic
+$a=1$, $\beta_0=1/2$ Nahm problem.  It proves a classical gauge-slice
+statement, an explicit continuous normal contraction, and a limited
+Gaussian decoupling statement.  These statements do not identify the
+full quantum BV pushforward with the constrained boundary integral.
+In particular a necessary boundary antifield extension is identified
+below rather than tacitly inserted into a smooth bulk BV domain.
+
+\subsection{The proper group and its endpoint quotient}
+
+Use a fixed smooth regular trivialization on the interval, agreeing
+with the prescribed principal frames in the two collars.  The
+opposite grading and fixed Weyl matrix at the right are part of this
+choice.  All orders below are read in the corresponding principal
+frame.  Let $d$ denote distance to the relevant endpoint.  A regular
+normal connection has
+\[
+ A_{\sigma,e}=O(d),\qquad A_{\sigma,h},A_{\sigma,f}=O(1).
+\]
+The proper gauge group $\mathcal G$ consists locally of smooth
+$SL_2$-valued maps whose regular matrices at each endpoint satisfy
+\[
+ g_{11},g_{22}=1+O(d),\qquad
+ g_{12}=O(d^2),\qquad g_{21}=\lambda+O(d).
+\]
+Its trace is $\exp(\lambda f)$, not an arbitrary boundary $SL_2$
+transformation.  The kernel $\mathcal G_0$ of both trace maps has
+$\lambda_L=\lambda_R=0$.  Its Lie algebra is
+\begin{equation}
+ \mathfrak g_0=
+ \{\epsilon\in C^\infty(I\times Y,\mathfrak{sl}_2):
+   \epsilon_e=O(d^2),\quad
+   \epsilon_h=O(d),\quad\epsilon_f=O(d)\},
+ \qquad Y=S^1\times E.
+ \label{eq:m5phys:based-proper-ghost-domain}
+\end{equation}
+Equivalently the full matrix has zero endpoint value and its
+positive-root normal derivative has zero endpoint value.
+
+Choose disjoint collar cutoffs $\chi_L,\chi_R$, constant one near the
+appropriate end, and extend $\lambda_Lf$ and $\lambda_Rf$ in the two
+fixed principal frames.  Then
+\[
+ E(\lambda_L,\lambda_R)
+   =\exp(\chi_L\lambda_L f_L)
+      \exp(\chi_R\lambda_R f_R)
+\]
+is a proper gauge with the requested traces.  Disjoint supports and
+the abelian rank-one lower-root subgroup make $E$ a homomorphism.
+Thus, locally and in fact on these smooth trace groups,
+\begin{equation}
+ 1\longrightarrow\mathcal G_0\longrightarrow\mathcal G
+ \longrightarrow C^\infty(Y,\mathbb C)^2\longrightarrow0
+ \label{eq:m5phys:proper-group-sequence}
+\end{equation}
+is split.  Products, inverses and conjugation by the chosen extension
+preserve the stated weighted jets.  No endpoint centralizer quotient
+has been taken.
+
+For the physical trace $B=e+b_0h+uf$ the finite gauge law is
+$b_0\mapsto b_0+2\lambda$.  Hence the exact DS normalization is
+$A^{\rm DS}=A^{E(-b_{0,L}/2,-b_{0,R}/2)}$.  The original proper
+invariant
+\[
+ q=u+\frac14b_0^2-\frac12Rb_0
+\]
+and both endpoint sources $2b\int q\,dr$ are unchanged.  In these
+coordinates the endpoint FP derivative is exactly $2I$.  A based
+proper transformation has no effect on $b_{0,L}$ or $b_{0,R}$.
+
+\subsection{The normal exact sequence and an explicit parametrix}
+
+Fix a smooth regular normal connection $A_\sigma$ in this domain and
+let $K$ solve
+\[
+ \partial_\sigma K=-A_\sigma K,\qquad K(0)=1,
+ \qquad U=K(L).
+\]
+Here $U\in C^\infty(Y,SL_2)$ is retained.  Before the spatial
+flatness constraint this is a full group-valued function on $Y$;
+it is not a finite-dimensional residual space.
+Let $\mathcal N$ be the vector space of smooth regular normal
+variations $a_\sigma$ with $(a_\sigma)_e=O(d)$ at both ends.
+Put
+\begin{equation}
+ J_A(a)=\int_0^L K(s)^{-1}a(s)K(s)\,ds,
+ \qquad \nabla_\sigma=\partial_\sigma+[A_\sigma,-].
+ \label{eq:m5phys:normal-holonomy-map}
+\end{equation}
+Differentiating the transport ODE gives $\delta U=-U J_A(a)$.
+
+\begin{theorem}[Normal contraction with the actual proper jets]
+\label{thm:m5phys:proper-normal-contraction}
+There is a split exact sequence of smooth parameter-dependent spaces
+\begin{equation}
+ 0\longrightarrow\mathfrak g_0
+   \xrightarrow{\ \nabla_\sigma\ }\mathcal N
+   \xrightarrow{\ J_A\ }C^\infty(Y,\mathfrak{sl}_2)
+   \longrightarrow0.
+ \label{eq:m5phys:normal-exact-sequence}
+\end{equation}
+Choose a smooth scalar $\chi$ equal to zero in the left collar and
+one in the right collar.  With $\zeta=\chi'$ define
+\begin{align}
+ i_A(X)(\sigma)&=K(\sigma)\zeta(\sigma)XK(\sigma)^{-1},\\
+ H_A(a)(\sigma)&=K(\sigma)
+ \left(\int_0^\sigma K(s)^{-1}a(s)K(s)\,ds
+                   -\chi(\sigma)J_A(a)\right)K(\sigma)^{-1}.
+ \label{eq:m5phys:normal-parametrix}
+\end{align}
+Then
+\[
+ J_Ai_A=1,\quad J_A\nabla_\sigma=0,\quad
+ H_A\nabla_\sigma=1,\quad
+ \nabla_\sigma H_A=1-i_AJ_A.
+\]
+The operator $H_A$ preserves all the ghost jets in
+\eqref{eq:m5phys:based-proper-ghost-domain}, including the stronger
+positive-root $O(d^2)$ condition.  Its Schwartz kernel is local in
+$Y$ and has no tangential inverse:
+\begin{equation}
+ H_A(\sigma,Y;s,Y')=
+ \operatorname{Ad}_{K(\sigma,Y)}
+ [\theta(\sigma-s)-\chi(\sigma)]
+ \operatorname{Ad}_{K(s,Y)^{-1}}\,\delta_Y(Y-Y').
+ \label{eq:m5phys:normal-ghost-kernel}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The identity
+$\nabla_\sigma(\operatorname{Ad}_K X)
+=\operatorname{Ad}_K\partial_\sigma X$
+proves all four operator formulas.  Since $\zeta$ is supported in
+the interior, $i_A(X)$ is an admitted normal variation.  It follows
+that $J_A$ is surjective.  An element in $\ker\nabla_\sigma$ has
+the form $\operatorname{Ad}_K X$; its zero left trace forces $X=0$.
+
+For the endpoint estimates, $H_A(a)$ has zero values at both ends
+and solves $\nabla_\sigma H_A(a)=a$ in each collar.  Write its
+root components as $\epsilon_e,\epsilon_h,\epsilon_f$.
+The regular coefficients are bounded, so the ODE first gives
+$\epsilon_h,\epsilon_f=O(d)$ and $\epsilon_e=O(d)$.
+The positive-root equation is
+\[
+ \partial_\sigma\epsilon_e
+   +(A_\sigma)_h\epsilon_e-(A_\sigma)_e\epsilon_h
+       =(a_\sigma)_e.
+\]
+Its last two inhomogeneous contributions have orders $O(d^2)$
+and $O(d)$ respectively, and $\epsilon_e$ has zero endpoint
+value.  The first-order scalar variation-of-constants formula
+therefore improves $\epsilon_e$ to $O(d^2)$.  The argument in the
+right principal frame is identical, with the harmless reversal
+of the normal coordinate.  Conversely $\nabla_\sigma$ maps the
+stated ghost jets into $\mathcal N$.  Thus the operator identities
+hold in the actual spaces, not merely in unrestricted interval
+cochains.
+
+Parameter-dependent ODE estimates give continuity in the smooth
+topologies.  For example, for a fixed smooth $A_\sigma$, $H_A$ is
+bounded from normal $H^k$ variations with zero upper-root endpoint
+traces to $H^{k+1}$ ghosts with zero endpoint values and upper-root
+derivative traces, for every integer $k\geq1$.  The corresponding
+estimates hold uniformly over the compact $Y$, together with every
+fixed number of tangential derivatives.  They use no tangential
+elliptic regularity.  Finally, writing the integrals as a kernel
+gives \eqref{eq:m5phys:normal-ghost-kernel}.
+\end{proof}
+
+The cokernel in \eqref{eq:m5phys:normal-exact-sequence} has rank three
+only in the interval direction.  It is infinite-dimensional as a
+space of fields on $Y$.  In particular imposing $A_\sigma=0$ with
+two fixed proper endpoint frames would discard $U$ and is not this
+gauge fixing.  The familiar two-Dirichlet first-order difficulty is
+resolved by the explicit zero-holonomy range and the retained
+holonomy summand, not by declaring $\partial_\sigma$ invertible on
+all normal fluctuations.
+
+\subsection{An exact nonlinear radial slice}
+
+Let $K_0$ be the background transport, with $U_0=K_0(L)$, and
+choose it constant in the endpoint collars, as is possible for the
+actual saddle.  For $U$ uniformly close to $U_0$, the relative
+matrix logarithm $V=\log(U_0^{-1}U)$ exists smoothly.  Define
+\[
+ K_{\rm ref}(\sigma;U)=K_0(\sigma)\exp(\chi(\sigma)V),
+ \qquad A_{\sigma,\rm ref}(U)
+    =-(\partial_\sigma K_{\rm ref})K_{\rm ref}^{-1}.
+\]
+This reference has transport $U$ and zero normal connection in both
+collars.  There is no logarithm of the background spectral bridge
+itself in this construction.
+
+\begin{proposition}[A proper radial gauge retaining the bridge]
+\label{prop:m5phys:nonlinear-proper-slice}
+For every normal connection sufficiently close to the background,
+\[
+ k(A_\sigma)=K_AK_{\rm ref}(U)^{-1}\in\mathcal G_0
+\]
+is the unique based proper transformation which sends it to
+$A_{\sigma,\rm ref}(U)$.  On a neighborhood of this slice set
+$\Gamma(A_\sigma)=\log k(A_\sigma)$.  If $h\in\mathcal G_0$ then
+\[
+ K_{A^h}=h^{-1}K_A,\qquad U(A^h)=U(A),\qquad
+ k(A^h)=h^{-1}k(A).
+\]
+Consequently the exact FP derivative on the slice is
+\begin{equation}
+ \left.\delta_\epsilon\Gamma\right|_{\Gamma=0}=-\epsilon.
+ \label{eq:m5phys:radial-fp-identity}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Near either end, $K_{\rm ref}$ is constant and $k$ has endpoint
+value one.  It satisfies $\partial_\sigma k=-A_\sigma k$ there.
+The regular normal ODE therefore gives diagonal and lower entries
+$1+O(d)$ and $O(d)$, while the upper entry is $O(d^2)$, exactly as
+in the proper collar radial lemma.  Thus $k$ is admitted at both
+ends.  The usual gauge transformation of transport gives
+$K_{A^k}=k^{-1}K_A=K_{\rm ref}$ and proves existence.  The same
+formula proves uniqueness and the finite transformation law.
+At $k=1$, the derivative of $\log(\exp(-t\epsilon))$ is
+$-\epsilon$, proving \eqref{eq:m5phys:radial-fp-identity}.
+The logarithm preserves the endpoint orders because the weighted
+matrix ideal is closed under products.
+\end{proof}
+
+Apply this construction to $A^{\rm DS}$.  The combined gauge
+function is
+$\Phi(A)=(b_{0,L},b_{0,R},\Gamma(A^{\rm DS}_\sigma))$.
+At $b_0=\Gamma=0$, split a proper infinitesimal gauge using
+\eqref{eq:m5phys:proper-group-sequence} into endpoint traces $\rho$
+and a based parameter $\epsilon$.  Its FP derivative is
+\begin{equation}
+ D_{\rm gauge}\Phi=
+ \begin{pmatrix}2I&0\\0&-I\end{pmatrix}.
+ \label{eq:m5phys:combined-fp-block}
+\end{equation}
+For the lower-left entry, a pure endpoint transformation
+$E(\eta)$ is canceled exactly by the new DS normalization
+$E(-b_0/2-\eta)$; hence $A^{\rm DS}$ does not change.
+For the upper-right entry, a based transformation fixes the traces.
+This checks both mixed blocks, not just the diagonal entries.
+
+\subsection{What this proves about the first stationary source loop}
+
+The original relative source is
+\[
+ T_{\rm rel}=2b\int(q_L-q_R)\,dr.
+\]
+It is independent of the gauge coordinates $b_{0,L},b_{0,R},\Gamma$
+already off shell.  The gauge function just constructed is independent
+of $A_{\bar z}$ and of the external source coupled to $T_{\rm rel}$.
+Hence the classical source does not alter the multiplier equation
+$F_{\sigma r}=0$.  On that constraint the two circle monodromies
+are conjugate by the retained $U$.  On the common simple Floquet
+branch this gives, exactly,
+\[
+ T_{\rm rel}=2b\int(a_L^2-a_R^2)\,dr.
+\]
+It therefore has no linear part on the constrained field space,
+including variations of the common Floquet exponent and the bridge.
+
+\begin{proposition}[Limited proper-ghost decoupling]
+\label{prop:m5phys:proper-ghost-leading-decoupling}
+Consider the ordinary FP Gaussian for the proper gauge action in the
+above slice, with nonminimal antighosts paired with its actual gauge
+functions, and with the original antifield-free source.  At any finite
+linear regulator which respects this Gaussian splitting, the proper
+gauge ghost pair has a source-independent quadratic block.  Its
+normalized Gaussian factor cancels from connected source
+correlators.  In particular it supplies no additional contribution
+to the stationary $\hbar^2$ coefficient of
+$\langle T_{\rm rel}T_{\rm rel}\rangle_c$.
+
+The statement concerns the endpoint proper ghosts and the based
+radial ghosts only.  It neither sets every determinant of the
+reduction to one nor assigns a sign to every field in a total BV
+cotangent space.  A continuum renormalized source-compatible BV
+pushforward remains a further construction.
+\end{proposition}
+
+\begin{proof}
+Introduce endpoint antighosts $\bar\rho$ and based antighosts
+$\bar c$ together with their Nakanishi partners.  Formally the Landau
+gauge fermion is
+\[
+ \Psi=\langle\bar\rho,b_0\rangle+
+                       \langle\bar c,\Gamma\rangle.
+\]
+The multipliers impose $b_0=\Gamma=0$.  Equation
+\eqref{eq:m5phys:combined-fp-block} makes the ghost quadratic form
+$2\langle\bar\rho,\rho\rangle-\langle\bar c,\epsilon\rangle$,
+up to the common choice of the BRST gauge-fixing sign.  The precise
+constant sign has no effect on its source independence.  In a
+normal-connection presentation the based block is represented by
+$\nabla_\sigma$ on its zero-holonomy range, with the actual inverse
+\eqref{eq:m5phys:normal-ghost-kernel}.  It is local in $Y$ and does
+not carry the boundary $D^{-1}$ Cauchy kernel.
+
+The source has no ghost term and no dependence on either gauge
+coordinate.  At a fixed finite Gaussian regulator the integral
+therefore factors, and the same ghost constant occurs in numerator
+and denominator.  More generally a smooth nonzero measure factor
+or ordinary ghost interactions cannot change this leading
+coefficient: after rescaling fluctuations by $\sqrt\hbar$, each
+stationary source begins at order $\hbar$, whereas deviations of
+the normalized weight from its leading Gaussian begin at positive
+order.  Odd Gaussian moments remove the possible half-integer
+term.  A quantum source correction beginning with $\hbar$ has a
+constant term which drops out of the connected correlator; its
+nonconstant terms contribute at higher order.  This is a statement
+at each fixed regulator and with an ordinary perturbative expansion,
+not a justification for exchanging a divergent cutoff limit with
+the loop expansion.
+\end{proof}
+
+With the already derived physical bosonic Gaussian, this restricted
+proper-ghost computation leaves the coefficient
+\[
+ \frac{\hbar^2}{2\pi^2}G_E(z-w)^2
+                   \sum_{n>0}n^2w_n^2
+\]
+unchanged.  It does not prove that this is the coefficient of an
+as-yet unconstructed complete quantum boundary theory.  In
+particular the finite-regulator factorization does not construct a
+nonlinear regulator preserving all circle products, a residual
+half-density, or the quantum boundary source map.
+
+\subsection{The remaining constraint Jacobian is a separate operator}
+
+At fixed $A_\sigma$ define the transported circle connection
+\[
+ \widehat B(\sigma)=K^{-1}B(\sigma)K+K^{-1}RK.
+\]
+The exact identity
+\begin{equation}
+ \partial_\sigma\widehat B=K^{-1}F_{\sigma r}K
+ \label{eq:m5phys:transported-constraint}
+\end{equation}
+shows that $(B_L,F_{\sigma r})$ reconstruct $B$ by integration.
+When $F_{\sigma r}=0$ it gives
+\begin{equation}
+ B_R=U B_LU^{-1}-(RU)U^{-1}.
+ \label{eq:m5phys:flat-relative-matching}
+\end{equation}
+The DS endpoint constraints must still be imposed on this identity.
+The Jacobian of that restriction, together with the density on $U$
+and the transverse harmonic residuals, is not the proper FP block
+\eqref{eq:m5phys:combined-fp-block}.  A calculation which sets all of
+these factors to one because the proper FP block is constant would
+be invalid.  The formulas above isolate the remaining map on which
+a source-compatible pushforward has to be constructed.
+
+There is a useful comparison, without a transfer of results, with
+the cylinder computation of Cattaneo--Mnev--Wernli
+\cite[Sections~5.3.1--5.3.4]{M5CMW2023}.  Their based interval ghost
+propagator contains the corresponding relative integration kernel;
+their nonabelian calculation also has residual-field ghost wheels
+whose interpretation depends on a half-density coordinate change.
+The present exact proper FP slice does not dispose of that general
+measure issue.  It says precisely which proper gauge pair has no
+direct stationary-source wheel in the stated Nahm domain.

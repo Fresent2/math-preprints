@@ -1,0 +1,214 @@
+\section{A scalar-pole obstruction and its precise scope}
+\label{sec:m4-Witt-central-obstruction}
+
+The extra operator in the preceding finite calculation has an algebraic
+explanation.  The central double pole of a current conformal algebra requires
+an invariant symmetric bilinear form.  Such a form exists on finite
+symplectic matrices but vanishes on the Witt algebra.  We give a direct
+proof, and then state carefully when the conclusion survives field-valued
+quantum corrections.  Lie conformal cohomology is a standard framework
+\cite{BakalovKacVoronov1999}; its finite-dimensional semisimple current
+cohomology theorem is not invoked for the infinite-dimensional Witt algebra.
+
+\subsection{Central extensions of a current conformal algebra}
+
+Let $\mathfrak a$ be a perfect complex Lie algebra.  On its current conformal
+algebra suppose
+\begin{equation}
+ [x_{\lambda}y]=[x,y]+c_{\lambda}(x,y)\mathbf1,
+ \qquad \partial\mathbf1=0,
+ \label{eq:m4-current-central-extension}
+\end{equation}
+where $c_\lambda(x,y)$ is polynomial for each pair.  Conformal Jacobi is
+\begin{equation}
+ c_{\lambda+\mu}([x,y],z)
+   =c_\lambda(x,[y,z])-c_\mu(y,[x,z]).
+ \label{eq:m4-central-cocycle-equation}
+\end{equation}
+
+\begin{lemma}
+\label{lem:m4-perfect-current-central}
+Every such scalar extension has the form
+\begin{equation}
+ c_\lambda(x,y)=\omega(x,y)+\lambda B(x,y),
+ \label{eq:m4-cocycle-split}
+\end{equation}
+where $\omega$ is an ordinary alternating Lie-algebra two-cocycle and
+$B$ is a symmetric invariant bilinear form.  No assumption of a uniform
+polynomial degree over all pairs is needed.
+\end{lemma}
+
+\begin{proof}
+For each $j\geq2$, the coefficient of $\lambda^{j-1}\mu$ in
+\eqref{eq:m4-central-cocycle-equation} is
+$j c_j([x,y],z)=0$.  Perfection gives $c_j=0$.  The linear coefficients
+then give invariance of $B$, and skew symmetry makes $B$ symmetric.
+The constant coefficient is the usual Chevalley--Eilenberg cocycle equation
+for the alternating form $\omega$.
+\end{proof}
+
+Let $\mathfrak w$ have basis $L_n$, $n\in\mathbb Z$, with
+$[L_n,L_m]=(n-m)L_{n+m}$.  Invariance under $L_0$ implies
+$B(L_n,L_m)=0$ unless $n+m=0$.  Write $B_n=B(L_n,L_{-n})$.
+Invariance on $(L_n,L_{-n},L_0)$ gives $B_n=-2B_0$ for $n\ne0$.
+Invariance on $(L_1,L_1,L_{-2})$ gives $3B_1=0$.  Therefore $B=0$.
+The same statement holds for the Virasoro central extension: it is perfect,
+so every central element is orthogonal to all commutators under an invariant
+form, and the form descends to Witt.
+
+\begin{corollary}[No holomorphic higher scalar pole in strict Witt closure]
+\label{cor:m4-Witt-no-double-pole}
+A current conformal algebra whose noncentral bracket is exactly Witt (or
+Virasoro with its central generator frozen to a scalar) admits no scalar
+central pole of order two or higher in the independent holomorphic
+coordinate.  Circle-translation-invariant scalar simple poles are the usual
+circle cocycles
+\begin{equation}
+ \omega(L_n,L_m)=(a n^3+b n)\delta_{n+m,0}.
+ \label{eq:m4-circle-Vir-cocycle}
+\end{equation}
+The linear term changes under a shift of $L_0$ by a scalar.
+\end{corollary}
+
+For completeness, the last assertion follows directly.  Circle covariance
+sets $\omega(L_n,L_m)=f(n)\delta_{n+m,0}$, with $f$ odd.  The Jacobi identity
+on $(n,1,-n-1)$ gives
+\begin{equation}
+ (n-1)f(n+1)-(n+2)f(n)+(2n+1)f(1)=0.
+\end{equation}
+The values $f(1),f(2)$ determine the positive sequence by this recurrence,
+and $a n^3+b n$ has those values and satisfies it.  Oddness determines the
+negative sequence.
+
+The familiar Virasoro \emph{conformal} algebra has a cubic central polynomial
+in its own conformal variable.  There is no contradiction: here $L_n$ are
+already the circle Lie modes and the conformal variable belongs to the
+other, holomorphic direction.  Interchanging these two roles changes the
+algebraic problem.
+
+\paragraph{An abstract PBW quantization does exist.}
+The current Lie conformal algebra of Witt, or of Virasoro with its circle
+center fixed, has its ordinary universal enveloping vertex algebra
+\cite[Theorem 2.5]{DeSoleKac2005}.
+For example, the prescription
+\begin{equation}
+ [\mathsf L_n{}_{\lambda}\mathsf L_m]
+   =\hbar(n-m)\mathsf L_{n+m}
+      +\hbar(a n^3+b n)\delta_{n+m,0}\mathbf1
+ \label{eq:m4-abstract-current-Vir-quantization}
+\end{equation}
+is consistent and has the standard PBW construction.  Its right side is
+independent of $\lambda$.  The results below therefore do not assert
+nonexistence of an abstract vertex quantization of the classical linear
+rank-one algebra.  They concern compatibility with the specified Weyl
+pairing, the fixed classical Miura source, and a completion admitting its
+circle-diagonal products.  Those are additional requirements which
+\eqref{eq:m4-abstract-current-Vir-quantization} does not by itself address.
+
+\subsection{A first quantum obstruction at a Poisson fixed point}
+
+There is a useful extension beyond strictly linear closure.  Let
+$\mathcal P$ be the differential polynomial Poisson vertex algebra generated
+by $t_x$, $x\in\mathfrak a$, with
+$\{t_x{}_{\lambda}t_y\}=t_{[x,y]}$.
+Its augmentation $\epsilon(t_x)=\epsilon(\partial t_x)=\cdots=0$ is a
+Poisson map.  Suppose a PBW-flat formal vertex quantization has lifts
+$T_x$ and, in a chosen PBW identification,
+\begin{equation}
+ [T_x{}_{\lambda}T_y]
+   =\hbar T_{[x,y]}+\hbar^2 A_\lambda(x,y)+O(\hbar^3).
+ \label{eq:m4-general-PBW-deformation}
+\end{equation}
+The coefficient $A_\lambda$ may be an arbitrary differential polynomial in
+the classical generators, not only a scalar or a linear field.
+
+\begin{proposition}[The scalar second quantum coefficient]
+\label{prop:m4-Poisson-augmentation}
+The polynomial $a_\lambda(x,y)=\epsilon(A_\lambda(x,y))$ is a scalar
+central cocycle of the current conformal algebra $\operatorname{Cur}\mathfrak a$.
+For $\mathfrak a=\mathfrak w$, it has no positive power of $\lambda$.
+Thus field-valued order-$\hbar^2$ corrections alone cannot accommodate a
+nonzero scalar double pole at this Poisson augmentation.
+\end{proposition}
+
+\begin{proof}
+Extract the $\hbar^3$ coefficient of conformal Jacobi in
+\eqref{eq:m4-general-PBW-deformation}.  Terms containing a bracket of a
+classical generator with $A$ reduce to its classical Hamiltonian derivation.
+Their augmentation vanishes because $\epsilon$ is Poisson.  The remaining
+terms are exactly \eqref{eq:m4-central-cocycle-equation} for $a$.
+Skew symmetry and translation descend in the same way.
+Lemma~\ref{lem:m4-perfect-current-central} and the vanishing of the Witt
+invariant form prove the assertion.
+\end{proof}
+
+This applies to the quadratic Noether stress sector at its zero-current
+Poisson point.  It does \emph{not} automatically apply to an improved Miura
+oper with a nonzero classical Virasoro cocycle: its naive zero-field
+augmentation is no longer Poisson.  Nor does it exclude adding primitive
+currents, ghosts, residual fields, a different classical source, or a
+quantum target outside the stated PBW differential-polynomial algebra.
+These distinctions are exactly where a genuine quantum DS construction must
+supply additional data.
+
+The regulator calculation gives the concrete comparison.
+A scalar double pole compatible with the $\mathfrak{sl}_2$ subalgebra
+$\{L_{-1},L_0,L_1\}$ would already require
+$B_1+2B_0=0$.  The actual finite Weyl values instead give
+$B_N(1)+2B_N(0)=-N^2(N+1)$.  The operator $E_N$ supplies the missing pairing.
+No extension of scalar central terms with fixed Witt noncentral bracket can
+replace that operator.
+
+\subsection{The stationary quadratic coefficient cannot be changed by a source lift}
+
+There is a separate algebraic test which does not require the improved
+Miura sector to have a Poisson augmentation.  The augmentation in the next
+statement is the PBW projection to the scalar component of the ambient
+Weyl algebra, not a Poisson map on all primitive currents.
+
+\begin{proposition}[Fixed stationary quadratic sources]
+\label{prop:m4-stationary-quadratic-scalar}
+In the finite Weyl algebra of Section~\ref{sec:m4-quadratic-closure}, let
+$q_A,q_B$ be quadratic fields with no linear term.  For arbitrary formal
+lifts with nonnegative quantum powers,
+\begin{equation}
+ \widehat q_A=q_A+\hbar X_1+\hbar^2X_2+\cdots,
+ \qquad
+ \widehat q_B=q_B+\hbar Y_1+\hbar^2Y_2+\cdots,
+\end{equation}
+where each coefficient is a finite differential polynomial in the
+primitives, the scalar part of the order-$\hbar^2$ bracket is fixed:
+\begin{equation}
+ \epsilon_{\rm PBW}
+ [\widehat q_A{}_{\lambda}\widehat q_B]_{\hbar^2}
+   =-\tfrac12\lambda\operatorname{Tr}(AB)\mathbf1.
+ \label{eq:m4-immutable-scalar-trace}
+\end{equation}
+The coefficients of the lifts may depend on the regulator $N$.
+\end{proposition}
+
+\begin{proof}
+The order-$\hbar^2$ terms besides the double contraction of $q_A,q_B$
+are their classical single-contraction brackets with $X_1,Y_1$.
+A quadratic Hamiltonian acts linearly on each primitive and its
+holomorphic derivatives.  Its classical Hamiltonian derivation therefore
+preserves PBW particle degree and kills constants.  All these cross terms
+have zero scalar projection.  Formula~\eqref{eq:m4-sp-current} supplies
+the surviving double contraction.  No uniform bound on the regulator
+dependence of $X_1,Y_1$ is needed for this coefficientwise identity.
+\end{proof}
+
+In particular $U_0^{(N)}=T_0^{(N)}$ is stationary even when
+$\alpha\ne0$, and its scalar double-pole coefficient remains
+$B_N(0)=-N(N+1)(2N+1)/6$ under every such source lift.
+Suppose a proposed continuum completion has continuous scalar projection
+and a continuous coefficientwise $\lambda$-product, and that these lifted
+sources converge with the specified classical source.  Their scalar
+order-$\hbar^2$ double-pole coefficient would then converge as an ordinary
+complex number.  The displayed sequence does not.  Thus these assumptions
+cannot all hold.  A regulator-dependent rescaling of the classical source,
+a change of the vacuum pairing, or a pairwise subtraction in the product
+is additional data, not an individual quantum source lift of the stated
+kind.  This argument applies directly to the specified Weyl realization;
+it is not a proof that a nonabelian gauge theory lacks other physical
+fields or cancellations.

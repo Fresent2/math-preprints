@@ -1,0 +1,383 @@
+% Mission IV root contribution. Section body; all claims are classical.
+% The scalar small-divisor theorem is credited to Slimene, not claimed as new.
+
+\section{Global polarization, smooth completion, and the boundary trace complex}
+\label{sec:m4-global-polarization}
+
+The real shear used on a spectral coordinate disc has a global cost.
+Let $E$ be an elliptic curve, let $\nu$ be a nonzero holomorphic
+one-form specifying the boundary polarization, and let
+$Y=S^1_\tau\times E$, with $\tau$ of period $2\pi$.
+The action form $\omega$ and the polarization form $\nu$ are logically
+distinct data.  In the APT coordinates both are $dw$; varying the
+coefficient of $\omega$ while holding the boundary equations fixed does
+not change $\nu$.
+On coordinate patches choose primitives $dw_i=\nu$ and set
+$r_i=\tau+\operatorname{Im}w_i$.  If $w_i-w_j=c_{ij}$, then
+\begin{equation}
+ r_i-r_j=\operatorname{Im}c_{ij},\qquad
+ \overline D_\nu=\overline\partial-\frac{i}{2}\overline\nu\,R,
+ \qquad R=\partial_\tau .
+ \label{eq:m4-global-shear}
+\end{equation}
+Thus a local circle mode is a section of a flat degree-zero line bundle,
+rather than a globally defined scalar holomorphic function.  Its
+transition factors are $\exp(in\operatorname{Im}c_{ij})$, with dual
+factors at the opposite polarization.  This statement concerns the
+polarized tangential complex, not a declaration that the circle is a
+topological direction.
+
+\subsection{An explicit elliptic family}
+
+Use $E_0=\mathbb C/(2\pi\mathbb Z+2\pi i\mathbb Z)$ with
+$z=x+iy$, and let $\nu=a\,dz$ for $a\ne0$.  This family can be obtained
+without changing the local APT polarization by taking the spectral
+curve $E_a=\mathbb C/(2\pi a\mathbb Z+2\pi ia\mathbb Z)$, using the
+coordinate $w=az$ and $\omega=\nu=dw$, and pulling back to $E_0$.
+After division by $d\bar z$ the left operator is
+\begin{equation}
+ D_a=\partial_{\bar z}-\frac{i}{2}\bar a\,\partial_\tau.
+ \label{eq:m4-Da}
+\end{equation}
+All three coordinates $\tau,x,y$ have period $2\pi$.  On the Fourier
+character $e_{n,k,l}=\exp(i(n\tau+kx+ly))$,
+\begin{equation}
+ D_a e_{n,k,l}=\lambda_{n,k,l} e_{n,k,l},\qquad
+ \lambda_{n,k,l}
+ =\frac12\bigl(n\operatorname{Re}a-l
+              +i(k-n\operatorname{Im}a)\bigr).
+ \label{eq:m4-Da-symbol}
+\end{equation}
+Put $\alpha=(\operatorname{Im}a,\operatorname{Re}a)$ and
+\begin{equation}
+ \mathcal R_a=\{n\in\mathbb Z:n\alpha\in\mathbb Z^2\}.
+ \label{eq:m4-resonances}
+\end{equation}
+For $n=0$ the sole resonant character is the constant.  For $n\ne0$,
+resonance is exactly triviality of the corresponding holomorphic
+degree-zero line bundle.  We call the polarization \emph{nonresonant}
+when $\mathcal R_a=\{0\}$.  This does not imply any Diophantine lower bound.
+
+Let $\mathcal F=C^\infty(Y;\mathbb C)$ with its usual nuclear Frechet
+topology.  Fourier coefficients of $\mathcal F$ form the Schwartz
+sequence space on $\mathbb Z^3$.  In the nonresonant case write
+$\Pi$ for projection onto constants.  The Diophantine condition used
+below is
+\begin{equation}
+ \operatorname{dist}(n\alpha,\mathbb Z^2)
+       \ge C\langle n\rangle^{-\eta}
+ \quad(n\ne0)
+ \label{eq:m4-diophantine}
+\end{equation}
+for some $C>0$ and finite $\eta\ge0$.
+
+\begin{theorem}[Global scalar completion; established small-divisor theory]
+\label{thm:m4-scalar-completion}
+For a nonresonant polarization the following are equivalent.
+\begin{enumerate}
+ \item The lower bound \eqref{eq:m4-diophantine} holds.
+ \item The Fourier inverse $G_a$, defined by
+ $G_a e_{n,k,l}=\lambda_{n,k,l}^{-1}e_{n,k,l}$ off the constant
+ character and $G_a1=0$, is a continuous operator
+ $\mathcal F\to\mathcal F$.
+ \item $D_a\mathcal F=\ker\Pi$.
+ \item $D_a\mathcal F$ is closed in $\mathcal F$.
+\end{enumerate}
+When these conditions hold,
+\begin{equation}
+ D_aG_a=G_aD_a=1-\Pi,\qquad
+ H^0(\mathcal F\xrightarrow{D_a}\mathcal F)=\mathbb C,\qquad
+ H^1(\mathcal F\xrightarrow{D_a}\mathcal F)=\mathbb C.
+ \label{eq:m4-scalar-good}
+\end{equation}
+When they fail, $D_a\mathcal F$ is a proper dense subspace of
+$\ker\Pi$.  The algebraic cokernel is infinite dimensional and
+non-Hausdorff, while its Hausdorff reduction is $\mathbb C$.
+\end{theorem}
+
+This is the constant-foliation Dolbeault small-divisor phenomenon
+proved by Slimene \cite[Theorem~3.3]{M4Slimene2008}; general periodic
+pseudodifferential formulations appear in
+\cite{M4KirilovKowacs2025}.  We give the Fourier proof because the
+completion and the allowed homotopies are consequential in the Nahm
+problem.  The new application below is the identification with a
+specified proper boundary DS trace complex, not the scalar arithmetic
+theorem.
+
+\begin{proof}
+For $|k|+|l|$ larger than a constant times $1+|n|$, the magnitude of
+$\lambda_{n,k,l}$ is bounded below by a positive multiple of
+$|k|+|l|$.  Otherwise \eqref{eq:m4-diophantine} gives a polynomial
+lower bound in $1+|n|+|k|+|l|$.  Hence $G_a$ has at most polynomial
+growth as a Fourier multiplier and is continuous on Schwartz
+sequences.  This proves $1\Rightarrow2\Rightarrow3\Rightarrow4$.
+Finite Fourier polynomials of zero mean lie in the range and are
+dense in $\ker\Pi$, so a closed range must be $\ker\Pi$.
+If $D_a:\ker\Pi\to\ker\Pi$ is onto, it is a continuous bijection of
+Frechet spaces, since nonresonance makes it injective there.
+The open mapping theorem makes its inverse continuous.  Testing
+continuity on individual Fourier characters yields a polynomial
+bound on $|\lambda_{n,k,l}|^{-1}$, and testing nearest lattice points
+to $n\alpha$ yields \eqref{eq:m4-diophantine}.
+
+For completeness, failure of every polynomial bound gives a sequence
+of distinct modes $\xi_j=(n_j,k_j,l_j)$, with $n_j\ne0$ and
+$\langle\xi_j\rangle\to\infty$, such that
+$0<|\lambda_{\xi_j}|<\langle\xi_j\rangle^{-j^2}$.
+After thinning the sequence, take
+$f_{\xi_j}=\langle\xi_j\rangle^{-j}$ and all other coefficients zero.
+The source $f$ is smooth, whereas any formal solution has coefficients
+$f_{\xi_j}/\lambda_{\xi_j}$ growing faster than every polynomial.
+There is not even a distributional solution.  Splitting the sequence
+into infinitely many infinite subsequences gives linearly independent
+cokernel classes, since a nonzero finite linear combination retains
+the superpolynomial obstruction on one of the disjoint supports.
+Every finite partial sum is in the range and the sums converge
+smoothly.  The image is therefore nonclosed, with the stated
+Hausdorff reduction.
+\end{proof}
+
+\subsection{The exact classical rank-one trace reduction}
+
+The exact nonlinear DS coordinates and the proper gauge are those of Section~\ref{sec:m4-classical-ds-normal-form}.  We now give the full linear contraction, including its equation degree.
+
+At a constant oper $e+q_0f$, the linear trace bicomplex is particularly
+transparent.  Put
+\begin{equation}
+ d\rho=(2\rho,R\rho),\qquad
+ P(b_h,b_f)=b_f-\frac12Rb_h,\qquad
+ Iq=(0,q),\qquad K(b_h,b_f)=\frac12b_h.
+ \label{eq:m4-trace-retract}
+\end{equation}
+Its total complex $\mathcal C$ is
+\begin{align}
+ \mathcal C^0&=\mathcal F\,\mathfrak n_-,
+ &\mathcal C^1&=\mathcal F\,\mathfrak b_-\oplus
+                     \mathcal F\,\mathfrak n_-,
+ &\mathcal C^2&=\mathcal F\,\mathfrak b_-,
+ \nonumber\\
+ \mathsf D_0\rho&=(d\rho,D_a\rho),
+ &\mathsf D_1(b,c)&=D_ab-dc.
+ \label{eq:m4-total-trace}
+\end{align}
+The reduced complex $\mathcal Q$ has $\mathcal Q^1=\mathcal F$,
+$\mathcal Q^2=\mathcal F$ and differential $D_a$.
+Extend $P,I$ by
+\begin{align}
+ P_1(b,c)&=Pb,&P_2(B)&=PB,\nonumber\\
+ I_1q&=(Iq,0),&I_2q&=Iq,
+ \label{eq:m4-total-PI}
+\end{align}
+and define $h_1(b,c)=Kb$, $h_2(B)=(0,-KB)$.
+All maps are finite differential operators, continuous on smooth
+coefficients, and
+\begin{equation}
+ PI=1,\qquad \mathsf Dh+h\mathsf D=1-IP,\qquad
+ [P,R]=[I,R]=[h,R]=0.
+ \label{eq:m4-total-retract}
+\end{equation}
+The formula is independent of $q_0$, since $[q_0f,\rho f]=0$.
+
+\begin{theorem}[Global trace homotopy and its precise scope]
+\label{thm:m4-trace-homotopy}
+For the smooth rank-one trace complex \eqref{eq:m4-total-trace},
+circle translation admits a continuous global degree-minus-one
+null-homotopy if and only if the polarization is nonresonant and
+Diophantine.  In that case one may take
+\begin{equation}
+ \mathcal H_R=Rh+IRG_aP,\qquad
+ [\mathsf D,\mathcal H_R]=R.
+ \label{eq:m4-global-R-homotopy}
+\end{equation}
+Here $G_a$ is a homotopy on $\mathcal Q$, from degree two to
+degree one.  The formula is global and nonlocal in the spectral
+variables.  It is not a local homotopy of boundary observable
+sheaves, nor a homotopy on the full properly framed two-ended
+field complex.
+\end{theorem}
+
+\begin{proof}
+The retract gives
+$[\mathsf D,Rh]=R-IRP$, whereas the scalar Green identity gives
+$[\mathsf D,IRG_aP]=IR(1-\Pi)P$.
+In the nonresonant case $R\Pi=0$, proving the formula when $G_a$
+is continuous.
+If $n\ne0$ is resonant, the corresponding character gives a
+nonzero class in $\ker D_a=H^1(\mathcal C)$ on which $R$ acts by
+$in$.  A commutator with the differential cannot have this action
+on cohomology.
+In the nonresonant non-Diophantine case, the source constructed in
+the previous proof gives a nonzero class in the zero-$\tau$-average
+part of $H^2(\mathcal C)$.  On that subspace $R^{-1}$ is a
+continuous Fourier multiplier commuting with $D_a$, so $R$
+induces an invertible action on this nonzero quotient.  It therefore
+cannot be null-homotopic, even if continuity of the proposed
+homotopy is dropped.
+\end{proof}
+
+There is no contradiction with the local physical translation
+obstruction in Mission~III.  On a coordinate disc the solutions
+$e^{inr}q_n(z)$ survive in the boundary trace cohomology.  On the
+compact curve the global bundle and arithmetic can remove them,
+and the contracting operator uses the entire spectral curve.
+Moreover, interval holonomy contributes physical framing data
+which the endpoint trace complex does not contain; the circle-Weyl
+bridge family below detects translation even when
+\eqref{eq:m4-global-R-homotopy} exists.
+
+\subsection{Finite Fourier sums versus smooth global fields}
+
+Let $\mathcal F_{\mathrm{fin}}$ denote functions with finitely many
+$\tau$-Fourier modes and smooth $x,y$ coefficients.  Give this space its locally convex direct-sum topology in the circle label. There is a
+natural inclusion of scalar complexes
+\begin{equation}
+ \Phi:(\mathcal F_{\mathrm{fin}}\xrightarrow{D_a}
+                    \mathcal F_{\mathrm{fin}})
+       \longrightarrow
+       (\mathcal F\xrightarrow{D_a}\mathcal F).
+ \label{eq:m4-finite-smooth-map}
+\end{equation}
+At every fixed nonzero circle mode, nonresonance makes the
+degree-zero line-bundle Dolbeault complex acyclic.  The inverse
+at that fixed mode is continuous; uniformity in the circle mode
+is the missing issue.
+
+\begin{corollary}[A classical completion comparison]
+\label{cor:m4-completion-cone}
+For nonresonant $a$, the inclusion \eqref{eq:m4-finite-smooth-map}
+is a quasi-isomorphism if and only if
+\eqref{eq:m4-diophantine} holds.  With the convention
+$\operatorname{Cone}(\Phi)^j=\mathcal F^j\oplus
+\mathcal F_{\mathrm{fin}}^{j+1}$, its only nonzero cohomology in
+the non-Diophantine case is
+\begin{equation}
+ H^1\operatorname{Cone}(\Phi)
+   =\ker\Pi/D_a\mathcal F.
+ \label{eq:m4-completion-cone}
+\end{equation}
+This quotient is infinite dimensional and non-Hausdorff.
+The same statement for the total DS trace complexes is shifted
+up by one cohomological degree.
+\end{corollary}
+
+\begin{proof}
+The finite-circle-mode complex has one-dimensional kernel and
+cokernel, both represented by constants.  Its inclusion induces
+the identity on these constant classes.  The long exact cone
+sequence leaves exactly the displayed quotient.  The scalar
+theorem decides when it vanishes.  The finite differential
+retract \eqref{eq:m4-total-retract} is valid for both coefficient
+spaces and commutes with the inclusion.
+\end{proof}
+
+This is an actual comparison map with an explicit nonzero mapping
+cone.  It compares classical completion with elimination of the
+nonzero modes.  It is not the missing quantum comparison between
+factorization pushforward and DS reduction.  In fact the DS
+retract itself commutes with the coefficient inclusion here;
+the failure comes from replacing all fixed-mode inverses by a
+single inverse on the smooth completion.
+
+\begin{corollary}[No continuous cohomology section in the small-divisor case]
+\label{cor:m4-no-continuous-cohomology-section}
+Suppose that $a$ is nonresonant and fails
+\eqref{eq:m4-diophantine}.  Put $\mathcal F_0=\ker\Pi$ and
+give $K_a=\mathcal F_0/D_a\mathcal F_0$ its quotient topology.
+This nonzero space has the indiscrete topology.  Every continuous
+linear map from $K_a$ to a Hausdorff locally convex space is zero.
+Consequently the scalar complex
+\[
+ C_a=(\mathcal F_0\xrightarrow{D_a}\mathcal F_0)
+\]
+has no continuous quasi-isomorphism from its quotient-topologized
+cohomology back to $C_a$, and no continuous strong deformation
+retract onto that cohomology.
+\end{corollary}
+
+\begin{proof}
+The scalar theorem makes $D_a$ injective on $\mathcal F_0$ and
+its range proper and dense there.  The quotient is therefore
+nonzero and the closure of its zero vector is the whole space;
+as a topological vector space its topology is indiscrete.
+A continuous map to a Hausdorff space must send the closure of
+zero into the closure of its image.  For a linear map that image
+is zero, proving the first assertion.  The cohomology of $C_a$
+is $K_a$ in degree one and zero in degree zero.  The degree-one
+component of a continuous map from that cohomology to $C_a$
+would have target $\mathcal F_0$, and must therefore vanish.
+It cannot induce the identity, or any isomorphism, on the
+nonzero cohomology.  A strong deformation retract would in
+particular supply such a map.
+\end{proof}
+
+This conclusion concerns a continuous splitting, not every notion
+of formality.  If non-Hausdorff coefficient spaces are admitted,
+the canonical projection $C_a\to H(C_a)$ is still a continuous
+quasi-isomorphism for algebraic cohomology.  Its reverse has no
+continuous linear representative.  The corollary thus explains
+why the continuous contraction used later at the two explicitly
+split resonant seeds cannot simply be transferred to this
+small-divisor complex.  It does not rule out a reverse-arrow
+comparison or a construction in another explicitly defined
+category.
+If a category admits only Hausdorff objects, $K_a$ is not an object
+of it; replacing it by the quotient by the closure of the image
+annihilates these equation classes and is a different operation.
+
+\subsection{An explicit smooth source without a distributional inverse}
+
+For an entirely explicit example let
+\begin{equation}
+ a=iL,\qquad L=\sum_{j\ge1}10^{-j!}.
+ \label{eq:m4-Liouville-number}
+\end{equation}
+For $j\ge3$ define
+\begin{equation}
+ n_j=10^{j!},\qquad
+ k_j=n_j\sum_{h=1}^{j}10^{-h!}\in\mathbb Z,\qquad l_j=0.
+ \label{eq:m4-Liouville-modes}
+\end{equation}
+The positive tail obeys
+\begin{equation}
+ n_j^{-j}\le n_jL-k_j\le2n_j^{-j},
+ \qquad
+ \frac12n_j^{-j}\le|\lambda_{n_j,k_j,0}|
+                          \le n_j^{-j}.
+ \label{eq:m4-Liouville-bound}
+\end{equation}
+Thus
+\begin{equation}
+ f=\sum_{j\ge3}n_j^{-j/2}
+                   e^{i(n_j\tau+k_jx)}
+ \label{eq:m4-Liouville-source}
+\end{equation}
+is smooth, but every Fourier solution of $D_au=f$ has
+coefficients of magnitude at least $n_j^{j/2}$.
+No distribution has such Fourier coefficients.  This is not merely
+failure of a preferred Sobolev norm.
+By contrast $a=i\sqrt2$ obeys a lower bound with exponent one,
+as follows from
+$|n\sqrt2-k|\,|n\sqrt2+k|=|2n^2-k^2|\ge1$.
+For $a=1$ there are exact resonances at every circle mode,
+with characters $e^{in(\tau+y)}$; the source algebra is then
+infinite dimensional already in degree zero.
+
+\subsection{A conditional implication for an inverse kinetic operator}
+
+Consider, separately, a scalar quadratic boundary model whose
+kinetic operator on the zero-circle-average sector is
+$K=R D_a$, up to a nonzero constant.  This is the principal
+symbol occurring in the polarized Cartan Gaussian; it is not
+the full nonabelian two-ended Hessian.
+The inverse multiplier is $(in\lambda_{n,k,l})^{-1}$.
+It is the Fourier series of a distributional convolution kernel
+precisely when it has polynomial growth.  Under nonresonance this
+holds if and only if the Diophantine condition holds.  Indeed
+multiplication or division by $n$ changes polynomial growth by
+only one degree.  In the explicit Liouville example,
+$f/(in_j\lambda_{n_j,k_j,0})$ still grows superpolynomially.
+Consequently even distributional inversion of this scalar
+kinetic operator requires global domain data beyond separate
+fixed-mode inverses.  No statement about the existence or
+nonexistence of the full interacting four-dimensional propagator
+is inferred from this scalar criterion.

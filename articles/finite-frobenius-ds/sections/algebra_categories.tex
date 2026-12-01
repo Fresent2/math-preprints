@@ -1,0 +1,142 @@
+\section{Which algebraic comparison is actually available?}
+\label{sec:m4-algebra-categories}
+
+The constructions in this report occupy different categories.  A
+circle-labelled ordinary vertex algebra, a raviolo vertex algebra, a
+cochain model of local observables, and the factorization pushforward
+along a circle cannot be identified by matching the names of their
+generators.  Three elementary distinctions give precise tests for a
+proposed comparison.
+
+\subsection{Raviolo degree and the two translation questions}
+
+In Garner--Williams' convention, a raviolo field has expansion
+\begin{equation}
+ Y(a,z)=\sum_{m<0}z^{-m-1}a_{(m)}
+             +\sum_{m\geq0}\Omega_z^m a_{(m)},
+ \qquad |\Omega_z^m|=1.
+ \label{eq:m4-raviolo-degree}
+\end{equation}
+Consequently $a_{(m)}$ has degree $|a|$ for $m<0$ and $|a|-1$
+for $m\geq0$.  Their translation axiom is
+$[T_z,Y(a,z)]=\partial_zY(a,z)$, with $|T_z|=0$.
+Their Theorem~3.5.5 identifies raviolo vertex algebras with
+one-shifted Poisson vertex algebras; the normal product is graded
+commutative and associative, while the singular products carry the
+degree shift.  These are the conventions of
+\cite[arXiv v1, Definitions~2.1.1 and~2.3.1,
+Theorem~3.5.5]{GW_Raviolo}.
+
+\begin{proposition}[A degree test]
+\label{prop:m4-raviolo-degree-test}
+If a raviolo vertex algebra $V$ is concentrated in cohomological
+degree zero, every singular product vanishes.  More generally,
+the singular product of two degree-zero states lies in $V^{-1}$.
+\end{proposition}
+\begin{proof}
+For $m\geq0$, \eqref{eq:m4-raviolo-degree} gives
+$|a_{(m)}b|=|a|+|b|-1$.  Thus $a,b\in V^0$ imply
+$a_{(m)}b\in V^{-1}$, which is zero under the concentration
+hypothesis.  The remaining regular product and $T_z$ form a
+commutative differential algebra.
+\end{proof}
+
+Hence a quantum DS vertex algebra with nonzero degree-preserving
+singular products cannot simply be declared a raviolo vertex algebra
+on the same degree-zero states with the same products.  This is a
+test of a proposed identification, not an obstruction to a larger
+derived structure.  Negative-degree states can receive the shifted
+products.  Conversely, their existence in a residual BV complex
+does not construct a raviolo state-field map, locality, or physical
+descent operations.  If only the \emph{cohomology} is concentrated
+in degree zero, the test kills the induced binary singular products
+on that cohomology; it does not erase cochain homotopies.
+
+The operator $T_z$ must also be distinguished from physical real
+translation $R=\partial_\tau$.  A topological interpretation on an
+observable cochain complex requires an appropriate degree-minus-one
+operator $G_\tau$ with $[Q,G_\tau]=R$, and compatible local descent
+data.  Such an operator is not part of the abstract raviolo axioms
+above: those axioms do not even specify $Q$ or $R$.  A nontrivial
+action of $R$ on physical cohomology therefore obstructs that
+particular topological interpretation, not every abstract raviolo
+structure on the underlying vector space.  The global nonlocal
+trace homotopy and the full framed boundary theory in this report
+must likewise be distinguished.
+
+\subsection{What the cochain and graded-current references establish}
+
+Alfonsi--Kim--Young construct a cochain-level raviolo vacuum module
+and prove that its state-field map governs a collision limit of
+their coinvariants: two vacuum-module insertions can be replaced,
+after expansion, by the corresponding state-field expression.
+This is Theorem~17 of arXiv v1.  Their Remark~15 explicitly
+distinguishes their concrete dg coinvariants from the version
+formed with derived tensor products and leaves extension of that
+theorem to the latter unproved
+\cite[arXiv v1, Section~2.5, Remark~15, Theorem~17]{AKY_Raviolo}.
+Thus ``working with cochains'' is not by itself a theorem that
+arbitrary derived reduction, completion, and factorization
+pushforward commute.
+
+Chen--Liniado derive a graded current algebra for their specific
+three-dimensional theory built from Lie $2$-algebra data and use
+radial quantization and a vacuum-module construction to obtain a
+raviolo current algebra.  The relevant statements are their graded
+central-extension theorem and the reconstruction in Section~6.2
+\cite[arXiv v4, Theorem~5.1.3 and Section~6.2]{ChenLiniado}.
+This supplies a concrete comparison model.  It does not identify
+an ordinary Fourier loop-current algebra with those graded modes,
+or provide the boundary source map for the opposite-Nahm problem.
+The formal raviolo mode label and the physical circle Fourier
+label play different roles in the present construction.
+
+\subsection{Circle pushforward is not deletion of charged primitives}
+
+Let $\pi:S^1\times C\to C$.  For a factorization algebra of
+observables, its direct image is defined by
+\begin{equation}
+ (\pi_*\mathrm{Obs})(U)=\mathrm{Obs}(S^1\times U).
+ \label{eq:m4-factorization-pushforward}
+\end{equation}
+Its structure maps use the observables on the full inverse images
+of disjoint opens.  Formula~\eqref{eq:m4-factorization-pushforward}
+does not integrate out nonzero Fourier fields, project to circle
+invariants, or assert that the result already satisfies ordinary
+vertex-algebra reconstruction hypotheses.  An effective BV
+integration giving a simpler model requires its own comparison
+map, homotopy, and quantum measure.
+
+There is an exact algebraic reason not to substitute a naive
+zero-mode projection for that comparison.  In the finite Weyl
+model let $\rho_t(j_n)=e^{int}j_n$ and let $P_0$ be averaging over
+this circle action.  For any admitted $n\ne0$,
+\begin{equation}
+ P_0j_n=P_0j_{-n}=0,\qquad
+ P_0(:j_nj_{-n}:)=:j_nj_{-n}:\ne0
+                  =:P_0j_n\,P_0j_{-n}:.
+ \label{eq:m4-zero-mode-not-multiplicative}
+\end{equation}
+Thus the invariant subspace is a vertex subalgebra, but its
+averaging projection is not a vertex-algebra homomorphism.
+Neutral composites made from charged primitives survive there.
+
+Nor can one kill all charged primitives by a nonzero unital
+quotient at fixed $\hbar\kappa\ne0$.  Any vertex ideal containing
+$j_n$ also contains
+\begin{equation}
+ (j_n)_{(0)}j_{-n}=\hbar\kappa n\mathbf1,
+ \label{eq:m4-charged-mode-ideal}
+\end{equation}
+and hence the vacuum.  Over $\mathbb C[[\hbar]]$ the same argument
+puts $\hbar\mathbf1$ in the ideal; a quotient killing these
+primitives cannot have a nonzero $\hbar$-torsion-free vacuum.
+This formal qualification matters: reduction modulo $\hbar$ is
+not excluded by the argument.  The obstruction is present before
+any infinite sum or ultraviolet renormalization.
+
+An actual three-dimensional--two-dimensional correspondence must
+therefore specify which observable complex is mapped, its grading
+and completion, and how neutral composites and contractions pass
+through the map.  The calculations above provide necessary tests;
+they do not supply that physical comparison.

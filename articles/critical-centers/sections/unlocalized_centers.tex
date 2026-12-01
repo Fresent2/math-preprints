@@ -1,0 +1,330 @@
+% Mission V: exact unlocalized centers. Section body, no document preamble.
+% All statements concern the finite A_4 reductions, not a continuous circle limit.
+\section{Removing the critical central localizations}
+\label{sec:m5-unlocalized-centers}
+
+Throughout this section $k=k_r\in\mathbb C^\times$ is fixed and
+$\hbar$ is formal.  Every vertex algebra is separated, complete and
+torsion free over $\mathbb C[[\hbar]]$, with the coefficientwise
+locality convention of the finite principal reduction.  We use the
+finite coefficient algebra
+\[
+ A_4=\mathbb C[x,y]/(x^2,y^2),\qquad
+ \tau(1)=\tau(x)=\tau(y)=0,\quad\tau(xy)=1,\qquad D=x\partial_x-y\partial_y.
+\]
+The small Cartan level is zero.  Thus the primitive coefficient is
+$-\hbar h^\vee e_{A_4}$, rather than zero.  The PBW theorems,
+exact generator brackets and central-localization isomorphisms
+used below are established inputs from Mission IV.  We remove
+those localizations; we do not repeat their BRST constructions.
+
+For a vertex algebra $V$, write
+\[
+ Z(V)=\{v\in V\mid [a{}_\lambda v]=0\text{ for every }a\in V\}.
+\]
+This is a commutative differential algebra under the normal
+product and translation $T$.  Expressions involving a central
+coefficient and a composite field always put that coefficient
+outside the indicated normal product.
+
+\subsection{A denominator-removal lemma}
+
+\begin{lemma}[Polynomial retractions and central denominators]
+\label{lem:m5-denominator-retraction}
+Let $R$ be an integral domain, let $S\subset B$ be commutative
+$R$-algebras, and suppose that $B$ is $R$-torsion free.  Assume
+there is an $R$-algebra retraction $r:B\to S$ of the inclusion.
+For every nonzero $f\in R$,
+\[
+                  B\cap S[f^{-1}]=S
+             \qquad\text{inside }B[f^{-1}].
+\]
+The same statement holds for polynomial rings in countably many
+jet variables: each individual polynomial uses finitely many
+variables, and no jet-order completion is being taken.
+\end{lemma}
+
+\begin{proof}
+Write an element of the intersection as $b=s/f^N$, with
+$b\in B$ and $s\in S$.  Then $f^Nb=s$ in $B$.  Applying $r$
+gives $f^Nr(b)=s$, and torsion freeness gives $b=r(b)\in S$.
+This argument does not require $f$ to be irreducible, reduced,
+or a non-zero-divisor on a special fiber.  It is equally valid
+at every finite set of variables and hence in their union.
+\end{proof}
+
+\begin{lemma}[Lifting an entire Poisson center]
+\label{lem:m5-center-lifting}
+Let $V\simeq B[[\hbar]]$ be a topologically free vertex algebra
+whose brackets are divisible by $\hbar$.  The first bracket
+defines a Poisson vertex algebra structure on $B=V/\hbar V$.
+Suppose its entire Poisson center is the differential polynomial
+algebra $\mathbb C[T^jc_i\mid i\in I,j\geq0]$, and suppose
+each $c_i$ has an exact central lift $C_i\in V$.  Then
+\[
+          Z(V)=\mathbb C[T^jC_i\mid i\in I,j\geq0][[\hbar]].
+\]
+In particular the center is $\hbar$-saturated in $V$ and its
+reduction modulo $\hbar$ is the entire Poisson center.
+\end{lemma}
+
+\begin{proof}
+If $z\in Z(V)$, its image $z_0$ is Poisson central.  Choose a
+finite differential polynomial $F_0$ with
+$z_0=F_0(c_i,Tc_i,\ldots)$.  Subtract the exactly central
+$F_0(C_i,TC_i,\ldots)$ and divide the difference by $\hbar$.
+The result remains central because $V$ is $\hbar$-torsion free.
+Iteration expresses $z$ as a convergent $\hbar$-adic sum of
+finite central differential polynomials.  Conversely every such
+sum is central by continuity.  A nonzero formal relation would
+have a first nonzero $\hbar$ coefficient and contradict the
+algebraic independence of the $T^jc_i$.  This proves the stated
+identification, not just topological generation.  The same
+torsion-free argument proves saturation.
+\end{proof}
+
+These lemmas avoid interchanging an algebraic localization with
+an $\hbar$-adic completion.  All denominator removal takes place
+in the ordinary classical polynomial ring; formal lifting is
+performed only afterwards, coefficient by coefficient.  Denominator
+powers in different formal coefficients need not have a uniform
+bound.
+
+\subsection{The entire rank-one center}
+
+Let $V_2=\mathcal W_{A_4,D,0}(\mathfrak{sl}_2)$ and use the
+Mission IV generators
+\[
+ H=U(1),\qquad X=U(x),\qquad Y=U(y),\qquad
+ K=U(xy)-\frac{k^2}{4}\mathbf1.
+\]
+They have a free PBW differential-polynomial basis and brackets
+\begin{align}
+ [H{}_\lambda H]&=-\hbar^2k^2\lambda,&
+ [H{}_\lambda X]&=-\hbar kX,\\
+ [H{}_\lambda Y]&=\hbar kY,&
+ [X{}_\lambda Y]&=2\hbar kK,
+ \label{eq:m5-rankone-table}
+\end{align}
+with $K$ central and all other brackets fixed by skew-symmetry
+or equal to zero.  The exact central field
+\[
+                     C=:XY:-2:KH:
+\]
+and the localized coordinate
+$Z=H-k:P Y:$, $P=:(2kK)^{-1}X:$, obey
+\[
+        C=2\hbar kTK-2:KZ:.
+ \label{eq:m5-rankone-associator}
+\]
+The term involving $TK$ is essential for the quantum comparison.
+
+\begin{theorem}[Unlocalized rank-one critical center]
+\label{thm:m5-rankone-full-center}
+The entire center, with no inverse of $K$ or $\hbar$, is
+\[
+ \boxed{\displaystyle
+ Z(V_2)=\mathbb C[T^jK,T^jC\mid j\geq0][[\hbar]].}
+\]
+The displayed differential generators are algebraically independent.
+Its classical reduction is the entire Poisson vertex center.
+\end{theorem}
+
+\begin{proof}
+Write lower-case letters for classical images.  The classical PBW
+algebra is
+\[
+ B_2=\mathbb C[\kappa_j,h_j,x_j,y_j\mid j\geq0],\qquad
+ \kappa_j=T^j\kappa,\quad c=xy-2\kappa h.
+\]
+Here $\kappa$ is the classical image of the central field $K$;
+the fixed nonzero scalar parameter remains $k=k_r$.
+Localizing $\kappa$ gives the classical canonical pair
+$p=x/(2k_r\kappa)$, $y$ and the central coordinate
+$z=h-xy/(2\kappa)$.  A Poisson-central polynomial in these
+coordinates has zero partial derivative with respect to every
+$T^jp,T^jy$: the bracket with $p$ or $y$ has independent
+coefficients of $\lambda^j$.  Thus the entire localized Poisson
+center is
+\[
+       \mathbb C[\kappa^{-1},\kappa_j,c_j\mid j\geq0].
+\]
+The use of $c=-2\kappa z$ in place of $z$ is an invertible
+differential change after localizing $\kappa$.
+
+Let $S_2=\mathbb C[\kappa_j,c_j]$ inside $B_2$.  The differential
+polynomial substitution
+\[
+     h=0,\qquad x=1,\qquad y=c,
+       \qquad \kappa\longmapsto\kappa
+\]
+means $h_j=0$ for all $j$, $x_0=1$, $x_j=0$ for $j>0$, and
+$y_j=c_j$.  It fixes all $\kappa_j$ and takes
+$T^j(xy-2\kappa h)$ to the independent variable $c_j$.
+Consequently it is a retraction onto $S_2$ and proves both
+algebraic independence and the hypothesis of
+Lemma~\ref{lem:m5-denominator-retraction}, with
+$R=\mathbb C[\kappa_j]$ and $f=\kappa_0$.
+Every global Poisson-central element lies in the localized
+center and hence in its intersection with $B_2$, which is
+exactly $S_2$.  The converse inclusion is central directly.
+The exact central lifts $K,C$ and
+Lemma~\ref{lem:m5-center-lifting} now prove the result.
+\end{proof}
+
+\paragraph{Established affine Lie type.}
+The underlying finite Lie algebra is the oscillator, or
+Nappi--Witten, algebra.  Its Killing form is nonzero only on
+$H,H$, where it equals $2k^2$.  The affine term in
+\eqref{eq:m5-rankone-table} is therefore the Rees critical form
+$-\hbar^2\operatorname{Kill}/2$.  This identification was already
+made in Mission IV.  The theorem above closes the specific
+unlocalized-center gap in that finite DS realization; it does
+not introduce a new Lie type or claim priority over general
+critical-current invariant theory.
+
+\subsection{The entire rank-three center}
+
+Let $V_3=\mathcal W_{A_4,D,0}(\mathfrak{sl}_3)$ and abbreviate
+\begin{align*}
+ u&=U_2(xy),\quad v=U_3(xy),\quad L=U_2(1),\quad W=U_3(1),\\
+ \boldsymbol x&=(U_2(x),U_3(x))^t,
+ \qquad\boldsymbol y=(U_2(y),U_3(y))^t.
+\end{align*}
+The two fields $u,v$ are central.  Put
+\begin{equation}
+ d=u-k^2,\qquad t=\frac{4u-k^2}{3},\qquad
+ M=\begin{pmatrix}2d&3v\\3v&dt/2\end{pmatrix},\qquad
+ A=\begin{pmatrix}0&2\\t/2&0\end{pmatrix},\qquad
+ \Delta=td^2-9v^2.
+ \label{eq:m5-rankthree-matrices}
+\end{equation}
+Products of central entries have their ordinary commutative
+meaning.  In particular the symbol $t$ is a central field, not
+a coordinate on a circle or a square root.
+
+The relevant complete critical generator table is
+\begin{align}
+ [x_i{}_\lambda y_j]&=\hbar kM_{ij},&
+ [\boldsymbol x{}_\lambda\boldsymbol x]&=
+ [\boldsymbol y{}_\lambda\boldsymbol y]=0,\\
+ [L{}_\lambda\boldsymbol x]&=-\hbar k\boldsymbol x,&
+ [L{}_\lambda\boldsymbol y]&=\hbar k\boldsymbol y,\\
+ [W{}_\lambda\boldsymbol x]&=-\hbar k A\boldsymbol x,&
+ [W{}_\lambda\boldsymbol y]&=\hbar k A\boldsymbol y,\\
+ [L{}_\lambda L]&=-2\hbar^2k^2\lambda,&
+ [L{}_\lambda W]&=0,\\
+ [W{}_\lambda W]&=-\hbar^2k^2(2t\lambda+Tt).
+ \label{eq:m5-rankthree-table}
+\end{align}
+All omitted brackets vanish or follow from skew-symmetry.
+
+Define $B_{ij}=:x_i y_j:$ and the polynomial fields
+\begin{align}
+ E&=\tfrac12:tB_{11}:+2B_{22}-:tdL:-3:vW:,\\
+ F&=B_{12}+B_{21}-3:vL:-:dW:.
+ \label{eq:m5-rankthree-global-central-fields}
+\end{align}
+No inverse central coefficient occurs in these definitions.
+
+\begin{theorem}[Unlocalized rank-three critical center]
+\label{thm:m5-rankthree-full-center}
+The fields $E,F$ are exactly central.  The entire center is
+\[
+ \boxed{\displaystyle
+ Z(V_3)=\mathbb C[T^ju,T^jv,T^jE,T^jF\mid j\geq0][[\hbar]].}
+\]
+These differential generators are algebraically independent.
+The same list of classical symbols generates the entire Poisson
+vertex center.  The statement includes the divisor $\Delta=0$,
+the rank-zero point $(u,v)=(k^2,0)$, and the locus $t=0$.
+\end{theorem}
+
+\begin{proof}
+On the central localization $\Delta\ne0$, Mission IV gives
+canonical Weyl pairs $P_i,y_i$, with
+$[P_i{}_\lambda y_j]=\hbar\delta_{ij}$, and central fields
+\[
+ Z_L=L-kN,\qquad Z_W=W-kJ_A,\qquad
+ N=\sum_i:P_i y_i:,\quad
+ J_A=\sum_{i,j}:A_{ij}(:P_i y_j:):,
+\]
+where $\boldsymbol x=kM\boldsymbol P$.  Its entire quantum
+center is generated by the jets of $u,v,Z_L,Z_W$ and
+$\Delta^{-1}$.
+
+For any central field $f$, quasi-associativity and the single
+Weyl contraction give the exact identity
+\[
+       :(:fP_i:)y_j:
+       =:f(:P_i y_j:):+\hbar\delta_{ij}Tf.
+\]
+There can be no higher contraction because the displayed
+noncentral factors are primitive Weyl fields.  It follows that
+\begin{equation}
+ B_{ij}=k\sum_\ell:M_{i\ell}(:P_\ell y_j:):
+                            +\hbar k T M_{ij}.
+ \label{eq:m5-global-center-associator}
+\end{equation}
+The elementary matrix products
+\[
+ M\begin{pmatrix}t/2&0\\0&2\end{pmatrix}=td I+3vA,
+ \qquad
+ M\begin{pmatrix}0&1\\1&0\end{pmatrix}=3vI+dA
+\]
+therefore give
+\begin{align}
+ E&=-:tdZ_L:-3:vZ_W:
+                  +\hbar k(2tTu+dTt),\\
+ F&=-3:vZ_L:-:dZ_W:+6\hbar kTv.
+ \label{eq:m5-global-center-local-dictionary}
+\end{align}
+Every term on the right is central.  Central localization is
+injective on the PBW module, so $E,F$ are central before
+localization.  The matrix multiplying $(Z_L,Z_W)^t$ has
+determinant $td^2-9v^2=\Delta$.  Hence this is an invertible
+differential coordinate change on that open set, including all
+jets and the explicitly retained quantum corrections.
+
+Pass now to the classical PBW algebra
+\[
+ B_3=\mathbb C[T^ju,T^jv,T^jL,T^jW,T^jx_i,T^jy_i
+                         \mid j\geq0,\ i=1,2].
+\]
+Its canonical-pair realization shows that the entire Poisson
+center after localizing $\Delta$ is
+$S_3[\Delta^{-1}]$, where
+$S_3=\mathbb C[T^ju,T^jv,T^jE_0,T^jF_0]$ and $E_0,F_0$
+are the classical symbols of \eqref{eq:m5-rankthree-global-central-fields}.
+This uses precisely the same independence-of-Weyl-jets
+argument as in the rank-one case.
+
+There is a particularly simple polynomial retraction onto
+$S_3$.  Fix all $u,v$ jets and substitute
+\begin{equation}
+    L=W=x_1=0,\qquad x_2=1,\qquad
+                   y_1=F_0,\qquad y_2=E_0/2,
+ \label{eq:m5-rankthree-section}
+\end{equation}
+with all derivatives determined by these assignments.  The
+two defining expressions become exactly $E_0,F_0$.
+Thus their jets are algebraically independent, and the
+substitution is an $R$-algebra retraction for
+$R=\mathbb C[T^ju,T^jv\mid j\geq0]$.
+Lemma~\ref{lem:m5-denominator-retraction} removes every power
+of $\Delta$, giving the entire unlocalized Poisson center
+$S_3$.  The exact central lifts $u,v,E,F$ and
+Lemma~\ref{lem:m5-center-lifting} finish the proof.
+\end{proof}
+
+\begin{remark}[What is and is not singular]
+The two completed centers are freely generated commutative
+differential algebras: classically they are the coordinate rings
+of the arc spaces of affine $2$-space and affine $4$-space,
+respectively.  The shifted-root divisor $\Delta=0$ does not
+make this central base singular.  It records degeneration of
+the charged pairing and of the corresponding central fibers.
+An identification with a moduli space of opers requires a
+separate geometric map and is not supplied merely by these
+polynomial presentations.
+\end{remark}

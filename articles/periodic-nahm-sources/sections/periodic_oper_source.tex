@@ -1,0 +1,1089 @@
+\section{A fixed physical source on the global periodic oper leaf}
+\label{sec:m5phys:leaf}
+
+We keep the action normalization
+\[
+ S=b\int_{I\times S^1\times E}dz\wedge
+ \operatorname{Tr}\left(A\,d'A+\frac23A^3\right),\qquad
+ \text{formal Gaussian weight }e^{iS/\hbar}.
+\]
+Thus $\hbar$ is canonical perturbative bookkeeping; if $b$ already
+contains the inverse physical coupling, it is not a second independent
+physical loop coupling.  The trace conventions are
+$\operatorname{Tr}(ef)=1$, $\operatorname{Tr}(h^2)=1/2$,
+$[h,e]=e$, $[h,f]=-f$, and $[e,f]=2h$.
+The elliptic curve is
+$E=\mathbb C/(2\pi\mathbb Z+2\pi i\mathbb Z)$, with
+$d\mu_E=dx\,dy=(i/2)dz\wedge d\bar z$ and area
+$A_E=4\pi^2$.  We use the actual globally periodic background of
+Mission IV, with $a=1$, $\beta=1/2$, constant endpoint oper
+$B_\beta=e+\beta^2f$, and spectral bridge
+\[
+ G_{\mathrm{sp}}=P_\beta
+      \operatorname{diag}(e^{-ix},e^{ix})P_\beta^{-1}.
+\]
+Here
+$P_\beta=\left(\begin{smallmatrix}1&-1/(2\beta)\\
+\beta&1/2\end{smallmatrix}\right)$ has determinant one and
+$P_\beta^{-1}B_\beta P_\beta=\beta\operatorname{diag}(1,-1)$.
+Its regular interval interpolation can be chosen independent of
+$\tau$: the determinant-one matrix path
+$\left(\begin{smallmatrix}\cos\theta\,e^{-ix}&\sin\theta\\
+-\sin\theta&\cos\theta\,e^{ix}\end{smallmatrix}\right)$
+contracts the diagonal character to a constant matrix, which
+can then be joined to the identity.  Smooth cutoffs make the
+interpolation constant in the endpoint collars.
+
+For clarity, the exact singular collars before interpolation are
+\[
+ \begin{array}{lll}
+ A_{\sigma,L}=h/\sigma,&
+ A_{\tau,L}=e/\sigma+\beta^2\sigma f,&
+ A_{\bar z,L}=iA_{\tau,L}/2,\\
+ A_{\sigma,R}=h/t,&
+ A_{\tau,R}=-f/t-\beta^2t e,&
+ A_{\bar z,R}=-iA_{\tau,R}/2,
+ \end{array}
+ \qquad t=L-\sigma.
+\]
+The left regularizing frame is $S=\sigma^h$; on the right use
+the opposite grading $t^{-h}$ and the fixed principal Weyl
+matrix $W=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$.
+Our domain requires smooth regular-frame fields, the fixed
+normal leading residue, and tangential traces
+$B\in e+\mathfrak b_-$, $c_\pm\in\mathfrak n_-$ in these
+principal frames.  Thus the left regular normal upper-root
+coefficient is $O(\sigma)$.  Proper gauges approach the identity
+in the original singular frame.  Their regular trace is
+$N_-$, with the stronger normal jet orders specified in
+Section~\ref{sec:m5phys:proper-trace-brst}.  This is the
+specified smooth normal domain, not a classification of all
+weighted Nahm domains.
+
+The real shears $r_\pm=\tau\pm y$ are genuine torus coordinate changes.
+On the corresponding polarized boundary,
+$D_\pm=\partial_{\bar z}\mp i\partial_\tau/2$ becomes
+$\partial_{\bar z}$ at fixed $r_\pm$.
+All $E$-harmonic functions of $r_\pm$ are retained physical residual
+fields.  At this seed the full proper classical tangent/equation
+cohomology is
+\[
+ H^0=H^1=\mathbb C\oplus C^\infty_0(S^1)_L
+                      \oplus C^\infty_0(S^1)_R .
+\]
+The finite factor is the bridge/equation pair; it is not the entire
+residual sector.
+
+For the actual rank-one trace
+$B=e+b_0h+u f$ and $c=v f$, the proper invariant is
+\[
+ q=u+\frac14b_0^2-\frac12Rb_0,\qquad R=\partial_r .
+\]
+In particular
+\begin{equation}
+ \mathcal T(z)=2b\int_0^{2\pi}q(r,z)\,dr
+             =b\int_0^{2\pi}\operatorname{Tr}(B(r,z)^2)\,dr
+ \label{eq:m5phys:actual-source}
+\end{equation}
+is an actual ghost-free, off-shell proper-gauge-invariant source.
+The second equality uses periodicity, not flatness.  Indeed, for
+$g=\exp(\lambda f)$, $q$ is invariant before equations of motion.
+Thus no ghost completion is needed for its classical gauge BRST
+closedness.  A quantum cocycle lift and its relative Ward identities
+are additional questions.
+
+\subsection{An exact analytic Miura chart and its unavoidable inverse}
+
+Write $\langle f\rangle=(2\pi)^{-1}\int f\,dr$ and
+$f(r)=\sum_{n\in\mathbb Z}f_n e^{inr}$.
+The following is a local complex smooth statement; it does not choose
+the five-dimensional real cycle.
+
+\begin{theorem}[Fixed monodromy in periodic Riccati coordinates]
+\label{thm:m5phys:riccati}
+Suppose $2\beta\notin i\mathbb Z$.  In a neighborhood of
+$q=\beta^2$, there is a unique periodic smooth $p(q)$ near $\beta$
+satisfying
+\[
+                       Rp+p^2=q .
+\]
+It depends analytically on $q$ in compatible Banach charts, and
+smoothly on auxiliary finite-dimensional or smooth parameter families.
+The selected Floquet exponent of the companion oper is
+$\mathcal F(q)=\langle p(q)\rangle$.  The local fiber with monodromy
+conjugate to $\exp(-2\pi B_\beta)$ is exactly
+\begin{equation}
+ q=\beta^2+(R+2\beta)a+a^2,\qquad
+ a\in C^\infty_0(S^1),\quad a\text{ sufficiently small}.
+ \label{eq:m5phys:miura-chart}
+\end{equation}
+The forward map is differential and local.  Its inverse is continuous
+but already has the nonlocal linearization $(R+2\beta)^{-1}$.
+\end{theorem}
+
+\begin{proof}
+On periodic functions the multiplier $in+2\beta$ never vanishes.
+Consequently $L_\beta=R+2\beta$ is an isomorphism
+$C^{k+1}(S^1)\to C^k(S^1)$, with bounded inverse given by the
+periodic first-order ODE.  The analytic inverse-function theorem
+applied to $p\mapsto Rp+p^2$ gives a local inverse in each such
+chart.  Uniqueness makes the inverses compatible, and the equation
+bootstraps a smooth $q$ to a smooth $p$.  One can instead work in
+Sobolev spaces $H^{s+1}\to H^s$, $s>1/2$; multiplication and the
+periodic inverse give the same compatible smooth solution.
+
+The nowhere-zero function
+$\psi(r)=\exp(\int_0^r p(t)\,dt)$ obeys $\psi''=q\psi$.
+The column $(\psi,-\psi')^{\mathsf T}$ solves
+$U'=-B(q)U$, and its multiplier is
+$\exp(2\pi\langle p\rangle)$.
+Near the background this is a simple monodromy eigenvalue; its
+inverse is the other eigenvalue.  Since
+$2\beta\notin i\mathbb Z$, these remain distinct.  Choosing the
+nearby logarithm, equality of the monodromy conjugacy class is
+equivalent to $\langle p\rangle=\beta$.
+Putting $p=\beta+a$ proves the assertion.
+For nilpotent Artin parameters the same construction is the finite
+recursion
+$p_1=L_\beta^{-1}u$ and
+$p_j=-L_\beta^{-1}\sum_{s+t=j}p_sp_t$.
+No convergence of an infinite formal sum is used in that case.
+\end{proof}
+
+This is the usual Riccati/Miura mechanism, with its category and
+monodromy branch made explicit for the present global solution
+space.  Virasoro monodromy orbits and their bosonization are
+established mathematics; see, for example, Ovsienko--Khesin and
+Alekseev--Chekeres--Youmans~\cite{M4OK1990,M5ACY2024}.  We do not claim a new bosonization
+theorem.  The point here is the resulting constraint on the
+\emph{fixed physical source} \eqref{eq:m5phys:actual-source}.
+
+\begin{proposition}[The quadratic response forced by monodromy]
+\label{prop:m5phys:forced-hessian}
+Let
+$q(\epsilon)=\beta^2+\epsilon u+\epsilon^2w+O(\epsilon^3)$
+remain in that monodromy fiber and suppose $\langle u\rangle=0$.
+Then
+\begin{equation}
+ \langle w\rangle
+ =\left\langle(L_\beta^{-1}u)^2\right\rangle
+ =\sum_{n\ne0}\frac{u_nu_{-n}}{n^2+4\beta^2}.
+ \label{eq:m5phys:forced-zero-mode}
+\end{equation}
+There is a unique analytic graph over the fixed zero-mean physical
+coefficient $u$,
+$q=\beta^2+u+c(u)$, where $c(u)$ is constant in $r$.
+Its quadratic term is the right-hand side of
+\eqref{eq:m5phys:forced-zero-mode}.
+At $\beta=1/2$, this graph and arbitrary independent left and right
+points on it have actual two-ended global extensions in the
+Mission IV normal domain, with the bridge torsor retained.
+\end{proposition}
+
+\begin{proof}
+Expand $p=\beta+\epsilon a_1+\epsilon^2a_2+\cdots$.
+The Riccati equation gives
+$L_\beta a_1=u$ and
+$L_\beta a_2=w-a_1^2$.
+Fixed monodromy imposes $\langle a_1\rangle=\langle a_2\rangle=0$.
+Averaging the second equation proves the first equality.
+The Fourier product
+$(2\beta+in)(2\beta-in)=4\beta^2+n^2$ proves the second.
+
+The derivative of $\mathcal F$ on a constant variation is
+$1/(2\beta)\ne0$.  The ordinary analytic implicit-function theorem,
+with the zero-mean function as parameter, therefore solves
+$\mathcal F(\beta^2+u+c)=\beta$ uniquely for $c$.
+For the last assertion, these endpoint opers have the fixed admissible
+semisimple monodromy.  The previously proved global matching theorem
+supplies the periodic bridge and its interval extension.  Its
+centralizer parameter is physical framing and is not divided out.
+\end{proof}
+
+\begin{theorem}[No finite-jet chart tangent to the fixed oper source]
+\label{thm:m5phys:no-local-source-chart}
+There is no formal parametrization of this monodromy fiber
+\[
+ q(u)=\beta^2+u+B(u,u)+O(u^3),\qquad u\in C^\infty_0(S^1),
+\]
+whose bilinear coefficient $B$ is a finite-order bidifferential
+operator with smooth periodic coefficients.
+The same conclusion holds if finitely many derivatives in the
+original $(\tau,x,y)$ variables are allowed and the input is an
+actual polarized field $u(r_\pm)$.
+\end{theorem}
+
+\begin{proof}
+Polarizing \eqref{eq:m5phys:forced-zero-mode} requires
+\[
+ \langle B(f,g)\rangle
+      =\left\langle L_\beta^{-1}f\,L_\beta^{-1}g\right\rangle .
+\]
+The symmetric part is the only relevant part of $B$.
+For a finite-order differential expression
+$B(f,g)=\sum_{j,k}b_{jk}(r)R^jf\,R^kg$,
+take $f=e^{inr}$ and $g=e^{-inr}$, $n\ne0$.
+The left side is a polynomial
+$\sum_{j,k}\langle b_{jk}\rangle(in)^j(-in)^k$ in $n$.
+The right side is $(n^2+4\beta^2)^{-1}$.
+No polynomial agrees with this reciprocal at infinitely many
+integers: multiplying by $n^2+4\beta^2$ would yield a polynomial
+identically equal to $1$, which is impossible.
+On a polarized input every original coordinate derivative is
+either zero or a fixed multiple of $R$, so the same argument applies.
+\end{proof}
+
+This is a theorem about a chart with the identity linearization in
+the specified physical oper coefficients.  It is \emph{not} a
+non-formality theorem for every local $L_\infty$ comparison:
+\eqref{eq:m5phys:miura-chart} is a local forward map with a different
+linearization.  It also does not forbid adding auxiliary fields.
+Any asserted two-sided finite-jet equivalence, or source-preserving
+identity-linearized comparison, must confront the displayed
+reciprocal symbol; a generally nonlocal continuous chart does not.
+
+\subsection{The central-monodromy extension}
+
+The same quadratic constraint has a form not requiring an invertible
+Riccati operator.  For any constant $q_0=\beta^2$, the actual
+Schwarzian orbit family is
+\[
+ q_\varphi=q_0(\varphi')^2-\frac12\{\varphi,r\},\qquad
+ \varphi=r+\epsilon v.
+\]
+Its linearization and mean quadratic coefficient are
+\begin{equation}
+ u=P_\beta v,\quad
+ P_\beta=2\beta^2R-\frac12R^3,\qquad
+ \langle q_\varphi-q_0\rangle_{\epsilon^2}
+ =\beta^2\langle(v')^2\rangle
+       +\frac14\langle(v'')^2\rangle .
+ \label{eq:m5phys:schwarzian-quadratic}
+\end{equation}
+The latter follows by expanding
+$\{\varphi,r\}
+=\epsilon v'''-\epsilon^2(v'v'''+3(v'')^2/2)+O(\epsilon^3)$
+and integrating by parts.  On the complement of $\ker P_\beta$,
+\[
+ \langle q_\varphi-q_0\rangle_{\epsilon^2}
+     =\sum_{n:\,n(n^2+4\beta^2)\ne0}
+                      \frac{u_nu_{-n}}{n^2+4\beta^2}.
+\]
+At $\beta=iN/2$, with $N\in\mathbb Z\setminus\{0\}$, the omitted
+modes are $0,\pm N$.  The value $N=0$ is excluded: the oper
+$B=e$ has nontrivial unipotent monodromy, not central monodromy.
+The monodromy-fiber submersion theorem makes these three exceptional
+coefficients analytic functions of the remaining coefficients.
+The Schwarzian family gives the same graph locally: after projecting
+away the three modes, its derivative is the invertible order-three
+operator $P_{iN/2}$, and the Banach inverse-function theorem in
+$H^{s+3}\to H^s$, $s>1/2$, applies.  Thus the quadratic source
+statement holds on the whole local central-monodromy fiber, not
+only on a chosen single-parameter curve.  The spectral framing
+and the enhanced $SL_2$ bridge are retained.  One must not use
+$(R+2\beta)^{-1}$ at these resonant values.
+
+\section{The projected Gaussian sector at the actual periodic saddle}
+\label{sec:m5phys:gaussian}
+
+This section specifies a partial perturbative pushforward.
+It does not construct the complete interacting BV--BFV theory.
+
+\paragraph{Precisely retained data.}
+The common monodromy conjugacy data are kept as external parameters
+of the constrained circle-flat problem; the following block is
+evaluated on the fixed fiber through $B_\beta$.
+Both endpoint orbit fields are integrated in the nonharmonic
+spectral directions.  Their entire $E$-harmonic circle spaces,
+the relative bridge, and the associated equation residuals are
+retained as external residual variables.  Correlator coefficients
+below are evaluated at zero residual fluctuation.
+This prescription is a specified sector and state, not a claim
+that the five-dimensional cycle selects it.
+Nor does on-shell Artin monodromy rigidity by itself force this
+off-shell partial-pushforward prescription.
+
+\subsection{Constraint reduction and the boundary quadratic form}
+
+Use a fixed regular common frame obtained by radial transport from
+the left, with the prescribed background interpolation.  It is
+periodic and $R$-invariant.  On a nonzero circle Fourier mode,
+\[
+ \nabla_R=R+\operatorname{ad}B_\beta
+\]
+is invertible for $\beta=1/2$: its eigenvalues are
+$in,in+1,in-1$.  Integrating the regular $a_{\bar z}$ multiplier
+in the bulk Gaussian imposes $F_{\sigma r}^{(1)}=0$.
+Because the background is flat, the covariant derivatives commute,
+and on this sector the constraint is exactly solved by
+\[
+ a_r=\nabla_R\eta,\qquad a_\sigma=\nabla_\sigma\eta .
+\]
+Changing the interior interpolation of $\eta$ while keeping its
+endpoint values is a proper gauge transformation.
+One may use smooth endpoint cutoffs constant in small collars.
+For admitted smooth normal fields the upper-root primitive has
+order $O(\sigma^2)$ after its endpoint value is subtracted.
+Consequently the resulting gauge tends to the identity in the
+original singular frame.  This does not replace the Nahm domain
+by an arbitrary Dirichlet boundary condition.
+
+The invariant-trace identity
+\[
+ \begin{split}
+ &\operatorname{Tr}(\nabla_R\eta\,\nabla_{\bar z}\nabla_\sigma\eta
+             -\nabla_\sigma\eta\,\nabla_{\bar z}\nabla_R\eta)\\
+ &\quad=\partial_\sigma
+       \operatorname{Tr}(\nabla_R\eta\,\nabla_{\bar z}\eta)
+       -R\operatorname{Tr}(\nabla_\sigma\eta\,\nabla_{\bar z}\eta)
+ \end{split}
+\]
+transgresses the constrained bulk Hessian to its endpoints.
+The finite character primitive cancels the affine trace variation.
+The right polarization requires an additional explicit check.
+In the common coordinate $r=r_+$ put
+$c_+=A_{\bar z}-iB/2$ and $c_-=A_{\bar z}+iB/2$;
+at the right end $c_+=c_--iB$.
+Writing the quadratic bulk density by covariant integration by
+parts gives the surface term
+$2ib[\operatorname{Tr}(a_r c_{+,1})]_L^R$.
+On the right trace,
+$\operatorname{Tr}(a_r c_{-,1})=0$, so this term is
+$2b\operatorname{Tr}(a_r^2)$.
+The right background has $c_+^{(0)}=-iB_\beta$ in its physical
+principal frame.  Its bulk transgression therefore uses
+$\nabla_{\bar z}^{(0)}=D_+-i\operatorname{ad}B_\beta$.
+With $a_r=\nabla_R\eta$ the full right expression is exactly
+\[
+ -2ib\operatorname{Tr}\bigl(a_r(D_+-i\operatorname{ad}B_\beta)\eta\bigr)
+       +2b\operatorname{Tr}(a_r^2)
+ =-2ib\operatorname{Tr}\bigl(a_r(D_++iR)\eta\bigr).
+\]
+The derivative $D_++iR$ is $D_-$ in the natural coordinate
+$r_-$.  In the DS tangent gauge $a_r=uf$ the surface square
+itself vanishes, but the background commutator is still essential.
+This calculation also accounts for the fixed, $R$-invariant
+spectral change of frame at the right endpoint.
+Thus the two quadratic blocks are
+\begin{equation}
+ S_{2,L}=2ib\int dr_+\,d\mu_E\,
+          \operatorname{Tr}(\nabla_R\eta_L\,D_+\eta_L),
+ \qquad
+ S_{2,R}=-2ib\int dr_-\,d\mu_E\,
+          \operatorname{Tr}(\nabla_R\eta_R\,D_-\eta_R).
+ \label{eq:m5phys:two-end-hessian}
+\end{equation}
+The fixed principal Weyl normalization on the right preserves the
+trace.  The spectral bridge does not create a mixed nonzero-circle
+block: endpoint values admit disjoint proper radial profiles and
+the transgression is a sum of endpoint terms.
+The omitted common monodromy and residual variables have not
+been integrated out by this statement.
+
+At the left the positive-root constraint and proper Cartan gauge
+give
+\[
+ \eta_v=v e+(Rv)h+
+       \left(\beta^2v-\frac12R^2v\right)f,\qquad
+ \nabla_R\eta_v=(P_\beta v)f .
+\]
+The linear DS Faddeev--Popov map is the constant multiplication
+by $2$ on the lower-root ghost.  Remaining proper interior
+Gaussian quotients have source-independent linear Jacobians.
+On the declared orbit sector these factors cannot alter the
+normalized quadratic source pairing.
+Writing $u=P_\beta v$, the left quadratic form and Hessian are
+\begin{equation}
+ S_{2,L}=2ib\int u\,P_\beta^{-1}D_+u,\qquad
+                    K_L=4ib\,P_\beta^{-1}D_+ .
+ \label{eq:m5phys:oper-hessian}
+\end{equation}
+Only the complement of $\ker P_\beta$ is used.
+The right Hessian has the opposite sign in its own coordinate.
+
+\subsection{A periodic projected inverse and all of its residuals}
+
+Let $G_E$ be the odd zero-average distribution satisfying
+\begin{equation}
+ \partial_{\bar z}G_E(z)
+        =\pi\left(\delta_E(z)-\frac1{A_E}\right),\qquad
+          G_E(z)=\frac1z+O(1)\quad(z\to0).
+ \label{eq:m5phys:elliptic-green}
+\end{equation}
+It is defined without a diagonal value by the Fourier coefficients
+\[
+ (G_E)_{k,l}=\frac{\pi}{A_E}\,
+                 \frac{2}{ik-l}\quad((k,l)\ne(0,0)),
+ \qquad (G_E)_{0,0}=0.
+\]
+The inverse is continuous on zero-average smooth functions and
+has the usual distributional kernel.  On the smooth test space
+with nonexceptional $r$ modes and zero $E$ average,
+$K_L$ is invertible as a continuous map of Fr\'echet spaces.
+Its inverse has polynomial growth in the circle frequency.
+Equivalently, in $L^2$ each diagonal operator can be equipped
+with its maximal Fourier domain; it is then closed.
+We do not claim a bounded inverse on $L^2$, a trace-class
+covariance, or compact resolvent.
+
+\begin{proposition}[Actual projected oper covariance]
+\label{prop:m5phys:covariance}
+The inverse of \eqref{eq:m5phys:oper-hessian}, with
+$K_L C=i\hbar$ times the stated nonresidual projector, is
+\begin{equation}
+ C_{LL}(r,z;s,w)
+   =\frac{\hbar}{4\pi b}\,
+          P_\beta\,\delta_{2\pi}(r-s)\,G_E(z-w).
+ \label{eq:m5phys:position-covariance}
+\end{equation}
+For
+$u_n(z)=\int_0^{2\pi}e^{inr}u(r,z)\,dr$,
+\begin{equation}
+ \left\langle u_n(z)u_m(w)\right\rangle_0
+ =-\frac{i\hbar}{4b}\,
+       n(n^2+4\beta^2)\delta_{n+m,0}\,G_E(z-w).
+ \label{eq:m5phys:fourier-covariance}
+\end{equation}
+There is no mixed endpoint covariance in this block, and the
+right covariance has the opposite sign before squaring.
+These are exact formal Gaussian statements, not a calculated
+interacting quantum level shift.
+\end{proposition}
+
+\begin{proof}
+Apply $K_L$ to \eqref{eq:m5phys:position-covariance}.
+The $P_\beta^{-1}P_\beta$ factor is the nonexceptional circle
+projector, and \eqref{eq:m5phys:elliptic-green} supplies the
+nonharmonic spectral projector.  The remaining coefficient is
+$4ib\cdot\hbar/(4\pi b)\cdot\pi=i\hbar$.
+Both $P_\beta\delta$ and $G_E$ are odd under exchanging their
+arguments, making the complete covariance symmetric.
+The Fourier symbol of $P_\beta$ is
+$in(n^2+4\beta^2)/2$.
+The integral convention in $u_n$ evaluates it at $-n$ and
+contributes $2\pi$, proving \eqref{eq:m5phys:fourier-covariance}.
+\end{proof}
+
+A local Cauchy parametrix already fixes the leading
+$1/(z-w)$ singularity.  The full periodic expression additionally
+records the infinite residual projector.  Writing
+$\partial_{\bar z}G_E=\pi\delta_E$ on the compact curve would
+discard physical modes and would give an incorrect Ward identity.
+
+
+\subsection{A classical Miura calculation of a nonabelian tree triple}
+\label{sec:m5phys:nonabelian-tree}
+
+For the nonresonant Riccati branch one can strengthen the rotation
+test to a triple of three nonzero oper modes.
+This uses a classical coordinate calculation, not an asserted
+quantum Miura equivalence.
+
+\begin{lemma}[Classical constrained action in the Miura chart]
+\label{lem:m5phys:classical-free-chart}
+On the fixed-monodromy chart $p=\beta+a$,
+$\langle a\rangle=0$, the constrained left edge action has the
+formal local variation, and hence the formal action up to a
+field-independent constant,
+\begin{equation}
+ \delta S_L=-4ib\int v\,Dq,\qquad
+ S_L=4ib\int a R^{-1}Da .
+ \label{eq:m5phys:classical-free-action}
+\end{equation}
+Here $\delta q=P_qv$, and $R^{-1}$ is the zero-mean inverse.
+The original source is still
+$q=\beta^2+Ra+2\beta a+a^2$.
+No statement about the quantum Jacobian or five-dimensional
+measure is included.
+\end{lemma}
+
+\begin{proof}
+On the constraint $F_{\sigma r}=0$, a tangent to the
+fixed-monodromy field is
+$\delta A_\sigma=\nabla_\sigma\epsilon$,
+$\delta A_r=\nabla_r\epsilon$.
+In the bulk variation, covariant integration by parts and
+the Bianchi identity remove the interior term.
+The endpoint character primitive cancels the nilpotent
+multiplier variation.  In proper oper gauge the remaining
+left term is $-4ib\int\operatorname{Tr}(\epsilon\,DB)$.
+The coefficient of $e$ in the DS-preserving parameter is
+$v$, and $\operatorname{Tr}(ef)=1$, giving the first
+formula.  Its sign and normalization agree independently
+with \eqref{eq:m5phys:oper-hessian}.  This is a variation
+on a formal neighborhood of the stated orbit, so no
+global choice of a Wess--Zumino logarithm is being inferred.
+
+Set $L_p=R+2p$ and $L_p^*=-R+2p$, using the bilinear
+formal transpose.  Direct multiplication gives the exact
+Miura identity
+\[
+ P_q=\frac12L_p R L_p^*,\qquad q=Rp+p^2 .
+\]
+For $\delta q=L_p\delta a=P_qv$, invertibility of $L_p$
+on this branch gives
+$L_p^*v=2R^{-1}\delta a+c$, where $c$ is constant in $r$.
+Since $Dq=L_pDa$ and $\langle Da\rangle=0$,
+\[
+ \int vDq=\int(L_p^*v)Da
+       =2\int(R^{-1}\delta a)Da
+       =-2\int\delta a\,R^{-1}Da .
+\]
+Thus $\delta S_L=8ib\int\delta a\,R^{-1}Da$.
+The operator $R^{-1}D$ is formally symmetric, and its
+quadratic primitive is the stated action.
+\end{proof}
+
+For the full nonlinear formulas in this subsection we choose the
+residual section by setting the $E$-harmonic part of $a$ to its
+specified external value, and evaluate at value zero.  This is a
+\emph{Miura-coordinate residual prescription}.  The harmonic
+projection of $q$ contains the quadratic term $\Pi_E(a^2)$;
+therefore this prescription is not identical beyond first order
+to setting the harmonic part of $q-\beta^2$ to zero.  Both
+prescriptions have the same linear projected Gaussian space,
+but their global nonlinear source formulas should not be
+identified without a source-preserving comparison.
+
+At tree order the projected $a$ covariance is therefore
+\[
+ \langle a_n(z)a_m(w)\rangle_0
+   =-\frac{i\hbar n}{4b}\delta_{n+m,0}G_E(z-w),
+ \qquad a_n=\int e^{inr}a(r)\,dr,\quad a_0=0 .
+\]
+Put $\ell_n=2\beta-in$ and $\gamma=\hbar/(4b)$.
+For $n\ne0$ the actual oper source is
+\[
+ q_n=\ell_n a_n+\frac1{2\pi}
+                       \sum_{p\in\mathbb Z}a_pa_{n-p}.
+\]
+Normal ordering is harmless for the following fixed nonzero
+triple at this order: each quadratic term has only the two
+forced contractions, with no unrestricted internal Fourier sum.
+
+\begin{proposition}[A three-nonzero-mode reduced Ward test]
+\label{prop:m5phys:nonabelian-tree}
+For $n,m,l\ne0$ with $n+m+l=0$, the connected tree coefficient
+in the declared projected sector is
+\begin{equation}
+ \begin{split}
+ \langle q_n(z_1)q_m(z_2)q_l(z_3)\rangle_{\mathrm{tree},c}
+ =-\frac{\gamma^2}{\pi}\bigl(
+ &ml\,\ell_m\ell_l\,G_{12}G_{13}\\
+ &+nl\,\ell_n\ell_l\,G_{21}G_{23}\\
+ &+nm\,\ell_n\ell_m\,G_{31}G_{32}\bigr),
+ \end{split}
+ \label{eq:m5phys:nonabelian-threepoint}
+\end{equation}
+where $G_{ij}=G_E(z_i-z_j)$.
+Its $z_1=z_2$ collision residue equals
+\begin{equation}
+ -\frac{i\hbar}{4\pi b}(n-m)\,
+       \langle q_{n+m}(z_2)q_l(z_3)\rangle_0 .
+ \label{eq:m5phys:nonabelian-residue}
+\end{equation}
+The other two collisions give the corresponding cyclic Ward
+relations.  For example, $(n,m,l)=(1,2,-3)$ at $\beta=1/2$
+has nonzero residue $15\hbar^2G_{23}/(8\pi b^2)$.
+This tests the nonabelian Witt structure coefficient $n-m$;
+it does not construct the full unreduced
+$\mathfrak{sl}_2$ primitive-current algebra.
+\end{proposition}
+
+\begin{proof}
+The connected tree has one quadratic Miura insertion and two
+linear insertions.  At the first insertion the two possible
+cross pairings supply
+$-\gamma^2ml\,\ell_m\ell_lG_{12}G_{13}/\pi$.
+The other choices give the displayed cyclic terms.
+Terms with three quadratic insertions have an extra loop and
+higher $\hbar$ order, and terms of odd Gaussian degree vanish.
+A finite cutoff in the $a$ coordinates gives the same tree
+answer once it contains these finitely many forced modes;
+it is not a finite Frobenius algebra regulator.
+
+At $z_1=z_2$, use $G_{21}=-G_{12}$.
+The residue is
+\[
+ \frac{\gamma^2}{\pi}
+     l\ell_l(n\ell_n-m\ell_m)G_{23}
+ =\frac{\gamma^2}{\pi}
+     (n-m)l(l^2+4\beta^2)G_{23},
+\]
+since $n+m=-l$.  This is exactly
+\eqref{eq:m5phys:nonabelian-residue} by
+\eqref{eq:m5phys:fourier-covariance}.
+Cyclic relabeling proves the other two tests.
+The finite-area harmonic terms are retained whenever a
+$\bar\partial$ Ward derivative is taken, by applying
+\eqref{eq:m5phys:elliptic-green} to each $G_{ij}$.
+\end{proof}
+
+The free expression \eqref{eq:m5phys:classical-free-action}
+does not make the physical quantum theory free.
+Its source is nonlinear, its inverse field transformation
+is nonlocal, and its measure has not been identified.
+The next stationary-source computation depends only on
+the displayed tree Hessian and the same classical source,
+which is why it is a sharper test than assigning a
+normal-ordering constant to the full oper OPE.
+
+
+\section{The moment-map Hessian and the quantum rotation trace}
+\label{sec:m5phys:rotation-character}
+
+The mechanism behind the next calculation is general.
+
+\begin{proposition}[Hamiltonian source Hessian at a fixed point]
+\label{prop:m5phys:momentmap-identity}
+Let a symplectic leaf carry a Hamiltonian circle action with
+moment map $H$.  Let $x_0$ be a fixed point and use the convention
+$X_H=P\,dH$, where $P$ is the Poisson tensor.
+On a tangent space where $P_0$ is invertible,
+$dH(x_0)=0$.  If $A=d^2H(x_0)$ and
+$R=dX_H(x_0)$, then
+\[
+                       P_0 A=R .
+\]
+If the tangent circle action preserves $P_0$, its covector version
+gives the corresponding conjugate identity for $A P_0$.
+In a translation-invariant scalar realization where these
+operators commute, both products equal $R$.
+\end{proposition}
+
+\begin{proof}
+A fixed point has $X_H(x_0)=0$, and invertibility of $P_0$
+gives $dH(x_0)=0$.  Differentiating $X_H=P\,dH$ removes the
+term $(dP)dH$, leaving $dX_H=P_0d^2H$.
+The covector statement is ordinary conjugation by $P_0$.
+\end{proof}
+
+This is the elementary fixed-point identity underlying
+equivariant symplectic normal forms, not a new general
+equivariant Darboux theorem.
+Its use here identifies which infinite trace the physical
+source tests.
+
+For the oper leaf, take $H=\int q\,dr$ with internal
+Hamiltonian operator
+\[
+ P_q=-\frac12R^3+2qR+Rq .
+\]
+Here $(Rq)$ in the last term denotes multiplication by $q'$.
+The equation $P_q1=Rq$ says that $H$ generates circle
+translation.  At $q_0=\beta^2$, the actual source Hessian
+in $L^2(dr)$ is
+\[
+ A=2(-R^2+4\beta^2)^{-1},
+ \qquad P_\beta=\frac12R(-R^2+4\beta^2),
+ \qquad A P_\beta=P_\beta A=R .
+\]
+The same identity holds after projecting away the exceptional
+modes at central monodromy.  Thus the order and coefficients
+of the oper Poisson tensor cancel against the source curvature.
+
+\subsection{A rotation three-point Ward test with the same source}
+
+On the fixed fiber, write the nonconstant physical Fourier
+coefficients as $u_n$.  Equation \eqref{eq:m5phys:forced-zero-mode}
+gives the quadratic Taylor term of the original source,
+\begin{equation}
+ \mathcal T-4\pi b\beta^2
+     =\frac{2b}{\pi}
+           \sum_{n>0}\frac{u_nu_{-n}}{n^2+4\beta^2}
+        +O(u^3).
+ \label{eq:m5phys:source-quadratic}
+\end{equation}
+Exceptional positive modes, when present, are omitted.
+Normal ordering subtracts only one-point constants.
+
+\begin{proposition}[Rotation Ward residues]
+\label{prop:m5phys:threepoint}
+At the zero residual fluctuation, the first connected Gaussian
+coefficient is
+\begin{equation}
+ \left\langle\mathcal T(z_1)u_n(z_2)u_{-n}(z_3)\right\rangle_{0,c}
+ =\frac{\hbar^2n^2(n^2+4\beta^2)}{8\pi b}\,
+          G_E(z_1-z_2)G_E(z_1-z_3).
+ \label{eq:m5phys:threepoint}
+\end{equation}
+Its two simple-pole residues agree with the nonabelian circle
+action
+\[
+ \mathcal T(z)u_n(w)\sim
+             \frac{i\hbar n}{2\pi(z-w)}u_n(w).
+\]
+For the Fourier convention above, physical translation acts by
+$R u_n=-in u_n$; the ordered Cauchy residue is
+$-(\hbar/(2\pi))R u_n$.  This fixes the argument-order sign
+relative to the internal Hamiltonian convention $\{H,q\}=Rq$.
+This is the reduced Witt rotation Ward test; it is not a full
+unreduced $\mathfrak{sl}_2$ primitive-current OPE.
+On the compact curve the exact projected Ward equation also
+contains the residual terms dictated by
+\eqref{eq:m5phys:elliptic-green}.
+\end{proposition}
+
+\begin{proof}
+There is exactly one nonzero pairing of the two legs of
+$u_nu_{-n}$ with the two external legs.
+Insert \eqref{eq:m5phys:fourier-covariance} in
+\eqref{eq:m5phys:source-quadratic}.  The coefficient is
+\[
+ \frac{2b}{\pi(n^2+4\beta^2)}
+ \left(\frac{i\hbar n(n^2+4\beta^2)}{4b}\right)
+ \left(\frac{-i\hbar n(n^2+4\beta^2)}{4b}\right),
+\]
+which is the stated result.
+As $z_1\to z_2$, its residue is
+$i\hbar n/(2\pi)$ times the two-point function.
+As $z_1\to z_3$, oddness of $G_E$ supplies the opposite
+charge $-i\hbar n/(2\pi)$.
+For $A_n=\hbar^2n^2(n^2+4\beta^2)/(8\pi b)$,
+the full derivative is
+\[
+ \begin{split}
+ \partial_{\bar z_1}\langle\mathcal T_1u_{n,2}u_{-n,3}\rangle_{0,c}
+ ={}&\pi A_n(\delta_E(z_1-z_2)-\delta_E(z_1-z_3))
+                                      G_E(z_2-z_3)\\
+ &-\frac{\pi A_n}{A_E}
+       \bigl(G_E(z_1-z_2)+G_E(z_1-z_3)\bigr).
+ \end{split}
+\]
+The last line is the retained harmonic projector contribution.
+It is not an unexplained Jacobi anomaly.
+\end{proof}
+
+The Gaussian expression has a tree graph: one quadratic source
+and two linear insertions joined by two propagators, with no
+cycle.  It is order $\hbar^2$, illustrating why the power of
+$\hbar$ alone is not a loop count.
+The two-quadratic-source graph below has two propagators and
+one cycle; its coefficient is also order $\hbar^2$.
+
+\begin{lemma}[Stationary source and residual-section changes]
+\label{lem:m5phys:residual-section}
+Let two smooth formal sections of the same fixed-monodromy
+residual projection pass through the constant oper and have
+the same derivative there.  The quadratic pullback of
+$\mathcal T$ is the same in both sections.  Consequently their
+leading connected $\hbar^2$ two-source Gaussian coefficient
+is the same if the linear projected covariance is the same.
+This statement does not identify their general nonlinear
+three-point functions or their quantum measures.
+\end{lemma}
+
+\begin{proof}
+On the symplectic leaf, $d\mathcal T$ vanishes at the constant
+oper.  For a section $s$, the second chain-rule term in
+$d^2(\mathcal T\circ s)$ is
+$d\mathcal T\circ d^2s$, hence zero.  The other term is
+$d^2\mathcal T(ds,ds)$ and is fixed by the common derivative.
+The leading connected Gaussian coefficient is the double
+contraction of this common quadratic form.
+\end{proof}
+
+\subsection{The first stationary two-source coefficient}
+
+Let $w_n=w_{-n}$ be an even rapidly decaying regulator on the
+quadratic source \eqref{eq:m5phys:source-quadratic}, and denote
+the regulated source by $\mathcal T_w$ at this Taylor degree.
+The cutoff $w_n=\mathbf1_{|n|\le N}$ is also allowed as a
+finite calculation.
+
+\begin{theorem}[Universal rotation-character response]
+\label{thm:m5phys:rotation-response}
+In the declared projected Gaussian sector,
+\begin{equation}
+ \left\langle\mathcal T_w(z)\mathcal T_w(w')\right\rangle_{0,c}
+ =\frac{\hbar^2}{4\pi^2}G_E(z-w')^2
+             \sum_{\substack{n>0\\n\text{ nonexceptional}}}
+                           n^2 w_n^2 .
+ \label{eq:m5phys:universal-response}
+\end{equation}
+In particular the coefficient is independent of $\beta$,
+except for the finite exceptional set.
+For the sharp cutoff at $\beta=1/2$ the sum is
+$N(N+1)(2N+1)/6$.
+For $w_n=e^{-tn^2}$,
+\begin{equation}
+ \sum_{n>0}n^2e^{-2tn^2}
+       =\frac{\sqrt\pi}{8\sqrt2\,t^{3/2}}
+                         +O(t^{-5/2}e^{-\pi^2/(2t)})
+ \label{eq:m5phys:heat-character}
+\end{equation}
+The omitted finite resonant
+terms affect only finite corrections.
+\end{theorem}
+
+\begin{proof}
+At each positive mode there is one cross contraction of two
+normal-ordered products.
+The denominator $(n^2+4\beta^2)^2$ in the squared source
+coefficient cancels the same numerator in the two propagators,
+leaving $\hbar^2n^2/(4\pi^2)$.
+Distinct positive modes do not contract.
+The sharp sum is elementary.
+For the heat sum, differentiate the Poisson summation identity
+$\sum_{n\in\mathbb Z}e^{-a n^2}
+=\sqrt{\pi/a}\sum_{k\in\mathbb Z}e^{-\pi^2 k^2/a}$
+at $a=2t$ and divide by two.
+\end{proof}
+
+There is a basis-independent reading.
+For a symmetric quadratic source with Hessian $A$ and a
+covariance $cP_0G_E$, Wick contraction gives
+\[
+ -\frac{c^2}{2}\operatorname{Tr}((A P_0)^2)G_E^2
+\]
+when $G_E$ is odd; the minus sign is the reversal
+$G_E(w,z)=-G_E(z,w)$ in the second covariance.
+The fixed-point identity changes this into the regulated
+character $-\frac{c^2}{2}\operatorname{Tr}(R^2)G_E^2$.
+For the normalized source \eqref{eq:m5phys:actual-source},
+$A_{\mathcal T}C=(\hbar/(2\pi))R G_E$, giving exactly
+\eqref{eq:m5phys:universal-response}.
+This interpretation explains both orbit independence and
+the failure of an orientation sign to remove the response.
+
+\begin{corollary}[Opposite orientations do not cancel this coefficient]
+\label{cor:m5phys:orientation}
+For the independent left and right Gaussian blocks with the same
+normalization, either real combination
+$\mathcal T_L+\mathcal T_R$ or
+$\mathcal T_L-\mathcal T_R$ has twice the coefficient
+\eqref{eq:m5phys:universal-response} at equal orbit data.
+The opposite sign of the right covariance is squared.
+\end{corollary}
+
+The assertion is not about every complex linear combination,
+nor about an uncomputed mixed residual contribution.
+A new sector with the same source order and opposite response
+would have to be exhibited; orientation alone is insufficient.
+
+\subsection{A relative source without frozen monodromy}
+\label{sec:m5phys:relative-source}
+
+The genuine two-ended geometry supplies a stronger source test.
+The following observation removes the imposed fixed common
+monodromy from the stationary-source argument.  It does not remove
+the need to specify a state for the infinite physical residuals.
+
+\begin{proposition}[Exact cancellation of the common Floquet exponent]
+\label{prop:m5phys:relative-source}
+Work near the actual $a=1$, $\beta_0=1/2$ background, and impose
+only the spatial constraint $F_{\sigma r}=0$ produced by the
+$A_{\bar z}$ multiplier.  The transverse equations of motion are
+not imposed.  After the proper endpoint DS gauges, let
+$p_L,p_R$ be the periodic Riccati branches near $\beta_0$ of
+$q_L,q_R$.  Then, pointwise in the transverse parameter $z$,
+\[
+ \langle p_L\rangle=\langle p_R\rangle=:\beta(z).
+\]
+This function is allowed to vary.  With
+$p_\pm=\beta(z)+a_\pm$, $\langle a_\pm\rangle=0$, the same
+original sources obey the exact identity
+\begin{equation}
+ \mathcal T_{\rm rel}(z)
+ :=\mathcal T_L(z)-\mathcal T_R(z)
+ =2b\int_0^{2\pi}(a_L(r,z)^2-a_R(r,z)^2)\,dr .
+ \label{eq:m5phys:relative-source}
+\end{equation}
+In particular this source is stationary at the constant pair on
+the full spatially constrained field space, including variations
+of $\beta(z)$ and of the relative interval framing.
+\end{proposition}
+
+\begin{proof}
+Parallel transport along the interval for a connection satisfying
+$F_{\sigma r}=0$ identifies its two circle connections.  Periodicity
+of the interval transport gives
+$M_L(z)H(z)=H(z)M_R(z)$ for the actual endpoint monodromies.
+The shifts from $\tau$ to $r_\pm$ only change the circle base
+point and do not change either conjugacy class.  Proper DS
+transformations also conjugate the based monodromy.
+Near the chosen regular semisimple seed its eigenvalues are
+simple.  Choose at both ends the eigenvalue near
+$\exp(2\pi\beta_0)$ and the logarithm near $\beta_0$.
+Conjugacy then gives equality of the two logarithms, and the
+Riccati theorem identifies them with $\langle p_L\rangle$ and
+$\langle p_R\rangle$.  No holomorphicity of $\beta(z)$ or
+Artin rigidity of the full on-shell problem is used.
+
+Periodicity and $q=Rp+p^2$ give
+$\int q_\pm=2\pi\beta(z)^2+\int a_\pm^2$.
+The common first term cancels exactly in the difference.
+The interval framing does not occur in either Riccati coefficient.
+The displayed right side has no constant or linear term at
+$a_L=a_R=0$, which proves stationarity in all the stated directions.
+\end{proof}
+
+The proposition is local in the fixed simple-eigenvalue branch.
+It does not identify the branches across a central monodromy,
+across a change of logarithm, or across a nontrivial oper bundle.
+It is nevertheless a statement about the actual spatial
+constraint and its relative transport, rather than an auxiliary
+abelian boundary condition.
+
+At the $R$-invariant seed, the nonzero circle modes split from the
+circle-constant monodromy and framing block in the quadratic
+action.  Their two endpoint covariances are those already derived
+in \eqref{eq:m5phys:two-end-hessian}.  Therefore, at zero
+$E$-harmonic residual fluctuation, the regulated self-response is
+\begin{equation}
+ \langle\mathcal T_{{\rm rel},w}(z)
+          \mathcal T_{{\rm rel},w}(w')\rangle_{0,c}
+ =\frac{\hbar^2}{2\pi^2}G_E(z-w')^2
+                \sum_{n>0}n^2w_n^2 .
+ \label{eq:m5phys:relative-response}
+\end{equation}
+The opposite covariance signs and the opposite source signs both
+square in each independent block.  The source has no Hessian in
+the common monodromy or framing directions, so integrating their
+Gaussian block does not modify this term.  In particular common
+monodromy freezing is not a hypothesis of this relative-source
+coefficient.
+
+\begin{proposition}[Homogeneous residual states do not change the double pole]
+\label{prop:m5phys:residual-pole}
+Fix a symmetric finite circle regulator and the same classical
+quadratic source.  Suppose the complete leading fluctuation/residual
+state is centered Gaussian (equivalently, assume its leading Wick
+rule with zero mean and no additional fourth cumulant).  A regular
+homogeneous residual covariance then changes the leading bosonic
+covariance from $cP G_E(z-w)$ to
+\[
+ C(z,w)=cP G_E(z-w)+H,
+ \qquad P^{\mathsf T}=-P,\quad H^{\mathsf T}=H.
+\]
+Here $H$ is a homogeneous $E$-harmonic correction, including any
+mixed left--right residual covariance.  It is independent of
+$z,w$ on the compact connected elliptic curve.  If the stationary
+source has symmetric Hessian $A$, then its connected quadratic
+self-response is
+\begin{equation}
+ -\frac{c^2}{2}\operatorname{Tr}((AP)^2)G_E(z-w)^2
+       +\frac12\operatorname{Tr}((AH)^2).
+ \label{eq:m5phys:residual-pole}
+\end{equation}
+Consequently the coefficient of $G_E^2$, and in particular the
+local Cauchy double-pole coefficient, is unchanged.
+\end{proposition}
+
+\begin{proof}
+A smooth periodic solution of the homogeneous Dolbeault equation
+on $E$ is constant.  The covariance symmetry then gives the
+stated transpose conditions.  Finite-dimensional Wick contraction
+of $F=\tfrac12x^{\mathsf T}Ax$ is
+\[
+ \frac12\operatorname{Tr}\!\left(
+    A(cPG_E+H)A(-cPG_E+H)\right).
+\]
+The two mixed terms cancel by cyclicity of the finite trace.
+The remaining terms are \eqref{eq:m5phys:residual-pole}.
+This proof permits noncommuting $A,P,H$ and does not assume
+translation invariance of the residual state along the circle.
+\end{proof}
+
+The proposition is a conditional state-independence statement at
+leading order with the specified centered Gaussian hypothesis.
+A covariance alone would not determine the exact answer for a
+non-Gaussian state: a fourth cumulant is additional data.
+Nonzero residual means require separate source terms and are
+not covered by this formula.  It neither constructs the five-dimensional
+residual half-density nor proves that an arbitrary residual
+integration admits the assumed expansion.  For a merely smooth
+homogeneous change in a more general local chart, the finite
+regulator still leaves the leading double-pole coefficient
+unchanged, since its mixed products with the Cauchy kernel have
+at most a simple pole.  No interchange of an uncontrolled
+regulator limit with this local limit is intended.  For the
+actual elliptic harmonic corrections above the stronger exact
+identity \eqref{eq:m5phys:residual-pole} applies regulator by
+regulator.
+
+\subsection{The precise quantum extension obstruction}
+
+\begin{proposition}[Conditional local-renormalization obstruction]
+\label{prop:m5phys:renormalization}
+Use the sharp source cutoffs, the heat source cutoffs, or an even
+real multiplier family $w_n^{(\epsilon)}$ which makes each
+regulated sum finite and tends to $1$ at every fixed retained
+mode.  Finite exceptional-mode contributions are required to
+stay bounded.  Assume a perturbative completion has the following
+declared properties: its source-compatible pushforward reproduces the
+projected tree Hessian and the classical source
+\eqref{eq:m5phys:actual-source}; the retained residual state is
+the one used above; the source starts quadratically on that
+fiber; all action and source changes have ordinary nonnegative
+integer $\hbar$ powers with the same classical source; and no
+additional unsuppressed classical source sector is introduced.
+Then its order-$\hbar^2$ separated connected two-source coefficient
+is \eqref{eq:m5phys:universal-response}.
+It has no finite limit obtainable by counterterms local on the
+full boundary, with the stated fixed source and normalization.
+The same conclusion holds for the actual relative source
+\eqref{eq:m5phys:relative-source}, with coefficient
+\eqref{eq:m5phys:relative-response}, without freezing the common
+monodromy.  In this version one may also add the regular
+homogeneous residual covariances of
+Proposition~\ref{prop:m5phys:residual-pole}; their spectral-constant
+contribution does not remove the obstruction.
+\end{proposition}
+
+\begin{proof}
+At a finite regulator, rescale nonresidual fields by
+$x=\sqrt\hbar\,\xi$.
+Each stationary classical source begins at order $\hbar$.
+The product of two quadratic pieces contributes at
+$\hbar^2$ and is evaluated by the tree Gaussian.
+A cubic action term enters the weight with $\sqrt\hbar$;
+its first contribution here has odd Gaussian degree and
+vanishes.  Quartic interactions, two cubic interactions,
+regular measure corrections, and quantum source corrections
+first affect this connected response at order $\hbar^3$.
+Constant source corrections disappear in the connected
+functional.  These statements presume the same source
+pushforward; they do not establish an unspecified physical
+quantum source lift.
+
+Choose two small separated spectral neighborhoods on which
+$G_E(z-w')^2$ is not identically zero, and pair with test
+functions giving a nonzero pairing.  The regulated coefficient
+then diverges by \eqref{eq:m5phys:heat-character} or by the
+sharp sum.  For the stated real multiplier family, every fixed
+positive partial sum tends to its unregulated value, and these
+values grow without bound; the remaining squares are nonnegative.
+This proves divergence without prescribing a cutoff shape.
+The assertion does not apply to arbitrary complex multipliers,
+whose ordinary squares can be arranged to cancel.  A source counterterm local on
+$S^1\times E$ has its second source derivative supported
+on the full diagonal, and after the circle-constant source
+smearing it is still supported on $z=w'$.
+It vanishes on the selected separated supports.
+Identity changes of normal ordering do not change a connected
+two-point coefficient.  The claimed cancellation is therefore
+impossible within the stated class.
+For the relative source, stationarity follows on the full
+spatially constrained space from
+Proposition~\ref{prop:m5phys:relative-source}, so the same degree
+counting applies.  If a homogeneous residual covariance is
+included, choose the separated test functions to annihilate
+constants while retaining a nonzero pairing with $G_E^2$.
+Such functions exist because $G_E^2$ is nonconstant on a suitable
+product of disjoint neighborhoods.  The added constant term in
+\eqref{eq:m5phys:residual-pole} then vanishes at every regulator,
+regardless of its size.
+\end{proof}
+
+This proposition is an obstruction for a precisely specified
+continuous source extension.  It is not a proof that all
+four-dimensional Nahm quantization is impossible.
+Integrating the infinite residual sector, changing the
+classical source map, adding an actual compensating sector,
+or allowing nonlocal spectral subtractions changes its
+hypotheses.  No full primitive nonabelian current OPE,
+complete ghost/antifield propagator, relative quantum master
+equation, five-dimensional measure, or continuous quantum DS
+functor has been constructed by this Gaussian calculation.
+

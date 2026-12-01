@@ -1,0 +1,119 @@
+\section{Fourier sectors as flat line bundles on a compact spectral curve}
+\label{sec:m4-compact-curve-trace}
+
+The elliptic arithmetic has a coordinate-free interpretation.  It also
+shows why the compact elliptic calculation must not be transported
+unchanged to a curve of higher genus.  This section concerns the
+specified classical polarized trace complex.  If the action form has
+zeros or poles, defining the full four-dimensional field theory requires
+additional domain or defect data there; those data are not supplied by
+this trace calculation.
+
+Let $C$ be a connected compact Riemann surface of genus $g$, and let
+$\nu$ be a holomorphic one-form.  On $Y=S^1_\tau\times C$ define
+\begin{equation}
+ \mathcal D_\nu=\bar\partial_C-\frac{i}{2}\bar\nu R,
+ \qquad R=\partial_\tau,
+ \qquad
+ \mathcal Q_C=\left[
+ C^\infty(Y)\xrightarrow{\mathcal D_\nu}
+ C^\infty(S^1,\Omega^{0,1}(C))\right].
+ \label{eq:m4-compact-trace-complex}
+\end{equation}
+Here the two displayed terms have degrees zero and one; the actual
+oper trace tangent has this same complex with the corresponding tangent
+shift.  The normal-form contraction of the rank-one trace is global:
+its maps use $R$, scalar multiplication, and $\mathcal D_\nu$, so they
+do not require a nonvanishing coordinate differential.  The coefficient
+of the transverse connection is a $(0,1)$-form in this formulation.
+
+For each $n\in\mathbb Z$ let $L_n$ be the smooth trivial line bundle
+with unitary flat connection
+\begin{equation}
+ \nabla_n=d-in\operatorname{Im}\nu,
+ \qquad \nabla_n^{0,1}=\bar\partial_C+\frac n2\bar\nu.
+ \label{eq:m4-unitary-line}
+\end{equation}
+Its parallel-transport character is
+$\chi_n(\gamma)=\exp\bigl(in\operatorname{Im}\int_\gamma\nu\bigr)$.
+Changing the convention for horizontal sections replaces this character
+by its inverse without changing any conclusion below.
+
+\begin{proposition}[Exact Fourier-sector Dolbeault comparison]
+\label{prop:m4-Fourier-Dolbeault}
+The $n$-th circle Fourier sector of
+\eqref{eq:m4-compact-trace-complex} is exactly the Dolbeault complex
+of $L_n$.  Its cohomology dimensions are
+\begin{equation}
+ (h^0(C,L_n),h^1(C,L_n))=
+ \begin{cases}
+ (1,g),&\chi_n=1,\\
+ (0,g-1),&\chi_n\ne1.
+ \end{cases}
+ \label{eq:m4-flat-line-cohomology}
+\end{equation}
+In particular the second case is possible only when $g\geq1$.
+These are statements about each fixed Fourier sector; no exchange of
+cohomology with a completed infinite direct sum is asserted.
+\end{proposition}
+
+\begin{proof}
+Substituting $f(\tau,z)=e^{in\tau}f_n(z)$ into
+\eqref{eq:m4-compact-trace-complex} gives
+$e^{in\tau}(\bar\partial_C+n\bar\nu/2)f_n$, proving the complex
+identification.  The flat connection has degree zero.  A nonzero
+holomorphic section of a degree-zero line bundle has no zeros and
+therefore trivializes it.  For this unitary flat metric the norm of a
+nowhere-zero holomorphic section has harmonic logarithm; on a compact
+connected curve it is constant.  Such a section is parallel.  Thus
+$L_n$ is holomorphically trivial if and only if $\chi_n$ is trivial.
+It has one holomorphic section in that case and none otherwise.
+Riemann--Roch, $h^0-h^1=1-g$, gives
+\eqref{eq:m4-flat-line-cohomology}; see, for example,
+\cite[Theorem~8.5]{M4Robbin2001}.  This is an application of the
+ordinary theorem, not a new Riemann--Roch statement.
+\end{proof}
+
+\begin{corollary}[Higher-genus obstruction already at a single mode]
+\label{cor:m4-genus-R-obstruction}
+If $g\geq2$, then $R$ has no null-homotopy on the smooth complex
+\eqref{eq:m4-compact-trace-complex}, even if no nonzero circle mode
+has trivial character.  This conclusion holds even for algebraic
+linear homotopies, and therefore for continuous or local ones.
+\end{corollary}
+
+\begin{proof}
+For any $n\ne0$, choose a nonzero class in $H^1(C,L_n)$; its
+dimension is at least $g-1$.  A smooth harmonic representative gives
+a smooth single-mode $(0,1)$-form on $Y$.  This class remains nonzero
+in the full smooth complex.  Indeed, if it were exact there, applying
+the continuous $n$-th Fourier projection to a primitive would make it
+exact in the fixed-mode Dolbeault complex.  On this class $R$ acts
+as the nonzero scalar $in$.  A null-homotopic endomorphism acts as
+zero on every cohomology class, which is a contradiction.
+\end{proof}
+
+For $g=1$ the nontrivial flat sectors are individually acyclic,
+and the obstruction in Section~\ref{sec:m4-global-polarization}
+concerns the uniform inverse needed to assemble them in the smooth
+topology.  For $g\geq2$ there are actual fixed-mode equation classes
+before this completion issue arises.  The distinction separates a
+global geometric obstruction from a small-divisor obstruction.
+
+The shear $r=\tau+\operatorname{Im}\int\nu$ is globally
+circle-valued precisely when
+$\operatorname{Im}\int_\gamma\nu\in2\pi\mathbb Z$ for every closed
+cycle $\gamma$.  Otherwise the local shears glue by translations and
+the Fourier labels glue as the flat bundles above.  In neither case
+does a coordinate change prove that $R$ is exact in the physical
+BRST or BV complex.
+
+For $g>1$, every nonzero holomorphic action form has a zero divisor
+of degree $2g-2$.  Taking $\omega=\nu$ therefore leaves the
+nonvanishing-form elliptic setting.  The established treatment of
+zeros, poles and defect field groupoids in four-dimensional
+Chern--Simons theory, for example
+\cite[Sections~1 and~4]{M4BeniniSchenkelVicedo2022}, demonstrates
+why those extra specifications matter.  The corollary is a precise
+test of a proposed global trace domain; it is not a completed
+higher-genus quantum field theory with unspecified singularities.

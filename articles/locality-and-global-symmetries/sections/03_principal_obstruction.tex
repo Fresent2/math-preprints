@@ -1,0 +1,181 @@
+\section{A universal obstruction for principal sources}
+\label{sec:principal}
+
+The differential order of the covariance suggests a power of the circle cutoff, but does not establish that its coefficient is nonzero. A cancellation among components would invalidate such an argument. For principal reduction the invariant form supplies a stronger statement: the relevant trace is a positive definite form on every real exponent space.
+
+Choose the split real Chevalley form of $\g$ and normalize $\kappa$ to be positive on its real Cartan. An overall nonzero complex normalization of $\kappa$ may be absorbed in $b$. Take a real principal triple and real lowest vectors with $F_1=f$. Let
+\begin{equation}
+ V_m=\operatorname{span}_{\RR}\{F_i:m_i=m\},\qquad
+ H_v=\int_{S^1}\sum_{i:m_i=m}v_iq_i\,\dd r,\qquad v\in V_m^*.
+ \label{eq:principal-source}
+\end{equation}
+The source is restricted to the fixed monodromy orbit before it is expanded. Its first derivative vanishes on the orbit tangent. Write $M_v(p)$ for its linearized Hamiltonian action at circle symbol $p$.
+
+\begin{theorem}[Principal source trace form]
+\label{thm:principal}
+For every principal exponent $m$, the form
+\begin{equation}
+ \Gamma_m(v,w)=-b^2\tr\bigl(M_v(i)M_w(i)\bigr)
+ \label{eq:gamma-definition}
+\end{equation}
+is independent of $b$ and is positive definite on the real space $V_m^*$. Its complexification is nondegenerate. For the Fourier cutoff $1\leq |k|\leq N$,
+\begin{equation}
+ \boxed{\;
+ \left\langle H_v^{(N)}(z)H_w^{(N)}(w)\right\rangle_{c,\hc^2}
+ =\frac{\hc^2\Gamma_m(v,w)}{4\pi^2b^2}
+       \frac{\sum_{k=1}^{N}k^{2m}}{(z-w)^2}.
+ \;}
+ \label{eq:principal-trace}
+\end{equation}
+In particular, every nonzero real source in $V_m^*$ has a nonzero separated-point coefficient.
+\end{theorem}
+
+The theorem concerns a finite-dimensional positive form extracted from the actual boundary covariance. It does not impose reality or positivity on the complex path integral.
+
+\subsection{The source action has a nonzero column}
+
+The source pairing fixes a highest-weight residual parameter $\eta_v\in\g^e$ of grade $m$:
+\begin{equation}
+ 2b\,\kappa(F_i,\eta_v)=v_i,\qquad
+ \eta_v=\frac1{2b}\sum_{i:m_i=m}
+                  E^{2m}F_i\bigl((G^{(m)})^{-1}v\bigr)_i.
+ \label{eq:source-parameter}
+\end{equation}
+At a Fourier perturbation $q_jF_j$, the source-preserving gauge equations are
+\begin{equation}
+ (p+E)\eta^{(1)}+[q_jF_j,\eta_v]
+       =\sum_i\delta X_iF_i,\qquad
+ \kappa(F_i,\eta^{(1)})=0.
+ \label{eq:linear-source-equations}
+\end{equation}
+The second condition holds the source, rather than the highest component of the field, fixed. It is what distinguishes the linearization of this particular physical Hamiltonian from an arbitrarily rescaled hierarchy flow.
+
+Perturb only in the $f$ direction, $q_1f$. The $\mathfrak{sl}_2$ relations give
+\begin{equation}
+ E[f,\eta_v]=2m\eta_v,\qquad
+ E^2[f,\eta_v]=0,\qquad
+ \kappa(F_i,[f,\eta_v])=0.
+ \label{eq:f-source-identities}
+\end{equation}
+The last identity follows from $[F_i,f]=0$. Apply the finite inverse of $p+E$ to~\eqref{eq:linear-source-equations}. Its highest-weight component in the exponent-$m$ isotypic summand is
+\begin{equation}
+ p^{-2m-1}\sum_{i:m_i=m}\delta X_iE^{2m}F_i
+              +2m\,p^{-2}q_1\eta_v.
+ \label{eq:source-top-component}
+\end{equation}
+It must vanish because the highest-weight source is fixed. Substituting~\eqref{eq:source-parameter} gives
+\begin{equation}
+ \boxed{\quad
+ (M_v(p))_{V_m,1}
+ =-\frac{m}{b}\,p^{2m-1}(G^{(m)})^{-1}v.
+ \quad}
+ \label{eq:nonzero-source-column}
+\end{equation}
+All other exponent rows in this column vanish: the forcing term in~\eqref{eq:linear-source-equations} belongs to the same principal module, and its fixed-source equations in the other modules are homogeneous. Since $G^{(m)}$ is nondegenerate, $M_v(p)$ cannot vanish when $v\ne0$ and $p\ne0$. No choice of basis in a repeated exponent space is needed.
+
+\subsection{The Cartan metric and the Ward identity}
+
+Invariance of $\kappa$ makes $E$ skew with respect to the bilinear pairing. For lowest vectors of weight $-m$,
+\begin{equation}
+ (-1)^mG^{(m)}(F,G)=\kappa(E^mF,E^mG).
+ \label{eq:cartan-gram-sign}
+\end{equation}
+The map $E^m:V_m\to\g_0$ is injective. For a principal embedding $\g_0$ is the Cartan, so the right-hand side is positive definite on real vectors. Define
+\begin{equation}
+ \mathsf C_m=(-1)^m(G^{(m)})^{-1}>0,\qquad
+ \mathsf C=\bigoplus_m\mathsf C_m.
+ \label{eq:positive-metric}
+\end{equation}
+The physical Poisson tensor then has the particularly simple value
+\begin{equation}
+ P_0(i)=\frac{i}{2b}\mathsf C.
+ \label{eq:positive-frequency-poisson}
+\end{equation}
+
+At a stationary point a Hamiltonian vector field preserves the constant Poisson tensor. Its linearization therefore obeys
+\begin{equation}
+ M_v(p)P_0(p)+P_0(p)M_v(-p)^{\mathsf T}=0.
+ \label{eq:linearized-ward}
+\end{equation}
+For real $b$ and a real source, $M_v(-i)^{\mathsf T}=M_v(i)^\dagger$. Combining~\eqref{eq:positive-frequency-poisson} and~\eqref{eq:linearized-ward}, the matrix
+\begin{equation}
+ \mathsf A_v=\mathsf C^{-1/2}\,bM_v(i)\,\mathsf C^{1/2}
+ \label{eq:skew-matrix}
+\end{equation}
+is skew-Hermitian. Equation~\eqref{eq:nonzero-source-column} says that it is nonzero for $v\ne0$. Hence
+\begin{equation}
+ \Gamma_m(v,w)=-\tr(\mathsf A_v\mathsf A_w),\qquad
+ \Gamma_m(v,v)=\|\mathsf A_v\|_{\mathrm{HS}}^2>0.
+ \label{eq:trace-positivity}
+\end{equation}
+This proves positivity and nondegeneracy. The equations defining the source contain $b$ only through~\eqref{eq:source-parameter}, so $bM_v$ and $\Gamma_m$ are independent of $b$. The resulting nonvanishing statement continues to every nonzero complex $b$.
+
+The argument uses three distinct inputs: the source pairing fixes $M_v$, the collar action fixes $P_0$, and the Hamiltonian Ward identity relates them. Replacing one of these inputs by a purely formal two-dimensional normalization would lose the physical coefficient.
+
+\subsection{Grading and the sum over both Fourier signs}
+
+Homogeneity with respect to principal weight implies
+\begin{equation}
+ M_v(p)=\frac{p^m}{b}D(p)A_vD(p)^{-1},
+ \qquad D(p)=\diag(p^{m_i}),
+ \label{eq:principal-homogeneity}
+\end{equation}
+where $A_v$ is a real finite matrix independent of $p$ and $b$. It follows that
+\begin{equation}
+ \Gamma_m(v,w)=(-1)^{m+1}\tr(A_vA_w),\qquad
+ \tr\bigl(M_v(\pm ik)M_w(\pm ik)\bigr)
+       =-\frac{k^{2m}}{b^2}\Gamma_m(v,w).
+ \label{eq:frequency-trace}
+\end{equation}
+Summing over $k$ and $-k$ gives
+\begin{equation}
+ \Tr_{|k|\leq N}(M_vM_w)
+       =-\frac{2\Gamma_m(v,w)}{b^2}\sum_{k=1}^{N}k^{2m}.
+ \label{eq:both-signs}
+\end{equation}
+Proposition~\ref{prop:stationary-trace} now proves~\eqref{eq:principal-trace} and completes the proof of Theorem~\ref{thm:principal}.
+
+For a field of spin $s=m+1$, the resulting growth is $\sum k^{2s-2}$. This power is not merely a dimensional estimate: the positive coefficient rules out cancellation for a nonzero real principal source.
+
+\subsection{Triangular improvements and complex sources}
+
+A change of classical generating fields can mix a spin-$m+1$ field with differential polynomials in lower spins. The obstruction is stable under real changes of this kind.
+
+\begin{corollary}[Real triangular improvements]
+\label{cor:improvements}
+Let
+\begin{equation}
+ H=\int\left(v\cdot q^{(m)}
+       +\mathcal P(q^{(<m)},Rq^{(<m)},\ldots)\right)\dd r
+ \label{eq:improved-source}
+\end{equation}
+be a real homogeneous density of weight $m+1$, with $v\ne0$. Then the coefficient of $\sum_{k=1}^{N}k^{2m}/(z-w)^2$ in its leading self-pairing is strictly positive in the normalization of~\eqref{eq:principal-trace}. For $m>1$ it obeys
+\begin{equation}
+ \Gamma_H\geq
+ \frac{m^2}{\kappa(e,f)}
+       v^{\mathsf T}(-1)^m(G^{(m)})^{-1}v>0.
+ \label{eq:improvement-bound}
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+A linear term in the lower generators must contain derivatives to have weight $m+1$, and integrates to zero. Every remaining improvement has field degree at least two. Its first derivative vanishes at the background, so its orbit Hessian is simply its ambient Hessian restricted to tangent modes. It has no row in the exponent-$m$ block. Because $P_0$ is block diagonal by exponent, the improvement does not change the row in~\eqref{eq:nonzero-source-column}. The improved real Hamiltonian still satisfies~\eqref{eq:linearized-ward}, so its skew-Hermitian matrix has strictly positive squared Hilbert--Schmidt norm.
+
+For the bound, write $t_1=\kappa(e,f)>0$. The triple relations give $G^{(1)}=-2t_1$, hence $\mathsf C_1=1/(2t_1)$. At $p=i$ the fixed column is $M_{V_m,1}=im\mathsf C_mv/b$. Its contribution to $\|\mathsf A_H\|_{\mathrm{HS}}^2$ is
+$m^2\mathsf C_1v^{\mathsf T}\mathsf C_mv$. For $m>1$ the skew-Hermitian partner occupies a distinct row and contributes the same amount. All remaining entries contribute nonnegative squares, yielding~\eqref{eq:improvement-bound}. At $m=1$ there is no nontrivial triangular improvement.
+\end{proof}
+
+The value of $\Gamma_H$ can change under an improvement; the corollary asserts its nonvanishing. Applied to a real triangular generating system with independent leading coefficients, the same argument gives a positive same-spin Gram matrix.
+
+For complex coefficients a nonzero vector can be isotropic for a bilinear form, particularly in a repeated exponent space. The complexification of $\Gamma_m$ is nondegenerate, so such a vector has a nonzero pairing with some other source. It need not have a nonzero self-pairing. Complex improvements also need not preserve skew-Hermiticity. The real improvement theorem does not exclude every isolated complex cancellation.
+
+\begin{corollary}[Locality consequence]
+\label{cor:principal-locality}
+Under Assumption~\ref{ass:physical-extension}, no nonzero real principal source, or real triangular improvement as in Corollary~\ref{cor:improvements}, admits a coefficientwise local boundary generating field obtained by subtracting counterterms supported at full boundary coincidence while retaining its fixed classical source.
+\end{corollary}
+
+\begin{proof}
+The coefficient in~\eqref{eq:principal-trace} is nonzero and diverges as $N^{2m+1}$. The fixed annular test of section~\ref{subsec:perturbative-scope} sees this divergence and annihilates both contact counterterms and admissible holomorphic changes of the kernel. Equation~\eqref{eq:graph-count} prevents regular higher interaction vertices from changing the leading coefficient under the stated assumptions.
+\end{proof}
+
+This is an obstruction for a specified physical source and locality class. It leaves open completions with less circle locality, additional fields, a different polarization, or a source-dependent contribution from a larger theory.

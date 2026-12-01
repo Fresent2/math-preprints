@@ -1,0 +1,194 @@
+\section{The four-dimensional boundary Gaussian}
+\label{sec:boundary}
+
+\subsection{Action, polarization and proper gauge transformations}
+
+We work near a single boundary component of
+\begin{equation}
+ M=[0,L]_\sigma\times S^1_r\times C,
+ \qquad r\sim r+2\pi,
+ \qquad \omega=\dd z.
+ \label{eq:geometry}
+\end{equation}
+The outer end of the collar carries an auxiliary polarization. It is not identified with the second Nahm boundary of the full APT construction. On a coordinate patch $z=u+iv$ we use the orientation $\dd\sigma\wedge\dd r\wedge\dd u\wedge\dd v$ and set $\dd\mu_C=\dd u\,\dd v$. The action and partial connection are
+\begin{align}
+ S_4&=b\int_M\dd z\wedge
+  \kappa\left(A\wedge\dd'A+\frac23A\wedge A\wedge A\right),
+ & b&=\frac1{2\pi\hbar_4},\label{eq:action}\\
+ A&=a\,\dd\sigma+B\,\dd r+c\,\dd\bar z,
+ & \dd'&=\dd\sigma\,\partial_\sigma+\dd r\,\partial_r+
+                   \dd\bar z\,\partial_{\bar z}.
+ \label{eq:partial-connection}
+\end{align}
+There is no $A_z$ component. We keep the canonical loop-counting parameter in $\exp(iS_4/\hc)$ separate from $\hbar_4$. In a convention in which the action coupling itself counts loops, one sets $\hc=1$ only after making the conversion.
+
+The classical BV fields form the shifted partial de Rham complex
+\begin{equation}
+ \Omega^\bullet(I\times S^1)\widehat\otimes
+ \Omega^{0,\bullet}(C)\otimes\g[1].
+ \label{eq:bv-complex}
+\end{equation}
+The ghost $c_{\rm gh}$ acts by
+\begin{equation}
+ sA=\dd'c_{\rm gh}+[A,c_{\rm gh}],
+ \qquad sc_{\rm gh}=-\tfrac12[c_{\rm gh},c_{\rm gh}].
+ \label{eq:brst}
+\end{equation}
+It should not be confused with the component $c=A_{\bar z}$. The boundary symplectic form is the field-space derivative of the potential below. This is the classical BV--BFV starting point; no quantum master equation is assumed \cite{CMR,CMRQuantum}.
+
+Let $(e,h,f)$ be a principal triple normalized by
+\begin{equation}
+ [h,e]=e,\qquad [h,f]=-f,\qquad[e,f]=2h.
+ \label{eq:triple}
+\end{equation}
+In the regular Nahm frame, the left boundary condition is
+\begin{equation}
+ B|_0\in e+\bminus,\qquad c|_0\in\nminus.
+ \label{eq:principal-boundary}
+\end{equation}
+With $\lambda=2ib$, the left boundary potential is
+\begin{equation}
+ \vartheta_0=\lambda\int_{S^1\times C}
+             \kappa(c\,\delta B-B\,\delta c).
+ \label{eq:bfv-potential}
+\end{equation}
+The character primitive
+\begin{equation}
+ S_{\chi,0}=\lambda\int_{S^1\times C}\kappa(e,c)
+ \label{eq:character}
+\end{equation}
+makes the restriction of $\vartheta_0+\delta S_{\chi,0}$ vanish on the stated boundary condition. Indeed, $\kappa(\nminus,\bminus)=0$ and the only surviving affine term is cancelled by~\eqref{eq:character}.
+
+The quotient at the boundary is by the nilpotent transformations that preserve this Lagrangian condition and its character. A transformation with a nonzero physical boundary parameter is not automatically in that quotient. This distinction becomes explicit in the source calculation: a bulk fluctuation may be covariantly exact while its parameter is improper and therefore represents a physical boundary mode.
+
+The real coordinate in the original APT polarization is related to their mixed coordinate by $r=\tau+\operatorname{Im}z$. Undoing the singular frame $U=\sigma^h$ gives the Nahm background and its linearized differential,
+\begin{align}
+ A^{(0)}&=\frac{h\,\dd\sigma+e\,\dd r}{\sigma},\\
+ Q&=\dd\sigma\left(\partial_\sigma+\frac{\ad h}{\sigma}\right)
+       +\dd r\left(R+\frac{E}{\sigma}\right)+\dd\bar z\,D,
+ &R&=\partial_r,\quad E=\ad e,\quad D=\partial_{\bar z}.
+ \label{eq:nahm-differential}
+\end{align}
+All subsequent inverses of $R$ act on nonzero circle modes. Constant modes are residual data of a fixed monodromy and framing sector. They have not been declared proper gauge modes.
+
+\subsection{A finite inverse and the physical covariance}
+\label{subsec:gaussian}
+
+Decompose the adjoint representation into principal $\mathfrak{sl}_2$ modules. Choose lowest vectors $F_i\in\g^f$ of weights $-m_i$, where $m_i$ are the exponents, including multiplicities. A DS slice fluctuation is
+\begin{equation}
+ q=\sum_iq_iF_i.
+ \label{eq:ds-slice}
+\end{equation}
+The inverse needed in the regular frame is finite:
+\begin{equation}
+ \eta_q=(R+E)^{-1}q
+  =\sum_i\sum_{a=0}^{2m_i}(-1)^aR^{-a-1}q_iE^aF_i.
+ \label{eq:finite-inverse}
+\end{equation}
+Multiplication by $R+E$ telescopes because $E^{2m_i+1}F_i=0$. If $\chi(\sigma)$ equals one near the Nahm end and zero near the outer end, an original-frame representative is
+\begin{equation}
+ a_q=Q\left(\sigma^{-\ad h}\chi(\sigma)\eta_q\right).
+ \label{eq:radial-representative}
+\end{equation}
+It preserves the fixed normal residue. The parameter in parentheses is generally improper. Changing $\chi$ changes the representative by a proper transformation supported away from the endpoints.
+
+For a repeated exponent retain the full Gram matrix
+\begin{equation}
+ G^{(m)}_{ij}=\kappa(F_i,E^{2m}F_j),\qquad m_i=m_j=m.
+ \label{eq:gram}
+\end{equation}
+Invariance and weight balance imply that different exponent blocks are orthogonal and that no power other than $E^{2m}$ pairs with $F_i$ in its own block. The matrix is symmetric and nondegenerate. The quadratic boundary action obtained from the actual collar and character primitive is therefore
+\begin{align}
+ S_2&=\lambda\int\kappa(q,D\eta_q)\,\dd r\,\dd\mu_C\nonumber\\
+    &=\lambda\sum_m\int q^{\mathsf T}G^{(m)}
+                     R^{-(2m+1)}Dq\,\dd r\,\dd\mu_C.
+ \label{eq:quadratic-action}
+\end{align}
+Both $R^{-(2m+1)}$ and $D$ are formally skew-adjoint; their product is symmetric. Hence the Hessian is
+\begin{equation}
+ K^{(m)}=2\lambda G^{(m)}R^{-(2m+1)}D.
+ \label{eq:gaussian-hessian}
+\end{equation}
+Using
+\begin{equation}
+ D_z\frac1{\pi(z-w)}=\delta_C(z,w),
+ \qquad
+ P_0^{(m)}=\frac1{2b}(G^{(m)})^{-1}R^{2m+1},
+ \label{eq:pzero}
+\end{equation}
+we obtain
+\begin{equation}
+ \boxed{\quad
+ \left\langle q_i(r,z)q_j(s,w)\right\rangle_0
+ =\frac{\hc}{4\pi b}(G^{(m)})^{-1}_{ij}
+     \frac{R^{2m+1}\delta_{2\pi}(r-s)}{z-w}
+ =\frac{\nu\,(P_0)_{ij}(r,s)}{z-w},\quad
+ \nu=\frac{\hc}{2\pi}.
+ \quad}
+ \label{eq:physical-covariance}
+\end{equation}
+The identity $K\langle qq\rangle=i\hc$ checks the sign and the factor of two. Linear gauge-fixing determinants cancel from normalized Gaussian correlators.
+
+Equation~\eqref{eq:physical-covariance} is a holomorphic Gaussian product. It is not an equal-real-time commutator. The delta function is the periodic real distribution in $r$, while $\delta_C$ in~\eqref{eq:pzero} is the two-dimensional distribution with respect to $\dd\mu_C$. In particular, no multiplication of spectral delta functions has entered the derivation.
+
+There is an analytic subtlety behind this computation. A boundary trace need not be continuous in a natural bulk graph domain. It would therefore be incorrect to justify~\eqref{eq:physical-covariance} only by inverting a homogeneous bulk operator and then taking an unrestricted boundary value. Appendix~\ref{app:source} instead prescribes the inhomogeneous boundary source and computes its finite on-shell action. That calculation reproduces~\eqref{eq:physical-covariance} with the same normalization. It defines the observable in a relative Gaussian source problem.
+
+\subsection{Stationary Hamiltonians and the connected trace}
+\label{subsec:trace}
+
+Let $\mathcal O$ denote the fixed monodromy orbit through the chosen background. A source is a function on $\mathcal O$, not merely a polynomial in the linearized nonzero modes. This distinction matters even for $H=\int q_i\,\dd r$. Although its first variation vanishes on the orbit, its second variation need not vanish: the nonlinear orbit equation determines a constant component at quadratic order.
+
+We first restrict the classical source to $\mathcal O$, expand it in orbit coordinates and only then impose a finite Fourier cutoff. Write its stationary quadratic part as
+\begin{equation}
+ H_2=\tfrac12\langle q,B_Hq\rangle,
+ \qquad M_H=P_0B_H.
+ \label{eq:hessian-hamiltonian}
+\end{equation}
+Here the transpose includes the circle pairing, and $B_H$ is symmetric. At finite cutoff ordinary Wick contraction is sufficient.
+
+\begin{proposition}[Stationary two-point trace]
+\label{prop:stationary-trace}
+For two stationary sources $H,J$ and the covariance~\eqref{eq:physical-covariance}, the connected term of order $\hc^2$ is
+\begin{equation}
+ \left\langle H(z)J(w)\right\rangle_{c,\hc^2}
+ =-\frac{\nu^2}{2(z-w)^2}\Tr(M_HM_J)
+ =-\frac{\hc^2}{8\pi^2(z-w)^2}\Tr(M_HM_J).
+ \label{eq:stationary-trace}
+\end{equation}
+The trace is over the retained physical circle modes.
+\end{proposition}
+
+\begin{proof}
+There are two cross-contractions between $H_2$ and $J_2$. Their symmetry factor is $1/2$. If $P_0$ is written as an antisymmetric matrix on the real Fourier space, the contraction is
+\[
+ \frac{\nu^2}{2(z-w)^2}
+ (B_H)_{ab}(B_J)_{cd}(P_0)_{ac}(P_0)_{bd}
+ =-\frac{\nu^2}{2(z-w)^2}\Tr(P_0B_HP_0B_J).
+\]
+Stationarity removes a linear insertion. Terms of higher degree have more contractions and cannot contribute at this order in the centered Gaussian theory.
+\end{proof}
+
+The formula is invariant under a finite invertible change of orbit coordinates. It is the linearized Hamiltonian action, rather than a particular expression for the quadratic density, that controls the answer.
+
+\subsection{Local subtraction and perturbative scope}
+\label{subsec:perturbative-scope}
+
+For definiteness, a local counterterm means a finite-jet functional on the full boundary $S^1\times C$. Its contribution to a two-source contact distribution is supported at coincident spectral points. The double-pole coefficient in~\eqref{eq:stationary-trace} can be tested away from that diagonal. With $u=z-w$, pair the distribution against $u^2\rho(|u|)$, where $\rho$ is smooth and supported on a fixed annulus. Angular integration kills every function holomorphic on a common neighborhood of the annulus and its interior, while the $u^{-2}$ coefficient survives. Averaging in the center coordinate gives a compactly supported test on the spectral patch.
+
+Consequently, a divergent coefficient in~\eqref{eq:stationary-trace} cannot be removed by contact counterterms or by changing the Gaussian kernel by a jointly holomorphic term on a cutoff-independent neighborhood. The common-neighborhood condition is important: a regulator-dependent singularity entering the test region would amount to changing the prescribed short-distance problem.
+
+The Gaussian statement is exact. Its extension to the first coefficient of a nonlinear perturbation theory uses the following assumptions.
+
+\begin{assumption}[Source-compatible local perturbation theory]
+\label{ass:physical-extension}
+The orbit, framing and classical source are fixed as above. The reduced constraint chart is regular at the background and local in $z$, without an inverse $D$ in the chart. Constraint multipliers enter the classical action linearly, while gauge fixing and the observables are multiplier independent. Quantum corrections to the action, measure and fixed classical observables have nonnegative integer powers of $\hc$. Admissible counterterms are local on the full boundary. The prescribed Gaussian singularity is~\eqref{eq:physical-covariance}, up to jointly holomorphic changes on one common spectral neighborhood. There is no additional physical sector coupled to the same classical source whose source-dependent pushforward has been omitted.
+\end{assumption}
+
+Under these assumptions, a connected graph with $k$ stationary quadratic source insertions and classical vertices of valence $v_\alpha\geq3$ obeys
+\begin{equation}
+ E-V\geq k+\frac12\sum_\alpha(v_\alpha-2).
+ \label{eq:graph-count}
+\end{equation}
+Its loop-counting power is $\hc^{E-V}$. Thus the coefficient $\hc^k$ comes entirely from the quadratic Wick cycles. Positive-order regular changes of the action or observables cannot alter it. In an unreduced description this argument requires the source-compatible multiplier pushforward in Assumption~\ref{ass:physical-extension}; it does not follow from a free propagator alone.
+
+This is the precise sense in which the separated-point tests below obstruct a local perturbative extension of the fixed source. They do not classify every possible quantization of the bulk theory. A five-dimensional localization measure, additional boundary fields or a different physical source can change the hypotheses and must be computed on their own terms.

@@ -1,0 +1,220 @@
+\section{The generic critical center in the finite rank-three model}
+\label{sec:m4-rank-three-localized-center}
+
+The complete $A_4$ OPE table also permits a higher-rank
+center calculation.  This section uses exactly the
+rank-three algebra of
+Theorem~\ref{thm:m4-sl3-nonlinear-OPE}, at $\sigma=0$ and
+fixed $k_r\in\mathbb C^\times$.
+Thus the small Cartan level is zero and the primitive
+holomorphic coefficient is $-3\hbar e_A$.
+This is distinct from the zero-primitive-level point
+$\sigma=3$.
+
+Retain $u=U_2(s)$ and $v=U_3(s)$, and define columns and
+central coefficient matrices by
+\begin{align}
+ \boldsymbol x&=(U_2(x),U_3(x))^t,
+ &\boldsymbol y&=(U_2(y),U_3(y))^t,\\
+ M&=\begin{pmatrix}
+   2(u-k_r^2)&3v\\
+   3v&\frac16(u-k_r^2)(4u-k_r^2)
+  \end{pmatrix},
+ &\mathsf A&=\begin{pmatrix}
+       0&2\\ \frac16(4u-k_r^2)&0
+   \end{pmatrix}.
+ \label{eq:m4-rank-three-pairing-matrices}
+\end{align}
+All products of entries of $M$ and $\mathsf A$ are products
+in the commutative central differential algebra.
+The charged brackets and neutral actions take the form
+\begin{align}
+ [x_i{}_\lambda y_j]&=\hbar k_r M_{ij},
+ & [x_i{}_\lambda x_j]&=[y_i{}_\lambda y_j]=0,\\
+ [L_0{}_\lambda\boldsymbol x]&=-\hbar k_r\boldsymbol x,
+ & [L_0{}_\lambda\boldsymbol y]&=\hbar k_r\boldsymbol y,\\
+ [W_0{}_\lambda\boldsymbol x]&=-\hbar k_r\mathsf A\boldsymbol x,
+ & [W_0{}_\lambda\boldsymbol y]&=\hbar k_r\mathsf A\boldsymbol y,
+ \label{eq:m4-rank-three-matrix-action}
+\end{align}
+where $L_0=U_2(1)$ and $W_0=U_3(1)$.
+The elementary matrix identity needed below is
+\begin{equation}
+                       \mathsf AM=M\mathsf A^t.
+ \label{eq:m4-rank-three-matrix-compatibility}
+\end{equation}
+
+\begin{theorem}[Two Weyl pairs and the entire localized center]
+\label{thm:m4-rank-three-critical-center}
+Put
+\begin{equation}
+ \Delta=\det M
+   =\frac13(u-k_r^2)^2(4u-k_r^2)-9v^2.
+ \label{eq:m4-rank-three-determinant}
+\end{equation}
+Adjoin $\Delta^{-1}$ centrally and then complete in
+$\hbar$.  Define
+\begin{align}
+ P_i&=\frac1{k_r}\sum_j:(M^{-1})_{ij}x_j:,\\
+ N&=\sum_i:P_iy_i:,
+ &J_{\mathsf A}&=\sum_{i,j}:\mathsf A_{ij}(:P_iy_j:):,\\
+ Z_L&=L_0-k_rN,
+ &Z_W&=W_0-k_rJ_{\mathsf A}.
+ \label{eq:m4-rank-three-Darboux-coordinates}
+\end{align}
+Then $[P_i{}_\lambda y_j]=\hbar\delta_{ij}$, the fields
+$Z_L,Z_W,u,v$ are central, and the localized algebra is
+\begin{align}
+ \mathcal W_{A_4,D,0}(\mathfrak{sl}_3)[\Delta^{-1}]
+   &\simeq\mathrm{Weyl}_{\hbar}^{\otimes2}
+                            \widehat\otimes\mathcal Z_\Delta,\\
+ \mathcal Z_\Delta
+   &=\mathbb C[\Delta^{-1},T^ju,T^jv,T^jZ_L,T^jZ_W
+                                \mid j\geq0][[\hbar]].
+ \label{eq:m4-rank-three-critical-factorization}
+\end{align}
+The polynomial $\Delta$ in the second line is the stated
+function of $u,v$; its derivatives and those of its inverse
+are determined by the differential-algebra rules.
+The second factor is the entire center of the localized
+vertex algebra.  No inverse of $\hbar$ is used.
+\end{theorem}
+
+\begin{proof}
+Since $M$ has central entries, the charged simple-pole
+bracket in \eqref{eq:m4-rank-three-matrix-action} directly
+gives the two Weyl pairs.
+Multiplication by these central coefficients introduces
+no new pole: the original charged bracket has only a
+simple pole.  The neutral currents commute with every
+entry of $M$ and $\mathsf A$.
+Using \eqref{eq:m4-rank-three-matrix-compatibility}, their
+actions on the new variables are
+\begin{align}
+ [L_0{}_\lambda\boldsymbol P]&=-\hbar k_r\boldsymbol P,
+ & [L_0{}_\lambda\boldsymbol y]&=\hbar k_r\boldsymbol y,\\
+ [W_0{}_\lambda\boldsymbol P]&=-\hbar k_r\mathsf A^t\boldsymbol P,
+ & [W_0{}_\lambda\boldsymbol y]&=\hbar k_r\mathsf A\boldsymbol y.
+ \label{eq:m4-rank-three-Darboux-action}
+\end{align}
+The Weyl currents $N,J_{\mathsf A}$ implement exactly these
+actions divided by $k_r$.  Hence $Z_L,Z_W$ commute with
+all Weyl generators and with the central coefficient
+algebra.  In particular, they commute with
+$N,J_{\mathsf A}$, including every normal product in their
+definitions.
+
+It remains to check their mutual brackets.  The ordering
+in \eqref{eq:m4-rank-three-Darboux-coordinates} places each
+central matrix entry outside the specified Weyl normal
+product.  Two Wick contractions give
+\begin{align}
+ [N{}_\lambda N]&=-2\hbar^2\lambda,\\
+ [N{}_\lambda J_{\mathsf A}]&=0,\\
+ [J_{\mathsf A}{}_\lambda J_{\mathsf A}]
+    &=-\hbar^2\bigl(
+          \lambda\operatorname{Tr}(\mathsf A^2)
+                    +\operatorname{Tr}((T\mathsf A)\mathsf A)
+                        \bigr).
+ \label{eq:m4-rank-three-Noether-traces}
+\end{align}
+The mixed expression vanishes because
+$\operatorname{Tr}\mathsf A=0$.
+For the last expression, the double contraction before
+Taylor expansion is
+$-\hbar^2\operatorname{Tr}(\mathsf A(z)\mathsf A(w))/(z-w)^2$.
+Its first Taylor coefficient is the displayed simple-pole
+term.  The single-contraction field term is zero because
+$[\mathsf A,\mathsf A]=0$.
+There are no further contractions, so these are exact
+identities, not constant-coefficient approximations.
+
+Writing $c=(4u-k_r^2)/6$, direct multiplication gives
+\begin{equation}
+ \operatorname{Tr}(\mathsf A^2)=4c
+          =\tfrac23(4u-k_r^2),\qquad
+ \operatorname{Tr}((T\mathsf A)\mathsf A)=2Tc
+          =\tfrac43Tu.
+ \label{eq:m4-rank-three-variable-traces}
+\end{equation}
+The critical neutral table is therefore exactly
+\begin{equation}
+ [L_0{}_\lambda L_0]=k_r^2[N{}_\lambda N],\quad
+ [L_0{}_\lambda W_0]=0,\quad
+ [W_0{}_\lambda W_0]
+            =k_r^2[J_{\mathsf A}{}_\lambda J_{\mathsf A}].
+\end{equation}
+Since $Z_L,Z_W$ commute with the Weyl currents, subtracting
+these identities proves that they commute with each
+other and with the original neutral currents.  They are
+therefore central.
+
+The inverse assignment in
+\eqref{eq:m4-rank-three-critical-factorization} is
+\begin{equation}
+ \boldsymbol x=k_rM\boldsymbol P,\qquad
+ \boldsymbol y=\boldsymbol y,\qquad
+ L_0=Z_L+k_rN,\qquad
+ W_0=Z_W+k_rJ_{\mathsf A}.
+ \label{eq:m4-rank-three-inverse-Darboux}
+\end{equation}
+The charged, neutral-action and neutral-self brackets
+have all been checked above, and $u,v$ are central.
+Thus the complete generator table is respected in both
+directions.  The localized PBW basis makes the change of
+charged variables invertible, and the two neutral
+changes are triangular.  Consequently these maps give
+an isomorphism, with no extra relations or $\hbar$ torsion.
+Finally, bracketing with each of the two $P_i,y_i$
+differentiates the right-nested PBW words with respect
+to the corresponding Weyl jets.  As in
+Proposition~\ref{prop:m4-critical-localized-center}, scalar
+primitive contractions and $\hbar$-torsion-freeness force
+every central formal element to be independent of those
+four jet families.  The center is exactly
+$\mathcal Z_\Delta$.
+\end{proof}
+
+\subsection{The resonance divisor and the exceptional quotient}
+
+In the Cartan Miura cover, let $C_1+C_2+C_3=0$,
+$u=\tfrac12\sum_iC_i^2$, $v=C_1C_2C_3$.
+The determinant has the exact factorization
+\begin{equation}
+ \boxed{\quad
+ 3\Delta=\prod_{i<j}\bigl((C_i-C_j)^2-k_r^2\bigr).
+ \quad}
+ \label{eq:m4-rank-three-resonance-discriminant}
+\end{equation}
+Indeed, the three squared differences have sum $6u$,
+pairwise-product sum $9u^2$ and product $4u^3-27v^2$.
+Expanding their shifted product gives
+$4u^3-9k_r^2u^2+6k_r^4u-k_r^6-27v^2$,
+which is $3\Delta$.
+The excluded divisor is consequently the finite
+Cartan-root condition $C_i-C_j=\pm k_r$.
+For the coefficient derivation $Dx=x$, $Dy=-y$, these
+are the two unit-weight root resonances of the finite
+linear coefficient problem.  This statement is an
+algebraic factorization and does not identify a global
+physical circle holonomy.
+
+The central character $u=k_r^2$, $v=0$ from
+Theorem~\ref{thm:m4-reduced-Heisenberg-quotient} has
+$M=0$, and thus lies on $\Delta=0$.
+That flat two-current quotient therefore belongs to
+a different central stratum from the localized Weyl
+description.  It cannot be obtained by imposing its
+central character after inverting $\Delta$.
+The generic localized center and the exceptional flat
+quotient are compatible, separately controlled algebraic
+constructions.
+
+The source \texttt{verify\_rank\_three\_center.py}
+constructs the inverse Weyl realization with the
+specified central matrix entries.  It checks the full
+eight-generator critical table, all variable-coefficient
+Noether trace terms and the discriminant factorization.
+The center and PBW statements are proved above; the
+finite symbolic certificate checks the normalizations
+and the full pole formulas.

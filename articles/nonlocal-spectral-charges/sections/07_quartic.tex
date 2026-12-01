@@ -1,0 +1,304 @@
+\section{A well-defined quartic correction}
+\label{sec:quartic}
+
+The nonpaired residual can be factored without dividing by a heat-flow eigenvalue. This avoids the small-divisor problem that would arise from solving the deformation equation separately at one reference time. The remaining issue is analytic: the factor must define a state, including near repeated-label configurations. We resolve it by summing a subtracted rational current kernel before taking its thermal finite parts.
+
+Use the unscaled heat function $F_t$, the primitive covariance
+$\Omega_{n,-n}=c/n$, and $c=i/(8\pi\kappa)$.
+Set
+\begin{equation}
+ \lambda_t(n)=nC_t(n),\qquad
+ E_t(\mathbf n)=\sum_{j=1}^4\lambda_t(n_j),\qquad
+ U(\mathbf n)=\frac{\prod_j n_j}{\sum_jn_j^3}
+             =\frac1{3\sum_j1/n_j}.
+ \label{eq:quartic-admission-EU}
+\end{equation}
+Throughout this section $\mathbf n$ is a nonpaired quartet of nonzero
+integers with zero sum.  The exact classical identity is
+$T_t(\mathbf n)=U(\mathbf n)E_t(\mathbf n)$.
+The quadratic correction has the sharper heat-specific estimate
+$D_t(a)=O_t(a^{-2})$, proved from the exact thermal formula in
+appendix~\ref{app:diagonal}. This estimate will control the contribution
+of $B_{t,2}$ to the quartic kernel.
+
+\begin{theorem}[Fourth-degree repair in the completed state space]\label{thm:quartic-repair}
+There exist circle-invariant fourth-degree, one-spectral-jet fields
+$B_{t,4}$ in the Gaussian Hilbert tensor completion of section~\ref{sec:states} such that
+\begin{equation}
+ \widehat F_t^{\rm corr}
+ =\widehat F_t^{\rm Wick}
+       +\eta\bigl(B_{t,2}+B_{t,4}\bigr)+O(\eta^2)
+ \label{eq:quartic-admitted-corrected-heat}
+\end{equation}
+has vanishing contour commutators through field degree four at order
+$\eta^2$, for all positive heat times.  Every fixed $B_{t,4}$ is admitted;
+the assertion is not merely a formal Fourier coefficient solution.
+The full heat symbol is understood in the joint completion of section~\ref{sec:states}. In particular the quadratic--sextic contractions are retained; this statement imposes a bound on output degree rather than discarding high-degree input fields.
+For the physically normalized observable $\mathcal Q_t=2\pi F_t$, multiply
+both displayed correction fields by $2\pi$.
+\end{theorem}
+
+The proof occupies the rest of this section. It constructs a one-form with the required curl and controls its norm after every frequency cutoff has been removed.
+
+\subsection{Factoring the residual without a small divisor}
+
+We use polarized fourth derivatives: a two-form coefficient with
+remaining labels $l,m$ is reconstructed with the usual $1/2!$ factor.
+This convention includes repeated labels without special multiplicity
+rules.  In the normalization of the four-channel calculation, the
+remaining physical curl tensor is $288c^2\mathcal R_{ts}$.
+
+Consider one of the two antisymmetrized channel partitions
+$(x,y;u,v)$, where $x+y=S=-(u+v)\ne0$.
+Write $j=-S-i$, $p=ij$, $A=xy$ and $B=uv$.
+Away from paired internal quartets,
+\begin{align}
+ U(i,j,x,y)&=\frac{pA}{3S(p-A)},&
+ U(-i,-j,u,v)&=-\frac{pB}{3S(p-B)}.
+\end{align}
+The corresponding two linear heat weights add to $E_t(\mathbf n)$.
+Consequently the antisymmetric product of the two fourth tensors
+factors as $E_sK_t-E_tK_s$, with generic channel summand
+\begin{equation}
+ K_t^{\rm gen}(i)
+ =\frac{B}{3S(i-u)(i-v)}T_t(i,-S-i,x,y).
+ \label{eq:quartic-K-generic}
+\end{equation}
+The first paired exceptions, $i=-x,-y$, contribute
+$U(\mathbf n)T_t(x,-x,y,-y)/A$ per distinct internal index.
+The second paired exceptions, $i=u,v$, contribute
+$-U(\mathbf n)T_t(u,-u,v,-v)/B$ per distinct internal index.
+The two exceptional sets are disjoint because the external quartet
+is nonpaired.  Thus this prescription also covers $x=y$ or $u=v$.
+
+Add the analogous channel $(a,m;b,l)$ to $(a,l;b,m)$.
+The quadratic-jet contribution is
+\begin{equation}
+ K_t^{(2)}(a,b;l,m)
+ =-2U(\mathbf n)\bigl(D_t(|a|)-D_t(|b|)\bigr).
+ \label{eq:quartic-K-B2}
+\end{equation}
+The exact four-channel residual is therefore
+\begin{equation}
+ \mathcal R_{ts}=E_sK_t-E_tK_s.
+ \label{eq:quartic-residual-factorized}
+\end{equation}
+No reference heat time or division by a possibly small $E_t$ was used.
+
+The raw $K_t$ is not the useful analytic representative.  In each generic
+channel replace its tensor by
+\begin{equation}
+ T_t(i,-S-i,x,y)-T_t(x,y,u,v).
+ \label{eq:quartic-Cauchy-subtraction}
+\end{equation}
+The subtracted term is $U(\mathbf n)E_t$ times a frequency-only
+convergent Cauchy sum.  Hence this changes $K_t$ by $E_t$ times a
+time-independent kernel and leaves \eqref{eq:quartic-residual-factorized}
+unchanged.  This subtraction is essential: a raw channel can grow
+linearly on repeated-label strata.  At $i=u,v$ its numerator vanishes;
+when $u=v$ it has a double zero in the internal frequency by the
+reflection $i\mapsto-S-i$.
+
+\subsection{The exact canceled current sum}
+
+The physical heat Hessian, including every even-frequency resonance,
+has the finite-part representation
+\begin{equation}
+ C_t(k)=\sum_{n\ge1}\operatorname{FP}_{d=2n}
+          \frac{w_t(d)}{k^2-d^2},\qquad
+ w_t(d)=2td^2e^{-td^2/4}.
+ \label{eq:quartic-thermal-finite-part}
+\end{equation}
+Indeed at $k=2n$ its exceptional term equals
+\begin{equation}
+ \frac{w_t(k)}{4k^2}-\frac{w_t'(k)}{2k}
+ =t\left(\frac{tk^2}{2}-\frac32\right)e^{-tk^2/4},
+\end{equation}
+which is precisely the original confluent Duhamel coefficient.
+Thus finite parts here are an exact representation of the physical
+answer, not an additional prescription.
+
+For the single rational dispersion $\lambda_d(k)=k/(k^2-d^2)$,
+the nonpaired tensor has the rational continuation
+\begin{equation}
+ T_d(\mathbf n)
+ =\frac{P(P-e_2d^2-3d^4)}{3\prod_j(n_j^2-d^2)},
+ \qquad P=\prod_jn_j,\quad e_2=\sum_{i<j}n_in_j.
+ \label{eq:quartic-rational-T}
+\end{equation}
+The apparent pair-sum denominators have canceled.
+For the channel above define
+\begin{equation}
+ Q(p)=(p+d^2)^2-S^2d^2,\qquad
+ \mathcal T_d(p)=
+ \frac{Ap\bigl((A-d^2)p+d^2(S^2-A-3d^2)\bigr)}
+      {3Q(p)Q(A)}.
+\end{equation}
+For noninteger $d$, an absolutely convergent integer-current sum gives
+\begin{align}
+ -\frac{B}{3S}\sum_{i\in\mathbb Z}
+ \frac{\mathcal T_d(-i(i+S))-\mathcal T_d(B)}{-i(i+S)-B}
+ &=Z(d)J_{S,A,B}(d),\\
+ Z(d)&=-\frac{\pi}{d}\cot(\pi d),\\
+ J_{S,A,B}(d)&=
+ \frac{2ABd^2(AB+S^2d^2-d^4)}{9S Q(A)Q(B)}.
+ \label{eq:quartic-canceled-current-sum}
+\end{align}
+At $i=u,v$ the summand means its removable derivative value.
+To verify the formula, the canceled quotient has numerator linear in
+$p$ over $Q(p)$.  Ordinary cotangent sums give
+\[
+ \sum_i\frac1{Q(-i(i+S))}=\frac{2Z(d)}{S^2-4d^2},
+ \qquad
+ \sum_i\frac{-i(i+S)}{Q(-i(i+S))}
+ =\frac{2d^2Z(d)}{S^2-4d^2}.
+\]
+Substitution cancels $S^2-4d^2$ identically and proves the result.
+The derivation is initially away from the extra isolated poles and
+then extends meromorphically.  It therefore includes $S=\pm4n$
+after the physical finite part is taken.
+
+\subsection{A uniform bound including all confluent cases}
+
+At the thermal integer $D=2n$, take the complex circle
+$|d-D|=1/[8(D+1)]$.  For every nonzero integer $k$,
+\begin{equation}
+ \left|\frac{k^2}{k^2-d^2}\right|\le64(D+1)^2.
+\end{equation}
+The near-resonant case $|k|=D$ follows directly from the circle radius;
+all other cases use integer separation, with large $|k|$ giving a
+bound close to one.  Since $|S|\ge1$, $|P|\ge1$ and
+\begin{equation}
+ \frac{S^2}{|P|}
+ \le\left(\frac1{|x|}+\frac1{|y|}\right)
+       \left(\frac1{|u|}+\frac1{|v|}\right)\le4,
+\end{equation}
+$J(d)$ is bounded by a fixed polynomial in $D$, uniformly in every
+external quartet.  The same is true of $Z(d)$ on this circle, while
+\[
+ |w_t(d)|\le C_t(D+1)^2e^{-tD^2/4}.
+\]
+The Laurent finite part is the circle average, so it obeys the same
+bound without a radius loss.  Gaussian summation over $D=2n$ proves
+that the complete current sum in
+\eqref{eq:quartic-canceled-current-sum}, with its physical thermal
+finite parts, is uniformly bounded in the external integers.
+Interchanging the finite part and current sum is legitimate:
+near each $D$ only finitely many internal summands have a thermal
+pole, and the remaining rational sum converges normally.
+
+It remains to restore the exclusions of the actual current sum.
+The values at $i=0,-S$ are bounded multiples of $T_t(\mathbf n)/S$.
+The added removable values at $i=u,v$ are bounded as well.
+For example $B\mathcal T_d'(B)$ is a rational function whose normalized
+numerator is a finite sum of monomials controlled by
+\[
+ |1/A|,|1/B|\le1,\qquad S^2/B^2\le4,\qquad S^2/|AB|\le4.
+\]
+Its denominator is a product of the same normalized factors
+$1-d^2/n_j^2$, to finite powers.  The preceding Cauchy-circle argument
+therefore gives a uniform bound on its thermal finite-part sum too.
+This includes the single removable value when $u=v$.
+
+The first paired continuations and the actual paired exceptions need
+not be bounded uniformly, but satisfy the stronger-than-required
+weighted estimate below.  Both the thermally summed rational continuation of
+\eqref{eq:quartic-rational-T} and the original fourth heat tensor are
+uniformly bounded at fixed time.  The former follows from the same
+circle argument; the latter follows from the bounded holomorphic
+heat trace on an $L^\infty$ ball.  Let
+\[
+ N=1+\max_j|n_j|,
+ \qquad d_1\le d_2\le d_3
+\]
+be the sorted absolute values of the three pair sums through one
+chosen external label. Define
+\[
+ e_3=\sum_{i<j<k}n_in_jn_k=\frac13\sum_j n_j^3.
+\]
+These pair sums are nonzero integers, and
+$d_1d_2d_3=|e_3|$, with $d_3\ge c_0N$ for a positive constant $c_0$.
+Every exceptional coefficient is a bounded tensor times
+$uv/(3e_3)$ or another such pair product.  It is bounded by
+$C_tN/(d_1d_2)$.
+
+Finally, $D_t(a)=O_t(a^{-2})$ suffices for
+\eqref{eq:quartic-K-B2}; no unproved differentiated symbol estimate
+is needed.  The elementary bound
+\begin{equation}
+ \frac{|U(\mathbf n)|}{n_j^2}
+ \le C\left(1+\frac{N}{d_1d_2}\right)
+ \label{eq:quartic-U-weight-bound}
+\end{equation}
+follows as follows.  If $|n_j|\ge N/8$, use $|P|\le N^4$ and
+$|e_3|\ge c_0N d_1d_2$.  Otherwise two other frequencies have magnitude
+at least a fixed positive multiple of $N$.  Calling the remaining
+one $l$ and $n_j=a$, cancel those two large factors to bound the
+left hand side by
+$C|l|/(|a||a+l|)\le C(1/|a|+1/|a+l|)$.
+Nonzero integer separation bounds this by a constant.
+All parts of the modified $K_t$ therefore satisfy
+\begin{equation}
+ |K_t(\mathbf n)|\le C_t
+             \left(1+\frac{N}{d_1d_2}\right).
+ \label{eq:quartic-K-admission-bound}
+\end{equation}
+
+\subsection{Hilbert convergence and the closed representative}
+
+The bound \eqref{eq:quartic-K-admission-bound} is square summable with
+the physical primitive weights:
+\begin{equation}
+ \sum_{\substack{n_1+\cdots+n_4=0\\ n_j\ne0,\ \text{nonpaired}}}
+ \frac{|K_t(\mathbf n)|^2}{|n_1n_2n_3n_4|}<\infty.
+ \label{eq:quartic-K-Hilbert}
+\end{equation}
+For clarity, the potentially growing term is concentrated near two
+small pair sums.  On a dyadic shell of size $N$, if $d_2>N/4$ the
+bracket in \eqref{eq:quartic-K-admission-bound} is bounded and the
+ordinary primitive convolution bound is $O(\log^2N/N)$.
+If $d_2\le N/4$, all four frequencies are comparable to $N$.
+Use one frequency and the two small pair sums as integer coordinates;
+the weighted shell sum is bounded by
+$C N^{-1}\sum_{d_1,d_2\ge1}(d_1d_2)^{-2}$.
+Both bounds are summable over dyadic shells.
+
+Antisymmetrize $K$ in its two form labels and symmetrize its remaining
+two labels.  This preserves the residual and the estimate.
+Let $\mathsf h=\frac14\iota_{\mathsf E}$ be the polynomial Euler homotopy
+on homogeneous two-forms with quadratic coefficients, where
+$\mathsf E=\sum_n\phi_n\partial_{\phi_n}$.
+The projection $\Pi=d\mathsf h$ onto closed two-forms is a finite sum of
+permutations and hence bounded in \eqref{eq:quartic-K-Hilbert}.
+The Euler vector in this formula is only a coefficientwise polynomial
+homotopy; no physical Euler-current operator is being assumed.
+Each $E_t(\mathbf n)$ is a scalar on a fixed four-label multiset, so
+$\Pi$ commutes with it.  Since the physical residual is closed,
+\[
+ \mathcal R_{ts}=E_s\Pi K_t-E_t\Pi K_s.
+\]
+Set $K=0$ on paired multisets, whose residual was already repaired by
+$B_{t,2}$.  The projection preserves that distinction.
+
+In the curl convention
+$C(\beta)_{ab}=\partial_b\beta_a-\partial_a\beta_b$,
+the linear heat action on a fourth-degree one-form is multiplication
+by $-2cE_t$.  Thus the explicit choice
+\begin{equation}
+ C(\beta_{t,4})=-144c\,\Pi K_t,
+ \qquad \beta_{t,4}=144c\,\mathsf h\Pi K_t,
+ \qquad B_{t,4}=:\beta_{t,4,a}(\phi)\partial_z\phi_a:
+ \label{eq:quartic-explicit-admitted-repair}
+\end{equation}
+cancels $288c^2\mathcal R_{ts}$.
+The Euler homotopy and one spectral derivative preserve the fixed
+degree Hilbert tensor norm.  Vanishing curl means the remaining
+one-form is an admitted exact form, hence a total spectral derivative
+and zero after contour integration.  This proves the theorem.
+
+The construction is not unique: closed first-jet counterterms and
+$E_t$-proportional changes of the factorization give equivalent
+solutions at this order.  What is proved is an actual admissible
+repair of the full fourth-degree equation, including the nonpaired
+coefficients which the quadratic correction alone cannot cancel.
+The theorem concerns the exact abelian model and its completed boundary algebra. Higher field degrees and higher quantum orders require further deformation equations. In particular, the existence of the admitted fields in \eqref{eq:quartic-admitted-corrected-heat} does not establish an all-order commuting family.

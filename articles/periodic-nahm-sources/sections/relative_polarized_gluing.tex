@@ -1,0 +1,228 @@
+% Mission V continuous branch. Companion section body.
+\section{Polarized trace classes and framed relative gluing}
+\label{sec:m5-relative-tate}
+
+A polarized trace gives a finite central class even though it does
+not provide an ordinary trace of the identity.  This is established
+Tate and restricted-linear theory; see
+\cite[\S\S8--9]{M5BGWTate2016} and
+\cite[\S\S2--4]{M5CardonaEtAl2000}.  We derive its smooth-circle
+formula in our conventions and combine it with the source-complex
+test.  The resulting criterion is an exact statement about a
+framed diagonal of two loop Lie algebras.  It is not a constructed
+BV--BFV state pairing or a continuous quantum DS functor.
+
+\subsection{The finite cross-block trace}
+
+Let $\mathcal H=L^2(S^1)\otimes V$ with $V$ finite dimensional
+and graded.  Put $P_+e_n=e_n$ for $n\ge0$, $P_-e_n=e_n$ for
+$n<0$, and write $A_{\alpha\beta}=P_\alpha AP_\beta$.
+For bounded even operators whose off-diagonal blocks are Hilbert--Schmidt,
+define
+\begin{equation}
+ c_P(A,B)=\operatorname{Str}_{\mathcal H_-}
+       (A_{-+}B_{+-}-B_{-+}A_{+-}).
+ \label{eq:m5-polarized-cocycle}
+\end{equation}
+The two products are trace class.  No value of
+$\operatorname{Tr}(1)$ or $\delta(0)$ occurs in this definition.
+The restricted algebra is closed under commutators, and direct
+block expansion proves that $c_P$ is a Lie algebra two-cocycle:
+each term in the cyclic sum of $c_P([A,B],C)$ cancels by cyclicity
+of a trace-class product with a bounded operator.  On Laurent
+multiplication operators these products are finite rank, so this
+proof can first be read as a finite matrix identity; the
+Hilbert--Schmidt bounds then extend it to smooth loops.
+
+For $f\in C^\infty(S^1)$,
+\begin{equation}
+ \|P_-M_fP_+\|_{\rm HS}^2
+   =\sum_{n<0}|n|\,|f_n|^2<\infty,
+ \label{eq:m5-hilbert-schmidt}
+\end{equation}
+and similarly for the opposite block.  For the representation
+$\rho$ of Section~\ref{sec:m5-source-traces}, Fourier counting gives
+\begin{equation}
+ c_P(M_f\rho(x),M_g\rho(y))
+ =\kappa_V(x,y)\tau(fDg)
+ =\kappa_H(x,y)\tau(fDg).
+ \label{eq:m5-tate-source-form}
+\end{equation}
+Indeed, for $f=e^{inr}$ and $g=e^{imr}$ the cross-block difference
+has trace $m\delta_{n+m,0}$, which is exactly $\tau(fDg)$.
+Rapid Fourier decay extends the formula to smooth functions.
+Thus the same source-cohomology trace form that occurs in
+\eqref{eq:m5-heat-wheel-expansion} also determines this polarized
+central class.  This is a comparison of two explicitly defined
+linear-algebra constructions; it is not an equality between an
+unrenormalized wheel and an anomaly class of the original theory.
+
+If $\kappa_H\ne0$, this loop cocycle is not a scalar coboundary.
+Choose $x$ with $\kappa_H(x,x)\ne0$; such an $x$ exists for a
+nonzero symmetric form over $\mathbb C$.  The commuting elements
+$xe^{ir}$ and $xe^{-ir}$ have nonzero cocycle.  Every scalar
+Chevalley--Eilenberg coboundary vanishes on a commuting pair.
+Replacing $P_+$ by $P_-$ reverses the cocycle.  This reversal of
+polarization is a distinct operation from merely changing the sign
+of a propagator in a quadratic Feynman contraction.
+
+\subsection{A necessary and sufficient relative matching criterion}
+
+Let $G$ act on the two finite source complexes so that their
+induced invariant trace forms are $\kappa_L,\kappa_R$ on
+$\mathfrak g$.  Write $L\mathfrak g=C^\infty(S^1,\mathfrak g)$.
+Consider the opposite-polarization central cocycle
+\begin{equation}
+ c_{\rm rel}((\xi_L,\xi_R),(\eta_L,\eta_R))
+ =\tau\kappa_L(\xi_L,D\eta_L)
+  -\tau\kappa_R(\xi_R,D\eta_R).
+ \label{eq:m5-relative-loop-cocycle}
+\end{equation}
+For a fixed smooth bridge $g:S^1\to G$, define the framed diagonal
+\begin{equation}
+ \iota_g(\xi)=(\operatorname{Ad}_g\xi,\xi),\qquad
+ a_g=g^{-1}Dg,\qquad
+ \ell_g(\xi)=\tau\kappa_L(a_g,\xi).
+ \label{eq:m5-framed-diagonal}
+\end{equation}
+The Chevalley--Eilenberg convention on a scalar one-cochain is
+$(d_{\rm CE}\ell)(\xi,\eta)=-\ell([\xi,\eta])$.
+
+\begin{theorem}[Framed cancellation of the polarized loop class]
+\label{thm:m5-relative-tate-matching}
+The pullback of \eqref{eq:m5-relative-loop-cocycle} is
+\begin{equation}
+ \iota_g^*c_{\rm rel}(\xi,\eta)
+ =\tau(\kappa_L-\kappa_R)(\xi,D\eta)
+    +d_{\rm CE}\ell_g(\xi,\eta).
+ \label{eq:m5-relative-tate-pullback}
+\end{equation}
+It is a scalar coboundary if and only if
+$\kappa_L=\kappa_R$.
+When the forms agree, the central extension splits on the framed
+diagonal by the explicit lift
+\begin{equation}
+ \xi\longmapsto (\iota_g\xi,-\ell_g(\xi)).
+ \label{eq:m5-framed-splitting}
+\end{equation}
+The bridge corrections obey the exact composition identity
+\begin{equation}
+ \ell_{gh}(\xi)=\ell_g(\operatorname{Ad}_h\xi)+\ell_h(\xi).
+ \label{eq:m5-bridge-composition}
+\end{equation}
+Consequently these Lie-algebra splittings compose without an
+additional scalar associator for fixed bridges.  The unrestricted
+two-end extension does not split if either endpoint trace form is
+nonzero.
+\end{theorem}
+
+\begin{proof}
+The derivative identity
+\[
+ D(\operatorname{Ad}_g\eta)
+   =\operatorname{Ad}_g(D\eta+[a_g,\eta])
+\]
+and invariance of $\kappa_L$ imply
+\begin{align*}
+ \tau\kappa_L(\operatorname{Ad}_g\xi,
+                           D\operatorname{Ad}_g\eta)
+ &=\tau\kappa_L(\xi,D\eta)
+    +\tau\kappa_L(\xi,[a_g,\eta])\\
+ &=\tau\kappa_L(\xi,D\eta)-\ell_g([\xi,\eta]).
+\end{align*}
+Subtract the right-end cocycle to obtain
+\eqref{eq:m5-relative-tate-pullback}.  If the difference of
+the two symmetric forms is nonzero, choose a commuting pair
+$xe^{ir},xe^{-ir}$ with nonzero difference pairing.  Its cocycle
+value is nonzero, while $d_{\rm CE}\ell_g$ and every other scalar
+coboundary vanish there.  This proves necessity; the displayed
+formula proves sufficiency.
+
+In the central extension convention
+$[(\xi,\alpha),(\eta,\beta)]=([\xi,\eta],c(\xi,\eta))$,
+the graph of a scalar map $t$ is a Lie subalgebra precisely when
+$c(\xi,\eta)=t([\xi,\eta])$.  Here $t=-\ell_g$, giving
+\eqref{eq:m5-framed-splitting}.  Finally
+$a_{gh}=\operatorname{Ad}_{h^{-1}}a_g+a_h$ proves
+\eqref{eq:m5-bridge-composition}.  Restricting the unrestricted
+two-end cocycle to either one of its direct summands proves the
+last statement.
+\end{proof}
+
+The theorem allows a source-equivariant quasi-isomorphic change of
+either complex: the induced trace form is unchanged by
+Corollary~\ref{cor:m5-acyclic-source}.  Adding a contractible
+ghost sector therefore cannot repair unequal forms within this
+class.  Matching can occur by changing the nontrivial graded
+source representation, by a genuine relative construction that
+changes the source operators, or by a different polarization or
+central extension.  Which of these possibilities the actual
+four-dimensional theory supplies remains an independent problem.
+
+There are three limitations to the gluing assertion.  First,
+$\ell_g$ depends on a fixed bridge; its composition law does not
+quantize a fluctuating bridge.  Second, this is a Lie algebra
+splitting.  It does not prove a group extension splits: large
+gauge transformations, integrality and determinant-line holonomy
+can retain global information.  Third, the opposite Hardy
+polarizations and the unrestricted loop-current source actions
+have not been derived from the two actual Nahm boundary domains.
+The theorem is an exact target for such a derivation.
+
+\subsection{Why a Tate cocycle is not an Euler-element level shift}
+
+\begin{proposition}[The two scalar pole degrees require different data]
+\label{prop:m5-pole-degree}
+Let $\mathfrak l$ be any even Lie algebra and suppose a current
+Lie conformal algebra has scalar-vacuum central part
+\begin{equation}
+ [J_X{}_{\lambda}J_Y]
+ =J_{[X,Y]}+\omega(X,Y)\mathbf1+
+                         \lambda B(X,Y)\mathbf1,
+ \qquad T\mathbf1=0.
+ \label{eq:m5-general-two-pole}
+\end{equation}
+Then skew-symmetry and Jacobi hold precisely when $\omega$
+is an alternating Lie two-cocycle and $B$ is symmetric and
+invariant.  In particular a nonzero polarized Tate cocycle
+cannot replace $B$ in the double-pole term of a ghost-current
+level shift while keeping this scalar-vacuum presentation.
+\end{proposition}
+
+\begin{proof}
+Skew-symmetry gives
+$\omega(X,Y)=-\omega(Y,X)$ and $B(X,Y)=B(Y,X)$.
+The constant coefficient of the scalar Jacobi identity is the
+Lie cocycle identity for $\omega$.  The separate coefficients
+of the two conformal variables give invariance of $B$.
+Conversely these identities verify the central part of Jacobi;
+its field part is the Lie Jacobi identity.  Since $c_P$ is
+alternating, inserting it as a nonzero $B$ contradicts the
+second skew-symmetry condition.
+\end{proof}
+
+This elementary distinction prevents a common category error.
+The finite ghost contraction
+$\hbar^2\operatorname{Tr}(R_XR_Y)\lambda$ uses an invariant
+symmetric trace pairing.  A polarized trace construction supplies
+an alternating central class instead.  The latter can explain a
+circle simple-pole cocycle and its relative transgression, but
+does not by itself supply the finite holomorphic double-pole
+coefficient, an admitted circle-diagonal composite, or a
+square-zero continuous DS derivation.  Retaining nonconstant
+central fields, changing the product category, or constructing
+a full relative quantum source can alter the hypotheses; each
+requires an actual construction.
+
+\paragraph{What has and has not been achieved.}
+The new continuous analysis gives a source-sensitive necessary
+cancellation criterion, a precise Ward defect when it fails, and
+an exact bridge correction for a polarized loop central class.
+It shows why several apparently similar proposals are not
+interchangeable: an acyclic completion, a parity cancellation,
+a polarization, and a relative source identification supply
+different mathematical data.  It does not prove a continuous
+Frobenius replacement or a nonlinear continuous DS theorem.
+The latter still needs a physical source complex, a compatible
+propagator, a Ward-preserving product domain, and control of
+the nonlinear ghost contractions.

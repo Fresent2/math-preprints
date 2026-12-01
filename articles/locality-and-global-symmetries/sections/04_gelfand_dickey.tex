@@ -1,0 +1,228 @@
+\section{The complete \texorpdfstring{$SL(n)$}{SL(n)} hierarchy}
+\label{sec:gd}
+
+For principal $SL(n)$ reduction, the scalar oper gives both an independent normalization check and a closed expression for every hierarchy charge. The finite quotient used below also provides the simultaneous diagonalization needed in section~\ref{sec:global}.
+
+\subsection{Fixing the Adler factor from the boundary source}
+
+Write
+\begin{equation}
+ L=R^n+\sum_{j=2}^{n}U_jR^{n-j},
+ \qquad
+ I_m=\frac{n}{m}\int_{S^1}\operatorname{res}L^{m/n}\,\dd r,
+ \quad m\geq1.
+ \label{eq:gd-charges}
+\end{equation}
+The symbol $\operatorname{res}$ means the coefficient of $R^{-1}$; its circle integral is cyclic. These are the classical Gelfand--Dickey Hamiltonians. We use the Adler convention
+\begin{equation}
+ \mathcal A_L(X)=(LX)_+L-L(XL)_+.
+ \label{eq:adler-map}
+\end{equation}
+Its overall factor must be compared with the physical source pairing
+\begin{equation}
+ \delta H=2b\int_{S^1}\kappa(\eta,\delta A_r)\,\dd r.
+ \label{eq:physical-source-pairing}
+\end{equation}
+
+For a first-order factor $D_i=R+h_i$, insertion of $X=\phi R^{-1}+\cdots$ in~\eqref{eq:adler-map} gives
+\begin{equation}
+ \mathcal A_{D_i}(X)=-\phi'.
+ \label{eq:first-factor}
+\end{equation}
+The product identity
+\begin{equation}
+ \mathcal A_{AB}(X)=\mathcal A_A(BX)B+A\mathcal A_B(XA)
+ \label{eq:adler-product}
+\end{equation}
+follows by expanding the right-hand side: the middle terms cancel, leaving $(ABX)_+AB-AB(XAB)_+$. Under the cyclic residue pairing, the gradients of a functional of $AB$ with respect to $A$ and $B$ are $BX$ and $XA$. Iterating~\eqref{eq:adler-product}, the scalar Adler bracket is the image of the independent first-order brackets $-\delta_{ij}R$.
+
+The coefficient of $R^{n-1}$ is $c=\sum_i h_i$. Its Dirac reduction to $c=0$ gives
+\begin{equation}
+ P^{\mathrm{Adler,D}}_{ij}
+       =-\left(\delta_{ij}-\frac1n\right)R,
+ \label{eq:adler-cartan}
+\end{equation}
+because $P_{cc}=-nR$. In contrast, the affine source normalization~\eqref{eq:physical-source-pairing} gives the physical Cartan bracket
+\begin{equation}
+ P^{\mathrm{phys}}_{ij}
+       =\frac1{2b}\left(\delta_{ij}-\frac1n\right)R.
+ \label{eq:physical-cartan}
+\end{equation}
+The classical reduced Miura map therefore identifies the entire physical scalar bracket with
+\begin{equation}
+ P_{\mathrm{scalar}}^{\mathrm{phys}}
+      =-\frac1{2b}P_{\mathrm{scalar}}^{\mathrm{Adler,D}}.
+ \label{eq:physical-adler-factor}
+\end{equation}
+This uses the classical factorization and reduction of the Adler bracket, not a quantum Miura construction. The standard Poisson and Hamiltonian properties are reviewed in~\cite{DSKV,DSKVAdler}.
+
+The residue gradient of $I_m$ is $X_m=L^{m/n-1}$, so
+\begin{equation}
+ \mathcal A_L(X_m)=[(L^{m/n})_+,L].
+ \label{eq:gd-lax}
+\end{equation}
+Since $[L^{m/n},L]=0$, the right-hand side is also $-[(L^{m/n})_-,L]$ and has order at most $n-2$. It preserves the trace constraint, hence its Dirac correction vanishes for every $m$, including $m\geq n$. The physical flow is thus $-1/(2b)$ times~\eqref{eq:gd-lax} for the complete hierarchy. In particular, $I_1$ acts as $-R/(2b)$; it fixes the translation sign but is not the only basis for the all-flow normalization.
+
+\subsection{Stationarity on the correct orbit}
+
+At $L_0=R^n$,
+\begin{equation}
+ dI_m|_{L_0}(\delta L)
+     =\int\operatorname{res}(R^{m-n}\delta L)\,\dd r.
+ \label{eq:gd-first-variation}
+\end{equation}
+For $m<n$, expanding $R^{m-n}\delta U_j$ yields terms proportional to
+\begin{equation}
+ \binom{m-n}{m-j+1}R^{m-j+1}\delta U_j,
+ \qquad m-j+1\geq0.
+ \label{eq:gd-stationarity-terms}
+\end{equation}
+All derivatives integrate to zero; the only undifferentiated term is $\int\delta U_{m+1}$, which vanishes on the nonzero-mode tangent of the fixed orbit. For $m\geq n$, $R^{m-n}\delta L$ is already differential, so its residue is zero on the entire scalar-coefficient tangent space. Every $I_m$ is therefore stationary where the trace formula is applied.
+
+This does not justify deleting scalar zero modes before restricting the nonlinear source. For example, at $n=2$ a Miura coordinate can be chosen so that
+\begin{equation}
+ U_2=h'-h^2,\qquad I_1=-\int h^2\,\dd r.
+ \label{eq:miura-orbit-example}
+\end{equation}
+A zero-mean $h$ still induces a quadratic constant component of $U_2$. Setting that component to zero by hand would remove the Hessian of the physical source. The order of operations is restriction to the orbit, expansion, and then Fourier cutoff.
+
+\subsection{Linearization as multiplication in a quotient}
+
+Consider a single Fourier perturbation
+\begin{equation}
+ \delta L=e^{pr}a(\xi),\qquad \deg a\leq n-2,
+ \qquad \Delta_j(\xi)=(\xi+p)^j-\xi^j.
+ \label{eq:delta-polynomials}
+\end{equation}
+The formal variable $\xi$ represents the circle derivative. It is unrelated to the spectral coordinate $z$. Write the linear perturbation of $L^{m/n}$ as $e^{pr}b(\xi)$. Linearizing $[L,L^{m/n}]=0$ gives
+\begin{equation}
+ \Delta_n(\xi)b(\xi)=\Delta_m(\xi)a(\xi).
+ \label{eq:fractional-linearization}
+\end{equation}
+The symbol of the linearized Lax flow is
+\begin{equation}
+ \Delta_m a-\Delta_n\left(\frac{\Delta_m a}{\Delta_n}\right)_+
+      =\operatorname{rem}_{\Delta_n}(\Delta_m a).
+ \label{eq:remainder-derivation}
+\end{equation}
+Polynomial division, rather than an expansion restricted to low $m$, proves this identity for every flow.
+
+\begin{proposition}[All-flow quotient]
+\label{prop:quotient}
+For $p\ne0$, the linearized physical Hamiltonian action of $I_m$ on
+\begin{equation}
+ V_p=\CC[\xi]/(\Delta_n)
+ \label{eq:quotient-space}
+\end{equation}
+is $-1/(2b)$ times multiplication by $\Delta_m$. All these actions commute. Their common eigenvectors are supplied by evaluation at
+\begin{equation}
+ \xi_a=\frac{p}{\zeta_a-1},\qquad
+ \zeta_a=e^{2\pi ia/n},\qquad a=1,\ldots,n-1,
+ \label{eq:quotient-roots}
+\end{equation}
+and their eigenvalues are
+\begin{equation}
+ \boxed{\quad
+ \mu_{m,a}(p)=-\frac{p^m}{2b}q_m(\zeta_a),\qquad
+ q_m(\zeta)=\frac{\zeta^m-1}{(\zeta-1)^m}.
+ \quad}
+ \label{eq:gd-eigenvalues}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The polynomial $\Delta_n$ has degree $n-1$ and the $n-1$ distinct roots~\eqref{eq:quotient-roots}; indeed $\xi_a+p=\zeta_a\xi_a$. Evaluation at the roots is an isomorphism from $V_p$ to $\CC^{n-1}$. It diagonalizes multiplication by any polynomial. At the $a$th root, $\Delta_m(\xi_a)=p^mq_m(\zeta_a)$. Equation~\eqref{eq:physical-adler-factor} supplies the physical factor.
+\end{proof}
+
+\subsection{Every connected two-point coefficient}
+
+For a unit root $\zeta\ne1$,
+\begin{equation}
+ q_m(\zeta^{-1})=\overline{q_m(\zeta)}
+                 =(-1)^{m+1}q_m(\zeta).
+ \label{eq:q-conjugation}
+\end{equation}
+It follows that $i^mq_m(\zeta)$ is purely imaginary. Define the finite positive sum
+\begin{align}
+ \mathcal N_m(n)
+ &=\sum_{a=1}^{n-1}|q_m(\zeta_a)|^2\nonumber\\
+ &=\sum_{a=1}^{n-1}
+ \frac{\sin^2(\pi ma/n)}
+      {2^{2m-2}\sin^{2m}(\pi a/n)}.
+ \label{eq:all-flow-norm}
+\end{align}
+It vanishes precisely when $n\mid m$. In that case $L^{m/n}$ is differential and $I_m=0$. If $n\nmid m$, its $a=1$ summand is strictly positive.
+
+\begin{theorem}[Physically normalized hierarchy traces]
+\label{thm:gd-traces}
+For every $n\geq2$ and $m\geq1$,
+\begin{equation}
+ \boxed{\;
+ \left\langle I_m^{(N)}(z)I_m^{(N)}(w)\right\rangle_{c,\hc^2}
+ =\frac{\hc^2}{16\pi^2b^2}\mathcal N_m(n)
+   \frac{\sum_{k=1}^{N}k^{2m}}{(z-w)^2}.
+ \;}
+ \label{eq:gd-self-trace}
+\end{equation}
+For two distinct charges the coefficient vanishes when $m+\ell$ is odd. When $m+\ell$ is even it equals
+\begin{equation}
+ \left\langle I_m^{(N)}(z)I_\ell^{(N)}(w)\right\rangle_{c,\hc^2}
+ =-\frac{\hc^2i^{m+\ell}}{16\pi^2b^2}
+ \left(\sum_{a=1}^{n-1}q_m(\zeta_a)q_\ell(\zeta_a)\right)
+ \frac{\sum_{k=1}^{N}k^{m+\ell}}{(z-w)^2}.
+ \label{eq:gd-mixed-trace}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+At $p=ik$, equation~\eqref{eq:q-conjugation} gives
+\[
+ \sum_a\mu_{m,a}(ik)^2
+       =-\frac{k^{2m}}{4b^2}\mathcal N_m(n).
+\]
+The negative Fourier mode gives the same self-trace. Substituting their sum in~\eqref{eq:stationary-trace} proves~\eqref{eq:gd-self-trace}. For a mixed trace the two Fourier signs contribute a factor $1+(-1)^{m+\ell}$. If the sum is even, the remaining product of eigenvalues yields~\eqref{eq:gd-mixed-trace}; otherwise it vanishes.
+\end{proof}
+
+The first coefficients are
+\begin{align}
+ \mathcal N_1(n)&=n-1,\nonumber\\
+ \mathcal N_2(n)&=\frac{(n-1)(n-2)}3,\nonumber\\
+ \mathcal N_3(n)&=\frac{(n-3)(n-1)(n^2+4n-17)}{80}.
+ \label{eq:low-norms}
+\end{align}
+For example, at $n=4$ these are $3,2,9/16$. At $n=2$, the $m=3$ flow remains nontrivial and $\mathcal N_3(2)=1/16$, whereas all even flows vanish. These examples also show why a statement restricted to generator spins would miss much of the hierarchy.
+
+Under Assumption~\ref{ass:physical-extension}, every nonzero $I_m$ has the locality obstruction of Corollary~\ref{cor:principal-locality}. There is also a useful complex version within the commuting hierarchy.
+
+\begin{corollary}[Finite combinations of hierarchy charges]
+\label{cor:finite-hierarchy}
+Let $H=\sum_m a_mI_m$ be a nonzero finite sum with cutoff-independent complex coefficients, after removing identically zero charges. Its leading self-pairing has a nonzero separated-point divergence.
+\end{corollary}
+
+\begin{proof}
+Let $M$ be the largest remaining index. The unique term of highest degree in the frequency is
+$a_M^2\mathcal N_M(n)\sum_{k=1}^{N}k^{2M}$. Its coefficient is nonzero. Every mixed term involving a smaller index has lower degree and cannot cancel it.
+\end{proof}
+
+Infinite smoothing sums are not covered by this statement. They change the operator class, which is precisely the possibility investigated in section~\ref{sec:hilbert}.
+
+\subsection{Hierarchy Hamiltonians and primary fields}
+
+The hierarchy is a distinguished commuting family, not the set of all primary $W$ generators. This distinction already matters at spin four. Up to total derivatives,
+\begin{equation}
+ I_3=\int\left(U_4-\frac{n-3}{2n}U_2^2\right)\dd r.
+ \label{eq:i3-density}
+\end{equation}
+For $SL(4)$ a primary spin-four coefficient in the same scalar convention is
+\begin{equation}
+ P_4=U_4-\frac12U_3'+\frac15U_2''
+                         -\frac9{100}U_2^2.
+ \label{eq:primary-four}
+\end{equation}
+The integrated densities differ by $(7/200)U_2^2$. In principal DS coordinates their linearized Hamiltonian matrices differ by
+\begin{equation}
+ M_{\int P_4}-M_{I_3}
+       =\frac{7}{40b}R^3\diag(1,0,0).
+ \label{eq:spin-four-difference}
+\end{equation}
+The hierarchy flow $M_{I_3}$ commutes with $M_{I_2}$, whereas the primary flow in~\eqref{eq:spin-four-difference} does not. Thus the all-flow formula and the real-improvement theorem answer related but different questions: the former gives exact coefficients for commuting integrals, while the latter protects nonvanishing under changes of local generating fields.

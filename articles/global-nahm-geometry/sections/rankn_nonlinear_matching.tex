@@ -1,0 +1,188 @@
+\section{Nonlinear global matching in arbitrary special linear rank}
+\label{sec:m4-rankn-nonlinear-matching}
+
+The canonical-period classification is not limited to rank one.
+Use the smooth regular-frame normal domain of
+Lemma~\ref{lem:m4-rankn-proper-radial} and the unique proper
+companion slice of Proposition~\ref{prop:m4-companion-gauge}.
+At $a=1$ the two flat endpoint traces are smooth companion
+connections $B_L(r_+)$ and $B_R(r_-)$ whose $n-1$ oper
+coefficients are arbitrary periodic functions of their indicated
+circle variable.  Let $U_j'=-B_jU_j$, $U_j(0)=1$, and
+$M_j=U_j(2\pi)\in SL_n(\mathbb C)$.
+
+\begin{theorem}[Global nonlinear $SL_n$ oper correspondence]
+\label{thm:m4-rankn-nonlinear-matching}
+The two endpoint opers admit a global bridge if and only if
+$M_L$ and $M_R$ are conjugate semisimple matrices whose
+eigenvalues, counted with multiplicity, have the form
+\begin{equation}
+ \lambda_i=\delta_i e^{\pi k_i},\qquad
+ k_i\in\mathbb Z,\quad \delta_i\in\{1,-1\},\qquad
+ \sum_{i=1}^n k_i=0,\quad\prod_{i=1}^n\delta_i=1.
+ \label{eq:m4-rankn-allowed-monodromy}
+\end{equation}
+For fixed endpoint opers, all bridges form a torsor for
+\begin{equation}
+ Z_{SL_n}(M)
+    \cong S\!\prod_{\lambda}GL_{d_\lambda}(\mathbb C),
+ \label{eq:m4-rankn-bridge-centralizer}
+\end{equation}
+where $d_\lambda$ is the multiplicity of the eigenvalue
+$\lambda$, and $S$ means that the product of block determinants
+is one.  This group is connected.  Every such bridge is
+null-homotopic in $SL_n(\mathbb C)$ and extends to an actual
+complex flat two-ended connection with the prescribed principal
+Nahm residues.  With the full proper gauge group these data
+classify ordinary solutions in the specified domain.
+\end{theorem}
+
+\begin{proof}
+Exactly as in the rank-one proof, every bridge on the universal
+cover is
+\[
+ G=U_L(r_+)C(z)U_R(r_-)^{-1},
+\]
+where $C$ is an entire $SL_n$-valued function, and its three
+period equations are
+\[
+ M_LC=CM_R,\qquad C(z+2\pi)=C(z),\qquad
+ C(z+2\pi i)=M_L^{-1}C(z)M_R^{-1}.
+\]
+Invertibility forces the monodromies to be conjugate.  After
+constant determinant-one changes of frame they are a common
+matrix $M$, the function $C$ centralizes $M$, and
+$C(z+2\pi i)=M^{-2}C(z)$.
+
+Expand $C$ into its holomorphic Fourier--Laurent series
+$C(z)=\sum_{k\in\mathbb Z}C_k e^{ikz}$.  Its vertical
+automorphy gives
+\begin{equation}
+ (M^{-2}-e^{-2\pi k}\mathbf1)C_k=0.
+ \label{eq:m4-rankn-laurent-equation}
+\end{equation}
+Only finitely many integers $k$ can occur, because the indicated
+positive numbers are distinct and $M^{-2}$ has finitely many
+eigenvalues.  Each image of $C_k$ lies in an ordinary eigenspace
+of $M^{-2}$.  At any fixed $z_0$, invertibility of $C(z_0)$
+therefore forces the sum of those eigenspaces to be all of
+$\mathbb C^n$.  Thus $M^{-2}$ is semisimple, with eigenvalues
+among the $e^{-2\pi k}$.
+It follows that $M$ is semisimple as well: the polynomial in
+$M$ obtained from the distinct nonzero eigenvalues of $M^2$
+has the form $\prod_j(M^2-\mu_j)$ and has no repeated roots.
+Consequently each eigenvalue of $M$ is
+$\delta_i e^{\pi k_i}$.
+Since $\det M=1$, its absolute value gives $\sum_i k_i=0$
+and its sign gives $\prod_i\delta_i=1$.
+This proves necessity, including exclusion of every nontrivial
+Jordan block.
+
+Now diagonalize $M$.  Pointwise commutation with $M$ makes
+$C$ block diagonal on its equal-eigenvalue spaces.  If
+$\lambda=\delta_\lambda e^{\pi k_\lambda}$, the Laurent
+equation forces exactly
+\begin{equation}
+ C(z)=\bigoplus_\lambda e^{ik_\lambda z}C_\lambda,
+ \qquad C_\lambda\in GL_{d_\lambda}(\mathbb C),\qquad
+ \prod_\lambda\det C_\lambda=1.
+ \label{eq:m4-rankn-full-intertwiner}
+\end{equation}
+The exponential determinant is one because
+$\sum_\lambda d_\lambda k_\lambda=0$.
+Conversely every such matrix satisfies all the period equations.
+This proves sufficiency and the torsor description.
+The determinant-one block group is connected: its blockwise
+special-linear factors are connected, and the remaining
+determinants form the connected torus
+$\{(t_\lambda):\prod t_\lambda=1\}$.
+Equal absolute values with opposite signs do not enlarge a
+block: the condition $MC=CM$ distinguishes $\lambda$ from
+$-\lambda$, even though their squares agree.
+
+For the extension argument write the common diagonal monodromy
+as $\operatorname{diag}(\lambda_i)$.  Choose integers $\ell_i$
+such that $(-1)^{\ell_i}=\delta_i$ and $\sum_i\ell_i=0$.
+This is possible because the number of negative signs is even:
+start with $\ell_i=0$ or $1$ and change one value by the negative
+of their even sum.  Set
+\[
+ K=\frac12\operatorname{diag}(k_i+i\ell_i),\qquad
+ D_k(z)=\operatorname{diag}(e^{ik_i z}).
+\]
+Then $\operatorname{Tr}K=0$ and $e^{2\pi K}=M$.
+Choose $Q_j\in SL_n$ diagonalizing $M_j$ in this same order,
+and put
+\[
+ K_j=Q_jKQ_j^{-1},\qquad F_j(r)=U_j(r)e^{-rK_j}.
+\]
+These are smooth periodic $SL_n$ loops.  A general bridge is
+\begin{equation}
+ G=F_L(r_+)Q_L
+       e^{r_+K}D_k(z)C_0e^{-r_-K}
+       Q_R^{-1}F_R(r_-)^{-1},
+ \qquad C_0\in Z_{SL_n}(M).
+ \label{eq:m4-rankn-floquet-bridge}
+\end{equation}
+Join $C_0$ to the identity inside the connected centralizer.
+The middle factor remains periodic along this path, since
+$e^{2\pi K}=M$, $D_k(z+2\pi i)=M^{-2}D_k(z)$, and
+every intermediate $C_0$ commutes with $M$.
+There is no need to assume that $C_0$ commutes with $K$:
+within a repeated-eigenvalue block the logarithm branches
+$\ell_i$ may indeed be different.
+
+At $C_0=1$ the middle factor reduces to
+\[
+ \operatorname{diag}\bigl(e^{i(k_i x+\ell_i y)}\bigr).
+\]
+The determinant is one because both integer sums vanish.
+This is the product of one $SL_n$ loop in $x$ and one in $y$;
+each is null-homotopic since $SL_n(\mathbb C)$ is simply
+connected.  The periodic Floquet loops $F_j$ are likewise
+null-homotopic, so the entire bridge is null-homotopic.
+The exact interval construction then extends it, with the
+fixed principal-Weyl factor and singular gauges restoring the
+original right and left residues.  Unique proper companion
+dressing and the normal-gauge comparison prove classification
+modulo the full proper gauge group, as in rank one.
+\end{proof}
+
+\begin{corollary}[Every allowed stratum has a constant oper seed]
+\label{cor:m4-allowed-monodromy-seed}
+Every semisimple conjugacy class satisfying
+\eqref{eq:m4-rankn-allowed-monodromy} occurs as the monodromy of
+a constant regular semisimple companion oper.  It therefore
+occurs in an actual two-ended saddle with identical endpoint
+opers.
+\end{corollary}
+
+\begin{proof}
+Choose integer logarithm branches $\ell_i$ with the prescribed
+parities and sum zero as above.  They may additionally be chosen
+distinct inside each repeated-eigenvalue block: the admissible
+branch vectors form an affine integer lattice of rank $n-1$,
+and the finitely many equations $\ell_i=\ell_j$ are proper
+hyperplanes in it.  A finite union of such hyperplanes cannot
+exhaust that lattice.  Consequently
+\[
+ \beta_i=-\frac12(k_i+i\ell_i)
+\]
+are pairwise distinct and sum to zero.  The companion matrix
+whose characteristic polynomial is
+$\prod_i(t-\beta_i)$ is traceless and regular semisimple, and
+its monodromy $\exp(-2\pi B)$ has the required eigenvalues.
+Taking this same oper at both ends gives a diagonal spectral
+character bridge with entries $e^{i(k_i x+\ell_i y)}$ in its
+eigenbasis.  The preceding theorem gives its bulk extension.
+\end{proof}
+
+This result does not require the instantaneous companion
+matrices $B_j(r)$ to be semisimple.  The semisimplicity condition
+is on their global circle monodromy, and is forced by the two
+spectral periods.  It also distinguishes the ordinary global
+bridge from the higher-rank formal completion: no new assertion
+about a perfect resonant derived stack or a quantum $W_n$
+algebra follows from this ordinary matching classification.
+Allowing different global oper bundles, extra defects, or a
+different singular fluctuation domain changes the stated problem.

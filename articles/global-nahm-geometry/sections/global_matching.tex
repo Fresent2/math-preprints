@@ -1,0 +1,209 @@
+% Mission IV geometry research section.  Conventions and hypotheses are explicit.
+% This is a modular source, not a standalone manuscript.
+
+\section{Global matching of opposite Nahm collars on an elliptic spectral curve}
+\label{sec:m4-global-nahm-matching}
+
+The local two-ended saddle used in Mission III contains the factor
+$\exp(-i\chi(\sigma)\bar z e)$.  It is a legitimate construction on a
+spectral coordinate disc, but is not a periodic gauge transformation on an
+elliptic curve.  Globalization is a matching problem for a holomorphic
+bundle together with its circle holonomy, not merely a comparison of the
+eigenvalues of the holonomy.
+The original opposite polarizations and principal poles are those of
+APT~\cite[\S2.2, eqs.~(2.10)--(2.18)]{APT}; the extra global matching
+calculation below is not contained in that local boundary prescription.
+
+\subsection{The regular collars and the bridge equations}
+
+After a constant Weyl normalization of the right collar, the two regular
+tangential connections to be matched are
+\begin{equation}
+ \mathcal A_L=B(u_L)d\tau+\frac{i\bar a}{2}B(u_L)d\bar z,
+ \qquad
+ \mathcal A_R=B(u_R)d\tau-\frac{i\bar a}{2}B(u_R)d\bar z.
+ \label{eq:m4-regular-collar-pair}
+\end{equation}
+A \emph{bridge} is a smooth, single-valued map
+$G:S^1\times E\to SL_2(\mathbb C)$ such that
+$\mathcal A_L^G=\mathcal A_R$.  It is not divided out by the proper bulk
+gauge group; it records the relative endpoint framing.  Its equations are
+\begin{align}
+ \partial_\tau G&=G B(u_R)-B(u_L)G,\label{eq:m4-bridge-tau}\\
+ \partial_{\bar z}G&=-\frac{i\bar a}{2}
+                         \bigl(G B(u_R)+B(u_L)G\bigr).
+ \label{eq:m4-bridge-bar}
+\end{align}
+
+\begin{theorem}[Complete constant rank-one matching correspondence]
+\label{thm:m4-constant-matching}
+The regular collars \eqref{eq:m4-regular-collar-pair} admit a bridge if
+and only if $u_L,u_R\ne0$ and there are integers $n,k,l$ such that
+\begin{equation}
+ S=\frac{-k-il}{\bar a},\qquad
+ u_L=\frac14(S-in)^2,\qquad
+ u_R=\frac14(S+in)^2,
+ \label{eq:m4-arithmetic-oper-correspondence}
+\end{equation}
+with both factors $S\pm in$ nonzero.  Every such bridge can be chosen
+null-homotopic in $SL_2(\mathbb C)$, and hence determines an actual smooth
+complex flat partial connection on the interval with the two specified
+principal Nahm poles.  This statement does not impose the real moment-map
+equation or identify the five-dimensional integration cycle.
+\end{theorem}
+
+\begin{proof}
+First suppose $u_j=\beta_j^2\ne0$.  The constant matrices
+\[
+ P_\beta=
+ \begin{pmatrix}1&-1/(2\beta)\\ \beta&1/2\end{pmatrix}
+ \in SL_2(\mathbb C)
+\]
+satisfy $P_\beta^{-1}B(\beta^2)P_\beta=
+\operatorname{diag}(\beta,-\beta)$.  For
+$H=P_{\beta_L}^{-1}GP_{\beta_R}$, an entry $H_{\epsilon\eta}$,
+$\epsilon,\eta\in\{+1,-1\}$, obeys
+\[
+ \partial_\tau H_{\epsilon\eta}
+       =(\eta\beta_R-\epsilon\beta_L)H_{\epsilon\eta},\qquad
+ \partial_{\bar z}H_{\epsilon\eta}
+       =-\frac{i\bar a}{2}
+          (\eta\beta_R+\epsilon\beta_L)H_{\epsilon\eta}.
+\]
+The Fourier eigenvalue of $\partial_{\bar z}$ on $e^{i(kx+ly)}$ is
+$(ik-l)/2$.  Consequently this entry is nonzero exactly when
+\begin{equation}
+ \eta\beta_R-\epsilon\beta_L=in,\qquad
+ \bar a(\eta\beta_R+\epsilon\beta_L)=-k-il
+ \label{eq:m4-entry-resonance}
+\end{equation}
+for integers $n,k,l$.  If it exists, the entry is a constant multiple of
+$e^{i(n\tau+kx+ly)}$.  Invertibility requires a nonzero diagonal or
+antidiagonal determinant term.  Its partner entry has the opposite
+Fourier character, so the condition for one entry already supplies the
+condition for its determinant partner.  Choosing $\epsilon=1$ and
+$\eta=s\in\{1,-1\}$ gives
+$s\beta_R-\beta_L=in$ and
+$\bar a(s\beta_R+\beta_L)=-k-il$, which is precisely
+\eqref{eq:m4-arithmetic-oper-correspondence} after squaring.
+
+Conversely let $v=e^{i(n\tau+kx+ly)}$.  If $s=1$ take
+$H=\operatorname{diag}(v,v^{-1})$; if $s=-1$ take
+\[
+ H=\begin{pmatrix}v&0\\0&v^{-1}\end{pmatrix}
+   \begin{pmatrix}0&1\\-1&0\end{pmatrix}.
+\]
+These have determinant one and satisfy both bridge equations.  They are
+null-homotopic: the matrix
+\[
+ H_\theta(v)=
+ \begin{pmatrix}
+  (\cos\theta)v&\sin\theta\\
+  -\sin\theta&(\cos\theta)v^{-1}
+ \end{pmatrix},\qquad 0\le\theta\le\frac\pi2,
+\]
+contracts the diagonal character to a constant Weyl matrix, and that
+constant matrix can be contracted to the identity.  Multiplying by the
+constant diagonalizers preserves null-homotopy.  No logarithm of the
+circle-valued character is required.
+
+If exactly one $u_j$ vanishes, the associated circle holonomy is a
+nontrivial unipotent matrix, while the other is diagonalizable.  They
+cannot be conjugate, contradicting \eqref{eq:m4-bridge-tau}.  If both
+vanish, that equation and circle periodicity force $G$ to centralize
+$\exp(2\pi e)=1+2\pi e$.  Hence it is independent of $\tau$ and has
+the form
+\[
+ G=\begin{pmatrix}p&q\\0&p\end{pmatrix},\qquad p=\pm1.
+\]
+Equation \eqref{eq:m4-bridge-bar} becomes
+$\partial_{\bar z}q=-i\bar a p$.  The integral of a periodic
+$\bar\partial$ derivative over $E$ is zero, whereas the right-hand side
+has nonzero mean.  Thus there is no bridge.
+
+For the bulk realization choose a smooth path $F(\sigma,\tau,z)$ from
+the identity to $GW$, stationary near the endpoints, where
+$W^{-1}eW=-f$ and $W^{-1}fW=-e$.  Then
+$\mathcal A=\mathcal A_L^F$ is a globally defined flat partial
+connection and equals $\mathcal A_L$ on the left and $\mathcal A_R^W$
+on the right.  Apply the singular gauge $S(\sigma)$ equal to
+$\sigma^h$ near $0$ and $(L-\sigma)^{-h}$ near $L$.  Writing
+$t=L-\sigma$, its endpoint forms are
+\begin{align*}
+ A&=\frac{h\,d\sigma}{\sigma}
+    +\left(\frac e\sigma+u_L\sigma f\right)
+         \left(d\tau+\frac{i\bar a}{2}d\bar z\right),\\
+ A&=\frac{h\,d\sigma}{t}
+    +\left(-\frac f t-u_Rt e\right)
+         \left(d\tau-\frac{i\bar a}{2}d\bar z\right).
+\end{align*}
+They have the fixed opposite principal leading residues and polarizations.
+\end{proof}
+
+\begin{corollary}[Two distinct matching mechanisms at equal oper value]
+For $u_L=u_R=\beta^2\ne0$, matching is possible exactly when
+\begin{equation}
+ 2\beta\in i\mathbb Z
+ \quad\hbox{or}\quad
+ \bar a\beta\in\frac12(\mathbb Z+i\mathbb Z).
+ \label{eq:m4-two-matching-branches}
+\end{equation}
+The first branch is a circle-dependent Weyl bridge and corresponds to
+central circle holonomy.  The second is a spectral-character bridge.
+Neither branch may be omitted.  The nilpotent point $u=0$ belongs to
+neither admissible family, despite the formal eigenvalue resonance at
+$\beta=0$.
+\end{corollary}
+
+\paragraph{General elliptic lattice.}
+For $E=\mathbb C/(2\pi\mathbb Z+2\pi\zeta\mathbb Z)$,
+$\operatorname{Im}\zeta>0$, use $z=x+\zeta y$ and replace
+$(ik-l)/2$ by
+\[
+ \lambda_{k,l}=\frac{\zeta k-l}{2\operatorname{Im}\zeta}.
+\]
+The correspondence is unchanged with
+$S=2i\lambda_{k,l}/\bar a$ in
+\eqref{eq:m4-arithmetic-oper-correspondence}.  Thus the result is an
+intrinsic period-lattice matching condition, not a peculiarity of the
+square metric.
+
+\subsection{A nonsemisimple obstruction invisible to coarse spectral data}
+
+\begin{proposition}[Bundle--holonomy matching retains extension data]
+\label{prop:m4-extension-holonomy}
+At $u_L=u_R=0$, the two regular collars have identical circle-holonomy
+characters.  Their underlying holomorphic rank-two bundles are
+isomorphic nontrivial extensions of $\mathcal O_E$ by $\mathcal O_E$,
+and have the same coarse semisimplification $\mathcal O_E^{\oplus2}$.
+Nevertheless the bundles equipped with their specified circle
+automorphisms are not isomorphic.
+\end{proposition}
+
+\begin{proof}
+The holomorphic structures are
+$\bar\partial\pm i\bar a e\,d\bar z/2$.  Their extension classes are
+the opposite nonzero multiples of $[d\bar z]\in H^{0,1}(E)$.
+Multiplying $e$ by $-1$ by a constant diagonal $SL_2$ transformation
+identifies the two underlying bundles.  It simultaneously sends
+$\exp(-2\pi e)$ to $\exp(2\pi e)$, however, and does not identify the
+specified automorphisms.  A simultaneous isomorphism would be the
+bridge excluded by the additive Dolbeault equation in the preceding
+proof.  The standard classification of degree-zero elliptic bundles
+provides the terminology for these extensions; the incompatibility of
+extension and specified holonomy is the comparison used here.
+\end{proof}
+
+For the bundle classification used in the preceding terminology, see
+Atiyah's $F_r$ construction~\cite[Theorem~5 and its corollaries]{M4Atiyah}.
+The no-bridge statement is proved directly above and does not follow
+from identifying the underlying $F_2$ bundle alone.
+
+This is a concrete failure of matching by coarse spectral invariants.
+Changing the right holomorphic bundle or its specified circle
+automorphism can change the answer, but changes boundary data.  Allowing
+a nonperiodic local bridge as though it were an ordinary gauge
+transformation silently makes precisely that change.  The theorem
+does not exclude other bundle sectors, different polarizations,
+singular insertions, or different global boundary data.
+

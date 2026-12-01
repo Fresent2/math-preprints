@@ -1,0 +1,171 @@
+\section{A necessary boundary antifield extension for exact DS gauge}
+\label{sec:m5phys:boundary-antifield-gap}
+
+The preceding gauge slice is an actual smooth proper gauge slice.
+Writing it as a BV gauge-fixing Lagrangian requires more data than
+its FP derivative.  Here is a concrete domain issue, rather than an
+appeal to an unspecified possible anomaly.
+
+\subsection{The trace conormal which a smooth bulk pairing misses}
+
+Let $\mathcal V$ be the space of smooth regular physical variations
+in the specified Nahm domain, and define the Cartan trace map
+\[
+ j_h:\mathcal V\longrightarrow
+       \mathcal B=C^\infty(Y,\mathbb C)^2,
+ \qquad j_h(a)=(\delta b_{0,L},\delta b_{0,R}).
+\]
+This is a split surjection: extend any prescribed Cartan traces by
+fixed disjoint collar cutoffs, and in each adapted collar keep the
+variation of $c=A_{\bar z}\mp iB/2$ equal to zero.  The resulting
+variation respects all normal and tangential boundary conditions.
+Consequently there is a split exact sequence
+\begin{equation}
+ 0\longrightarrow\mathcal V_{\rm DS}
+   \longrightarrow\mathcal V\xrightarrow{j_h}\mathcal B
+   \longrightarrow0,
+ \qquad \mathcal V_{\rm DS}=\ker j_h.
+ \label{eq:m5phys:trace-conormal-sequence}
+\end{equation}
+In the continuous dual category its dual embeds
+$j_h^*\mathcal B'$ as the conormal of the DS trace slice.
+For a smooth boundary density $\eta=(\eta_L,\eta_R)$ this covector is
+\begin{equation}
+ \langle j_h^*\eta,a\rangle
+   =\int_Y\eta_L\,\delta b_{0,L}
+                       +\int_Y\eta_R\,\delta b_{0,R}.
+ \label{eq:m5phys:trace-conormal-pairing}
+\end{equation}
+It is supported at the endpoints in the normal variable.
+
+By a \emph{smooth bulk weak-BV pairing} we mean the candidate
+antifield space consisting only of smooth regular bulk partial
+two-forms, paired with connection variations by
+$\int_{I\times Y}dz\wedge\operatorname{Tr}(A^*\wedge a)$.
+The term ``weak'' records that this space of smooth densities is
+smaller than the continuous cotangent dual of the space of smooth
+fields.  It is this precisely specified candidate domain, not
+every possible BV--BFV formulation, which the next proposition
+addresses.
+
+\begin{proposition}[An endpoint trace differential is not a smooth
+bulk antifield]
+\label{prop:m5phys:boundary-antifield-obstruction}
+For nonzero smooth $\eta$, the covector $j_h^*\eta$ has no smooth
+bulk density representative under the weak-BV pairing just defined.
+In particular the exact endpoint DS gauge fermion
+\[
+ \Psi_{\rm DS}=\int_Y\bar\rho_L b_{0,L}
+                          +\int_Y\bar\rho_R b_{0,R}
+\]
+does not define a graph $A^*=\delta\Psi_{\rm DS}/\delta A$ inside
+that smooth bulk antifield space for a general nonzero endpoint
+antighost.  It requires a boundary conormal extension or a separate
+boundary reduction compatible with BV--BFV data.
+\end{proposition}
+
+\begin{proof}
+Suppose $\eta_L\ne0$, the other case being identical.  Choose a
+smooth $f$ on $Y$ such that $\int_Y\eta_Lf\ne0$, and a fixed
+smooth cutoff $\kappa$ equal to one near zero and supported in
+$[0,1)$.  For $\varepsilon>0$ choose an admissible variation whose
+left collar components in the adapted coordinates are
+\[
+ \delta B_\varepsilon=
+       \kappa(\sigma/\varepsilon)f(Y)h,
+ \qquad\delta c_\varepsilon=0,\qquad
+ \delta A_{\sigma,\varepsilon}=0,
+\]
+and which vanishes outside that collar.  Its left Cartan trace is
+$f$ for every $\varepsilon$.  Therefore
+$\langle j_h^*\eta,a_\varepsilon\rangle=\int_Y\eta_Lf\ne0$
+is independent of $\varepsilon$.  Pairing the same variations with
+any fixed smooth bulk density is $O(\varepsilon)$, since their
+amplitudes are uniformly bounded and their supports have normal
+width $\varepsilon$.  This contradicts the assumed representation.
+No bound on normal derivatives of $a_\varepsilon$ is needed for
+testing equality of the two functionals on all smooth variations.
+
+In coefficient notation, if $A_r^*$ denotes the density conjugate
+to the regular $B$ coordinate, then $b_0=2\operatorname{Tr}(hB)$
+and the missing contribution is
+\[
+ A_r^*\supset
+  2h\bigl(\bar\rho_L\delta_{\sigma=0}
+                    +\bar\rho_R\delta_{\sigma=L}\bigr),
+\]
+with the induced endpoint orientations understood in the density
+pairing.  This is the distribution exhibited by
+\eqref{eq:m5phys:trace-conormal-pairing}; it is not a smooth
+partial two-form.
+\end{proof}
+
+Thus the precise necessary additional cotangent summand is the
+degree $-1$ copy of
+\[
+ j_h^*\bigl(\Omega^{\rm top}(Y)\oplus\Omega^{\rm top}(Y)\bigr)
+     \ \subset\ j_h^*\mathcal B'[-1],
+\]
+at least for smooth boundary antighost densities.  Equivalently one
+can use independent boundary trace coordinates and their conjugate
+antifields before imposing the trace gluing relation.  The
+nonminimal boundary antighost--multiplier pairs must then be
+included as well.  This is a necessary local conormal sector, not
+a claim that this summand alone is a complete BRST-stable
+boundary theory.  Products of boundary distributions must not be
+inserted into a bulk BV action without such a construction.
+
+By contrast the differential of the radial coordinate $\Gamma$
+is an interval integral with the kernel of
+\eqref{eq:m5phys:normal-ghost-kernel}; after pairing with a smooth
+bulk antighost its transpose is represented by normal integrals
+of smooth densities.  Its existence does not require the endpoint
+delta functional above.  The unresolved domain issue is therefore
+more specific than the assertion that axial gauge is unavailable.
+Smoothness of this transpose does not check its endpoint trace:
+if a BV domain additionally requires the tangential antifield
+trace to lie in $\mathfrak b_-$, the allowed antighost dual and
+the associated endpoint moment conditions must be chosen to
+respect that requirement.  We have not used the FP calculation
+to assert that every smooth antighost supplies an admitted BV
+gauge-fixing graph.
+
+\subsection{The exact scope of the remaining physical question}
+
+The original $q$ and $T_{\rm rel}$ are proper-gauge invariant and
+have classical antifield-free representatives.  The preceding
+obstruction is to realizing a proposed exact endpoint gauge
+fermion inside an undersized smooth bulk antifield space; it is
+not an obstruction to those classical sources, and not a theorem
+against a boundary BV--BFV extension.
+
+To complete the physical comparison one must construct a boundary
+extension and polarization which contain this trace conormal,
+identify its gluing to the actual bulk antifields, and choose a
+source-compatible half-density and fluctuation/residual splitting.
+The remaining bosonic constraint map is explicitly
+\eqref{eq:m5phys:flat-relative-matching}.  Its induced measure and
+the infinite $E$-harmonic circle residual sector are still part
+of that problem.  A total field--antifield superdimension is not
+a substitute for calculating the resulting diagram space and
+source insertions.
+
+The BV--BFV framework separates the boundary polarization,
+residual splitting and quantum state from a classical quotient
+\cite[Sections~2.3--2.4]{M5CMR2018}.  The comparison cylinder
+calculation \cite[Sections~5.3.1--5.3.4]{M5CMW2023} explicitly
+retains ghost--antifield propagators and a residual half-density.
+Those results motivate the required checks; they do not supply
+the missing Nahm endpoint domain by analogy.
+
+The five-dimensional origin also does not justify adding a guessed
+odd circle character to cancel the bosonic source response.
+The passages in APT \cite[Sections~2.1--2.3]{APT} give the MSYM
+fermionic action, require the complex connections to be
+$\mathcal Q$-invariant at the boundaries, and state localization
+to a four-dimensional CS integration cycle.  Applying that
+construction to the present question would require the actual
+localized source map and the surviving fermion boundary kinetic
+domain.  Neither follows from counting the fermions in the
+unlocalized supersymmetry multiplet.  No such cancellation or
+five-dimensional source comparison is proved here.

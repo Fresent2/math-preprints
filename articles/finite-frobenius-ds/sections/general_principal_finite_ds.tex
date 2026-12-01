@@ -1,0 +1,607 @@
+\section{The structural finite principal reduction}
+\label{sec:m4-general-principal-finite}
+
+The explicit rank-one and rank-three computations sit inside a
+finite principal reduction that admits a direct formal existence
+and PBW argument.  The mechanism is the standard principal
+Drinfeld--Sokolov construction, with the finite coefficient trace
+kept explicit.  Closely related nonsemisimple reductions,
+ghost-modified currents, vanishing results and Miura maps appear
+in Molev \cite[sections~2--4]{M4MolevCentralizers2020} and
+Choi--Molev--Suh \cite[section~3]{M4ChoiMolevSuh2026}.
+The point here is to state and prove the precise finite
+Frobenius/derivation version used as a control, without inferring
+any continuum circle construction from it.
+
+Let $\mathfrak g$ be complex simple, with normalized invariant
+form $\kappa$ and dual Coxeter number $h^\vee$.  Fix a principal
+triple $(e,2x,f)$ and its integral principal grading.  Write
+\begin{equation}
+ \mathfrak a=\mathfrak g\otimes A,\qquad
+ \mathfrak n=\mathfrak n_+\otimes A,\qquad
+ \mathfrak p=\mathfrak b_-\otimes A,
+ \qquad\mathfrak a=\mathfrak p\oplus\mathfrak n.
+\end{equation}
+Here $(A,\tau)$ is any finite-dimensional commutative unital
+Frobenius algebra and $D$ is a skew derivation, as in
+Lemma~\ref{lem:m4-Frob-identities}.
+Fix $k_r\in\mathbb C$ and any coefficient
+$\eta\in A[[\hbar]]$; neither invertibility of $\eta$ nor
+$D\eta=0$ is assumed.  Define two forms on $\mathfrak a$ by
+\begin{align}
+ C_D(X\otimes a,Y\otimes b)
+    &=k_r\kappa(X,Y)\tau((Da)b),\\
+ B_\hbar(X\otimes a,Y\otimes b)
+    &=\kappa(X,Y)\tau\bigl((\eta-\hbar h^\vee e_A)ab\bigr).
+ \label{eq:m4-general-principal-forms}
+\end{align}
+The first is a Lie algebra two-cocycle; the second is invariant
+and symmetric.  Use the universal complete current vertex algebra
+with
+\begin{equation}
+ [J_X{}_\lambda J_Y]
+   =\hbar J_{[X,Y]}+\hbar C_D(X,Y)\mathbf1
+                         +\hbar B_\hbar(X,Y)\lambda\mathbf1.
+ \label{eq:m4-general-principal-current}
+\end{equation}
+The completion here is the $\hbar$-adic vertex-algebra category:
+locality and product finiteness hold coefficientwise modulo
+every power of $\hbar$.  An infinite formal state need not
+have a uniform pole bound before reduction modulo such a
+power; this is not a claim about an uncompleted ordinary
+vertex algebra.
+
+\subsection{The principal slice over a differential coefficient algebra}
+\label{sec:m4-principal-delta-slice}
+
+The following argument is the usual principal Drinfeld--Sokolov
+canonical-form construction, written so that its dependence on
+the coefficient derivation is explicit.  The canonical form and
+its uniqueness are classical; see Beilinson--Drinfeld
+\cite[\S1.3 and \S3.4]{M4BDOpers2005}.  The free
+differential-generator statement for classical affine
+$W$-algebras is recorded in De Sole--Kac--Valeri
+\cite[Theorem~3.2 and Corollary~4.1]{M4DSKVStructure}.
+Here the purpose is to check directly that the same finite
+triangular argument works for the coefficient algebra used in
+the finite comparison, including a noninvertible coefficient
+of translation.  It is not an identification with the original
+smooth circle algebra of the four-dimensional theory.
+
+Let $\mathfrak g$ be a complex semisimple Lie algebra, and fix a
+principal $\mathfrak{sl}_2$-triple $(e,2x,f)$.  Write
+\[
+ \mathfrak g_j=\{v:[x,v]=jv\},\qquad
+ \mathfrak b_+=\bigoplus_{j\geq0}\mathfrak g_j,
+ \qquad \mathfrak n_+=\bigoplus_{j>0}\mathfrak g_j,
+ \qquad V=\mathfrak g^e.
+\]
+Thus $\deg f=-1$ and $\deg e=1$.  Let $N_+$ be the
+unipotent group with Lie algebra $\mathfrak n_+$.  The
+principal $\mathfrak{sl}_2$ decomposition gives
+\begin{equation}
+ \mathfrak g_j=[f,\mathfrak g_{j+1}]\oplus V_j
+       \quad(j\geq0),\qquad
+ \ker(\operatorname{ad}f)\cap\mathfrak n_+=0.
+ \label{eq:m4-principal-grade-splitting}
+\end{equation}
+All the vector-space projections and inverses below are fixed
+over $\mathbb C$ before changing the coefficient algebra.
+
+\begin{theorem}[Functorial principal $\delta$-slice]
+\label{thm:m4-principal-delta-slice}
+Let $B$ be any commutative unital $\mathbb C$-algebra equipped
+with a derivation $\delta$.  For
+$q\in\mathfrak b_+\otimes B$ put
+$L_q=\delta+f+q$ and use the gauge convention
+\[
+ L_q^g=g^{-1}L_qg
+   =\delta+g^{-1}(f+q)g+g^{-1}\delta g,
+ \qquad g\in N_+(B).
+\]
+There exist unique $g\in N_+(B)$ and $v\in V\otimes B$
+such that $L_q^g=\delta+f+v$.  Equivalently,
+\begin{equation}
+ N_+(B)\times(f+V)(B)\longrightarrow(f+\mathfrak b_+)(B),
+ \qquad (g,f+v)\longmapsto
+                  (\delta+f+v)^g-\delta
+ \label{eq:m4-principal-slice-isomorphism}
+\end{equation}
+is a bijection, functorial in differential-algebra maps.
+Its coordinate expressions and those of its inverse are
+finite differential polynomials in $\delta$.  No inverse of
+$\delta$ or of any scalar coefficient in $\delta$ is used.
+\end{theorem}
+
+\begin{proof}
+Suppose the components of degrees less than $j$ have already
+been placed in $V$.  Gauge by $\exp(p_{j+1})$, with
+$p_{j+1}\in\mathfrak g_{j+1}\otimes B$.  The only change
+in degree $j$ is
+\begin{equation}
+                   q_j\longmapsto q_j+[f,p_{j+1}].
+ \label{eq:m4-principal-recursion-step}
+\end{equation}
+Indeed, $\delta p_{j+1}$ has degree $j+1$;
+$[q,p_{j+1}]$ has degree at least $j+1$; and the second
+commutator involving $f$ has degree $2j+1\geq j+1$.
+Every further commutator has still higher degree.  The
+expansion of $g^{-1}\delta g$ likewise starts in degree
+$j+1$.  Hence no component of degree less than $j$ changes.
+
+Decompose $q_j$ using
+\eqref{eq:m4-principal-grade-splitting}.  There is a unique
+$p_{j+1}$ whose image under $\operatorname{ad}f$ is minus
+the $[f,\mathfrak g_{j+1}]$ component.  Equation
+\eqref{eq:m4-principal-recursion-step} then normalizes degree
+$j$.  Starting at $j=0$ and continuing to the largest principal
+grade proves existence.  All exponentials, logarithms and
+commutator series are finite because $\mathfrak n_+$ is
+nilpotent and positively graded.  The construction uses only
+addition, multiplication, applications of $\delta$, and
+fixed complex linear maps.  It therefore gives finite
+differential polynomials over every $B$, including rings with
+nilpotents.
+
+For uniqueness, suppose that $g$ carries one slice element to
+another and that $g\ne1$.  Let $p_m$ be the nonzero component
+of smallest principal degree in $\log g$, so $m\geq1$.
+The difference of the two slice connections in degree $m-1$
+is $[f,p_m]$.  It lies both in $V_{m-1}\otimes B$ and in
+$[f,\mathfrak g_m]\otimes B$.  The direct sum
+\eqref{eq:m4-principal-grade-splitting}, which remains a
+direct sum after tensoring over $\mathbb C$, forces
+$[f,p_m]=0$.  Injectivity of $\operatorname{ad}f$ on
+$\mathfrak g_m$ forces $p_m=0$, a contradiction.  Thus
+$g=1$ and the slice element is unique.  The same recursion
+commutes with every map preserving $\delta$, proving the
+functorial assertion.  Replacing the normalizing gauge by its
+inverse gives exactly
+\eqref{eq:m4-principal-slice-isomorphism}.
+\end{proof}
+
+\paragraph{The derivation in the finite Frobenius comparison.}
+Let $A$ be the finite commutative algebra of the comparison,
+let $R$ be the free differential-polynomial algebra in the
+scalar components of the fields, and let $T$ be its jet
+derivation.  On $B=A\otimes R$ set
+\begin{equation}
+ \delta=k_rD_A+\eta T,\qquad \eta\in A,
+ \qquad T\eta=0.
+ \label{eq:m4-general-delta}
+\end{equation}
+Multiplication of a derivation by an element of a commutative
+ring is again a derivation.  Thus
+\eqref{eq:m4-general-delta} is a derivation for every $\eta$,
+regardless of $D\eta$; in addition,
+\begin{equation}
+ [T,\delta]=0,
+ \qquad [D_A,\delta]=(D\eta)T.
+ \label{eq:m4-delta-equivariance}
+\end{equation}
+Repeated applications of $\delta$ automatically retain the
+terms containing $D\eta$.  They cause no obstruction to the
+slice recursion.  The last identity distinguishes this fact
+from equivariance under $D_A$, which does require
+$D\eta=0$ when $T$ acts nontrivially.  Neither a Frobenius
+trace nor its skewness property is needed for the slice
+theorem itself.  Those hypotheses enter when currents and
+Hamiltonian moment-map coordinates are identified using the
+pairing.
+
+The differential-polynomial statement uses the full algebra
+of $T$-jets.  A fixed finite jet truncation is generally not
+preserved by $\delta$ or by the gauge action: applying $T$
+raises jet order.  Each coordinate in the recursion nevertheless
+uses only finitely many jets.  Consequently the theorem is an
+isomorphism of differential-polynomial algebras, or equivalently
+of the associated jet-space functors.  It does not assert
+an isomorphism at each fixed finite jet order.  Under a change
+of the finite coefficient algebra, functoriality requires the
+map to preserve $D$ and $\eta$; trace preservation is a
+separate requirement for the Hamiltonian interpretation.
+
+\paragraph{Classical ghost contraction.}
+For finite-dimensional $A$, the functor
+$N_A(R)=N_+(A\otimes R)$ is a finite-dimensional unipotent
+algebraic group over $\mathbb C$.  Its jet group has polynomial
+coordinate ring, with each polynomial involving finitely many
+jet coordinates.  The slice isomorphism is equivariant: in
+the coordinates $q=(\delta+f+v)^g-\delta$, a further gauge
+$h$ acts by $(g,v)\mapsto(gh,v)$.  Its classical
+Chevalley--Eilenberg differential can therefore be written
+\begin{equation}
+ Qg=gc,\qquad Qc=-\tfrac12[c,c],\qquad Qv=0,
+ \qquad [Q,T]=0.
+ \label{eq:m4-principal-CE-group-coordinates}
+\end{equation}
+Here $c$ is the odd $\mathfrak n_+(A)$-valued ghost, and
+all its $T$-jets are included.  Under the polynomial
+Maurer--Cartan change of odd variables, this is precisely
+the algebraic de Rham complex of the jet-unipotent factor,
+tensored with the differential-polynomial algebra of the
+slice.
+
+For completeness, use exponential coordinates $p_i$ on
+$N_A$ and their jets $p_i^{(m)}$.  These are affine polynomial
+coordinates because $N_A$ is unipotent in characteristic zero.
+Let
+\[
+ E=\sum_{i,m}p_i^{(m)}\frac{\partial}{\partial p_i^{(m)}}.
+\]
+The contraction $\iota_E$ satisfies
+$d\iota_E+\iota_Ed=\mathcal L_E$; on a homogeneous monomial
+the last operator is its total degree in the $p_i^{(m)}$ and
+$dp_i^{(m)}$.  Divide $\iota_E$ by this positive integer on
+positive-degree monomials and set it to zero on constants.
+Although the coordinates are infinite in number, every
+polynomial uses finitely many of them, so this is a defined
+algebraic contraction.  It follows that
+\begin{equation}
+ H^j_{\mathrm{CE}}=
+ \begin{cases}
+  \mathbb C[\text{scalar components of }V(A)
+                    \text{ and all their }T\text{-jets}],&j=0,\\
+  0,&j\ne0.
+ \end{cases}
+ \label{eq:m4-principal-classical-cohomology}
+\end{equation}
+There are $(\operatorname{rank}\mathfrak g)\dim A$
+independent scalar differential generators.
+
+In the unreduced classical moment-map complex, the positive
+current constraints are independent linear field coordinates,
+and so are their jets.  Their level set is
+$f+\mathfrak b_+(A)$ under the nondegenerate Frobenius-current
+pairing.  The constraint ideal is gauge-stable: the principal
+character annihilates $[\mathfrak n_+,\mathfrak n_+]$, and
+both central current cocycles vanish on two positive-root
+arguments.  The classical BRST differential therefore splits
+as the equivariant Koszul differential plus the gauge
+Chevalley--Eilenberg differential.
+
+There is a direct polynomial justification of this comparison
+without an unqualified infinite-jet spectral sequence.  Write
+$x_\alpha$ for all constraint coordinates and their jets and
+$b_\alpha$ for their odd Koszul partners.  The Koszul
+contraction is the normalized Euler operator
+$\sum_\alpha b_\alpha\partial/\partial x_\alpha$ on
+positive total $(x,b)$-degree.  It is defined on each finite
+polynomial.  The gauge differential is affine in the current
+coordinates and preserves antighost number; in particular it
+never increases current-polynomial degree.  Each composition
+of this differential followed by the Koszul contraction lowers
+current-polynomial degree by one.  Consequently the
+perturbation series for the contraction is finite on every
+polynomial, with only finitely many jets appearing at each
+step.  Its transferred differential on the level set is just
+the induced gauge differential: every putative higher term
+contains a Koszul partner and is killed by the projection
+$x=b=0$.  Thus the equivariant Koszul reduction leaves
+exactly the above gauge Chevalley--Eilenberg complex, and
+the same degree-zero answer is the classical BRST cohomology.
+This supplies a
+classical input for a separately justified quantum PBW or
+deformation argument; by itself it proves neither a quantum
+normal-ordering formula nor a quantum identification with the
+physical Nahm boundary.
+
+\paragraph{Rank-one sign check.}
+With
+$H_0=\operatorname{diag}(1,-1)$ and
+$f=E_{21}$, write
+$f+q=f+\tfrac12H H_0+F E_{12}$.  Gauging by
+$\exp(pE_{12})$ gives
+\[
+ H\longmapsto H-2p,\qquad
+ F\longmapsto F+Hp-p^2+\delta p.
+\]
+Hence $p=H/2$ gives the scalar slice coordinate
+\begin{equation}
+                 U_{\mathrm{cl}}=F+\tfrac14H^2
+                                      +\tfrac12\delta H.
+ \label{eq:m4-general-delta-rankone}
+\end{equation}
+If fields are labeled by the Frobenius pairing and $D$ is
+skew for that pairing, the last term reads
+$-\tfrac12k_r H(Da)+\tfrac12T H(\eta a)$ after pairing with
+$a\in A$.  This agrees with the classical limit of the
+rank-one comparison conventions.  In particular, the
+$D\eta\ne0$ case changes the recursion through subsequent
+applications of $\delta$, rather than invalidating the
+canonical slice.
+
+\subsection{A finite cubic ghost and its exact small complex}
+
+Choose a complex basis $u_i$ of $\mathfrak n$, let
+$[u_i,u_j]=f_{ij}^{\ k}u_k$, and put
+$\chi(X\otimes a)=\kappa(f,X)\tau(a)$.
+Adjoin odd ghosts $b_i,c^i$ with
+$[b_i{}_\lambda c^j]=\hbar\delta_i^{\ j}$.
+The full BRST current and differential are
+\begin{align}
+ q&=\sum_i:c^i(J_{u_i}-\chi(u_i)\mathbf1):
+       -\frac12\sum_{i,j,k}f_{ij}^{\ k}:c^ic^jb_k:,\\
+ Q&=\hbar^{-1}q_{(0)}.
+ \label{eq:m4-general-principal-Q}
+\end{align}
+The ghost numbers of $c^i,b_i$ are $1,-1$.
+
+\begin{lemma}[Finite quantum constraint differential]
+\label{lem:m4-general-finite-Q}
+The operator $Q$ in \eqref{eq:m4-general-principal-Q} is an
+integral continuous vertex derivation and satisfies $Q^2=0$.
+Let $\pi_{\mathfrak p},\pi_{\mathfrak n}$ be the two projections
+and, for $X\in\mathfrak p$, put
+\begin{equation}
+ R_X=\pi_{\mathfrak n}\operatorname{ad}_X|_{\mathfrak n},\qquad
+ G(R)=\sum_{i,j}R_i^{\ j}:b_jc^i:,
+ \qquad \widehat J_X=J_X+G(R_X).
+ \label{eq:m4-general-modified-current}
+\end{equation}
+The vertex subalgebra $\mathcal C_{\rm sm}$ generated by
+$\widehat J_X$ for $X\in\mathfrak p$ and the $c^i$ is
+$Q$-stable.  Its exact differential is
+\begin{align}
+ Qc^i&=-\frac12\sum_{j,k}f_{jk}^{\ i}:c^jc^k:,\\
+ Q\widehat J_X
+ &=\sum_i:c^i\widehat J_{\pi_{\mathfrak p}[u_i,X]}:
+   +\sum_i\bigl(\chi(\pi_{\mathfrak n}[u_i,X])+C_D(u_i,X)\bigr)c^i
+       \notag\\
+ &\quad+\sum_i\left(B_\hbar(u_i,X)
+       +\hbar\operatorname{Tr}_{\mathfrak n}
+                        (R_X\operatorname{ad}_{u_i})\right)Tc^i.
+ \label{eq:m4-general-small-Q}
+\end{align}
+The inclusion $\mathcal C_{\rm sm}\hookrightarrow\mathcal C_{
+\rm full}$ is a quasi-isomorphism of complete complexes.
+\end{lemma}
+
+\begin{proof}
+Both central forms vanish on $\mathfrak n\times\mathfrak n$,
+and $\chi([\mathfrak n,\mathfrak n])=0$.
+In $[q_\lambda q]$, the single contractions therefore cancel
+by the Lie Jacobi identity and the character identity.
+Every possible double contraction of the cubic ghost is a
+multiple of
+$\operatorname{Tr}_{\mathfrak n}
+(\operatorname{ad}_{u_i}\operatorname{ad}_{u_j})$.
+This trace is zero: positive principal grading makes the
+endomorphism strictly grade-raising.  These are all possible
+contractions, because each cubic ghost monomial contains only
+one $b$.  Thus $[q_\lambda q]=0$.
+Every contraction producing $q_{(0)}$ on a generator supplies
+a factor $\hbar$.  Its zero mode is a derivation, so this
+divisibility extends to every PBW word and continuously to
+the completion.  Division by that factor defines $Q$ over
+$\mathbb C[[\hbar]]$, and its square is zero without any
+localization.
+
+The maps $R_X$ form a representation of $\mathfrak p$ on
+$\mathfrak a/\mathfrak p\simeq\mathfrak n$.
+The finite ghost identities are
+\begin{align}
+ [G(R){}_\lambda c^i]&=-\hbar\sum_jR_j^{\ i}c^j,\\
+ [G(R){}_\lambda G(S)]
+   &=\hbar G([R,S])+\hbar^2\operatorname{Tr}(RS)\lambda.
+ \label{eq:m4-general-ghost-identities}
+\end{align}
+For an explicit check of the derivative correction in
+\eqref{eq:m4-general-small-Q}, rewrite the cubic term as
+$\frac12\sum_i:c^iG(\operatorname{ad}_{u_i}):$.
+The potentially different ordering term is a multiple of
+$\operatorname{Tr}\operatorname{ad}_{u_i}=0$.
+Calculate $[\widehat J_X{}_\mu q]$ with the noncommutative
+Wick identity.  The central contraction of the two ghost
+currents contributes
+\begin{equation}
+ \frac{\hbar^2\mu}{2}\sum_i
+   \operatorname{Tr}(R_X\operatorname{ad}_{u_i})c^i.
+\end{equation}
+The Wick integral from
+$[G(R_X){}_\mu c^i]=-\hbar(R_X)_j^{\ i}c^j$
+gives the same expression: its index contraction is
+\begin{equation}
+ -\sum_{i,j}(R_X)_j^{\ i} f_{i\ell}^{\ j}
+       =\operatorname{Tr}(R_X\operatorname{ad}_{u_\ell}).
+\end{equation}
+Together these are the full trace correction.
+Skew-symmetry and setting the resulting bracket parameter
+to zero turn $\mu$ into $-T$ with the overall opposite sign,
+yielding the positive $T c^i$ term displayed in
+\eqref{eq:m4-general-small-Q}.
+The terms with an unmodified positive current cancel
+between $QJ_X$ and $QG(R_X)$.  The remaining cubic ghost
+coefficients are the Jacobi identity for
+$X,u_i,u_j$, projected to $\mathfrak n$; they combine with
+the nonpositive current term into
+$:c^i\widehat J_{\pi_{\mathfrak p}[u_i,X]}:$.
+The character and simple-cocycle terms then give precisely
+the second sum in that formula.  This proves both the
+formula and stability of the small subalgebra.
+
+Finally set $K_i=Qb_i$.  The variables
+$K_i,b_i,\widehat J_X,c^i$, with all their jets, give an
+invertible triangular PBW change from the original variables.
+Modulo $\hbar$, the inclusion of the small complex has
+complement the free Koszul pairs $Qb_i=K_i$, $QK_i=0$;
+its cone is acyclic.  If a closed element in the actual
+complete cone is given, solve for a primitive modulo
+$\hbar$, subtract its differential, divide the remainder
+by $\hbar$, and repeat.  Each step solves the same
+classically acyclic cone.  Completeness sums the primitives
+and separatedness proves exactness.  This proves the
+quasi-isomorphism without asserting an exact tensor
+factorization of the quantum normal products.
+\end{proof}
+
+\subsection{The Euler shift, PBW cohomology and Miura map}
+
+The small generator brackets obtained from
+\eqref{eq:m4-general-ghost-identities} are
+\begin{align}
+ [\widehat J_X{}_\lambda\widehat J_Y]
+  &=\hbar\widehat J_{[X,Y]}+\hbar C_D(X,Y)
+    +\hbar\bigl(B_\hbar(X,Y)
+              +\hbar\operatorname{Tr}_{\mathfrak n}R_XR_Y\bigr)\lambda,
+       \notag\\
+ [\widehat J_X{}_\lambda c^i]
+  &=-\hbar\sum_j(R_X)_j^{\ i}c^j,
+       \qquad[c^i{}_\lambda c^j]=0.
+ \label{eq:m4-general-small-brackets}
+\end{align}
+For $X,Y\in\mathfrak p$, a trace can be nonzero only in
+principal degree zero.  For Cartan elements $h,h'$ it is
+\begin{align}
+ \operatorname{Tr}_{\mathfrak n}
+       (R_{h\otimes a}R_{h'\otimes b})
+ &=\sum_{\alpha>0}\alpha(h)\alpha(h')
+                         \operatorname{Tr}_A M_{ab}\\
+ &=h^\vee\kappa(h,h')\tau(e_Aab).
+ \label{eq:m4-general-Euler-level}
+\end{align}
+Thus the definition \eqref{eq:m4-general-principal-forms}
+makes $\eta$ exactly the small Cartan level.
+The quotient of $\mathcal C_{\rm sm}$ killing the negative
+root currents and all $c^i$ is the Cartan current algebra
+$\mathcal H_{A,D,\eta}$ with
+\begin{equation}
+ [H_h(a){}_\lambda H_{h'}(b)]
+  =\hbar\kappa(h,h')
+       \bigl(k_r\tau((Da)b)+\tau(\eta ab)\lambda\bigr).
+ \label{eq:m4-general-Cartan-target}
+\end{equation}
+The ideal is stable by \eqref{eq:m4-general-small-brackets},
+and \eqref{eq:m4-general-small-Q} maps into it.  Therefore
+the quotient is a chain map to a complex with zero differential.
+
+\begin{theorem}[Finite principal formal PBW comparison]
+\label{thm:m4-general-principal-PBW}
+For the hypotheses above, the full BRST cohomology is
+concentrated in ghost degree zero.  Its degree-zero part is
+$\hbar$-torsion free and has a topological PBW basis of
+ordered normal products of
+$(\operatorname{rank}\mathfrak g)\dim A$ generators and all
+their $T$-jets.  Modulo $\hbar$, it is the differential
+polynomial algebra of the principal $\delta$-slice with
+\begin{equation}
+ \delta=k_rD_A+\eta_0T,\qquad \eta_0=\eta\bmod\hbar.
+\end{equation}
+The preceding Cartan quotient induces an injective vertex
+homomorphism on cohomology,
+\begin{equation}
+ \mathcal W_{A,D,\eta}(\mathfrak g)
+       \lhook\joinrel\longrightarrow\mathcal H_{A,D,\eta}.
+ \label{eq:m4-general-Miura-injection}
+\end{equation}
+The generators supplied by the formal lifting proof may be
+infinite $\hbar$-adic series.  The theorem does not assert
+that they admit finite polynomial formulas in $\hbar$ for
+every $A,\eta,\mathfrak g$.
+\end{theorem}
+
+\begin{proof}
+The classical limit is the Hamiltonian BRST complex for
+the finite current pairing and the character $\chi$.
+The independent positive-current constraints and their
+jets form a Koszul resolution of $f+\mathfrak b_+(A)$.
+The remaining Chevalley--Eilenberg complex is the gauge
+complex for $\delta+f+q$.
+The functorial principal $\delta$-slice theorem,
+Theorem~\ref{thm:m4-principal-delta-slice}, identifies it with
+the algebraic de Rham complex of the jet-unipotent group,
+tensored with the polynomial algebra of the slice jets.
+The polynomial Euler contraction on the group coordinates
+shows that this cohomology is concentrated in degree zero,
+with the claimed free differential generators.
+No inverse of $\eta_0$ or of $\delta$ enters that proof;
+$D\eta_0\ne0$ merely appears in the iterated differential
+polynomials of the gauge recursion.
+
+Here is the complete formal lifting argument.  If a
+classical degree-zero generator has been lifted to a closed
+element modulo $\hbar^m$, its failure to be closed at the
+next order is a classical degree-one cocycle.
+Classical $H^1=0$ supplies a correction.  Repeating gives
+an actual closed lift in the complete complex.
+Ordered products of these lifts and their jets span
+cohomology: reduce any closed degree-zero element modulo
+$\hbar$, remove the corresponding polynomial in the lifts
+and a classical boundary, and repeat on the remainder.
+Independence follows by taking the lowest nonzero
+$\hbar$ coefficient of a putative relation and using the
+classical polynomial independence.
+
+For a closed element of nonzero ghost degree, the same
+recursive primitive construction proves exactness.
+There is no hidden $\hbar$ torsion in degree zero.
+Indeed, if $\hbar c=Qb$ with $Qc=0$, then $b\bmod\hbar$
+is a degree-minus-one cocycle.  Since that classical
+cohomology vanishes, subtract a boundary from $b$ so that
+$b=\hbar b_1$.  The ambient PBW module is torsion free,
+so $c=Qb_1$.  All steps are defined coefficientwise on
+finite polynomials; no fixed finite jet truncation is
+assumed to be stable under $Q$.
+
+It remains to prove Miura injectivity.
+Choose homogeneous basic invariant polynomials
+$P_i$ on $\mathfrak g$, of degrees $m_i+1$, and use
+$P_i(f+v)$ as coordinates on the principal Kostant slice.
+In the classical
+Cartan restriction the highest ordinary field-degree terms
+are $P_i(H)$, expanded in the finite algebra $A$.
+Terms using $D_A$ or $T$ have lower field degree: those
+derivations preserve the degree of a field, whereas the
+top terms in the finite principal recursion come from
+products of Cartan fields.
+Equivalently this is the leading term of the ordinary
+Kostant restriction $f+H$, whose invariant values are
+the Chevalley restrictions $P_i(H)$.
+
+At $H=h_{\rm reg}\otimes1_A$, with $h_{\rm reg}$ a regular
+Cartan element, the Jacobian of the coefficient map is
+the nonsingular Chevalley Jacobian tensored with $I_A$.
+For all jets up to any finite order, its prolonged
+polynomial map has block triangular Jacobian with the
+same invertible diagonal blocks.  The map on polynomial
+coordinate algebras is therefore injective.
+Giving the source generators their degrees $m_i+1$
+and comparing highest degree proves classical Miura
+injectivity, including all $T$-jets.
+Finally, if an element of quantum cohomology maps to zero,
+its first nonzero $\hbar$ coefficient would lie in that
+classical kernel.  Separatedness and the established
+PBW freeness exclude this, proving
+\eqref{eq:m4-general-Miura-injection}.
+\end{proof}
+
+\paragraph{Scope and the role of the explicit lower-rank formulas.}
+This proposition extends the finite existence and flatness
+control, not the physical identification.  Its ghosts,
+coevaluation and traces all lie in finite-dimensional vector
+spaces.  Replacing $A$ by smooth circle functions removes
+precisely that finiteness and requires additional definitions
+of diagonal products and renormalized traces.
+The structural theorem also does not calculate the reduced
+quantum coefficients.  The rank-one ordered-cube formula,
+the rank-three complete $A_4$ table and the $A_6$ noncentral
+square are separate exact calculations that supply this
+additional information.
+
+The accompanying \texttt{verify\_principal\_brst.py} gives
+an additional finite check of the generic small-complex
+formula from the \emph{full} cubic BRST current.
+It constructs $\mathfrak{sl}_N$ by matrix commutators and
+uses primitive current/ghost modes, rather than assuming
+the proposed small differential.
+For $N=4$, $A=\mathbb C[x,y]/(x^2,y^2)$, its level is
+$\eta=k_z+\eta_xx+\eta_yy+\sigma\hbar e_A$, so it includes
+$D\eta\ne0$.
+It verifies regularity of the full $q,q$ OPE, all $36$
+modified-current differential identities, all $24$ ghost
+differential identities, and the nine Cartan trace
+identities.  A separate $N=3$ run checks the same formula
+against the previously calculated rank-three case.
+The proof above is uniform in the stated finite data; the
+finite symbolic checks are additional normalization and
+ordering checks, not an extrapolation in rank.

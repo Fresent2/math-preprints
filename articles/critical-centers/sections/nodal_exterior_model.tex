@@ -1,0 +1,346 @@
+% Explicit algebraic presentation of the transported nodal center.
+\section{An exterior-algebra presentation of the nodal center}
+\label{sec:m5-nodal-exterior-model}
+
+The transported product in Section~\ref{sec:m5-full-nodal-center}
+has a concrete presentation by odd jet variables.  These are auxiliary
+algebraic coordinates for the center; no new physical ghost fields or
+fermionic propagator are introduced.
+
+Let
+\begin{equation}
+ \mathcal E=\Lambda_{\mathbb C}
+       (\xi_j,\eta_j\mid j\ge0),\qquad
+ T\xi_j=\xi_{j+1},\quad T\eta_j=\eta_{j+1},
+ \label{eq:m5-exterior-jets}
+\end{equation}
+where every generator is odd and all singular vertex products are zero.
+Give $\xi_j,\eta_j$ charges $-1,+1$, respectively, and denote the
+charge-zero algebra by $\mathcal E^0$.  Every element of
+$\mathcal E^0$ is even, so this is an ordinary commutative
+associative differential algebra.  Write
+\[
+ \xi(a)=\sum_{j\ge0}\frac{a^j}{j!}\xi_j,
+ \qquad
+ \eta(b)=\sum_{j\ge0}\frac{b^j}{j!}\eta_j.
+\]
+For a tuple of length $d$ use
+\[
+ \Delta(\mathbf a)=\prod_{i<j}(a_j-a_i),\qquad
+ \Delta_{\rm cross}(\mathbf a;\mathbf b)
+                          =\prod_{i,j}(b_j-a_i).
+\]
+
+\begin{theorem}[The balanced exterior presentation]
+\label{thm:m5-exterior-center-model}
+There is an isomorphism of commutative differential algebras
+\begin{equation}
+                      \Phi:A_\star\xrightarrow{\ \sim\ }\mathcal E^0
+ \label{eq:m5-exterior-center-isomorphism}
+\end{equation}
+specified on the spanning generating series by
+\begin{equation}
+ \Phi\bigl(\mathsf A(\mathbf a;\mathbf b)\bigr)
+  =\frac{\Delta_{\rm cross}(\mathbf a;\mathbf b)}
+           {\Delta(\mathbf a)\Delta(\mathbf b)}
+        \xi(a_1)\cdots\xi(a_d)\eta(b_1)\cdots\eta(b_d).
+ \label{eq:m5-exterior-generating-map}
+\end{equation}
+Each divided alternating series is a well-defined symmetric formal
+series.  There is no division by any field of the vertex algebra.
+For one charged pair the formula reads
+\begin{equation}
+ \Phi(x_i y_j)
+      =j\xi_i\eta_{j-1}-i\xi_{i-1}\eta_j,
+ \label{eq:m5-exterior-bilinear-dictionary}
+\end{equation}
+where a negative index means zero.
+
+The even derivations $\delta_n$ correspond under $\Phi$ to
+\begin{equation}
+ \delta_n\xi_j=-(j)_n\xi_{j-n},\qquad
+ \delta_n\eta_j=(j)_n\eta_{j-n}.
+ \label{eq:m5-exterior-loop-derivations}
+\end{equation}
+In particular, if $F_k\mathcal E^0$ is their joint nilpotence
+filtration defined as in \eqref{eq:m5-nodal-filtration}, then
+\begin{equation}
+ Z(\mathcal O)\simeq
+      \widehat{\bigoplus_{k\ge0}s^kF_k\mathcal E^0}^{\,(s)}.
+ \label{eq:m5-explicit-complete-exterior-center}
+\end{equation}
+The completion and its finite-PBW interpretation are exactly those
+proved in Theorem~\ref{thm:m5-complete-nodal-center}.
+\end{theorem}
+
+\begin{proof}
+Fix charged bidegree $(d,d)$ and ordinary jet weight $w$ in $R_0$.
+Before quotienting, the restricted dual of this finite-dimensional
+component is the space of homogeneous degree-$w$ polynomials
+separately symmetric in $\mathbf a$ and $\mathbf b$: a functional
+$\ell$ corresponds to
+$\ell(\mathsf A(\mathbf a;\mathbf b))$.
+It annihilates the full differential ideal of $XY$ precisely when
+this polynomial vanishes after setting $a_1=b_1$.  Indeed, the
+specialized generating series is
+\[
+ e^{a_1T}(XY)
+       \prod_{i=2}^d(e^{a_iT}X)
+       \prod_{j=2}^d(e^{b_jT}Y),
+\]
+whose coefficients span that homogeneous ideal component.
+Separate symmetry then forces vanishing on every $a_i=b_j$.
+In the polynomial ring over $\mathbb C$, the distinct linear factors
+$b_j-a_i$ are pairwise coprime, so these conditions are equivalent
+to divisibility by $\Delta_{\rm cross}$.  The quotient remains
+separately symmetric.  Thus
+\begin{equation}
+ (R_0)_{d,d,w}^*\simeq
+ \Delta_{\rm cross}\,
+ \bigl(\mathbb C[\mathbf a]^{S_d}\otimes
+       \mathbb C[\mathbf b]^{S_d}\bigr)_{w-d^2}.
+ \label{eq:m5-node-restricted-dual}
+\end{equation}
+
+Expand the two exterior products in strictly increasing index sets
+$I=(i_1<\cdots<i_d)$ and $J=(j_1<\cdots<j_d)$.
+Their coefficients are alternants
+\[
+ \frac{\det(a_r^{i_t})}{\prod_t i_t!},\qquad
+ \frac{\det(b_r^{j_t})}{\prod_t j_t!}.
+\]
+Each is divisible by its Vandermonde.  The resulting alternant
+quotients form the usual symmetric-polynomial Schur basis.
+Consequently the coefficients on the right of
+\eqref{eq:m5-exterior-generating-map} give exactly a basis of the
+restricted dual in \eqref{eq:m5-node-restricted-dual}, paired with
+the independent exterior monomials $\xi_I\eta_J$.
+This proves well-definedness and bijectivity of the linear map in
+every finite homogeneous component, hence on $A$.
+
+It remains to check the product, where its sign is essential.
+For tuples of lengths $d,e$, moving the $e$ new $\xi$ factors
+past the $d$ old $\eta$ factors contributes $(-1)^{de}$.
+On the other hand,
+\begin{align*}
+ \Delta(\mathbf a,\mathbf c)
+  &=\Delta(\mathbf a)\Delta(\mathbf c)
+                      \prod_{i,j}(c_j-a_i),\\
+ \Delta(\mathbf b,\mathbf d)
+  &=\Delta(\mathbf b)\Delta(\mathbf d)
+                      \prod_{i,j}(d_j-b_i),\\
+ \Delta_{\rm cross}(\mathbf a,\mathbf c;\mathbf b,\mathbf d)
+  &=\Delta_{\rm cross}(\mathbf a;\mathbf b)
+    \Delta_{\rm cross}(\mathbf c;\mathbf d)
+                      \prod_{i,j}(d_j-a_i)(b_i-c_j).
+\end{align*}
+Substituting these identities into
+\eqref{eq:m5-nodal-star-kernel}, the sign from
+$b_i-c_j=-(c_j-b_i)$ is exactly $(-1)^{de}$.
+All other factors cancel.  This proves that $\Phi$ takes the
+transported product to exterior multiplication.  Clearing the
+scalar difference denominators returns the identity to the
+original formal series, as in the full-center theorem.
+
+The scalar quotient of Vandermondes in
+\eqref{eq:m5-exterior-generating-map} is invariant under simultaneous
+translation of all parameters.  Thus applying $T$ to the exterior
+products agrees with applying the sum of all parameter derivatives,
+which proves $T\Phi=\Phi T$.  Finally the derivations in
+\eqref{eq:m5-exterior-loop-derivations} act on the right-hand
+generating series by multiplication by
+$\sum_jb_j^n-\sum_ia_i^n$, exactly as $\delta_n$ acts on the left.
+They therefore commute with $\Phi$ and identify the two filtrations.
+The completed-center statement follows from
+Theorem~\ref{thm:m5-complete-nodal-center}.
+\end{proof}
+
+\subsection{Generators, relations, and the central tower}
+
+Put $z_{ij}=\xi_i\eta_j$.  The exterior neutral algebra has the
+explicit ordinary commutative presentation
+\begin{equation}
+ \mathcal E^0\simeq
+ \frac{\mathbb C[z_{ij}\mid i,j\ge0]}
+ {(z_{ij}z_{kl}+z_{il}z_{kj}\mid i,j,k,l\ge0)},
+ \qquad Tz_{ij}=z_{i+1,j}+z_{i,j+1}.
+ \label{eq:m5-exterior-permanent-presentation}
+\end{equation}
+Repeated rows or columns give zero products, since the characteristic
+is zero.  For distinct rows and columns the relation changes a column
+pairing by its sign.  Straightening therefore leaves one basis monomial
+for each pair of strictly increasing index sets $I,J$ of equal size;
+its image is a nonzero scalar multiple of $\xi_I\eta_J$.
+This proves that the displayed quadratic relations are complete.
+
+Under the localized center isomorphism the integral tower has the
+particularly simple image
+\begin{equation}
+                         C_m\longmapsto s^{m-1}z_{0,m-1}.
+ \label{eq:m5-exterior-tower-dictionary}
+\end{equation}
+The tower and its translates generate the entire finite-PBW localized
+center $Z(\mathcal O_{\rm alg})$ as a differential algebra over
+$\mathbb C[s,s^{-1}]$.  Indeed, all $z_{0,j}$ occur, and
+the translation formula recursively recovers every other row.
+This assertion does not say that the integral center is generated by
+the unlocalized tower without saturation; its exact integral lattice
+is the filtered Rees algebra in
+\eqref{eq:m5-explicit-complete-exterior-center}.
+
+For example, $q\mapsto\xi_0\eta_0$ and
+$Tq\mapsto\xi_1\eta_0+\xi_0\eta_1$.  Hence
+\[
+ (Tq)^2\longmapsto2\xi_0\xi_1\eta_0\eta_1\ne0,
+ \qquad
+ x_0^2y_2^2\longmapsto4\xi_0\xi_1\eta_0\eta_1.
+\]
+This recovers the independent homogeneous-functional check in
+Example~\ref{ex:m5-nodal-translated-product}.  The pairwise zero
+tower products correspond simply to the repeated factor $\xi_0$.
+
+\subsection{Graded size and nilpotence}
+
+Assign the exterior generators weights $j+1/2$ and give a neutral
+monomial with $d$ generators of each charge pair degree $d$.
+This matches ordinary charged jet weight on $A_\star$ under $\Phi$.
+If $(q;q)_d=\prod_{j=1}^d(1-q^j)$, the bivariate Hilbert series is
+\begin{equation}
+ \operatorname{Hilb}(A_\star;t,q)
+       =\sum_{d\ge0}\frac{t^d q^{d^2}}{(q;q)_d^2}.
+ \label{eq:m5-nodal-hilbert-series}
+\end{equation}
+This follows either from \eqref{eq:m5-node-restricted-dual} or by
+choosing two strictly increasing exterior index sets.  In particular,
+at $t=1$ it is $\prod_{j\ge1}(1-q^j)^{-1}$: partition diagrams
+decompose uniquely into a Durfee square of side $d$, together with
+the two partitions along its right and lower sides.
+The underlying charged arc character is also the two-vertex graph
+case of \cite[Theorems 5.10 and 5.13]{M5HaoLi2020}, after shifting
+from generator weight one to ordinary jet weight.  The character
+alone is not a new claim here.
+
+Every positive-pair-degree element of the algebraic exterior algebra
+is nilpotent, because it involves finitely many odd generators.
+Thus the reduced \emph{polynomial} integral center is $\mathbb C[s]$,
+and the reduced finite-PBW localized center is
+$\mathbb C[s,s^{-1}]$.  To see the integral assertion, localize in
+$s$ and use the exterior model; nilpotence descends by $s$-torsion
+freeness.  Conversely the scalar polynomial part cannot be nilpotent.
+
+\begin{proposition}[Completion contains nonnilpotent augmentation elements]
+\label{prop:m5-completion-nonnilpotent}
+The augmentation kernel of $Z(\mathcal O)$ is topologically nil,
+but contains elements which are not nilpotent.  In the completed
+Rees presentation one example is
+\begin{equation}
+                       a=\sum_{i\ge0}s^{3i}z_{ii}.
+ \label{eq:m5-completion-nonnilpotent}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For each fixed $N$, polynomial approximation shows that a sufficiently
+large power of any augmentation element belongs to $s^NZ(\mathcal O)$:
+choose an augmentation-zero polynomial approximation modulo $s^N$
+and use its nilpotence.  This proves the topological statement.
+
+The element $z_{ii}=\xi_i\eta_i$ lies in $F_{2i}\mathcal E^0$,
+because every positive-loop derivation decreases total odd-jet index
+by at least one.  In fact
+\[
+             \delta_1^{2i}z_{ii}=(-1)^i(2i)!z_{00}\ne0.
+\]
+Thus $s^{3i}z_{ii}=s^i(s^{2i}z_{ii})$ belongs to the $i$th
+intrinsic Rees-adic power, proving convergence of
+\eqref{eq:m5-completion-nonnilpotent} in the admitted completion.
+
+The completed Rees algebra embeds into $\mathcal E^0[[s]]$:
+under the center theorem this map is the empty-$H$ coefficient
+followed by $\Phi$.  Its injectivity follows from the coefficient
+recurrences \eqref{eq:m5-completion-coefficient-equations}, and it
+is multiplicative by the transported-product construction and
+polynomial approximation.  In this target, the distinct even
+elements $z_{ii}$ commute and satisfy $z_{ii}^2=0$.  For every
+$m\ge1$, the power $a^m$ has the nonzero coefficient
+\begin{equation}
+        m!s^{3m(m-1)/2}z_{00}z_{11}\cdots z_{m-1,m-1}.
+ \label{eq:m5-completion-nonnilpotent-power}
+\end{equation}
+This is the unique index set of minimal total $s$-exponent among
+sets of $m$ distinct nonnegative indices, so it cannot cancel.
+Its exterior monomial has no repeated odd generator.  Hence
+$a^m\ne0$ for every $m$.
+\end{proof}
+
+The reduced polynomial and localized centers therefore cannot be
+substituted for the reduced algebra of the completed center.
+The parameter completion retains genuinely new algebraic information,
+even though every fixed parameter-order approximation sees only
+nilpotent central data of positive pair degree.
+
+\begin{corollary}[One-point adic support and failure of reduction to commute with completion]
+\label{cor:m5-center-reduction-completion}
+Write $Z_{\rm pol}=Z(\mathcal O_{\rm pol})$ and
+$Z=Z(\mathcal O)=\widehat Z_{\rm pol}^{\,(s)}$.
+For every $N\ge1$,
+\begin{equation}
+              (Z/s^NZ)_{\rm red}\simeq\mathbb C.
+ \label{eq:m5-center-finite-order-reduction}
+\end{equation}
+The ring $Z/sZ$, and hence $Z$, is not Noetherian.
+In particular the underlying topological space of the adic formal
+spectrum with ideal of definition $(s)$ has one point, despite its
+infinite infinitesimal structure.
+
+The natural comparison
+\begin{equation}
+   (\widehat Z_{\rm pol}^{\,(s)})_{\rm red}
+        \longrightarrow
+      \widehat{(Z_{\rm pol})_{\rm red}}^{\,(s)}
+              =\mathbb C[[s]]
+ \label{eq:m5-reduction-completion-comparison}
+\end{equation}
+is surjective and is not injective.  Its kernel contains the
+nonzero class of the element $a$ in
+\eqref{eq:m5-completion-nonnilpotent}.  Thus reduction before
+completion and reduction after completion are different even as
+algebras equipped with the fixed $\mathbb C[[s]]$ base map.
+\end{corollary}
+
+\begin{proof}
+The strict saturated embedding and density proved in
+Theorem~\ref{thm:m5-complete-nodal-center} give
+$Z/s^NZ\simeq Z_{\rm pol}/s^NZ_{\rm pol}$.
+Every element in the polynomial augmentation ideal is nilpotent,
+and $s$ is nilpotent modulo $s^N$.  Since their sum is an ideal
+of nilpotent elements in this commutative ring, its reduction is
+the scalar quotient $\mathbb C$, proving
+\eqref{eq:m5-center-finite-order-reduction}.
+
+Let $J=\ker(Z/sZ\to\mathbb C)$.  The classes of the tower
+$C_m\bmod s=qH^{m-1}$ lie in its pair-degree-one component.
+Every product of two elements of $J$ has pair degree at least two.
+Ordered PBW independence therefore embeds the infinite-dimensional
+span of these classes into $J/J^2$.  A finitely generated ideal
+$J$ would give a finite-dimensional $\mathbb C$-space $J/J^2$,
+so $Z/sZ$ is not Noetherian.  The same follows for $Z$.
+The one-point assertion is only the elementary statement that
+prime ideals containing $(s)$ correspond to primes of $Z/sZ$,
+whose reduction is $\mathbb C$.
+
+Finally the augmentation $\epsilon:Z\to\mathbb C[[s]]$ is
+surjective and kills every nilpotent element because its target is
+reduced.  It therefore induces the displayed comparison on the
+reduced completed ring.  Proposition~\ref{prop:m5-completion-nonnilpotent}
+shows $a\notin\sqrt{0}$, while $\epsilon(a)=0$; this proves
+noninjectivity.  If there were an isomorphism to
+$\mathbb C[[s]]$ compatible with the prescribed base map,
+composing its inverse with this surjection would be the identity
+endomorphism of the base algebra, contradicting the nonzero kernel.
+\end{proof}
+
+No claim about coherence, finite presentation or a classical
+Noetherian formal-scheme structure is implied by the one-point
+support statement.  The non-Noetherianity and the order of the two
+operations are part of the result.

@@ -1,0 +1,326 @@
+\section{The remaining matching Jacobian on the actual semisimple chart}
+\label{sec:m5phys:matching-density}
+
+The normal FP block is not the Jacobian of the spatial constraint.
+That second Jacobian can nevertheless be analyzed explicitly near
+the actual $\beta_0=1/2$ periodic saddle.  In this section only
+$F_{\sigma r}=0$ is imposed.  The transverse equations are not
+used, so all smooth $E$-dependence remains available.
+
+\subsection{The linear matching operator and its singular modes}
+
+Write $B_i=e+q_if$ in the two DS frames.  The retained transport
+$U$ obeys
+\begin{equation}
+ B_R=UB_LU^{-1}-(RU)U^{-1}.
+ \label{eq:m5phys:matching-density-equation}
+\end{equation}
+The actual background $U_0(Y)$ is independent of $r$ and commutes
+with $B_\beta=e+\beta^2f$.  Use the left-trivialized variation
+$\delta U=XU_0$.  The linearized equation is
+\begin{equation}
+ (R+\operatorname{ad}B_\beta)X
+              +u_Rf-\operatorname{Ad}_{U_0}(u_Lf)=0.
+ \label{eq:m5phys:matching-linearization}
+\end{equation}
+In the fixed basis $(e,h,f)$, the matrix of
+$\operatorname{ad}B_\beta$ is
+\[
+ A_\beta=
+ \begin{pmatrix}
+ 0&-1&0\\-2\beta^2&0&2\\0&\beta^2&0
+ \end{pmatrix},\qquad A_\beta^3=4\beta^2A_\beta.
+\]
+Consequently, on a nonzero circle mode,
+\begin{equation}
+ \det(in+A_\beta)=-in(n^2+4\beta^2).
+ \label{eq:m5phys:matching-nonzero-determinant}
+\end{equation}
+At $\beta_0=1/2$ every $n\ne0$ block is invertible.  Its inverse
+can be written without choosing eigenvectors as
+\begin{equation}
+ (\lambda+A_\beta)^{-1}
+   =\frac1\lambda I
+       -\frac{A_\beta}{\lambda^2-4\beta^2}
+       +\frac{A_\beta^2}{\lambda(\lambda^2-4\beta^2)},
+ \qquad\lambda=in.
+ \label{eq:m5phys:matching-inverse}
+\end{equation}
+On a fixed small complex neighborhood of $\beta_0$, this is an
+operator of order $-1$ in the circle variable, uniformly in the
+spectral parameters.  It acts on every elliptic harmonic mode as
+well as on the nonharmonic ones.
+
+At $n=0$ the kernel is $\mathbb CB_\beta$.  Retain that centralizer
+variation, and write the remaining $X_0=x_hh+x_ff$.  If
+$\lambda_0=(u_R)_0-(u_L)_0$ is used as the eliminated scalar
+variable, its coefficient together with this complement is
+\begin{equation}
+ (x_h,x_f,\lambda_0)\longmapsto
+      [B_\beta,x_hh+x_ff]+\lambda_0f
+      =-x_he+2x_fh+(\beta^2x_h+\lambda_0)f.
+ \label{eq:m5phys:matching-zero-block}
+\end{equation}
+Its determinant in the displayed input and output bases is exactly
+$-2$.  The remaining forcing proportional to $(u_L)_0$ is
+$(\operatorname{Ad}_{U_0}-1)f\,(u_L)_0$ and has zero pairing with
+$B_\beta$.  Pairing the zero-mode equation with $B_\beta$ therefore
+gives $(u_R)_0=(u_L)_0$.  It does not set their common value to zero.
+The common infinitesimal Floquet variation is
+$\delta\beta=(u_L)_0/(2\beta)$, and the centralizer coefficient of
+$X_0$ is also free.  Both are functions on $E$ at this stage.
+
+Thus the only circle singular mode at the actual seed is the retained
+centralizer at $n=0$.  If one varies the background toward
+$2\beta\in i\mathbb Z\setminus\{0\}$, the additional modes
+specified by \eqref{eq:m5phys:matching-nonzero-determinant} become
+singular; the present local semisimple chart is not asserted there.
+
+\subsection{A full local parametrization of the matching locus}
+
+For a periodic function $q$ near $\beta_0^2$, let $p(q)$ be the
+unique nearby periodic Riccati solution
+$Rp+p^2=q$.  Put $\beta(q)=\langle p(q)\rangle$ and
+$a(q)=p(q)-\beta(q)$.  Here the mean is taken only in the circle
+direction.  The two Floquet branches are kept fixed near the
+actual simple eigenvalues.
+
+\begin{theorem}[Semisimple relative matching chart]
+\label{thm:m5phys:matching-chart}
+In a neighborhood of $(q_L,q_R,U)=(\beta_0^2,\beta_0^2,U_0)$,
+the full smooth matching locus
+\eqref{eq:m5phys:matching-density-equation} is parametrized
+uniquely by
+\[
+ \beta\in C^\infty(E,\mathbb C),\qquad
+ a_L,a_R\in C^\infty(E\times S^1,\mathbb C),
+       \quad\langle a_L\rangle=\langle a_R\rangle=0,
+ \qquad\kappa\in C^\infty(E,\mathbb C),
+\]
+all sufficiently close to $(\beta_0,0,0,0)$, after fixing the
+Floquet-frame normalization described below.  The endpoint opers
+are
+\begin{equation}
+ q_i=R a_i+(\beta+a_i)^2.
+ \label{eq:m5phys:matching-oper-chart}
+\end{equation}
+The bridge is retained as an explicit centralizer factor; it is
+not quotiented out.
+
+The chart and its inverse are analytic on compatible Banach scales
+$q_i\in C^k(E;H^s(S^1))$, $s>1/2$, with $U$ and the Riccati
+coordinates in $C^k(E;H^{s+1}(S^1))$, and $\beta,\kappa$ in
+$C^k(E)$.  In the smooth intersection they have the
+usual finite-loss tame estimates of a first-order periodic ODE.
+No inverse in the $E$ directions enters the construction.
+\end{theorem}
+
+\begin{proof}
+We choose a fully explicit periodic Floquet gauge.  For
+$p=\beta+a$, put
+\[
+ A=R_0^{-1}a,\quad\langle A\rangle=0,\qquad
+ s=e^A,\qquad
+ t=(R-2\beta)^{-1}(1-s^{-2}),\qquad L_p=1-pf.
+\]
+The first inverse is the mean-zero circle antiderivative; the
+second exists on all periodic functions because $2\beta$ stays
+away from $i\mathbb Z$.  Define
+\begin{equation}
+ C_q=L_p\begin{pmatrix}s&0\\0&s^{-1}\end{pmatrix}
+                         (1+te)L_\beta^{-1}.
+ \label{eq:m5phys:floquet-gauge}
+\end{equation}
+All factors are periodic and have determinant one.  Under the
+convention $B^g=g^{-1}Bg+g^{-1}Rg$, the first factor transforms
+$B(q)$ into $-2ph+e$, because $q=Rp+p^2$.  The diagonal
+factor then gives $-2\beta h+s^{-2}e$.  The upper-unipotent
+factor gives $-2\beta h+e$, because
+$Rt-2\beta t=1-s^{-2}$.  Finally $L_\beta^{-1}$ transforms
+this constant matrix into $B_\beta$.  Hence
+$B(q)=C_qB_\beta C_q^{-1}-(RC_q)C_q^{-1}$ and
+$C_{\beta^2}=1$ exactly.
+
+If $F_q$ is the fundamental matrix with initial value one, the
+same identity implies
+$C_q(r)=F_q(r)C_q(0)e^{rB_\beta}$.  Thus $C_q(0)$ is the
+needed monodromy intertwiner and the formula is an actual Floquet
+gauge.  No eigenvector normalization or logarithm of monodromy is
+left implicit.  The chosen mean-zero antiderivative and the
+periodic inverse commute with circle translations, so this
+normalization is circle-translation equivariant.
+
+Write the known background centralizer bridge as
+\[
+ U_0=P_{\beta_0}
+       \operatorname{diag}(c_0,c_0^{-1})P_{\beta_0}^{-1},
+ \qquad c_0=e^{-ix}
+\]
+(or the inverse, if the opposite transport convention is used).
+The global nonvanishing function $c_0$ is fixed; no global
+logarithm of it is required.  Put
+\begin{equation}
+ C(\beta,\kappa)=P_\beta
+    \operatorname{diag}(c_0e^\kappa,c_0^{-1}e^{-\kappa})P_\beta^{-1},
+ \qquad U=C_{q_R}C(\beta,\kappa)C_{q_L}^{-1}.
+ \label{eq:m5phys:matching-bridge-chart}
+\end{equation}
+This solves \eqref{eq:m5phys:matching-density-equation} directly.
+
+Conversely a matching bridge conjugates the two circle monodromies,
+so the selected logarithms give $\beta(q_L)=\beta(q_R)$.  The
+Riccati inverse determines $a_L,a_R$ uniquely.  The residual matrix
+$C_{q_R}^{-1}UC_{q_L}$ satisfies
+$RC+[B_\beta,C]=0$.  Since $2\beta$ stays away from
+$i\mathbb Z$, its off-diagonal eigenspace components cannot be
+periodic unless zero.  Thus it is independent of $r$ and belongs
+to the centralizer of $B_\beta$.  Its diagonal ratio to $c_0$
+is uniformly near one and has a unique nearby logarithm
+$\kappa$.  This proves uniqueness.
+
+For the analytic assertion, $H^s(S^1)$ is a Banach algebra for
+$s>1/2$, as is $C^k(E;H^s(S^1))$.  The derivative $R+2\beta_0$
+is boundedly invertible from the $H^{s+1}$ scale to the $H^s$
+scale.  The analytic inverse-function theorem therefore gives the
+Riccati inverse on these parameter spaces.  The explicit operations
+in \eqref{eq:m5phys:floquet-gauge}, the nonresonant periodic inverse,
+matrix inversion and the relative scalar logarithm are analytic
+on the corresponding scales.  The constructions agree on
+intersections of the scales by uniqueness.
+
+The tame estimate can also be seen directly.  Linearizing Riccati
+gives $(R+2p)\delta p=\delta q$.  Its periodic inverse is the
+variation-of-constants integral with denominator
+$e^{2\int p}-1$, uniformly nonzero on the chosen neighborhood.
+Differentiating this formula, or using the first-order ODE and
+the product estimate, bounds its $H^{s+1}$ norm by the $H^s$
+norm of the input plus a high coefficient norm times a fixed
+low input norm.  Higher derivatives of the inverse are finite
+compositions of this operator and multiplication.  The explicit
+Floquet gauge consists of the same circle inverses and smooth
+matrix products.  Differentiation in
+$E$ only differentiates their smooth coefficients and introduces
+no inverse differential operator in $E$.  These estimates give
+the asserted smooth finite-loss behavior without introducing any
+quotient or projection which discards the physical harmonic circle
+fields.  Nonlinear spectral dependence can mix individual
+elliptic harmonic components; their invariance as separate
+subspaces is not asserted.
+\end{proof}
+
+With this equivariant normalization, circle translation shifts
+$a_L,a_R$ in their argument and fixes both $\beta$ and $\kappa$.
+This assertion is confined to the present nonresonant semisimple
+branch; it does not remove the circle-charged resonant bridges
+of the separate central-monodromy strata.
+
+The projection of the matching locus to the two oper coordinates is
+the split zero-locus of the $C^\infty(E)$-valued functional
+$\beta(q_L)-\beta(q_R)$, fibered by the centralizer parameter
+$\kappa$.  It is a scalar constraint at each spectral point, with
+normal space $C^\infty(E)$, rather than a codimension-one
+hypersurface in the full field space.  Its linear submersion follows from
+$D\beta(q)[u]=\langle u\rangle/(2\beta)$ at the constant oper.
+The theorem gives a nonlinear realization of this description.
+It does not impose the transverse boundary equations or reduce
+the infinite harmonic physical sector to a finite space.
+
+\subsection{What the finite-regulator determinant does prove}
+
+Here is one explicit finite-dimensional regularity statement.  Take
+circle modes $|n|\leq N$ and any finite space of spectral test
+modes of dimension $d_E$.  In the left-trivialized bridge coordinate
+$U=e^XU_0$, project the smooth matching equation to this finite
+target space.  Eliminate $X_n$ for every $n\ne0$, the $(h,f)$
+complement of $X_0$, and the scalar zero-mode difference
+$\lambda_0$.  Retain the common zero mode and the $B_\beta$
+centralizer component.  At the background the derivative in the
+eliminated variables has determinant
+\begin{equation}
+ \det D_{\rm elim}
+   =(-2)^{d_E}
+      \prod_{n=1}^N
+          \left[n^2(n^2+4\beta^2)^2\right]^{d_E}.
+ \label{eq:m5phys:finite-matching-determinant}
+\end{equation}
+This is nonzero at $\beta_0=1/2$.  Multiplication by the known
+$U_0(Y)$ appears in the forcing from endpoint variations and does
+not change this derivative in the eliminated bridge variables.
+The finite-dimensional implicit-function theorem consequently
+gives a smooth, indeed analytic, constraint chart at every such
+fixed regulator.
+
+If the ambient finite-regulator density is smooth and nonvanishing
+at the saddle, eliminating these regular constraints induces a
+smooth nonvanishing density on the retained variables.  In a
+complex coordinate convention its factor contains
+$(\det D_{\rm elim})^{-1}$; a real contour convention uses the
+appropriate real determinant.  Its nonlinear field dependence
+must be retained.  There is no assertion that this determinant
+is one or that its continuum limit exists.
+
+The projected finite constraint equation is used here only for
+its honest local regularity statement.  It is not identified
+with the full nonlinear continuum matching locus, nor asserted
+to be a regulator preserving all products and BV identities.
+The continuum chart itself was proved independently in
+Theorem~\ref{thm:m5phys:matching-chart}.
+
+\subsection{No bridge source Hessian, and robustness under smooth density}
+
+In the full matching chart the exact original relative source is
+\begin{equation}
+ T_{\rm rel}=2b\int(a_L^2-a_R^2)\,dr.
+ \label{eq:m5phys:no-bridge-source-hessian}
+\end{equation}
+It is independent of $\beta$ and $\kappa$, including mixed
+derivatives with these coordinates.  Thus the centralizer bridge
+and common Floquet parameter add no classical source Hessian.
+They remain variables of the constrained problem, with their
+actual measure and any later transverse equations still to be
+treated.
+
+There is also a precise Gaussian separation.  The explicit
+Floquet chart is circle-translation equivariant, and the actual
+background and the normal gauge construction are invariant under
+that translation.  If the Gaussian gauge fixing, regulator and
+residual prescription preserve this symmetry, then
+\[
+ \langle(a_i)_n\,\delta\beta\rangle_0
+   =\langle(a_i)_n\,\delta\kappa\rangle_0=0,
+ \qquad n\ne0.
+\]
+Indeed translation multiplies the first field by $e^{in\theta}$
+and fixes the second, so invariance forces the covariance to
+vanish.  Equivalently the quadratic kinetic form has no mixed
+block between these charge sectors.  Under this stated Gaussian
+prescription the zero-circle fields cannot change the nonzero-circle
+covariance by a Schur complement.  This is not an integration of
+an arbitrary residual measure.  In particular $\beta(E)$ and
+$\kappa(E)$ before transverse equations must not be confused
+with the finite constant residual factor of the fully on-shell
+relative complex.
+
+At each finite regulator, let an otherwise specified source-independent
+constraint pushforward have a smooth nonzero density $\mu$ near
+the saddle and a fixed nondegenerate Gaussian on its integrated
+fluctuations.  Evaluating retained residual parameters at the
+declared background, or using the separately declared centered
+Gaussian residual state, the normalized connected coefficient
+at order $\hbar^2$ for two stationary insertions depends only on
+their quadratic Hessians and that Gaussian covariance.  Indeed
+$\mu(\sqrt\hbar x)=\mu(0)+O(\sqrt\hbar)$, its constant factor
+cancels in normalization, and each source starts at order
+$\hbar$.  The possible half-integer correction has odd Gaussian
+degree; the first surviving density correction is of higher
+order.  Consequently a smooth nonzero Jacobian from the regular
+matching constraint cannot cancel the established leading
+stationary source response at a fixed regulator.
+
+This last statement requires the displayed hypotheses.  It does
+not cover a singular or vanishing residual measure, a source-dependent
+contour, new unsuppressed classical source terms, an unconstructed
+BV boundary sector, or an exchange of cutoff and perturbative
+limits.  Its contribution is to identify the actual regular
+matching determinant and the exact absence of a bridge source
+Hessian, rather than assuming a trivial measure.

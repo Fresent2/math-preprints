@@ -1,0 +1,92 @@
+\section{Finite normalization checks}
+\label{app:normalizations}
+
+\subsection{The principal Gram matrix in \texorpdfstring{$SL(n)$}{SL(n)}}
+
+Use the defining trace and principal matrices
+\begin{equation}
+ e=\sum_{a=1}^{n-1}E_{a,a+1},\qquad
+ f=\sum_{a=1}^{n-1}a(n-a)E_{a+1,a},\qquad
+ h_{aa}=\frac{n+1-2a}{2}.
+ \label{eq:principal-matrices}
+\end{equation}
+The lowest vectors are $F_m=f^m$, $1\leq m<n$. The adjoint Leibniz rule and $(\ad e)^2f=-2e$ give
+\begin{equation}
+ (\ad e)^{2m}f^m=(-1)^m(2m)!\,e^m.
+\end{equation}
+Moreover,
+\begin{align}
+ \Tr(f^me^m)
+  &=(m!)^2\sum_{a=1}^{n-m}
+           \binom{a+m-1}{m}\binom{n-a}{m}\nonumber\\
+  &=(m!)^2\binom{n+m}{2m+1},
+\end{align}
+by Vandermonde's convolution. Thus
+\begin{equation}
+ \boxed{\quad
+ G_m=(-1)^m(2m)!(m!)^2\binom{n+m}{2m+1}.
+ \quad}
+ \label{eq:sln-gram}
+\end{equation}
+This reproduces the sign used in~\eqref{eq:positive-metric} without requiring a separate normalization for each rank.
+
+For $\mathfrak{sl}_2$, $\kappa(e,f)=1$ and $G_1=-2$. In the residual parametrization
+\begin{equation}
+ \eta=\alpha e+\alpha'h-\tfrac12\alpha''f,\qquad
+ q=-\tfrac12\alpha''',
+\end{equation}
+the action and covariance are
+\begin{equation}
+ S_2=-2\lambda\int qR^{-3}Dq,\qquad
+ q(r,z)q(s,w)\sim-\frac{\hc}{8\pi b}
+                  \frac{R^3\delta_{2\pi}(r-s)}{z-w}.
+ \label{eq:sl2-check}
+\end{equation}
+They fix the same factor and sign as the relative source calculation.
+
+\subsection{The two \texorpdfstring{$SL(3)$}{SL(3)} principal blocks}
+
+For
+\begin{equation}
+ e=E_{12}+E_{23},\qquad f=2(E_{21}+E_{32}),\qquad
+ B=e+uf+vf^2,
+\end{equation}
+the Gram entries are $G_1=-8$ and $G_2=96$. Hence
+\begin{align}
+ S_2&=\lambda\int
+       \left(-8uR^{-3}Du+96vR^{-5}Dv\right),\nonumber\\
+ u(r,z)u(s,w)&\sim-\frac{\hc}{32\pi b}
+                 \frac{R^3\delta_{2\pi}(r-s)}{z-w},\nonumber\\
+ v(r,z)v(s,w)&\sim\frac{\hc}{384\pi b}
+                 \frac{R^5\delta_{2\pi}(r-s)}{z-w}.
+ \label{eq:sl3-kernels}
+\end{align}
+There is no mixed contraction. The first component of a horizontal section obeys
+\begin{equation}
+ (R^3-4uR-2u'+4v)\psi_1=0.
+\end{equation}
+Thus $U_2=-4u$, $U_3=4v-2u'$, and the classical primary combination $U_3-U_2'/2$ is $4v$. This check connects the source-normalized DS variables with the scalar convention of section~\ref{sec:gd}; it does not calculate a quantum central-charge shift.
+
+\subsection{The rotation charge}
+
+For the retained principal boundary representation, the invariant charge
+\begin{equation}
+ T_0=b\int\kappa(B,B)\,\dd r
+\end{equation}
+acts as circle rotation. This can be checked without a local stress-field construction. Along the affine orbit,
+\begin{equation}
+ B(t)=e+t(R+E)\eta+\frac{t^2}{2}[(R+E)\eta,\eta]+O(t^3).
+\end{equation}
+The first variation integrates to zero. With $q=(R+E)\eta$, invariance of $\kappa$ gives the stationary quadratic term
+\begin{equation}
+ T_{0,2}=b\int\kappa(q,R\eta)\,\dd r
+       =b\sum_m\int q^{\mathsf T}G^{(m)}R^{-2m}q\,\dd r.
+\end{equation}
+Its Hessian is $2bG^{(m)}R^{-2m}$, so $M_{T_0}=R\,1_{\g^f}$. The trace formula yields
+\begin{equation}
+ \left\langle T_{0,N}(z)T_{0,N}(w)\right\rangle_{c,\hc^2}
+   =\frac{\rank\g\,\hc^2}{4\pi^2}
+           \frac{\sum_{k=1}^{N}k^2}{(z-w)^2}.
+ \label{eq:rotation-rank}
+\end{equation}
+For $SL(n)$, $I_1=-T_0/(2b)$ up to the constant background value. This agrees with $\mathcal N_1(n)=n-1$ in~\eqref{eq:gd-self-trace}. The derivation tests a physical global source; it does not presuppose the existence of a local quantum stress field.

@@ -1,0 +1,101 @@
+\section{An exact four-dimensional source problem}
+\label{sec:bulk}
+
+Let $M=[0,\ell]_\sigma\times S^1_r\times C$, with $r$ of period $2\pi$ and $z=u+iv$ a flat local coordinate on $C$. We take $\omega=dz$, orient $M$ by $d\sigma\wedge dr\wedge du\wedge dv$, and write $D=\partial_{\bar z}$ and $d\mu_C=du\,dv$. The action and partial connection are
+\begin{equation}
+ S_4=b\int_M dz\wedge\Tr\left(A\wedge d'A+\frac23A^3\right),
+ \qquad b=\frac1{2\pi\hbar_4},\qquad
+ A=a\,d\sigma+B\,dr+\bar a\,d\bar z.
+ \label{eq:action}
+\end{equation}
+The differential $d'$ has components only in $\sigma,r,\bar z$. We use the weight $\exp(iS_4/\hbar_{\rm can})$; $\hbar_{\rm can}$ records contractions independently of the coupling contained in $b$.
+
+For the remainder of the article the gauge algebra is abelian with invariant form one. Impose the complementary polarizations
+\begin{equation}
+ \bar a|_{\sigma=0}=0,\qquad B|_{\sigma=\ell}=0,
+ \qquad \epsilon|_{\sigma=0,\ell}=0
+ \label{eq:boundary-conditions}
+\end{equation}
+for proper gauge parameters. Thus $\delta a=\partial_\sigma\epsilon$, $\delta B=R\epsilon$, and $\delta\bar a=D\epsilon$. The endpoints are framed. Boundary transformations outside this proper class have not been divided out.
+
+The bulk BV complex is the abelian complex
+$\Omega^\bullet([0,\ell]\times S^1)\widehat\otimes\Omega^{0,\bullet}(C)[1]$
+with differential $d'$. Its ordinary-field BRST transformations are $sA=d'c_{\rm gh}$ and $sc_{\rm gh}=0$; antifields provide the cotangent resolution. Before choosing a polarization, the left BFV potential is
+\begin{equation}
+ \lambda\int_{S^1\times C}(\bar a\,\delta B-B\,\delta\bar a)\,dr\,d\mu_C,
+ \qquad \lambda=2ib.
+\end{equation}
+The conditions \eqref{eq:boundary-conditions} make the boundary terms in the following integration by parts vanish:
+\begin{equation}
+ S_4=-\lambda\int
+ \left[2\bar a(\partial_\sigma B-Ra)+B\,Da-a\,DB\right]
+ d\sigma\,dr\,d\mu_C.
+ \label{eq:bulk-density}
+\end{equation}
+
+\subsection{Source-preserving Gaussian reduction}
+
+The useful physical coordinate is the interval holonomy
+\begin{equation}
+ p(r,z)=-\int_0^\ell a(\sigma,r,z)\,d\sigma,
+ \qquad j=Rp.
+ \label{eq:physical-p}
+\end{equation}
+It is invariant under proper gauge transformations off shell. The entire zero-circle-mode field $p_0(z,\bar z)$ is fixed, or treated by a separate residual integral. It has no kinetic term in the calculation below and drops out of all observables considered here.
+
+Decompose
+\begin{equation}
+ a=-p/\ell+\partial_\sigma\xi,\qquad
+ \xi(0)=\xi(\ell)=0,\qquad
+ u=\partial_\sigma B-Ra,
+ \qquad \bar a'=\bar a-D\xi+(\sigma/\ell)Dp.
+\end{equation}
+In the proper gauge $\xi=0$, the right boundary condition gives
+\begin{equation}
+ B(\sigma)=\left(1-\frac\sigma\ell\right)Rp
+                  -\int_\sigma^\ell u(t)\,dt.
+\end{equation}
+Substitution in \eqref{eq:bulk-density} yields the exact identity
+\begin{equation}
+ S_4=\lambda\int(Rp)Dp\,dr\,d\mu_C
+           -2\lambda\int\bar a'u\,d\sigma\,dr\,d\mu_C.
+ \label{eq:exact-split}
+\end{equation}
+The transformation is linear, triangular and local in $z$. The invariant variables satisfy $sp=su=s\bar a'=0$, while $s\xi=c_{\rm gh}$ and $sc_{\rm gh}=0$. The nonminimal antighost pair is contractible.
+
+One may fix $\xi$ directly or impose $\partial_\sigma a=0$. The latter has the field-independent Dirichlet Faddeev--Popov operator $\partial_\sigma^2$, whose Green kernel is fixed by
+\begin{equation}
+ (-\partial_\sigma^2)^{-1}(\sigma,t)
+       =\frac{\min(\sigma,t)\,[\ell-\max(\sigma,t)]}{\ell}.
+\end{equation}
+The resulting determinants cancel in normalized physical correlators. Integration over $\bar a'$ imposes $u=0$, without changing any source depending only on $p$. Consequently \eqref{eq:exact-split} is an exact pushforward for the observables of interest, not only a calculation of the free Hessian. At finite regulator the BRST transformation has unit translation Jacobian, its gauge determinant is constant, and each such source is invariant off shell. The corresponding proper-gauge Ward identity therefore survives the source pushforward. The completed Gaussian observables below are obtained by continuous limits of these invariant insertions.
+
+\subsection{Propagator and Fourier normalization}
+
+Let $E$ be the mean-zero periodic primitive
+\begin{equation}
+ E(t)=\frac12-\frac{t}{2\pi}\quad(0<t<2\pi),
+ \qquad RE=\delta_{2\pi}-\frac1{2\pi}.
+\end{equation}
+Together with $D[1/(\pi(z-w))]=\delta_C(z,w)$, the kinetic term in \eqref{eq:exact-split} gives
+\begin{align}
+ \langle p(r,z)p(s,w)\rangle
+   &=-\frac{\hbar_{\rm can}}{4\pi b}\frac{E(r-s)}{z-w},\\
+ j(r,z)j(s,w)&\sim\frac{\eta}{\kappa}
+             \frac{R\delta_{2\pi}(r-s)}{z-w},
+ \qquad \eta=\frac{\hbar_{\rm can}}{2\pi},\qquad \kappa=2b.
+ \label{eq:physical-covariance}
+\end{align}
+The $u,\bar a'$ and proper-ghost propagators are contacts in the spectral direction. They do not modify the separated Cauchy kernel in \eqref{eq:physical-covariance}.
+
+Set $\phi=p/2$, so $j=2R\phi$, and use the Fourier convention
+\begin{equation}
+ \phi(r)=\sum_{n\ne0}\phi_ne^{inr},\qquad
+ \phi_n(z)\phi_m(w)\sim\frac{\eta\Omega_{nm}}{z-w},
+ \qquad \Omega_{nm}=\frac{c}{n}\delta_{n+m,0},
+ \qquad c=\frac{i}{8\pi\kappa}.
+ \label{eq:primitive-covariance}
+\end{equation}
+These coefficients include the circle Fourier factor $2\pi$. In particular, the $2\pi$ multiplying a heat charge below is separate from the operator trace.
+
+For comparison, a principal rank-one Gaussian obtained from the parabolic orbit has action $ib\int(R\psi)D\psi$ and the same current covariance with $\kappa=b$ \cite{AlekseevShatashvili,CotlerJensen,ACYBosonization,APT}. That comparison fixes the factor of two; none of the subsequent exact bulk statements uses a flat quantum measure for the interacting principal orbit. The singularity $1/(z-w)$ is a holomorphic operator product in a fixed local coordinate, not an equal-real-time commutator.

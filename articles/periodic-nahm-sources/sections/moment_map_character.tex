@@ -1,0 +1,290 @@
+% Mission V continuous branch; intended to follow the physical moment-map calculation.
+\section{The relative cancellation test for a circle moment-map source}
+\label{sec:m5-moment-character}
+
+The physical calculation has a structural simplification: the
+quadratic Hessian of the fixed source and the linear Poisson tensor
+multiply to the infinitesimal circle action.  The following result
+states exactly what this mechanism implies for a graded extension.
+It separates a diagrammatic statement from the additional hypothesis
+that its trace is a trace on a BRST complex.
+
+\subsection{The Gaussian character identity}
+
+Let $V=V_{\bar0}\oplus V_{\bar1}$ be a finite-dimensional
+super vector space equipped with an even nondegenerate Poisson
+tensor $P$.  Thus its even-even matrix block is skew and its
+odd-odd block is symmetric.  Let $H_i$ be even quadratic
+Hamiltonians with Hessians $A_i$.  Their Hamiltonian linear
+actions are denoted $R_i$; either dual-coordinate convention
+$R_i=A_iP$ or $R_i=PA_i$ gives the same trace expressions below.
+Assume that the free field contraction is
+\begin{equation}
+ C(z,w)=c\,P\,G(z,w),\qquad G(w,z)=-G(z,w),
+ \label{eq:m5-character-covariance}
+\end{equation}
+with the usual graded Wick rule.  The scalar $c$ includes the
+chosen Planck factor and all source-independent normalization.
+It must be the same in the sectors being compared, unless the
+weighted version of the formula is used explicitly.
+
+\begin{theorem}[Stationary moment-map character]
+\label{thm:m5-moment-character}
+At the fixed point $v=0$, the connected Gaussian two-source
+response is
+\begin{equation}
+ \langle H_i(z)H_j(w)\rangle_{c,\mathrm{Gauss}}
+ =-\frac{c^2}{2}\operatorname{Str}_V(R_iR_j)G(z,w)^2.
+ \label{eq:m5-moment-character}
+\end{equation}
+The right hand side is invariant under every source-preserving
+invertible linear change of coordinates.  In particular, when
+the fixed source is a moment map for a prescribed circle action
+$R$, its leading response depends on that tangent representation
+and not separately on $P$ or its inverse Hessian.
+
+Suppose $V$ is instead a direct sum of finite-dimensional
+integer circle weight spaces $V_n$, with dimensions growing at
+most polynomially, and $R|_{V_n}=in$.  The Poisson tensor pairs
+$V_n$ with $V_{-n}$, preserving parity.  Give the quadratic source
+the symmetric heat multiplier $w_n=e^{-\epsilon n^2}$,
+$\epsilon>0$.  Then
+\begin{align}
+ \langle H_\epsilon(z)H_\epsilon(w)\rangle_{c,\mathrm{Gauss}}
+ &=-\frac{c^2}{2}\operatorname{Str}_V
+                 (R^2e^{2\epsilon R^2})G(z,w)^2\notag\\
+ &=c^2G(z,w)^2\sum_{n>0}
+                   n^2\operatorname{sdim}(V_n)e^{-2\epsilon n^2}.
+ \label{eq:m5-regulated-moment-character}
+\end{align}
+The expression is absolutely convergent.  It is a controlled
+Gaussian assertion whenever the indicated source and contraction
+belong to the admitted field domain; it does not itself establish
+that admission in an interacting field theory.
+\end{theorem}
+
+\begin{proof}
+In the even block $A_i$ is symmetric and $P$ is skew.  The two
+cross-contractions of the quadratic sources give
+\[
+ \frac12\operatorname{Tr}(A_i C A_j C^{\mathsf t})
+ =-\frac{c^2}{2}\operatorname{Tr}(A_iP A_jP)G^2.
+\]
+In the odd block $A_i$ is skew and $P$ is symmetric.  The
+fermionic Wick sign reverses this answer, giving
+$+(c^2/2)\operatorname{Tr}(A_iP A_jP)G^2$.
+Their sum is exactly the supertrace in
+\eqref{eq:m5-moment-character}.  The tangent actions transform
+by conjugation under a simultaneous coordinate change of the
+source and Poisson tensor, proving invariance.
+
+Circle invariance of the even Poisson tensor gives a perfect
+parity-preserving pairing between $V_n$ and $V_{-n}$.
+Their superdimensions are equal.  The symmetric multiplier
+multiplies both contracted source legs by the same quadratic
+source weight, so the response contains $w_n^2$.  Applying the
+finite formula to successively larger complete weight pairs gives
+the displayed sum.  Polynomial dimension growth and the heat
+factor give absolute convergence and its limit.
+\end{proof}
+
+The sign convention $R=\partial_r$ is used in this section,
+so $R^2$ has eigenvalue $-n^2$.  The derivative $D=-i\partial_r$
+used in Section~\ref{sec:m5-source-traces} has eigenvalue $n$.
+These conventions account for the minus sign between
+$\operatorname{Str}(R^2e^{2\epsilon R^2})$ and the positive
+bosonic Fourier sum.  The source weight is applied to the
+quadratic source, not independently called a primitive-field
+filter; confusing the two would replace $w_n$ by its square.
+
+\subsection{Exact and asymptotic cancellation}
+
+\begin{theorem}[Virtual circle-character criterion]
+\label{thm:m5-character-cancellation}
+Under the hypotheses of
+Theorem~\ref{thm:m5-moment-character}, the regulated response
+vanishes for every $\epsilon>0$ and all separated $z,w$ with
+$G(z,w)\ne0$ if and only if
+\begin{equation}
+                  \operatorname{sdim}(V_n)=0
+                      \quad\hbox{for every }n>0,
+ \label{eq:m5-modewise-cancellation}
+\end{equation}
+assuming $c\ne0$.  It is enough to assume vanishing for an open
+interval of positive heat parameters.
+
+If $\operatorname{sdim}(V_n)=a$ for all sufficiently large
+$n$, then
+\begin{equation}
+ \langle H_\epsilon(z)H_\epsilon(w)\rangle_{c,\mathrm{Gauss}}
+ =c^2G(z,w)^2
+   \left(\frac{a\sqrt\pi}{2^{7/2}\epsilon^{3/2}}+O(1)\right).
+ \label{eq:m5-character-leading}
+\end{equation}
+Changing finitely many modes, adding finitely many residual
+variables, or deleting finitely many resonance modes cannot
+alter this leading coefficient.  They can change the finite
+part and can obstruct exact cancellation after the leading
+coefficient has vanished.
+\end{theorem}
+
+\begin{proof}
+Set $a_n=n^2\operatorname{sdim}(V_n)$.  Polynomial growth
+makes $F(\epsilon)=\sum_{n>0}a_ne^{-2\epsilon n^2}$ analytic
+on $\Re\epsilon>0$.  Vanishing on a real open interval implies
+vanishing on the positive half-plane by analytic continuation.
+If some $a_n$ is nonzero, let $n_0$ be the smallest such index.
+Then
+\[
+ \lim_{\epsilon\to+\infty}
+ e^{2\epsilon n_0^2}F(\epsilon)=a_{n_0}\ne0,
+\]
+because the remaining polynomially bounded tail is exponentially
+smaller.  This contradiction proves necessity; sufficiency is
+immediate.  The Poisson pairing supplied the equality of the
+$n$ and $-n$ superdimensions.  Without that pairing the same
+argument tests their sum, not the two separately.
+
+Finally Poisson summation gives
+\[
+ \sum_{n>0}n^2e^{-2\epsilon n^2}
+ =\frac{\sqrt\pi}{2^{7/2}\epsilon^{3/2}}
+  +O\!\left(\epsilon^{-5/2}
+                 e^{-\pi^2/(2\epsilon)}\right).
+\]
+Finitely many changed terms remain bounded as $\epsilon\to0$,
+which proves the asserted leading asymptotic.
+\end{proof}
+
+There is also a regulator statement that needs no heat expansion.
+If $\operatorname{sdim}(V_n)\ge1$ for every sufficiently large
+$n$, and real multipliers $w_n^{(\alpha)}$ make each regulated
+sum finite while $w_n^{(\alpha)}\to1$ at each fixed mode, then
+\begin{equation}
+ \sum_{n>0}n^2\operatorname{sdim}(V_n)
+                         (w_n^{(\alpha)})^2\longrightarrow+\infty
+ \label{eq:m5-real-regulator-divergence}
+\end{equation}
+provided the finitely many exceptional signed terms stay bounded.
+For any fixed $N$, the positive tail through $N$ converges to its
+unregulated finite sum; these lower bounds become arbitrarily
+large as $N$ increases.  This proves the assertion without a
+uniform cutoff shape, monotonicity, or pointwise positivity of
+$w_n^{(\alpha)}$.  Reality is essential to this argument about
+the ordinary square.  It does not prohibit every complex
+regularization or every renormalized assignment.
+
+\begin{corollary}[Finite-codimension constraints do not change the ultraviolet character]
+\label{cor:m5-finite-codimension-character}
+Let $W$ be finite dimensional and graded, and let
+$V\subset C^\infty(S^1)\otimes W$ be a closed graded
+circle-invariant subspace of finite codimension.  Then
+$V_n\simeq W$ for all but finitely many integer weights.
+If $V$ carries the paired tangent representation and Gaussian
+source data of Theorem~\ref{thm:m5-moment-character}, the
+leading coefficient in \eqref{eq:m5-character-leading} is
+$a=\operatorname{sdim}(W)$.  Adding finite-dimensional bridge
+or residual tangent factors does not change it.
+\end{corollary}
+
+\begin{proof}
+The finite-dimensional quotient inherits a continuous circle
+representation.  After averaging an inner product, it is a
+finite sum of integer weight spaces.  At every weight absent
+from that finite set the quotient map vanishes, so the full
+weight space $e^{inr}W$ lies in $V$.  The asymptotic follows
+from Theorem~\ref{thm:m5-character-cancellation}.
+\end{proof}
+
+For a principal oper presentation the unrestricted coefficient
+space has $\dim W=\operatorname{rank}\mathfrak g$ even
+components.  A smooth fixed-monodromy leaf at a constant
+circle-fixed oper is a possible application when its actual
+linearized constraints have finite codimension.  This gives
+a higher-rank character prediction conditional on a matching
+projected covariance and moment-map source.  It is not an
+all-rank derivation of the four-dimensional boundary Hessian.
+
+For multiple independent stationary moment-map sources the
+corresponding criterion concerns the entire matrix
+\begin{equation}
+ \chi_{ij}(\epsilon)=
+    \operatorname{Str}(R_iR_jW_\epsilon^2),
+ \label{eq:m5-character-matrix}
+\end{equation}
+where the regulator preserves the common weight decomposition
+and each source action.  Cancellation for all source
+coefficients is equivalent to vanishing of this symmetric
+matrix, not merely its contraction with one chosen coefficient
+vector.  In a two-end block-diagonal model the self blocks add
+with squared propagator signs.  Opposite orientations alone
+therefore do not meet this criterion.  A gluing relation that
+identifies the two sources tests only the pullback matrix on
+that smaller source space.
+
+\subsection{When a BRST complex determines the character}
+
+If each $V_n$ in the character calculation is itself a finite
+graded source complex, and its differential commutes with all
+$R_i$, then the finite Hopf supertrace identity gives
+\begin{equation}
+ \operatorname{Str}_{V_n}(R_iR_j)
+  =\operatorname{Str}_{H(V_n,Q)}(R_{i,H}R_{j,H}).
+ \label{eq:m5-modewise-hopf}
+\end{equation}
+Hence source-equivariant acyclic sectors cannot change the
+modewise character in this domain.  When infinite-dimensional
+weights or a non-modewise contraction occur, the admissible
+trace conditions and the defect formula of
+Theorem~\ref{thm:m5-source-supertrace} are required instead.
+
+There are two indispensable qualifications.  First, the space
+$V$ in the Gaussian character theorem is the space actually
+contracted in the diagram.  It cannot be replaced by the full
+BV field--antifield complex merely because that complex has
+matching even and odd dimensions.  Second, a modewise algebraic
+cohomology need not be the cohomology of a smooth completion:
+small divisors and nonclosed ranges can invalidate that
+identification.  Equation~\eqref{eq:m5-modewise-hopf} alone
+does not construct a continuous deformation retract.
+
+Localized sources give a concrete reason for caution.  In a
+Dolbeault complex with $Q=\bar\partial$ and a commuting circle
+action $R$, multiplication by a smooth source profile $f(z)$
+satisfies
+\begin{equation}
+ [Q,M_fR]=M_{\bar\partial f}\wedge R.
+ \label{eq:m5-localized-source-defect}
+\end{equation}
+Thus a source supported in a small holomorphic coordinate
+chart is generally not a chain endomorphism of the global
+Dolbeault complex.  A point-supported source has the analogous
+distributional derivative.  The source and regulator terms in
+\eqref{eq:m5-wheel-defect} then survive.  A full relative
+construction must account for them, including the zero-mode
+projection in a compact-curve Green kernel.  Declaring the
+Euler characteristic of the Dolbeault or BV complex to vanish
+does not evaluate this localized two-source response.
+
+\paragraph{Application scope for the Nahm boundary.}
+At the specified semisimple $SL_2$ seed, the physical branch
+computes a stationary oper source on a fixed monodromy leaf and
+finds $A P=R$ after the appropriate nonzero-mode projection.
+The actual relative source
+$\mathcal T_{\rm rel}=\mathcal T_L-\mathcal T_R$ gives a stronger
+application: the spatial constraint $F_{\sigma r}=0$ identifies
+the selected simple Floquet exponents at the two ends, and their
+contributions cancel exactly in this source.  Its stationarity
+therefore does not require freezing that common monodromy.
+The theorem explains the cancellation of the background
+parameter from the projected responses and gives exact
+tests for a proposed enlarged source sector.  The compact-curve
+harmonic circle modes remain external or belong to a specified
+regular perturbative homogeneous residual state; a finite-regulator
+harmonic covariance correction leaves the double-pole coefficient
+unchanged under the physical branch's stated assumptions.  It does not
+assert that a particular ghost, antifield or bridge sector
+has the required contraction or representation.  Establishing
+that identification, and the relative quantum master equation,
+remains necessary before the character can be called the
+anomaly or cancellation of the full four-dimensional theory.

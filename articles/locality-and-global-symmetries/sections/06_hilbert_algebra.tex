@@ -1,0 +1,201 @@
+\section{A completed Gaussian algebra and the quadratic state criterion}
+\label{sec:hilbert}
+
+The obstruction above leaves a natural constructive question. Which circle smearings and quadratic kernels do define quantum fields for the same Gaussian covariance? A completion should answer this question without assigning a regularized value to an undefined operator trace.
+
+We complete the circle labels in a Hilbert norm determined by the differentiated delta function. This is an auxiliary analytic choice. It does not select a physical contour for complex Chern--Simons theory. Its usefulness is that it makes the distinction between a finite contraction and an existing state precise.
+
+\subsection{Smearing spaces and a strong symplectic form}
+
+For a normalized principal block, the circle pairing of the covariance is proportional to
+\begin{equation}
+ \omega_m(e_k,e_\ell)=(i\ell)^{2m+1}\delta_{k+\ell,0},
+ \qquad e_k(r)=(2\pi)^{-1/2}e^{ikr}.
+ \label{eq:smearing-pairing}
+\end{equation}
+The finite Gram matrix and coupling in~\eqref{eq:physical-covariance} can be absorbed by a complex congruence and constant phases. The resulting space of smearings is
+\begin{equation}
+ E_m=H^{m+1/2}_0(S^1),\qquad
+ \|f\|_m^2=\sum_{k\ne0}|k|^{2m+1}|f_k|^2,\qquad
+ E=\bigoplus_m E_m\otimes\CC^{d_m},
+ \label{eq:smearing-hilbert}
+\end{equation}
+where $d_m$ is the exponent multiplicity. Smooth mean-zero functions are dense. In Darboux coordinates the bilinear form is
+\begin{equation}
+ \omega(f,g)=f^{\mathsf T}Jg,\qquad
+ J^{\mathsf T}=-J,\qquad J^2=-1,\qquad J^\dagger J=1.
+ \label{eq:strong-darboux}
+\end{equation}
+The transpose refers to the chosen complex bilinear coordinate pairing and is not the Hilbert adjoint. The form is bounded and strongly nondegenerate: its map from $E$ to its continuous bilinear dual is a bounded isomorphism.
+
+The positive Sobolev order in~\eqref{eq:smearing-hilbert} is a property of test functions. Coordinate vectors $q$ carry the dual, negative-order norm used in section~\ref{sec:global}. Confusing these two norms would reverse the regularity condition on an observable.
+
+\subsection{Hilbert tensors and continuous Wick products}
+
+Let $a(f,z)$ denote the Gaussian field smeared by $f\in E$, normalized so that
+\begin{equation}
+ a(f,z)a(g,w)\sim\nu\,\frac{\omega(f,g)}{z-w},
+ \qquad \nu=\frac{\hc}{2\pi}.
+ \label{eq:weyl-singularity}
+\end{equation}
+For finite integers $P,J_0\geq0$, define
+\begin{equation}
+ \cV_{P,J_0}
+   =\bigoplus_{p=0}^{P}
+       \Sym_H^p\bigl(E\otimes\CC^{J_0+1}\bigr).
+ \label{eq:hilbert-stage}
+\end{equation}
+The finite factor labels the creation states
+$a(f)_{(-d-1)}\mathbf1$, $0\leq d\leq J_0$. Use the factorial symmetric Fock norm. The directed union
+\begin{equation}
+ \cV_H=\bigcup_{P,J_0<\infty}\cV_{P,J_0}
+ \label{eq:hilbert-state-space}
+\end{equation}
+has finite field degree and finite holomorphic jet order, but completed circle labels. It contains smooth-kernel states densely in every fixed stage. No sum of unbounded field degree or unbounded jet order is implicit in this definition.
+
+\begin{lemma}[Wick continuity]
+\label{lem:wick-continuity}
+Let $K\in E^{\widehat\otimes p}$ and $L\in E^{\widehat\otimes q}$. A contraction of $k$ pairs of indices using $J$ satisfies
+\begin{equation}
+ \|\operatorname{Contr}_k(K,L)\|
+       \leq \|J\|^k\|K\|\|L\|.
+ \label{eq:wick-bound}
+\end{equation}
+Symmetrization does not increase this bound. Wick multiplicities are finite combinatorial factors at fixed $p,q$.
+\end{lemma}
+
+\begin{proof}
+Regroup each tensor into contracted and uncontracted factors. A tensor in a Hilbert tensor product identifies, after the appropriate conjugation, with a Hilbert--Schmidt map between those factors. The contraction becomes a composition of two such maps with $J^{\otimes k}$ between them. The ideal estimate and
+$\|ST\|_2\leq\|S\|_2\|T\|_2$ give~\eqref{eq:wick-bound}. If all indices are contracted, the estimate is simply Cauchy--Schwarz for the tensor pairing; for $k=0$ it is the tensor norm identity. This operation pairs two tensors. It does not take an unbounded trace of a single arbitrary Hilbert tensor.
+\end{proof}
+
+\begin{proposition}[Completed Gaussian vertex algebra]
+\label{prop:completed-vertex}
+The product~\eqref{eq:weyl-singularity}, extended by Wick contraction, defines a vertex algebra on $\cV_H$. Each fixed product coefficient is continuous between suitable finite stages. Its identities also hold after coefficientwise formal completion in $\hc$, without a uniform pole bound for series of increasing jet order.
+\end{proposition}
+
+\begin{proof}
+For fixed input degrees and jet orders there are finitely many contraction patterns and a uniform maximal pole order. Holomorphic differentiation supplies only finite factorial coefficients. For any fixed Laurent coefficient, only finitely many Taylor terms of the uncontracted fields contribute. Lemma~\ref{lem:wick-continuity} therefore extends that coefficient continuously from finite-rank tensors.
+
+The vacuum extends directly, and translation raises the jet stage by one. Finite-rank tensors obey the ordinary Gaussian vertex identities. Each fixed coefficient of skewsymmetry, the Borcherds identity and associativity is a finite sum of continuous maps with the same stage bounds. Density passes these identities to the completion. Applying the argument at each fixed formal quantum order proves the coefficientwise statement.
+\end{proof}
+
+Locality in this proposition is holomorphic locality in the fixed coordinate $z$. A completed circle kernel is generally nonlocal in $r$. Thus the proposition constructs a well-defined algebra for the physical Gaussian without reinstating the full boundary locality excluded by Corollary~\ref{cor:principal-locality}.
+
+\subsection{Quadratic fields and ordinary trace-class central terms}
+
+A symmetric Hilbert--Schmidt kernel $K$ determines the state
+\begin{equation}
+ B_K=\frac12\normal{a^{\mathsf T}Ka},\qquad
+ A_K=KJ.
+ \label{eq:quadratic-state}
+\end{equation}
+The operator $A_K$ is symplectic:
+$A_K^{\mathsf T}J+JA_K=0$. The finite Wick calculation extends continuously to give
+\begin{align}
+ [B_K{}_{\lambda_z}a(f)]
+    &=\nu\,a(A_Kf),\label{eq:quadratic-ward}\\
+ [B_K{}_{\lambda_z}B_L]
+    &=\nu B_{KJL-LJK}
+        -\frac{\nu^2}{2}\lambda_z\Tr(A_KA_L)\mathbf1.
+ \label{eq:quadratic-lambda-bracket}
+\end{align}
+Here $\lambda_z$ is the formal vertex variable, unrelated to the action constant $\lambda=2ib$. The product of two Hilbert--Schmidt operators is trace class, so the central term is an ordinary trace. Moreover,
+\begin{equation}
+ A_{KJL-LJK}=[A_K,A_L].
+ \label{eq:quadratic-commutator}
+\end{equation}
+Cyclicity of the trace makes $\Tr(AB)$ invariant under these commutators. Thus the quadratic Jacobi identity follows directly as well as from Proposition~\ref{prop:completed-vertex}.
+
+The distinction from a formal trace subtraction is substantial. Equations~\eqref{eq:quadratic-ward}--\eqref{eq:quadratic-lambda-bracket} are products of existing states in a specified space; they do not define $B_K$ when $K$ lies outside that space.
+
+\begin{theorem}[Sharp quadratic state criterion]
+\label{thm:quadratic-state}
+An infinitesimal symplectic linear action $A$ on $E$ is the zero-jet, degree-one Ward action of a state in $\cV_H$ if and only if $A$ is Hilbert--Schmidt. With the normalization
+$[B{}_{\lambda_z}a(f)]|_{\text{degree }1,\text{ jet }0}
+ =\nu a(Af)$, its required quadratic zero-jet component is
+$B_{-AJ}$. Its norm is
+\begin{equation}
+ \|B_K\|^2=\frac12\|K\|_{\mathrm{HS}}^2
+              =\frac12\|A_K\|_{\mathrm{HS}}^2.
+ \label{eq:quadratic-norm}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The degree-two, zero-jet subspace is the symmetric Hilbert tensor square of $E$. Its elements are precisely symmetric Hilbert--Schmidt kernels. Since $J$ is unitary, multiplication by $J$ preserves the Hilbert--Schmidt norm. The factorial Fock convention gives the factor $1/2$ in~\eqref{eq:quadratic-norm}. If $A$ is symplectic, then $K=-AJ$ is symmetric; if $A$ is also Hilbert--Schmidt, this kernel defines the required state by~\eqref{eq:quadratic-ward}.
+
+For necessity, consider an arbitrary candidate state, not just a quadratic ansatz. Its product with a linear field has at most one contraction. An input of field degree other than two cannot give a degree-one output. If the contracted factor has positive holomorphic jet order, its higher pole can contribute to the zero mode only through a Taylor coefficient with positive total jet degree. Any jet on the uncontracted factor also remains positive. Thus only the quadratic zero-jet component can produce the prescribed degree-one zero-jet action. That component must be a Hilbert tensor, so its kernel, and hence $A$, is Hilbert--Schmidt.
+\end{proof}
+
+For a bounded invertible $J$ representing an arbitrary strong symplectic Hilbert form, the same equivalence holds with equivalent norms instead of the equality in~\eqref{eq:quadratic-norm}. Standard quadratic-operator theory supplies the general analytic setting for this criterion \cite{Shale,Derezinski,RobinsonShale}; here the circle Sobolev order and the action being tested come from the four-dimensional covariance.
+
+\subsection{Cutoffs, trace cancellation and regularity}
+
+The state criterion is stronger than convergence of a particular bilinear trace.
+
+\begin{corollary}[No convergent states for a non-Hilbert--Schmidt limit]
+\label{cor:fatou}
+Let $A_N$ be finite-rank Hamiltonian operators converging on each vector of an orthonormal basis in a common dense core to $A$. Then
+\begin{equation}
+ \liminf_{N\to\infty}\|A_N\|_{\mathrm{HS}}^2
+            \geq\sum_j\|Ae_j\|^2.
+ \label{eq:fatou}
+\end{equation}
+If the right-hand side is infinite, no corresponding sequence of quadratic states converges in $\cV_H$.
+\end{corollary}
+
+\begin{proof}
+For every finite set of basis vectors, convergence gives
+$\liminf_N\|A_N\|_{\mathrm{HS}}^2\geq\sum_{j=1}^{K}\|Ae_j\|^2$.
+Take the supremum over $K$, then apply~\eqref{eq:quadratic-norm}. No skew-Hermiticity of $A_N$ is needed.
+\end{proof}
+
+An explicit example illustrates the difference. Keep the rotation eigenvalues $ik$ for $0<|k|<N$, but multiply the two eigenvalues at $|k|=N$ by
+\begin{equation}
+ w_N=\frac{i}{N}\left(\sum_{k=1}^{N-1}k^2\right)^{1/2}.
+ \label{eq:trace-tuning-weight}
+\end{equation}
+The resulting finite-rank symplectic operator satisfies
+\begin{equation}
+ \Tr(A_N^2)=0,\qquad
+ \|A_N\|_{\mathrm{HS}}^2
+       =4\sum_{k=1}^{N-1}k^2\longrightarrow\infty.
+ \label{eq:trace-tuning}
+\end{equation}
+It converges to rotation on every fixed smooth vector. The complex bilinear self-trace has been cancelled, but the state has no limit. A cancellation of a supertrace requires the same caution: opposite contraction signs in graded sectors do not cancel the auxiliary norms of orthogonal state components.
+
+Rotation has eigenvalues $ik$ and is unbounded in any Hilbert completion containing all these nonzero eigenvectors, regardless of their assigned norms. It cannot be Hilbert--Schmidt in any strong symplectic Hilbert--Fock completion of this type. This statement does not exclude distributional state spaces outside the specified class.
+
+For a scalar Fourier multiplier with nonzero asymptotics $a_k\sim c_\pm|k|^\mu$, the exact state threshold is
+\begin{equation}
+ \sum_{k\ne0}|a_k|^2<\infty
+ \quad\Longleftrightarrow\quad \mu<-\frac12.
+ \label{eq:order-threshold}
+\end{equation}
+The borderline diverges logarithmically. More generally, after conjugation by the Sobolev Darboux map, a periodic pseudodifferential operator with symbol $a(r,k)$ has
+\begin{equation}
+ \|A\|_{\mathrm{HS}}^2
+       =\frac1{2\pi}\sum_k\int_0^{2\pi}|a(r,k)|^2\,\dd r.
+ \label{eq:periodic-hs}
+\end{equation}
+For a classical symbol of real order with nonzero principal symbol this gives the same threshold. If $B$ is a scalar Hessian in exponent block $m$, then $A=P_0B$ has order $\operatorname{ord}B+2m+1$, so
+\begin{equation}
+ \operatorname{ord}B<-2m-\frac32
+ \label{eq:hessian-threshold}
+\end{equation}
+is the sharp condition. The rotation Hessian has order $-2m$ and fails it. For mixed exponent blocks one must first balance the different Sobolev weights; a comparison of raw matrix differential orders would not be invariant.
+
+\subsection{Bounded outer symmetries}
+
+At fixed $\nu\ne0$, or after allowing $\nu^{-1}$ in the formal scalar ring, a bounded symplectic operator $A:E\to E$ induces a continuous linear derivation of $\cV_H$ by acting on each field label. Necessity of symplecticity follows by applying the derivation to~\eqref{eq:weyl-singularity}. Sufficiency follows from Wick equivariance and the tensor bounds. Theorem~\ref{thm:quadratic-state} identifies the actions that are zero modes of states with the Hilbert--Schmidt ideal:
+\begin{equation}
+ 0\longrightarrow\sptwo(E)
+ \longrightarrow\operatorname{Der}^{\mathrm{bd}}_{\mathrm{lin}}(\cV_H)
+ \longrightarrow\spb(E)/\sptwo(E)
+ \longrightarrow0.
+ \label{eq:outer-sequence}
+\end{equation}
+This is an algebraic exact sequence; no Hausdorff quotient in the operator norm is asserted. Bounded affine translations add no obstruction, since strong nondegeneracy expresses every bounded scalar functional as $\omega(g,\cdot)$ and the state $\nu^{-1}a(g)$ generates it.
+
+Equation~\eqref{eq:outer-sequence} concerns bounded actions only. The rotation and Gelfand--Dickey generators are unbounded and are not elements of this quotient. Their infinitesimal actions have specified smooth or finite-support domains. The next section constructs their strongly continuous groups on the completed space and their global Fock operators.

@@ -1,0 +1,111 @@
+\section{The resonance-safe Loewner identity}
+\label{app:loewner}
+
+The paired quartic heat tensor has an exact divided-difference
+structure.  The proof below uses a positive resolvent parameter before
+inverting the heat transform; no even-frequency heat resonance is
+discarded.
+
+\begin{proposition}
+For distinct positive integers $a,k$, define
+$g_t(k)=\frac{2t}{3}\partial_t C_t(k)$, with the full Hessian
+$C_t$ including its removable even-frequency resonance.  Then
+\begin{equation}
+ T_t(a,-a,k,-k)
+ =\frac{a^2k^2}{a^2-k^2}\bigl(g_t(a)-g_t(k)\bigr).
+ \label{eq:heat-full-Loewner}
+\end{equation}
+The external collision $a=k$ remains a separate confluent coefficient
+and cannot be obtained by substituting into this discrete identity.
+\end{proposition}
+
+\begin{proof}
+Let $\lambda>0$ and
+\[
+ S(\lambda)=\sum_{n\in\mathbb Z}\frac1{\lambda+n^2}
+ =\frac{\pi\coth(\pi\sqrt\lambda)}{\sqrt\lambda},\qquad
+ B_k(\lambda)=\sum_n
+ \frac{n(n+k)}{(\lambda+n^2)(\lambda+(n+k)^2)}.
+\]
+All bubbles are absolutely summable.  The two elementary identities
+obtained from
+$n/(n^2+\lambda)-(n+k)/((n+k)^2+\lambda)$ show, after an integer
+shift of the sum, that
+\begin{equation}
+ B_k(\lambda)=\frac{2\lambda S(\lambda)}{k^2+4\lambda}.
+ \label{eq:heat-bubble-resolvent}
+\end{equation}
+The drift Duhamel formula gives
+\[
+ \int_0^\infty e^{-\lambda t}C_t(k)dt=2B_k'(\lambda),
+ \qquad
+ \int_0^\infty e^{-\lambda t}g_t(k)dt
+ =-\frac43\bigl(B_k'(\lambda)+\lambda B_k''(\lambda)\bigr).
+\]
+There is no boundary term at $t=0$, since $C_t(k)=O(\sqrt t)$.
+
+Let $A_{ak}(\lambda)$ be the sum of the six cyclic quartic resolvent
+loops, namely the internal Fourier sum of
+$\prod_{j=0}^3m_j/(\lambda+m_j^2)$ with the six fixed-first
+permutations of $(a,-a,k,-k)$.  Integer shifts and reflection reduce it
+to twice the sum of the following three loops:
+\begin{align*}
+ &\frac{n^2(n+a)(n+k)}
+ { (n^2+\lambda)^2((n+a)^2+\lambda)((n+k)^2+\lambda)},\\
+ &\frac{n^2(n+a)(n-k)}
+ { (n^2+\lambda)^2((n+a)^2+\lambda)((n-k)^2+\lambda)},\\
+ &\frac{n(n+a)(n+k)(n+a+k)}
+ { (n^2+\lambda)((n+a)^2+\lambda)((n+k)^2+\lambda)
+                  ((n+a+k)^2+\lambda)}.
+\end{align*}
+Each rational summand decays as $n^{-4}$, so these reindexings are
+legitimate.
+
+Put $\rho=\sqrt\lambda$ and
+$D=(a^2+4\rho^2)(k^2+4\rho^2)$.
+Partial fractions in the complex momentum $n$ have poles only at
+integer shifts of $\pm i\rho$, of order at most two when $a\ne k$.
+The standard sums of the first and second poles are respectively
+$\pm i\pi\coth(\pi\rho)$ and
+$-\pi^2\operatorname{csch}^2(\pi\rho)$.
+Adding their coefficients gives
+\begin{align}
+ A_{ak}(\lambda)
+ ={}&\pi\coth(\pi\rho)
+   \left[-\frac{2\rho}{D}
+       +\frac{16\rho^3(a^2+k^2+8\rho^2)}{D^2}\right]
+   +\pi^2\operatorname{csch}^2(\pi\rho)\frac{2\rho^2}{D}
+ \nonumber\\
+ ={}&-4\lambda\partial_\lambda
+      \frac{\lambda S(\lambda)}{(a^2+4\lambda)(k^2+4\lambda)}
+ =\frac{2\lambda}{a^2-k^2}
+                    (B_a'(\lambda)-B_k'(\lambda)).
+ \label{eq:heat-quartic-resolvent-identity}
+\end{align}
+The first- and second-pole terms can be checked separately in the three displayed rational loops. The resulting identity is meromorphic in the positive resolvent parameter, before any heat pole is resolved.
+
+Finally the three-simplex Laplace transform is the product of the four
+resolvents.  Equation \eqref{eq:fourth-tensor} therefore
+implies
+\[
+ \int_0^\infty e^{-\lambda t}T_t(a,-a,k,-k)dt
+ =-\frac23a^2k^2 A_{ak}'(\lambda).
+\]
+Substitution of \eqref{eq:heat-quartic-resolvent-identity} and comparison
+with the transform of $g_t$ proves
+\eqref{eq:heat-full-Loewner} by uniqueness of the Laplace transform.
+The derivation holds for all distinct positive integer frequencies
+before any heat pole is resolved; it includes mixed odd/even and
+even/even cases automatically.
+\end{proof}
+
+In particular, with $\mathsf A_t(a,k)=T_t(a,-a,k,-k)/(ak)$, its
+off-diagonal entries have the rational integrable-matrix form
+\[
+ \mathsf A_t(a,k)
+ =ak\frac{g_t(a)-g_t(k)}{a^2-k^2}.
+\]
+The actual diagonal is the separate quartic coefficient from the
+original heat observable.  Thus the question of a quadratic spectral
+jet correction is naturally a diagonal-completion problem, rather
+than an arbitrary adjustment of a divergent central term.

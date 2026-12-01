@@ -1,0 +1,139 @@
+\section{The nonlocal Hessian class of physical monodromy}
+\label{sec:m5-local-holonomy-class}
+
+The obstruction in Theorem~\ref{thm:m5phys:no-local-source-chart}
+can be expressed without choosing the quadratic coefficient of a
+particular parametrization.  It is an obstruction in a precisely
+specified category of scalar local coordinates.  This formulation
+does not claim local or cyclic non-formality of the full bulk
+$L_\infty$ algebra.
+
+Retain the simple Floquet branch
+$\mathcal F(q)=\langle p(q)\rangle$, where
+$Rp+p^2=q$, $q_0=\beta^2$, and $2\beta\notin i\mathbb Z$.
+Let $\mathscr D_{\mathrm{diag}}$ be the vector space of distributions
+on $S^1\times S^1$ supported on the diagonal.  A continuous bilinear
+functional has a Schwartz kernel, and the Hessian of an integral
+of a smooth finite-jet density belongs to this diagonal subspace.
+No completion of the space of differential operators is included
+in this locality convention.
+
+\begin{proposition}[The monodromy Hessian modulo local kernels]
+\label{prop:m5-holonomy-hessian-class}
+The first two derivatives of the selected Floquet exponent are
+\begin{align}
+ D\mathcal F_{q_0}(f)&=\frac{\langle f\rangle}{2\beta},\\
+ D^2\mathcal F_{q_0}(f,g)
+ &=-\frac1\beta\left\langle
+              (R+2\beta)^{-1}f\,(R+2\beta)^{-1}g\right\rangle
+   =-\frac1\beta\sum_{n\in\mathbb Z}
+                  \frac{f_ng_{-n}}{n^2+4\beta^2}.
+ \label{eq:m5-holonomy-full-hessian}
+\end{align}
+Its kernel defines a nonzero class in
+$\mathcal D'(S^1\times S^1)/\mathscr D_{\mathrm{diag}}$.
+This class is unchanged by every identity-tangent formal scalar
+field redefinition whose quadratic term is a finite-order
+bidifferential operator with smooth coefficients.
+\end{proposition}
+
+\begin{proof}
+Differentiate the Riccati equation once and twice.  With
+$L=R+2\beta$ this gives
+$Dp(f)=L^{-1}f$ and
+$D^2p(f,g)=-2L^{-1}((L^{-1}f)(L^{-1}g))$.
+The average of $L^{-1}a$ is $\langle a\rangle/(2\beta)$,
+so averaging proves both identities.  In the bilinear, rather
+than Hermitian, pairing, $L^\mathsf T=-R+2\beta$ and
+$(L^\mathsf TL)^{-1}=(-R^2+4\beta^2)^{-1}$.
+
+Let $G_\beta$ denote the periodic Green kernel of
+$-R^2+4\beta^2$, normalized for integration against ordinary
+$dr$.  Thus
+\begin{equation}
+ G_\beta(t)=\frac1{2\pi}\sum_{n\in\mathbb Z}
+                \frac{e^{int}}{n^2+4\beta^2},\qquad
+ D^2\mathcal F(f,g)=-\frac1{2\pi\beta}
+       \int\!\!\int f(r)G_\beta(r-s)g(s)\,dr\,ds.
+ \label{eq:m5-monodromy-green-kernel}
+\end{equation}
+A translation-invariant distribution supported on the diagonal
+has a finite-order polynomial Fourier multiplier.  The reciprocal
+$(n^2+4\beta^2)^{-1}$ is not such a polynomial, so the displayed
+kernel is not supported on the diagonal.
+
+For a redefinition
+$q=q_0+v+\frac12B(v,v)+O(v^3)$, the chain rule changes the
+Hessian by $D\mathcal F(B(f,g))=\langle B(f,g)\rangle/(2\beta)$.
+If $B$ is bidifferential of finite order, this additional kernel
+is supported on the diagonal.  This proves the invariance claim.
+\end{proof}
+
+At the actual $\beta=1/2$ background the nonlocal kernel is especially
+explicit.  If $d(t,0)\in[0,\pi]$ is circular distance, then
+\begin{equation}
+ G_{1/2}(t)=\frac{\cosh(\pi-d(t,0))}{2\sinh\pi},\qquad
+ K_{D^2\mathcal F}(r,s)=
+       -\frac{\cosh(\pi-d(r-s,0))}{2\pi\sinh\pi}.
+ \label{eq:m5-physical-holonomy-hessian}
+\end{equation}
+The kernel is nonzero for separated points.  This is a statement
+about the physical circle holonomy functional; it is independent
+of the transverse propagator regulator.
+
+\begin{theorem}[No two-sided finite-jet localization of the Floquet functional]
+\label{thm:m5-bilateral-local-holonomy}
+Consider scalar formal field coordinates near $q_0$ whose Taylor
+coefficients are finite-order differential expressions with smooth
+periodic coefficients.  Require both the coordinate map and its
+formal inverse to belong to this class.  Permit also an analytic
+reparametrization $\psi$ of the scalar Floquet exponent with
+$\psi'(\beta)\ne0$.  In this category
+$\psi\circ\mathcal F$ cannot become a local functional: its
+quadratic Hessian cannot be supported on the diagonal.
+\end{theorem}
+
+\begin{proof}
+Let $P$ and $Q$ be the linear differential operators of a local
+coordinate map and its local inverse.  They satisfy $PQ=QP=1$.
+For scalar differential operators on a one-dimensional manifold
+this forces both operators to have order zero.  Indeed, if the
+highest nonzero coefficient of $P$ had positive order on an open
+interval, choose a smaller interval on which a highest nonzero
+coefficient of $Q$ is nonzero.  Such an interval exists since
+$PQ=1$.  The leading coefficient of their product there is
+nonzero and its order is the sum of the orders, contradicting
+$PQ=1$.  Thus $P$ is multiplication by a smooth nowhere-zero
+function $g$, and $Q$ is multiplication by $g^{-1}$.
+
+The transformed Hessian, modulo diagonal-supported terms, has
+kernel
+\begin{equation}
+ g(r)g(s)\left[
+    \psi'(\beta)K_{D^2\mathcal F}(r,s)
+       +\frac{\psi''(\beta)}{(4\pi\beta)^2}\right].
+ \label{eq:m5-transformed-holonomy-kernel}
+\end{equation}
+The second term is the chain-rule contribution
+$\psi''D\mathcal F\otimes D\mathcal F$; the nonlinear field
+coordinate contributes only a diagonal-supported term.
+The Green function is not constant on the complement of the
+diagonal: on each such interval it satisfies
+$G_\beta''=4\beta^2G_\beta$, has a nonzero derivative jump at
+the diagonal, and $\beta\ne0$.  Consequently a constant cannot
+cancel its nonzero multiple identically away from the diagonal.
+Since $g$ is nowhere zero and $\psi'(\beta)\ne0$, the displayed
+kernel is nonzero away from the diagonal.  This proves the claim.
+\end{proof}
+
+The local forward Miura map is compatible with this result.  Its
+linearization is $R+2\beta$, whose inverse is a Green operator,
+so it is not a two-sided finite-jet coordinate equivalence.  The
+statement also leaves room for auxiliary fields, changes of the
+physical source, nonlocal maps and more general homotopy comparisons.
+It isolates an actual invariant of the declared scalar locality
+category, rather than using classical continuous formality to infer
+local quantum freeness.  The underlying Riccati and monodromy
+geometry is established prior work
+\cite{M4OK1990,M5ACY2024}; the result here specifies its obstruction
+class and its transformation law in the physical oper coordinates.

@@ -1,0 +1,197 @@
+\section{A measure-dependent BV control on the residual bridge}
+\label{sec:m4-residual-bv-control}
+
+The formal odd-cotangent model identifies a finite residual geometry.
+It does not, by itself, identify the measure obtained by integrating
+the original nonabelian fluctuations.  The following calculation
+makes this distinction explicit.  It is the standard BV
+quantization of an odd cotangent bundle with a chosen base volume,
+applied to the bridge component; see
+\cite[Section~2.1]{M4Khudaverdian2002}.
+
+Let $c\in\mathbb C^\times$, let $\eta$ have degree $-1$, and write
+\[
+ \Omega_{\rm res}=s\,d\log c\,d\eta,\qquad s\ne0.
+\]
+For the rank-one convention in the geometric theorem,
+$s=4bV_\omega$.  Choose the Haar base volume $dc/c$ and its
+induced squared Berezinian on the odd cotangent bundle.
+On the algebraic Laurent model, completed only in $\hbar$, put
+\begin{equation}
+ A=\mathbb C[c,c^{-1}][[\hbar]],\qquad
+ \mathcal B=A\oplus\eta A,\qquad
+ \Delta=\frac1s(c\partial_c)\partial_\eta,\qquad
+ Q_{\rm res}=\hbar\Delta.
+ \label{eq:m4-residual-BV}
+\end{equation}
+At each power of $\hbar$ a coefficient is a finite Laurent
+polynomial; no completion in arbitrary Laurent series is intended.
+The classical residual action is zero in this chosen model.
+
+\begin{proposition}[Exact residual BV cohomology]
+\label{prop:m4-residual-BV}
+The differential in \eqref{eq:m4-residual-BV} is square-zero.
+Let $A_0$ be the zero-Laurent-coefficient submodule of $A$.
+Its cohomology, as a $\mathbb C[[\hbar]]$ module, is
+\begin{equation}
+ H^{-1}(\mathcal B,Q_{\rm res})
+       =\eta\,\mathbb C[[\hbar]],\qquad
+ H^0(\mathcal B,Q_{\rm res})
+       =\mathbb C[[\hbar]]\oplus A_0/\hbar A_0.
+ \label{eq:m4-residual-cohomology}
+\end{equation}
+On the circle-Weyl branch of weight $N\ne0$,
+$R=-iN c\partial_c$ and
+\begin{equation}
+ [Q_{\rm res},-iNs\,m_\eta]=\hbar R.
+ \label{eq:m4-hbar-R-exact}
+\end{equation}
+Here $m_\eta$ is multiplication by $\eta$, and the bracket is
+the graded commutator.  There is no $\hbar$-regular
+null-homotopy for $R$.  After extending scalars to
+$\mathbb C((\hbar))$, such a homotopy is
+$-iNs\,m_\eta/\hbar$.
+\end{proposition}
+
+\begin{proof}
+The operator annihilates $A$ and sends $\eta f$ to
+$(\hbar/s)c\partial_cf$, so its square is zero.
+The Euler derivative is zero on constants and a bijection on
+$A_0$, with inverse multiplication by $1/m$ on $c^m$, $m\ne0$.
+This gives the kernel and image and proves
+\eqref{eq:m4-residual-cohomology}.
+On both $A$ and $\eta A$ the graded commutator
+$[\Delta,m_\eta]$ is $(1/s)c\partial_c$.
+The class of $c$ in $A_0/\hbar A_0$ is nonzero and $R[c]=-iN[c]$,
+which excludes a regular homotopy.  Inverting $\hbar$ permits
+the displayed one.
+\end{proof}
+
+This is cohomology of a BV observable \emph{complex}, not an
+ordinary cohomology algebra with its naive product.  The
+differential is second order; its failure to be a derivation
+is the odd Poisson bracket.  In particular one must not
+declare $\hbar A_0$ an ideal and multiply quotient classes
+as if this were a commutative dg algebra.
+
+The example also displays a measure ambiguity which a geometric
+identification alone cannot remove.  If the base volume is
+$c^p dc/c$, with $p\in\mathbb Z$, its divergence operator is
+\begin{equation}
+ \Delta_p=\frac1s(c\partial_c+p)\partial_\eta,\qquad
+ Q_p=\hbar\Delta_p.
+ \label{eq:m4-weighted-BV}
+\end{equation}
+The non-torsion Laurent class is now $c^{-p}$ and the
+degree-minus-one class is $\eta c^{-p}$.  This follows by
+replacing the eigenvalue $m$ with $m+p$ in the proof.
+The two complexes are conjugate by multiplication by $c^p$
+as complexes of modules, but this changes the vacuum/source
+normalization and the character of the circle action.
+More precisely,
+\[
+ [Q_p,-iNs\,m_\eta]=\hbar(R-iNp\,\mathrm{Id}).
+\]
+The surviving free class $c^{-p}$ has $R$ eigenvalue $iNp$.
+For $p\ne0$ the unshifted $R$ therefore remains nontrivial
+even after $\hbar$ is inverted; the contracting operator
+applies to the shifted action $R-iNp\,\mathrm{Id}$ instead.
+For a local flat density one may similarly take nonintegral
+$p$, but it is then not a single-valued volume on
+$\mathbb C^\times$.
+
+The Haar choice is invariant under the multiplicative circle
+action.  It is a natural finite residual comparison choice,
+not a derived result about the five-dimensional integration
+cycle, a renormalized nonabelian determinant, or a bulk
+quantum master equation.  To promote this calculation to a
+physical effective theory one must construct that
+pushforward with its determinant line, boundary domains, and
+source map.  What is already established here is that
+inverting $\hbar$, choosing a measure, and taking classical
+derived cohomology are genuinely different operations even
+on the simplest geometric bridge sector.
+
+\subsection{Several bridge coordinates and higher residual classes}
+
+The same control can be computed on the higher-rank bridge torus
+$T=(\mathbb C^\times)^r$.  Choose linear odd fiber coordinates so that
+the constant nondegenerate pairing in the odd symplectic form is
+absorbed into those coordinates, and choose Haar volume on $T$.
+Set
+\[
+ \mathcal B_T=\mathbb C[c_1^{\pm1},\ldots,c_r^{\pm1}]
+                 \otimes\Lambda(\eta_1,\ldots,\eta_r)[[\hbar]],
+ \qquad
+ Q_T=\hbar\sum_{j=1}^r(c_j\partial_{c_j})\partial_{\eta_j},
+ \quad |\eta_j|=-1.
+\]
+Every coefficient of a formal $\hbar$ series has finite Laurent
+support and finite exterior degree.  Let $V=\mathbb C^r$ be the odd
+coordinate space.  An integer exponent vector $m\in\mathbb Z^r$
+acts as a covector on $V$, and write $V_m=\ker(m:V\to\mathbb C)$.
+
+\begin{proposition}[All residual BV degrees for a Haar torus]
+\label{prop:m4-torus-BV-cohomology}
+For $0\le p\le r$ the cohomology as a module is
+\begin{equation}
+ H^{-p}(\mathcal B_T,Q_T)
+ =\Lambda^pV[[\hbar]]\ \oplus\!
+   \bigoplus_{m\in\mathbb Z^r\setminus\{0\}}
+        c^m\Lambda^pV_m,
+ \label{eq:m4-torus-BV-cohomology}
+\end{equation}
+where $\hbar$ annihilates the second summand and that summand is zero
+for $p=r$.  All other cohomological degrees vanish.
+If $R_q=\sum_jq_jc_j\partial_{c_j}$ and
+$\eta_q=\sum_jq_j\eta_j$, then
+\begin{equation}
+ [Q_T,m_{\eta_q}]=\hbar R_q.
+ \label{eq:m4-torus-hbar-homotopy}
+\end{equation}
+For any nonzero $q$, $R_q$ is not null-homotopic over
+$\mathbb C[[\hbar]]$, while it is null-homotopic after inverting
+$\hbar$.
+\end{proposition}
+
+\begin{proof}
+On exponent $m$ the differential is the finite exterior Koszul
+differential $\hbar\iota_m$.  For $m=0$ it vanishes.  For $m\ne0$
+choose $v_m\in V$ with $m(v_m)=1$.  The splitting
+$V=\mathbb Cv_m\oplus V_m$ gives
+\[
+ \iota_m(v_m\wedge\alpha)=\alpha,\qquad
+ \iota_m\alpha=0\quad(\alpha\in\Lambda V_m).
+\]
+Hence the degree-$-p$ kernel is $\Lambda^pV_m[[\hbar]]$ and the
+image is $\hbar\Lambda^pV_m[[\hbar]]$ whenever $p<r$; the top
+kernel is zero.  These contractions preserve Laurent support at
+each coefficient, so they assemble in the stated $\hbar$ completion.
+The quotient leaves finite support modulo $\hbar$, giving the direct
+sum in \eqref{eq:m4-torus-BV-cohomology}.  Exterior contraction and
+exterior multiplication obey their ordinary anticommutation identity,
+which proves \eqref{eq:m4-torus-hbar-homotopy}.  A nonzero $q$ pairs
+nontrivially with some integer $m$, and the nonzero degree-zero
+torsion class $c^m$ has $R_q$ eigenvalue $q\cdot m$.  This excludes
+an integral homotopy.  The displayed identity supplies one after
+scalar extension.
+\end{proof}
+
+For the $SL_3$ bridge, $r=2$.  There are two free degree-minus-one
+classes, one free degree-minus-two class, and, for each nonzero
+Laurent exponent, a degree-minus-one class killed by $\hbar$.
+These classes occur in this finite residual BV control even though
+the finite Frobenius DS vertex complex in the companion algebra
+paper has cohomology concentrated in degree zero.  The complexes
+quantize different geometric objects and use different differentials;
+there is no conflict between these results.
+
+More generally, the volume $c^p\prod_jdc_j/c_j$, $p\in\mathbb Z^r$,
+replaces each $c_j\partial_{c_j}$ by
+$c_j\partial_{c_j}+p_j$.  The free exterior classes are supported
+on exponent $-p$ and have $R_q$ character $-q\cdot p$.
+The homotopy identity becomes
+$[Q_{T,p},m_{\eta_q}]=\hbar(R_q+q\cdot p)$.
+This explicit character dependence is one reason a physical
+pushforward must determine its residual measure, rather than infer
+it from the odd symplectic form alone.

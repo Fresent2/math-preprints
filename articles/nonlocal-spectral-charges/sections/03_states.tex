@@ -1,0 +1,65 @@
+\section{A completed algebra of boundary observables}
+\label{sec:states}
+
+A finite Fourier cutoff makes every polynomial composite well defined. To remove that cutoff, we use the covariance to specify the topology of the state space. The topology is auxiliary; no positivity of the complex Chern--Simons two-point function is assumed.
+
+The current smearing space is $E=H^{1/2}_0(S^1)$, with norm proportional to $\sum_{n\ne0}|n||f_n|^2$. After constant phases and normalization, its bilinear covariance takes the strong symplectic form $\omega(f,g)=f^tJg$, with $J^t=-J$, $J^2=-1$ and $J^*J=1$. Transpose here refers to the bilinear pairing, not the Hilbert adjoint. In primitive Fourier coordinates, a creation factor $\phi_n$ consequently has Hilbert weight proportional to $|n|^{-1/2}$.
+
+For finite field degree $P$ and jet order $J_0$, define
+\begin{equation}
+ \mathcal V_{P,J_0}=
+ \bigoplus_{p=0}^P\Sym_H^p(E\otimes\mathbb C^{J_0+1}),
+ \qquad \mathcal V_H=\bigcup_{P,J_0}\mathcal V_{P,J_0}.
+ \label{eq:state-space}
+\end{equation}
+The second tensor factor labels $z$-derivatives, and the symmetric tensor norm is the factorial Fock norm. Only the circle labels are Hilbert completed at a fixed stage. We call a finite-degree field admitted when its coefficient tensor belongs to this completed state space.
+
+\begin{lemma}[Continuity of Wick contraction]
+\label{lem:wick-continuity}
+For $K\in E^{\widehat\otimes p}$ and $L\in E^{\widehat\otimes q}$, contraction over $k$ paired indices satisfies
+\begin{equation}
+ \|\operatorname{Contr}_k(K,L)\|\le\|J\|^k\|K\|\|L\|.
+ \label{eq:contraction-bound}
+\end{equation}
+Every fixed Wick product coefficient therefore extends continuously between suitable finite stages of \eqref{eq:state-space}.
+\end{lemma}
+\begin{proof}
+Regroup the contracted and uncontracted factors. A Hilbert tensor in $X\widehat\otimes Y$ represents, with the appropriate conjugation, a Hilbert--Schmidt map from $Y$ to $X$. The contraction is a product of two such maps with $J^{\otimes k}$ between them. The Hilbert ideal estimate gives \eqref{eq:contraction-bound}; a full contraction is also directly bounded by Cauchy--Schwarz. Symmetrization decreases the norm. At fixed degrees and jets there are only finitely many Wick patterns and finite derivative factors. Each selected Laurent coefficient needs only finitely many Taylor terms of the uncontracted fields.
+\end{proof}
+
+\begin{proposition}[Gaussian vertex algebra]
+\label{prop:vertex}
+The covariance \eqref{eq:primitive-covariance} and ordinary Wick products define a vertex algebra on $\mathcal V_H$. Its fixed product coefficients are continuous between finite stages.
+\end{proposition}
+\begin{proof}
+Finite-rank tensors are dense at each stage and obey the Weyl vertex identities. Lemma~\ref{lem:wick-continuity} extends the products, vacuum and translation continuously; translation raises the jet stage by one. The maximal pole order is bounded uniformly on an input stage. Each coefficient of skewsymmetry, the Borcherds identity and associativity is a finite sum of the same continuous operations with these uniform truncation bounds. The identities therefore pass from finite-rank tensors to their completion.
+\end{proof}
+
+The resulting fields are local in $z$ and generally nonlocal in $r$. This distinction is central to the construction: circle translation invariance by itself gives no circle locality.
+
+\subsection{Nonlinear Taylor series and the quantum filtration}
+
+The heat trace has arbitrarily high field degree. We interpret its Taylor series in the simultaneous degree and quantum-order completion, with weight one for each primitive field and weight two for $\eta$. A $k$-fold contraction removes $2k$ fields and contributes $\eta^k$, preserving this total weight. Equivalently, for an output coefficient of degree $d$ at order $\eta^N$, only input degrees
+\begin{equation}
+ p+q=d+2k,\qquad 0\le k\le N
+ \label{eq:rees-rule}
+\end{equation}
+can contribute, with input quantum orders summing to $N-k$. There are finitely many possibilities. This gives coefficientwise meaning to the nonlinear vertex identities and to our finite-order contour calculations. We do not assert a convergent sum of all Taylor degrees in one Hilbert space.
+
+A useful convergence fact follows directly from the primitive weights. For every fixed $p\ge2$,
+\begin{equation}
+ S_p:=\sum_{\substack{n_1+\cdots+n_p=0\\n_i\ne0}}
+              \frac1{|n_1\cdots n_p|}<\infty.
+ \label{eq:primitive-convolution}
+\end{equation}
+Indeed, for $0<\rho<1$,
+\begin{equation}
+ L_\rho(\theta)=\sum_{n\ne0}\frac{\rho^{|n|}e^{in\theta}}{|n|}
+     =-\log(1-2\rho\cos\theta+\rho^2).
+\end{equation}
+The constant Fourier coefficient of $L_\rho^p$ is the corresponding positive-coefficient sum with the factor $\rho^{\sum|n_i|}$. It increases to $S_p$. A uniform integrable majorant is a constant times $1+|\log|\theta||^p$ near zero, so
+\begin{equation}
+ S_p=\frac1{2\pi}\int_0^{2\pi}
+       \left[-2\log\left(2\sin\frac\theta2\right)\right]^p d\theta.
+\end{equation}
+Consequently any bounded Fourier tensor of fixed degree, supported on total momentum zero and with no zero label, defines an admitted primitive Wick state. This criterion will apply to the full nonlinear heat functional.

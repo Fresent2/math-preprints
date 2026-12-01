@@ -1,0 +1,469 @@
+% Exact finite rank-three calculation.  Not a circle-regulator theorem.
+\section{A finite rank-three quantum reduction with a nonlinear OPE}
+\label{sec:m4-rank-three}
+
+This section performs a second, genuinely nonabelian constraint
+reduction.  It fixes one coefficient algebra throughout:
+\begin{align}
+ A&=\mathbb C[x,y]/(x^2,y^2),\qquad s=xy,\\
+ \tau(s)=1,\quad \tau(1)=\tau(x)=\tau(y)=0,
+ &\qquad D=x\partial_x-y\partial_y.
+ \label{eq:m4-rank-three-A}
+\end{align}
+Here $e_A=4s$, $e_A^2=0$, and $e_AD=De_A=0$.
+The parameters $k_r$ and $\sigma$ are arbitrary scalars, and
+the quantum parameter is formal.  No inverse power of $k_r$,
+$\sigma$, or $\hbar$ will be used in the construction.
+The theorem concerns this exact finite algebra; it is not an
+approximation theorem for the original circle boundary.
+
+\subsection{The cubic ghost and its exact square}
+
+Use $\mathfrak g=\mathfrak{sl}_3$ with the ordinary trace form.
+Write
+\begin{equation}
+ E_1=E_{12},\quad E_2=E_{23},\quad E_3=E_{13},\qquad
+ F_1=E_{21},\quad F_2=E_{32},\quad F_3=E_{31}.
+\end{equation}
+Thus $[E_1,E_2]=E_3$ and $[F_1,F_2]=-F_3$.
+The unreduced current algebra is
+\begin{align}
+ [J_X(a){}_\lambda J_Y(b)]
+ ={}&\hbar J_{[X,Y]}(ab)\\
+ &+\hbar\operatorname{Tr}(XY)
+  \bigl(k_r\tau((Da)b)
+       +(\sigma-3)\hbar\tau(e_Aab)\lambda\bigr)\mathbf1.
+ \label{eq:m4-sl3-primitive-level}
+\end{align}
+In particular $\sigma=0$ is the critically tuned primitive
+form, while $\sigma=3$ gives \emph{zero} unreduced
+holomorphic double pole.
+
+For each positive root $\rho=1,2,3$, adjoin odd ghosts
+$b_\rho(a),c_\rho(a)$ with
+\begin{equation}
+ [b_\rho(a){}_\lambda c_\nu(b)]
+      =\hbar\delta_{\rho\nu}\tau(ab)\mathbf1.
+\end{equation}
+The character is $\chi_1=\chi_2=\tau$, $\chi_3=0$.
+For dual Frobenius bases $u_i,u^i$, define
+\begin{align}
+ q={}&\sum_{\rho,i}:c_\rho(u_i)
+             \bigl(J_{E_\rho}(u^i)-\chi_\rho(u^i)\bigr):\\
+ &-\sum_{i,j}:c_1(u_i)c_2(u_j)b_3(u^iu^j):,
+ \qquad Q=\hbar^{-1}q_{(0)}.
+ \label{eq:m4-sl3-full-q}
+\end{align}
+The second line is essential: this constraint Lie algebra is
+not abelian.
+
+\begin{lemma}[The finite nonabelian BRST differential]
+\label{lem:m4-sl3-full-square}
+The field $q$ satisfies $[q_\lambda q]=0$ exactly.
+The operator $Q$ is defined on the integral PBW algebra over
+$\mathbb C[[\hbar]]$, is a vertex derivation, and obeys $Q^2=0$.
+\end{lemma}
+
+\begin{proof}
+The positive current algebra is isotropic for both forms in
+\eqref{eq:m4-sl3-primitive-level}.  Its sole nonzero root
+bracket is $[E_1(a),E_2(b)]=E_3(ab)$.
+The self-bracket of the linear part of $q$ therefore gives
+twice the finite tensor $\hbar:c_1c_2J_{E_3}:$.
+The two cross brackets with the cubic term give its negative,
+by contracting $c_3$ with $b_3$; the possible character term
+is zero because $\chi_3=0$.  The cubic term has no
+self-contractions, since it contains $b_3,c_1,c_2$ but no
+$c_3,b_1,b_2$.  These are all possible contractions, proving
+the asserted identity without a discarded higher pole.
+The numerator $q_{(0)}$ is divisible by $\hbar$ on all
+generators.  Its derivation property extends that divisibility
+to every PBW state and then to the complete formal module.
+The odd Jacobi identity gives $Q^2=0$.
+\end{proof}
+
+\subsection{An explicit small vertex superalgebra}
+
+Put $h_i=E_{ii}-I/3$ for $i=1,2,3$ and
+$g_{ij}=\operatorname{Tr}(h_ih_j)=\delta_{ij}-1/3$.
+The positive-root weight vectors are
+\begin{equation}
+ \alpha=(1,-1,0),\qquad\beta=(0,1,-1),\qquad
+ \gamma=(1,0,-1).
+\end{equation}
+Set
+\begin{equation}
+ G_{\rho\nu}(a)=\sum_i:b_\rho(au_i)c_\nu(u^i):.
+\end{equation}
+The modified generators are
+\begin{align}
+ j_i(a)&=J_{h_i}(a)+\alpha_iG_{11}(a)
+                    +\beta_iG_{22}(a)+\gamma_iG_{33}(a),\\
+ f_1(a)&=J_{F_1}(a)+G_{23}(a),&
+ f_2(a)&=J_{F_2}(a)-G_{13}(a),\\
+ f_3(a)&=J_{F_3}(a),&\psi_\rho(a)&=c_\rho(a).
+ \label{eq:m4-sl3-modified-generators}
+\end{align}
+Here $j_1+j_2+j_3=0$.
+Finite Wick contraction gives the following complete list of
+nonzero small-algebra brackets, up to skew-symmetry:
+\begin{align}
+ [j_i(a){}_\lambda j_j(b)]
+    &=\hbar g_{ij}\bigl(k_r\tau((Da)b)
+                         +\sigma\hbar\tau(e_Aab)\lambda\bigr),\\
+ [j_i(a){}_\lambda f_\rho(b)]
+    &=-\hbar\rho_i f_\rho(ab),&
+ [j_i(a){}_\lambda\psi_\rho(b)]
+    &=-\hbar\rho_i\psi_\rho(ab),\\
+ [f_1(a){}_\lambda f_2(b)]&=-\hbar f_3(ab),\\
+ [f_1(a){}_\lambda\psi_2(b)]&=-\hbar\psi_3(ab),&
+ [f_2(a){}_\lambda\psi_1(b)]&=\hbar\psi_3(ab).
+ \label{eq:m4-sl3-small-LCA}
+\end{align}
+In the second line $\rho$ means respectively $\alpha,\beta,\gamma$.
+All omitted brackets vanish.  The ghost correction to the
+Cartan form is $3\hbar^2g_{ij}\tau(e_Aab)\lambda$, so the
+small level is $\eta=\sigma\hbar e_A$, exactly as displayed.
+
+For the next formulas use coefficient-valued fields
+$X^A=\sum_i u_iX(u^i)$ and suppress the superscript.
+Multiplication denotes the finite coefficient-valued normal
+product, characterized by
+\begin{equation}
+ (:XY:)(a)=\sum_i:X(au_i)Y(u^i):.
+ \label{eq:m4-sl3-A-product}
+\end{equation}
+The derivation $D_A$ acts on the $A$ coefficient, so
+$(D_AX)(a)=-X(Da)$; it is the negative of label differentiation.
+Write
+\begin{equation}
+ \varepsilon=\hbar e_A,\qquad d=k_rD_A,\qquad
+ P=d+(\sigma-1)\varepsilon T,\quad
+ P_2=d+(\sigma-2)\varepsilon T,\quad
+ P_3=d+(\sigma-3)\varepsilon T.
+ \label{eq:m4-sl3-effective-derivatives}
+\end{equation}
+These are derivations on coefficient-valued normal products
+and commute with $Q$.
+The full differential restricts to
+\begin{align}
+ Qj_1&=-\psi_1,&Qj_2&=\psi_1-\psi_2,&Qj_3&=\psi_2,\\
+ Q\psi_1&=Q\psi_2=0,&Q\psi_3&=-:\psi_1\psi_2:,\\
+ Qf_1&=:\psi_1(j_1-j_2):-\psi_3+P_2\psi_1,\\
+ Qf_2&=:\psi_2(j_2-j_3):+\psi_3+P_2\psi_2,\\
+ Qf_3&=-:\psi_1f_2:+:\psi_2f_1:
+                 +:\psi_3(j_1-j_3):+P_3\psi_3.
+ \label{eq:m4-sl3-small-Q}
+\end{align}
+
+The coefficient $P_2$ requires a quantum associator; it does
+not follow by treating ghost normal products as associative.
+For example, at the coefficient-valued level,
+\begin{equation}
+ :(:b_3c_1:)c_3:-:b_3(:c_1c_3:):
+        =-\varepsilon Tc_1.
+ \label{eq:m4-sl3-ghost-associator}
+\end{equation}
+Indeed the quasi-associativity sum has one contraction,
+$[b_3{}_{(0)}c_3]=\hbar$, and moving the two odd first
+factors gives its minus sign; closing the finite coefficient
+tensor contributes $e_A$.
+In $Q(J_{F_1}+G_{23})$ this gives
+$+\varepsilon T\psi_1$, changing the primitive coefficient
+$(\sigma-3)\varepsilon$ into $(\sigma-2)\varepsilon$.
+The calculation for $f_2$ is identical; the $f_3$ formula
+needs no such extra reassociation.  This fixes the level and
+derivative normalization in the small complex.
+
+The small inclusion is a quasi-isomorphism.  Set
+$K_\rho(a)=Qb_\rho(a)$.  The full generators can be changed
+triangularly to $K_\rho,b_\rho,j_i,f_\rho,\psi_\rho$;
+each $K_\rho$ is its positive current minus character plus
+ghost bilinears.  By Lemma~\ref{lem:m4-sl3-full-square},
+$Qb_\rho=K_\rho$, $QK_\rho=0$.
+Modulo $\hbar$, the triangular change is an ordinary
+polynomial coordinate change and the full complex factors
+as the small complex times these free Koszul pairs, including
+all jets.  Thus the cone of the actual small inclusion is
+acyclic modulo $\hbar$.
+For a closed element of that complete cone, solve for a
+primitive at the leading $\hbar$ order, subtract its
+differential, and repeat.  Completeness sums the successive
+primitives and proves acyclicity of the quantum cone.
+This proves the quasi-isomorphism without requiring an
+exact quantum tensor factorization: the nonabelian $K,b$
+brackets can create reorderings in an ordered PBW basis.
+
+\subsection{Closed quadratic and cubic generators}
+
+Define the Cartan Miura coefficients directly by
+\begin{align}
+ w_2={}&:j_1j_2:+:j_1j_3:+:j_2j_3:+Pj_2+2Pj_3,\\
+ w_3={}&P^2j_3+:(j_1+j_2)Pj_3:
+                      +:(Pj_2)j_3:+:j_1(:j_2j_3:):.
+ \label{eq:m4-sl3-Miura-coefficients}
+\end{align}
+The indicated parentheses specify the normal products.
+These are the coefficients of the ordered Miura differential
+product with $j_1+j_2+j_3=0$, but the formulas themselves
+are the definitions used in the calculation.
+
+\begin{theorem}[Exact finite rank-three BRST cohomology]
+\label{thm:m4-sl3-cohomology}
+For the exact algebra \eqref{eq:m4-rank-three-A} and the
+level family \eqref{eq:m4-sl3-primitive-level}, the fields
+\begin{align}
+ U_2={}&f_1+f_2-w_2,\\
+ U_3={}&w_3-\tfrac12Pw_2+f_3
+              -:j_1f_2:-:f_1j_3:
+              +\tfrac12P(f_1-f_2)
+ \label{eq:m4-sl3-closed-lifts}
+\end{align}
+are exactly $Q$-closed.  The full BRST cohomology is
+concentrated in degree zero and is topologically freely
+generated by the eight fields $U_2(a),U_3(a)$, $a\in A$,
+with a PBW differential-polynomial basis over
+$\mathbb C[k_r,\sigma][[\hbar]]$.
+The map $f_\rho=\psi_\rho=0$ is injective on this
+cohomology and gives the displayed Cartan Miura images.
+\end{theorem}
+
+\begin{proof}
+Put
+\begin{equation}
+ B_1=:\psi_1(j_1-j_2):+P_2\psi_1,\qquad
+ B_2=:\psi_2(j_2-j_3):+P_2\psi_2.
+\end{equation}
+Expanding \eqref{eq:m4-sl3-Miura-coefficients} with
+\eqref{eq:m4-sl3-small-Q} gives the two identities
+\begin{align}
+ Qw_2&=B_1+B_2,\\
+ Qw_3&=PB_2+:j_1B_2:+:B_1j_3:.
+ \label{eq:m4-sl3-Miura-differential-identities}
+\end{align}
+Here the relevant reorderings are
+\begin{equation}
+ :j_i\psi_\rho:-:\psi_\rho j_i:
+       =-\varepsilon\rho_iT\psi_\rho.
+ \label{eq:m4-sl3-quasicommutativity}
+\end{equation}
+For an explicit way to verify the second line, its uncollected
+left side is
+\begin{align}
+ {}&P^2\psi_2-:\psi_2Pj_3:
+       +:(j_1+j_2)P\psi_2:
+       +:(P\psi_1-P\psi_2)j_3:+:(Pj_2)\psi_2:\\
+ &\quad-:\psi_1(:j_2j_3:):
+       +:j_1(:(\psi_1-\psi_2)j_3:):
+       +:j_1(:j_2\psi_2:):.
+\end{align}
+Reordering these terms with
+\eqref{eq:m4-sl3-quasicommutativity} and quasi-associativity
+groups them into the stated $B_1,B_2$ expression.
+The only possible scalar Cartan contraction in a
+coefficient-valued reassociation closes either
+$\mu(D\otimes1)C_A=0$ or $\eta e_A=\sigma\hbar e_A^2=0$.
+There is consequently no suppressed scalar remainder.
+
+The first line of \eqref{eq:m4-sl3-Miura-differential-identities}
+immediately gives $QU_2=0$.
+For the cubic expression it suffices to check the unadjusted
+coefficient
+$w_3-Pf_2-:j_1f_2:-:f_1j_3:+f_3$.
+The $B_1,B_2$ terms cancel by the second identity.
+The remaining terms involving $\psi_3$ cancel because
+$P-P_3=2\varepsilon T$,
+$:j_1\psi_3:-:\psi_3j_1:=-\varepsilon T\psi_3$,
+and
+$:f_1\psi_2:-:\psi_2f_1:=-\varepsilon T\psi_3$.
+Explicitly the remainder is
+$(P_3-P)\psi_3-(:j_1\psi_3:-:\psi_3j_1:)
+-(:f_1\psi_2:-:\psi_2f_1:)=0$.
+Adding $PU_2/2$ proves the asserted cubic closure.
+
+For cohomology, set $V=f_1-f_2$ and
+$\Gamma=-QV/2$.  The coefficient of $\psi_3$ in
+$\Gamma$ is one, and all other terms involve only
+$j_i,\psi_1,\psi_2$ and their derivatives.
+Modulo $\hbar$ the changes
+\begin{equation}
+ (f_1,f_2,f_3)\longmapsto(V,U_2,U_3),\qquad
+ (\psi_1,\psi_2,\psi_3)
+       \longmapsto(\psi_1,\psi_2,\Gamma)
+\end{equation}
+are invertible triangular differential-polynomial coordinate
+changes.  The differential is the three free Koszul pairs
+$(j_1,-\psi_1)$, $(j_3,\psi_2)$, $(V,-2\Gamma)$,
+with $U_2,U_3$ closed, including every $T$-jet.
+The complete $\hbar$-adic lifting argument gives vanishing
+of the higher cohomology and the stated PBW basis.
+
+The quotient $f_\rho=\psi_\rho=0$ is a vertex quotient
+and a cochain map.  The highest polynomial-degree terms
+of its two generator images are
+$\frac12\sum_i j_i^2$ and $j_1j_2j_3$.
+At $j_i=c_i1_A$, where $c_1+c_2+c_3=0$ and the $c_i$
+are pairwise distinct, the Jacobian is the ordinary
+nonzero Vandermonde factor times the identity on $A$.
+At any finite holomorphic jet order it is block triangular
+with that same invertible diagonal block.
+The classical polynomial map is therefore dominant, so
+the induced map of polynomial algebras is injective.
+Highest-degree filtration and successive reduction modulo
+$\hbar$ prove the claimed quantum injection.
+\end{proof}
+
+\subsection{An exact nonlinear reduced OPE, including zero primitive level}
+
+Let $u=U_2(s)$ and $v=U_3(s)$.  Both are central in the
+reduced vertex algebra, together with all their derivatives.
+Normal products of these central fields are unambiguous.
+
+\begin{theorem}[Finite nonlinear rank-three coefficients]
+\label{thm:m4-sl3-nonlinear-OPE}
+In the BRST cohomology just constructed,
+\begin{align}
+ [U_2(x){}_\lambda U_2(y)]
+     &=2\hbar k_r(u-k_r^2),\\
+ [U_2(x){}_\lambda U_3(y)]
+     &=3\hbar k_r v,\\
+ [U_3(x){}_\lambda U_3(y)]
+     &=\frac{\hbar k_r}{6}:(u-k_r^2)(4u-k_r^2):.
+ \label{eq:m4-sl3-nonlinear-xy}
+\end{align}
+These three brackets have no higher holomorphic poles and
+are independent of $\sigma$.
+The neutral-mode brackets are
+\begin{align}
+ [U_2(1){}_\lambda U_2(1)]
+   &=4\sigma\hbar^2(T+2\lambda)u
+                         -2\hbar^2k_r^2\lambda,\\
+ [U_2(1){}_\lambda U_3(1)]
+   &=4\sigma\hbar^2(T+3\lambda)v,\\
+ [U_3(1){}_\lambda U_3(1)]
+   &=(\tfrac12T+\lambda)\mathcal B(u),\\
+ \mathcal B(u)&=\frac{2\hbar^2}{3}
+        \bigl(4\sigma:u^2:-4k_r^2u+k_r^4\bigr).
+ \label{eq:m4-sl3-neutral-OPE}
+\end{align}
+All these are exact formal identities.  In particular the
+unreduced zero-double-pole theory is obtained by the regular
+substitution $\sigma=3$.
+The nonlinear terms here are polynomials in an independent
+central reduced field.  They do not assert the full pattern
+of noncentral nonlinear fields in a continuum $W_3$ algebra.
+For completeness, the remaining nonzero brackets are
+\begin{align}
+ [U_2(1){}_\lambda U_i(x)]&=-\hbar k_rU_i(x),&
+ [U_2(1){}_\lambda U_i(y)]&=\hbar k_rU_i(y)
+                \quad(i=2,3),\\
+ [U_3(1){}_\lambda U_2(x)]&=-2\hbar k_rU_3(x),&
+ [U_3(1){}_\lambda U_2(y)]&=2\hbar k_rU_3(y),\\
+ [U_3(1){}_\lambda U_3(x)]
+      &=-\tfrac{\hbar k_r}{6}:(4u-k_r^2)U_2(x):,\\
+ [U_3(1){}_\lambda U_3(y)]
+      &=\tfrac{\hbar k_r}{6}:(4u-k_r^2)U_2(y):,\\
+ [U_3(x){}_\lambda U_2(y)]&=3\hbar k_rv.
+ \label{eq:m4-sl3-remaining-OPE}
+\end{align}
+All brackets involving $u,v$ vanish; brackets among two
+$x$-labelled fields or among two $y$-labelled fields vanish.
+Together with skew-symmetry, these formulas give the entire
+eight-generator OPE table.
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:m4-sl3-cohomology} it suffices to compute
+in the injective Cartan image.  Write
+\begin{equation}
+ C_i=j_i(s),\quad X_i=j_i(x),\quad Y_i=j_i(y),\quad Z_i=j_i(1).
+\end{equation}
+Every family has sum zero.  The $C_i$ are central, and
+the complete nonzero primitive brackets are
+\begin{equation}
+ [X_i{}_\lambda Y_j]=\hbar k_rg_{ij},\qquad
+ [Z_i{}_\lambda Z_j]=4\sigma\hbar^2g_{ij}\lambda.
+ \label{eq:m4-sl3-reduced-bosons}
+\end{equation}
+In these coordinates,
+\begin{equation}
+ u=\tfrac12\sum_i C_i^2,\qquad v=C_1C_2C_3.
+\end{equation}
+Put $p_i=\prod_{j\ne i}C_j$,
+$b=(C_1,C_3-C_1,-C_3)/2$, and $e_2=(0,1,0)$.
+The $x,y$ cubic images are linear in the respective
+noncentral primitives, with coefficient vectors
+\begin{equation}
+ a^-=p-k_rb-\tfrac12k_r^2e_2,\qquad
+ a^+=p+k_rb-\tfrac12k_r^2e_2.
+\end{equation}
+Thus their bracket is exactly one contraction,
+$\hbar k_r(a^-)^{\!t}g a^+$.
+Using $\sum C_i=0$ gives
+\begin{equation}
+ (a^-)^{\!t}g a^+
+    =\tfrac23u^2-\tfrac56k_r^2u+\tfrac16k_r^4.
+\end{equation}
+The quadratic images have coefficient vectors
+$C\mp k_r(1,0,-1)$; contracting them with each other
+or with $a^+$ proves the other two lines of
+\eqref{eq:m4-sl3-nonlinear-xy}.
+
+For the neutral modes, the only noncentral parts of the
+images are
+\begin{equation}
+ U_2(1)=C^tZ+X^tY+\text{central terms},\qquad
+ U_3(1)=p^tZ+X^tMY+\text{central terms},
+\end{equation}
+where $M=H+k_rA_0$, $H_{ij}=C_k$ for distinct $i,j,k$,
+$H_{ii}=0$, and $(A_0)_{13}=1$, $(A_0)_{31}=-1$.
+The omitted terms depend only on $C_i$ and their $T$-jets,
+so they have zero bracket with every field.
+On the plane $\sum_i X_i=0$, direct matrix multiplication gives
+\begin{equation}
+ \operatorname{Tr}(gM)=0,\qquad
+ \operatorname{Tr}((gM)^2)=\tfrac23(4u-k_r^2),
+ \quad C^tgp=3v,\quad p^tgp=\tfrac23u^2.
+\end{equation}
+The two Weyl contractions give the negative trace forms
+in \eqref{eq:m4-sl3-neutral-OPE}.  The $Z$ contraction
+gives its $\sigma$ terms by
+\eqref{eq:m4-sl3-reduced-bosons}.
+Taylor expansion of the central coefficient at the first
+insertion gives the displayed simple-pole derivatives;
+for example $(TC)^tgp=Tv$, while
+$(Tp)^tgp=\tfrac12T(p^tgp)$.
+There are at most two noncentral primitives in each neutral
+image and one in each $x,y$ image, so these contractions
+exhaust the OPE.  This proves exactness, rather than only
+agreement to a specified perturbative order.
+The remaining formulas follow from a single contraction of
+$X^tY$ or $X^tMY$ with the displayed charged coefficient
+vectors.  In particular the traceless two-dimensional
+matrix satisfies $(gM)^2=(4u-k_r^2)/3$ on the Cartan plane;
+this gives the coefficient in the third and fourth lines
+of \eqref{eq:m4-sl3-remaining-OPE}.
+\end{proof}
+
+\paragraph{Verification and scope.}
+The accompanying \texttt{verify\_rank\_three.py} constructs
+the universal current superalgebra directly from its
+primitive mode commutators.  Its normal-product mode
+recursion retains quasi-associativity; it does not assume
+that normal products are ordinary commutative multiplication.
+With $k_r,\sigma,\hbar$ symbolic it checks $Q^2$ on all
+$32$ small generators, $3{,}072$ primitive derivation
+identities, closure of all eight displayed generators,
+and all $448$ mode coefficients in the $64$ ordered
+generator pairs, including the absence of additional poles.
+The logs record actual UTC timestamps
+and the source hash.
+
+The construction supplies a finite nonlinear quantum DS
+control and the precise extra ghost correction which makes
+it work.  It does not establish a regulated circle QME,
+a map from the opposite-Nahm boundary observables, or a
+continuum equivalence.  Ordinary and generalized affine
+$W$ reductions remain the relevant prior constructions
+\cite{M4ArakawaMolev2014,M4ChoiMolevSuh2026}; no priority
+claim about those algebra classes is made here.
