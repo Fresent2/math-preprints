@@ -1,0 +1,98 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage{jheppub}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathrsfs}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\V}{\mathcal V}
+\newcommand{\K}{\mathcal K}
+\newcommand{\ZZ}{\mathcal Z}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\Hess}{\operatorname{Hess}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\dd}{\partial_x}
+\newcommand{\sk}{\operatorname{skew}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\one}{\mathbf 1}
+\abstract{We study the conjectural quantum local integral at every positive even density weight in the generic two-factor diagonal $\widehat{\mathfrak{sl}}_2$ coset. We prove middle exactness of the quartic--sextic lifting complex at correction length $d-2$ for every even $d\ge4$. A closed pair of derivative degree three has a unique rational primitive quadratic in first jets. Three fixed polynomial minors bound its polar divisor, and reflection symmetry removes every remaining pole. This proves solvability for every closed pair at this order. Earlier explicit formulas give the first three corrections of the distinguished Pochhammer family. On each invariant coordinate axis a growing prefix of earlier flows kills the full polynomial obstruction. In particular, one polynomial cochain clears the entire order-four anomaly of the partial hierarchy on all three axes. At arbitrary derivative order, a rank-six velocity and self-coupling calculation shows that the lowest amplitude of a compatible multiflow obstruction can be reduced to pure characteristic components. We also certify all sixteen correction lengths at density weight sixteen, establishing the generic spin-fifteen charge under the inherited strict descent theorem. The generic three-current fourth correction remains open.}
+\title{Neutral Lifting Obstructions and the Weight-Sixteen Integral in a Two-Factor Diagonal Coset}
+\author{Wentao Zeng}
+\makeatletter\gdef\@fpheader{}\makeatother
+\preprint{26 November 2026}
+\hypersetup{pdftitle={Neutral Lifting Obstructions and the Weight-Sixteen Integral in a Two-Factor Diagonal Coset},pdfauthor={Wentao Zeng}}
+\begin{document}
+\maketitle
+\raggedbottom
+\section{The existence question}
+Write $C=\operatorname{Com}(V^{k_1+k_2}(\mathfrak{sl}_2),
+V^{k_1}(\mathfrak{sl}_2)\otimes V^{k_2}(\mathfrak{sl}_2))$ for the universal diagonal coset over $\FF=\mathbb C(k_1,k_2)$. A density of weight $d$ represents a charge of spin $d-1$. Write $\ZZ_d(C)$ for the kernel of the quartic adjoint $\mathcal L_d(C)\to\mathcal L_{d+3}(C)$. The space of local densities modulo translation is $\mathcal L_d(V)=V_d/\dd V_{d-1}$, with Lie bracket induced by the vertex zero product. In the neutral Heisenberg realization set
+\[
+ a=(-k_1-2,-k_2-2,k_1+k_2+2),\quad b_i=3a_i+2,\quad
+ G=\diag(-a_1/2,-a_2/2,-a_3/2).
+\]
+Thus $\sum a_i=-2$ and $\FF=\mathbb C(a_1,a_2)$. All polynomiality assertions below refer to currents and their jets over this generic parameter field.
+
+The leading symbols of the physical quartic and the putative weight-$2m$ charge are
+\begin{align}
+ f&=-\sum_i\frac{b_jb_k}{a_i}u_i^4-6\sum_{i<j}b_k u_i^2u_j^2,
+ \qquad \{i,j,k\}=\{1,2,3\}, \nonumber\\
+ H_m&=\sum_{n_1+n_2+n_3=m}\prod_{i=1}^3
+ \frac{\big(a_i(m-\tfrac12)\big)_{m-n_i}}{n_i!}\,u_i^{2n_i}.
+ \label{eq:symbol}
+\end{align}
+The complementary indices are understood cyclically in the first sum. The Pochhammer symbol is the rising factorial. The classical polynomial and its relation to the pillow model precede this work \cite{pillow}. The generic screening realization and its physical quartic identification have distinct origins \cite{FS,KLT}. Franzini and Young construct an exact quartic field and a hierarchy in a specified next-to-leading semiclassical limit \cite{FY}. We work instead in the exact filtered neutral local quotient.
+
+\paragraph{Inputs from the supplied manuscripts.}
+We use the complete generic classification of the quartic hydrodynamic centralizer, its positive-derivative rigidity, exact commutation of the quantum quartic and sextic, and the descent of a neutral centralizer class to the generic coset proved or imported in IV-A \cite{IVA}. The last step uses both charged injectivity and strictification for three screenings. These inputs yield uniqueness after fixing the top symbol, generic odd-weight vacancy, and mutual quantum commutativity of existing charges. The immediately preceding manuscript \cite{previous} proved existence through weight fourteen and introduced the joint-kernel test recalled below. A further supplied archive, Ref.~\cite{VA}, gives explicit second and third corrections for every distinguished $H_m$ by symbolic Wick identities, pairwise commutation in the scaled bracket modulo $\hbar^4$, and a fourth correction at parameter infinity. Its Rees cokernel theorem identifies a single possible cyclic torsion block per even weight. The exact sextic spectral exchange is an upstream input to IV-A. The boundary source comparison of III-B concerns a different operator-realization problem. We do not use it to identify a generic coset charge with a charge in that source theory.
+
+\paragraph{Main results.}
+The new uniform result is exactness of a whole neutral middle cohomology group at derivative degree three, including its polynomial descent (sections \ref{sec:tensor}--\ref{sec:poles}). It applies also to closed pairs outside the distinguished family treated in \cite{VA}. Section \ref{sec:multi} removes all mixed characteristic species from the lowest amplitude of an arbitrary positive-derivative joint obstruction at a regular background. Section \ref{sec:axis} gives a uniform polynomial vanishing bound on each invariant coordinate axis and a simultaneous primitive there for the actual order-four anomaly. Section \ref{sec:sixteen} gives a separate existence proof at one new weight. These results leave a sequence of deeper pure and polynomial extension problems, specified in section \ref{sec:gap}.
+
+\section{Which cohomology must vanish?}\label{sec:obstruction}
+Write $\V_{w,l}$ for the Klein-invariant component of weight $w$ and current length $l$ in the vector space of polynomial local functionals. The Klein group reverses any two of the three currents. Each factor $u_i^{(k)}$ contributes weight $k+1$ and length one, hence derivative degree $k$. Translation preserves current length. Put
+\[
+ X(u)=A(u)u_x,\quad Y(u)=B(u)u_x,\qquad
+ A=G\Hess f,\quad B=G\Hess H_3 .
+\]
+These classical evolutionary fields commute. The finite-dimensional, polynomial pair complex at layer $r<d$ is
+\begin{equation}
+ \V_{d,r}\ \xrightarrow{\ (X,Y)\ }\ 
+ \V_{d+3,r+2}\oplus\V_{d+5,r+4}\ \xrightarrow{\ (-Y,X)\ }\ 
+ \V_{d+8,r+6}.
+ \label{eq:complex}
+\end{equation}
+The desired correction has derivative degree $d-r$, and the two entries of its obstruction have derivative degree $d-r+1$. If a partial lift $J$ has residuals of length at most $r+2,r+4$, their top parts $(a,b)$ obey $Xb=Ya$ by exact quantum commutation. A polynomial primitive $(a,b)=(Xh,Yh)$ lets us subtract $h$ and pass to the next layer. A residual class can vanish even when its target group is nonzero.
+
+For any collection of already existing exact, mutually commuting flows of weights $s$, let $Y_s$ be their leading hydrodynamic actions ($Y_4=X$ and $Y_6=Y$). Write $D_s$ for the exact adjoints. The primary neutral obstruction belongs to
+\begin{align}
+ E_{d,r}&=\V_{d+3,r+2}/X\V_{d,r}, \nonumber\\
+ \K_{d,r}(S)&=\bigcap_{s\in S}\ker\left(
+ \bar Y_s:E_{d,r}\longrightarrow
+ \V_{d+s+2,r+s}/X\V_{d+s-1,r+s-2}\right).
+ \label{eq:joint}
+\end{align}
+Indeed $D_sJ$ has length below its weight. If nonzero, its length increases by exactly two under $D_4$, by injectivity of $X$ in positive derivative degree. Thus $\ell(D_4J)\le r+2$ and $D_4D_sJ=D_sD_4J$ imply $\ell(D_sJ)\le r+s-2$. Taking the leading components gives $Y_s a=X b_s$ \cite{previous}. In the abstract joint kernel the $b_s$ are unique by the same injectivity. Applying $X$ and using commutation gives $Y_s b_t=Y_t b_s$. This identifies the joint-kernel condition with a closed tuple; for $S=\{6\}$ it gives the middle cohomology of \eqref{eq:complex}.
+
+\paragraph{The known endpoints.}
+The common classical leading symbol $H_m$ admits the first quartic correction
+\[
+ h_1=-\tfrac14\sum_{\epsilon}(\epsilon\cdot u_x)
+ \frac{(G\epsilon)\cdot\nabla H_m}{\epsilon\cdot u},
+ \qquad \epsilon=(++-),(+-+),(-++),(---).
+\]
+The hyperplane divisibility and the zero-product calculation are inputs \cite{IVA}. The length estimate above controls the simultaneous sextic residual after this correction. At $r=0$ the prospective quartic residual is a same-colour bilinear of odd derivative degree and integrates to zero. The next sections settle the complete $r=d-2$ layer. For the distinguished symbols, V-A also provides a third correction at $r=d-3$. Commutation and the same length estimate control the sextic residual after it. Thus the generic all-even claim would follow if the actual residual at each still-relevant $1\le r\le d-4$ were zero in \eqref{eq:joint} for every even $d$. This is a sufficient induction without any reference to an unspecified charged resolution.
+
+\input{tensor}
+\input{amplitude}
+\input{axis}
+\input{fourth}
+\input{axis_homotopy}
+\input{finite}
+\input{closing}
+\end{document}

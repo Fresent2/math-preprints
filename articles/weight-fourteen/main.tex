@@ -1,0 +1,261 @@
+\documentclass[UTF8,a4paper,11pt,fontset=fandol,zihao=false]{ctexart}
+\usepackage[margin=23mm,top=23mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm,booktabs,array,enumitem,fancyhdr,hyperref,xcolor}
+\usepackage{xurl}
+\definecolor{ink}{HTML}{16485A}
+\hypersetup{colorlinks=true,linkcolor=ink,urlcolor=ink,pdftitle={两因子对角陪集的权重十四量子守恒荷与共振纤维},pdfauthor={Wentao Zeng}}
+\ctexset{section={format=\Large\sffamily\bfseries\color{ink},beforeskip=13pt,afterskip=7pt},
+subsection={format=\large\sffamily\bfseries,beforeskip=9pt,afterskip=4pt}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small 两因子对角陪集的量子守恒荷}
+\fancyhead[R]{}\fancyfoot[C]{\small\thepage}
+\setlength{\parskip}{2pt}\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks[1]\raggedbottom
+\setlist{topsep=4pt,itemsep=2pt}
+\newcommand{\A}{\mathcal A}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Zc}{\mathcal Z}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\V}{\mathcal V}
+\newcommand{\R}{\mathcal R}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\Hess}{\operatorname{Hess}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\proofend}{\hfill$\square$}
+\newcommand{\fact}[1]{\par\smallskip\noindent\textbf{#1}\quad}
+\title{两因子对角陪集的权重十四量子守恒荷与共振纤维}
+\author{Wentao Zeng}
+\hypersetup{pdftitle={两因子对角陪集的权重十四量子守恒荷与共振纤维},pdfauthor={Wentao Zeng}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+\makeatletter{\LARGE\bfseries\@title\par}\makeatother
+\vspace{5pt}
+{\large 四次与六次作用的相容提升、共振切向基及谱周期\par}
+\vspace{6pt}
+\makeatletter{\normalsize\@author\par}\makeatother
+{\small 2026 年 11 月 25 日}
+\end{center}
+\noindent\textbf{摘要}\quad
+两因子 $\widehat{\mathfrak{sl}}_2$ 对角陪集的泛型四次中央化子在每个正偶权重至多一维，但它的正规化生成元可以在特殊参数处变成零。本文增加一个权重十四（自旋十三）的泛型量子积分，并求出归一化零点上的共振纤维。除四次密度整体为零的对称点外，每个归一化零点上的同权经典中央化子恰为二维；若该权重的泛型量子积分存在，量子中央化子也恰为二维。它的一组基由同一个积分沿两个参数方向的一阶导数给出。证明把共振 EPD 递推拆成有限个连通区域，由一个混合偏导方程除去多余方向。另对对称点考察四次密度的方向导数，对两站点考察 Pochhammer 交换子回路的方向导数。后者给出两个实际闭周期的提取公式。权重十四的提升由十四个非零有限域子式与泛型秩上界共同证明。任意偶权重的存在性仍待建立。
+
+\section{对象、权重与输入}
+本文称中性三玻色子局域空间为 ambient 空间。写 $C=\operatorname{Com}(V^{k_1+k_2}(\mathfrak{sl}_2),
+V^{k_1}(\mathfrak{sl}_2)\otimes V^{k_2}(\mathfrak{sl}_2))$，泛型指系数域 $\mathbb F=\mathbb C(k_1,k_2)$。令 $T$ 为平移，$\LL_d(V)=V_d/TV_{d-1}$，局域括号为 $[[F],[G]]=[F_{(0)}G]$。密度权重 $d$ 对应守恒荷自旋 $d-1$。比较三个对象时，我们记 $\Zc_d(C)$ 为实际陪集中 $[A_4]$ 的中央化子，$Z_d^\HH(a)$ 为中性三玻色子局域空间中 $[P_4(a)]$ 的中央化子，$\operatorname{im}\mathcal P_d$ 为给定谱场的算符周期像。
+\[
+ a=(-k_1-2,-k_2-2,k_1+k_2+2),\quad b_i=3a_i+2,\quad
+ G=\operatorname{diag}(-a_1/2,-a_2/2,-a_3/2).
+\]
+参数面 $\A$ 由 $\sum a_i=-2$、$a_1a_2a_3\ne0$ 定义，$p_* =(-2/3,-2/3,-2/3)$。中性模以振子单项式平凡化，$T$ 的矩阵与参数无关；Wick 括号随 $G$ 正则变化。下文的求导均在这一平凡化中进行。对在某点消失的截面，一阶导数在任何正则换基下都按该点的换基矩阵变换。
+
+材料 IV-A 提供泛型陪集与中性中央化子的对应、四次与六次的精确交换、经典无高导数刚性、已存在提升的参数正则性，以及权重 $8,10,12$ 的有限证书。它将六次谱场和谱交换恒等式追溯至 III-A；此次提供的两个压缩包中没有 III-A 独立原包。本文据 IV-A 使用这些结果。材料 III-B 的对象是四维源理论的二维边界约化，其物理匹配条件在末节说明。[1,2]
+
+\newpage
+\section{泛型存在性、唯一性与互易性的不同证明}
+四次密度的最高电流长度项为
+\[
+ f=-\sum_i\frac{b_jb_k}{a_i}u_i^4-6\sum_{i<j} b_k u_i^2u_j^2 ,
+ \qquad \{i,j,k\}=\{1,2,3\}.
+\]
+在第一项中 $j,k$ 是 $i$ 的两个补指标。对无导数密度 $h$，$X_f h$ 是总导数当且仅当 $\Hess h\,G\,\Hess f$ 对称。令 $\nu=m-\tfrac12$，则已知经典解为 [1,3]
+\begin{equation}
+ H_m=\sum_{n_1+n_2+n_3=m}\prod_{i=1}^3
+ \frac{(\nu a_i)_{m-n_i}}{n_i!}\,u_i^{2n_i},\qquad
+ (x)_s=\prod_{j=0}^{s-1}(x+j).                                   \label{eq:H}
+\end{equation}
+泛型时，经典正偶权重的全部解由 $H_m$ 张成。理由是四次流在合适常值背景有单谱且每个特征方向的自耦合非零；IV-A 的流体刚性引理排除了导数次数为正的多项式局域守恒类。无导数部分再由 EPD 分类。
+
+\fact{唯一性与交换。}密度权重为 $d$、最高电流长度为 $\ell$ 的量子类有导数次数 $d-\ell$ 的主符号。若它中央化四次，则主符号被 $X_f$ 消去。因此非零中央化子类只能有 $\ell=d$。泛型时，$d\ge2$ 的无导数奇权重解为空；实际陪集也没有权一电流。已存在的偶权重类固定 $H_m$ 后唯一。由 Jacobi，两个偶权重中央化子类的括号仍中央化四次，而其权重为奇数，故为零。第二个证明在非对称的整个 $\A$ 上有效：Wick 零积至少收缩一次，权重 $d+e-1$ 的括号的长度至多 $d+e-2$；该点的四次流体刚性使它为零。此证明也处理特殊点出现的奇权重类。真空三玻色子空间的三个权一电流是另外的中心类。[1]
+
+\fact{实际的中性障碍。}记 $\sigma,\sigma'$ 为局域筛选的主符号映射，$X,D$ 为中性与带荷四次主作用，$D\sigma=\sigma'X$。在每个相应双次数，实际联合复形及其中间上同调满足 [1]
+\[
+ A\xrightarrow{h\mapsto(\sigma h,Xh)} B\oplus A'
+ \xrightarrow{(b,a)\mapsto Db-\sigma'a} B',\qquad
+ 0\to\frac{\ker\sigma'}{X\ker\sigma}\to H^1_{\square}
+ \to\ker(\overline D:\coker\sigma\to\coker\sigma')\to0 .
+\]
+最右项来自筛选像的饱和缺陷；带荷 $D$ 在 $B$ 上单射仍允许该项非零。左项记录中性方程。对 $H_m$ 的每次量子修正，必须证明它实际产生的闭对是边界。若整个中间群非零，还可以只证明这一个闭对代表零类。IV-A 的四角筛选比较复形另有无穷多个非零 $H^2$；它与这里的方块复形承担不同作用。已知统一的第一步修正
+\[
+ h^{(1)}=-\tfrac14\sum_\epsilon (\epsilon\cdot u)'
+ \frac{(G\epsilon)\cdot\nabla H_m}{\epsilon\cdot u},
+ \qquad \epsilon\in\{(++-),(+-+),(-++),(---)\},
+\]
+由超平面整除性保证为多项式。它解出第一个低长度方程，后面的方程需继续求解。[1]
+
+\input{pair}
+\newpage
+\section{共振点的经典上界}
+\fact{定理 1。}令 $m\ge2$，$L=2m-1$，
+\[
+ \R_m=\{p\in\A:\ \nu a_i(p)=-r_i,\quad r_i\in\mathbb Z_{>0},
+ \quad r_1+r_2+r_3=L\}.
+\]
+在 $p\in\R_m\setminus\{p_*\}$，权重 $2m$ 的经典四次局域中央化子恰为二维。取 $x_i=\nu a_i$ 为参数面上的仿射坐标，$x_1+x_2+x_3=-L$，则两项 $\partial_{x_1}H_m|_p,\partial_{x_2}H_m|_p$ 构成一组基。偏导时 $x_3$ 随动。
+
+\fact{证明。}首先核对式 \eqref{eq:H} 的零点。三个纯幂系数为 $(x_j)_m(x_k)_m/m!$。三者全零迫使至少两个 $x_i=-r_i$，$1\le r_i\le m-1$；由总和余下一个 $r_i=L-r_j-r_k\ge1$。反过来，某一单项式系数非零要求对所有 $i$ 有 $m-n_i\le r_i$，求和将给出 $2m\le L$。故全部系数的共同零点恰为 $\R_m$。
+
+写 $y_i=u_i^2,\ s_i=m-r_i$，于是 $\sum s_i=m+1$。在一个坐标符号宇称分量中写 $h=P(y)$，允许半整指数。IV-A 的 Hessian 恒等式把守恒方程化为
+\begin{equation}
+ E_1P=E_2P=E_3P,\quad SP=0,\qquad
+ E_i=(s_i-1)\partial_i-y_i\partial_i^2,\quad
+ S=\partial_1\partial_2+\partial_2\partial_3+\partial_1\partial_3. \label{eq:epd}
+\end{equation}
+这里 $\partial_i=\partial/\partial y_i$。变换的行列式在 $y_i$ 上的三个系数正比于带符号的 $b_jb_k(a_k-a_j)$。若三个 $b_i$ 均非零，全部系数为零迫使 $a_i$ 相等；若一个 $b_i=0$ 且非全等，则另外两个 $b$ 互为相反数且均非零，对应 $a$ 不等。故式 \eqref{eq:epd} 在所述点都等价于原方程。含某一半整指数时，取该坐标的最小指数 $t$；$E_i$ 在 $t-1$ 处给出非零乘子 $t(s_i-t)$，其他 $E_j$ 不产生这个指数。故全部解都是 $y$ 的整次多项式。原稿的非对称点流体刚性已经排除高导数解。[1]
+
+写 $P=\sum_{|n|=m}c_ny^n$。对 $|q|=m-1$，三个数
+\[
+ (q_i+1)(s_i-1-q_i)c_{q+e_i}\quad (i=1,2,3)
+\]
+相等。按满足 $n_i<s_i$ 的指标集合划分格点。每个区域都是有坐标上下界的整数单纯形切片；从一格点向另一格点转移一个多余单位至不足的坐标可逐步连通。区域内部的每次转移均不越过 $s_i$，两个系数乘子都非零。因此每区至多有一个自由系数。总次数排除了无亏缺和三个指标全亏缺的区域：前者要求 $|n|\ge m+1$，后者要求 $|n|\le m-2$。
+
+若 $i,j$ 同时亏缺，取本区中 $n_i=s_i-1,\ n_j=0,\ n_k=m+1-s_i=r_i+1$。这是有效格点，且 $n_k-s_k=s_j>0$。在递推中取 $q=n-e_k$，第 $i$ 项乘子为零，第 $k$ 项乘子 $n_k(s_k-n_k)$ 非零，故 $c_n=0$。由连通性，两项亏缺的整个区域都为零。
+
+\newpage
+\section*{共振上界的闭合与量子提升}
+只剩单指标亏缺的区域。若某个 $s_i\le0$，只有另外两个指标可能亏缺，故维数至多为二。若三者均正，至多有三个区域，每区由 $c_{s-e_i}$ 决定。在 $SP$ 中取 $y^{s-(1,1,1)}$ 的系数得到
+\[
+ s_2s_3c_{s-e_1}+s_1s_3c_{s-e_2}+s_1s_2c_{s-e_3}=0 .
+\]
+这是三个初值坐标上的非零线性约束。于是所有情形的上界都为二。
+
+再看下界。若三个 $s_i>0$，在式 \eqref{eq:H} 中取 $n=s-e_i$ 的系数，它恰含一个一阶零因子 $x_i+r_i$，另外两项非零。若 $s_1\le0$（可置换），则 $r_1\ge m$，$r_2,r_3<m$；$u_2^{2m},u_3^{2m}$ 两个系数的一阶项分别为非零常数乘 $dx_3,dx_2$。因此在参数切平面上，$dH_m|_p$ 的秩为二。这还说明 $H_m$ 的系数在局部环中生成极大理想：选出的两个系数各是独立局部坐标乘一个单位。在普遍 Hessian 恒等式中求导，由 $H_m(p)=0$，所有由度量或四次流求导产生的项均为零，留下两个真实的经典解。两解达到上界，定理得证。\proofend
+
+\fact{定理 2。}若泛型权重 $2m$ 的量子积分存在，记 $I_{2m}$ 为最高符号恰为 $H_m$ 的正规化中性截面。对每个 $p\in\R_m\setminus\{p_*\}$，
+\begin{equation}
+ T_p\A\xrightarrow{\;\simeq\;}Z^\HH_{2m}(p),\qquad
+ v\longmapsto (dI_{2m})_p(v).                                  \label{eq:isom}
+\end{equation}
+两个量子类对易。特别地，沿任一 $p(t)=p+tv+O(t^2)$，$v\ne0$，极限 $t^{-1}I_{2m}(p(t))$ 是相应的非零守恒荷；独立的两个切向给出整个纤维。
+
+\fact{证明。}IV-A 的正则性定理给出 $I_{2m}$ 在 $\A$ 上正则，且 $D_4(a)I_{2m}(a)=0$，其中 $D_4=\operatorname{ad}[P_4]$。在 $p$，最高符号 $H_m(p)=0$，而任何非零中央化子元须有全长度，所以 $I_{2m}(p)=0$。对正则恒等式求导有
+\[
+ D_4(p)\,(dI_{2m})_p(v)=-(dD_4)_p(v)\,I_{2m}(p)=0 .
+\]
+两导数的最高符号是前述两个独立的 $dH_m$。另一方面，长度过滤把整个量子核单射到定理 1 的二维空间。式 \eqref{eq:isom} 成立，交换性由长度证明给出。\proofend
+
+\fact{六次结果的坐标解释。}在 $r=(3,1,1)$，即 $a=(-6/5,-2/5,-2/5)$，IV-A 的全 Wick 矩阵有 $113$ 列、$669$ 行、秩 $111$。记其证书中平凡 Klein 分量下依次列出的核向量为 $V_1,V_2$。取 $x_3=-5-x_1-x_2$，逐个比较十个无导数六次系数给出
+\[
+ (\partial_{x_1} I_6,\partial_{x_2}I_6)|_p
+ =(V_1,V_2)\,\frac{72}{625}\begin{pmatrix}-1&-1\\0&1\end{pmatrix}.
+\]
+非零行列式检出两条方向，主符号单射把等式提升为完整局域量子类的等式。另一个六次轨道 $r=(1,2,2)$ 也由定理 2 给出恰好二维。六次场本身以及原来的秩 $111$ 证书都是输入。我们另在第二轨道的一个置换代表上重建量子矩阵，四个 Klein 块的有理秩为 $33,26,26,26$，仍为 $113-111=2$。对应权重 $6,8,10,12,14$，定理 2 覆盖的非对称有标号共振点数依次为 $6,15,27,45,66$。
+
+\input{deformation}
+\newpage
+\section{对称点的切向四次作用}
+在 $p_*$ 上完整 $P_4$ 为零，故原始四次中央化子是整个局域空间，单单权四就有 $29$ 维。它包含不对易的二次类，例如 $[{:}J_1^2{:}]$ 与 $[{:}J_1J_2{:}]$ 的括号为 $\tfrac23[{:}(\partial J_1)J_2{:}]\ne0$。仍可问，邻近泛型积分的值或一阶极限落在哪个交换空间里。
+
+\fact{命题 3。}取 $\sum v_i=0$，在 $a$ 坐标中记 $Q_v=(dP_4)_{p_*}(v)$，并取 $v_0=(1,-1,0)$、$w_0=(0,1,-1)$。则所有 $Q_v$ 两两局域对易。固定的 $Z(Q_{v_0})$ 是交换的；每个已存在的泛型正规积分在 $p_*$ 的值都落入其中。若其值为零，所有方向的一阶导数也都落入其中。对每个已经存在泛型提升的权重 $2m$，
+\[
+ \dim Z_{2m}(Q_{v_0})=
+ \begin{cases}2,&m\equiv2\pmod3,\\1,&m\not\equiv2\pmod3.\end{cases}
+\]
+前一种情形由两个独立切向导数张成，后一种由 $I_{2m}(p_*)$ 张成。
+
+\fact{证明。}在 $p_*$ 度量为 $\tfrac13\mathbf1$。为便于复核，写 $u=(x,y,z)$，则 $Q_{v_0}$ 与 $Q_{w_0}$ 的顶符号分别为 $-18q,-18r$，其中 $q=z^2(y^2-x^2)$、$r=x^2(z^2-y^2)$。对完整场使用下式，$j,k$ 为补指标 [1]：
+\[
+ P_4={:}f(J){:}-4\sum_i b_i{:}\partial J_i J_jJ_k{:}
+  +\sum_i\frac{8-a_i^2-9\sigma_2-15\sigma_3}{a_i}{:}(\partial J_i)^2{:},
+ \quad \sigma_2=\sum_{i<j}a_ia_j,\quad \sigma_3=a_1a_2a_3 .
+\]
+附带证书逐项求出两个切向场，并验证 $(Q_{v_0})_{(0)}Q_{w_0}=TB$。在 $x_{i,n}=\partial^{n-1}J_i/(n-1)!$ 的有序单项式基中，零积有 $55$ 项，$B$ 有 $33$ 项。算法枚举等色 Wick 配对，单对 $(n,m)$ 的收缩系数为 $(-1)^{n-1}(n+m-1)!/[3(n-1)!(m-1)!]$，取 Taylor 展开中与极点相配的一阶留数，再由 $Tx_{i,n}=n x_{i,n+1}$ 核对 $TB$ 的全部坐标。切平面二维，双线性及反对称性给出所有 $[Q_v,Q_w]=0$。
+
+在 $u=(1,2,1)$ 取 $M=\Hess q(u)$。$\chi(t)=\det(t-M)=t^3-6t^2-84t-72$，判别式为 $1769472$。取 $V=\operatorname{adj}(t-M)e_1$，则 $q'''[V,V,V]\bmod\chi=-18432(t-2)^2$，而 $\chi(2)=-256$。所以三个特征方向均有非零自耦合。矩阵为实对称且度量是标量，常数倍不影响判据。IV-A 的流体引理与长度证明遂适用于 $Q_{v_0}$，且适用于 $v_0$ 所在的某非空 Zariski 开集的 $Q_v$，因为判别式与上述互素条件都是开条件。
+
+在 $p_*+tv$ 展开 $[P_4,I]_{p_*+tv}=0$，一阶项给 $[Q_v,I(p_*)]_{p_*}=0$。若 $H_m(p_*)=0$，由 $Q_{v_0}$ 的全长度刚性即有 $I(p_*)=0$。若该值为零，二阶项给 $[Q_v,I'_v]=0$；因两个场本身都至少一阶消失，变度量项在此阶不出现。在上述开集内 $Z(Q_v)$ 交换且含所有 $Q_w$，故 $[Q_w,I'_v]=0$。从 $v$ 的线性性延至整个切平面。如 $H_m(p_*)\ne0$，$I(p_*)$ 由顶符号可见非零。
+
+\newpage
+对维数的上界，只需再查 $Q_{v_0}$ 的无导数符号。固定 $h=P(y)$，将 IV-A 的 Hessian--EPD 恒等式沿 $v_0$ 在 $p_*$ 求导。略去共同非零因子后，三个 $(i,j)$ 方程为
+\[
+ 3(v_0)_k(E_i^0-E_j^0)P+((v_0)_j-(v_0)_i)y_k SP=0,\qquad
+ E_i^0=(s-1)\partial_i-y_i\partial_i^2,\quad s=(m+1)/3 .
+\]
+$(i,j)=(1,2)$ 先给出 $SP=0$，其余两式再给出三个 $E_i^0P$ 相等。因 $s$ 绝非严格半整数，前面的最小指数论证排除所有奇宇称。若 $s$ 非整数，递推边全部可逆，仅余至多一条线；若 $s$ 为整数，定理 1 的分区计数仍将维数限制为二。$s$ 为整数恰在 $m\equiv2\bmod3$，也恰在 $p_*\in\R_m$。此时 $dH_m$ 的两个方向给出相应独立下界，其余权重由 $H_m(p_*)$ 给出下界。由同一个 $Z(Q_{v_0})$ 的交换性，不同权重的这些极限也两两对易。\proofend
+
+\fact{切向选择的独立性。}实际上每个非零 $Q_v$ 都有同一个交换中央化子。令 $v=(s,1,-s-1)$；其顶符号除以 $-18$ 为 $q_s=sy^2z^2+x^2z^2-(s+1)x^2y^2$。在两个常值点 $(1,2,1),(1,2,3)$ 对 $M=\Hess q_s$ 计算 $\chi=\det(\lambda-M)$，取 $V=\operatorname{adj}(\lambda-M)e_1$。$\operatorname{disc}_\lambda\chi$ 与 $\operatorname{Res}_\lambda(\chi,\nabla_u\chi\cdot V)$ 的乘积取本原无平方部分，分别得到
+\[
+ \begin{split}
+ &(2s+1)(2s^2+2s-1)(12s^2+12s-1),\\
+ &(2s-1)(4s+5)(2s^2+6s+1)(188s^2+1044s+19).
+ \end{split}
+\]
+两式互素，故每个有限 $s$ 至少有一个合格背景；无穷远方向 $(1,0,-1)$ 由 $v_0$ 置换得到。各 $Z(Q_v)$ 均交换又均含所有 $Q_w$，从而互相包含并相等。这给出了对称点上所有上述极限共同所属的交换代数。
+
+\section{共振周期的算术与方向}
+对 $\nabla=\partial_z-\nu\varphi(z)$，IV-A 转述的旧周期定理使用实际存在、双次数为 $(d,d)$ 的谱场以及指定的非零 $C_2$ 符号，另取适用的简单极点配置。在这些条件下，$N$ 个站点的实际算符周期像有秩
+\begin{equation}
+ N-1+\mathbf1_{\nu k_i\in\mathbb Z\ \forall i}
+ -\#\{i:\nu k_i\in\mathbb Z_{\le-d}\}
+ -\mathbf1_{\nu\sum k_i\in\mathbb Z_{\ge 2-d}} .             \label{eq:period}
+\end{equation}
+泛型时为 $N-1$，与 $\varphi(z)=\sum_i k_i/(z-z_i)$ 的 $N-1$ 个有限简单零点数相符（分子具有满次数且零点互异）。将某个具体周期与某个零点的经典荷匹配，还要相应鞍点及归一化数据。[1,6]
+
+\fact{命题 4。}在 $\A$ 上，两站点式 \eqref{eq:period} 的数值为二，当且仅当 $p\in\R_m$。若实际谱场及符号满足旧定理，这也是实际周期像秩二的充要条件。
+
+\fact{证明。}令 $n_i=\nu k_i$，$L=d-1$。数值为二要求两个 $n_i$ 均为整数，$n_i\ge-L$ 且 $n_1+n_2\le-L$。前两项等号各对应一个 $a_i=0$，最后一个等号对应 $a_3=0$，在 $\A$ 中均已去掉。故
+\[
+ r_1=n_1+L,\quad r_2=n_2+L,\quad r_3=-n_1-n_2-L
+\]
+全为正整数、和为 $L$，且 $r_i=-\nu a_i$。反代即证逆向。对称点若属于 $\R_m$ 也满足算术等价；其原始 ambient 中央化子已在上节单独处理。\proofend
+
+\fact{六次双残数。}取 $r=(3,1,1)$，站点 $0,1$，则 $n=(-2,-4)$，取支的标量因子为 $W=z^2(z-1)^4$。在候选双次数的有理模式 $f_l=z^{-l}(z-1)^{l-6}$ 中，$Wf_3\,dz=(z-1)\,dz/z$ 的两有限残数是 $(-1,0)$；$Wf_1\,dz=z\,dz/(z-1)$ 的两残数是 $(0,1)$。这里直接展示了两条标量测试方向。对应算符的独立性由实际谱场的符号条件控制。
+
+\newpage
+\section*{固定基点的周期导数}
+在两站点穿孔平面，固定基点、起始支和绕两个点的正向小圈 $\gamma_1,\gamma_2$（含基点到小圈的路径）。令 $t_i=\exp(-2\pi\mathrm i\,\nu k_i)$，$e_i$ 为相应的带载一链，$\partial e_i=(t_i-1)e_0$。按 $\gamma_1\gamma_2\gamma_1^{-1}\gamma_2^{-1}$ 的次序，Pochhammer 回路给出闭链
+\[
+ G=(1-t_2)e_1+(t_1-1)e_2 .
+\]
+该式可从四个有向路径段及先前路径积累的单值因子相加得到。在全整数单值点 $p$，$G(p)=0$，而两个 $e_i$ 都闭合。
+
+\fact{命题 5。}设算符值谱场族在 $p$ 的邻域和固定积分路径上正则，已选的局部算符空间允许逐坐标积分、求导及取模（例如固定有限 PBW 次数、无极点穿过路径）。记 $\mathcal P_G$ 为其回路积分，$\mathcal P_i(p)$ 为相应小圈积分。取 $x_i=\nu a_i$ 且 $v_i=dx_i(v)$，则
+\begin{equation}
+ (d\mathcal P_G)_p(v)=2\pi\mathrm i\big[-v_2\mathcal P_1(p)+v_1\mathcal P_2(p)\big].
+                                                               \label{eq:cycle}
+\end{equation}
+\fact{证明。}沿两个生成路径的积分记 $F_i$，路径未闭合也有定义。$\mathcal P_G=(1-t_2)F_1+(t_1-1)F_2$。在 $p$ 两个系数为零，$F_i(p)=\mathcal P_i(p)$，而 $dt_i(p)=2\pi\mathrm i\,dx_i$。乘积求导给出式 \eqref{eq:cycle}。\proofend
+
+因此选定两条参数方向即可抽取两个真实闭周期。若式 \eqref{eq:period} 的秩为二，这两个周期给出其像的一组基。该结论只用固定路径的局部正则性；当 $\mathcal P_i$ 本身已经包含 $2\pi\mathrm i$ 的留数因子时，式 \eqref{eq:cycle} 仍使用完整路径积分的约定。换回路次序或支要同时换基。
+
+\fact{与量子中央化子的比较判据。}若在一个公共正则算符模中构造出正则比较映射 $\Phi_a$，并已验证泛型算符恒等式
+$\Phi_a(I_{2m}(a))=h(a)\mathcal P_G(a)$，其中 $h$ 在 $p$ 为单位，则该等式沿正则延拓在 $p$ 求导给出
+\[
+ \Phi_p((dI_{2m})_p(v))=h(p)\,(d\mathcal P_G)_p(v).
+\]
+在非对称共振点且两边的秩条件满足时，这才把两组基逐项联系起来。本文给出两边的微分及换基公式，现有材料尚缺此处的正则 $\Phi,h$ 和泛型恒等式。给两个同维空间任取线性同构并不检验物理周期的规范化。
+
+\fact{开端点与输运。}若谱 Ward 或交换被积式为协变导数，闭回路的消去使用扭曲 Stokes；相交回路还需处理双谱对角线，核与原函数须有相容的正则性或互易性。相对链产生其带载端点值之差，须逐端消去或给出抵消的边界项。快速衰减链要有无穷远衰减估计，并在交换极限与积分时有一致控制。沿无奇点参数区域，Gauss--Manin 平移可先作用于同调类；要把它下降到算符像，周期映射的核至少须对平移稳定。仅有式 \eqref{eq:period} 的秩无法提供这种稳定性。临界层级 $k_i=-2$ 对应 $a_i=0$，位于 $\A$ 之外，临界中心的额外方向不受上述切向基定理控制。[1]
+
+例如两个站点都在临界层级时，记 $Z_i$ 为各站点的二次中心生成元。旧材料给出的奇权重类 $[Z_1^4\partial Z_2-Z_2^4\partial Z_1]$ 权重为十一；其对 $Z_1$ 的 Euler 导数为 $4(Z_1^3+Z_2^3)\partial Z_2$，在独立中心生成元的微分多项式代数中非零。泛型同权重中央化子为零，故没有一条泛型权十一积分可乘参数标量后恢复此类。临界处的中心直接提供了新的构造来源。
+
+\newpage
+\section{商代数、二维实现及全自旋问题}
+\fact{simple quotient 的精确修正。}设 $J$ 为顶点代数 $V$ 的分次理想，$\bar V=V/J$ 满足 $\ker T=\mathbb C\mathbf1$。写 $D_d(W)=\coker(\operatorname{ad}[A_4]:\LL_d(W)\to\LL_{d+3}(W))$。由 $J\cap TV=TJ$ 以及蛇引理 [1]，有
+\[
+ 0\to Z_d(J)\to Z_d(V)\to Z_d(\bar V)\to D_d(J)\to D_d(V)\to D_d(\bar V)\to0 .
+\]
+从而在有限维分次上，
+\[
+ \dim Z_d(\bar V)=\dim Z_d(V)-\dim Z_d(J)
+                 +\dim\ker[D_d(J)\to D_d(V)].
+\]
+最后一项可由提升代表元 $F$ 的 $[A_4,F]\in\LL_{d+3}(J)$ 计算。要把共振二维结论移到给定 simple coset，须先比较该特殊层级的 universal coset 与三玻色子像，再计算这里的理想项。IV-A 有一个实质检验：在 $a_1=-1$ 的线，扩大的自由场筛选核有三次类，直接的 affine Ward 计算却给出实际两站点 universal coset 的三次局域空间为零。[1]
+
+\fact{一个积分实际消失的例子。}取 $(k_1,k_2)=(0,1)$，记两因子电流为 $A^a,B^a$。由 Sugawara 差，陪集应力张量为
+\[
+ T_C=\tfrac1{12}\sum_a{:}A^a A_a{:}-\tfrac13\sum_a{:}A^a B_a{:}.
+\]
+混合 PBW 项保证 $T_C\ne0$，水平对角 $\mathfrak{sl}_2$ 在权一空间中没有不变量，故 $[T_C]\ne0$。其零模在陪集上为平移，从而与任一局域四次类对易。将零层的第一因子电流全部送零，得到顶点代数商；陪集像包含在 $\operatorname{Com}(V^1,V^1)=\mathbb C\mathbf1$，因为被所有非负电流模消去的态由 Sugawara 公式具有权零。商映射保分次且送真空到真空，故核为陪集的全部正权重分量，其 simple quotient 为 $\mathbb C\mathbf1$。于是这个实际的 universal 二次积分在 simple quotient 中消失。
+
+\fact{二维场论选择了什么。}III-B 对正的、非手征的源制备，在其配对 Hamiltonian 处方下计算了空间 $a_x$ 输运的对称等时流复合算符。其中 $n\ge1$ 时
+\[
+ \langle B_{n+2}-2B_{n+1}+B_n\rangle
+ =\frac{\hbar_4^2}{3\pi R(n+1)}+O(\hbar_4^3).
+\]
+该量探测的是有明确输运和插入的物理复合算符。固定复 Lie 括号后，源流简单极点系数为 $-\hbar_4/(2\pi)$；投影流仍缺对角部分才能闭合。要把本文的某一 $I_d$ 指定为这个源理论的物理守恒荷，需要传送物理 Hamiltonian、插入算符及其正规序，给出已完成手征代数的层级字典，并比较有限局域反项。III-B 的另一种全手征制备提供相对反常和行列式线数据，尚未完成上述匹配。把 $a_x$ 输运改为谱 $B_0$ 输运还会引入端点与 holonomy 数据。[2]
+
+\fact{无限族仍需要的定理。}已知四次与六次的相容提升及其多流推广给出逐层的中性判据。任意偶权重存在，仍要求对无穷多个权重控制实际残差类。对称点切向作用给出了已存在量子荷的共同交换空间，亦不产生缺失权重的泛型量子截面。对于 affine oper，扭曲周期函数属于 oper 空间；对于 transfer matrix，交换族可有非局域系数。若能独立证明某算符族的对数渐近系数局域、可下降到给定陪集、与同一四次量子荷对易且最高符号为非零的 $H_m$ 倍数，泛型唯一性即识别该系数。现有论文分别给出四次或半经典次领先的全族、以及 oper 谱几何；这里没有可直接用于所有 $m$ 的上述算符定理。[4--6]
+
+\input{references}
+\end{document}

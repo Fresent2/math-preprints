@@ -1,0 +1,449 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,array}
+\usepackage[margin=18mm]{geometry}
+\usepackage{microtype}
+\allowdisplaybreaks[4]
+\setlength{\emergencystretch}{2em}
+\usepackage[unicode,hidelinks]{hyperref}
+\title{Twelve Weight-Nine Relations in the SO(3)-Invariant Rank-Six Heisenberg Algebra}
+\author{Wentao Zeng}
+\date{23 November 2026}
+\hypersetup{pdftitle={Twelve Weight-Nine Relations in the SO(3)-Invariant Rank-Six Heisenberg Algebra},pdfauthor={Wentao Zeng}}
+\begin{document}
+\maketitle
+\section*{Scope and conventions}
+This appendix displays a basis of the entire twelve-dimensional
+space of first strong relations, in weight nine, for the invariant
+Heisenberg algebra on two vector copies. It does not assert that
+the displayed coefficients are finite-level affine-coset relations,
+or that these twelve relations generate the full ideal in all weights.
+The defining elementary-current OPE and invariant fields are
+\[
+ A_i^a(z)A_j^b(w)\sim\frac{\delta_{ij}\delta^{ab}}{(z-w)^2},
+ \qquad i,j=0,1,\quad a,b=0,1,2,
+\]
+\[
+ q_{ij}^{r,s}=:\partial^rA_i\cdot\partial^sA_j:,\qquad
+ c(V_1,V_2,V_3)=\epsilon_{abc}:V_1^aV_2^bV_3^c:,
+ \qquad\epsilon_{012}=1.
+\]
+Every normal product with more than two displayed factors is
+associated from the right; the factors are not permuted.
+Each equation below has primitive integer coefficients and vanishes
+coefficient by coefficient in the full elementary-current PBW basis.
+Distinct last monomials prove independence of the twelve equations.
+The even and odd canonical-monomial spaces have dimensions \(348\)
+and \(180\), and their exact ranks are \(344\) and \(172\).
+Thus the four even and eight odd equations exhaust the first relation
+space. Parity means the involution \(A_i\mapsto-A_i\).
+
+\section*{The explicit generator basis}
+\begin{center}
+\begin{tabular}{ccl@{\qquad}ccl}
+\toprule
+Symbol&Weight&Field&Symbol&Weight&Field\\
+\midrule
+$X_{1}$ & 2 & $q_{00}^{0,0}$ &$X_{13}$ & 6 & $q_{00}^{0,4}$ \\
+$X_{2}$ & 2 & $q_{01}^{0,0}$ &$X_{14}$ & 6 & $q_{01}^{0,4}$ \\
+$X_{3}$ & 2 & $q_{11}^{0,0}$ &$X_{15}$ & 6 & $q_{11}^{0,4}$ \\
+$X_{4}$ & 3 & $q_{01}^{0,1}$ &$X_{16}$ & 6 & $c\bigl(A_{0},A_{1},\partial^{3}A_{0}\bigr)$ \\
+$X_{5}$ & 4 & $q_{00}^{0,2}$ &$X_{17}$ & 6 & $c\bigl(A_{0},A_{1},\partial^{3}A_{1}\bigr)$ \\
+$X_{6}$ & 4 & $q_{01}^{0,2}$ &$X_{18}$ & 6 & $c\bigl(A_{0},\partial A_{0},\partial^{2}A_{0}\bigr)$ \\
+$X_{7}$ & 4 & $q_{11}^{0,2}$ &$X_{19}$ & 6 & $c\bigl(A_{0},\partial A_{0},\partial^{2}A_{1}\bigr)$ \\
+$X_{8}$ & 4 & $c\bigl(A_{0},A_{1},\partial A_{0}\bigr)$ &$X_{20}$ & 6 & $c\bigl(A_{0},\partial A_{1},\partial^{2}A_{1}\bigr)$ \\
+$X_{9}$ & 4 & $c\bigl(A_{0},A_{1},\partial A_{1}\bigr)$ &$X_{21}$ & 6 & $c\bigl(A_{1},\partial A_{1},\partial^{2}A_{1}\bigr)$ \\
+$X_{10}$ & 5 & $q_{01}^{0,3}$ &$X_{22}$ & 7 & $q_{01}^{0,5}$ \\
+$X_{11}$ & 5 & $c\bigl(A_{0},A_{1},\partial^{2}A_{0}\bigr)$ &$X_{23}$ & 7 & $c\bigl(A_{0},A_{1},\partial^{4}A_{0}\bigr)$ \\
+$X_{12}$ & 5 & $c\bigl(A_{0},A_{1},\partial^{2}A_{1}\bigr)$ &$X_{24}$ & 7 & $c\bigl(A_{0},A_{1},\partial^{4}A_{1}\bigr)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{Exact replay}
+The authoritative sparse data are in
+\texttt{heisenberg\_all\_relations\_nine\_results.json}.
+The \texttt{--verify-only} mode reads the saved equations directly,
+reconstructs their stated normal products, and checks all twelve
+zero remainders and the two nonzero PBW minors. It does not solve
+a nullspace again. An independent elementary-Wick replay using
+fraction arithmetic is provided by
+\texttt{audit\_limit\_relations.py}.
+\begin{verbatim}
+python heisenberg_all_relations_nine.py --verify-only
+\end{verbatim}
+\clearpage
+\subsection*{Relation \(E_{1}\): even, 101 terms}
+\begingroup\small
+\begin{align*}
+0={}&-89512\partial^{7}X_{2}+368739\partial^{6}X_{4}-572859\partial^{5}X_{6}\\
+ &+408240\partial^{4}X_{10}-204120\partial^{3}X_{14}-152880\mathopen{:}X_{1}\,\partial^{4}X_{4}\mathclose{:}\\
+ &+378840\mathopen{:}X_{1}\,\partial^{3}X_{6}\mathclose{:}-296800\mathopen{:}X_{1}\,\partial^{2}X_{10}\mathclose{:}+70280\mathopen{:}X_{1}\,\partial X_{14}\mathclose{:}\\
+ &+560\mathopen{:}X_{1}\,X_{22}\mathclose{:}+145005\mathopen{:}\partial X_{1}\,\partial^{4}X_{2}\mathclose{:}-580020\mathopen{:}\partial X_{1}\,\partial^{3}X_{4}\mathclose{:}\\
+ &+637350\mathopen{:}\partial X_{1}\,\partial^{2}X_{6}\mathclose{:}-267540\mathopen{:}\partial X_{1}\,\partial X_{10}\mathclose{:}+73920\mathopen{:}\partial X_{1}\,X_{14}\mathclose{:}\\
+ &+114660\mathopen{:}\partial^{2}X_{1}\,\partial^{3}X_{2}\mathclose{:}-343980\mathopen{:}\partial^{2}X_{1}\,\partial^{2}X_{4}\mathclose{:}+343980\mathopen{:}\partial^{2}X_{1}\,\partial X_{6}\mathclose{:}\\
+ &+38220\mathopen{:}\partial^{2}X_{1}\,X_{10}\mathclose{:}+38500\mathopen{:}X_{2}\,\partial^{5}X_{1}\mathclose{:}+38500\mathopen{:}X_{2}\,\partial^{5}X_{3}\mathclose{:}\\
+ &-231280\mathopen{:}X_{2}\,\partial^{3}X_{5}\mathclose{:}-231280\mathopen{:}X_{2}\,\partial^{3}X_{7}\mathclose{:}+154280\mathopen{:}X_{2}\,\partial X_{13}\mathclose{:}\\
+ &+154280\mathopen{:}X_{2}\,\partial X_{15}\mathclose{:}+57330\mathopen{:}\partial X_{2}\,\partial^{4}X_{1}\mathclose{:}+156240\mathopen{:}\partial X_{2}\,\partial^{4}X_{3}\mathclose{:}\\
+ &-343980\mathopen{:}\partial X_{2}\,\partial^{2}X_{5}\mathclose{:}-472080\mathopen{:}\partial X_{2}\,\partial^{2}X_{7}\mathclose{:}+151200\mathopen{:}\partial X_{2}\,X_{13}\mathclose{:}\\
+ &+159600\mathopen{:}\partial X_{2}\,X_{15}\mathclose{:}+29085\mathopen{:}\partial^{2}X_{2}\,\partial^{3}X_{1}\mathclose{:}+259665\mathopen{:}\partial^{2}X_{2}\,\partial^{3}X_{3}\mathclose{:}\\
+ &-174510\mathopen{:}\partial^{2}X_{2}\,\partial X_{5}\mathclose{:}-402990\mathopen{:}\partial^{2}X_{2}\,\partial X_{7}\mathclose{:}+1680\mathopen{:}X_{3}\,\partial^{4}X_{4}\mathclose{:}\\
+ &-84280\mathopen{:}X_{3}\,\partial^{3}X_{6}\mathclose{:}+10080\mathopen{:}X_{3}\,\partial^{2}X_{10}\mathclose{:}+73080\mathopen{:}X_{3}\,\partial X_{14}\mathclose{:}\\
+ &-560\mathopen{:}X_{3}\,X_{22}\mathclose{:}-840\mathopen{:}\partial X_{3}\,\partial^{4}X_{2}\mathclose{:}-168630\mathopen{:}\partial X_{3}\,\partial^{3}X_{4}\mathclose{:}\\
+ &+278250\mathopen{:}\partial X_{3}\,\partial^{2}X_{6}\mathclose{:}-28140\mathopen{:}\partial X_{3}\,\partial X_{10}\mathclose{:}+73920\mathopen{:}\partial X_{3}\,X_{14}\mathclose{:}\\
+ &+152880\mathopen{:}\partial^{2}X_{3}\,\partial^{3}X_{2}\mathclose{:}-458640\mathopen{:}\partial^{2}X_{3}\,\partial^{2}X_{4}\mathclose{:}+458640\mathopen{:}\partial^{2}X_{3}\,\partial X_{6}\mathclose{:}\\
+ &-38220\mathopen{:}\partial^{2}X_{3}\,X_{10}\mathclose{:}+79800\mathopen{:}X_{4}\,\partial^{4}X_{1}\mathclose{:}-79800\mathopen{:}X_{4}\,\partial^{4}X_{3}\mathclose{:}\\
+ &-13440\mathopen{:}X_{4}\,\partial^{2}X_{5}\mathclose{:}+13440\mathopen{:}X_{4}\,\partial^{2}X_{7}\mathclose{:}+8400\mathopen{:}X_{4}\,X_{13}\mathclose{:}\\
+ &-8400\mathopen{:}X_{4}\,X_{15}\mathclose{:}+37380\mathopen{:}\partial X_{4}\,\partial^{3}X_{1}\mathclose{:}-423780\mathopen{:}\partial X_{4}\,\partial^{3}X_{3}\mathclose{:}\\
+ &-224280\mathopen{:}\partial X_{4}\,\partial X_{5}\mathclose{:}+232680\mathopen{:}\partial X_{4}\,\partial X_{7}\mathclose{:}-35420\mathopen{:}X_{5}\,\partial^{3}X_{2}\mathclose{:}\\
+ &-242760\mathopen{:}X_{5}\,\partial^{2}X_{4}\mathclose{:}+18480\mathopen{:}X_{5}\,\partial X_{6}\mathclose{:}-7280\mathopen{:}X_{5}\,X_{10}\mathclose{:}\\
+ &+193200\mathopen{:}X_{6}\,\partial^{3}X_{1}\mathclose{:}+193200\mathopen{:}X_{6}\,\partial^{3}X_{3}\mathclose{:}-4200\mathopen{:}X_{6}\,\partial X_{5}\mathclose{:}\\
+ &-4200\mathopen{:}X_{6}\,\partial X_{7}\mathclose{:}-266980\mathopen{:}X_{7}\,\partial^{3}X_{2}\mathclose{:}+227640\mathopen{:}X_{7}\,\partial^{2}X_{4}\mathclose{:}\\
+ &-3360\mathopen{:}X_{7}\,\partial X_{6}\mathclose{:}+7280\mathopen{:}X_{7}\,X_{10}\mathclose{:}+229320\mathopen{:}X_{8}\,\partial X_{9}\mathclose{:}\\
+ &+3360\mathopen{:}X_{8}\,X_{12}\mathclose{:}+229320\mathopen{:}X_{9}\,\partial X_{8}\mathclose{:}+3360\mathopen{:}X_{9}\,X_{11}\mathclose{:}\\
+ &+114660\mathopen{:}X_{1}\,\partial X_{2}\,\partial^{2}X_{3}\mathclose{:}+3360\mathopen{:}X_{1}\,\partial X_{2}\,X_{7}\mathclose{:}-232680\mathopen{:}X_{1}\,X_{3}\,\partial^{2}X_{4}\mathclose{:}\\
+ &+232680\mathopen{:}X_{1}\,X_{3}\,\partial X_{6}\mathclose{:}+116340\mathopen{:}X_{1}\,\partial X_{3}\,\partial^{2}X_{2}\mathclose{:}-347340\mathopen{:}X_{1}\,\partial X_{3}\,\partial X_{4}\mathclose{:}\\
+ &+231000\mathopen{:}X_{1}\,\partial X_{3}\,X_{6}\mathclose{:}-114660\mathopen{:}X_{1}\,X_{4}\,\partial^{2}X_{3}\mathclose{:}-3360\mathopen{:}X_{1}\,X_{4}\,X_{7}\mathclose{:}\\
+ &+57330\mathopen{:}\partial X_{1}\,\partial X_{2}\,\partial X_{3}\mathclose{:}-57330\mathopen{:}X_{2}\,\partial X_{1}\,\partial^{2}X_{3}\mathclose{:}-1680\mathopen{:}X_{2}\,\partial X_{1}\,X_{7}\mathclose{:}\\
+ &+232680\mathopen{:}X_{2}\,X_{2}\,\partial^{2}X_{4}\mathclose{:}-232680\mathopen{:}X_{2}\,X_{2}\,\partial X_{6}\mathclose{:}+229320\mathopen{:}X_{2}\,\partial X_{2}\,\partial X_{4}\mathclose{:}\\
+ &-462000\mathopen{:}X_{2}\,\partial X_{2}\,X_{6}\mathclose{:}-57330\mathopen{:}X_{2}\,\partial X_{3}\,\partial^{2}X_{1}\mathclose{:}-1680\mathopen{:}X_{2}\,\partial X_{3}\,X_{5}\mathclose{:}\\
+ &-232680\mathopen{:}X_{2}\,X_{4}\,\partial^{2}X_{2}\mathclose{:}+465360\mathopen{:}X_{2}\,X_{4}\,\partial X_{4}\mathclose{:}-229320\mathopen{:}\partial X_{2}\,\partial X_{2}\,X_{4}\mathclose{:}\\
+ &+229320\mathopen{:}\partial X_{2}\,X_{4}\,X_{4}\mathclose{:}-114660\mathopen{:}X_{3}\,\partial X_{1}\,\partial X_{4}\mathclose{:}+231000\mathopen{:}X_{3}\,\partial X_{1}\,X_{6}\mathclose{:}\\
+ &+114660\mathopen{:}X_{3}\,X_{4}\,\partial^{2}X_{1}\mathclose{:}+3360\mathopen{:}X_{3}\,X_{4}\,X_{5}\mathclose{:}.
+\end{align*}
+\endgroup
+\subsection*{Relation \(E_{2}\): even, 101 terms}
+\begingroup\small
+\begin{align*}
+0={}&-7618164\partial^{7}X_{1}-8673475\partial^{7}X_{3}+38131296\partial^{5}X_{5}\\
+ &+43804740\partial^{5}X_{7}-33448800\partial^{3}X_{13}-61413240\partial^{3}X_{15}\\
+ &-8369760\mathopen{:}X_{1}\,\partial^{5}X_{1}\mathclose{:}+3854564\mathopen{:}X_{1}\,\partial^{5}X_{3}\mathclose{:}+54423600\mathopen{:}X_{1}\,\partial^{3}X_{5}\mathclose{:}\\
+ &-20394080\mathopen{:}X_{1}\,\partial^{3}X_{7}\mathclose{:}-37684080\mathopen{:}X_{1}\,\partial X_{13}\mathclose{:}-2052680\mathopen{:}X_{1}\,\partial X_{15}\mathclose{:}\\
+ &-2618070\mathopen{:}\partial X_{1}\,\partial^{4}X_{1}\mathclose{:}+1126650\mathopen{:}\partial X_{1}\,\partial^{4}X_{3}\mathclose{:}+15708420\mathopen{:}\partial X_{1}\,\partial^{2}X_{5}\mathclose{:}\\
+ &-20215020\mathopen{:}\partial X_{1}\,\partial^{2}X_{7}\mathclose{:}-31416840\mathopen{:}\partial X_{1}\,X_{13}\mathclose{:}-6307560\mathopen{:}\partial X_{1}\,X_{15}\mathclose{:}\\
+ &+2618070\mathopen{:}\partial^{2}X_{1}\,\partial^{3}X_{1}\mathclose{:}+15708420\mathopen{:}\partial^{2}X_{1}\,\partial^{3}X_{3}\mathclose{:}-15708420\mathopen{:}\partial^{2}X_{1}\,\partial X_{5}\mathclose{:}\\
+ &-31416840\mathopen{:}\partial^{2}X_{1}\,\partial X_{7}\mathclose{:}+14737632\mathopen{:}X_{2}\,\partial^{5}X_{2}\mathclose{:}-48998880\mathopen{:}X_{2}\,\partial^{4}X_{4}\mathclose{:}\\
+ &+39649120\mathopen{:}X_{2}\,\partial^{3}X_{6}\mathclose{:}+61202400\mathopen{:}X_{2}\,\partial^{2}X_{10}\mathclose{:}-52006080\mathopen{:}X_{2}\,\partial X_{14}\mathclose{:}\\
+ &+153440\mathopen{:}X_{2}\,X_{22}\mathclose{:}+25149600\mathopen{:}\partial X_{2}\,\partial^{4}X_{2}\mathclose{:}-121542960\mathopen{:}\partial X_{2}\,\partial^{3}X_{4}\mathclose{:}\\
+ &+113132880\mathopen{:}\partial X_{2}\,\partial^{2}X_{6}\mathclose{:}+37764720\mathopen{:}\partial X_{2}\,\partial X_{10}\mathclose{:}-31115280\mathopen{:}\partial X_{2}\,X_{14}\mathclose{:}\\
+ &-8383200\mathopen{:}\partial^{2}X_{2}\,\partial^{3}X_{2}\mathclose{:}-75448800\mathopen{:}\partial^{2}X_{2}\,\partial^{2}X_{4}\mathclose{:}+150897600\mathopen{:}\partial^{2}X_{2}\,\partial X_{6}\mathclose{:}\\
+ &+19972680\mathopen{:}\partial^{2}X_{2}\,X_{10}\mathclose{:}+9397584\mathopen{:}X_{3}\,\partial^{5}X_{1}\mathclose{:}-3363780\mathopen{:}X_{3}\,\partial^{5}X_{3}\mathclose{:}\\
+ &-42796320\mathopen{:}X_{3}\,\partial^{3}X_{5}\mathclose{:}+13455120\mathopen{:}X_{3}\,\partial^{3}X_{7}\mathclose{:}+9263520\mathopen{:}X_{3}\,\partial X_{13}\mathclose{:}\\
+ &-6727560\mathopen{:}X_{3}\,\partial X_{15}\mathclose{:}+27767670\mathopen{:}\partial X_{3}\,\partial^{4}X_{1}\mathclose{:}-116306820\mathopen{:}\partial X_{3}\,\partial^{2}X_{5}\mathclose{:}\\
+ &+4855200\mathopen{:}\partial X_{3}\,X_{13}\mathclose{:}+31416840\mathopen{:}\partial^{2}X_{3}\,\partial^{3}X_{1}\mathclose{:}-125667360\mathopen{:}\partial^{2}X_{3}\,\partial X_{5}\mathclose{:}\\
+ &+56757540\mathopen{:}X_{4}\,\partial^{4}X_{2}\mathclose{:}-80418240\mathopen{:}X_{4}\,\partial^{3}X_{4}\mathclose{:}+28218120\mathopen{:}X_{4}\,\partial^{2}X_{6}\mathclose{:}\\
+ &-21267120\mathopen{:}X_{4}\,\partial X_{10}\mathclose{:}+2301600\mathopen{:}X_{4}\,X_{14}\mathclose{:}+58655520\mathopen{:}\partial X_{4}\,\partial^{3}X_{2}\mathclose{:}\\
+ &-100437120\mathopen{:}\partial X_{4}\,\partial^{2}X_{4}\mathclose{:}-50460480\mathopen{:}\partial X_{4}\,\partial X_{6}\mathclose{:}-19000800\mathopen{:}\partial X_{4}\,X_{10}\mathclose{:}\\
+ &-5236140\mathopen{:}X_{5}\,\partial^{3}X_{1}\mathclose{:}-51464280\mathopen{:}X_{5}\,\partial^{3}X_{3}\mathclose{:}+6267240\mathopen{:}X_{5}\,\partial X_{5}\mathclose{:}\\
+ &-876120\mathopen{:}X_{5}\,\partial X_{7}\mathclose{:}+89894560\mathopen{:}X_{6}\,\partial^{3}X_{2}\mathclose{:}-80802960\mathopen{:}X_{6}\,\partial^{2}X_{4}\mathclose{:}\\
+ &+19350240\mathopen{:}X_{6}\,\partial X_{6}\mathclose{:}-1994720\mathopen{:}X_{6}\,X_{10}\mathclose{:}-3763620\mathopen{:}X_{7}\,\partial^{3}X_{1}\mathclose{:}\\
+ &-2487240\mathopen{:}X_{7}\,\partial X_{5}\mathclose{:}+6727560\mathopen{:}X_{7}\,\partial X_{7}\mathclose{:}-62833680\mathopen{:}X_{8}\,\partial X_{8}\mathclose{:}\\
+ &+12534480\mathopen{:}X_{8}\,X_{11}\mathclose{:}+13455120\mathopen{:}X_{9}\,X_{12}\mathclose{:}-50299200\mathopen{:}X_{1}\,\partial X_{2}\,\partial^{2}X_{2}\mathclose{:}\\
+ &+37764720\mathopen{:}X_{1}\,\partial X_{2}\,\partial X_{4}\mathclose{:}+12534480\mathopen{:}X_{1}\,\partial X_{2}\,X_{6}\mathclose{:}+12574800\mathopen{:}X_{1}\,X_{3}\,\partial^{3}X_{1}\mathclose{:}\\
+ &-3363780\mathopen{:}X_{1}\,X_{3}\,\partial^{3}X_{3}\mathclose{:}-25149600\mathopen{:}X_{1}\,X_{3}\,\partial X_{5}\mathclose{:}+6727560\mathopen{:}X_{1}\,X_{3}\,\partial X_{7}\mathclose{:}\\
+ &+15708420\mathopen{:}X_{1}\,\partial X_{3}\,\partial^{2}X_{1}\mathclose{:}-31416840\mathopen{:}X_{1}\,\partial X_{3}\,X_{5}\mathclose{:}+6727560\mathopen{:}X_{1}\,\partial X_{3}\,X_{7}\mathclose{:}\\
+ &+50299200\mathopen{:}X_{1}\,X_{4}\,\partial^{2}X_{2}\mathclose{:}-37764720\mathopen{:}X_{1}\,X_{4}\,\partial X_{4}\mathclose{:}-12534480\mathopen{:}X_{1}\,X_{4}\,X_{6}\mathclose{:}\\
+ &-7854210\mathopen{:}\partial X_{1}\,\partial X_{1}\,\partial X_{3}\mathclose{:}+31416840\mathopen{:}\partial X_{1}\,\partial X_{2}\,X_{4}\mathclose{:}-31416840\mathopen{:}\partial X_{1}\,X_{4}\,X_{4}\mathclose{:}\\
+ &+25149600\mathopen{:}X_{2}\,\partial X_{1}\,\partial^{2}X_{2}\mathclose{:}-18882360\mathopen{:}X_{2}\,\partial X_{1}\,\partial X_{4}\mathclose{:}-6267240\mathopen{:}X_{2}\,\partial X_{1}\,X_{6}\mathclose{:}\\
+ &-12574800\mathopen{:}X_{2}\,X_{2}\,\partial^{3}X_{1}\mathclose{:}+3363780\mathopen{:}X_{2}\,X_{2}\,\partial^{3}X_{3}\mathclose{:}+25149600\mathopen{:}X_{2}\,X_{2}\,\partial X_{5}\mathclose{:}\\
+ &-6727560\mathopen{:}X_{2}\,X_{2}\,\partial X_{7}\mathclose{:}+50299200\mathopen{:}X_{2}\,\partial X_{2}\,X_{5}\mathclose{:}-6727560\mathopen{:}X_{2}\,\partial X_{3}\,X_{6}\mathclose{:}\\
+ &-31416840\mathopen{:}X_{2}\,X_{4}\,\partial^{2}X_{1}\mathclose{:}+12534480\mathopen{:}X_{2}\,X_{4}\,X_{5}\mathclose{:}-13455120\mathopen{:}X_{2}\,X_{4}\,X_{7}\mathclose{:}\\
+ &-25149600\mathopen{:}X_{3}\,\partial X_{1}\,X_{5}\mathclose{:}+13455120\mathopen{:}X_{3}\,X_{4}\,X_{6}\mathclose{:}.
+\end{align*}
+\endgroup
+\subsection*{Relation \(E_{3}\): even, 113 terms}
+\begingroup\small
+\begin{align*}
+0={}&2466121\partial^{7}X_{1}+23299\partial^{7}X_{3}-12323514\partial^{5}X_{5}\\
+ &+1083810\partial^{5}X_{7}+38870160\partial^{3}X_{13}-30530640\partial^{3}X_{15}\\
+ &-5696040\mathopen{:}X_{1}\,\partial^{5}X_{1}\mathclose{:}-7460712\mathopen{:}X_{1}\,\partial^{5}X_{3}\mathclose{:}+47853120\mathopen{:}X_{1}\,\partial^{3}X_{5}\mathclose{:}\\
+ &+30576000\mathopen{:}X_{1}\,\partial^{3}X_{7}\mathclose{:}-36461040\mathopen{:}X_{1}\,\partial X_{13}\mathclose{:}-14358960\mathopen{:}X_{1}\,\partial X_{15}\mathclose{:}\\
+ &-3133620\mathopen{:}\partial X_{1}\,\partial^{4}X_{1}\mathclose{:}-34328280\mathopen{:}\partial X_{1}\,\partial^{4}X_{3}\mathclose{:}+18801720\mathopen{:}\partial X_{1}\,\partial^{2}X_{5}\mathclose{:}\\
+ &+125238960\mathopen{:}\partial X_{1}\,\partial^{2}X_{7}\mathclose{:}-37603440\mathopen{:}\partial X_{1}\,X_{13}\mathclose{:}-13787760\mathopen{:}\partial X_{1}\,X_{15}\mathclose{:}\\
+ &+3133620\mathopen{:}\partial^{2}X_{1}\,\partial^{3}X_{1}\mathclose{:}-21563640\mathopen{:}\partial^{2}X_{1}\,\partial^{3}X_{3}\mathclose{:}-18801720\mathopen{:}\partial^{2}X_{1}\,\partial X_{5}\mathclose{:}\\
+ &+123858000\mathopen{:}\partial^{2}X_{1}\,\partial X_{7}\mathclose{:}-1295616\mathopen{:}X_{2}\,\partial^{5}X_{2}\mathclose{:}-50104320\mathopen{:}X_{2}\,\partial^{4}X_{4}\mathclose{:}\\
+ &+159552960\mathopen{:}X_{2}\,\partial^{3}X_{6}\mathclose{:}-113415680\mathopen{:}X_{2}\,\partial^{2}X_{10}\mathclose{:}+3586240\mathopen{:}X_{2}\,\partial X_{14}\mathclose{:}\\
+ &+380800\mathopen{:}X_{2}\,X_{22}\mathclose{:}+18563160\mathopen{:}\partial X_{2}\,\partial^{4}X_{2}\mathclose{:}-126231840\mathopen{:}\partial X_{2}\,\partial^{3}X_{4}\mathclose{:}\\
+ &+112333200\mathopen{:}\partial X_{2}\,\partial^{2}X_{6}\mathclose{:}-81684960\mathopen{:}\partial X_{2}\,\partial X_{10}\mathclose{:}-221760\mathopen{:}\partial X_{2}\,X_{14}\mathclose{:}\\
+ &-12915280\mathopen{:}\partial^{2}X_{2}\,\partial^{3}X_{2}\mathclose{:}-116237520\mathopen{:}\partial^{2}X_{2}\,\partial^{2}X_{4}\mathclose{:}+30648240\mathopen{:}\partial^{2}X_{2}\,\partial X_{6}\mathclose{:}\\
+ &+22591520\mathopen{:}\partial^{2}X_{2}\,X_{10}\mathclose{:}+6295688\mathopen{:}X_{3}\,\partial^{5}X_{1}\mathclose{:}+6727560\mathopen{:}X_{3}\,\partial^{5}X_{3}\mathclose{:}\\
+ &-25020800\mathopen{:}X_{3}\,\partial^{3}X_{5}\mathclose{:}-53820480\mathopen{:}X_{3}\,\partial^{3}X_{7}\mathclose{:}+13725040\mathopen{:}X_{3}\,\partial X_{13}\mathclose{:}\\
+ &+40365360\mathopen{:}X_{3}\,\partial X_{15}\mathclose{:}+28424340\mathopen{:}\partial X_{3}\,\partial^{4}X_{1}\mathclose{:}+6727560\mathopen{:}\partial X_{3}\,\partial^{4}X_{3}\mathclose{:}\\
+ &-93054360\mathopen{:}\partial X_{3}\,\partial^{2}X_{5}\mathclose{:}-40365360\mathopen{:}\partial X_{3}\,\partial^{2}X_{7}\mathclose{:}+13915440\mathopen{:}\partial X_{3}\,X_{13}\mathclose{:}\\
+ &+40365360\mathopen{:}\partial X_{3}\,X_{15}\mathclose{:}+17420760\mathopen{:}\partial^{2}X_{3}\,\partial^{3}X_{1}\mathclose{:}-3363780\mathopen{:}\partial^{2}X_{3}\,\partial^{3}X_{3}\mathclose{:}\\
+ &-110048400\mathopen{:}\partial^{2}X_{3}\,\partial X_{5}\mathclose{:}+20182680\mathopen{:}\partial^{2}X_{3}\,\partial X_{7}\mathclose{:}+56149800\mathopen{:}X_{4}\,\partial^{4}X_{2}\mathclose{:}\\
+ &-8751120\mathopen{:}X_{4}\,\partial^{3}X_{4}\mathclose{:}+5799360\mathopen{:}X_{4}\,\partial^{2}X_{6}\mathclose{:}-9959040\mathopen{:}X_{4}\,\partial X_{10}\mathclose{:}\\
+ &+5712000\mathopen{:}X_{4}\,X_{14}\mathclose{:}-4762240\mathopen{:}\partial X_{4}\,\partial^{3}X_{2}\mathclose{:}+335301120\mathopen{:}\partial X_{4}\,\partial^{2}X_{4}\mathclose{:}\\
+ &-164122560\mathopen{:}\partial X_{4}\,\partial X_{6}\mathclose{:}+6796160\mathopen{:}\partial X_{4}\,X_{10}\mathclose{:}-6267240\mathopen{:}X_{5}\,\partial^{3}X_{1}\mathclose{:}\\
+ &-56763000\mathopen{:}X_{5}\,\partial^{3}X_{3}\mathclose{:}-1142400\mathopen{:}X_{5}\,\partial X_{5}\mathclose{:}+2147040\mathopen{:}X_{5}\,\partial X_{7}\mathclose{:}\\
+ &+73616480\mathopen{:}X_{6}\,\partial^{3}X_{2}\mathclose{:}-158497920\mathopen{:}X_{6}\,\partial^{2}X_{4}\mathclose{:}+5987520\mathopen{:}X_{6}\,\partial X_{6}\mathclose{:}\\
+ &-4950400\mathopen{:}X_{6}\,X_{10}\mathclose{:}+61618200\mathopen{:}X_{7}\,\partial^{3}X_{1}\mathclose{:}+6727560\mathopen{:}X_{7}\,\partial^{3}X_{3}\mathclose{:}\\
+ &-1851360\mathopen{:}X_{7}\,\partial X_{5}\mathclose{:}-75206880\mathopen{:}X_{8}\,\partial X_{8}\mathclose{:}-2284800\mathopen{:}X_{8}\,X_{11}\mathclose{:}\\
+ &+80730720\mathopen{:}X_{9}\,\partial X_{9}\mathclose{:}-77491680\mathopen{:}X_{1}\,\partial X_{2}\,\partial^{2}X_{2}\mathclose{:}+79776480\mathopen{:}X_{1}\,\partial X_{2}\,\partial X_{4}\mathclose{:}\\
+ &-2284800\mathopen{:}X_{1}\,\partial X_{2}\,X_{6}\mathclose{:}+19372920\mathopen{:}X_{1}\,X_{3}\,\partial^{3}X_{1}\mathclose{:}-20182680\mathopen{:}X_{1}\,X_{3}\,\partial^{3}X_{3}\mathclose{:}\\
+ &-38745840\mathopen{:}X_{1}\,X_{3}\,\partial X_{5}\mathclose{:}+40365360\mathopen{:}X_{1}\,X_{3}\,\partial X_{7}\mathclose{:}+18801720\mathopen{:}X_{1}\,\partial X_{3}\,\partial^{2}X_{1}\mathclose{:}\\
+ &-37603440\mathopen{:}X_{1}\,\partial X_{3}\,X_{5}\mathclose{:}+40365360\mathopen{:}X_{1}\,\partial X_{3}\,X_{7}\mathclose{:}+77491680\mathopen{:}X_{1}\,X_{4}\,\partial^{2}X_{2}\mathclose{:}\\
+ &-79776480\mathopen{:}X_{1}\,X_{4}\,\partial X_{4}\mathclose{:}+2284800\mathopen{:}X_{1}\,X_{4}\,X_{6}\mathclose{:}-9400860\mathopen{:}\partial X_{1}\,\partial X_{1}\,\partial X_{3}\mathclose{:}\\
+ &+37603440\mathopen{:}\partial X_{1}\,\partial X_{2}\,X_{4}\mathclose{:}+10091340\mathopen{:}\partial X_{1}\,\partial X_{3}\,\partial X_{3}\mathclose{:}-37603440\mathopen{:}\partial X_{1}\,X_{4}\,X_{4}\mathclose{:}\\
+ &+38745840\mathopen{:}X_{2}\,\partial X_{1}\,\partial^{2}X_{2}\mathclose{:}-39888240\mathopen{:}X_{2}\,\partial X_{1}\,\partial X_{4}\mathclose{:}+1142400\mathopen{:}X_{2}\,\partial X_{1}\,X_{6}\mathclose{:}\\
+ &-19372920\mathopen{:}X_{2}\,X_{2}\,\partial^{3}X_{1}\mathclose{:}+20182680\mathopen{:}X_{2}\,X_{2}\,\partial^{3}X_{3}\mathclose{:}+38745840\mathopen{:}X_{2}\,X_{2}\,\partial X_{5}\mathclose{:}\\
+ &-40365360\mathopen{:}X_{2}\,X_{2}\,\partial X_{7}\mathclose{:}+40365360\mathopen{:}X_{2}\,\partial X_{2}\,\partial^{2}X_{3}\mathclose{:}+77491680\mathopen{:}X_{2}\,\partial X_{2}\,X_{5}\mathclose{:}\\
+ &-80730720\mathopen{:}X_{2}\,\partial X_{2}\,X_{7}\mathclose{:}-40365360\mathopen{:}X_{2}\,\partial X_{3}\,\partial X_{4}\mathclose{:}-37603440\mathopen{:}X_{2}\,X_{4}\,\partial^{2}X_{1}\mathclose{:}\\
+ &-40365360\mathopen{:}X_{2}\,X_{4}\,\partial^{2}X_{3}\mathclose{:}-2284800\mathopen{:}X_{2}\,X_{4}\,X_{5}\mathclose{:}-40365360\mathopen{:}\partial X_{2}\,\partial X_{3}\,X_{4}\mathclose{:}\\
+ &-20182680\mathopen{:}X_{3}\,\partial X_{1}\,\partial^{2}X_{3}\mathclose{:}-38745840\mathopen{:}X_{3}\,\partial X_{1}\,X_{5}\mathclose{:}+40365360\mathopen{:}X_{3}\,\partial X_{1}\,X_{7}\mathclose{:}\\
+ &+80730720\mathopen{:}X_{3}\,X_{4}\,\partial X_{4}\mathclose{:}+40365360\mathopen{:}\partial X_{3}\,X_{4}\,X_{4}\mathclose{:}.
+\end{align*}
+\endgroup
+\subsection*{Relation \(E_{4}\): even, 103 terms}
+\begingroup\small
+\begin{align*}
+0={}&6314\partial^{7}X_{2}-26038\partial^{6}X_{4}+41821\partial^{5}X_{6}\\
+ &-34565\partial^{4}X_{10}+22280\partial^{3}X_{14}-3560\partial^{2}X_{22}\\
+ &+10320\mathopen{:}X_{1}\,\partial^{4}X_{4}\mathclose{:}-25320\mathopen{:}X_{1}\,\partial^{3}X_{6}\mathclose{:}+19800\mathopen{:}X_{1}\,\partial^{2}X_{10}\mathclose{:}\\
+ &-5160\mathopen{:}X_{1}\,\partial X_{14}\mathclose{:}+360\mathopen{:}X_{1}\,X_{22}\mathclose{:}-10140\mathopen{:}\partial X_{1}\,\partial^{4}X_{2}\mathclose{:}\\
+ &+41160\mathopen{:}\partial X_{1}\,\partial^{3}X_{4}\mathclose{:}-45360\mathopen{:}\partial X_{1}\,\partial^{2}X_{6}\mathclose{:}+17520\mathopen{:}\partial X_{1}\,\partial X_{10}\mathclose{:}\\
+ &-3780\mathopen{:}\partial X_{1}\,X_{14}\mathclose{:}-8640\mathopen{:}\partial^{2}X_{1}\,\partial^{3}X_{2}\mathclose{:}+25920\mathopen{:}\partial^{2}X_{1}\,\partial^{2}X_{4}\mathclose{:}\\
+ &-25920\mathopen{:}\partial^{2}X_{1}\,\partial X_{6}\mathclose{:}-1080\mathopen{:}\partial^{2}X_{1}\,X_{10}\mathclose{:}-3000\mathopen{:}X_{2}\,\partial^{5}X_{1}\mathclose{:}\\
+ &-2500\mathopen{:}X_{2}\,\partial^{5}X_{3}\mathclose{:}+17880\mathopen{:}X_{2}\,\partial^{3}X_{5}\mathclose{:}+15160\mathopen{:}X_{2}\,\partial^{3}X_{7}\mathclose{:}\\
+ &-11880\mathopen{:}X_{2}\,\partial X_{13}\mathclose{:}-10160\mathopen{:}X_{2}\,\partial X_{15}\mathclose{:}-4320\mathopen{:}\partial X_{2}\,\partial^{4}X_{1}\mathclose{:}\\
+ &-10650\mathopen{:}\partial X_{2}\,\partial^{4}X_{3}\mathclose{:}+25920\mathopen{:}\partial X_{2}\,\partial^{2}X_{5}\mathclose{:}+31980\mathopen{:}\partial X_{2}\,\partial^{2}X_{7}\mathclose{:}\\
+ &-13080\mathopen{:}\partial X_{2}\,X_{13}\mathclose{:}-10680\mathopen{:}\partial X_{2}\,X_{15}\mathclose{:}-1995\mathopen{:}\partial^{2}X_{2}\,\partial^{3}X_{1}\mathclose{:}\\
+ &-18780\mathopen{:}\partial^{2}X_{2}\,\partial^{3}X_{3}\mathclose{:}+11970\mathopen{:}\partial^{2}X_{2}\,\partial X_{5}\mathclose{:}+28920\mathopen{:}\partial^{2}X_{2}\,\partial X_{7}\mathclose{:}\\
+ &+5320\mathopen{:}X_{3}\,\partial^{3}X_{6}\mathclose{:}+1320\mathopen{:}X_{3}\,\partial^{2}X_{10}\mathclose{:}-7080\mathopen{:}X_{3}\,\partial X_{14}\mathclose{:}\\
+ &+440\mathopen{:}X_{3}\,X_{22}\mathclose{:}+13410\mathopen{:}\partial X_{3}\,\partial^{3}X_{4}\mathclose{:}-24270\mathopen{:}\partial X_{3}\,\partial^{2}X_{6}\mathclose{:}\\
+ &+6420\mathopen{:}\partial X_{3}\,\partial X_{10}\mathclose{:}-6780\mathopen{:}\partial X_{3}\,X_{14}\mathclose{:}-12120\mathopen{:}\partial^{2}X_{3}\,\partial^{3}X_{2}\mathclose{:}\\
+ &+36360\mathopen{:}\partial^{2}X_{3}\,\partial^{2}X_{4}\mathclose{:}-36360\mathopen{:}\partial^{2}X_{3}\,\partial X_{6}\mathclose{:}+4380\mathopen{:}\partial^{2}X_{3}\,X_{10}\mathclose{:}\\
+ &-6210\mathopen{:}X_{4}\,\partial^{4}X_{1}\mathclose{:}+5640\mathopen{:}X_{4}\,\partial^{4}X_{3}\mathclose{:}+2700\mathopen{:}X_{4}\,\partial^{2}X_{5}\mathclose{:}\\
+ &-1920\mathopen{:}X_{4}\,\partial^{2}X_{7}\mathclose{:}+960\mathopen{:}X_{4}\,X_{13}\mathclose{:}+2160\mathopen{:}X_{4}\,X_{15}\mathclose{:}\\
+ &-2460\mathopen{:}\partial X_{4}\,\partial^{3}X_{1}\mathclose{:}+30360\mathopen{:}\partial X_{4}\,\partial^{3}X_{3}\mathclose{:}+14760\mathopen{:}\partial X_{4}\,\partial X_{5}\mathclose{:}\\
+ &-14640\mathopen{:}\partial X_{4}\,\partial X_{7}\mathclose{:}+3540\mathopen{:}X_{5}\,\partial^{3}X_{2}\mathclose{:}+15300\mathopen{:}X_{5}\,\partial^{2}X_{4}\mathclose{:}\\
+ &-2520\mathopen{:}X_{5}\,\partial X_{6}\mathclose{:}+240\mathopen{:}X_{5}\,X_{10}\mathclose{:}-13860\mathopen{:}X_{6}\,\partial^{3}X_{1}\mathclose{:}\\
+ &-13740\mathopen{:}X_{6}\,\partial^{3}X_{3}\mathclose{:}+1920\mathopen{:}X_{6}\,\partial X_{5}\mathclose{:}-1320\mathopen{:}X_{6}\,\partial X_{7}\mathclose{:}\\
+ &+21580\mathopen{:}X_{7}\,\partial^{3}X_{2}\mathclose{:}-21540\mathopen{:}X_{7}\,\partial^{2}X_{4}\mathclose{:}+2280\mathopen{:}X_{7}\,\partial X_{6}\mathclose{:}\\
+ &-800\mathopen{:}X_{7}\,X_{10}\mathclose{:}-17280\mathopen{:}X_{8}\,\partial X_{9}\mathclose{:}+1320\mathopen{:}X_{8}\,X_{12}\mathclose{:}\\
+ &-15480\mathopen{:}X_{9}\,\partial X_{8}\mathclose{:}-1800\mathopen{:}X_{9}\,X_{11}\mathclose{:}-7740\mathopen{:}X_{1}\,\partial X_{2}\,\partial^{2}X_{3}\mathclose{:}\\
+ &-480\mathopen{:}X_{1}\,\partial X_{2}\,X_{7}\mathclose{:}+17280\mathopen{:}X_{1}\,X_{3}\,\partial^{2}X_{4}\mathclose{:}-18600\mathopen{:}X_{1}\,X_{3}\,\partial X_{6}\mathclose{:}\\
+ &+1320\mathopen{:}X_{1}\,X_{3}\,X_{10}\mathclose{:}-8640\mathopen{:}X_{1}\,\partial X_{3}\,\partial^{2}X_{2}\mathclose{:}+25020\mathopen{:}X_{1}\,\partial X_{3}\,\partial X_{4}\mathclose{:}\\
+ &-16380\mathopen{:}X_{1}\,\partial X_{3}\,X_{6}\mathclose{:}+7740\mathopen{:}X_{1}\,X_{4}\,\partial^{2}X_{3}\mathclose{:}+480\mathopen{:}X_{1}\,X_{4}\,X_{7}\mathclose{:}\\
+ &-4320\mathopen{:}\partial X_{1}\,\partial X_{2}\,\partial X_{3}\mathclose{:}+450\mathopen{:}\partial X_{1}\,\partial X_{3}\,X_{4}\mathclose{:}+3870\mathopen{:}X_{2}\,\partial X_{1}\,\partial^{2}X_{3}\mathclose{:}\\
+ &+240\mathopen{:}X_{2}\,\partial X_{1}\,X_{7}\mathclose{:}-17280\mathopen{:}X_{2}\,X_{2}\,\partial^{2}X_{4}\mathclose{:}+18600\mathopen{:}X_{2}\,X_{2}\,\partial X_{6}\mathclose{:}\\
+ &-1320\mathopen{:}X_{2}\,X_{2}\,X_{10}\mathclose{:}-17280\mathopen{:}X_{2}\,\partial X_{2}\,\partial X_{4}\mathclose{:}+33240\mathopen{:}X_{2}\,\partial X_{2}\,X_{6}\mathclose{:}\\
+ &+4320\mathopen{:}X_{2}\,\partial X_{3}\,\partial^{2}X_{1}\mathclose{:}+17280\mathopen{:}X_{2}\,X_{4}\,\partial^{2}X_{2}\mathclose{:}-32760\mathopen{:}X_{2}\,X_{4}\,\partial X_{4}\mathclose{:}\\
+ &-480\mathopen{:}X_{2}\,X_{4}\,X_{6}\mathclose{:}+17280\mathopen{:}\partial X_{2}\,\partial X_{2}\,X_{4}\mathclose{:}-19080\mathopen{:}\partial X_{2}\,X_{4}\,X_{4}\mathclose{:}\\
+ &+8640\mathopen{:}X_{3}\,\partial X_{1}\,\partial X_{4}\mathclose{:}-16620\mathopen{:}X_{3}\,\partial X_{1}\,X_{6}\mathclose{:}-8640\mathopen{:}X_{3}\,X_{4}\,\partial^{2}X_{1}\mathclose{:}\\
+ &+1800\mathopen{:}X_{4}\,X_{4}\,X_{4}\mathclose{:}.
+\end{align*}
+\endgroup
+\subsection*{Relation \(O_{1}\): odd, 56 terms}
+\begingroup\small
+\begin{align*}
+0={}&-263517\partial^{5}X_{9}+467940\partial^{4}X_{12}-271310\partial^{3}X_{17}\\
+ &-118230\partial^{3}X_{18}-118230\partial^{3}X_{20}-42330\partial^{2}X_{24}\\
+ &+9210\mathopen{:}X_{1}\,\partial^{3}X_{9}\mathclose{:}-43770\mathopen{:}X_{1}\,\partial^{2}X_{12}\mathclose{:}+41160\mathopen{:}X_{1}\,\partial X_{17}\mathclose{:}\\
+ &+27960\mathopen{:}X_{1}\,\partial X_{20}\mathclose{:}-6600\mathopen{:}X_{1}\,X_{24}\mathclose{:}+96435\mathopen{:}\partial X_{1}\,\partial^{2}X_{9}\mathclose{:}\\
+ &-106020\mathopen{:}\partial X_{1}\,\partial X_{12}\mathclose{:}+18960\mathopen{:}\partial X_{1}\,X_{17}\mathclose{:}+25560\mathopen{:}\partial X_{1}\,X_{20}\mathclose{:}\\
+ &-86850\mathopen{:}\partial^{2}X_{1}\,X_{12}\mathclose{:}-127890\mathopen{:}X_{2}\,\partial^{3}X_{8}\mathclose{:}+253170\mathopen{:}X_{2}\,\partial^{2}X_{11}\mathclose{:}\\
+ &-131880\mathopen{:}X_{2}\,\partial X_{16}\mathclose{:}-146640\mathopen{:}X_{2}\,\partial X_{19}\mathclose{:}-90720\mathopen{:}X_{2}\,\partial X_{21}\mathclose{:}\\
+ &+6600\mathopen{:}X_{2}\,X_{23}\mathclose{:}-315540\mathopen{:}\partial X_{2}\,\partial^{2}X_{8}\mathclose{:}+315540\mathopen{:}\partial X_{2}\,\partial X_{11}\mathclose{:}\\
+ &-118680\mathopen{:}\partial X_{2}\,X_{16}\mathclose{:}-141840\mathopen{:}\partial X_{2}\,X_{19}\mathclose{:}-90720\mathopen{:}\partial X_{2}\,X_{21}\mathclose{:}\\
+ &-22050\mathopen{:}\partial^{2}X_{2}\,\partial X_{8}\mathclose{:}+22050\mathopen{:}\partial^{2}X_{2}\,X_{11}\mathclose{:}+118680\mathopen{:}X_{3}\,\partial X_{18}\mathclose{:}\\
+ &+90720\mathopen{:}X_{3}\,\partial X_{20}\mathclose{:}-45360\mathopen{:}\partial X_{3}\,\partial X_{12}\mathclose{:}+136080\mathopen{:}\partial X_{3}\,X_{18}\mathclose{:}\\
+ &+110520\mathopen{:}\partial X_{3}\,X_{20}\mathclose{:}-65160\mathopen{:}\partial^{2}X_{3}\,X_{12}\mathclose{:}+166050\mathopen{:}X_{4}\,\partial^{2}X_{8}\mathclose{:}\\
+ &-16560\mathopen{:}X_{4}\,\partial X_{11}\mathclose{:}-21600\mathopen{:}X_{4}\,X_{16}\mathclose{:}-39600\mathopen{:}X_{4}\,X_{19}\mathclose{:}\\
+ &-39600\mathopen{:}X_{4}\,X_{21}\mathclose{:}+44100\mathopen{:}\partial X_{4}\,\partial X_{8}\mathclose{:}-720\mathopen{:}\partial X_{4}\,X_{11}\mathclose{:}\\
+ &+144720\mathopen{:}X_{5}\,\partial X_{9}\mathclose{:}+45120\mathopen{:}X_{5}\,X_{12}\mathclose{:}-54000\mathopen{:}X_{6}\,\partial X_{8}\mathclose{:}\\
+ &-5520\mathopen{:}X_{6}\,X_{11}\mathclose{:}+90720\mathopen{:}X_{7}\,\partial X_{9}\mathclose{:}+39600\mathopen{:}X_{7}\,X_{12}\mathclose{:}\\
+ &+118680\mathopen{:}X_{8}\,\partial^{3}X_{2}\mathclose{:}-61830\mathopen{:}X_{8}\,\partial^{2}X_{4}\mathclose{:}-58680\mathopen{:}X_{8}\,\partial X_{6}\mathclose{:}\\
+ &-16920\mathopen{:}X_{8}\,X_{10}\mathclose{:}-82095\mathopen{:}X_{9}\,\partial^{3}X_{1}\mathclose{:}+9900\mathopen{:}X_{9}\,\partial^{3}X_{3}\mathclose{:}\\
+ &+154980\mathopen{:}X_{9}\,\partial X_{5}\mathclose{:}+70920\mathopen{:}X_{9}\,\partial X_{7}\mathclose{:}.
+\end{align*}
+\endgroup
+\subsection*{Relation \(O_{2}\): odd, 61 terms}
+\begingroup\small
+\begin{align*}
+0={}&-145287\partial^{5}X_{8}+231480\partial^{4}X_{11}-153080\partial^{3}X_{16}\\
+ &+118230\partial^{3}X_{19}+118230\partial^{3}X_{21}-42330\partial^{2}X_{23}\\
+ &-90720\mathopen{:}X_{1}\,\partial^{3}X_{8}\mathclose{:}+181440\mathopen{:}X_{1}\,\partial^{2}X_{11}\mathclose{:}-90720\mathopen{:}X_{1}\,\partial X_{16}\mathclose{:}\\
+ &-90720\mathopen{:}X_{1}\,\partial X_{19}\mathclose{:}-118680\mathopen{:}X_{1}\,\partial X_{21}\mathclose{:}-110520\mathopen{:}\partial X_{1}\,\partial^{2}X_{8}\mathclose{:}\\
+ &+175680\mathopen{:}\partial X_{1}\,\partial X_{11}\mathclose{:}-110520\mathopen{:}\partial X_{1}\,X_{16}\mathclose{:}-110520\mathopen{:}\partial X_{1}\,X_{19}\mathclose{:}\\
+ &-136080\mathopen{:}\partial X_{1}\,X_{21}\mathclose{:}-65160\mathopen{:}\partial^{2}X_{1}\,X_{11}\mathclose{:}+18750\mathopen{:}X_{2}\,\partial^{3}X_{9}\mathclose{:}\\
+ &-40110\mathopen{:}X_{2}\,\partial^{2}X_{12}\mathclose{:}+14760\mathopen{:}X_{2}\,\partial X_{17}\mathclose{:}+90720\mathopen{:}X_{2}\,\partial X_{18}\mathclose{:}\\
+ &+146640\mathopen{:}X_{2}\,\partial X_{20}\mathclose{:}+6600\mathopen{:}X_{2}\,X_{24}\mathclose{:}+31950\mathopen{:}\partial X_{2}\,\partial^{2}X_{9}\mathclose{:}\\
+ &-63900\mathopen{:}\partial X_{2}\,\partial X_{12}\mathclose{:}+41160\mathopen{:}\partial X_{2}\,X_{17}\mathclose{:}+130320\mathopen{:}\partial X_{2}\,X_{18}\mathclose{:}\\
+ &+181440\mathopen{:}\partial X_{2}\,X_{20}\mathclose{:}-31950\mathopen{:}\partial^{2}X_{2}\,\partial X_{9}\mathclose{:}+15810\mathopen{:}\partial^{2}X_{2}\,X_{12}\mathclose{:}\\
+ &-18750\mathopen{:}X_{3}\,\partial^{3}X_{8}\mathclose{:}+12150\mathopen{:}X_{3}\,\partial^{2}X_{11}\mathclose{:}+13200\mathopen{:}X_{3}\,\partial X_{16}\mathclose{:}\\
+ &-27960\mathopen{:}X_{3}\,\partial X_{19}\mathclose{:}-6600\mathopen{:}X_{3}\,X_{23}\mathclose{:}+70875\mathopen{:}\partial X_{3}\,\partial^{2}X_{8}\mathclose{:}\\
+ &-54900\mathopen{:}\partial X_{3}\,\partial X_{11}\mathclose{:}-6600\mathopen{:}\partial X_{3}\,X_{16}\mathclose{:}-25560\mathopen{:}\partial X_{3}\,X_{19}\mathclose{:}\\
+ &-86850\mathopen{:}\partial^{2}X_{3}\,X_{11}\mathclose{:}-205650\mathopen{:}X_{4}\,\partial^{2}X_{9}\mathclose{:}+95760\mathopen{:}X_{4}\,\partial X_{12}\mathclose{:}\\
+ &-18000\mathopen{:}X_{4}\,X_{17}\mathclose{:}-39600\mathopen{:}X_{4}\,X_{18}\mathclose{:}-39600\mathopen{:}X_{4}\,X_{20}\mathclose{:}\\
+ &+63900\mathopen{:}\partial X_{4}\,\partial X_{9}\mathclose{:}+11760\mathopen{:}\partial X_{4}\,X_{12}\mathclose{:}+90720\mathopen{:}X_{5}\,\partial X_{8}\mathclose{:}\\
+ &+39600\mathopen{:}X_{5}\,X_{11}\mathclose{:}-54000\mathopen{:}X_{6}\,\partial X_{9}\mathclose{:}-5520\mathopen{:}X_{6}\,X_{12}\mathclose{:}\\
+ &+144720\mathopen{:}X_{7}\,\partial X_{8}\mathclose{:}+45120\mathopen{:}X_{7}\,X_{11}\mathclose{:}+9900\mathopen{:}X_{8}\,\partial^{3}X_{1}\mathclose{:}\\
+ &-82095\mathopen{:}X_{8}\,\partial^{3}X_{3}\mathclose{:}+70920\mathopen{:}X_{8}\,\partial X_{5}\mathclose{:}+154980\mathopen{:}X_{8}\,\partial X_{7}\mathclose{:}\\
+ &-18750\mathopen{:}X_{9}\,\partial^{3}X_{2}\mathclose{:}+229950\mathopen{:}X_{9}\,\partial^{2}X_{4}\mathclose{:}-109440\mathopen{:}X_{9}\,\partial X_{6}\mathclose{:}\\
+ &+16920\mathopen{:}X_{9}\,X_{10}\mathclose{:}.
+\end{align*}
+\endgroup
+\subsection*{Relation \(O_{3}\): odd, 62 terms}
+\begingroup\small
+\begin{align*}
+0={}&-167845599\partial^{5}X_{9}+237867300\partial^{4}X_{12}-73921150\partial^{3}X_{17}\\
+ &-87495570\partial^{3}X_{18}-97637130\partial^{3}X_{20}-76305660\partial^{2}X_{24}\\
+ &-71125980\mathopen{:}X_{1}\,\partial^{3}X_{9}\mathclose{:}+13373160\mathopen{:}X_{1}\,\partial^{2}X_{12}\mathclose{:}+78770520\mathopen{:}X_{1}\,\partial X_{17}\mathclose{:}\\
+ &-6501000\mathopen{:}X_{1}\,\partial X_{18}\mathclose{:}+39985620\mathopen{:}X_{1}\,\partial X_{20}\mathclose{:}-24268200\mathopen{:}X_{1}\,X_{24}\mathclose{:}\\
+ &-28855215\mathopen{:}\partial X_{1}\,\partial^{2}X_{9}\mathclose{:}+59017140\mathopen{:}\partial X_{1}\,\partial X_{12}\mathclose{:}+26206500\mathopen{:}\partial X_{1}\,X_{17}\mathclose{:}\\
+ &+40723200\mathopen{:}\partial X_{1}\,X_{20}\mathclose{:}-1306710\mathopen{:}\partial^{2}X_{1}\,X_{12}\mathclose{:}-33798030\mathopen{:}X_{2}\,\partial^{3}X_{8}\mathclose{:}\\
+ &+154863990\mathopen{:}X_{2}\,\partial^{2}X_{11}\mathclose{:}-142083660\mathopen{:}X_{2}\,\partial X_{16}\mathclose{:}-146534880\mathopen{:}X_{2}\,\partial X_{19}\mathclose{:}\\
+ &-43160040\mathopen{:}X_{2}\,\partial X_{21}\mathclose{:}+21017700\mathopen{:}X_{2}\,X_{23}\mathclose{:}-150623460\mathopen{:}\partial X_{2}\,\partial^{2}X_{8}\mathclose{:}\\
+ &+150623460\mathopen{:}\partial X_{2}\,\partial X_{11}\mathclose{:}-100048260\mathopen{:}\partial X_{2}\,X_{16}\mathclose{:}-148010040\mathopen{:}\partial X_{2}\,X_{19}\mathclose{:}\\
+ &-43160040\mathopen{:}\partial X_{2}\,X_{21}\mathclose{:}+114484050\mathopen{:}\partial^{2}X_{2}\,\partial X_{8}\mathclose{:}-114484050\mathopen{:}\partial^{2}X_{2}\,X_{11}\mathclose{:}\\
+ &+100048260\mathopen{:}X_{3}\,\partial X_{18}\mathclose{:}+43160040\mathopen{:}X_{3}\,\partial X_{20}\mathclose{:}-21580020\mathopen{:}\partial X_{3}\,\partial X_{12}\mathclose{:}\\
+ &+152007120\mathopen{:}\partial X_{3}\,X_{18}\mathclose{:}+86320080\mathopen{:}\partial X_{3}\,X_{20}\mathclose{:}-64740060\mathopen{:}\partial^{2}X_{3}\,X_{12}\mathclose{:}\\
+ &+54943110\mathopen{:}X_{4}\,\partial^{2}X_{8}\mathclose{:}+40737240\mathopen{:}X_{4}\,\partial X_{11}\mathclose{:}-61882320\mathopen{:}X_{4}\,X_{16}\mathclose{:}\\
+ &-89440560\mathopen{:}X_{4}\,X_{19}\mathclose{:}-86320080\mathopen{:}X_{4}\,X_{21}\mathclose{:}-228968100\mathopen{:}\partial X_{4}\,\partial X_{8}\mathclose{:}\\
+ &+75577320\mathopen{:}\partial X_{4}\,X_{11}\mathclose{:}+93849840\mathopen{:}X_{5}\,\partial X_{9}\mathclose{:}+108768360\mathopen{:}X_{5}\,X_{12}\mathclose{:}\\
+ &-27286200\mathopen{:}X_{6}\,\partial X_{8}\mathclose{:}-19327800\mathopen{:}X_{6}\,X_{11}\mathclose{:}+43160040\mathopen{:}X_{7}\,\partial X_{9}\mathclose{:}\\
+ &+86320080\mathopen{:}X_{7}\,X_{12}\mathclose{:}+100048260\mathopen{:}X_{8}\,\partial^{3}X_{2}\mathclose{:}-110614590\mathopen{:}X_{8}\,\partial^{2}X_{4}\mathclose{:}\\
+ &-76302180\mathopen{:}X_{8}\,\partial X_{6}\mathclose{:}-25868340\mathopen{:}X_{8}\,X_{10}\mathclose{:}-25597410\mathopen{:}X_{9}\,\partial^{3}X_{1}\mathclose{:}\\
+ &+21580020\mathopen{:}X_{9}\,\partial^{3}X_{3}\mathclose{:}+117445050\mathopen{:}X_{9}\,\partial X_{5}\mathclose{:}+9751500\mathopen{:}X_{1}\,X_{1}\,\partial X_{9}\mathclose{:}\\
+ &-9751500\mathopen{:}X_{1}\,X_{1}\,X_{12}\mathclose{:}-4875750\mathopen{:}X_{1}\,\partial X_{1}\,X_{9}\mathclose{:}-9751500\mathopen{:}X_{1}\,X_{2}\,\partial X_{8}\mathclose{:}\\
+ &+9751500\mathopen{:}X_{1}\,X_{2}\,X_{11}\mathclose{:}+9751500\mathopen{:}X_{1}\,X_{4}\,X_{8}\mathclose{:}.
+\end{align*}
+\endgroup
+\subsection*{Relation \(O_{4}\): odd, 68 terms}
+\begingroup\small
+\begin{align*}
+0={}&3619107\partial^{5}X_{8}-5304168\partial^{4}X_{11}+2864656\partial^{3}X_{16}\\
+ &-1149582\partial^{3}X_{19}-2117406\partial^{3}X_{21}+1152150\partial^{2}X_{23}\\
+ &+1889460\mathopen{:}X_{1}\,\partial^{3}X_{8}\mathclose{:}-4244220\mathopen{:}X_{1}\,\partial^{2}X_{11}\mathclose{:}+2354760\mathopen{:}X_{1}\,\partial X_{16}\mathclose{:}\\
+ &+1424160\mathopen{:}X_{1}\,\partial X_{19}\mathclose{:}+1411440\mathopen{:}X_{1}\,\partial X_{21}\mathclose{:}+310200\mathopen{:}X_{1}\,X_{23}\mathclose{:}\\
+ &+3441384\mathopen{:}\partial X_{1}\,\partial^{2}X_{8}\mathclose{:}-5240088\mathopen{:}\partial X_{1}\,\partial X_{11}\mathclose{:}+2820984\mathopen{:}\partial X_{1}\,X_{16}\mathclose{:}\\
+ &+3441384\mathopen{:}\partial X_{1}\,X_{19}\mathclose{:}+2014416\mathopen{:}\partial X_{1}\,X_{21}\mathclose{:}+1798704\mathopen{:}\partial^{2}X_{1}\,X_{11}\mathclose{:}\\
+ &-1411110\mathopen{:}X_{2}\,\partial^{3}X_{9}\mathclose{:}+2351430\mathopen{:}X_{2}\,\partial^{2}X_{12}\mathclose{:}-900720\mathopen{:}X_{2}\,\partial X_{17}\mathclose{:}\\
+ &-2044560\mathopen{:}X_{2}\,\partial X_{18}\mathclose{:}-3011760\mathopen{:}X_{2}\,\partial X_{20}\mathclose{:}-39600\mathopen{:}X_{2}\,X_{24}\mathclose{:}\\
+ &-1490310\mathopen{:}\partial X_{2}\,\partial^{2}X_{9}\mathclose{:}+2980620\mathopen{:}\partial X_{2}\,\partial X_{12}\mathclose{:}-1059120\mathopen{:}\partial X_{2}\,X_{17}\mathclose{:}\\
+ &-3597408\mathopen{:}\partial X_{2}\,X_{18}\mathclose{:}-2976912\mathopen{:}\partial X_{2}\,X_{20}\mathclose{:}+1490310\mathopen{:}\partial^{2}X_{2}\,\partial X_{9}\mathclose{:}\\
+ &+391590\mathopen{:}\partial^{2}X_{2}\,X_{12}\mathclose{:}+1411110\mathopen{:}X_{3}\,\partial^{3}X_{8}\mathclose{:}-1371510\mathopen{:}X_{3}\,\partial^{2}X_{11}\mathclose{:}\\
+ &-79200\mathopen{:}X_{3}\,\partial X_{16}\mathclose{:}+979920\mathopen{:}X_{3}\,\partial X_{19}\mathclose{:}+39600\mathopen{:}X_{3}\,X_{23}\mathclose{:}\\
+ &+223209\mathopen{:}\partial X_{3}\,\partial^{2}X_{8}\mathclose{:}-968364\mathopen{:}\partial X_{3}\,\partial X_{11}\mathclose{:}+39600\mathopen{:}\partial X_{3}\,X_{16}\mathclose{:}\\
+ &+955368\mathopen{:}\partial X_{3}\,X_{19}\mathclose{:}+521946\mathopen{:}\partial^{2}X_{3}\,X_{11}\mathclose{:}+2534202\mathopen{:}X_{4}\,\partial^{2}X_{9}\mathclose{:}\\
+ &-1061856\mathopen{:}X_{4}\,\partial X_{12}\mathclose{:}+128304\mathopen{:}X_{4}\,X_{17}\mathclose{:}+312048\mathopen{:}X_{4}\,X_{18}\mathclose{:}\\
+ &+14256\mathopen{:}X_{4}\,X_{20}\mathclose{:}-2980620\mathopen{:}\partial X_{4}\,\partial X_{9}\mathclose{:}-760896\mathopen{:}\partial X_{4}\,X_{12}\mathclose{:}\\
+ &-3285360\mathopen{:}X_{5}\,\partial X_{8}\mathclose{:}-312048\mathopen{:}X_{5}\,X_{11}\mathclose{:}+1948320\mathopen{:}X_{6}\,\partial X_{9}\mathclose{:}\\
+ &-88704\mathopen{:}X_{6}\,X_{12}\mathclose{:}-3000240\mathopen{:}X_{7}\,\partial X_{8}\mathclose{:}+74448\mathopen{:}X_{7}\,X_{11}\mathclose{:}\\
+ &-388212\mathopen{:}X_{8}\,\partial^{3}X_{1}\mathclose{:}+1223937\mathopen{:}X_{8}\,\partial^{3}X_{3}\mathclose{:}-1268136\mathopen{:}X_{8}\,\partial X_{5}\mathclose{:}\\
+ &-2879064\mathopen{:}X_{8}\,\partial X_{7}\mathclose{:}+1411110\mathopen{:}X_{9}\,\partial^{3}X_{2}\mathclose{:}-5277222\mathopen{:}X_{9}\,\partial^{2}X_{4}\mathclose{:}\\
+ &+1834272\mathopen{:}X_{9}\,\partial X_{6}\mathclose{:}+930600\mathopen{:}X_{1}\,X_{2}\,\partial X_{9}\mathclose{:}-930600\mathopen{:}X_{1}\,X_{2}\,X_{12}\mathclose{:}\\
+ &-930600\mathopen{:}X_{1}\,\partial X_{2}\,X_{9}\mathclose{:}-930600\mathopen{:}X_{1}\,X_{3}\,\partial X_{8}\mathclose{:}+930600\mathopen{:}X_{1}\,X_{3}\,X_{11}\mathclose{:}\\
+ &+465300\mathopen{:}X_{1}\,\partial X_{3}\,X_{8}\mathclose{:}+930600\mathopen{:}X_{1}\,X_{4}\,X_{9}\mathclose{:}.
+\end{align*}
+\endgroup
+\subsection*{Relation \(O_{5}\): odd, 66 terms}
+\begingroup\small
+\begin{align*}
+0={}&-367749\partial^{5}X_{8}+729756\partial^{4}X_{11}-602152\partial^{3}X_{16}\\
+ &+272394\partial^{3}X_{19}+228402\partial^{3}X_{21}-1050\partial^{2}X_{23}\\
+ &-231120\mathopen{:}X_{1}\,\partial^{3}X_{8}\mathclose{:}+462240\mathopen{:}X_{1}\,\partial^{2}X_{11}\mathclose{:}-231120\mathopen{:}X_{1}\,\partial X_{16}\mathclose{:}\\
+ &-231120\mathopen{:}X_{1}\,\partial X_{19}\mathclose{:}-245280\mathopen{:}X_{1}\,\partial X_{21}\mathclose{:}-203328\mathopen{:}\partial X_{1}\,\partial^{2}X_{8}\mathclose{:}\\
+ &+291096\mathopen{:}\partial X_{1}\,\partial X_{11}\mathclose{:}-203328\mathopen{:}\partial X_{1}\,X_{16}\mathclose{:}-203328\mathopen{:}\partial X_{1}\,X_{19}\mathclose{:}\\
+ &-221472\mathopen{:}\partial X_{1}\,X_{21}\mathclose{:}-87768\mathopen{:}\partial^{2}X_{1}\,X_{11}\mathclose{:}-193980\mathopen{:}X_{2}\,\partial^{3}X_{9}\mathclose{:}\\
+ &+244440\mathopen{:}X_{2}\,\partial^{2}X_{12}\mathclose{:}-27660\mathopen{:}X_{2}\,\partial X_{17}\mathclose{:}+202920\mathopen{:}X_{2}\,\partial X_{18}\mathclose{:}\\
+ &+186120\mathopen{:}X_{2}\,\partial X_{20}\mathclose{:}-36900\mathopen{:}X_{2}\,X_{24}\mathclose{:}-218430\mathopen{:}\partial X_{2}\,\partial^{2}X_{9}\mathclose{:}\\
+ &+436860\mathopen{:}\partial X_{2}\,\partial X_{12}\mathclose{:}-76560\mathopen{:}\partial X_{2}\,X_{17}\mathclose{:}+175536\mathopen{:}\partial X_{2}\,X_{18}\mathclose{:}\\
+ &+110304\mathopen{:}\partial X_{2}\,X_{20}\mathclose{:}+176130\mathopen{:}\partial^{2}X_{2}\,\partial X_{9}\mathclose{:}+161370\mathopen{:}\partial^{2}X_{2}\,X_{12}\mathclose{:}\\
+ &+172830\mathopen{:}X_{3}\,\partial^{3}X_{8}\mathclose{:}-150030\mathopen{:}X_{3}\,\partial^{2}X_{11}\mathclose{:}-45600\mathopen{:}X_{3}\,\partial X_{16}\mathclose{:}\\
+ &+30960\mathopen{:}X_{3}\,\partial X_{19}\mathclose{:}+22800\mathopen{:}X_{3}\,X_{23}\mathclose{:}+434997\mathopen{:}\partial X_{3}\,\partial^{2}X_{8}\mathclose{:}\\
+ &-544212\mathopen{:}\partial X_{3}\,\partial X_{11}\mathclose{:}+22800\mathopen{:}\partial X_{3}\,X_{16}\mathclose{:}+90144\mathopen{:}\partial X_{3}\,X_{19}\mathclose{:}\\
+ &-325782\mathopen{:}\partial^{2}X_{3}\,X_{11}\mathclose{:}-433134\mathopen{:}X_{4}\,\partial^{2}X_{9}\mathclose{:}+62352\mathopen{:}X_{4}\,\partial X_{12}\mathclose{:}\\
+ &-16368\mathopen{:}X_{4}\,X_{17}\mathclose{:}+55584\mathopen{:}X_{4}\,X_{18}\mathclose{:}+42048\mathopen{:}X_{4}\,X_{20}\mathclose{:}\\
+ &-352260\mathopen{:}\partial X_{4}\,\partial X_{9}\mathclose{:}+38232\mathopen{:}\partial X_{4}\,X_{12}\mathclose{:}+231120\mathopen{:}X_{5}\,\partial X_{8}\mathclose{:}\\
+ &-55584\mathopen{:}X_{5}\,X_{11}\mathclose{:}-62640\mathopen{:}X_{6}\,\partial X_{9}\mathclose{:}+39168\mathopen{:}X_{6}\,X_{12}\mathclose{:}\\
+ &+395280\mathopen{:}X_{7}\,\partial X_{8}\mathclose{:}-81216\mathopen{:}X_{7}\,X_{11}\mathclose{:}-13896\mathopen{:}X_{8}\,\partial^{3}X_{1}\mathclose{:}\\
+ &-235779\mathopen{:}X_{8}\,\partial^{3}X_{3}\mathclose{:}+258912\mathopen{:}X_{8}\,\partial X_{5}\mathclose{:}+329688\mathopen{:}X_{8}\,\partial X_{7}\mathclose{:}\\
+ &+172830\mathopen{:}X_{9}\,\partial^{3}X_{2}\mathclose{:}+133074\mathopen{:}X_{9}\,\partial^{2}X_{4}\mathclose{:}-60624\mathopen{:}X_{9}\,\partial X_{6}\mathclose{:}\\
+ &+42300\mathopen{:}X_{1}\,X_{2}\,\partial X_{9}\mathclose{:}-42300\mathopen{:}X_{1}\,X_{2}\,X_{12}\mathclose{:}-21150\mathopen{:}X_{2}\,\partial X_{1}\,X_{9}\mathclose{:}\\
+ &-42300\mathopen{:}X_{2}\,X_{2}\,\partial X_{8}\mathclose{:}+42300\mathopen{:}X_{2}\,X_{2}\,X_{11}\mathclose{:}+42300\mathopen{:}X_{2}\,X_{4}\,X_{8}\mathclose{:}.
+\end{align*}
+\endgroup
+\subsection*{Relation \(O_{6}\): odd, 62 terms}
+\begingroup\small
+\begin{align*}
+0={}&-2248697\partial^{5}X_{9}+3030400\partial^{4}X_{12}-809950\partial^{3}X_{17}\\
+ &-1419710\partial^{3}X_{18}-1112390\partial^{3}X_{20}-1072230\partial^{2}X_{24}\\
+ &-756190\mathopen{:}X_{1}\,\partial^{3}X_{9}\mathclose{:}-500770\mathopen{:}X_{1}\,\partial^{2}X_{12}\mathclose{:}+1584560\mathopen{:}X_{1}\,\partial X_{17}\mathclose{:}\\
+ &+929360\mathopen{:}X_{1}\,\partial X_{20}\mathclose{:}-327600\mathopen{:}X_{1}\,X_{24}\mathclose{:}+50355\mathopen{:}\partial X_{1}\,\partial^{2}X_{9}\mathclose{:}\\
+ &-161580\mathopen{:}\partial X_{1}\,\partial X_{12}\mathclose{:}+954000\mathopen{:}\partial X_{1}\,X_{17}\mathclose{:}+1281600\mathopen{:}\partial X_{1}\,X_{20}\mathclose{:}\\
+ &+60870\mathopen{:}\partial^{2}X_{1}\,X_{12}\mathclose{:}-606340\mathopen{:}X_{2}\,\partial^{3}X_{8}\mathclose{:}+2148720\mathopen{:}X_{2}\,\partial^{2}X_{11}\mathclose{:}\\
+ &-1869980\mathopen{:}X_{2}\,\partial X_{16}\mathclose{:}-2439640\mathopen{:}X_{2}\,\partial X_{19}\mathclose{:}-896120\mathopen{:}X_{2}\,\partial X_{21}\mathclose{:}\\
+ &+426100\mathopen{:}X_{2}\,X_{23}\mathclose{:}-2431380\mathopen{:}\partial X_{2}\,\partial^{2}X_{8}\mathclose{:}+2431380\mathopen{:}\partial X_{2}\,\partial X_{11}\mathclose{:}\\
+ &-1313280\mathopen{:}\partial X_{2}\,X_{16}\mathclose{:}-2553120\mathopen{:}\partial X_{2}\,X_{19}\mathclose{:}-699120\mathopen{:}\partial X_{2}\,X_{21}\mathclose{:}\\
+ &+1401150\mathopen{:}\partial^{2}X_{2}\,\partial X_{8}\mathclose{:}-1401150\mathopen{:}\partial^{2}X_{2}\,X_{11}\mathclose{:}+1313280\mathopen{:}X_{3}\,\partial X_{18}\mathclose{:}\\
+ &+699120\mathopen{:}X_{3}\,\partial X_{20}\mathclose{:}-349560\mathopen{:}\partial X_{3}\,\partial X_{12}\mathclose{:}+1923360\mathopen{:}\partial X_{3}\,X_{18}\mathclose{:}\\
+ &+1398240\mathopen{:}\partial X_{3}\,X_{20}\mathclose{:}-1048680\mathopen{:}\partial^{2}X_{3}\,X_{12}\mathclose{:}+915330\mathopen{:}X_{4}\,\partial^{2}X_{8}\mathclose{:}\\
+ &+600720\mathopen{:}X_{4}\,\partial X_{11}\mathclose{:}-958960\mathopen{:}X_{4}\,X_{16}\mathclose{:}-1303680\mathopen{:}X_{4}\,X_{19}\mathclose{:}\\
+ &-1398240\mathopen{:}X_{4}\,X_{21}\mathclose{:}-2802300\mathopen{:}\partial X_{4}\,\partial X_{8}\mathclose{:}+1386960\mathopen{:}\partial X_{4}\,X_{11}\mathclose{:}\\
+ &+929520\mathopen{:}X_{5}\,\partial X_{9}\mathclose{:}+1718080\mathopen{:}X_{5}\,X_{12}\mathclose{:}-939600\mathopen{:}X_{6}\,\partial X_{8}\mathclose{:}\\
+ &-414400\mathopen{:}X_{6}\,X_{11}\mathclose{:}+699120\mathopen{:}X_{7}\,\partial X_{9}\mathclose{:}+1398240\mathopen{:}X_{7}\,X_{12}\mathclose{:}\\
+ &+1313280\mathopen{:}X_{8}\,\partial^{3}X_{2}\mathclose{:}-1494270\mathopen{:}X_{8}\,\partial^{2}X_{4}\mathclose{:}-1073040\mathopen{:}X_{8}\,\partial X_{6}\mathclose{:}\\
+ &-431520\mathopen{:}X_{8}\,X_{10}\mathclose{:}-446605\mathopen{:}X_{9}\,\partial^{3}X_{1}\mathclose{:}+349560\mathopen{:}X_{9}\,\partial^{3}X_{3}\mathclose{:}\\
+ &+1649400\mathopen{:}X_{9}\,\partial X_{5}\mathclose{:}+295500\mathopen{:}X_{2}\,X_{2}\,\partial X_{9}\mathclose{:}-295500\mathopen{:}X_{2}\,X_{2}\,X_{12}\mathclose{:}\\
+ &-295500\mathopen{:}X_{2}\,\partial X_{2}\,X_{9}\mathclose{:}-295500\mathopen{:}X_{2}\,X_{3}\,\partial X_{8}\mathclose{:}+295500\mathopen{:}X_{2}\,X_{3}\,X_{11}\mathclose{:}\\
+ &+147750\mathopen{:}X_{2}\,\partial X_{3}\,X_{8}\mathclose{:}+295500\mathopen{:}X_{2}\,X_{4}\,X_{9}\mathclose{:}.
+\end{align*}
+\endgroup
+\subsection*{Relation \(O_{7}\): odd, 66 terms}
+\begingroup\small
+\begin{align*}
+0={}&-593976\partial^{5}X_{9}-8005800\partial^{4}X_{12}+8771900\partial^{3}X_{17}\\
+ &-34680\partial^{3}X_{18}+10106880\partial^{3}X_{20}-4141590\partial^{2}X_{24}\\
+ &-6244020\mathopen{:}X_{1}\,\partial^{3}X_{9}\mathclose{:}+2036340\mathopen{:}X_{1}\,\partial^{2}X_{12}\mathclose{:}+3385980\mathopen{:}X_{1}\,\partial X_{17}\mathclose{:}\\
+ &+5029380\mathopen{:}X_{1}\,\partial X_{20}\mathclose{:}+821700\mathopen{:}X_{1}\,X_{24}\mathclose{:}-10397160\mathopen{:}\partial X_{1}\,\partial^{2}X_{9}\mathclose{:}\\
+ &+9990360\mathopen{:}\partial X_{1}\,\partial X_{12}\mathclose{:}+6043500\mathopen{:}\partial X_{1}\,X_{17}\mathclose{:}+5221800\mathopen{:}\partial X_{1}\,X_{20}\mathclose{:}\\
+ &+10803960\mathopen{:}\partial^{2}X_{1}\,X_{12}\mathclose{:}+7190280\mathopen{:}X_{2}\,\partial^{3}X_{8}\mathclose{:}-8958240\mathopen{:}X_{2}\,\partial^{2}X_{11}\mathclose{:}\\
+ &+2589660\mathopen{:}X_{2}\,\partial X_{16}\mathclose{:}-4083120\mathopen{:}X_{2}\,\partial X_{19}\mathclose{:}-4425960\mathopen{:}X_{2}\,\partial X_{21}\mathclose{:}\\
+ &-821700\mathopen{:}X_{2}\,X_{23}\mathclose{:}+17139960\mathopen{:}\partial X_{2}\,\partial^{2}X_{8}\mathclose{:}-17139960\mathopen{:}\partial X_{2}\,\partial X_{11}\mathclose{:}\\
+ &+946260\mathopen{:}\partial X_{2}\,X_{16}\mathclose{:}-4467960\mathopen{:}\partial X_{2}\,X_{19}\mathclose{:}-17427960\mathopen{:}\partial X_{2}\,X_{21}\mathclose{:}\\
+ &+9083700\mathopen{:}\partial^{2}X_{2}\,\partial X_{8}\mathclose{:}-9083700\mathopen{:}\partial^{2}X_{2}\,X_{11}\mathclose{:}-4875750\mathopen{:}X_{3}\,\partial^{3}X_{9}\mathclose{:}\\
+ &+14627250\mathopen{:}X_{3}\,\partial^{2}X_{12}\mathclose{:}-9751500\mathopen{:}X_{3}\,\partial X_{17}\mathclose{:}-7447260\mathopen{:}X_{3}\,\partial X_{18}\mathclose{:}\\
+ &-2075040\mathopen{:}X_{3}\,\partial X_{20}\mathclose{:}-3250500\mathopen{:}X_{3}\,X_{24}\mathclose{:}-8713980\mathopen{:}\partial X_{3}\,\partial X_{12}\mathclose{:}\\
+ &+6501000\mathopen{:}\partial X_{3}\,X_{17}\mathclose{:}-4389120\mathopen{:}\partial X_{3}\,X_{18}\mathclose{:}+15352920\mathopen{:}\partial X_{3}\,X_{20}\mathclose{:}\\
+ &-6638940\mathopen{:}\partial^{2}X_{3}\,X_{12}\mathclose{:}-4707360\mathopen{:}X_{4}\,\partial^{2}X_{8}\mathclose{:}-7725240\mathopen{:}X_{4}\,\partial X_{11}\mathclose{:}\\
+ &+5242320\mathopen{:}X_{4}\,X_{16}\mathclose{:}+7270560\mathopen{:}X_{4}\,X_{19}\mathclose{:}+4150080\mathopen{:}X_{4}\,X_{21}\mathclose{:}\\
+ &-18167400\mathopen{:}\partial X_{4}\,\partial X_{8}\mathclose{:}+9805680\mathopen{:}\partial X_{4}\,X_{11}\mathclose{:}+4322160\mathopen{:}X_{5}\,\partial X_{9}\mathclose{:}\\
+ &-9234360\mathopen{:}X_{5}\,X_{12}\mathclose{:}-10297800\mathopen{:}X_{6}\,\partial X_{8}\mathclose{:}+1963800\mathopen{:}X_{6}\,X_{11}\mathclose{:}\\
+ &+17427960\mathopen{:}X_{7}\,\partial X_{9}\mathclose{:}-4150080\mathopen{:}X_{7}\,X_{12}\mathclose{:}-946260\mathopen{:}X_{8}\,\partial^{3}X_{2}\mathclose{:}\\
+ &-5271660\mathopen{:}X_{8}\,\partial^{2}X_{4}\mathclose{:}-8225820\mathopen{:}X_{8}\,\partial X_{6}\mathclose{:}+3170340\mathopen{:}X_{8}\,X_{10}\mathclose{:}\\
+ &+2557035\mathopen{:}X_{9}\,\partial^{3}X_{1}\mathclose{:}+2212980\mathopen{:}X_{9}\,\partial^{3}X_{3}\mathclose{:}+1129950\mathopen{:}X_{9}\,\partial X_{5}\mathclose{:}\\
+ &+9751500\mathopen{:}X_{1}\,X_{3}\,\partial X_{9}\mathclose{:}-9751500\mathopen{:}X_{1}\,X_{3}\,X_{12}\mathclose{:}-9751500\mathopen{:}X_{2}\,X_{3}\,\partial X_{8}\mathclose{:}\\
+ &+9751500\mathopen{:}X_{2}\,X_{3}\,X_{11}\mathclose{:}-4875750\mathopen{:}X_{3}\,\partial X_{1}\,X_{9}\mathclose{:}+9751500\mathopen{:}X_{3}\,X_{4}\,X_{8}\mathclose{:}.
+\end{align*}
+\endgroup
+\subsection*{Relation \(O_{8}\): odd, 68 terms}
+\begingroup\small
+\begin{align*}
+0={}&-14497497\partial^{5}X_{8}+29708568\partial^{4}X_{11}-24597856\partial^{3}X_{16}\\
+ &+7932282\partial^{3}X_{19}+8900106\partial^{3}X_{21}+1105950\partial^{2}X_{23}\\
+ &-9117360\mathopen{:}X_{1}\,\partial^{3}X_{8}\mathclose{:}+18234720\mathopen{:}X_{1}\,\partial^{2}X_{11}\mathclose{:}-9117360\mathopen{:}X_{1}\,\partial X_{16}\mathclose{:}\\
+ &-9117360\mathopen{:}X_{1}\,\partial X_{19}\mathclose{:}-7767840\mathopen{:}X_{1}\,\partial X_{21}\mathclose{:}-7887384\mathopen{:}\partial X_{1}\,\partial^{2}X_{8}\mathclose{:}\\
+ &+11216088\mathopen{:}\partial X_{1}\,\partial X_{11}\mathclose{:}-7887384\mathopen{:}\partial X_{1}\,X_{16}\mathclose{:}-7887384\mathopen{:}\partial X_{1}\,X_{19}\mathclose{:}\\
+ &-5348016\mathopen{:}\partial X_{1}\,X_{21}\mathclose{:}-3328704\mathopen{:}\partial^{2}X_{1}\,X_{11}\mathclose{:}-8022990\mathopen{:}X_{2}\,\partial^{3}X_{9}\mathclose{:}\\
+ &+7337070\mathopen{:}X_{2}\,\partial^{2}X_{12}\mathclose{:}+1728720\mathopen{:}X_{2}\,\partial X_{17}\mathclose{:}+9117360\mathopen{:}X_{2}\,\partial X_{18}\mathclose{:}\\
+ &+7410960\mathopen{:}X_{2}\,\partial X_{20}\mathclose{:}-1042800\mathopen{:}X_{2}\,X_{24}\mathclose{:}-8867790\mathopen{:}\partial X_{2}\,\partial^{2}X_{9}\mathclose{:}\\
+ &+17735580\mathopen{:}\partial X_{2}\,\partial X_{12}\mathclose{:}-1201680\mathopen{:}\partial X_{2}\,X_{17}\mathclose{:}+6657408\mathopen{:}\partial X_{2}\,X_{18}\mathclose{:}\\
+ &+3812112\mathopen{:}\partial X_{2}\,X_{20}\mathclose{:}+7937190\mathopen{:}\partial^{2}X_{2}\,\partial X_{9}\mathclose{:}+8794710\mathopen{:}\partial^{2}X_{2}\,X_{12}\mathclose{:}\\
+ &+7867890\mathopen{:}X_{3}\,\partial^{3}X_{8}\mathclose{:}-7135290\mathopen{:}X_{3}\,\partial^{2}X_{11}\mathclose{:}-1775400\mathopen{:}X_{3}\,\partial X_{16}\mathclose{:}\\
+ &-263520\mathopen{:}X_{3}\,\partial X_{19}\mathclose{:}-620400\mathopen{:}X_{3}\,\partial X_{21}\mathclose{:}+1353000\mathopen{:}X_{3}\,X_{23}\mathclose{:}\\
+ &+16980741\mathopen{:}\partial X_{3}\,\partial^{2}X_{8}\mathclose{:}-21414636\mathopen{:}\partial X_{3}\,\partial X_{11}\mathclose{:}+422400\mathopen{:}\partial X_{3}\,X_{16}\mathclose{:}\\
+ &+157032\mathopen{:}\partial X_{3}\,X_{19}\mathclose{:}-12546846\mathopen{:}\partial^{2}X_{3}\,X_{11}\mathclose{:}-16225902\mathopen{:}X_{4}\,\partial^{2}X_{9}\mathclose{:}\\
+ &+788256\mathopen{:}X_{4}\,\partial X_{12}\mathclose{:}+3696\mathopen{:}X_{4}\,X_{17}\mathclose{:}+2459952\mathopen{:}X_{4}\,X_{18}\mathclose{:}\\
+ &+2757744\mathopen{:}X_{4}\,X_{20}\mathclose{:}-15874380\mathopen{:}\partial X_{4}\,\partial X_{9}\mathclose{:}+3378096\mathopen{:}\partial X_{4}\,X_{12}\mathclose{:}\\
+ &+9117360\mathopen{:}X_{5}\,\partial X_{8}\mathclose{:}-2459952\mathopen{:}X_{5}\,X_{11}\mathclose{:}-5274720\mathopen{:}X_{6}\,\partial X_{9}\mathclose{:}\\
+ &+1039104\mathopen{:}X_{6}\,X_{12}\mathclose{:}+12158640\mathopen{:}X_{7}\,\partial X_{8}\mathclose{:}-3796848\mathopen{:}X_{7}\,X_{11}\mathclose{:}\\
+ &-614988\mathopen{:}X_{8}\,\partial^{3}X_{1}\mathclose{:}-9534987\mathopen{:}X_{8}\,\partial^{3}X_{3}\mathclose{:}+10347336\mathopen{:}X_{8}\,\partial X_{5}\mathclose{:}\\
+ &+11403864\mathopen{:}X_{8}\,\partial X_{7}\mathclose{:}+8022990\mathopen{:}X_{9}\,\partial^{3}X_{2}\mathclose{:}+1024722\mathopen{:}X_{9}\,\partial^{2}X_{4}\mathclose{:}\\
+ &-1279872\mathopen{:}X_{9}\,\partial X_{6}\mathclose{:}+930600\mathopen{:}X_{2}\,X_{3}\,\partial X_{9}\mathclose{:}-930600\mathopen{:}X_{2}\,X_{3}\,X_{12}\mathclose{:}\\
+ &-930600\mathopen{:}X_{3}\,\partial X_{2}\,X_{9}\mathclose{:}-930600\mathopen{:}X_{3}\,X_{3}\,\partial X_{8}\mathclose{:}+930600\mathopen{:}X_{3}\,X_{3}\,X_{11}\mathclose{:}\\
+ &+465300\mathopen{:}X_{3}\,\partial X_{3}\,X_{8}\mathclose{:}+930600\mathopen{:}X_{3}\,X_{4}\,X_{9}\mathclose{:}.
+\end{align*}
+\endgroup
+\end{document}

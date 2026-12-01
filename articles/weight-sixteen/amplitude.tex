@@ -1,0 +1,48 @@
+\section{A multiflow reduction at arbitrary derivative degree}\label{sec:multi}
+We next use several already quantized, commuting flows in \eqref{eq:joint}. The assertion concerns the lowest amplitude in a formal expansion about a regular background.
+
+\subsection{Independent quadratic self-interactions}
+Normalize $\partial/\partial R_i$ at the background to an eigenvector $r_i$. For a flow $Z$, write $\nu_i^Z$ for its speeds and $c_i^Z=\partial_i\nu_i^Z$ there. Include the translation $T$ with speeds $(1,1,1)$ and slopes zero; as an action on local functionals it is zero. At the witness of section \ref{sec:tensor} the columns for $T,X,Y_6,Y_8,Y_{10},Y_{12},Y_{14}$ are, in that order,
+\begin{equation}
+ \begin{pmatrix}
+ 1&2&20&97&34&53&67\\1&30&13&28&76&41&69\\1&36&7&47&61&42&44\\
+ 0&5&40&43&27&14&11\\0&47&4&45&37&18&40\\0&93&22&52&28&60&83
+ \end{pmatrix}\pmod{101}.
+ \label{eq:hermite}
+\end{equation}
+The first three rows are speeds and the last three their self-slopes. The determinant of the first six columns is $19$; the three velocity columns for $T,X,Y_6$ have determinant $76$ in the same field. We obtained the slopes as
+$\eta(r_i,(\partial_{r_i}U)r_i)/\eta(r_i,r_i)$, using the unscaled $H_{s/2}$ for $s\ge6$. This proves rank six on a generic open set: on the simple spectral cover the rank is unchanged by permutations or by rescaling the eigenvectors. The flows through weight twelve already suffice.
+
+At such a background take constant linear combinations $L^{(i)}$ with all three speeds zero and $c_j^{L^{(i)}}=\delta_{ij}$. Commutativity with $X$ gives, for $j\ne h$,
+\[
+ (\lambda_j-\lambda_h)\partial_j\nu_h^L
+ =(\nu_j^L-\nu_h^L)\partial_j\lambda_h .
+\]
+Thus all transverse derivatives of the speeds of $L^{(i)}$ vanish there. For perturbations $z_i$ of the Riemann coordinates, the linear part of $L^{(i)}$ is zero and its quadratic part is the scalar Hopf action $\mathscr H_i:z_i\mapsto z_i z_i'$ on one species.
+
+\subsection{Removing the two-species residues}
+\begin{theorem}\label{thm:mix}
+Let $\omega_Z$ be a closed tuple of local classes for these flows, linear in $Z$, with $\omega_T=0$. Assume common positive derivative degree $k$, and expand about a generic regular background. At the lowest nonzero amplitude $n$ of the tuple, all components involving two or three characteristic species can be removed by one coboundary. On the remaining pure species $i$, the leading components are proportional, in the flow index, to $(c_i^Z)_Z$.
+\end{theorem}
+\begin{proof}
+At fixed multiplicities, homogeneous momentum symbols modulo translation form
+\[
+ R_{\boldsymbol n}=
+ \left(\mathbb K[p_{h,j}]/(\textstyle\sum_{h,j}p_{h,j})\right)^{\prod_h\mathfrak S_{n_h}}.
+\]
+Write $P_h=\sum_jp_{h,j}$, $\alpha=\sum_h\lambda_h P_h$ and $\beta_Z=\sum_h\nu_h^ZP_h$. The lowest closure equation is $\alpha\,\omega_Z^{[n]}=\beta_Z\,\omega_X^{[n]}$ in this domain. With three active species, $\alpha,\beta_{Y_6}$ are independent linear forms modulo total momentum, by noncollinearity. The full polynomial quotient by $\alpha$ is a domain, and exactness of finite-group averaging permits passing back to invariants. Thus $\omega_X^{[n]}$ is divisible by $\alpha$, and $\omega_Z^{[n]}=\beta_Z h$ with the same $h$ for all $Z$ on this block.
+
+For two species $i,j$, quotienting by $\alpha$ is equivalent to setting $P_i=P_j=0$, since $\lambda_i\ne\lambda_j$. This residual space is the tensor product of the two scalar local symbol spaces. All $\beta_Z$ are proportional to $\alpha$ on this block. To test divisibility we use the next amplitude equation.
+
+Take $L=L^{(i)}$. Its leading component $\omega_L^{[n]}$ has only pure species, since $\alpha$ is nonzero on every mixed block. At amplitude $n+1$ the $(X,L)$ equation reads
+\begin{equation}
+ X_1\omega_L^{[n+1]}+X_2\omega_L^{[n]}=L_2\omega_X^{[n]},
+ \label{eq:nextamp}
+\end{equation}
+with subscripts denoting the order of the vector field. Project the target of counts $(n_i+1,n_j)$ to $P_i=P_j=0$. The first term vanishes. In the second, a pure source can acquire only a single foreign factor since $X_2 z_h=\sum_t(\partial_t\lambda_h)z_t z_h'$. With no singleton in the target there is no contribution. With a singleton, its momentum is zero after projection. It acts as a constant spectator, so the contribution on the pure source is a constant times total translation and vanishes as well.
+
+The right side is the isolated Hopf action on $i$. It commutes with the separate translations and acts on the projected source as $\mathscr H_i\otimes 1$. Choosing $L^{(j)}$ similarly gives $1\otimes\mathscr H_j$. Split the tensor product by the derivative degrees of the two factors. The scalar Hopf rigidity lemma of IV-A gives zero kernel on each factor of positive derivative degree. Both actions annihilating a class thus requires both degrees to be zero, contrary to $k>0$. The original two-species component of $\omega_X^{[n]}$ is therefore divisible by $\alpha$. This gives one common primitive per mixed multiplicity block. Subtracting the full coboundary of their sum changes no smaller amplitude.
+
+Restrict the resulting tuple to one varying Riemann coordinate $i$. Every diagonal flow preserves this restriction. At amplitude $n+1$, the linear pieces are translations, and the quadratic pieces reduce to $c_i^Z\mathscr H_i$. Hence $\mathscr H_i(c_i^Z\omega_W^{[n]}-c_i^W\omega_Z^{[n]})=0$. Scalar rigidity gives proportionality in the flow index.
+\end{proof}
+Formal Riemann coordinates preserve derivative degree but mix the original weights and lengths. The pure scalar remainder still requires a primitive. Successive amplitude corrections need not terminate or descend to polynomials in the original currents. At derivative degree three, the separate divisor argument in section \ref{sec:poles} supplies precisely this descent.
