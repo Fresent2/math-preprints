@@ -1,0 +1,219 @@
+% Exact finite-weight site-permutation characters and equivariant relations.
+\section{Site permutations, strong generators, and the first relation modules}
+\label{sec:J}
+
+The permutation group $S_4$ acts on the four numerator factors, fixes
+the diagonal affine algebra pointwise, and therefore acts by conformal
+automorphisms of $\mathcal C_2$. This action is useful for organizing
+the numerous low-weight fields and equations. It does not require that
+a particular choice of the six qKdV towers be invariant under every
+site permutation.
+
+\subsection{An exact twined branching projection}
+
+All characters in this subsection are unshifted, with insertion
+$q^{L_0}$ rather than $q^{L_0-c/24}$. Let $y$ record the ordinary
+spin weight, so a spin-$j$ finite representation has character
+$\chi_j(y)=\sum_{m=-j}^j y^m$. Set
+\[
+ P(q,y)=\prod_{n\geq1}(1-q^n)(1-yq^n)(1-y^{-1}q^n),
+ \qquad
+ \mathsf P[f]=[y^0]f-[y^1]f.
+\]
+Let $f_2(q,y)$ denote the simple level-two vacuum affine character.
+It can be computed independently either by Weyl--Kac or by the even
+part of three Majorana fermions:
+\[
+ f_2(q,y)=\frac12\left[
+ \prod_{n\geq0}\prod_{m=-1}^{1}(1+q^{n+1/2}y^m)
+ +\prod_{n\geq0}\prod_{m=-1}^{1}(1-q^{n+1/2}y^m)\right].
+\]
+For a permutation $\sigma$ with cycle lengths $r_1,\ldots,r_s$,
+\begin{equation}\label{J.1}
+ \operatorname{Tr}_{\mathcal C_2}\sigma q^{L_0}
+ =\mathsf P\left[P(q,y)
+       \prod_{i=1}^s f_2(q^{r_i},y^{r_i})\right].
+\end{equation}
+This is an exact identity of formal series, not just a formula below
+the first denominator null vector.
+
+To prove the projection, write $d=2j$, $0\leq j\leq4$, and use the
+level-eight Weyl--Kac numerator in the form
+\[
+ P(q,y)\operatorname{ch}L_8(2j)
+ =q^{j(j+1)/10}
+  \sum_{a\in\mathbb Z}q^{10a^2+(2j+1)a}\chi_{j+10a}(y).
+\]
+For negative spin the character notation means
+$\chi_s=-\chi_{-s-1}$. The finite Weyl projection $\mathsf P$ kills
+every displayed summand except $j=0,a=0$: the equations
+$j+10a=0,-1$ have no other solution in the integrable range. Since
+$\sigma$ commutes with every denominator mode, the numerator trace
+branches into its traces on the multiplicity spaces times these same
+untwined affine characters. The elementary trace of a permutation
+cycle is $f_2(q^r,y^r)$, proving~\eqref{J.1}.
+Half-integral $j$ are absent in this vacuum numerator and in any case
+are killed by the same finite projection.
+
+To obtain coefficients through weight $N$, it is sufficient to retain
+one-site states of weight at most $\lfloor N/r\rfloor$ in an $r$-cycle
+and denominator factors of degree at most $N$. Every omitted factor
+has strictly larger nonnegative $q$ degree and cannot change these
+coefficients. The implementation compares the one-site fermion and
+simple affine Weyl--Kac characters exactly before applying this formula.
+
+With conjugacy classes ordered as
+$1,(12),(12)(34),(123),(1234)$, the result is
+\[
+\begin{array}{c|rrrrr}
+ n&1&(12)&(12)(34)&(123)&(1234)\\\hline
+ 0&1&1&1&1&1\\
+ 1&0&0&0&0&0\\
+ 2&6&2&2&0&0\\
+ 3&10&0&2&1&0\\
+ 4&45&7&9&0&1\\
+ 5&96&0&8&0&0\\
+ 6&272&16&24&2&0\\
+ 7&582&2&26&0&0\\
+ 8&1353&35&65&0&3
+\end{array}.
+\]
+The full decomposition into irreducible $S_4$ modules is recorded in
+\path{s4_characters_check.json}; all multiplicities are nonnegative
+integers.
+
+\subsection{Invariant strong-generator complements}
+
+Write $[4],[31],[22],[211],[1111]$ for the five irreducibles, with
+dimensions $1,3,2,3,1$ respectively. Their character table in the order
+above is
+\[
+\begin{array}{c|rrrrr}
+ {[4]}&1&1&1&1&1\\
+ {[31]}&3&1&-1&0&-1\\
+ {[22]}&2&0&2&-1&0\\
+ {[211]}&3&-1&-1&0&1\\
+ {[1111]}&1&-1&1&1&-1
+\end{array}.
+\]
+At each weight choose an $S_4$-stable complement $G_w$ to derivatives
+and normal products of previously chosen fields. Such a complement
+exists by averaging over the finite group, or by taking the orthogonal
+complement for the inherited invariant positive form. The resulting
+representation is the intrinsic strong-generator quotient, independent
+of the chosen lift.
+
+The certified absence of relations through weight five and the
+computed characters give
+\begin{align}
+ G_2&=[4]\oplus[31]\oplus[22],\label{J.2}\\
+ G_3&=[211]\oplus[1111],\\
+ G_4&=[4]\oplus2[31]\oplus2[22]\oplus[211],\\
+ G_5&=[31]\oplus[22]\oplus2[211]\oplus[1111].
+\end{align}
+Their dimensions are $6,4,14,12$. In particular the quadratics form
+the edge-permutation representation, while the four cubic generators
+form the oriented-triangle representation. The six pair-quartic
+primaries give a second edge-permutation subrepresentation of $G_4$;
+its eight-dimensional complement has type $[31]\oplus[22]\oplus[211]$.
+These statements concern representations of the minimal generator
+quotients and do not depend on the non-invariant basis used for the
+rank calculations.
+
+\subsection{Why the relation characters are actual kernels}
+
+There is a subtlety here: fixing an ordered basis and sending ordered
+commutative monomials to normally ordered fields is generally not an
+equivariant map. Therefore a formal Euler-product difference, without
+an equivariant construction, would not determine the $S_4$ type of
+relations.
+
+Use the invariant lifts $G_w$ above and form the commutative
+differential vector space
+\[
+ \mathcal F=\operatorname{Sym}\left(
+       \bigoplus_{w=2}^{5}\bigoplus_{r\geq0}\partial^rG_w\right),
+ \qquad \operatorname{wt}(\partial^rG_w)=w+r.
+\]
+Define $\mathsf N:\mathcal F\to\mathcal C_2$ by the completely
+symmetrized iterated normally ordered product, with a fixed bracketing
+before symmetrization, and by the chosen lifts on linear terms. Every
+mode and translation intertwines $S_4$, so $\mathsf N$ is equivariant;
+it also commutes with $\partial$.
+
+The all-weight strong-generation theorem in
+Appendix~\ref{sec:M} implies that this map is
+surjective in every weight. Here is the filtration argument that
+justifies the assertion. Assign filtration degree $w$ to a generator
+in $G_w$ and degree zero to differentiation. A singular product of two
+undifferentiated generators has conformal weight at most the sum of
+their degrees minus one. Its expression by lower-weight strong
+monomials therefore has strictly smaller filtration degree.
+Sesquilinearity expresses brackets of differentiated fields by
+derivatives of these same coefficients, so degree-zero differentiation
+preserves the strict inequality. The noncommutative Wick identities
+extend the bound to composites. Quasi-commutativity and quasi-associativity
+then show that reordering or rebracketing a normal monomial changes it
+only by terms of smaller filtration degree. Hence complete
+symmetrization agrees with an ordered spanning map on the associated
+graded space. Induction on the nonnegative filtration degree proves
+surjectivity. The complete Jacobi closure proof supplies the singular
+coefficient hypothesis in all weights; a weight-eight Fock spanning
+calculation is not required.
+
+Consequently, for every $n\geq0$, there are exact sequences of actual
+$S_4$ representations
+\[
+ 0\longrightarrow\mathcal R_n\longrightarrow\mathcal F_n
+   \xrightarrow{\mathsf N}(\mathcal C_2)_n\longrightarrow0,
+ \qquad \mathcal R_n=\ker\mathsf N|_{\mathcal F_n}.
+\]
+This gives a precise interpretation of the
+character subtraction as the kernel of quantum normal ordering. It
+does not identify a minimal set of generators of the entire vertex
+algebra ideal.
+
+The equivariant symmetric-differential character is computed by the
+Adams formula
+\begin{equation}\label{J.6}
+ \sum_{n\geq0}\operatorname{Tr}_{\mathcal F_n}\sigma q^n
+ =\exp\left[
+   \sum_{r\geq1}\frac1r\sum_{w=2}^{5}
+       \frac{q^{rw}}{1-q^r}\operatorname{Tr}_{G_w}\sigma^r\right].
+\end{equation}
+Subtracting the established target characters now yields
+\begin{align}
+ \mathcal R_6
+   &=2[4]\oplus2[31]\oplus2[22]\oplus2[211]\oplus[1111],
+       &\dim\mathcal R_6&=19,\label{J.7}\\
+ \mathcal R_7
+   &=5[4]\oplus14[31]\oplus11[22]\oplus15[211]\oplus6[1111],
+       &\dim\mathcal R_7&=120.\label{J.8}
+\end{align}
+Their five class traces are respectively $(19,1,3,1,1)$ and
+$(120,-2,4,0,0)$. At weight eight the corresponding result is
+\[
+ \mathcal R_8=28[4]\oplus65[31]\oplus49[22]\oplus59[211]
+                      \oplus21[1111],\qquad\dim\mathcal R_8=519.
+\]
+
+Since differentiation is injective on the positive-weight part of the
+free jet polynomial algebra and commutes with $\mathsf N$, the
+weight-seven relations modulo derivatives of the first relations have
+the well-defined type
+\[
+ \mathcal R_7/\partial\mathcal R_6
+ =3[4]\oplus12[31]\oplus9[22]\oplus13[211]\oplus5[1111],
+ \qquad\dim=101.
+\]
+Injectivity follows, for example, by considering the highest jet
+variable in a nonconstant polynomial. This quotient removes only
+total derivatives. Zero products and other OPE consequences can
+generate further relations, so the number $101$ is not asserted to
+count independent defining relations of a vertex algebra presentation.
+
+All numerical statements follow from exact integer or rational
+arithmetic in \path{check_s4_characters.py}, together with the proved
+global strong generation and equivariant surjectivity.
+No relation multiplicity is inferred from an unordered,
+non-equivariant choice of normal monomials.

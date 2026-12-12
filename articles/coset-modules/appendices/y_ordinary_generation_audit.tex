@@ -1,0 +1,101 @@
+\subsection{Independent audit of the ordinary-generation shortcut}
+\label{sec:L.4}
+
+The full weight-eight calculation in $\mathcal C_2$ is unnecessary
+for ordinary generation.  A much smaller exact OPE calculation in
+the residual Potts realization supplies the required permutation
+orbifold generator.
+
+Write $V=L(4/5,0)$, $J=L(4/5,3)$ and
+$R=(V\otimes V)^{S_2}$, with Potts primary $W$ normalized by
+$\langle W,W\rangle=4/15$.  Since $W$ is odd under the Potts sign
+automorphism, every coefficient of $W(z)W(0)$ lies in the even
+Virasoro summand $V$; no separate fusion assumption is required.
+Define
+\[
+ U_r=W_{3-r}|W\rangle\in V_r,\qquad
+ G=|W\rangle\otimes|W\rangle .
+\]
+Then
+\[
+ G_{(3)}G=\sum_{r=0}^{8}U_r\otimes U_{8-r}\in R_8 .
+\]
+The independent audit reconstructs each $U_r$ by inverting the
+positive vacuum Gram form and using the closed primary Ward product
+for $\langle W|W_{r-3}v\rangle$.  It also verifies every recursion
+\[
+ L_mU_r=(r+2m-3)U_{r-m},\qquad m>0,
+\]
+through $r=8$.  All coefficients agree with the original certificate.
+
+The symmetric vacuum space $R_8$ has dimension sixteen.  Its fifteen
+normal products formed from the total stress tensor $T$ and the
+primary fields $Q_4,R_6$ are independently evaluated by Borcherds
+iteration.  They have rank fifteen.  In the symmetric PBW basis
+recorded in the certificate, their common annihilating covector is
+\[
+ \lambda=
+ (0,\tfrac14,-1,\tfrac32,-\tfrac12,1,\tfrac95,
+ -\tfrac95,-1,-\tfrac34,\tfrac12,\tfrac9{10},1,
+ -\tfrac14,0,1).
+\]
+The independent calculation gives
+\[
+ \lambda(G_{(3)}G)=-\frac{1867}{111540}\ne0 .
+\]
+For the normalization in which $R_6$ has coefficient one on
+$L_{-2}^3|0\rangle\otimes|0\rangle+
+|0\rangle\otimes L_{-2}^3|0\rangle$, the complete determinant is
+\[
+ \det(M_{\mathrm{normal}},G_{(3)}G)=
+ -\frac{2103117970350086553600000}{12411529}\ne0 .
+\]
+Thus the fifteen normal products together with this single OPE
+coefficient span all of $R_8$.  A useful compact quotient identity is
+\[
+ G_{(3)}G\equiv
+ -\frac{1867}{1338480}
+ :\!(T_A-T_B)\partial^4(T_A-T_B)\!:
+ \pmod{\mathscr P_8},
+\]
+because the displayed quartic-derivative state pairs to $12$ with
+$\lambda$.
+
+The global inference is now independent of
+$\dim P(S)_8=1353$.  The already proved equality
+$\langle X_{ij}\rangle_n=(\mathcal C_2)_n$ for $n\leq6$
+puts $T,Q_4,R_6,G$ inside the six-$X$ subalgebra.  The calculation
+above puts all of $R_8$ there as well.  The
+Milas--Penn--Sadowski generation theorem supplies generators of $R$
+in weights $2,4,6,8$, so all of $R$ lies in that subalgebra.
+The previously proved quantum-Galois decomposition makes
+$(J\otimes J)^+$ an irreducible $R$-module with nonzero top $G$.
+Therefore the full residual algebra
+$Y_{00}=R\oplus(J\otimes J)^+$ is contained in the six-$X$ subalgebra.
+
+The two pair algebras $D_0\cong V_{\sqrt{12}\mathbb Z}^{+}$ are
+generated in weights at most six, so they too are already contained.
+Finally, each of the nine irreducible modules in
+\[
+ \mathcal C_2=
+ \bigoplus_{d,e\in\{0,2,4\}}D_d\otimes D_e\otimes Y_{d,e;0}
+\]
+has a nonzero top of weight at most four.  All those tops belong to
+the six-$X$ subalgebra, and the nested conformal algebra acts
+irreducibly on each summand.  Hence
+\[
+ \boxed{\mathcal C_2=\langle X_{ij}:1\leq i<j\leq4\rangle}
+\]
+holds at all weights without the large weight-eight rank gate.
+Together with the independently proved Griess-algebra automorphism
+classification, this also proves
+$\operatorname{Aut}(\mathcal C_2)=S_4$.
+
+This shortcut proves ordinary vertex-algebra generation.
+The minimal strong type
+$(2^6,3^4,4^{14},5^{12})$ is proved separately by the exact Jacobi
+obstruction and strong-closure argument in
+Appendix~\ref{sec:M}; it does not require the
+large weight-eight normal-product spanning calculation.
+The executable independent audit and all matrices are supplied as
+\path{y_ordinary_generation_audit.py} and its JSON output.

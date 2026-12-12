@@ -11,16 +11,19 @@
 \setlength{\emergencystretch}{2em}
 \setlist{topsep=4pt,itemsep=3pt}
 \allowdisplaybreaks[2]
-\makeatletter\gdef\@fpheader{}\makeatother
+
 \abstract{We compute a sourced three-current amplitude directly from the rank-one cubic Chern--Simons action on an interval with opposite Nahm poles. For the ordered circle modes $(1,2,-3)$ the successive holomorphic residues at tree level are $54\alpha^2$, where $\alpha$ is fixed independently by the two-point response. A calculation with six assignments at the bulk vertex agrees with a calculation from flatness in the source-deformed boundary polarization. The latter identifies all connected, separated tree amplitudes of the marked linear oper currents on a normalized complex saddle. In an exactly quantized finite-mode orbit comparison the same iterated residue survives, while a one-loop triangle changes the double pole left by the first fusion. On the spatially matched two-end phase space the difference of the two mean currents yields a separate stationary one-loop test in which the contributions of the poles add. We also compute the local proper-ghost cohomology of the regular boundary jets and exhibit a square-zero Ward operator on source functionals. These results constrain a source-preserving quantum pushforward. The renormalized BV--BFV master equation of the singular four-dimensional theory remains open.}
 \keywords{Chern-Simons Theories, Gauge Symmetry, Integrable Field Theories}
-\hypersetup{pdfauthor={Wentao Zeng}}
-\hypersetup{pdftitle={Three currents at a Nahm boundary of four-dimensional Chern–Simons theory}}
 \title{Three currents at a Nahm boundary of four-dimensional Chern--Simons theory}
 \author{Wentao Zeng}
-\makeatletter\gdef\@fpheader{}\makeatother
 \preprint{26 November 2026}
-\hypersetup{pdftitle={Three currents at a Nahm boundary of four-dimensional Chern–Simons theory},pdfauthor={Wentao Zeng}}
+\makeatletter
+\renewcommand{\@fpheader}{}
+\makeatother
+\renewcommand{\afterLogoSpace}{}
+\hypersetup{colorlinks=true, linkcolor=blue, citecolor=blue, urlcolor=blue,
+  pdfborder={0 0 0}, pdfauthor={Wentao Zeng},
+  pdftitle={Three currents at a Nahm boundary of four-dimensional Chern–Simons theory}}
 \begin{document}\maketitle\raggedbottom
 \section{Introduction}
 A quantum boundary algebra has to reproduce the singular products of specified gauge-theory observables. A two-point response fixes their scalar pairing but cannot distinguish a Gaussian current algebra from a current algebra with a field-dependent bracket. The two-ended Nahm construction of Ashwinkumar, Png and Tan (APT) provides a test case. Their classical brackets precede a proposed quantum equal-time extension in eq.~(3.55) of \cite{APT}. We study a holomorphic response of the rank-one oper coefficient on the same opposite-pole geometry. It has a physically specified source, a second circle label, and an order-sensitive diagnostic: the order of the two holomorphic residues.
@@ -30,29 +33,29 @@ Write \(Q_f(z)=\ell^{-1}\int f(r)q(r,z)\,dr\), \(r\sim r+\ell\), \(\ell=2\pi\). 
  Q_f(z)Q_g(w)\ \sim\ \frac{\alpha}{z-w}
  \left(\langle fR^3g\rangle\,{\bf1}+Q_{b(f,g)}(w)\right),\qquad
  b(f,g)=2((Rf)g-fRg).
- \label{eq:target}
+ \label{1.1}
 \end{equation}
-The finite Frobenius DS reductions in \cite{inputD} provide other quantum comparisons with a different circle algebra. Here we use \eqref{eq:target} with the original smooth circle labels. With \(e_m(r)=e^{imr}\), its first fusion of \(e_1,e_2\) produces \(-2iQ_{e_3}\) after stripping the common factor \(\alpha\). For the second fusion, \(\langle e_3R^3e_{-3}\rangle=27i\). Their product is \(54\). The issue is whether the source in the four-dimensional action gives this field-dependent first fusion at separated points.
+The finite Frobenius DS reductions in \cite{inputD} provide other quantum comparisons with a different circle algebra. Here we use \eqref{1.1} with the original smooth circle labels. With \(e_m(r)=e^{imr}\), its first fusion of \(e_1,e_2\) produces \(-2iQ_{e_3}\) after stripping the common factor \(\alpha\). For the second fusion, \(\langle e_3R^3e_{-3}\rangle=27i\). Their product is \(54\). The issue is whether the source in the four-dimensional action gives this field-dependent first fusion at separated points.
 
-\begin{theorem}[Bulk tree residue]\label{thm:main}
-In the smooth regular-frame source problem of section~\ref{sec:four-dimensional-source}, with the complex unipotent vacuum at spectral infinity, the connected three-point function at tree level is
+\begin{theorem}\label{thm:1.1}
+In the smooth regular-frame source problem of section~\ref{sec:2}, with the complex unipotent vacuum at spectral infinity, the connected three-point function at tree level is
 \begin{equation}
  G_3(e_1,z_1;e_2,z_2;e_{-3},z_3)=
  \alpha^2\left(\frac{54}{z_{12}z_{23}}-\frac{64}{z_{13}z_{23}}\right),
  \qquad z_{ij}=z_i-z_j .
- \label{eq:result}
+ \label{1.2}
 \end{equation}
 Consequently \(\Res_{z_2=z_3}\Res_{z_1=z_2}G_3=54\alpha^2\). With bulk weight \(\exp(iS_4/\hbar)\), invariant form \((e,f)=\kappa\), and action coefficient \(b_{\rm CS}\), one has \(\alpha=-\hbar/(8\pi b_{\rm CS}\kappa\ell)\). In the previous normalization \(Q=tX,\ t^2=\alpha\), the connected residue for three \(X\)'s is \(54t\).
 \end{theorem}
 
-Section~\ref{sec:four-dimensional-source} derives the nonlinear source polarization and constructs a solution on the full interval. Section~\ref{sec:amplitude} evaluates the cubic bulk vertex and proves the tree comparison on marked currents. Sections~\ref{sec:orbit} and \ref{sec:contrast} distinguish one-loop information that is invisible to this iterated residue. Section~\ref{sec:master} identifies which local Ward and master-equation tests can already be decided.
+Section~\ref{sec:2} derives the nonlinear source polarization and constructs a solution on the full interval. Section~\ref{sec:3} evaluates the cubic bulk vertex and proves the tree comparison on marked currents. Sections~\ref{sec:4} and \ref{sec:5} distinguish one-loop information that is invisible to this iterated residue. Section~\ref{sec:6} identifies which local Ward and master-equation tests can already be decided.
 
 The result is perturbative about a chosen complex saddle. Sources are smooth in the real circle variable, compactly supported on the spectral plane, and are localized in disjoint disks before residues are taken. The homogeneous boundary conditions hold at zero source. A source turns on the nonnormalizable branch conjugate to \(q\); differentiating at zero defines insertions in that boundary problem. We work with the background-relative action at spectral infinity. No five-dimensional integration cycle or real moment-map condition is assumed. In particular the calculation does not determine the coefficient \(k\) in the different equal-time product of \cite{APT}.
 
 
 
 \section{The classical source at a Nahm end}
-\label{sec:four-dimensional-source}
+\label{sec:2}
 
 Take $r\in\mathbb R/\ell\mathbb Z$, $\ell=2\pi$, $R=\partial_r$ and $D=\partial_{\bar z}|_r$. At the right end the adapted variable is $r_R=r-2\operatorname{Im}z$, so $d'r_R=dr-i\,d\bar z$. We use $\langle f\rangle=\ell^{-1}\int_0^\ell f\,dr$. Our calculation is a formal expansion in smooth compactly supported sources on the spectral plane. Responses approach the chosen vacuum at spectral infinity. Both ends are retained in the bulk solution.
 
@@ -93,7 +96,7 @@ The last primitive therefore leaves, on a classical solution,
 \begin{equation}
  \delta S_{\mathrm{cl}}=\int q\,\delta J,\qquad
  s=-2\mu,\qquad J=-2\lambda_0\kappa s=4\lambda_0\kappa\mu .
- \label{eq:nonlinear-density-source}
+ \label{2.4}
 \end{equation}
 $J$ is a density source for the unaveraged pairing $\int dr\,qJ$. Linearization gives the previously established relative Gaussian normalization $J=-2\lambda_0 G\mu$, since $G=(f,[e,[e,f]])=-2\kappa$. The calculation specifies its nonlinear extension to the gauge-invariant oper potential.
 
@@ -109,7 +112,7 @@ Free variation of \(u,v\) gives exactly \(s=-J/(2\lambda_0\kappa)\) and \(d=us+R
 The source can also be isolated before imposing any equation of motion. Integration by parts in $r,\sigma$ gives the bulk kinetic density $(B,Da)-(a,DB)$ and the multiplier term $2(c,F_{\sigma r})$, both with coefficient $-\lambda_0$. The remaining boundary term is $\lambda_0[\int(B,c)]_0^L$. Including the above primitives, the complete explicit left boundary term is
 \begin{equation}
  -2\lambda_0\kappa\int(su^2+uRs+sv)=\int Jq .
- \label{eq:off-shell-source-factorization}
+ \label{2.5}
 \end{equation}
 At the right end the orientation reverses. The integrated bulk action contributes $+\lambda_0\int(B,c)$ there. The configuration primitive contributes $-\lambda_0\int(B,c_R)$ with $c_R=c+iB$, leaving $-i\lambda_0\int(B,B)$ with no explicit external source. The right character and polarization use $-\lambda_0$ in their own frame. Thus prescribed endpoint sources can be separated from the interior multiplier. A chosen extension of its boundary trace adds a term proportional to $F_{\sigma r}$. This is an identity for the classical integrand. Turning the multiplier integral into a delta functional on a quantum integration cycle requires further measure and gauge-fixing data.
 
@@ -120,14 +123,14 @@ Set $u=0$ by the allowed lower unipotent transformation. The remaining component
  B=e+qf,\qquad
  c=\begin{pmatrix}Rs/2&s\\qs-R^2s/2&-Rs/2\end{pmatrix},\qquad
  Dq=(R^3-4qR-2Rq)\mu .
- \label{eq:sourced-tangential-ds}
+ \label{2.6}
 \end{equation}
 Here $Rq$ in the last term denotes multiplication by the derivative of $q$. In particular the $qs$ term in $c$ is fixed by nonabelian flatness. With the Cauchy inverse of kernel $1/(\pi(z-w))$, set
 \[
  q^{(1)}=D^{-1}R^3\mu,\qquad
  q^{(j+1)}=-D^{-1}\big(4q^{(j)}R\mu+2(Rq^{(j)})\mu\big).
 \]
-The integrands at every order are smooth and compactly supported, and the decaying inverse fixes all holomorphic integration constants. The source action begins with $\frac12\int Jq^{(1)}+\frac13\int Jq^{(2)}$ by integrating \eqref{eq:nonlinear-density-source} along a ray. At second order, the circle average obeys $D\langle q^{(2)}\rangle=-2\langle q^{(1)}R\mu\rangle$. This equals $D\sum_{n\ne0} q_n^{(1)}q_{-n}^{(1)}/n^2$, as required by monodromy matching with the right vacuum.
+The integrands at every order are smooth and compactly supported, and the decaying inverse fixes all holomorphic integration constants. The source action begins with $\frac12\int Jq^{(1)}+\frac13\int Jq^{(2)}$ by integrating \eqref{2.4} along a ray. At second order, the circle average obeys $D\langle q^{(2)}\rangle=-2\langle q^{(1)}R\mu\rangle$. This equals $D\sum_{n\ne0} q_n^{(1)}q_{-n}^{(1)}/n^2$, as required by monodromy matching with the right vacuum.
 
 To lift the left response, solve $Dg=-cg$ recursively with $g\to1$ at infinity. The inhomogeneities are compactly supported, $g$ is periodic in $r$, and $D\det g=0$ implies $\det g=1$. Now $c^g=0$ and flatness gives $DB^g=0$. Since $B^g\to e$, one has $B^g=e$. The desired sourced collar is therefore $(e\,dr)^{g^{-1}}$. In the exact left collar of a two-ended vacuum saddle extend the transformation radially by $\exp(\chi(\sigma)\log(g^{-1}))$, where $\chi=1$ near the left pole and vanishes before leaving the collar. Restoring the fixed singular dressing gives a flat partial connection, preserves the normal residue, and equals the unperturbed connection throughout the opposite Nahm collar. The endpoint value of this transformation constructs the sourced configuration. Any two choices of cutoff differ by a proper transformation that is the identity near both ends.
 
@@ -136,13 +139,13 @@ For $q_f=\langle f q\rangle$, an insertion varies $J$ in direction $f/\ell$ time
  \alpha=\frac{\hbar/i}{4\pi\lambda_0\kappa\ell}
        =-\frac{\hbar}{8\pi b_{\rm CS}\kappa\ell},\qquad
  G_{fg}(z,w)=\frac{\alpha\langle fR^3 g\rangle}{z-w}.
- \label{eq:averaged-source-residue}
+ \label{2.7}
 \end{equation}
 
 
-\section{The physical three-point amplitude and its ordered residues}\label{sec:amplitude}
+\section{The physical three-point amplitude and its ordered residues}\label{sec:3}
 
-\subsection{Evaluation of the cubic bulk vertex}\label{sec:v-bulk-cubic-check}
+\subsection{Evaluation of the cubic bulk vertex}\label{sec:3.1}
 
 At the vacuum choose three distinct spectral points and $f_i=e^{im_i r}$,
 with $\ell=2\pi$. Remove the Fourier phase from each leg. With
@@ -177,7 +180,7 @@ $\bar z$ leg collapses the planar integral to $z_k$. Thus the direct calculation
  \frac{G_3}{\alpha^2}
  =\frac{2}{3}\sum_{(i,j,k)\in S_3}
    \frac{m_j^3(m_k-m_i)}{z_{ki}z_{kj}} .
- \label{eq:v-independent-bulk-cubic}
+ \label{3.1}
 \end{equation}
 For nonzero total momentum the angular integral is zero. The formula includes
 the factor $(\hbar/i)^2$ from converting the third on-shell action derivative
@@ -185,18 +188,18 @@ to the connected correlator. For $(m_1,m_2,m_3)=(1,2,-3)$ the three coefficients
 with the same $\bar z$ leg sum to $59,-22,-37$, prior to the common factor
 $2/3$. The identity $1/(z_{12}z_{13})=1/(z_{12}z_{23})-1/(z_{13}z_{23})$
 then gives the two numerators $54,-64$ over $z_{12}z_{23}$ and $z_{13}z_{23}$.
-The resulting ordered residue gives theorem~\ref{thm:main} without using the proposed current product.
+The resulting ordered residue gives theorem~\ref{thm:1.1} without using the proposed current product.
 
 
-\subsection{Separated tree currents and an ordered residue}\label{sec:v-separated-ward}
+\subsection{Separated tree currents and an ordered residue}\label{sec:3.2}
 
 With $R=\partial_r$, $D=\partial_{\bar z}|_r$, put
 $\langle f\rangle=\ell^{-1}\int_0^\ell f\,dr$, and $Q_f(z)=\langle f q(z)\rangle$.
-Use $\alpha$ from eq.~\eqref{eq:averaged-source-residue} and set
+Use $\alpha$ from eq.~\eqref{2.7} and set
 \begin{equation}
  \gamma=(4\lambda_0\kappa)^{-1},\qquad
  \omega_{q_0}(f,g)=\langle f P_{q_0}g\rangle .
- \label{eq:v-tree-scale}
+ \label{3.2}
 \end{equation}
 Here $P_q=R^3-4qR-2(Rq)$. Inserting $Q_f$ differentiates with respect to
 $J$ in the direction $f/\ell$. We use the fixed plane Green function
@@ -211,13 +214,13 @@ gives, for $n\ge3$,
 \begin{equation}
  G_n(1,\ldots,n)=\alpha\sum_{j=2}^n \frac{1}{z_{1j}}
  G_{n-1}\!\left((b(f_1,f_j),z_j),\{(f_k,z_k):k\ne1,j\}\right).
- \label{eq:v-separated-recursion}
+ \label{3.3}
 \end{equation}
 Indeed exactly one source derivative must hit $J$, since the value of $J$ is
 zero after differentiation. The $q$ dependence of $P_q$ is affine. Pairing its
 variation $-4pRg-2(Rp)g$ with $f$ and integrating by parts gives
 $\langle b(f,g)p\rangle$. Cauchy inversion and the source normalization then
-give Eq.~\eqref{eq:v-separated-recursion}. One can keep each insertion in a
+give Eq.~\eqref{3.3}. One can keep each insertion in a
 separate small disk throughout this computation: averaging $1/(u-v)$ against
 a radial unit-mass test function in either disk evaluates the holomorphic
 function at its center. No product of distributions at coincident spectral
@@ -226,7 +229,7 @@ points is required. In particular,
  G_3=\alpha^2\left[
  \frac{\omega_{q_0}(b(f_1,f_2),f_3)}{z_{12}z_{23}}+
  \frac{\omega_{q_0}(b(f_1,f_3),f_2)}{z_{13}z_{32}}\right].
- \label{eq:v-three-kernel}
+ \label{3.4}
 \end{equation}
 The cocycle identity for $\omega_{q_0}$ and partial fractions make the result
 symmetric under simultaneous permutation of sources and points.
@@ -246,17 +249,17 @@ Let \(\Phi\) be the formal periodic lift solving \(D\Phi=s R\Phi\), with \(\Phi-
  q[J]=(R\Phi)^2q_0(\Phi)-\tfrac12\{\Phi,r\},\qquad
  \{\Phi,r\}=\frac{R^3\Phi}{R\Phi}
  -\frac32\left(\frac{R^2\Phi}{R\Phi}\right)^2.
- \label{eq:develop}
+ \label{3.5}
 \end{equation}
-Indeed \(y(\Phi)/\sqrt{R\Phi}\) solves the transformed Hill equation if \(y''=q_0 y\), and direct differentiation gives eq.~\eqref{eq:sourced-tangential-ds}. For a complex formal perturbation of a smooth \(q_0\), composition denotes its formal Taylor coefficients. Monodromy is unchanged up to conjugacy. Finite examples are obtained with real \(\Phi=r+\varepsilon h(z,\bar z)\sin r\), \(|\varepsilon h|<1\), compact \(h\); here this is an ordinary smooth change of circle coordinate. The transformation on the left has an interior extension which is the identity on the right.
+Indeed \(y(\Phi)/\sqrt{R\Phi}\) solves the transformed Hill equation if \(y''=q_0 y\), and direct differentiation gives eq.~\eqref{2.6}. For a complex formal perturbation of a smooth \(q_0\), composition denotes its formal Taylor coefficients. Monodromy is unchanged up to conjugacy. Finite examples are obtained with real \(\Phi=r+\varepsilon h(z,\bar z)\sin r\), \(|\varepsilon h|<1\), compact \(h\); here this is an ordinary smooth change of circle coordinate. The transformation on the left has an interior extension which is the identity on the right.
 
-The marked comparison sends the generator with label \(f\) to the gauge-invariant oper source \(\ell^{-1}\int f(v+u^2-Ru)\,dr\). Equations~\eqref{eq:nonlinear-density-source} and \eqref{eq:v-separated-recursion} identify all its tree-level connected amplitudes with those of \eqref{eq:target} on distinct spectral disks: induction starts with \(G_2\), and the first fusion recursively acts by \(b\). The cumulant expansion then identifies the disconnected amplitudes at their corresponding tree orders. This comparison also intertwines spectral differentiation on separated insertions; it does not assign a product to coincident composite sources. As checks beyond the scalar vacuum, the ordered residue on \(q_0\) becomes \(\alpha^2(54+24\langle q_0\rangle)\), and the successive three residues at the vacuum for \((1,2,1,-4)\) give \(512i\alpha^3\). The four-point value follows from the sourced field equation; the independent single-vertex evaluation above is for three points.
+The marked comparison sends the generator with label \(f\) to the gauge-invariant oper source \(\ell^{-1}\int f(v+u^2-Ru)\,dr\). Equations~\eqref{2.4} and \eqref{3.3} identify all its tree-level connected amplitudes with those of \eqref{1.1} on distinct spectral disks: induction starts with \(G_2\), and the first fusion recursively acts by \(b\). The cumulant expansion then identifies the disconnected amplitudes at their corresponding tree orders. This comparison also intertwines spectral differentiation on separated insertions; it does not assign a product to coincident composite sources. As checks beyond the scalar vacuum, the ordered residue on \(q_0\) becomes \(\alpha^2(54+24\langle q_0\rangle)\), and the successive three residues at the vacuum for \((1,2,1,-4)\) give \(512i\alpha^3\). The four-point value follows from the sourced field equation; the independent single-vertex evaluation above is for three points.
 
 For a regular loop expansion \(\log Z=iW_0/\hbar+W_1+O(\hbar)\), the connected triple at order \(\hbar^2\) comes entirely from \(W_0\). A source-dependent \(W_1\) first contributes at \(\hbar^3\). This power count presupposes the same classical source and no extra order-\(1/\hbar\) term from a different integration cycle. It is why the agreement really tests the first noncentral bracket but cannot fix the full quantum product.
 
 
 
-\section{A quantized orbit comparison for the same three sources}\label{sec:orbit}
+\section{A quantized orbit comparison for the same three sources}\label{sec:4}
 There is a finite-dimensional-per-circle-mode comparison in which the marked three-point function can be computed through every Wick contraction. Its measure must be specified; fitting the two-point function at tree level does not fix it. Virasoro orbit actions and parabolic Darboux parametrizations have extensive antecedents \cite{AS,ACY}. We give the source normalization here because the comparison involves the actual oper insertions rather than a partition function with the sources switched off.
 
 \subsection{The Hamilton--Jacobi action and the marked moment map}
@@ -270,7 +273,7 @@ Put \(p=R\Phi\), \(l=\log p\), \(s_\Phi=D\Phi/p\), \(v=\delta\Phi/p\), \(q_\Phi=
 The on-shell action, up to its source-independent constant in the chosen vacuum, has the expression
 \begin{equation}
  W_0[\Phi]=-\tfrac12\lambda_0\kappa\int (Rl)(Rs_\Phi)\,dr\,d^2z .
- \label{eq:HJ}
+ \label{4.1}
 \end{equation}
 To check it, integration by parts with the stated decay gives
 \(\int q_\Phi\delta s_\Phi=\tfrac12\int vR^3s_\Phi\) by flatness, and
@@ -283,14 +286,14 @@ has variation \(2\lambda_0\kappa\int(\delta q_\Phi)(s_\Phi-s)\) at fixed \(s\). 
 \begin{equation}
  S_{\rm orb}[\phi;J]=\tfrac12\lambda_0\kappa\int (R\phi)D\phi+
  \int J\!\left(-\tfrac12 R^2\phi+\tfrac14(R\phi)^2\right).
- \label{eq:legendre}
+ \label{4.2}
 \end{equation}
-Here \(l=\phi-\log\langle e^\phi\rangle\), and its circle-constant part drops out of the kinetic term. The additive rotation of \(\Phi\) is residual. Equations~\eqref{eq:develop}--\eqref{eq:legendre} compare actions and sources at tree level. For the quantum calculation below we choose a flat centered Gaussian measure in a fixed Fourier cutoff for \(\phi\) and Wick order the square. This specifies an orbit quantization; it does not evaluate the Jacobian of the original four-dimensional path integral.
+Here \(l=\phi-\log\langle e^\phi\rangle\), and its circle-constant part drops out of the kinetic term. The additive rotation of \(\Phi\) is residual. Equations~\eqref{3.5}--\eqref{4.2} compare actions and sources at tree level. For the quantum calculation below we choose a flat centered Gaussian measure in a fixed Fourier cutoff for \(\phi\) and Wick order the square. This specifies an orbit quantization; it does not evaluate the Jacobian of the original four-dimensional path integral.
 
 
 
 \subsection{An exact three-current function with a fixed Fourier cutoff}
-Let $H_n=\langle e^{inr}R\phi\rangle$, $0<|n|\leq N$. Write $z_{ij}=z_i-z_j$ and take the covariance from the Hessian of eq.~\eqref{eq:legendre}, $H_n(z_i)H_{-n}(z_j)\sim4i\alpha n/z_{ij}$. Then
+Let $H_n=\langle e^{inr}R\phi\rangle$, $0<|n|\leq N$. Write $z_{ij}=z_i-z_j$ and take the covariance from the Hessian of eq.~\eqref{4.2}, $H_n(z_i)H_{-n}(z_j)\sim4i\alpha n/z_{ij}$. Then
 \[
  Q_n=\frac{in}{2}H_n+\frac14\sum_{a+b=n}:H_aH_b:,
 \]
@@ -333,7 +336,7 @@ For instance its kernel, with respect to $dr'\,d^2w$, has a factor
 $p(r,z)^2p(r',w)^2\delta_{2\pi}^{(3)}(F(r,z)-F(r',w))/(\pi(z-w))$.
 The equation directly concerns the tree response of the sourced saddle.
 
-The off-shell orbit functional used in eq.~\eqref{eq:legendre} is
+The off-shell orbit functional used in eq.~\eqref{4.2} is
 $S_{\rm orb}(F;s)=W_0[F]+2\lambda_0\kappa\int q_F(s_F-s)$, where $\delta W_0[F]=-2\lambda_0\kappa\int q_F\,\delta s_F$. At fixed external $s$ its first variation is $2\lambda_0\kappa\int\delta q_F(s_F-s)$. Its Hessian on $s_F=s$ is
 \[
  -\lambda_0\kappa\int dr\,d^2z\,(P_{q_F}v)L_{s_F}w
@@ -350,7 +353,7 @@ Identifying the two Gaussian integrals would require identifying their volume fo
 
 
 
-\section{A stationary test using both physical ends}\label{sec:contrast}
+\section{A stationary test using both physical ends}\label{sec:5}
 \subsection{Restrict the source before taking a Fourier cutoff}
 Let \(Q_{0,L}=\langle q_L\rangle\) and \(Q_{0,R}=\langle q_R\rangle\) with the same positive \(r\)-orientation. We couple a density to
 \begin{equation}
@@ -362,32 +365,32 @@ Indeed, at each \(z\) the equation \(F_{\sigma r}=0\) intertwines their based ho
 \begin{equation}
  \Delta(q)=2+\ell^2q_0+\frac{\ell^4}{12}q_0^2
  -\ell^2\sum_{n\ne0}\frac{q_nq_{-n}}{n^2}+O(q^3).
- \label{eq:mon-exp}
+ \label{5.2}
 \end{equation}
-Here \(q_0=\langle q\rangle\) denotes the circle mean. With \(0<u<v<\ell\) the ordered quadratic kernel is \((v-u)(\ell-v+u)\). Its symmetrization has circle Fourier multiplier \(-1/n^2\) off zero. This proves \eqref{eq:mon-exp}, independently of any quantum current bracket. Equating the traces fixes the two first-order means to be equal. Their squares then cancel in the second-order difference. Writing \(Q_{n,i}^{(1)}=\langle e^{inr_i}\delta q_i\rangle\) gives the quadratic Taylor term of the restricted source, i.e. one half of its Hessian evaluated on the diagonal,
+Here \(q_0=\langle q\rangle\) denotes the circle mean. With \(0<u<v<\ell\) the ordered quadratic kernel is \((v-u)(\ell-v+u)\). Its symmetrization has circle Fourier multiplier \(-1/n^2\) off zero. This proves \eqref{5.2}, independently of any quantum current bracket. Equating the traces fixes the two first-order means to be equal. Their squares then cancel in the second-order difference. Writing \(Q_{n,i}^{(1)}=\langle e^{inr_i}\delta q_i\rangle\) gives the quadratic Taylor term of the restricted source, i.e. one half of its Hessian evaluated on the diagonal,
 \begin{equation}
  H_2=\sum_{n\ne0}
  \frac{Q_{n,L}^{(1)}Q_{-n,L}^{(1)}-Q_{n,R}^{(1)}Q_{-n,R}^{(1)}}{n^2}.
- \label{eq:H2}
+ \label{5.3}
 \end{equation}
 The intertwining matrix and the common mean do not enter this Hessian. Exchanging the sign convention on all Fourier labels leaves it unchanged.
 
 The linear source calculation may be repeated at the right end using \(r_R\), \(D_R=\partial_{\bar z}|_{r_R}\), and \(\lambda_R=-\lambda_0\). It gives \(\alpha_R=-\alpha_L=-\alpha\). A source switched on at one end admits a full linear solution supported away from the other end. Conversely the unsourced end obeys the homogeneous Dolbeault equation in its adapted frame. On our plane branch its decaying response is identically zero. Hence the mixed Gaussian propagators vanish. The right basis wave is \(e^{inr_R}=e^{-2in\,{\rm Im}z}e^{inr}\). The aligned test label in a marked \(Q_n\) acquires the inverse phase. Opposite-mode phases cancel in either convention. A different spectral state can add homogeneous kernels; the boundary conditions alone do not prescribe these globally.
 
 \subsection{The one-loop coefficient and its assumptions}
-Use the symmetric \(|n|\le N\) cutoff on \eqref{eq:H2} \emph{after} spatial restriction. In the Gaussian tangent model the first connected two-source coefficient is
+Use the symmetric \(|n|\le N\) cutoff on \eqref{5.3} \emph{after} spatial restriction. In the Gaussian tangent model the first connected two-source coefficient is
 \begin{equation}
  \left.\langle H(z)H(w)\rangle_c\right|_{\hbar^2,N}
  =\frac{4\alpha^2}{(z-w)^2}
      \sum_{0<|n|\le N} n^2
  =\frac{4\alpha^2}{3(z-w)^2}N(N+1)(2N+1).
- \label{eq:contrast-answer}
+ \label{5.4}
 \end{equation}
 There are two Wick pairings at a given signed \(n\) per end. The product of the third-derivative coefficients for opposite modes is \(n^6\), and the two insertions supply \(n^{-4}\). Reversing the end reverses the sign of \(H_2\) and of the affine normalization, each twice. At \(N=8\) the coefficient in units of \(\alpha^2\) is \(816+816=1632\). The two-source graph has a single closed cycle. Equivalently at quadratic order each positive Fourier pair realizes an abelian current: its self-product contributes a double pole, and its single contractions implement circle translation of the corresponding nonzero mode.
 
-Here is the precise implication for a quantum comparison. Suppose that in a regulated reduction (i) integrating the spatial curvature multiplier enforces the matched constraint with the same physical source, (ii) the remaining measure and radiative corrections are regular in \(\hbar\), with the stated tree Hessian, and (iii) there is no additional fast sector with a source-dependent effective insertion at this order. Then at the constrained saddle \(dH=0\). On writing residual coordinates as \(x=\sqrt{\hbar}\xi\), the leading connected covariance of \(H\) is the Wick covariance of its two Hessians. Centering removes a constant insertion. Extra cubic vertices, a regular residual density and regular quantum changes to the individual observable cannot change this \(\hbar^2\) coefficient with these hypotheses. Thus \eqref{eq:contrast-answer} is both an exact Gaussian result and a necessary one-loop test of such a source-preserving pushforward. The off-shell multiplier identity \eqref{eq:off-shell-source-factorization} supplies the classical prerequisite. A choice of integration contour, an admissible nonabelian gauge fixing and a renormalized measure respecting it have not been constructed here. A cutoff on the restricted source is not a regulator for the full BV complex.
+Here is the precise implication for a quantum comparison. Suppose that in a regulated reduction (i) integrating the spatial curvature multiplier enforces the matched constraint with the same physical source, (ii) the remaining measure and radiative corrections are regular in \(\hbar\), with the stated tree Hessian, and (iii) there is no additional fast sector with a source-dependent effective insertion at this order. Then at the constrained saddle \(dH=0\). On writing residual coordinates as \(x=\sqrt{\hbar}\xi\), the leading connected covariance of \(H\) is the Wick covariance of its two Hessians. Centering removes a constant insertion. Extra cubic vertices, a regular residual density and regular quantum changes to the individual observable cannot change this \(\hbar^2\) coefficient with these hypotheses. Thus \eqref{5.4} is both an exact Gaussian result and a necessary one-loop test of such a source-preserving pushforward. The off-shell multiplier identity \eqref{2.5} supplies the classical prerequisite. A choice of integration contour, an admissible nonabelian gauge fixing and a renormalized measure respecting it have not been constructed here. A cutoff on the restricted source is not a regulator for the full BV complex.
 
-In two independent copies of \eqref{eq:target}, \(H\) has no singular self-product. A counterterm depending locally on two prescribed sources on the full boundary has vanishing mixed derivative at separated spectral points, whereas \eqref{eq:contrast-answer} can be tested on disjoint disks. Even the simple repair that adds scalar affine double poles while preserving the Witt single pole and strictly commuting ends faces an algebraic constraint. Such a bilinear form must be invariant. Invariance under \(L_0\) makes it supported on \(m+n=0\); invariance on \((L_2,L_{-1},L_{-1})\) then sets \(B_{1,-1}=0\), and \((L_1,L_{-1},L_0)\) sets \(B_{0,0}=0\). A mixed invariant form vanishes because each Witt algebra is perfect. This excludes the scalar repair within that ansatz. It places no such restriction on an enlarged algebra, more general operator-valued corrections, or a source-dependent quantum measure outside assumptions (i)--(iii).
+In two independent copies of \eqref{1.1}, \(H\) has no singular self-product. A counterterm depending locally on two prescribed sources on the full boundary has vanishing mixed derivative at separated spectral points, whereas \eqref{5.4} can be tested on disjoint disks. Even the simple repair that adds scalar affine double poles while preserving the Witt single pole and strictly commuting ends faces an algebraic constraint. Such a bilinear form must be invariant. Invariance under \(L_0\) makes it supported on \(m+n=0\); invariance on \((L_2,L_{-1},L_{-1})\) then sets \(B_{1,-1}=0\), and \((L_1,L_{-1},L_0)\) sets \(B_{0,0}=0\). A mixed invariant form vanishes because each Witt algebra is perfect. This excludes the scalar repair within that ansatz. It places no such restriction on an enlarged algebra, more general operator-valued corrections, or a source-dependent quantum measure outside assumptions (i)--(iii).
 
 
 
@@ -406,7 +409,7 @@ This is an exact finite comparison for the spatial constraint entering the CS ac
 
 
 
-\section{Ward consistency and the boundary quantum master equation}\label{sec:master}
+\section{Ward consistency and the boundary quantum master equation}\label{sec:6}
 \subsection{A square-zero operator on the physical source}
 The physical Ward equation and the proper-gauge master equation involve different transformations. Both can be tested here. Take a compactly supported parameter \(\epsilon(r,z)\), and vary the developing coordinate by \(\delta_\epsilon\Phi=\epsilon R\Phi\). On the source this induces the vector field
 \[
@@ -416,7 +419,7 @@ Using the on-shell variational identity and integrating by parts on the circle a
 \begin{equation}
  {\cal V}_\epsilon W_0={\cal A}_\epsilon(s),\qquad
  {\cal A}_\epsilon(s)=-\lambda_0\kappa\int \epsilon R^3s\,dr\,d^2z .
- \label{eq:cocycle}
+ \label{6.1}
 \end{equation}
 For example, \(\int q{\cal V}_\epsilon s=\int\epsilon[-Dq+2qRs+sRq]=\tfrac12\int\epsilon R^3s\). This establishes the coefficient using the physical source graph. Taking a second source variation gives a local Wess--Zumino consistency test. With \(\epsilon*\eta=\eta R\epsilon-\epsilon R\eta\) the vector fields and the multiplication terms obey
 \[
@@ -424,7 +427,7 @@ For example, \(\int q{\cal V}_\epsilon s=\int\epsilon[-Dq+2qRs+sRq]=\tfrac12\int
  {\cal V}_\epsilon{\cal A}_\eta-{\cal V}_\eta{\cal A}_\epsilon
  ={\cal A}_{\epsilon*\eta}.
 \]
-The second identity follows from \eqref{eq:cocycle} or directly from the cyclic identity of \(\int fR^3g\) and Stokes' theorem. It follows that
+The second identity follows from \eqref{6.1} or directly from the cyclic identity of \(\int fR^3g\) and Stokes' theorem. It follows that
 \begin{equation}
  \nabla_\epsilon={\cal V}_\epsilon-(i/\hbar){\cal A}_\epsilon,\qquad
  [\nabla_\epsilon,\nabla_\eta]=\nabla_{\epsilon*\eta},\qquad
@@ -472,11 +475,11 @@ in this antifield-free local collar jet complex. The homotopy applies to the spe
 \subsection{What remains of the parent master equation}
 Let \(S_0\) denote the bulk and boundary classical BV action in a polarization, and let \({\sf s}\) denote its master differential with the classical boundary contribution included. At order \(\hbar\) a renormalized construction has to cancel the sum of \(i\Delta_{\rm ren}S_0\) and the boundary measure or BFV contribution by \({\sf s}S_1\), with the signs tied to the convention \(e^{iS/\hbar}\). Equivalently one must construct the polarized state and the renormalized boundary operator in a modified QME. BV--BFV constructions and cylinder examples give the precise framework \cite{CMR,CMW}; their residual complexes and boundary domains differ from the present singular ones.
 
-For an antifield-free local proper-ghost anomaly supported at one of these smooth regular-frame boundaries, the preceding doublet calculation constructs a counterterm explicitly in principle: on each positive-count component apply \(H\) and divide by its doublet count, with the sign chosen to cancel the variation. The same argument in the opposite principal grading holds at the right end. The theorem concerns normal Taylor jets at the boundary modulo \emph{tangential} total derivatives. It does not cover an inflowing bulk anomaly, an antifield-dependent obstruction, a change of residual measure, or a propagator with non-Taylor boundary asymptotics. The projective cocycle in \eqref{eq:cocycle} acts on improper physical sources. Its appearance, and the separated double pole in \eqref{eq:contrast-answer}, do not themselves violate the proper-gauge QME.
+For an antifield-free local proper-ghost anomaly supported at one of these smooth regular-frame boundaries, the preceding doublet calculation constructs a counterterm explicitly in principle: on each positive-count component apply \(H\) and divide by its doublet count, with the sign chosen to cancel the variation. The same argument in the opposite principal grading holds at the right end. The theorem concerns normal Taylor jets at the boundary modulo \emph{tangential} total derivatives. It does not cover an inflowing bulk anomaly, an antifield-dependent obstruction, a change of residual measure, or a propagator with non-Taylor boundary asymptotics. The projective cocycle in \eqref{6.1} acts on improper physical sources. Its appearance, and the separated double pole in \eqref{5.4}, do not themselves violate the proper-gauge QME.
 
 The outstanding quantum comparison is now specific. A parent construction must supply a gauge-fixed singular two-ended propagator and a measure that implements the multiplier pushforward in the presence of these marked sources. It must determine the mixed-order singularities of the three-point function and the stationary two-source coefficient at physical cutoff, or identify the additional contribution that changes them. Tree data fix \(54\) but do not fix a determinant. A choice of a co-moving finite cutoff does not compute the determinant relative to the original physical-volume convention.
 
-\section{Conclusions}
+\section{Conclusion}
 The noncentral part of the rank-one marked-current comparison passes a direct four-dimensional test. Its ordered three-current coefficient is fixed by the actual bulk vertex, the opposite-pole saddle and the off-shell definition of the oper source. The stronger tree statement identifies all connected separated amplitudes of these elementary currents. A flat finite-mode orbit quantization illustrates why the number \(54\) alone cannot establish quantum equivalence: this residue survives even in a three-point function whose other singular coefficients detect a loop and a cutoff. A stationary difference of the endpoint means makes a two-ended, residual-monodromy-independent one-loop test available under explicit pushforward assumptions. The contractibility result for the proper boundary ghost jets removes a local sector of the master-equation obstruction. A full nonabelian boundary quantum algebra and the renormalized two-ended master equation have yet to be established.
 
 \paragraph{Computational verification.}
@@ -495,4 +498,3 @@ The accompanying scripts use exact symbolic or rational arithmetic for the curva
 \bibitem{CMW} A. S. Cattaneo, P. Mnev and K. Wernli, \emph{Quantum Chern--Simons theories on cylinders: BV-BFV partition functions}, Commun.\ Math.\ Phys.\ 398 (2023) 133--218, \href{https://arxiv.org/abs/2012.13983}{arXiv:2012.13983}.
 \end{thebibliography}
 \end{document}
-

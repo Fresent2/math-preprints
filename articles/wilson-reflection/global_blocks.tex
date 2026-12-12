@@ -1,0 +1,162 @@
+\section{A single transfer value classifies repeated two-site blocks}
+\label{sec:12}
+
+\paragraph{Theorem (Proved).}
+Let $N\ge3$, $h=N/2$, and let $B_L(M)=(\sum_{k,l}M^k_l\,
+e_k\otimes e^l)^{\otimes L}$ have numerical entries. Use the
+four polynomial alternating-chain $R$-matrices with crossing shift $h$.
+For \emph{each fixed} $L\ge3$ the following statements are equivalent:
+\begin{enumerate}
+ \item $\tau(0)B_L(M)=\bar\tau(-h)B_L(M)$.
+ \item $M=0$, or $\operatorname{rank}M=1$ and $M^2=0$.
+ \item The block satisfies both the chiral and the achiral transfer
+       identities at every spectral value and at every positive length.
+\end{enumerate}
+No KT relation, auxiliary intertwiner or genericity of $M$ is assumed.
+Liu, Bai, Shao and Wu (arXiv:2602.01697v3, section 5) classified
+the four-site candidates and reported the rank-one SP condition at six
+sites. Liu and Wu (arXiv:2507.03489v3) exhibited the corresponding
+basis vacua at arbitrary length. The test at one spectral value for any
+specified length $2L\ge6$ gives a direct necessity proof on the
+entire numerical ansatz.
+
+\paragraph{Contraction with an output pair.}
+Let $E_{lk}$ denote a matrix unit, and set $w=-z-h$. Project the
+physical outputs of a single two-site block onto $(k,l)$, keeping
+the ordered auxiliary indices. For $\tau(z)$ and $\bar\tau(w)$
+respectively the remaining $N\times N$ matrices are
+\begin{align}
+ F_{kl}&=zw M^k_l\,1+wME_{lk}+zE_{lk}M+\delta_{kl}M,\nonumber\\
+ G_{kl}^{t}&=zw M^k_l\,1+wME_{lk}+zE_{lk}M+
+                  (\operatorname{tr}M)E_{lk}.
+ \label{12.1}
+\end{align}
+For example, the double interaction $P_{01}C_{02}$ in the first
+monodromy leaves $\delta_{kl}M$, and $C_{01}P_{02}$ in the second
+leaves $(\operatorname{tr}M)E_{kl}$. The order of factors in each
+physical coefficient is the order of the blocks in the monodromy.
+For $z=0$, extend the test $E_{lk}\mapsto X$ linearly and define
+$m=\operatorname{tr}M$. The two local maps reduce to
+\begin{equation}
+ F(X)=M[(\operatorname{tr}X)1-hX],\qquad
+ G(X)^t=(m1-hM)X .                                           \label{12.2}
+\end{equation}
+Thus the global condition at zero is precisely
+\begin{equation}
+ \operatorname{tr}\big[F(X_1)\cdots F(X_L)\big]=
+ \operatorname{tr}\big[G(X_L)^t\cdots G(X_1)^t\big]
+ \quad\text{for arbitrary }X_j\in\operatorname{End}V .
+                                                               \label{12.3}
+\end{equation}
+
+\paragraph{Step 1. The zero-spectrum condition.}
+Use simultaneous $GL(V)$ covariance to put $M$ in upper triangular
+form with diagonal $\lambda_j$. Set $p_L=\sum_j\lambda_j^L$.
+Test \eqref{12.3} on $L-1$ copies of $E_{ii}$ and one
+$E_{jj}$ for $i\ne j$. Every factor on either side is triangular.
+The right trace vanishes since its diagonal has disjoint supports.
+The left trace gives
+\begin{equation}
+ p_L+\big[(1-h)^{L-1}-1\big]\lambda_i^L-h\lambda_j^L=0
+ \qquad(i\ne j).                                              \label{12.4}
+\end{equation}
+Fixing $i$ shows that all $\lambda_j^L$ for $j\ne i$ agree.
+Since $N\ge3$, every pair can be compared this way. Calling the
+common number $c$ and inserting $p_L=Nc$ gives
+$[h-1+(1-h)^{L-1}]c=0$. For $h=N/2>1$ and $L\ge3$ its coefficient
+can vanish only at $N=4$ and even $L\ge4$. In that case choose
+$L-2$ copies of $E_{ii}$ and two of $E_{jj}$. The right trace is
+still zero, while both sign multiplicities on the left are even
+and its trace is $p_L=Nc$. In all cases $c=0$. Thus $M$ is nilpotent.
+
+\paragraph{Step 2. Reversal on the image.}
+If $M\ne0$, its image $U$ is now a nonzero proper subspace. Set all
+$\operatorname{tr}X_j=0$. By \eqref{12.2} both local matrices
+$F(X_j)$ and $G(X_j)^t$ equal $-hMX_j$. The maps $MX_j$ have image
+in $U$, so their product trace is the trace on $U$. Furthermore
+$(MX)|_U$ can be \emph{any} endomorphism of $U$ even with $X$ traceless.
+Indeed, lift a prescribed endomorphism through the surjection $M:V\to U$,
+extend the resulting $U\to V$ to all of $V$, then adjust its trace
+by a map vanishing on $U$ and acting on a complementary summand.
+Equation \eqref{12.3} now requires
+$\operatorname{tr}(A_1\cdots A_L)=\operatorname{tr}(A_L\cdots A_1)$
+for arbitrary $A_i\in\operatorname{End}U$.
+If $\dim U\ge2$, take $A_1=E_{11}, A_2=E_{12}, A_3=E_{21}$ and
+all extra factors the identity. The two traces are one and zero.
+Thus $\dim U=1$. A rank-one nilpotent obeys $M^2=0$.
+The arbitrary-length argument of section~\ref{sec:8}
+proves the converse, including the achiral assertion.
+
+\paragraph{Computed. Six-site witnesses in the ABJM normalization.}
+Each displayed coefficient is a difference of two traces of order-four
+matrices using \eqref{12.2}. A pair $kl$ denotes $e_k\otimes e^l$.
+The first three rows exclude the non-vacuum four-site candidate orbits.
+The last two show the other nonzero nilpotent Jordan types.
+\begin{center}
+\begin{tabular}{lccc}
+$M$ & three outputs & $\tau(0)$ & $\bar\tau(-2)$\\ \hline
+$1$ & $11,11,11$ & $2$ & $8$\\
+$\operatorname{diag}(1,1,-1,-1)$ & $11,11,11$ & $-2$ & $-8$\\
+$E_{12}+E_{34}$ & $12,14,32$ & $0$ & $-8$\\
+$E_{12}+E_{23}$ & $11,13,12$ & $4$ & $0$\\
+$E_{12}+E_{23}+E_{34}$ & $11,11,14$ & $-2$ & $0$
+\end{tabular}
+\end{center}
+
+\subsection{The corresponding achiral criterion}
+
+\paragraph{Theorem (Proved).}
+Under the same assumptions, for every fixed $L\ge3$ the equality
+$\tau(1)B_L(M)=\tau(-1-h)B_L(M)$ holds precisely when the minimal
+polynomial of $M$ has degree at most two. This is also equivalent to
+the full achiral condition for every length and every spectral value.
+Bai, Yang and Shao (arXiv:2607.04203, section 4.2) obtained the
+quadratic constraint for local numerical KT pairs. The global test
+here also covers blocks for which the local intertwiner degenerates.
+
+To see necessity, let $w=-z-h$ and extend the first row of
+\eqref{12.1} linearly:
+\begin{equation}
+ F_z(X)=zw\,\operatorname{tr}(MX)\,1+wMX+zXM+
+                         (\operatorname{tr}X)M .
+ \label{12.5}
+\end{equation}
+For the achiral partner $F_w$ one exchanges $z,w$ in this same map.
+If the minimal polynomial has degree at least three, the cyclic
+subspace decomposition supplies $x$ for which $x,b=Mx,d=M^2x$ are
+independent. Choose $f_1,f_2,f_3$ dual to these three vectors on
+their span, extended arbitrarily to $V^*$. Test the output word
+$X_1,X_2,\ldots,X_2,X_3$, where $X_i=x\otimes f_i$ and there are
+$L-2$ copies of $X_2$. Write $F_i=F_z(X_i)$. Then
+\begin{align*}
+ F_1x=(1+w)b,\quad F_1 b=d,\qquad&
+ F_2x=z(1+w)x,\quad F_2 b=w(1+z)b,\\
+ F_3x=0,\quad F_3b=zx,\qquad&
+ F_3d=wb+\gamma x,\quad
+ \operatorname{im}F_3\subset\operatorname{span}\{x,b\}.
+\end{align*}
+Here $\gamma$ does not enter the trace. Only the diagonal coefficients
+on $b,d$ contribute to $\operatorname{tr}(F_1F_2^{L-2}F_3)$.
+Subtracting the trace with $z,w$ interchanged gives
+\begin{equation}
+ zw\left\{[z(1+w)]^{L-2}-[w(1+z)]^{L-2}\right\}.             \label{12.6}
+\end{equation}
+At $z=1$ the two bases are $-h$ and $-2(1+h)$, so the difference is
+nonzero at every $L\ge3$.
+
+Conversely write $M^2=tM+d_0\,1$. Direct multiplication gives
+$F_z(X)K=K F_w(X)$ with $K=zt\,1+(w-z)M$. If $M$ has two distinct
+eigenvalues $\lambda,\mu$, the two corresponding eigenvalues of $K$
+are $w\lambda+z\mu$ and $w\mu+z\lambda$, both nonzero generically.
+The finite product traces agree for all $z$ by polynomial continuation.
+A scalar $M$ has $F_z=F_w$. For a repeated-root quadratic
+$M=\lambda1+H$ with $H^2=0$, choose an involution $S$ anticommuting
+with $H$ by assigning opposite signs within each size-two Jordan block.
+Then $M_\epsilon=\lambda1+H+\epsilon S$ obeys
+$(M_\epsilon-\lambda1)^2=\epsilon^2\,1$. For nonzero $\epsilon$
+it is diagonalizable with at most two eigenvalues. Every finite
+transfer coefficient is polynomial in the entries of $M_\epsilon$,
+so equality survives at $\epsilon=0$. This supplies an all-length
+proof even when the displayed $K$ is singular identically. In
+particular, an $M$ of rank two with $M^2=0$ is achiral for all lengths
+and already fails the chiral test at six sites.

@@ -1,0 +1,450 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{jheppub}
+\usepackage{amsthm,mathtools,booktabs,tabularx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Rcheck}{\check R}
+\newcommand{\E}{\mathsf E}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+
+\abstract{We develop an elementary method for numerical singular reflection and intertwining equations, combining invariant image and kernel reduction, spectral rigidity, and finite-rank contraction estimates. The rational mixed reflection equation with fixed relative normalization serves as a benchmark: its nonzero fixed-parameter solutions occupy the minimal nilpotent orbit, and its two-parameter meromorphic solutions are trivial in dimension at least three. The same reduction gives a complete singular classification for the rational untwisted equation with two independent numerical blocks. For the type A Bazhanov--Jimbo equation we derive a classification of nonzero singular matrices over the rational function field: they are weighted partial permutation matrices with disjoint source and target sets, with explicitly constrained spectral exponents. In particular, a four-dimensional crossing-support solution is inequivalent to the degenerations described in Remark 3.11 of arXiv:1803.06491v2. This observation concerns the stated numerical completeness suggestion, not the invertible classification theorem. We compare the method with known constant reflection-equation classifications and fusion, establish a conditional finite-rank extension, and identify precise questions for orthogonal and symplectic types and higher representations. The algebraic results are accompanied by reproducible symbolic checks. No claim of literature priority or gauge-theoretic realization is made.}
+\keywords{Integrable systems, quantum groups, reflection equations, nilpotent orbits, singular intertwiners}
+\title{Singular Reflections and Nilpotent Rigidity}
+\author{Wentao Zeng}
+\preprint{6 December 2026}
+\makeatletter
+\renewcommand{\@fpheader}{}
+\makeatother
+\renewcommand{\afterLogoSpace}{}
+\hypersetup{colorlinks=true, linkcolor=blue, citecolor=blue, urlcolor=blue,
+  pdfborder={0 0 0}, pdfauthor={Wentao Zeng},
+  pdftitle={Singular Reflections and Nilpotent Rigidity}}
+\begin{document}
+\maketitle
+\flushbottom
+
+\section{Introduction and scope}
+How does the image of a singular reflection matrix constrain its nilpotent part?
+Boundary Yang--Baxter equations constrain scattering in integrable systems with reflecting boundaries \cite{Sklyanin}. Their numerical solutions are commonly studied under generic invertibility, a useful assumption for boundary unitarity and transfer matrices. It is a substantial restriction on the underlying polynomial equations, however. Singular matrices can have invariant image and kernel data invisible to an approach based on conjugation by an inverse. We ask how far these data can be used to classify singular solutions without prescribing their entries or Jordan form.
+
+In the supplied benchmark note \cite{Benchmark}, a rational mixed reflection equation is solved by precisely this mechanism. Its proof first establishes that the image of the unknown intertwiner is preserved by a tensor operator, then uses a quotient to make the first block square-zero. Finally a rank-one contraction forces the first block to belong to the minimal nonzero nilpotent orbit. Here we recover that result, isolate its hypotheses, and apply the method to two different untwisted equations.
+
+Three antecedents are important. Fusion uses the invariant image of a known, possibly singular, Yang--Baxter intertwiner to construct new representations and scattering matrices \cite{Poulain}. In contrast, the image in the present problem is unknown and is constrained by the equation. The constant reflection-equation algebra has a well-established classification of numerical characters including noninvertible matrices \cite{Mudrov}. Rank-one Temperley--Lieb structures also yield quadratic constraints on boundary matrices \cite{AvanKulishRollet}. These are precedents for the ingredients, not claims that the ingredients themselves are new. In the spectral rational problem, the invertible SP and SNP classifications in \cite{ArnaudonEtAl} provide further comparison. In the trigonometric problem, \cite{RV} classifies the invertible untwisted and twisted solutions, and its Remark 3.11 proposes a singular completeness statement on numerical evidence. We analyze the latter separately.
+
+The physical motivation is four-dimensional Chern--Simons theory \cite{CWY,BS,BSII}, where crossing and reflection are described by bulk and boundary Wilson operators. That interpretation motivates the tensor types; it does not establish that every algebraic singular solution is physically admissible. In particular, relative scalar factors of different scattering channels must be fixed in a mixed equation. Boundary unitarity, regularity, a commuting transfer matrix, and a boundary gauge-theory construction are not assumed or proved here.
+
+\paragraph{Conventions.} All entries are commuting complex scalars or functions thereof. All tensor spaces are finite-dimensional. A meromorphic matrix is \emph{nonzero} if it is not identically zero. A square meromorphic matrix is \emph{singular} if its determinant vanishes identically. Generic points avoid poles, rank drops, and any indicated exceptional algebraic loci. In the trigonometric section we work over $\C(u)$, rather than arbitrary local meromorphic functions. This distinction is essential.
+
+\section{Two general reduction principles}\label{sec:2}
+\subsection{Tensor intertwiners and subquotients}
+\begin{proposition}\label{thm:2.1}
+Let $E,V,W$ be finite-dimensional spaces. Let $A\in\End(E\otimes V)$ and $B\in\End(E\otimes W)$. For matrix units $e_{ij}$ of $\End(E)$, write
+\[A=\sum_{i,j}e_{ij}\otimes A_{ij},\qquad B=\sum_{i,j}e_{ij}\otimes B_{ij}.\]
+Then
+\begin{equation}\label{2.1}
+ A(\id_E\otimes T)=(\id_E\otimes T)B,
+ \qquad T\in\Hom(W,V),
+\end{equation}
+is equivalent to $A_{ij}T=TB_{ij}$ for all $i,j$. Its solutions of rank $r$ are in bijection with triples $(U,L,S)$ such that
+\begin{align}
+ &U\subseteq V,\quad L\subseteq W,\quad \dim U=\dim(W/L)=r,\\
+ &A_{ij}U\subseteq U,\qquad B_{ij}L\subseteq L,\\
+ &S:W/L\xrightarrow{\sim}U,\qquad (A_{ij}|_U)S=S\overline B_{ij}.
+\end{align}
+The corresponding map is $T=\iota_U S\pi_L$.
+\end{proposition}
+\begin{proof}
+The coefficient comparison follows from independence of the matrix units. For any solution, applying $A_{ij}$ to a vector $Tw$ shows invariance of $U=\im T$, and applying $T$ to $B_{ij}\ell$ for $\ell\in\ker T$ proves invariance of $L=\ker T$. The first isomorphism theorem produces $S$ and the displayed relation. Conversely, substituting $\iota_U S\pi_L$ into each coefficient relation and using the two invariances gives the equation. The constructions are inverse.
+\end{proof}
+
+Equivalently, the coefficient families define modules over the free associative algebra on symbols indexed by $(i,j)$, and the triple identifies a quotient of one module with a submodule of the other. For equal dimensions, irreducibility of either coefficient family precludes nonzero singular intertwiners. Burnside's theorem gives a concrete criterion over $\C$: a unital coefficient algebra acts irreducibly exactly when it is the full endomorphism algebra. For a nonlinear problem $A(X,z),B(X,z)$, the proposition is a reduction, not a complete classification: the invariant-subspace and quotient equations must still be solved simultaneously with $X$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth,node distance=20mm and 28mm,every node/.style={font=\small},box/.style={draw,rounded corners=2pt,minimum width=32mm,minimum height=9mm,align=center}]
+\node[box] (W) {$W$};
+\node[box,right=of W] (V) {$V$};
+\node[box,below=of W] (Q) {$W/\ker T$};
+\node[box,below=of V] (U) {$\im T$};
+\draw[->] (W)--node[above]{$T$}(V);
+\draw[->] (W)--node[left]{$\pi$}(Q);
+\draw[->] (U)--node[right]{$\iota$}(V);
+\draw[->] (Q)--node[above]{$S\simeq$}(U);
+\end{tikzpicture}
+\caption{Factorization of a singular intertwiner into a quotient, an isomorphism of subquotients and an inclusion. The actions descend or restrict by the intertwining equation.}\label{fig:1}
+\end{figure}
+
+\subsection{Finite-rank rigidity}
+\begin{proposition}\label{2.2}
+Suppose a tensor equation has been reduced to
+\begin{equation}\label{2.5}
+ D(X\otimes T)=\sum_{\ell=1}^{m}L_\ell Q_\ell M_\ell,
+\end{equation}
+where all compositions are typed, $D$ acts on the target of $X\otimes T$, and the spaces are finite-dimensional. Then
+\begin{equation}
+ \rk X\,\rk T\leq \sum_{\ell=1}^{m}\rk Q_\ell+\dim\ker D.
+\end{equation}
+If the right-hand side has image contained in a subspace of dimension $s$, the sum of ranks can be replaced by $s$.
+\end{proposition}
+\begin{proof}
+For $M=X\otimes T$, rank-nullity applied to $D|_{\im M}$ gives $\rk M=\rk(DM)+\dim(\im M\cap\ker D)$. Use $\rk M=\rk X\rk T$, subadditivity of rank, and $\rk(LQM)\leq\rk Q$. The common-image estimate follows in the same way.
+\end{proof}
+
+\begin{corollary}\label{2.3}
+If $D$ is invertible, the effective right-hand image has dimension at most $s$, and $\im X\subseteq\im T\subseteq\ker X$, then $X^2=0$ and its Jordan type is $(2^k,1^{N-2k})$ with
+\begin{equation}
+  k=\rk X\leq\min\{\lfloor N/2\rfloor,\lfloor\sqrt{s}\rfloor\}.
+\end{equation}
+For $s=1$ and both blocks nonzero, both have rank one and their images coincide.
+\end{corollary}
+The bound is a necessary condition. Neither arbitrary invariant subspaces nor all Jordan types satisfying the bound are automatically realized by solutions.
+
+\section{Rational tensor rigidity and the mixed benchmark}\label{sec:3}
+\subsection{Setup and invariant-image lemma}
+Let $V=\C^N$ with its standard basis and $V^*$ with the dual basis. Use $P(p\otimes y)=y\otimes p$ on $V\otimes V$, and $C=\Omega\epsilon$ on $V\otimes V^*$, where $\Omega=\sum_i e_i\otimes e^i$, $\epsilon(p\otimes q)=q(p)$. Thus $P^2=\id$, $C^2=NC$, $\rk C=1$. Define
+\begin{equation}
+ R(s)=s\id+P,\qquad \overline R(s)=-(s+c)\id+C,\qquad c=N/2.
+\end{equation}
+The chosen relative normalization is part of the mixed equation. Let $u$ be fixed, $X\in\End V$ independent of $v$, and $T(v):V^*\to V$ meromorphic. Set $\alpha=u-v$, $\beta=u+v$, $d=-c(2u+c)$ and
+\begin{align}
+ A&=R(\alpha)X_1R(\beta)=\alpha\beta X_1+\alpha X_1P+\beta PX_1+X_2,\label{3.2}\\
+ B&=\overline R(\beta)X_1\overline R(\alpha)\notag\\
+  &=(\alpha+c)(\beta+c)X_1-(\beta+c)X_1C-(\alpha+c)CX_1+(\tr X)C.\label{3.3}
+\end{align}
+We consider $AT_2=T_2B$, where $T_2=\id\otimes T$. Only the left tensor operator enters the following lemma, so it also applies to other right-hand channels and other domains of $T$.
+
+\begin{lemma}\label{3.1}
+Suppose $A$ is given by \eqref{3.2} and $A(V\otimes U)\subseteq V\otimes U$ for a nonzero proper subspace $U\subset V$. If $\alpha\beta(\beta+1)\ne0$, then $XU\subseteq U$, and there exist scalars $\lambda,\mu$ such that
+\begin{equation}
+ X|_U=\lambda\id_U,\qquad X_{V/U}=\mu\id_{V/U},\qquad \alpha\lambda+\beta\mu=0.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $\pi:V\to V/U$. For $p\in V$, $y\in U$, apply $\id\otimes\pi$ to $A(p\otimes y)$:
+\begin{equation}
+ 0=\alpha Xy\otimes\pi(p)+\beta y\otimes\pi(Xp)+p\otimes\pi(Xy).
+\end{equation}
+Taking $p=y$ gives $(\beta+1)y\otimes\pi(Xy)=0$, hence invariance of $U$. The remaining equation becomes
+\begin{equation}
+ \alpha X|_U\otimes\id_{V/U}+\beta\id_U\otimes X_{V/U}=0.
+\end{equation}
+Both factors are nonzero spaces. Taking either partial trace gives that the other operator is scalar; substituting proves the scalar relation.
+\end{proof}
+
+\begin{corollary}\label{thm:3.2}
+Suppose $X$ is fixed, $u\ne0$, and a meromorphic nonzero singular $T(v)$ satisfies $AT_2=T_2B(v)$ on a connected open domain for an arbitrary compatible $B(v)$. Then $X^2=0$, $XT(v)=0$, and generically
+\begin{equation}\label{3.7}
+ \im X\subseteq\im T(v)\subseteq\ker X.
+\end{equation}
+\end{corollary}
+\begin{proof}
+Apply Proposition~\ref{thm:2.1} and Lemma~\ref{3.1} with $U=\im T(v)$. Both scalars are eigenvalues of the fixed matrix $X$. The finite set of eigenvalue pairs other than $(0,0)$ can satisfy $u(\lambda+\mu)+v(\mu-\lambda)=0$ at only finitely many $v$, because $u\ne0$. Thus $\lambda=\mu=0$ generically. This gives the inclusions, and all matrix equalities extend meromorphically.
+\end{proof}
+
+\subsection{The rank-one mixed classification}
+\begin{theorem}\label{thm:3.3}
+Let $N\ge3$, with the rational normalization above. If $X\ne0$ and $T\not\equiv0$, the fixed-parameter mixed equation $AT_2=T_2B$ holds exactly for
+\begin{equation}\label{3.8}
+ u=-N/4,\qquad X=ab^t,\qquad b^ta=0,\qquad T(v)=f(v)aa^t,
+\end{equation}
+where $a,b$ are fixed nonzero columns and $f$ is a nonzero meromorphic scalar. If $X$ is replaced by $K(u)$ meromorphic in an independent parameter on a connected open domain, only $K\equiv0$ or $T\equiv0$ is possible.
+\end{theorem}
+\begin{proof}
+We recover the result of \cite{Benchmark}. The first partial trace of the equation, using \eqref{3.2}--\eqref{3.3}, gives
+\begin{equation}\label{3.9}
+ (2u+N)(XT+TX^t)=(Nu+c^2+1)(\tr X)T.
+\end{equation}
+If $T$ is generically invertible, $A=T_2BT_2^{-1}$. Taking the trace over the second factor gives
+\begin{equation}
+ 0=\tr_2(A-B)=-(N^2-4)(u+N/4)X.
+\end{equation}
+Thus $u=-N/4=-h$. At this value the common $X_1$ term cancels from the equation, leaving $LT_2=T_2M$, with
+\begin{align}
+ L&=(-h-v)X_1P+(-h+v)PX_1+X_2,\\
+ M&=(-h-v)X_1C+(-h+v)CX_1+(\tr X)C.
+\end{align}
+The image of $M$ is contained in $\operatorname{span}\{X_1\Omega,\Omega\}$, so $\rk L\le2$ generically by similarity. Since the $3\times3$ minors of $L$ are polynomials in $v$, this bound holds at $v=h$ too, irrespective of whether $T$ is defined there. Yet $L(h)P=(P-c\id)X_1$ has rank $N\rk X\ge N>2$ because $c>1$. This contradiction proves singularity of $T$.
+
+For $u\ne0$ apply Corollary~\ref{thm:3.2}. For $u=0$, Lemma~\ref{3.1} gives $\lambda=\mu$ and $X=\lambda\id+J$ with $J^2=JT=0$. Since $\tr X=N\lambda$, \eqref{3.9} becomes $TJ^t=(c^2-1)\lambda T$. Applying $J^t$ again gives $(c^2-1)^2\lambda^2T=0$, hence $\lambda=0$. In both cases \eqref{3.7}, $X^2=0$ and $XT=0$ follow.
+
+Next take $p\in\ker X$ nonzero and $q\in V^*$ with $q(p)=1$. Evaluating the equation on $p\otimes q$ yields $0=-(\beta+c)(X\otimes\id)T_2\Omega$; all other terms vanish by $Xp=0$, $XT=0$ and $\tr X=0$. The coefficient matrix of $T_2\Omega$ is $T^t$, so $XT^t=0$ meromorphically. Substituting back gives
+\begin{equation}\label{3.13}
+ (d\id+\beta P)(X\otimes T)=-(\alpha+c)T_2CX_1.
+\end{equation}
+The left factor has inverse $(d\id-\beta P)/(d^2-\beta^2)$ generically. Proposition~\ref{2.2} now gives $\rk X\rk T\le1$. The common image line gives
+\[X=ab^t,\qquad T=ar(v)^t,\qquad b^ta=0.\]
+Equation \eqref{3.13} becomes
+\begin{equation}
+ (d+\beta)ar^t+(\alpha+c)ra^t=0.
+\end{equation}
+Project the first factor to $V/\C a$ to get $r=f(v)a$. The coefficient $f$ is meromorphic, for instance by dividing a nonzero-coordinate diagonal entry of $T$ by $a_i^2$. With this ansatz the original residual is exactly
+\begin{equation}\label{3.15}
+ AT_2-T_2B=-(N-2)(u+N/4)X\otimes T.
+\end{equation}
+It vanishes exactly at $u=-N/4$, proving necessity and sufficiency. If $K(u)$ is meromorphic in an independent variable and $T$ is nonzero, the fixed-parameter result makes $K(u)=0$ at every regular $u\ne-N/4$. The identity theorem gives $K\equiv0$.
+\end{proof}
+
+The rank-one $X$ lies in the minimal nonzero nilpotent orbit of $\mathfrak{sl}_N$; $T$ is a symmetric tensor on its image line, not an ordinary endomorphism with the same change-of-basis law. Under $g\in GL(V)$, the transformations are $X\mapsto gXg^{-1}$ and $T\mapsto gTg^t$. The pair reduces to $X=E_{12}$ and $T=fE_{11}$. At $N=2$ the coefficient in \eqref{3.15} vanishes identically; this yields nontrivial two-parameter solutions. This dimensional exception is not a mere proof artifact.
+
+\subsection{A conditional extension to finite-rank channels}\label{sec:3.3}
+\begin{proposition}\label{3.4}
+Replace $C$ by an arbitrary $Q\in\End(V\otimes W)$ of rank $r$, with $\dim W=N$, in $\overline R(s)=-(s+c)\id+Q$. Use $X_1=X\otimes\id$ on each space and $T:W\to V$. Assume $u\ne0$, $X\ne0$ is fixed, and $T(v)$ is nonzero, meromorphic and singular. If the corresponding mixed equation holds, then generically
+\begin{equation}
+ \rk X\rk T\le2r,\qquad \rk X\le\lfloor\sqrt{2r}\rfloor,\qquad X^2=0.
+\end{equation}
+If $T_2X_1Q=0$ also holds, the bound $2r$ improves to $r$.
+\end{proposition}
+\begin{proof}
+Corollary~\ref{thm:3.2} uses only the unchanged left channel and gives \eqref{3.7}. After canceling all $XT$ terms the exact equation is
+\begin{align}
+ (d\id+\beta P)(X\otimes T)={}&-(\beta+c)T_2X_1Q\notag\\
+ &-(\alpha+c)T_2QX_1+T_2QX_1Q.
+\end{align}
+With $S=\im(T_2Q)$, the right image lies in $S+X_1S$ of dimension at most $2r$; in the last case it lies in $S$. The left factor is generically invertible. Apply Proposition~\ref{2.2} and Corollary~\ref{2.3}.
+\end{proof}
+No Yang--Baxter equation is asserted for arbitrary $Q$. In particular, this result does not by itself classify the orthogonal or symplectic reflection equations, where the left channel also contains a contraction.
+
+\section{Complete singular branch of the rational untwisted equation}\label{sec:4}
+We now replace the right channel by the same ordinary rational $R$, with $T(v):V\to V$ and $K(u):V\to V$. The two blocks have independent spectral dependence:
+\begin{equation}\label{4.1}
+ R(u-v)K_1(u)R(u+v)T_2(v)=T_2(v)R(u+v)K_1(u)R(u-v).
+\end{equation}
+\begin{theorem}\label{thm:4.1}
+Let $N\ge2$, and let $K,T$ be nonzero meromorphic matrices on independent connected open domains. Suppose $\det T\equiv0$. Then \eqref{4.1} holds if and only if
+\begin{equation}\label{4.2}
+ K(u)=g(u)J,\qquad T(v)=f(v)J,\qquad J\ne0,\quad J^2=0,
+\end{equation}
+for fixed $J$ and nonzero meromorphic scalars $g,f$. In particular, $1\le\rk J\le\lfloor N/2\rfloor$.
+\end{theorem}
+\begin{proof}
+Fix a generic $u\ne0$ with $X=K(u)\ne0$. The left tensor operator is unchanged, so Corollary~\ref{thm:3.2} implies $X^2=0$ and $XT=0$. The first partial trace of \eqref{4.1} now reads $(2u+N)(XT-TX)=0$. Thus $TX=0$ generically. In the expanded tensor equation all other terms cancel, leaving
+\begin{equation}
+ \beta\big(P(X\otimes T)-(X\otimes T)P\big)=0.
+\end{equation}
+For generic $v$, $\beta\ne0$, and multiplication by $P$ on the right gives $T\otimes X=X\otimes T$. Applying a linear functional nonzero on $X$ to one factor proves linear dependence. Hence for generic $(u,v)$ the two nonzero matrices are proportional. Fix a generic $v_0$ with $T(v_0)=J\ne0$ to see $K(u)=g(u)J$; then fix a generic $u_0$ to deduce $T(v)=f(v)J$. The scalar functions are meromorphic by reading a fixed nonzero matrix entry. The relations extend throughout the domains by the identity theorem. Conversely $J^2=0$ and $P(J\otimes J)=(J\otimes J)P$ make every term of the expanded residual vanish.
+\end{proof}
+Using $R(\alpha)R(-\alpha)=(1-\alpha^2)\id$, one may multiply the ordinary equation on both sides by $R(\alpha)^{-1}$ at generic parameters and then apply the flip, interchanging the roles of $K,u$ and $T,v$. Thus the same result applies if singularity is imposed on $K$. In the one-block case $T=K$, the family $K(u)=g(u)J$ gives the square-zero branch. This is consistent with the familiar rational $K$-matrix families in \cite{ArnaudonEtAl}, but the proof here makes no generic invertibility assumption and treats two independent blocks. There is no rank-one constraint: the right-hand side of the simplified equation has tensor exchange rather than rank-one contraction. For example $J=E_{13}+E_{24}$ on $\C^4$ has rank two.
+
+\section{Singular rational-function solutions in trigonometric type A}\label{sec:5}
+\subsection{Equation and classification statement}
+Let $q\in\C^\times$ be not a root of unity. To match \cite{RV} (v2, (2.7), (2.8), (3.23)), write the braided Bazhanov--Jimbo matrix as
+\begin{align}
+ \Rcheck(z)(e_i\otimes e_i)&=e_i\otimes e_i,\\
+ \Rcheck(z)(e_i\otimes e_j)&=a(z)e_j\otimes e_i+b_{ij}(z)e_i\otimes e_j\quad(i\ne j),\\
+ a(z)&=\frac{1-z}{q-q^{-1}z},\qquad b_{ij}(z)=\frac{(q-q^{-1})z^{\mathbf1_{i<j}}}{q-q^{-1}z}.
+\end{align}
+In particular $\Rcheck(1)=\id$, and $a(-q)=1$. The equation is
+\begin{equation}\label{5.4}
+ \Rcheck(u/v)K_2(u)\Rcheck(uv)K_2(v)
+ =K_2(v)\Rcheck(uv)K_2(u)\Rcheck(u/v).
+\end{equation}
+Here $K_2(u)=\id\otimes K(u)$. Common scalar factors of the same bulk matrix cancel on the two sides.
+
+\begin{theorem}\label{5.1}
+Let $N\ge3$ and $q$ be as above. A nonzero $K(u)\in\operatorname{Mat}_N(\C(u))$ with $\det K\equiv0$ satisfies \eqref{5.4} if and only if
+\begin{equation}\label{5.5}
+ K(u)=g(u)\sum_{p=1}^{r}c_p u^{m_p}E_{\phi(j_p),j_p},
+\end{equation}
+where $g\in\C(u)^\times$, $c_p\in\C^\times$, $D=\{j_1<\cdots<j_r\}\subset\{1,\ldots,N\}$, and $\phi:D\to\{1,\ldots,N\}$ is injective with $D\cap\phi(D)=\varnothing$. The exponents obey
+\begin{equation}\label{5.6}
+ m_p\in\{0,1\},\qquad m_r=0,\qquad m_p-m_s=\mathbf1_{\phi(j_p)<\phi(j_s)}\quad(p<s).
+\end{equation}
+The generic rank is $r$ ($1\le r\le\lfloor N/2\rfloor$), and $K(u)K(v)=0$ identically. This is a parametrization in fixed coordinates, before quotienting by equivalences.
+\end{theorem}
+
+\subsection{Reciprocal-parameter annihilation}
+\begin{lemma}\label{5.2}
+A singular solution satisfies $K(u)K(u^{-1})=K(u^{-1})K(u)=0$.
+\end{lemma}
+\begin{proof}
+Specialize $v=u^{-1}$ in the rational identity \eqref{5.4}; $\Rcheck(1)=\id$. With $A=K(u)K(u^{-1})$ and $B=K(u^{-1})K(u)$ it becomes $\Rcheck(u^2)(\id\otimes A)=(\id\otimes B)\Rcheck(u^2)$. Off-diagonal matrix-unit coefficients on the first factor yield $E_{ji}A=BE_{ji}$ for $i\ne j$, because $a(u^2)$ is not identically zero. These equalities imply that $A,B$ are diagonal and $A_{ii}=B_{jj}$ whenever $i\ne j$. Since $N\ge3$, all diagonal entries agree, so $A=B=\lambda(u)\id$. Singularity forces $\lambda=0$. This argument uses identities of rational functions, not evaluation at their poles.
+\end{proof}
+In particular the reciprocal image lies in the kernel, and the generic rank is at most $\lfloor N/2\rfloor$. This is the spectral analogue of the nested image condition in the rational proof.
+
+\subsection{Reduction to blocks of size at most two}
+\begin{lemma}\label{5.3}
+The off-diagonal support of any rational solution of \eqref{5.4} consists of disjoint unordered pairs, with one or both directions allowed. Within a pair with both directions nonzero, the two off-diagonal functions are proportional.
+\end{lemma}
+\begin{proof}
+We use the component argument in Step 1 of the proof of Theorem 3.6 in \cite{RV}, whose identities do not need invertibility. For clarity, let $k_{ij}(u)$ be the matrix entries. For three distinct indices $i,j,k$, the row constraint is
+\begin{equation}\label{5.7}
+ (a(u/v)-1)k_{ij}(u)k_{ik}(v)+b_{jk}(u/v)k_{ij}(v)k_{ik}(u)=0.
+\end{equation}
+It follows by taking the $(e_i\otimes e_i,e_j\otimes e_k)$ component of \eqref{5.4}. At $u=-qv$ the first coefficient vanishes and the second is nonzero. The rational function field is an integral domain and substitution $v\mapsto -qv$ is an automorphism, so at most one of the two off-diagonal entries in the row can be nonzero. The same conclusion for columns follows by transposition: $\Rcheck(z)^t=\Rcheck(z)$, hence transposing the equation interchanges its sides and gives a solution $K^t$.
+
+Suppose $k_{is}$ and $k_{sk}$ are both nonzero for distinct $i,s,k$. By the row constraint $k_{ik}=0$, and the only possible nonzero entries in row $i$ are $k_{ii},k_{is}$. The component from $e_k\otimes e_i$ to $e_i\otimes e_i$ has zero left-hand side. Its right-hand side is $a(u/v)b_{is}(uv)k_{sk}(u)k_{is}(v)$: first swap the two input indices, then send $k$ to $s$, keep the order at the middle crossing, and send $s$ to $i$. Thus this product must vanish (equivalently use the three-index specialization of (3.27) in \cite{RV}). Thus a chain with three distinct vertices is impossible. With the row and column constraints, each connected off-diagonal component has at most two vertices. A simultaneous coordinate decomposition therefore consists of one- and two-dimensional blocks. It need not be a symmetry transformation of the full $R$-matrix.
+
+Finally the $(e_i\otimes e_j,e_i\otimes e_j)$ component for a two-index block gives
+\begin{equation}
+ b_{ij}(u/v)\big(k_{ij}(u)k_{ji}(v)-k_{ij}(v)k_{ji}(u)\big)=0
+\end{equation}
+(the negative of the left-minus-right residual). When both entries are nonzero, their ratio is constant. This proves the lemma.
+\end{proof}
+
+\subsection{Excluding dense singular two-dimensional blocks}
+Every coordinate block is subject to Lemma~\ref{5.2}. Thus a one-dimensional block vanishes; a nonzero two-dimensional block is generically of rank one. Restriction of \eqref{5.4} to the tensor square of its coordinate subspace is legitimate, since both $\Rcheck$ and the block-diagonal $K$ preserve it. We keep the increasing order of the two coordinate indices.
+\begin{lemma}\label{thm:5.4}
+A nonzero rank-one rational two-dimensional block satisfying reciprocal annihilation and the restricted reflection equation has zero diagonal entries and precisely one nonzero off-diagonal entry.
+\end{lemma}
+\begin{proof}
+Write its entries as $A,B,C,D$. If exactly one diagonal entry is nonzero, then $BC=0$ by the determinant condition. At least one of $B,C$ is identically zero, and the corresponding diagonal of the reciprocal product is the product of two nonzero rational functions. This contradicts annihilation. If both diagonal entries are nonzero, so are $B,C$. By Lemma~\ref{5.3}, a constant diagonal similarity makes $B=C$ (choose a square root of their nonzero constant ratio). Division by $D$ and the rank-one equation put the block into the form
+\begin{equation}\label{5.9}
+ M(u)=\begin{pmatrix}r(u)^2&r(u)\\r(u)&1\end{pmatrix},\qquad r\in\C(u)^\times.
+\end{equation}
+These operations preserve the block equation and reciprocal annihilation. At $u=1$, $r$ can neither vanish nor have a pole. Indeed if it vanishes, $M(1)$ is a nonzero diagonal projection; if it has a pole, divide $M$ by $r^2$ before evaluation and obtain the other nonzero diagonal projection. In either case annihilation evaluated at 1 would force its square to vanish. Thus $t=r(1)$ is finite and nonzero and $M(1)^2=0$ gives $t^2=-1$.
+
+For the restricted reflection equation at $v=1$, remove the common denominator by using the following matrix on the ordered basis $(11,12,21,22)$:
+\begin{equation}\label{5.10}
+ \mathsf R(z)=\begin{pmatrix}
+ q-z/q&0&0&0\\
+ 0&(q-q^{-1})z&1-z&0\\
+ 0&1-z&q-q^{-1}&0\\
+ 0&0&0&q-z/q
+ \end{pmatrix}.
+\end{equation}
+Both arguments of $\mathsf R$ are $u$. Substitution of \eqref{5.9} into the $(12,22)$ entry of the residual gives exactly
+\begin{equation}\label{5.11}
+ -\frac{q^2-1}{q}\,t(u-1)(r(u)^2+u).
+\end{equation}
+This can be checked by ordinary multiplication of the two $4\times4$ products, and does not require $t^2=-1$ for the displayed coefficient. Hence $r(u)^2=-u$. This is impossible in $\C(u)$: the valuation at zero of a nonzero rational square is even, whereas that of $-u$ is one. This excludes the remaining case with nonzero diagonal. With both diagonals zero, the rank-one condition implies exactly one nonzero off-diagonal entry.
+\end{proof}
+\begin{remark}
+The valuation obstruction is specific to the function field. On a double cover with coordinate $w$ satisfying $w^2=u$, or on a local analytic domain admitting a square root, the obstruction does not apply. No classification of those domains is asserted.
+\end{remark}
+
+\subsection{Spectral exponents and sufficiency}
+By Lemmas~\ref{5.2}--\ref{thm:5.4}, write $K(u)=\sum_{j\in D}k_j(u)E_{\phi(j),j}$ with disjoint sources and targets. Then $K(u)K(v)=0$. It remains to solve the scalar conditions on the nonzero $k_j$.
+
+We give the full tensor check to establish sufficiency as well as necessity. If either input index $j,l$ lies outside $D$, both sides of \eqref{5.4} vanish: two applications of $K$ must act on the two original source indices, since every target lies outside $D$. If both lie in $D$ with $j\ne l$, the left-hand side on $e_j\otimes e_l$ is
+\begin{equation}
+ a(uv)k_j(u)k_l(v)\Rcheck(u/v)(e_{\phi(l)}\otimes e_{\phi(j)}).
+\end{equation}
+On the right, the swapped and unswapped terms of the first $\Rcheck(u/v)$ yield respectively
+\begin{align}
+ &a(uv)a(u/v)k_j(u)k_l(v)e_{\phi(j)}\otimes e_{\phi(l)},\\
+ &a(uv)b_{jl}(u/v)k_l(u)k_j(v)e_{\phi(l)}\otimes e_{\phi(j)}.
+\end{align}
+The first terms agree automatically. Since $a(uv)$ is not identically zero, the remaining condition is
+\begin{equation}\label{5.15}
+ b_{\phi(l),\phi(j)}(u/v)k_j(u)k_l(v)=b_{jl}(u/v)k_j(v)k_l(u).
+\end{equation}
+For $j=l$, both sides simply give $a(uv)k_j(u)k_j(v)e_{\phi(j)}\otimes e_{\phi(j)}$. Thus \eqref{5.15} is exhaustive. For $j<l$, it implies
+\begin{equation}
+ \frac{k_j(u)}{k_l(u)}=\begin{cases}
+  \gamma_{jl}u,&\phi(j)<\phi(l),\\
+  \gamma_{jl},&\phi(j)>\phi(l),
+ \end{cases}\qquad\gamma_{jl}\in\C^\times.
+\end{equation}
+Choosing $g=k_{j_r}$ and absorbing nonzero constants into $c_p$ gives the exponents relative to $j_r$. All pairwise equations are then precisely \eqref{5.6}. Conversely \eqref{5.6} implies every equation \eqref{5.15}, which has just been proved sufficient. This completes the proof of Theorem~\ref{5.1}.
+
+The combinatorics has a simple interpretation: the target list is decreasing within each exponent group; if both groups occur, all targets in the initial exponent-one group are smaller than all targets in the exponent-zero group. Not every directed matching is allowed; for example an increasing target list of length three would impose mutually inconsistent exponent differences.
+
+\section{Comparison with the literature and an explicit crossing-support solution}\label{sec:6}
+Theorem 3.6 of \cite{RV} concerns invertible matrices. Remark 3.11 of its July 2018 v2 discusses a noninvertible family obtained by a singular parameter limit of (3.10), and suggests completeness modulo Lemma 3.3 from numerical low-rank analysis. The supporting involutions $\Sigma_N^{\rm tri}$ are given in Definition 3.5 and its subsequent notation. Their nontrivial pairs join indices on opposite sides of a cut $m$, with the low partner decreasing as the high index increases. Hence, ignoring directions, their chords on the cyclic order of $\{1,\ldots,N\}$ are noncrossing.
+
+Consider on $\C^4$
+\begin{equation}\label{6.1}
+ K=E_{31}+E_{24}=\begin{pmatrix}0&0&0&0\\0&0&0&1\\1&0&0&0\\0&0&0&0\end{pmatrix}.
+\end{equation}
+Here $D=\{1,4\}$ and $(\phi(1),\phi(4))=(3,2)$; the targets are decreasing. Both coefficients can be constant by \eqref{5.15}. Theorem~\ref{5.1} proves the equation for all $q,u,v$ in its scope, and a separate symbolic computation with $16\times16$ matrices verifies the same identity. The matrix has rank two and square zero.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1,every node/.style={font=\small}]
+\foreach \s/\labeltext in {0/{Nested support},5/{Crossing support}}{
+ \begin{scope}[xshift=\s cm]
+ \draw[densely dashed,gray] (0,0) circle (1.15);
+ \foreach \i/\a in {1/90,2/0,3/270,4/180}{\node[circle,draw,fill=white,inner sep=2.5pt] (p\s\i) at (\a:1.15) {\i};}
+ \node at (0,-1.6) {\labeltext};
+ \end{scope}}
+\draw[thick,blue!65!black] (p01)--(p04) (p02)--(p03);
+\draw[thick,blue!65!black] (p51)--(p53);
+\draw[thick,orange!80!black] (p52)--(p54);
+\node at (0,-2.05) {$E_{41}+E_{32}$};
+\node at (5,-2.05) {$E_{31}+E_{24}$};
+\end{tikzpicture}
+\caption{The unoriented support matching is noncrossing on the left and crossing on the right. Arrow orientation is not needed for this invariant.}\label{fig:2}
+\end{figure}
+
+\begin{proposition}\label{thm:6.1}
+The solution \eqref{6.1} is not equivalent, under the transformations of Lemma 3.3 of arXiv:1803.06491v2, to a member of the degeneration family in its Remark 3.11.
+\end{proposition}
+\begin{proof}
+In the untwisted case the transformations are scalar multiplication by a nonzero rational function, $u\mapsto-u$, transposition, and $K(u)\mapsto Z(\eta/u)^{-1}K(u)Z(\eta u)$, with $Z$ a symmetry of $R$. Lemma 2.2 identifies all such $Z$ as products of scalars, invertible constant diagonal matrices, and the cyclic monomial matrix $Z^\rho(u)$. Thus the left and right factors of the latter transformation have inverse underlying permutation patterns; their net action on an entry support is a simultaneous cyclic relabeling of both indices, with nonzero rescalings. Transposition reverses directed edges but preserves unordered pairs. The existence of crossing chords is invariant under all the transformations. Every pair support in the stated degeneration family is noncrossing by its ordering condition, whereas $(1,3)$ and $(2,4)$ cross in \eqref{6.1}. The supports cannot be equivalent.
+\end{proof}
+
+This comparison challenges the completeness suggestion in the specified version, not its proved invertible classification. It is also not a claim that the matrix \eqref{6.1} is itself new: constant reflection-equation characters of Mudrov \cite{Mudrov} already include sparse square-zero families. Conventions for constant $R$, the reversal of indices and the particular affinization must be accounted for before identifying the spectral result with a known constant classification. The present proof and comparison concern the displayed spectral equation in fixed coordinates; an exhaustive later-literature and errata search, orbit enumeration and a general affinization correspondence are left for further review.
+
+\section{Prospects and limitations}\label{sec:7}
+\subsection{Orthogonal and symplectic types}
+In a standard RTT normalization for the vector representation of $\mathfrak{so}_N$ or $\mathfrak{sp}_N$, one encounters matrices of the form
+\begin{equation}
+ R_{BCD}(s)=\id-\frac{P}{s}+\frac{Q}{s-\kappa},\qquad
+ \kappa=N/2-\epsilon,
+\end{equation}
+where $\epsilon=1$ in the orthogonal case and $\epsilon=-1$ in the symplectic case, with the corresponding invariant form convention \cite{AMR,GuayRegelskis}. The contraction $Q$ is rank one (here $Q=P^{t_1}$ with form-adjoint transpose) and $Q^2=NQ$, $PQ=QP=\epsilon Q$. The polynomial and scalar normalizations must be chosen consistently. Since the left operator now also contains $Q$, Lemma~\ref{3.1} does not apply without correction. A concrete problem is to project $A(V\otimes U)$ to $V\otimes(V/U)$ and resolve the extra contraction contributions in terms of $U$, $U^\perp$, and $U\cap U^\perp$. If image--kernel nesting and form-adjoint constraints can be proved, orbit geometry and rank bounds follow. Orthogonal partitions require even multiplicity of even parts; symplectic partitions require even multiplicity of odd parts. These restrictions apply only after proving the relevant matrix belongs to the corresponding Lie algebra. A general boundary matrix need not do so. This is a research direction, not a result of the present article.
+
+\subsection{Higher representations and fusion}
+For a bulk operator $R$ on $V_\lambda\otimes V_\mu$, a channel decomposition $R(z)=\sum_\nu r_\nu(z)\Pi_\nu$ may be available when there are no multiplicities and the relevant symmetry acts semisimply. With multiplicity spaces the blocks need not be scalar. If a residual of the form \eqref{2.5} is supported in a small set of channels, Proposition~\ref{2.2} converts channel dimensions into rank bounds. Fusion provides the forward construction of invariant images \cite{Poulain}. The inverse problem is to determine when an unknown singular solution has an image equal to a Yangian subquotient, an image of a renormalized bulk intertwiner, or a fused boundary module. The answer does not follow from an image being invariant under a single tensor operator. One needs the full coefficient algebra and a comparison with the relevant quantum-group action. The known head and socle results for tensor products of quantum-affine modules under realness assumptions \cite{KKKO} are an important test of any proposed general theorem. No such general identification is proved here.
+
+\subsection{Operator-valued coefficients and physical realization}
+For operator-valued blocks with shared boundary space $W_b$, the image is a subspace of $V\otimes W_b$, not necessarily a tensor product of an auxiliary subspace with $W_b$. Proposition~\ref{thm:2.1} can still be applied after grouping the tensor factors appropriately, but the rank-product formula for independent numerical blocks cannot be used for two operators that share $W_b$. A replacement might require a module-theoretic filtration and explicit control of common kernels or images. This is distinct from the numerical classification proved above.
+
+The gauge-theoretic setting of \cite{CWY,BS,BSII} also fixes the representation types of boundary lines, allowed involutions and framing shifts. A singular numerical solution of a polynomial relation need not arise from a nondegenerate Wilson-line reflection, and changing relative scalar factors in the mixed equation may change its solution set. These issues must be resolved independently before deriving a physical boundary model or a commuting transfer matrix.
+
+\section{Conclusion}
+The original rank-one mixed classification illustrates a more general strategy: reduce a singular intertwining equation to submodule and quotient data, impose spectral identities, and exploit the effective rank of the remaining channels. The rational untwisted equation yields the square-zero branch with arbitrary allowable rank; the trigonometric type A equation instead imposes a coordinate support matching and precise spectral exponents. The latter proof uses both the known sparse-support argument and a reciprocal-product and rational-square obstruction that does not require invertibility. The crossing-support example provides a specific target for re-examining the singular completeness suggestion of \cite{RV}. Further investigation should concentrate on the exact literature status, BCD contractions, and the subquotient structure of fused representations, rather than assuming a universal classification follows from elementary rank inequalities alone.
+
+\appendix
+\section{Reproducible symbolic checks}\label{sec:A}
+The accompanying script \texttt{verify\_singular\_reflection\_extensions.py} uses SymPy, the polynomial matrix $\mathsf R$ obtained by removing the denominator $q-q^{-1}z$, and exact cancellation of rational functions. It checks both sides with $q,u,v$ symbolic. These checks corroborate particular identities; they are not a substitute for the general proofs. The included run log records the actual execution of the script.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}Xcc@{}}
+\toprule
+Test matrix or identity & $N$ & Residual\\
+\midrule
+$E_{31}+E_{24}$ (crossing) & 4 & zero\\
+$E_{41}+E_{32}$ (nested) & 4 & zero\\
+$uE_{31}+E_{42}$ (spectral weight) & 4 & zero\\
+$E_{31}+E_{42}$ (negative control) & 4 & nonzero\\
+$uE_{41}+E_{62}+E_{53}$ & 6 & zero\\
+Dense block coefficient \eqref{5.11} & 2 & exact identity\\
+Rational pair $(uJ,(1+v)J)$, $J=E_{13}+E_{24}$ & 4 & zero\\
+\bottomrule
+\end{tabularx}
+\caption{Exact test cases from the verification program.}\label{tab:1}
+\end{table}
+
+\begin{thebibliography}{99}
+\bibitem{Benchmark} \emph{Detailed Proofs of Theorems 2.1 and 2.2 for Numerical Mixed Reflection Matrices and Explicit $N=2$ Examples}, unpublished research note. See also W. Zeng, \emph{Classification of Numerical Mixed Reflections}, preprint (2026).
+\bibitem{Sklyanin} E.K. Sklyanin, \emph{Boundary conditions for integrable quantum systems}, J. Phys. A \textbf{21} (1988) 2375--2389.
+\bibitem{RV} V. Regelskis and B. Vlaar, \emph{Solutions of the $U_q(\widehat{\mathfrak{sl}}_N)$ reflection equations}, J. Phys. A \textbf{51} (2018) 345204, \href{https://arxiv.org/abs/1803.06491v2}{arXiv:1803.06491v2}, \href{https://doi.org/10.1088/1751-8121/aad026}{doi:10.1088/1751-8121/aad026}.
+\bibitem{Mudrov} A. Mudrov, \emph{Characters of $U_q(gl(n))$-reflection equation algebra}, Lett. Math. Phys. \textbf{60} (2002) 283--291, \href{https://arxiv.org/abs/math/0204296}{arXiv:math/0204296}.
+\bibitem{AvanKulishRollet} J. Avan, P.P. Kulish and G. Rollet, \emph{Reflection $K$-matrices related to Temperley--Lieb $R$-matrices}, \href{https://arxiv.org/abs/1012.3012}{arXiv:1012.3012}.
+\bibitem{ArnaudonEtAl} D. Arnaudon, J. Avan, N. Cramp\'e, A. Doikou, L. Frappat and E. Ragoucy, \emph{General boundary conditions for the $sl(N)$ and $sl(M|N)$ open spin chains}, J. Stat. Mech. (2004) P08005, \href{https://arxiv.org/abs/math-ph/0406021}{arXiv:math-ph/0406021}.
+\bibitem{Poulain} L. Poulain d'Andecy, \emph{Fusion Formulas and Fusion Procedure for the Yang--Baxter Equation}, Algebr. Represent. Theory \textbf{20} (2017) 1379--1414, \href{https://doi.org/10.1007/s10468-017-9692-1}{doi:10.1007/s10468-017-9692-1}; see also \href{https://arxiv.org/abs/1307.6808}{arXiv:1307.6808} (revised preprint title differs).
+\bibitem{CWY} K. Costello, E. Witten and M. Yamazaki, \emph{Gauge Theory and Integrability, I}, \href{https://arxiv.org/abs/1709.09993}{arXiv:1709.09993}.
+\bibitem{BS} R. Bittleston and D. Skinner, \emph{Gauge Theory and Boundary Integrability}, JHEP \textbf{05} (2019) 195, \href{https://arxiv.org/abs/1903.03601}{arXiv:1903.03601}.
+\bibitem{BSII} R. Bittleston and D. Skinner, \emph{Gauge theory and boundary integrability. Part II. Elliptic and trigonometric cases}, JHEP \textbf{06} (2020) 080, \href{https://arxiv.org/abs/1912.13441}{arXiv:1912.13441}.
+\bibitem{AMR} D. Arnaudon, A. Molev and E. Ragoucy, \emph{On the $R$-matrix realization of Yangians and their representations}, Ann. Henri Poincar\'e \textbf{7} (2006) 1269--1325, \href{https://arxiv.org/abs/math/0511481}{arXiv:math/0511481}.
+\bibitem{GuayRegelskis} N. Guay and V. Regelskis, \emph{Twisted Yangians for symmetric pairs of types B, C, D}, Math. Z. \textbf{284} (2016) 131--166, \href{https://arxiv.org/abs/1407.5247}{arXiv:1407.5247}.
+\bibitem{KKKO} S.-J. Kang, M. Kashiwara, M. Kim and S.-j. Oh, \emph{Simplicity of heads and socles of tensor products}, \href{https://arxiv.org/abs/1404.4125}{arXiv:1404.4125}.
+\end{thebibliography}
+\end{document}

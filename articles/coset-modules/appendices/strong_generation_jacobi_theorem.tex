@@ -1,0 +1,259 @@
+\section{Complete strong generation from a finite Jacobi obstruction}
+\label{sec:M}
+
+The large weight-eight spanning calculation is not needed for the
+following theorem.  A smaller exact calculation, entirely in weights
+four and five, eliminates every possible obstruction to strong
+closure.  All modes in this appendix use VOA indices: $a_{(0)}$
+denotes the simple-pole operation, not the physical zero mode $o(a)$.
+
+\begin{theorem}
+\label{M.1}
+In the specified simple chiral coset
+$\mathcal C_2=\operatorname{Com}(L_8(\mathfrak{sl}_2),
+L_2(\mathfrak{sl}_2)^{\otimes4})$, the six fields $X_{ij}$, four
+fields $W_{ijk}$, fourteen quartics $Q_a$ and twelve exact quintic
+lifts $K_\mu$ specified in the low-weight calculation strongly generate
+the entire vertex algebra.  Its minimal strong generating type is
+\[
+ \boxed{\mathcal W(2^6,3^4,4^{14},5^{12}).}
+\]
+Here the quartics are the six $P_{ij}$ and the eight
+$U_{ijk;ij},U_{ijk;ik}$.  Each quintic is exactly a chosen
+$X_{ij\,(0)}Q_a$, with the twelve choices listed in the
+finite-weight generation section.  No correction modulo composites
+is implicit in this definition.
+\end{theorem}
+
+\begin{proof}
+Let $\mathcal S$ be this set of thirty-six homogeneous fields, and
+let $P$ be the linear span of all derivatives and all arbitrarily
+bracketed iterated normally ordered products of elements of
+$\mathcal S$, including the vacuum.  By definition $P$ is closed
+under $D$ and under the $(-1)$ product.  The independent finite-weight
+certificates establish
+\[
+ P_n=(\mathcal C_2)_n\quad(0\leq n\leq7).
+ \tag{J1}
+\]
+We will show closure of every singular product of elements of
+$\mathcal S$ without assuming any statement about $P_8$.
+
+\paragraph{Step 1: well-defined obstruction spaces.}
+Let $E_4$ be the $31$-dimensional span of derivatives and normally
+ordered products of fields of weights two and three, in weight four.
+Let $E_5$ be the $84$-dimensional lower strong-composite span in
+weight five, with basis types
+\[
+ D^3X,\quad D^2W,\quad DQ,\quad :XDX:,\quad :XW:.
+\]
+The quotients $(\mathcal C_2)_4/E_4$ and
+$(\mathcal C_2)_5/E_5$ have the respective bases
+$[Q_a]_{a=1}^{14}$ and $[K_\mu]_{\mu=1}^{12}$.
+Write $G_8=(\mathcal C_2)_8/P_8$.
+The bilinear map
+\[
+ B([Q],[K])=[Q_{(0)}K]\in G_8
+ \tag{J2}
+\]
+is well defined.
+
+Indeed $(Da)_{(0)}=0$, so a derivative in the first argument
+contributes nothing.  The only remaining lower quartics are
+$:XX':$.  The exact normal-product mode formula is
+\[
+ (:ab:)_{(0)}v
+   =\sum_{r<0}a_{(r)}b_{(-r-1)}v
+      +\sum_{r\geq0}b_{(-r-1)}a_{(r)}v.
+ \tag{J3}
+\]
+For $a,b$ quadratic and $v$ of weight five, every inner nonnegative
+mode has output weight at most six, hence lies in $P$ by (J1);
+the outer negative mode is a derivative normal product and preserves
+$P$.  Thus $(E_4)_{(0)}(\mathcal C_2)_5\subset P_8$.
+For the second argument use that every $Q_{(0)}$ is a derivation
+of normal products and commutes with $D$.
+Its action on each lower constituent $X,W,Q'$ has weight at most
+seven and hence lies in $P$.  Applying the derivation to the
+displayed basis of $E_5$ proves
+$Q_{(0)}E_5\subset P_8$.  This argument uses no action of $Q_{(0)}$
+on the quintics.
+
+Skew symmetry gives, modulo $P_8$,
+\[
+ [K_{(0)}Q]=-[Q_{(0)}K],
+ \tag{J4}
+\]
+because all remaining terms are derivatives of products of weight
+at most seven.
+
+\paragraph{Step 2: the finite Jacobi matrix.}
+Each $X_{(0)}$ preserves $P$: it is a derivation, commutes with
+$D$, and maps every generator in $\mathcal S$ to a state of
+weight at most six.  Define the known $12\times14$ matrices
+$A_X$ by
+\[
+ X_{(0)}Q_b\equiv\sum_{\mu=1}^{12}(A_X)_{\mu b}K_\mu
+ \pmod {E_5}.
+ \tag{J5}
+\]
+For quartics $Q_a,Q_b$, their simple-pole product has weight seven,
+so $X_{(0)}(Q_{a\,(0)}Q_b)\in P_8$.  Jacobi and (J4) imply
+\[
+ \sum_\mu B(Q_a,K_\mu)(A_X)_{\mu b}
+ =
+ \sum_\mu B(Q_b,K_\mu)(A_X)_{\mu a}.
+ \tag{J6}
+\]
+In matrix notation this says that the $14\times14$ matrix
+$BA_X$ is symmetric, with $B$ of size $14\times12$.
+There are six matrices $A_X$, hence $6\binom{14}{2}=546$
+linear equations on the $168$ entries of $B$.
+
+The exact certificate
+\path{ope/strong_jacobi_gate.py} calculates these matrices
+from the already proved weight-five basis.  An independent rational
+coordinate extraction supplies a recorded $168\times168$ minor with
+the exact characteristic-zero determinant
+\[
+ \boxed{\det M_*=-3645\ne0.}
+ \tag{J7}
+\]
+The determinant is evaluated directly over $\mathbb Q$, and its
+reductions are independently reproduced by dense eliminations
+at $1000003$ and $1000033$.  A different minor from the original
+sparse calculation has determinant $485154\bmod1000003$,
+also checked by a separate reviewer.  Consequently the rational
+constraint matrix has full column rank, and (J6) forces $B=0$,
+also for the vector-valued map
+in (J2).  Therefore
+\[
+ (\mathcal C_2)_{4\,(0)}(\mathcal C_2)_5
+ \subset P_8,\qquad
+ (\mathcal C_2)_{5\,(0)}(\mathcal C_2)_4
+ \subset P_8.
+ \tag{J8}
+\]
+The second inclusion follows from skew symmetry and (J1).
+
+\paragraph{Step 3: all generator zero products preserve $P$.}
+The maps $X_{(0)}$ already preserve $P$.
+For $W_{(0)}$, its action on the generators has weight at most
+seven; hence it too preserves $P$ by the derivation property.
+For $Q_{(0)}$, the only previously missing action was on the
+quintics, now supplied by (J8); thus $Q_{(0)}P\subset P$.
+Finally every quintic is an exact lift $K=X_{(0)}Q$, so
+\[
+ K_{(0)}=[X_{(0)},Q_{(0)}],\qquad K_{(0)}P\subset P.
+ \tag{J9}
+\]
+In particular all weight-nine products $K_{(0)}K'$ are already
+controlled.  No weight-nine spanning computation is required.
+
+\paragraph{Step 4: the remaining weight-eight double poles.}
+It remains to control $K_{(1)}K'$.
+First observe that every state $b\in P_{\leq4}$ has
+$b_{(0)}P\subset P$.
+Besides the generators and derivatives, the only possibility is
+$b=:XX':$.  Formula (J3), now applied to an individual generator
+in $\mathcal S$, has inner outputs of weight at most six and
+outer negative modes, so $b_{(0)}\mathcal S\subset P$.
+Since $b_{(0)}$ is itself a derivation commuting with $D$, this
+extends to all of $P$.
+
+Fix a quartic $Q$.  We claim
+\[
+ Q_{(1)}P_6\subset P_8.
+ \tag{J10}
+\]
+For a derivative $Dv$, $v\in P_5$, use
+$Q_{(1)}Dv=D(Q_{(1)}v)+Q_{(0)}v$:
+the first term uses weight seven and the second uses Step 3.
+Every remaining weight-six normal product has the form
+$a_{(-1)}b$ with positive weights adding to six; since
+$(\mathcal C_2)_1=0$, both $a$ and $b$ have weight at most four.
+The exact mode identity gives
+\[
+ Q_{(1)}(a_{(-1)}b)
+ =a_{(-1)}Q_{(1)}b
+    +(Q_{(1)}a)_{(-1)}b
+    +(Q_{(0)}a)_{(0)}b.
+ \tag{J11}
+\]
+The first two terms lie in $P$ by (J1).
+Put $u=Q_{(0)}a\in P$.  By skew symmetry,
+$u_{(0)}b=-b_{(0)}u$ plus derivatives of
+$b_{(j)}u$, $j\geq1$.  The first term lies in $P$ by the
+preceding observation, and every latter coefficient has weight
+$8-j\leq7$.  This proves (J10), for arbitrary normal-product
+bracketing, with no circular closure assumption.
+
+Now use the exact lift once more:
+\[
+ K_{(1)}K'
+ =[X_{(0)},Q_{(1)}]K'
+ =X_{(0)}(Q_{(1)}K')-Q_{(1)}(X_{(0)}K').
+ \tag{J12}
+\]
+Here $Q_{(1)}K'$ has weight seven, while
+$X_{(0)}K'$ has weight six.  The first term is in $P$ by
+$X_{(0)}$-stability and the second by (J10).  Hence every
+$K_{(1)}K'$ belongs to $P_8$.
+
+\paragraph{Step 5: strong closure and completeness.}
+The complete list of singular products beyond the already known
+weights at most seven was
+\[
+ Q_{(0)}K,\quad K_{(0)}Q\quad(\text{weight }8),\qquad
+ K_{(1)}K'\quad(\text{weight }8),\qquad
+ K_{(0)}K'\quad(\text{weight }9).
+\]
+Steps 2--4 settle all of them.  Thus every singular coefficient of
+every pair of fields in $\mathcal S$ is a normally ordered
+polynomial in $\mathcal S$ and its derivatives.
+The usual Wick reconstruction argument now makes $P$ a vertex
+subalgebra.  One can organize this argument by assigning each
+generator its conformal weight and assigning derivatives degree
+zero: every singular coefficient has strictly smaller total
+generator degree than the two input generators, so the Wick
+reordering induction terminates.
+The independently proved all-weight ordinary-generation theorem
+$\mathcal C_2=\langle X_{ij}\rangle_{\rm VOA}$ then implies
+$P=\mathcal C_2$.
+Minimality follows from the independently computed strong
+indecomposable dimensions $6,4,14,12$ in weights two through five.
+\end{proof}
+
+\subsection{Independent certificates and consequences}
+
+The producer records the names and order of all quartic and quintic
+basis vectors, every $A_X$ matrix, the selected equations, pivot
+columns, and nonzero pivots.  The twelve exact-lift columns are checked
+to be the corresponding standard unit vectors in the quintic
+quotient.  PBW row phases are checked before modular conversion.
+The independent program
+\path{ope/strong_jacobi_gate_rational_verify.py}
+instead inverts a rational PBW minor, verifies all eighty-four
+full PBW residuals over $\mathbb Q$, and compares those coordinates
+with the producer.  It then checks full rank using a different
+dense elimination at both $1000003$ and $1000033$.
+The separate reviewer also recomputes the original sparse minor,
+without importing the producer's elimination.
+The exact rational determinant (J7) is separately reproducible by
+\texttt{ope/strong\_jacobi\_gate\_exact\_determinant.py};
+its companion JSON records all selected row indices.
+
+In particular the ordered formal strong-monomial counts and the
+known character now give
+\[
+\begin{array}{c|rrrr}
+ \text{weight}&5&6&7&8\\ \hline
+ \text{formal strong monomials}&96&291&702&1872\\
+ \dim\mathcal C_2[n]&96&272&582&1353\\
+ \text{kernel dimension}&0&19&120&519 .
+\end{array}
+\]
+These are dimensions of finite linear relation spaces, not counts
+of minimal generators of a VOA ideal.  The global strong-generation
+theorem and these conclusions do not depend on completion of the
+separate long-running weight-eight Fock spanning calculation.

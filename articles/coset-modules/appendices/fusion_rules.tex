@@ -1,0 +1,204 @@
+% Actual modular data and the complete fusion ring of the physical chiral VOA.
+\section{One-point modular data and all 184 fusion rules}
+\label{sec:W}
+
+Let $a,b,c$ denote the 182 nonfixed simple-current orbits, represented
+by parity-allowed labels $a=(m_1,m_2,m_3,m_4;d)$. Write
+$f=(1,1,1,1;4)$ for the unresolved fixed label and $F_+,F_-$ for its
+two irreducible resolutions. Define the real parent matrix
+\[
+ s_{ab}=\left(\prod_{i=1}^4S^{(2)}_{m_i n_i}\right)S^{(8)}_{de},
+ \qquad
+ S^{(k)}_{mn}=\sqrt{\frac2{k+2}}
+             \sin\frac{(m+1)(n+1)\pi}{k+2}.
+\]
+
+\begin{proposition}
+\label{thm:W.1}
+The modular matrix of the irreducible $\mathcal C_2$ one-point trace
+functionals, and hence the matrix entering the VOA Verlinde formula, is
+\begin{equation}\label{W.1}
+ S_{ab}=2s_{ab},\qquad S_{aF_\epsilon}=s_{af},\qquad
+ S_{F_\epsilon F_\eta}=\frac{\epsilon\eta}{2},
+ \quad\epsilon,\eta\in\{+1,-1\}.
+\end{equation}
+In particular this assertion does not rest on independence of the
+ordinary characters, which can coincide for distinct modules.
+\end{proposition}
+\begin{proof}
+Let $v\in\mathcal C_2$ be square-bracket homogeneous and insert its
+zero mode in the numerator trace, retaining a fugacity for the diagonal
+Cartan $H_0$:
+\[
+ F_{\boldsymbol m}(v,z,\tau)=
+ \operatorname{Tr}_{M_{\boldsymbol m}}
+ o(v)e^{2\pi izH_0}q^{L_0^V-c_V/24}.
+\]
+The exact conformal branching decomposition gives a finite sum
+\[
+ F_{\boldsymbol m}(v,z,\tau)=
+ \sum_d Z_{B_{\boldsymbol m;d}}(v,\tau)
+              \chi_{8,d}(z,\tau).
+\]
+It also proves convergence: all coset trace functions and affine
+characters converge, and there are finitely many summands.
+The general one-point Jacobi theorem
+\cite{LinTrace2021} applies with
+$U=L_8$, $W=\mathcal C_2$, and $V=L_2^{\otimes4}$, all strongly regular
+with the same summed conformal vector. Comparing denominator affine
+characters, which are independent over holomorphic functions of $\tau$
+\cite{LinTrace2021}, gives
+\begin{equation}\label{W.2}
+ Z_{B_a}(v,-1/\tau)=\tau^{\operatorname{wt}[v]}
+       \sum_{b\ {
+m allowed}}s_{ab}Z_{B_b}(v,\tau).
+\end{equation}
+This is the four-factor version of the argument in that paper's
+Theorem~5.4; the general Theorem~2.4 supplies the transformation directly,
+so no two-factor classification hypothesis is being extrapolated.
+
+The trace functionals $Z_M(v,\tau)$, with both $v$ and $\tau$ variable,
+for inequivalent irreducible modules are independent by Zhu theory.
+Combining~\eqref{W.2} with the proved branch
+classification therefore fixes every nonfixed row of the actual
+$S$ matrix as $S_{ab}=2s_{ab}$ and $S_{aF_\pm}=s_{af}$.
+Applying the same identity to $B_f=F_+\oplus F_-$ fixes the sum of
+the two remaining rows. Since $s_{ff}=0$, symmetry of the VOA $S$
+matrix leaves its fixed block in the form
+\[
+ x\begin{pmatrix}1&-1\\-1&1\end{pmatrix}.
+\]
+The difference of the two fixed trace functionals spans an invariant
+line for $S$ and $T$. On that line $S$ acts by $2x$, while $T$ acts
+by one because both fixed conformal weights equal $c/24$ modulo
+integers. The exact modular-group relation $(ST)^3=S^2$ now gives
+$(2x)^3=(2x)^2$. Invertibility excludes $x=0$, so $x=1/2$.
+This determines the fixed block without any unresolved character
+ambiguity. The resulting matrix squares to the identity, so every
+irreducible module is self-contragredient.
+\end{proof}
+
+For finite labels define the ordinary $SU(2)_k$ fusion indicator
+\[
+ n^{(k)}_{uv}{}^w=
+ \begin{cases}
+ 1,&u+v+w\in2\mathbb Z,\quad
+ |u-v|\leq w\leq\min(u+v,2k-u-v),\\
+ 0,&\text{otherwise},
+ \end{cases}
+\]
+and the five-factor product
+\[
+ A_{abc}=\left(\prod_{i=1}^4 n^{(2)}_{m_i n_i}{}^{r_i}\right)
+               n^{(8)}_{de}{}^t,
+ \quad b=(\boldsymbol n;e),\quad c=(\boldsymbol r;t).
+\]
+Let $\delta_a$ be one if all five labels of $a$ are even, and zero
+otherwise. Set
+\[
+ \varepsilon_a=
+ \begin{cases}(-1)^{(\sum_i m_i+d)/2},&\delta_a=1,\\
+ 0,&\delta_a=0.
+ \end{cases}
+\]
+These quantities are independent of the choice of representative of
+the nonfixed orbit.
+
+\begin{theorem}
+\label{thm:W.2}
+Writing the fusion coefficient with all three labels lowered, which
+is legitimate because all simple modules are self-contragredient,
+the complete fusion ring of $\mathcal C_2$ is
+\begin{align}
+ N_{abc}&=A_{abc}+A_{ab,Jc},\label{W.3}\\
+ N_{abF_\epsilon}&=A_{abf},\label{W.4}\\
+ N_{aF_\epsilon F_\eta}
+   &=\frac{\delta_a+\epsilon\eta\varepsilon_a}{2},
+    \label{W.5}\\
+ N_{F_\epsilon F_\eta F_\kappa}&=0.
+    \label{W.6}
+\end{align}
+The coefficients are totally symmetric in the three labels. These
+four formulas cover all $184^3$ entries and take values only $0,1,2$.
+\end{theorem}
+\begin{proof}
+The strongly regular VOA satisfies Huang's Verlinde theorem
+\cite{HuangVerlinde2008}, so
+$N_{ijk}=\sum_xS_{ix}S_{jx}S_{kx}/S_{0x}$.
+For three nonfixed labels, unfolding the orbit sum gives
+\[
+ N_{abc}=2\sum_{x\ {
+m allowed}}
+           \frac{s_{ax}s_{bx}s_{cx}}{s_{0x}}.
+\]
+The allowed-label projector is
+$[1+(-1)^{\sum_i x_i-x_5}]/2$; its second term is exactly the
+simple-current insertion in the parent $S$ sum. Ordinary affine
+Verlinde therefore gives~\eqref{W.3}.
+For one fixed label the two fixed-column corrections cancel, while
+the two projected parent coefficients coincide because $Jf=f$.
+This gives~\eqref{W.4}.
+
+For two fixed labels the nonfixed-column sum is
+$\tfrac12 A_{aff}$. The matrix element $s_{fx}$ vanishes unless all
+five entries of $x$ are even, so the allowed-label projector introduces
+no further restriction in this sum. Affine fusion gives
+$A_{aff}=\delta_a$. The two fixed columns contribute
+\[
+ \frac{\epsilon\eta}{2}\frac{s_{af}}{s_{0f}}
+ =\frac{\epsilon\eta}{2}\varepsilon_a,
+\]
+which proves~\eqref{W.5}. For three fixed labels the
+nonfixed sum is proportional to $A_{fff}=0$, while the fixed-column
+terms cancel between their two signs. This proves the last formula.
+\end{proof}
+
+\subsection{Simple currents and the two fixed sectors}
+
+The sixteen modules of dimension one have representatives
+\[
+ J_S=B_{\boldsymbol m;0},\qquad
+ m_i=2\,\mathbf1_{i\in S},\qquad S\subseteq\{1,2,3,4\}.
+\]
+The complete fusion formulas give
+\[
+ J_S\boxtimes J_T=J_{S\triangle T},\qquad
+ J_S\boxtimes F_\epsilon=F_{(-1)^{|S|}\epsilon}.
+\]
+Thus the simple-current group is exactly $(\mathbb Z/2\mathbb Z)^4$.
+Its conformal spins are $\theta_{J_S}=(-1)^{|S|}$, so the eight even
+subsets form its integer-spin subgroup.
+There are forty nonfixed orbits with $\delta_a=1$, split into twenty
+of each sign of $\varepsilon_a$. In particular,
+\begin{align*}
+ F_+\boxtimes F_+=F_-\boxtimes F_-
+     &=\bigoplus_{\delta_a=1,\ \varepsilon_a=+1}B_a,\\
+ F_+\boxtimes F_-
+     &=\bigoplus_{\delta_a=1,\ \varepsilon_a=-1}B_a.
+\end{align*}
+Both products have twenty multiplicity-one summands. These relations
+describe the representation theory of the established coset VOA; they
+do not introduce a new quantum group or modify the selected qKdV
+integral algebra.
+
+\subsection{Exact independent certificate}
+
+The program \path{check_fusion_rules.py} constructs the complete
+tensor of fusion coefficients and checks all quantum-dimension
+identities in the degree-four field with integral basis
+$1,\phi,q,\phi q$, where $\phi^2=\phi+1$ and $q^2=4+2\phi$.
+It also verifies eighty independently computed cyclotomic modular
+matrix-column identities, each on all 184 rows.
+
+Full associativity is checked with integer arithmetic, rather than
+only on selected triples. The program forms an explicit integral
+linear combination $g$ of basis objects, verifies
+$[L_g,L_a]=0$ for all 184 multiplication matrices, and computes the
+Krylov matrix $(\mathbf1,L_g\mathbf1,\ldots,L_g^{183}\mathbf1)$.
+Its determinant is $348942\ne0$ modulo the prime $1000003$, so
+$\mathbf1$ is cyclic over $\mathbb Q$. Commutativity then gives
+$L_{L_g^n\mathbf1}=L_g^n$; hence every multiplication matrix is a
+polynomial in $L_g$, proving associativity on the whole algebra.
+The full tensor contains 101040 entries equal to one, 2280 equal to
+two, and all remaining entries equal to zero. The compressed tensor,
+its label list, and all finite certificates accompany the report.

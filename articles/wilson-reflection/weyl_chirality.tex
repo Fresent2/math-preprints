@@ -1,0 +1,12 @@
+\subsection{Which Weyl-projected states are strictly chiral?}
+\label{sec:15.4}
+\paragraph{Proved.}
+Write $\Psi_\pm$ for the two Weyl traces and $\Psi_{\rm e}=\Psi_++\Psi_-$, $\Psi_{\rm o}=\Psi_+-\Psi_-$. For every $L\ge4$ their two-dimensional span has zero intersection with the achiral subspace. At $L=3$ the intersection is the line $\mathbb C\Psi_{\rm e}$. At $L=2$ both states are achiral as well as chiral. Thus the two tests on these particular states can be distinguished at all larger lengths by a single spectral evaluation.
+
+Here is a uniform witness. Let $k=L-2$ and take the physical output word consisting of $k$ pairs $(1,1)$ followed by $1234$ or $1212$. On either state the coefficient of $\tau(q)$ is a trace of $A_q^k B_q$ on the auxiliary and spinor spaces, with $A_q=O_1(q)T_1(q)$ and $B_q=O_1T_2O_3T_4$ or $O_1T_2O_1T_2$ from section~\ref{sec:15.3}. Use the Weyl $+$ trace on the first tail and the full Dirac trace on the second. For $q=1,-3$, direct multiplication gives
+\[
+ (A_q+3I)(A_q^2+4A_q+12I)=0
+\]
+on the indicated spaces. For reproducibility, one choice is $\gamma=(\sigma_x\otimes I,\sigma_y\otimes I,\sigma_z\otimes\sigma_x,\sigma_z\otimes\sigma_y)$ with the usual Pauli matrices. The first three differences $d_k=\operatorname{tr}(A_1^kB_1)-\operatorname{tr}(A_{-3}^kB_{-3})$, starting at $k=0$, are $(0,96,-528)$ for $1234$ and $(0,0,576)$ for $1212$. These finite matrices and their annihilator are evaluated exactly by \texttt{verify\_clifford\_orbits.py}.
+
+The cubic identity proves the recurrence at every length. In the first case $d_k=16(e_k-(-3)^k)$ where $e_0=1,e_1=3$ and $e_{k+2}=-4e_{k+1}-12e_k$. For $k\ge2$ the $e_k$ are divisible by four while $(-3)^k$ is odd. The first witness also works at $k=1$. In the second case $d_k=64(e_k+(-3)^k)$ with the same recurrence and $e_0=-1,e_1=3$, so it is nonzero for every $k\ge2$. An orthogonal transformation that negates the fourth vector exchanges $\Psi_+$ with $\Psi_-$ and commutes with the transfers. On the two output words it has eigenvalues $-1,+1$ respectively. The first witness therefore detects only the odd combination, the second only the even one. At $L=2,3$ the claimed short-chain inclusions follow by exact application of the local tensors to every output at $2L+1$ distinct integer evaluations, as in \texttt{verify\_transfer.py}; all entries are polynomials of degree at most $2L$. This isolated finite check is sufficient for those specific lengths.

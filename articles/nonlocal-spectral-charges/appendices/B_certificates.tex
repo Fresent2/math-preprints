@@ -1,5 +1,5 @@
 \section{Certificates for the contour defects}
-\label{app:certificates}
+\label{sec:B}
 
 The two nonvanishing tests in the text use interval arithmetic for a finite part and explicit analytic bounds for every omitted mode. This appendix records the finite formulas, precision, and tail estimates needed to reproduce the certificates. The accompanying source archive contains the original programs and their execution records; the displayed sign conclusions use the intervals, not their midpoint decimals.
 
@@ -13,16 +13,16 @@ summing the six cycles gives the nonresonant kernel
    \frac{8i^2k^2n^2t(n^2t-1)}
         {3(i^2-4n^2)(k^2-4n^2)}
  +\text{confluent correction}.
- \label{eq:certificate-reindexed}
+ \label{B.1}
 \end{equation}
 For distinct odd $i,k$ there is no correction.  For odd $k$ and even $i=2m$,
 omit $n=\pm m$ from the displayed sum and add all residues at heat
-energy $m^2$ in \eqref{eq:fourth-tensor}.  This finite
+energy $m^2$ in \eqref{4.19}.  This finite
 prescription is the exact correction.  Possible intermediate
 denominators at $i\pm k$ cancel after all six cycles have been summed.
 The external-frequency collision $i=k$ is not covered by this
 reindexed expression: it has additional confluent terms and is always
-evaluated with the full formula \eqref{eq:fourth-tensor}.
+evaluated with the full formula \eqref{4.19}.
 In particular both diagonal terms in the finite certificate use the
 original simplex formula.  The large-$i$ bound below only uses
 $i\geq65$ and $k=1,3$, so no external collision enters it.
@@ -38,7 +38,7 @@ This decimal by itself is not the proof; the following bounds control
 the entire omitted tail.
 
 For $i\geq65$, split the nonresonant sum in
-\eqref{eq:certificate-reindexed} at $|n|=i/4$.  In the lower part
+\eqref{B.1} at $|n|=i/4$.  In the lower part
 $|i^2/(i^2-4n^2)|\leq4/3$.  Define
 \[
  B_{t,k}=\sum_n
@@ -61,7 +61,7 @@ at energy $m^2$.  All four momenta have magnitude at most $4m$.
 Their multiplicity is at most three, and the nonzero energy differences
 are integers.  The absolute residue of the exponential rational
 function is therefore at most $3e^{-tm^2}$.  Including the prefactor
-in \eqref{eq:fourth-tensor} bounds the full correction by
+in \eqref{4.19} bounds the full correction by
 \[
  884736m^6e^{-2m^2/5}<10^{-170}\qquad(m\geq33).
 \]
@@ -75,7 +75,7 @@ $\sum_{i>64}i^{-2}<1/64$,
 \begin{equation}
  |K-K_{64}|<\frac{0.67\cdot2.134+4.67\cdot0.134}{64}
  =\frac{51389}{1600000}.
- \label{eq:certificate-tail}
+ \label{B.2}
 \end{equation}
 The original heat-mode sums used in the finite certificate are also
 controlled: truncation at $|n|\leq i+k+40$ has error less than
@@ -88,9 +88,9 @@ independently checked by interval geometric majorants in the program.
 Combining these facts yields the rigorous enclosure
 \begin{equation}
  \boxed{-1.789560574<K(2/5,1)<-1.725324323.}
- \label{eq:certificate-sign}
+ \label{B.3}
 \end{equation}
-In particular the curl in \eqref{eq:physical-curl} is
+In particular the curl in \eqref{5.5} is
 nonzero.
 
 
@@ -98,10 +98,10 @@ The certificate is implemented in \texttt{heat\_wick\_interval\_certificate.py}.
 
 \subsection{The residual after the quadratic correction}
 
-The test of Proposition~\ref{prop:B2-insufficient} uses the nonpaired identity \eqref{eq:nonpaired-tensor}, the exact thermal diagonal in appendix~\ref{app:diagonal}, and the original confluent tensor whenever an internal quartet becomes paired. Write $\mathcal R^u=\mathcal R^0+u\,\partial_u\mathcal R^u$ for the normalized curl \eqref{eq:residual-curl}.
+The test of Proposition~\ref{thm:6.2} uses the nonpaired identity \eqref{6.22}, the exact thermal diagonal in appendix~\ref{sec:C}, and the original confluent tensor whenever an internal quartet becomes paired. Write $\mathcal R^u=\mathcal R^0+u\,\partial_u\mathcal R^u$ for the normalized curl \eqref{6.24}.
 
 For $k\ge100$, split the first sum in
-\eqref{eq:heat-thermal} at $n=k/4$.
+\eqref{4.16} at $n=k/4$.
 The low part obeys
 \[
  k^2|C_t(k)|\le\frac{32}3t\sum_{n>0}n^2e^{-tn^2}
@@ -118,26 +118,26 @@ and hence
 \begin{equation}
  |C_{2/5}(k)|\le8/k^2,\qquad |C_1(k)|\le5/k^2,
  \qquad k\ge100.
- \label{eq:heat-nonpaired-C-tail}
+ \label{B.4}
 \end{equation}
 
 For a channel with fixed external pair $(x,y)$, put $A=x+y\ne0$.
 Outside the current cutoff $|i|,|j|\le N$, with $j=-i-A$,
 the omitted index set is contained in $|i|>L=N-|A|$.
-Equation \eqref{eq:nonpaired-tensor} gives
+Equation \eqref{6.22} gives
 \[
  T_t(i,-i-A,x,y)
  =\frac{xy}{3A}\frac{i(i+A)}{(i+x)(i+y)}
   \bigl(iC_t(i)-(i+A)C_t(i+A)+xC_t(x)+yC_t(y)\bigr).
 \]
-Using \eqref{eq:heat-nonpaired-C-tail}, it is bounded by
+Using \eqref{B.4}, it is bounded by
 \begin{equation}
  B_t(x,y;L)=
  \left|\frac{xy}{3A}\right|
  \frac{L(L+|A|)}{(L-|x|)(L-|y|)}
  \left(|xC_t(x)+yC_t(y)|+\frac{2b_t}{L-|A|}\right),
  \quad b_{2/5}=8,\ b_1=5.
- \label{eq:nonpaired-tensor-tail}
+ \label{B.5}
 \end{equation}
 All denominators used here are positive at $N=128$.
 The sum of $1/(|i||i+A|)$ over this enlarged tail is at most
@@ -160,7 +160,5 @@ majorant bounds their omitted terms.  All exceptional paired tensors
 are computed by the original confluent simplex, not the nonpaired
 formula.  Their heat-loop truncation error is bounded by $10^{-230}$.
 Solving the two interval affine equations gives
-the two disjoint intervals in Proposition~\ref{prop:B2-insufficient}.
+the two disjoint intervals in Proposition~\ref{thm:6.2}.
 The program \texttt{heat\_nonpaired\_repair\_certificate.py} and its machine-readable intervals are included in the source archive.
-
-

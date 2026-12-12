@@ -1,0 +1,294 @@
+% TeX notes; requires amsmath, amssymb, amsthm, booktabs.
+\section{Branching labels, field identification and the global gauge qualification}
+\label{sec:Q}
+
+Let $L_k(m)$ denote the integrable $\widehat{\mathfrak{sl}}_2$ module of
+Dynkin label $0\leq m\leq k$. Its finite ground-state spin is $m/2$ and
+\begin{equation}
+ h_k(m)=\frac{m(m+2)}{4(k+2)}.
+\end{equation}
+For $\boldsymbol m=(m_1,m_2,m_3,m_4)\in\{0,1,2\}^4$, define the
+branching multiplicity spaces by the actual diagonal affine decomposition
+\begin{equation}\label{Q.2}
+ \bigotimes_{i=1}^4L_2(m_i)
+ =\bigoplus_{d=0}^8 B_{\boldsymbol m;d}\otimes L_8(d).
+\end{equation}
+These are modules for the simple commutant $\mathcal C$. This definition
+does not declare them to be irreducible or pairwise inequivalent.
+
+\begin{proposition}
+A necessary branching selection rule is
+\begin{equation}\label{Q.3}
+ \sum_i m_i-d\in2\mathbb Z.
+\end{equation}
+For the standard affine simple-current twist there is an isomorphism of
+chiral $\mathcal C$-modules
+\begin{equation}\label{Q.4}
+ B_{m_1,m_2,m_3,m_4;d}\simeq
+ B_{2-m_1,2-m_2,2-m_3,2-m_4;8-d}.
+\end{equation}
+This isomorphism does not identify the multiplicities with which the two
+labels occur in a specified nonchiral Hilbert space.
+\end{proposition}
+\begin{proof}
+The diagonal center acts on the numerator as $(-1)^{\sum_i m_i}$ and on
+$L_8(d)$ as $(-1)^d$. All current descendants have the same center
+character as their ground state, proving~\eqref{Q.3}.
+
+For~\eqref{Q.4}, use Li's standard affine
+$\Delta$-operator construction~\cite{Li1995}. In the convention where
+$[J^3_0,J^\pm_n]=\pm J^\pm_n$, twisting by $J^3$ changes modes by
+\begin{equation}
+ (J^3_n)'=J^3_n+\frac k2\delta_{n,0},\qquad
+ (J^+_n)'=J^+_{n+1},\qquad (J^-_n)'=J^-_{n-1},\qquad
+ L'_0=L_0+J^3_0+\frac k4.
+\end{equation}
+The lowest finite-spin vector of $L_k(m)$ becomes an affine highest vector
+of label $k-m$. Its conformal weight is
+$h_k(m)-m/2+k/4=h_k(k-m)$. Thus the twisted integrable module is
+$L_k(k-m)$.
+
+For the tensor product use $h=J^3_{\rm diag}=\sum_iJ_i^3$. Its restriction
+to the denominator gives exactly the level-eight twist. For every state
+$v\in\mathcal C$, the commutant Ward identities imply $h_nv=0$ for
+$n\geq0$, and hence
+\begin{equation}
+ \Delta(h,z)v=v.
+\end{equation}
+The twist therefore changes neither the coset vertex operators nor their
+action on the underlying vector space. Twisting both sides of
+\eqref{Q.2} maps the affine labels as in
+\eqref{Q.4} and leaves each multiplicity-space
+representation unchanged. This proves the claimed chiral isomorphism.
+\end{proof}
+
+The explicit Weyl--Kac calculation in \path{global_branching.py}
+includes the integrable null quotients and gives the following independent
+finite check. All 365 parity-allowed labels have a nonzero coefficient by
+parent affine grade four; all parity-forbidden labels vanish. Every
+simple-current pair agrees through at least four grades above its common
+coset ground weight, using parent characters computed through grade eight.
+The label count is
+\begin{equation}
+ 41\cdot5+40\cdot4=365.
+\end{equation}
+For clarity, the exact branching extraction used by the program is
+\begin{equation}
+ a_{\boldsymbol m;d}(q)=
+ ([z^d]-[z^{d+2}])\left[
+ D(q,z)\prod_{i=1}^4\widetilde\chi_{2,m_i}(q,z)\right],
+ \qquad
+ \operatorname{Tr}_{B_{\boldsymbol m;d}}q^{L_0}
+ =q^{\sum_i h_2(m_i)-h_8(d)}a_{\boldsymbol m;d}(q),
+\end{equation}
+where $\widetilde\chi_{k,m}$ omits its ground-energy factor and
+\begin{align}
+ D(q,z)&=\prod_{n\geq1}(1-q^n)(1-z^2q^n)(1-z^{-2}q^n),\\
+ \widetilde\chi_{k,m}(q,z)&=D(q,z)^{-1}
+ \sum_{r\in\mathbb Z}q^{(k+2)r^2+(m+1)r}
+ \chi^{\rm fin}_{m+2(k+2)r}(z).
+\end{align}
+Here $\chi^{\rm fin}_a$ is the finite $SU(2)$ character of highest Dynkin
+label $a$, extended by $\chi^{\rm fin}_{-a-2}=-\chi^{\rm fin}_a$.
+The finite Weyl projection is exact: all nonidentity affine Weyl images
+in a level-eight denominator numerator have finite highest label at least
+ten, so their projections to $0\leq d\leq8$ vanish. Thus these coefficients
+count genuine denominator highest-weight multiplicities, including the
+simple-module null relations.
+There are 182 two-element orbits and one fixed label,
+\begin{equation}
+ (\boldsymbol m;d)_*=(1,1,1,1;4).
+\end{equation}
+The following table lists exact ground data and the first coefficients
+after factoring out $q^{h_{\rm ground}}$; the vacuum anomaly factor is not
+included in this table.
+\begin{center}\begin{tabular}{c c c l}
+\toprule Label & $h_{\rm ground}$ & Ground dimension & Relative character\\\midrule
+$(0000;0)$ & $0$ & $1$ & $1+6q^2+10q^3+45q^4+\cdots$\\
+$(2222;8)$ & $0$ & $1$ & $1+6q^2+10q^3+45q^4+\cdots$\\
+$(1100;0)$ & $3/8$ & $1$ & $1+3q+12q^2+40q^3+112q^4+\cdots$\\
+$(1100;2)$ & $7/40$ & $1$ & $1+6q+24q^2+81q^3+238q^4+\cdots$\\
+$(1111;0)$ & $3/4$ & $2$ & $2+9q+36q^2+115q^3+318q^4+\cdots$\\
+$(1111;2)$ & $11/20$ & $3$ & $3+18q+74q^2+240q^3+684q^4+\cdots$\\
+$(1111;4)$ & $3/20$ & $1$ & $1+12q+54q^2+188q^3+564q^4+\cdots$\\
+\bottomrule\end{tabular}\end{center}
+
+In particular, a sum over all labelled branches contains two copies of
+the vacuum module: $B_{0000;0}=\mathcal C$ and
+$B_{2222;8}\simeq\mathcal C$. This is an exact consequence of the
+simple-current proposition, not merely a comparison of finite characters.
+For completeness, the two zero-weight labels can also be found without
+assuming field identification. If a branch first appears at affine grade
+$n$, its lowest weight is
+\begin{equation}
+ h=\sum_i h_2(m_i)-h_8(d)+n.
+\end{equation}
+Since $h_8(d)\leq2$ and all numerator weights are nonnegative, a zero
+weight can only occur at $n\leq2$. The exact finite character computation
+therefore exhausts every possible zero-weight branch.
+
+\subsection{The fixed label and a precise standard resolution}
+
+One can make the fixed-point issue more concrete using the standard
+diagram intertwiner of order two, normalized to fix the affine highest
+vector. Its induced action $\Gamma$ on $B_*$ commutes with the coset
+action: the diagram transformation is the above affine twist combined
+with a constant diagonal Weyl transformation, both of which act trivially
+on commutant fields. Thus
+\begin{equation}
+ B_*=B_*^+\oplus B_*^-,\qquad B_*^\pm=\ker(\Gamma\mp1)
+\end{equation}
+are $\mathcal C$-invariant submodules.
+
+The twining-character input is standard rather than a new result.
+Theorem 2 and equation (7.4) of~\cite{FSS1995Dynkin} show that the full-cycle
+automorphism of affine $A_1$ has only a highest-vector contribution to its
+twining character. At even level $k$ and fixed label $m=k/2$, its anomaly
+adjusted value is
+\begin{equation}
+ q^{h_k(k/2)-c_k/24}=q^{k/16},\qquad c_k=\frac{3k}{k+2}.
+\end{equation}
+The twining branching identity, equation (4.8)
+of~\cite{FSS1995Resolution}, therefore gives in the present model
+\begin{equation}
+ \operatorname{Tr}_{B_*}\Gamma q^{L_0-c/24}
+ =\frac{(q^{2/16})^4}{q^{8/16}}=1.
+\end{equation}
+Here $h_*=3/20=c/24$. Writing
+$b_*(q)=\operatorname{Tr}_{B_*}q^{L_0-c/24}$, the resolved submodule
+characters are exactly
+\begin{align}
+ b_*^+(q)&=\tfrac12(b_*(q)+1)
+ =1+6q+27q^2+94q^3+282q^4+756q^5+\cdots,\\
+ b_*^-(q)&=\tfrac12(b_*(q)-1)
+ =6q+27q^2+94q^3+282q^4+756q^5+\cdots.
+\end{align}
+Both submodules are nonzero. Their lowest weights are $3/20$ and $23/20$,
+with multiplicities one and six, respectively. These formulas establish
+the splitting and its graded dimensions. The separate normality,
+module-exhaustion and quantum-dimension argument of
+Theorem~\ref{U.4} proves that every
+resolved branch is irreducible and that the resulting 184 modules are
+pairwise inequivalent and exhaustive; this stronger conclusion is not
+inferred from these finite character coefficients alone.
+
+\subsection{What periodic \texorpdfstring{$SU(2)$}{SU(2)} gauge loops do and do not imply}
+
+The declared gauge transformations are loops with periodic $SU(2)$ lifts.
+They act on the four group fields by common conjugation. The constant
+center $\{\pm1\}$ is ineffective on these fields. A loop in $SO(3)$ whose
+lift satisfies $h(\sigma+2\pi)=-h(\sigma)$ is not among these declared
+gauge transformations. Consequently, one cannot use such a loop as an
+additional gauge identification without changing the global prescription.
+The chiral module isomorphism~\eqref{Q.4} remains true
+because it is an algebraic intertwining statement; it does not authorize
+a quotient of the nonchiral state space.
+
+For example, the explicitly chosen branch-paired space
+\begin{equation}\label{Q.18}
+ \mathcal H_{\rm br}=\widehat{\bigoplus}_{\boldsymbol m,d}
+ B_{\boldsymbol m;d}\otimes\overline{B_{\boldsymbol m;d}}
+\end{equation}
+is a useful specified representation for the relative BRST construction.
+It contains repeated chiral modules, including two vacuum sectors.
+At the fixed label its summand contains all four products
+$B_*^\epsilon\otimes\overline{B_*^{\epsilon'}}$ with
+$\epsilon,\epsilon'\in\{+,-\}$. Replacing this by the two diagonal
+products is a further sewing or global selection prescription. It is not
+implied by local affine Ward identities.
+
+The periodic-lift condition determines the allowed gauge transformation
+group, and the local BRST differential determines its infinitesimal
+constraints. Together they do not prove a comparison theorem between
+the original defect path integral and a chosen global quantum completion.
+The standard connected-loop vector-gauging and equivariant-gerbe
+completion is specified and analyzed separately in
+Section~\ref{sec:AC}; it gives the labelled space above and
+explains its decomposition into two effective theta theories without
+silently adding nonliftable gauge loops. This conclusion uses that
+specified global prescription, in addition to the local BRST calculation.
+Ineffective gauging can retain distinct sectors even when current-built
+gauge-invariant algebras coincide; the decomposition literature discusses
+this distinction~\cite{Sharpe2014}. All matrix statements below hold in
+the specified nonzero branching sectors and descend through either
+effective projection retaining the corresponding orbit.
+
+\section{Explicit nonvacuum physical ground representations}
+\label{sec:R}
+
+At numerator affine grade zero, the pair stress-tensor zero mode reduces
+to finite $SU(2)$ Casimirs:
+\begin{equation}\label{R.1}
+ o(X_{ab})=\frac{C_a+C_b}{4}-\frac{C_{ab}}6,
+ \qquad C_i=j_i(j_i+1).
+\end{equation}
+This formula acts on the actual diagonal multiplicity space rather than
+on an unconstrained tensor product of affine modules. All positive coset
+Virasoro modes vanish on these ground states.
+
+For $(\boldsymbol m;d)=(1100;0)$ and $(1100;2)$, each ground multiplicity
+space is one-dimensional. Equation~\eqref{R.1} gives
+\begin{center}\begin{tabular}{c c c c}
+\toprule Label & $h$ & $(X_{13,0},X_{24,0},Y_{13|24,0})$
+& $(X_{12,0},X_{34,0},Y_{12|34,0})$\\\midrule
+$(1100;0)$ & $3/8$ & $(1/16,1/16,1/4)$ & $(3/8,0,0)$\\
+$(1100;2)$ & $7/40$ & $(1/16,1/16,1/20)$ & $(1/24,0,2/15)$\\
+\bottomrule\end{tabular}\end{center}
+Thus the two natural left and right nested Virasoro decompositions act
+nontrivially on explicit nonvacuum physical branches. In the branch-paired
+cylinder normalization $H=R^{-1}(L_0+\bar L_0-c/12)$, these ground states
+have energies $9/(20R)$ and $1/(20R)$, respectively.
+
+A noncommutative example already occurs on the two-dimensional ground
+space of $B_{1111;0}$, whose total conformal weight is $3/4$. For four
+spin-$1/2$ factors, let $P_{ab}$ exchange factors $a,b$. Then
+\begin{equation}
+ o(X_{ab})=\frac5{24}\mathbf1-\frac16P_{ab}.
+\end{equation}
+Choose an unnormalized singlet--singlet vector $e_s=s_{13}s_{24}$, where
+$s_{ab}=|+-\rangle_{ab}-|-+\rangle_{ab}$, and a triplet--triplet singlet
+\begin{align}
+ e_t={}&2|++\rangle_{13}|--\rangle_{24}
+ +2|--\rangle_{13}|++\rangle_{24}\notag\\
+ &-(|+-\rangle+|-+\rangle)_{13}
+   (|+-\rangle+|-+\rangle)_{24}.
+\end{align}
+Both are annihilated by all finite diagonal $SU(2)$ generators; the
+positive affine generators vanish since these are numerator ground
+states. Their Gram matrix is $\operatorname{diag}(4,12)$. Exact matrices are
+\begin{align}
+ M_{13}=M_{24}&=\begin{pmatrix}3/8&0\\0&1/24\end{pmatrix},\qquad
+ Y=\begin{pmatrix}0&0\\0&2/3\end{pmatrix},\\
+ M_{12}=M_{34}&=\begin{pmatrix}1/8&1/4\\1/12&7/24\end{pmatrix},\qquad
+ M_{14}=M_{23}=\begin{pmatrix}1/8&-1/4\\-1/12&7/24\end{pmatrix}.
+\end{align}
+In particular,
+\begin{equation}
+ [M_{13},M_{12}]=\begin{pmatrix}0&1/12\\-1/36&0\end{pmatrix}\ne0.
+\end{equation}
+This action survives in a nonvacuum unitary branching module. The
+crossed zero modes generate $M_2(\mathbb C)$ together with $M_{13}$,
+whereas the chosen commuting triple generates the diagonal algebra
+$\mathbb C^2$ on this ground space.
+
+Because these states are highest for each selected Virasoro algebra,
+the BLZ charges reduce to their primary eigenvalue polynomials. They give
+\begin{align}
+ I_3^{13}=I_3^{24}&=\operatorname{diag}(9/160,1/1440),&
+ I_3^Y&=\operatorname{diag}(1/60,47/180),\\
+ I_5^{13}=I_5^{24}&=\operatorname{diag}(65/12096,-5/12096),&
+ I_5^Y&=\operatorname{diag}(-517/63000,15179/189000).
+\end{align}
+For example,
+\begin{equation}
+ [I_3^{13},M_{12}]=\begin{pmatrix}0&1/72\\-1/216&0\end{pmatrix}\ne0.
+\end{equation}
+On the four-dimensional ground space
+$B_{1111;0}[3/4]\otimes\overline{B_{1111;0}[3/4]}$ in the specified
+branch-paired BRST realization, the six chosen chiral towers have four
+distinct joint ground characters. They generate a maximal diagonal
+$\mathbb C^4$ inside $M_4(\mathbb C)$ on this finite space. The left and
+right crossed pair zero modes generate the full $M_4(\mathbb C)$.
+Every state here has momentum zero and cylinder energy $6/(5R)$.
+These are finite-sector theorems and do not assert global maximality of
+the quantum integrable algebra or a unique global WZW gauging.

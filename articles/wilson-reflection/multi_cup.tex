@@ -1,0 +1,92 @@
+\subsection{Three ordered cups and the obstruction on their external legs}
+\label{sec:10.2}
+Work in raw pole coordinates and write
+$E_i=F(t_i)\otimes V(-t_i)$. For $N\ge4$, the space
+$\operatorname{Hom}_{Y(\mathfrak{sl}_N)}(E_1\otimes E_2\otimes E_3,\mathbf1)$
+is one-dimensional at exactly the following points and zero elsewhere.
+For $h=N/2$ and $I_\pi=\prod_{i=1}^3 f_i(v_{\pi(i)})$, its generators are
+\[
+\begin{array}{c|l}
+(t_1,t_2,t_3)&\text{generator}\\ \hline
+(0,0,0)& I_{123}\\
+(0,-N,0)&I_{312}\\
+(-h,h,-h)&-I_{132}-I_{213}+N I_{231}+I_{321}.
+\end{array}
+\]
+The subscript is the list $\pi(1)\pi(2)\pi(3)$.
+
+\paragraph{Proof.}
+By invariant theory the six permutation contractions form a basis at
+level zero. Write their coefficients $A,B,C,D,E,F$ in lexicographic
+order. Set $s_{ij}=t_i+t_j$. On each vector the auxiliary RTT residue
+has entries $L_{ab}=E_{ba}$ and on each covector $L_{ab}=-E_{ab}$.
+The off-diagonal second coefficient of the ordered product is
+$\sum_k a_k L^{k}_{ab}+\sum_{k<l,c}L^{k}_{ac}L^{l}_{cb}$, where the
+poles $a_k$ alternate as $t_i,-t_i$. Recording the three open-edge
+coefficients of each permutation gives the following zero conditions:
+\[
+\begin{array}{c|ccc}
+123&t_1 A&t_2 A&t_3 A\\
+132&-2t_1B+D&-s_{23}B&-(s_{23}+N)B-D\\
+213&-s_{12}C&-(s_{12}+N)C-D&-2t_3C+D\\
+231&s_{12}D&s_{23}D&(s_{13}+N)D\\
+312&s_{13}E&(s_{12}+N)E&(s_{23}+N)E\\
+321&-D-s_{13}F&D-2t_2F&(s_{13}+N)F
+\end{array}
+\]
+Each row can be recovered by inserting $E_{01}$ on the indicated edge,
+giving its covector index $0$ and vector index $1$, and assigning
+distinct colors $2,3$ to the two other matched edges. This isolates the
+chosen open coefficient. The factor $N$ comes from the internal trace.
+For $D=0$ the rows force $B=C=F=0$ and give the first two points.
+For $D\ne0$ one obtains the third point, $B=C=-D/N$, $F=D/N$.
+This proves the upper bound.
+
+For sufficiency the first line is ordinary evaluation three times.
+The second uses the two adjacent right-dual evaluations followed by the
+outer left-dual evaluation. For the third line, the six ordered
+slots are $F(-h), V(h), F(h), V(-h), F(-h), V(h)$.
+Move slot $4$ left over $3,2$, then slot $5$ left over $3$.
+The exchanged opposite colors have centered difference of magnitude
+$3h$ and the equal colors have difference of magnitude $N$.
+All three exchanges are invertible. The resulting consecutive pairs
+are $F(-h),V(-h)$; $V(h),F(-h)$; and $F(h),V(h)$. Their evaluations
+use $D_LV(a)=F(a)$ and $D_RV(h)=F(h-N)=F(-h)$. Their tensor product
+is nonzero, so the covariance and the upper bound identify it projectively
+with the stated $p$. At the third point no individual $E_i$ can close.
+In the Wilson normalization natural with respect to these rigid maps,
+$p$ intertwines the homogeneous reflection dressed on the
+\emph{whole spectator word} with the vacuum reflection:
+move the probe through the three exchanges and caps on the inward
+pass and back on the outward pass. These are ordinary braid naturality
+and the two snake identities. A scalar carried by the vacuum appears
+on both sides.
+
+\paragraph{Obstruction.}
+This nonzero covector fails to produce a six-site boundary tensor by
+three bulk cup creations. The target of the three separate $Z_i$ is
+ordered $(V(t_1),E_1,V(t_2),E_2,V(t_3),E_3)$. Applying $p$ to a
+contiguous spectator word requires exchanging the later external
+vectors past the earlier spectator lines. In particular a crossing
+with raw $a=b$ produces a rank-one $C$ and another with $a=b+N$
+produces $C-NI$ in the specified order. After these exchanges the
+external map is a Yangian morphism
+\[
+ V(h)\otimes V(-h)\otimes V(h)\longrightarrow
+ V(-h)\otimes V(h)\otimes V(-h).
+\]
+The two tensor products are irreducible. For vector evaluation modules
+the two-factor exceptions are the differences $\pm1$, and pairwise
+irreducibility suffices by the binary theorem of Nazarov and Tarasov
+\href{https://arxiv.org/abs/math/0012039}{(math/0012039)}.
+Here every difference is $0$ or $\pm N$. The first-node Drinfeld
+polynomials have distinct multiplicities of $h,-h$ (up to the same
+conventional shift), so the modules are inequivalent. The external
+map is therefore zero for every ordering of these multisets and every
+regular specialization of the intertwiners. With the polynomial
+checked crossings, \texttt{verify\_multi\_cup.py} reproduces the
+table at $N=4$ and checks the zero matrix on all $64$ input columns.
+Contracting the exposed array entries with $p$ while omitting the
+inter-site exchanges instead yields a permutation sum, with different
+Yangian external data. The triple closure thus supplies a spectator
+invariant and no nonzero periodic ABJM state by this network.

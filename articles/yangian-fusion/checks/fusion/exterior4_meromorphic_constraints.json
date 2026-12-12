@@ -1,0 +1,43 @@
+{
+  "variables": {
+    "M": "[[m+p,q],[r,m-p]]",
+    "N": "[[n+P,Q],[R,n-P]]"
+  },
+  "common_scalar": "(u+v)(u-v+2)",
+  "reduced_residual": [
+    [
+      "(-Q*r + R*q)*(u - v + 1)",
+      "-2*P*q*u - 3*P*q + 2*Q*m*u + Q*m + 2*Q*p*u + 3*Q*p - 2*n*q*v - n*q",
+      "2*P*q*v + P*q - 2*Q*m*u - Q*m - 2*Q*p*v - Q*p + 2*n*q*v + n*q",
+      "0"
+    ],
+    [
+      "2*P*r*u + 3*P*r - 2*R*m*u - R*m - 2*R*p*u - 3*R*p + 2*n*r*v + n*r",
+      "-(-Q*r + R*q)*(u + v + 2)",
+      "-2*(-2*P*m*u - P*m + 2*n*p*v + n*p)",
+      "2*P*q*v + P*q + 2*Q*m*u + Q*m - 2*Q*p*v - Q*p - 2*n*q*v - n*q"
+    ],
+    [
+      "-2*P*r*v - P*r + 2*R*m*u + R*m + 2*R*p*v + R*p - 2*n*r*v - n*r",
+      "2*(-2*P*m*u - P*m + 2*n*p*v + n*p)",
+      "(-Q*r + R*q)*(u + v + 2)",
+      "-2*P*q*u - 3*P*q - 2*Q*m*u - Q*m + 2*Q*p*u + 3*Q*p + 2*n*q*v + n*q"
+    ],
+    [
+      "0",
+      "-2*P*r*v - P*r - 2*R*m*u - R*m + 2*R*p*v + R*p + 2*n*r*v + n*r",
+      "2*P*r*u + 3*P*r + 2*R*m*u + R*m - 2*R*p*u - 3*R*p - 2*n*r*v - n*r",
+      "-(-Q*r + R*q)*(u - v + 1)"
+    ]
+  ],
+  "constraints": [
+    "-P*q + Q*p",
+    "-P*r + R*p",
+    "-Q*r + R*q",
+    "P*m*(2*u + 1) - n*p*(2*v + 1)",
+    "Q*m*(2*u + 1) - n*q*(2*v + 1)",
+    "R*m*(2*u + 1) - n*r*(2*v + 1)"
+  ],
+  "classification": "M(u)=f(u)[xi I+(2u+1)H], H fixed traceless2x2",
+  "exact_shifted_RE_identity": true
+}

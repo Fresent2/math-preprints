@@ -1,0 +1,164 @@
+% Independent reconstruction and a different-prime/different-algorithm audit.
+\section{Independent audit of quadratic generation of the ordinary Zhu algebra}
+\label{sec:AA}
+
+The quadratic Zhu-generation certificate has been independently checked
+at both its representation-theoretic and finite-algebra steps.  This
+audit uses no ordinary-generation theorem for the full VOA.  Its inputs
+are the established list of 184 irreducible coset modules, their exact
+branching ground dimensions, and the fixed-point twining/intertwining
+results.  The reconstruction and the rank algorithm below do not import
+the original matrix or word-span engines.
+
+\subsection{All rational ground-state matrices}
+
+For each of the 179 modules having a grade-zero representative, form
+the ordinary tensor product of the four finite $\mathfrak{sl}_2$
+representations.  In the basis $F^r|m\rangle$ the ground Gram entries are
+\[
+ \|F^r|m\rangle\|^2=r!\,\frac{m!}{(m-r)!}.
+\]
+The stored highest-space columns are checked against the independently
+constructed total $E_0$ matrix and the exact finite highest multiplicity.
+The pair zero mode is then reconstructed from the finite Casimir,
+\[
+ o(X_{ij})=
+ \frac{m_i(m_i+2)+m_j(m_j+2)}{16}\,\mathbf1
+ -\frac16\left(\frac{H_{ij}^2}{4}
+             +\frac{E_{ij}F_{ij}+F_{ij}E_{ij}}2\right).
+\]
+Gram-orthogonal coordinates, rather than the original pivot-coordinate
+method, reproduce every rational matrix entry.  Positive Gram
+self-adjointness is verified for each of the six matrices on every top.
+
+For the five remaining ground spaces the audit uses a finite current
+slot tensored with the parent ground space.  The independent matrix
+realization is
+\begin{align}
+ J^a_{i,0}&=1_{12}\otimes J^a_{i,0}\big|_{\rm ground}
+               +\operatorname{ad}^{(i)}_a\otimes1,\notag\\
+ J^a_{i,1}\bigl(J^b_{j,-1}\otimes v\bigr)
+ &=\delta_{ij}\bigl([a,b]_0+2\kappa(a,b)\bigr)v.
+\end{align}
+The pair Sugawara expression at affine grade one is therefore
+\[
+ o(X_{ij})=L_0^{(i)}+L_0^{(j)}
+ -\frac16J_{ij,0}\!\cdot J_{ij,0}
+ -\frac13J_{ij,-1}\!\cdot J_{ij,1}.
+\]
+The total $E_0$ and three total positive-current constraints are imposed
+as explicit matrices.  Higher positive modes vanish automatically at
+this grade.  This independently recovers the four three-dimensional
+tops with one parent label two, and the twelve-dimensional unresolved
+fixed-branch space.  All six pair matrices agree exactly with the
+original rational records, before reduction modulo a prime.
+
+\subsection{Why the fixed-minus quotient is the actual physical top}
+
+The subtle branch is $B_{1111;4}$ at relative grade one.  Its raw
+Dynkin-weight-four space has dimension twenty; the exact affine Ward
+kernel has dimension twelve and positive Gram form.  Let
+$|+\rangle=|++++\rangle$ be its grade-zero highest vector, and set
+\begin{align*}
+ v_{ij}&=E_{i,-1}F_{j,0}|+\rangle,
+ &w_i&=H_{i,-1}|+\rangle,\\
+ B_{ij}&=v_{ij}-\tfrac14(v_{ii}+v_{jj})
+                       +\tfrac38w_i-\tfrac18w_j,
+ & & i\ne j.
+\end{align*}
+The twelve oriented-edge vectors $B_{ij}$ form a basis of this Ward
+kernel.  The six physical descendants satisfy the exact identity
+\begin{equation}
+ X_{ij,-1}|+\rangle=-\frac16(B_{ij}+B_{ji}).
+\end{equation}
+Their Gram matrix has diagonal $1/12$, entry $1/72$ for incident
+distinct edges, and zero for disjoint edges.  It is positive definite,
+so these six descendants are independent.
+
+The fixed involution commutes with every coset field, independently of
+any assertion that the $X_{ij}$ generate the VOA.  The grade-zero vector
+is in $F_+$, hence all six descendants are in $F_+[1]$.  The exact
+twining character gives
+\[
+ \dim F_+[1]=6,\qquad \dim F_-[h_{F_-}]=6,
+ \qquad h_{F_-}=23/20.
+\]
+Thus those descendants exhaust $F_+[1]$, and the quotient by their span
+is precisely the top of $F_-$.  The relation $B_{ji}=-B_{ij}$ is therefore
+a valid quotient coordinate description; it is not an assumed field
+identification or an unproved removal of descendants.
+
+The audit reconstructs this quotient using the positive Gram projection.
+If $D$ has the six descendant columns, $R$ selects $B_{ij}$ for $i<j$,
+and $H$ is the twelve-dimensional Gram matrix, its orthogonal section is
+\[
+ P=R-D(D^tHD)^{-1}D^tHR.
+\]
+It checks $D^tHP=0$, positive definiteness of $P^tHP$, and invariance of
+this section under all six $X_{ij,0}$.  The resulting six-dimensional
+matrices reproduce every supplied $F_-$ entry.  No grade-eight VOA
+generation assumption enters this argument.
+
+\subsection{A different algebra algorithm over a second prime}
+
+The original certificate generates words and measures their span over
+$\mathbb F_{1000003}$.  The independent audit instead computes pairwise
+simultaneous intertwiner spaces over
+\[
+ \mathbb F_{1000033}.
+\]
+Every entry is freshly reduced from the exact rational matrices, and
+all denominators are invertible.  The exact stress relation
+\[
+ \frac35\sum_{i<j}o(X_{ij})=h_M\,1_{M[h_M]}
+\]
+is checked on every top.  Thus distinct conformal ground weights cannot
+be intertwined.  The 34 distinct rational weights also remain distinct
+modulo the new prime.
+
+For two modules $M,N$ of the same ground weight, an intertwiner $S$
+satisfies six Sylvester equations
+\[
+ X_{ij}^{M}S-SX_{ij}^{N}=0.
+\]
+After row-wise vectorization, the coefficient matrices are
+\[
+ X_{ij}^{M}\otimes1_{d_N}
+      -1_{d_M}\otimes(X_{ij}^{N})^t.
+\]
+Exact modular Gaussian elimination of all 851 unordered pairs,
+including the 184 diagonal pairs, gives
+\begin{equation}\label{AA.3}
+ \dim\operatorname{Hom}_{\langle X\rangle}(M[h_M],N[h_N])
+ =\begin{cases}1,&M=N,\\0,&M\ne N.\end{cases}
+\end{equation}
+These are also the characteristic-zero dimensions: a nonzero modular
+minor is a nonzero rational minor, while the identity supplies the
+one-dimensional lower bound in each diagonal case.
+
+There is no assumption of semisimplicity over a finite field in this
+inference.  Instead, over $\mathbb C$ the six generators are self-adjoint
+for the independently checked positive Gram form.  Their unital algebra
+is consequently a finite-dimensional $*$-algebra.  Every invariant
+subspace has an invariant orthogonal complement, so a scalar
+self-commutant implies irreducibility.  The vanishing off-diagonal Hom
+spaces imply that all 184 simple representations are pairwise
+inequivalent.  The finite-dimensional double-commutant theorem now gives
+\[
+ \operatorname{Alg}\{1,o(X_{ij}):i<j\}
+ =\bigoplus_{M\ \mathrm{simple}}
+          \operatorname{End}_{\mathbb C}M[h_M].
+\]
+Its dimension is exactly $920$, on a total ground space of dimension
+$354$.  Faithfulness of the complete ordinary Zhu representation then
+identifies it with $A_0(\mathcal C_2)$.  This proves that the six
+quadratic Zhu classes generate the full ordinary Zhu algebra, including
+separation of modules with coincident conformal ground weights.
+
+The exact matrices, all Sylvester ranks and their nonzero pivot
+certificates are supplied in
+\path{modules/zhu_quadratic_independent_audit.json}, generated by
+the independently implemented program of the same stem.  This is an
+independent confirmation of the 920-dimensional ordinary Zhu result.
+It does not by itself imply ordinary generation of the full VOA, and
+it does not identify the Zhu algebra with the commuting integral algebra.

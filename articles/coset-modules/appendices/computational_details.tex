@@ -1,0 +1,153 @@
+\section{Computational certificates and independent checks}
+\label{sec:AV}
+
+The package contains source programs, exact coefficient files and the
+captured verification output. They use Python~3.12, SymPy~1.14,
+NumPy~2.3 and SciPy~1.17; exact versions are pinned in
+\path{requirements.txt}. The algebraic claims use integer, rational or finite-field
+arithmetic. Numerical approximations are not used to certify a
+nonzero OPE coefficient, a matrix rank or a vanishing commutator.
+The programs have paths relative to their own source files, so the
+directory layout in the archive can be reproduced independently.
+
+\subsection{Affine PBW and the simple integrable quotient}
+
+The affine engine reduces words of current modes by
+\begin{equation}
+ [J^a_{i,m},J^b_{j,n}]=\delta_{ij}
+ \left(i\epsilon^{ab}{}_cJ^c_{i,m+n}
+       +m\delta^{ab}\delta_{m+n,0}\right),
+ \qquad J^a_{i,n}|0\rangle=0\quad(n\geq0).
+\end{equation}
+It computes normal-product modes by their finite conformal-weight
+bounds. No desired $XW$ or $WW$ formula is installed as a rewriting
+rule. The coefficient files list each ordered current word and its
+exact scalar. The total-diagonal Ward tests and the indicated
+Virasoro-primary tests are then performed on those resulting states.
+
+An independent realization uses twelve real NS fermions, with finite
+Fock states encoded by occupied-mode bit masks. The current
+bilinears act by fermionic creation and annihilation with exact
+signs. This realization is the simple positive-level affine module;
+in particular its null relations are already imposed. The positive
+Fock inner product checks the norms and the physical survival of the
+PBW expressions. A second integer-character computation uses
+integrable affine Weyl--Kac numerators, not affine Verma characters.
+It agrees with both the fermion invariant character and the
+order-eight orbifold character.
+
+For larger spanning calculations the Fock coefficients are reduced
+modulo the prime $1000003$. A nonzero pivot minor over this field
+is a nonzero rational minor, since all denominators used are
+invertible modulo the prime. It therefore gives a rigorous lower
+bound for the characteristic-zero rank. When this rank reaches
+the independently computed coset dimension, the spanning assertion
+is exact. A modular rank alone would not prove that a larger
+characteristic-zero rank is impossible; the character upper bound
+is part of each such certificate.
+
+\subsection{Physical matrices and their centralizers}
+
+The fixed-grade calculations compute $I_1,I_3,I_5$ separately from
+their Virasoro mode formulas. They check every commutator and every
+adjoint identity against the positive physical Gram matrix.
+For the degree-$45$ certificate, the characteristic polynomial of
+\eqref{5.15} is square-free. The map
+$p(K)\mapsto[p(K),o(X_{12})]$ has rank $44$, proved by a nonzero
+modular minor. Its domain has dimension $45$ and the identity
+belongs to its kernel, so this is its exact rank. Together with
+adjoint closure this proves the full matrix-algebra assertion.
+
+The grade-four $I_1$ centralizer is also checked without an
+accidental-eigenvalue assumption. Both pair-energy spectra are
+\begin{equation}
+ \{0,2/3,1,5/3,2,8/3,4\}.
+\end{equation}
+Different values are separated by at least $1/3$. Therefore
+$M_{13}+100M_{24}$ has the same eigenspaces as the joint pair
+action: the factor $100$ prevents cancellation of two distinct
+pair-energy differences. Its eigenspace multiplicities are
+fifteen ones and ten threes, giving
+$15+10\cdot3^2=105$ for the centralizer dimension.
+
+\subsection{Independent audit of the weight-six theorem}
+
+The primary $R$ and its zero modes were recomputed by a separate
+Virasoro PBW insertion engine using the Borcherds iterate identity.
+That program does not import the first Potts calculation engine.
+It independently obtains the full uncompressed $o(R)R$ state,
+its projected coefficient $311$, the eigenvalue $o(R)G=-92G$,
+and $\|R\|^2=76544/15$. A separate Zhu-polynomial recursion at
+$(h_1,h_2)=(3,3)$ also gives $-92$.
+
+The need for spectral compression has an exact numerical witness.
+For either normalized Hermitian primary $F=R,G$, the Ward relation
+and the quantum KdV formula imply
+\begin{equation}
+ \langle0|L_6^Y[I_3^Y,o(F)]|F\rangle
+       =(10200+1050c_Y)\|F\|^2=11880\|F\|^2.
+\end{equation}
+Its values are $60\,622\,848$ for $R$ and $4224/5$ for $G$.
+The independent engine also finds
+\begin{equation}
+ \langle o(R)R,(I_3^Y-p_{8/5}(6))o(R)R\rangle
+       =4\,763\,945\,472\,000>0.
+\end{equation}
+Thus the uncompressed modes cannot be relabelled as additional
+members of the commuting hierarchy.
+
+\subsection{Guide to the accompanying files}
+
+\begin{longtable}{p{0.37\linewidth}p{0.55\linewidth}}
+\toprule Directory or program & Contents\\\midrule\endhead
+\path{ope/compute_ope.py} and \path{primary_decomposition.py}
+& Exact three-site singular products and primary subtractions.\\
+\path{ope/low_weight_basis.py}, \path{generation_checks.py}
+& Complete low-weight bases and ordinary/strong generation certificates.\\
+\path{ope/weight6_fermion.py}, \path{higher_generation.py}
+& Simple-module Fock rank certificates through weight seven; the direct
+weight-eight run is explicitly marked as superseded exploration.\\
+\path{ope/strong_jacobi_gate_rational_verify.py},
+\path{strong_jacobi_gate_exact_determinant.py}
+& All 84 rational quotient-action vectors and the exact determinant
+$-3645$ proving the all-weight strong-generation closure gate.\\
+\path{review/strong_jacobi_rank_verify.py}
+& A separate dense determinant calculation from the recorded matrices.\\
+\path{characters/physical_grade_four.py}
+& Rational physical matrices, commuting integrals, Gram adjoints
+and matrix-algebra certificates at grades two to four.\\
+\path{modules/potts_degeneracy.py}
+& Explicit $R,G$ primary-space matrices and positive norms.\\
+\path{review/check_potts_independent.py}
+& Independent mode engine and uncompressed-commutator counterexample.\\
+\path{brst/check_brst_projection.py}
+& Exceptional-grade inequalities in the exact module projection proof.\\
+\path{brst/check_y_character.py}
+& Independent Potts and affine residual characters, primary multiplicities
+and cusp constants.\\
+\path{modules/global_branching.py}, \path{orbifold_modules.py}
+& Nonvacuum branches, actual finite-spin matrices, projective orbifold
+sector labels and quantum-dimension certificates.\\
+\path{brst/check_fusion_rules.py}, \path{check_zhu_quadratic_generation.py}
+& The resolved 184-module fusion tensor and the 920-dimensional
+ordinary Zhu algebra generated by the quadratic classes.\\
+\path{ope/pair_local_commutant.py}, \path{y_weight_eight_audit.py}
+& Exact single-factor local kernels, combined with the all-weight
+separation theorem to give the full-module dimension-$13$ result.\\
+\path{ope/coordinate_transport_independent.py},
+\path{coordinate_transport_verify.py}
+& Two different universal mode algorithms for the cylinder conversion
+and commutativity through $I_7$, over $\mathbb Q[c]$.\\
+\path{review/review_notes.txt}
+& Independent review, qualifications and corrected claim boundaries.\\
+\bottomrule
+\end{longtable}
+
+The run manifest distinguishes complete certificates from superseded
+exploratory calculations. A calculation is not promoted to a theorem
+merely because a candidate script exists. The completed Fock ranks
+through weight seven are finite inputs to the independent rational
+Jacobi obstruction and the all-weight closure proof. The interrupted
+direct weight-eight enumeration contributes no rank assertion to that
+proof. The BRST, orbifold, ordinary-generation and local-separation
+theorems have the distinct arguments given in the text.

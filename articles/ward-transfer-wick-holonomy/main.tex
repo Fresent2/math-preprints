@@ -33,14 +33,19 @@
 \setlength{\emergencystretch}{3em}
 \setlist{nosep,leftmargin=*}
 \setlength{\tabcolsep}{5pt}
-\hypersetup{pdftitle={Ward Transfer, Current Rigidity and Wick Holonomy in Doubled Chern-Simons Theory},pdfsubject={Original-field source remainders, proper jets, Gaussian residual implementation and quantum holonomy contacts}}
-\title{Ward Transfer, Current Rigidity and Wick Holonomy in Doubled Chern-Simons Theory}
+
 \abstract{A quantum doubly-affine Harish--Chandra correspondence must preserve both the residual source Ward identity and the product of non-Abelian holonomy observables. We test this compatibility in the actual three-pole $SL_2^2/SL_{2,\mathrm{diag}}$ model. An explicit original-field calculation shows that an off-shell background Hessian omits a nonzero curvature-tadpole Ward term; regular local Hessian corrections cannot repair it while the linear gauge law is fixed. We construct a nonlinear proper-gauge slice on the compact spectral curve in mixed Sobolev spaces and derive its exact curvature-source section and temporal primitive. On the positive Gaussian target, the residual affine canonical action has a strict all-mode unitary implementation. Nevertheless, separate current Lie closure rigidly fixes the local first-order frames, and the normalized local multiplier is the raw group exponential. Its global analytic continuation has a trivial field-dependent limit in this Gaussian completion. A renormalized Wick matrix survives: its exact two-point kernel is $(1+c)e^c+\sinh c$, and its trace gives a nontrivial residual invariant distribution in the sharp subcritical range. Explicit root contractions show that its ordinary determinant and one-sided exchange require joint renormalization. Changing to Wick fusion repairs a point inverse but fails a separated-point residual Ward test, even on the actual constraint surface. A covariantly transported contraction cancels this failure and produces the missing current-source contact at coincidence. Substitution of the common momentum connection also requires a new cross-site canonical contact: freezing its contraction coefficients produces a nonzero associator on the constraint surface, even on classically invariant inputs. Its leading term is a removable Hochschild coboundary, but a consistent repair must also transport the BRST differential. Strict gauge-arrow composition is shown separately not to determine the transverse implementation-line connection. These results establish concrete obstructions and constructive target fields without identifying a Gaussian index with the original consistent quantum anomaly. The full four-dimensional source-to-BFV comparison and physical Wilson fusion law remain open.}
 \keywords{four-dimensional Chern--Simons theory, Ward identities, BV--BFV quantization, holonomy, quantum groups, Gaussian representations}
-\makeatletter\gdef\@fpheader{}\makeatother
+\title{Ward Transfer, Current Rigidity and Wick Holonomy in Doubled Chern-Simons Theory}
 \author{Wentao Zeng}
 \preprint{25 November 2026}
-\hypersetup{pdftitle={Ward Transfer, Current Rigidity and Wick Holonomy in Doubled Chern-Simons Theory},pdfauthor={Wentao Zeng}}
+\makeatletter
+\renewcommand{\@fpheader}{}
+\makeatother
+\renewcommand{\afterLogoSpace}{}
+\hypersetup{colorlinks=true, linkcolor=blue, citecolor=blue, urlcolor=blue,
+  pdfborder={0 0 0}, pdfauthor={Wentao Zeng},
+  pdftitle={Ward Transfer, Current Rigidity and Wick Holonomy in Doubled Chern-Simons Theory}}
 \begin{document}
 \maketitle
 
@@ -165,7 +170,7 @@ The source remainder is an original-field classical statement; the
 jet calculation is a local formal statement with a paired regulator;
 the Gaussian representation, continuum fields and Wick contacts are target statements.
 No one of these labels is silently promoted to an original
-four-dimensional quantum theorem. Section~\ref{sec:consequences}
+four-dimensional quantum theorem. Section~\ref{sec:13}
 states the first missing equality and the exact status of the
 Harish--Chandra proposal.
 
@@ -174,7 +179,7 @@ Harish--Chandra proposal.
 
 % BEGIN sections/02_conventions.tex
 \section{Fixed physical data and inherited normalization}
-\label{sec:conventions}
+\label{sec:2}
 
 We use $W=\R_t\times S^1_x$, with $x$ of period $2\pi$, and
 \begin{equation}
@@ -189,7 +194,7 @@ With $B(X,Y)=\Tr_2(XY)$, the original physical forms are
 \begin{equation}
  \kappa_\g=-2(B_1+B_2),\qquad \kappa_\h=-4B,
  \qquad \Kill_\h=\Tr_\f(\ad\,\ad)=4B.
- \label{eq:physical-forms}
+ \label{2.2}
 \end{equation}
 We identify $\h$ with its diagonal image and write
 $\f=\{(X,-X)\}$. Thus $(X,0)^\h=(X/2,X/2)$.
@@ -201,7 +206,7 @@ the composite full right current is
  \Lambda_i=\Ad_{\gamma_i}\Gamma_i-\ell_i\gamma_i'\gamma_i^{-1},
  \qquad \Delta_i=\Lambda_i^\h,\qquad
  C_\infty=\sum_i(\Gamma_i-\Lambda_i)^\h.
- \label{eq:physical-currents}
+ \label{2.3}
 \end{equation}
 Only $\Delta_i$ is an $\h$-valued current. Projection to $\h$ does
 not commute with holonomy. In the regular formal chart
@@ -212,7 +217,7 @@ $\gamma_i=e^{q_i}$ define
  \Gamma_i&=-E_+(\ad_{q_i})^{-1}p_i
        +\ell_iE_+(\ad_{q_i})^{-1}g(\ad_{q_i})q_i',\\
  C_\infty&=\sum_i([q_i,p_i]+\ell_iq_i')^\h.
- \label{eq:exact-moment}
+ \label{2.7}
 \end{align}
 Every quotient denotes its regular power series at zero. No inverse
 of $\ad_q$ at a singular orbit and no global logarithm are assumed.
@@ -225,7 +230,7 @@ completion and, separately, in the target Wick prescription is
  I_\h=\frac12\sum_\zeta(\alpha_\zeta+\beta_\zeta),\qquad
  I_\f=\frac12\left(\sum_\zeta\alpha_\zeta+
                               \sum_{q\in P}\epsilon_q\right).
- \label{eq:inherited-index}
+ \label{2.8}
 \end{equation}
 The signs at the zeros are ordered as $(-\tfrac12,+\tfrac12)$:
 \begin{center}
@@ -248,14 +253,14 @@ For subsequent status statements fix
  \chi_K(\xi,\eta)=-\frac1{2\pi i}\int K(\xi,\eta')dx,
  \qquad \A=\frac1{2\nu}[\widehat\Omega,\widehat\Omega],
  \qquad \widehat Q^2=\nu^{-1}\ad_\A.
- \label{eq:curvature-conventions}
+ \label{2.9}
 \end{equation}
 If a Ward map produces $\A_{\rm aff}=\nu\chi_K(c,c)/2$, the inherited
 local detector is
 \begin{equation}
  D[\A_{\rm aff}]=-
        \frac\nu{24\pi i}[K(c,[c,c])].
- \label{eq:detector-normalization}
+ \label{2.10}
 \end{equation}
 For $K=-8B$ this is $2\nu[\omega_3^B]/(\pi i)$, where
 $\omega_3^B=B(c,[c,c])/6$. In the alternative normalized detector
@@ -270,13 +275,13 @@ been constructed.
 
 % BEGIN sections/03_original_source.tex
 \section{An original-field obstruction to a Hessian-only Ward transfer}
-\label{sec:original-source}
+\label{sec:3}
 
 \subsection{The source and the actual domain}
 
 The action being tested is the bulk Chern--Simons difference, the
 coupled pole term and the differentiability improvements of
-Stedman~\cite[eqs.~(15), (19)--(23)]{Stedman}. In the physical pairing
+Stedman~\cite{Stedman}. In the physical pairing
 convention its bulk coefficient is $c_0=i/(8\pi^2)$. Proper gauge
 parameters are smooth pairs whose values agree at every actual pole;
 the zeros have the specified Laurent conditions on the connections.
@@ -298,11 +303,11 @@ gives
 \begin{align}
  S_1&=2c_0\int\omega\wedge
        \{\kappa_\g(\alpha,F_a)-\kappa_\h(\beta,F_a)\},
-       \label{eq:original-tadpole}\\
+       \label{3.2}\\
  S_2&=c_0\int\omega\wedge
        \{\kappa_\g(\alpha,D_a\alpha)
                            -\kappa_\h(\beta,D_a\beta)\}.
-       \label{eq:original-hessian}
+       \label{3.3}
 \end{align}
 The background values of the two Chern--Simons terms cancel.
 Their first variations do not cancel for independent proper
@@ -313,25 +318,25 @@ Write the proper gauge law at fixed source as
 \begin{equation}
  s_0\alpha=D_a\varepsilon_A,\qquad
  s_1\alpha=[\alpha,\varepsilon_A],
- \label{eq:proper-law}
+ \label{3.4}
 \end{equation}
 and similarly in the $B$ sector. These terms are the linear and
 field-dependent parts of the original law, not two independent
 symmetries.
 
-\begin{proposition}[The first missing original-field Ward term]
-\label{prop:offshell-ward}
+\begin{proposition}
+\label{3.1}
 For arbitrary common sources,
 \begin{equation}
  s_0S_2=-s_1S_1.
- \label{eq:ward-remainder}
+ \label{3.5}
 \end{equation}
 The two sides are generally nonzero on the original proper-gauge
 domain. On a linear gauge orbit in the numerator,
 \begin{equation}
  S_2(D_a\psi,0)=c_0\int\omega\wedge
                           \kappa_\g(D_a\psi,[F_a,\psi]).
- \label{eq:pure-gauge-hessian}
+ \label{3.6}
 \end{equation}
 Consequently the original Hessian is not by itself a proper-gauge
 complex for a nonflat residual source.
@@ -339,8 +344,8 @@ complex for a nonflat residual source.
 
 \begin{proof}
 The identity $D_a^2=[F_a,-]$, invariance of the pairing and integration
-by parts give~\eqref{eq:ward-remainder}. They give
-\eqref{eq:pure-gauge-hessian} directly after substituting
+by parts give~\eqref{3.5}. They give
+\eqref{3.6} directly after substituting
 $\alpha=D_a\psi$. To exhibit nonvanishing without imposing a new
 boundary condition, take $F_a=Hdt\wedge dx$ on a worldsheet patch,
 where $H=\operatorname{diag}(1,-1)$, and put
@@ -355,7 +360,7 @@ Writing $\omega=\varphi(z)dz$, choose a nonzero real smooth bump
 $\rho$ supported in $U$ and set
 \begin{equation}
  u=\rho,\qquad v=\frac{\bar z\rho}{\varphi(z)}.
- \label{eq:proper-witness}
+ \label{3.8}
 \end{equation}
 The form $\varphi$ is holomorphic and nonzero on $U$, so this is an
 allowed smooth parameter. Its spectral density is
@@ -377,7 +382,7 @@ and its second-order identity is exactly
 \begin{equation}
  S_2(D_a\psi,0)
    +S_1\bigl(\tfrac12[D_a\psi,\psi],0\bigr)=0.
- \label{eq:orbit-cancellation}
+ \label{3.10}
 \end{equation}
 The omitted term is therefore known explicitly. It is a classical
 source vertex, not an anomaly-canceling quantum field added to the
@@ -385,8 +390,8 @@ theory.
 
 \subsection{Which local corrections cannot repair the failure}
 
-\begin{theorem}[No repair within the fixed linear Gaussian prescription]
-\label{thm:hessian-no-repair}
+\begin{theorem}
+\label{thm:3.2}
 Keep the proper linear law $D_a\varepsilon$ and the original
 flat-source Hessian. Let $R(a)$ be a finite-order local differential
 operator, regular in background jets, with $R(0)=0$. Without a
@@ -400,7 +405,7 @@ After removing the nondegenerate cyclic pairing and an irrelevant
 constant factor, gauge degeneracy would require
 \begin{equation}
        (D_a+R(a))D_a=0.
-       \label{eq:forbidden-hessian-identity}
+       \label{3.11}
 \end{equation}
 Take $a=\lambda a_1$ and choose $\varepsilon$ constant on a small
 open set where $[da_1,\varepsilon]\ne0$. Then
@@ -410,7 +415,7 @@ open set where $[da_1,\varepsilon]\ne0$. Then
 \end{equation}
 Finite derivatives do not remove a formal power of $\lambda$.
 The order-$\lambda$ coefficient contradicts
-\eqref{eq:forbidden-hessian-identity}. A bump extends the test to a
+\eqref{3.11}. A bump extends the test to a
 proper parameter in the original domain; the contradiction is local
 on its constant plateau.
 \end{proof}
@@ -433,7 +438,7 @@ The shifted original BV action has the schematic exact form
  =S[a+\alpha]
   +\langle\alpha^*,D_ac+[\alpha,c]\rangle
   -\tfrac12\langle c^*,[c,c]\rangle,
- \label{eq:shifted-bv}
+ \label{3.13}
 \end{equation}
 with the second sector, boundary improvements and their signs
 understood as in the original doubled action. Its Taylor expansion
@@ -448,11 +453,11 @@ changes the problem before any quantum loop is evaluated.
 
 % BEGIN sections/04_darboux_source.tex
 \section{The residual source, curvature insertion and endpoint}
-\label{sec:darboux-source}
+\label{sec:4}
 
 \subsection{An original-field residue calculation}
 
-The one-leg vertex in~\eqref{eq:original-tadpole} has a direct image
+The one-leg vertex in~\eqref{3.2} has a direct image
 in the actual residual variables. Normalize the linear transverse
 primitives at infinity and write
 \begin{equation}
@@ -467,14 +472,14 @@ $dz\wedge d\bar z=-2i\,d\Re z\wedge d\Im z$,
 \begin{equation}
  \int_C\omega\wedge\bar\partial\chi
        =2\pi i\sum_{q\in P}k_q\chi(q).
- \label{eq:source-residue}
+ \label{4.2}
 \end{equation}
 For example $\bar\partial(1/z)=\pi\delta^{(2)}(z)$ verifies this
 sign on a compactly supported test function. Infinity is included
 in the global residue formula before the normalization is imposed.
 
-\begin{proposition}[Transfer of the original curvature tadpole]
-\label{prop:residue-tadpole}
+\begin{proposition}
+\label{4.1}
 For compact temporal support, or after adding the $a_x$-polarization
 endpoint $+[G]/2$ to the raw symmetric Chern--Simons primitive,
 the original source term, to first order in fluctuations and for
@@ -482,7 +487,7 @@ arbitrary common curvature, becomes
 \begin{equation}
  S_1=\sum_{i\ {\rm finite}}\ell_i\int_W
                               \kappa(q_i,F_{tx})\,dt\,dx.
- \label{eq:residue-tadpole}
+ \label{4.3}
 \end{equation}
 The pole and zero improvements have no first-order contribution
 on the common background used here.
@@ -491,7 +496,7 @@ on the common background used here.
 At a pole the complementary background and the matched $\h$
 difference vanish. At a zero a common regular background has no
 Laurent residue. Substitute the transverse primitives into
-\eqref{eq:original-tadpole} and use~\eqref{eq:source-residue}.
+\eqref{3.2} and use~\eqref{4.2}.
 Its coefficient is $i(-2\pi i)/(4\pi^2)=1/(2\pi)$.
 The normalized infinity term vanishes, leaving
 $k_i/(2\pi)=\ell_i$ at every finite pole.
@@ -511,22 +516,22 @@ statement. Start with the actual canonical source action
 \begin{equation}
  S_D=\int dt\,dx\left\{\sum_i\kappa(p_i,\dot q_i)
                  -\mathcal H_D+\kappa_\h(a_t,C_\infty)\right\}.
- \label{eq:darboux-source-action}
+ \label{4.4}
 \end{equation}
 For an arbitrary common spatial source use the canonical translation
 \begin{equation}
  p_i=P_i-\ell_i a_x,
  \qquad D_\mu q=\partial_\mu q+[a_\mu,q].
- \label{eq:source-translation}
+ \label{4.5}
 \end{equation}
 It gives
 \begin{equation}
  C_\infty=\sum_i([q_i,P_i]+\ell_iD_xq_i)^\h.
- \label{eq:covariant-moment}
+ \label{4.6}
 \end{equation}
 
-\begin{theorem}[Exact target source completion]
-\label{thm:exact-source}
+\begin{theorem}
+\label{thm:4.2}
 In the regular Darboux chart,
 \begin{align}
  \Gamma_i&=\ell_i a_x+\widetilde\Gamma_i,\nonumber\\
@@ -535,7 +540,7 @@ In the regular Darboux chart,
  \Lambda_i&=\ell_i a_x+\widetilde\Lambda_i,\qquad
  \widetilde\Lambda_i=e^{\ad_{q_i}}\widetilde\Gamma_i
                         -\ell_iE_+(\ad_{q_i})D_xq_i.
- \label{eq:covariant-currents}
+ \label{4.8}
 \end{align}
 The tilded fields transform adjointly. If $H_a$ is the original
 complete Hamiltonian expressed in them, then
@@ -545,7 +550,7 @@ complete Hamiltonian expressed in them, then
   +\sum_i\ell_i\kappa(q_i,F_{tx})-\mathcal H_a\right\}
                 -[G]_{t_-}^{t_+},\\
  G(a_x,q)&=\sum_i\ell_i\int_{S^1}\kappa(a_x,q_i)dx.
- \label{eq:source-completion}
+ \label{4.10}
 \end{align}
 All finite-pole, infinity and zero contributions are included in
 $H_a$; no BF coordinate or spatial mode is omitted.
@@ -553,14 +558,14 @@ $H_a$; no BF coordinate or spatial mode is omitted.
 
 \begin{proof}
 The identity $E_+(u)-ug(u)=1$ proves the formula for $\Gamma_i$
-after~\eqref{eq:source-translation}. Substitution into the original
+after~\eqref{4.5}. Substitution into the original
 $\Lambda_i$ proves the second formula. In the complementary pole
 terms and the complementary infinity term, $a_x$ has zero
 $\f$ projection. In either spectral current at a regular zero, the
 sum of affine shifts is $a_x\varphi(\zeta)/(2\pi)=0$.
 Thus no unlisted shift survives in the complete Hamiltonian.
-Finally substitute~\eqref{eq:source-translation} into
-\eqref{eq:darboux-source-action} and integrate the term
+Finally substitute~\eqref{4.5} into
+\eqref{4.4} and integrate the term
 $-\ell_i\kappa(a_x,\dot q_i)$ by parts in time and the multiplier
 derivative term by parts on the periodic circle. Invariance of
 $\kappa$ combines the remaining source terms into $F_{tx}$.
@@ -571,7 +576,7 @@ The mixed source variation of the curvature vertex is
 \begin{equation}
  \delta_v\delta_u S_D\big|_{F}
        =\sum_i\ell_i\int_W\kappa(q_i,[u_t,v_x])\,dt\,dx.
- \label{eq:source-seagull}
+ \label{4.11}
 \end{equation}
 This is a functional mixed Hessian with independent temporal and
 spatial source variations. Exchanging the two variations does not
@@ -584,7 +589,7 @@ The background BRST transformations are
  sq_i=[q_i,c],\quad sP_i=[P_i,c],\quad
  sa_\mu=\partial_\mu c+[a_\mu,c],\quad sc=-\tfrac12[c,c].
 \end{equation}
-They leave the bulk density in~\eqref{eq:source-completion} invariant
+They leave the bulk density in~\eqref{4.10} invariant
 and give
 \begin{equation}
        sG=\sum_i\ell_i\int\kappa(c',q_i)dx.
@@ -595,8 +600,8 @@ exact whenever the regulated coordinate multiplication is defined:
 the commutator series with a momentum terminates after one step.
 It creates no additional affine central term by itself.
 
-Proposition~\ref{prop:residue-tadpole} establishes the original
-first-order source insertion. Theorem~\ref{thm:exact-source}
+Proposition~\ref{4.1} establishes the original
+first-order source insertion. Theorem~\ref{thm:4.2}
 establishes the exact target source action. Their agreement is a
 useful classical compatibility, but does not identify a complex
 quantum determinant or a renormalized equal-time contact. In
@@ -606,7 +611,7 @@ regulator and its renormalized insertions induce that same operator
 without the source, ghost and endpoint terms just displayed.
 
 \subsection{A temporal contact left by a spatial contraction}
-\label{sec:spatial-contact}
+\label{sec:4.3}
 
 The first missing operator can be made explicit before any
 determinant is evaluated. Let $(i,p,h)$ contract a source-independent
@@ -630,7 +635,7 @@ $f=[D_t,\delta]=dx\ad(F_{tx})$. The same change of variables gives
 \begin{equation}
  T^{-1}D_tT=D_t+N_F,
  \qquad \boxed{N_F=-hf+Pfh},\qquad PN_FP=0.
- \label{eq:first-temporal-contact}
+ \label{4.17}
 \end{equation}
 This is an exact algebraic identity, conditional only on the
 displayed spectral contraction. It is not a statement that the
@@ -642,7 +647,7 @@ elliptic propagator may contain the adjoint of a spatial derivative,
 which lowers that degree. It can close a contraction with $N_F$.
 Neither $PN_FP=0$ nor nilpotence of $K_0$ sets those contractions
 to zero. The transformed two-source computation must therefore
-include~\eqref{eq:first-temporal-contact}, the gauge-fixing and
+include~\eqref{4.17}, the gauge-fixing and
 ghost variations, and their seagulls. This identifies a concrete
 remaining term in the original Ward comparison.
 
@@ -651,7 +656,7 @@ remaining term in the original Ward comparison.
 
 % BEGIN sections/05_mixed_slice.tex
 \section{An exact global spectral slice with mixed regularity}
-\label{sec:mixed-slice}
+\label{sec:5}
 
 The failure of a nonlinear action on the weighted first-order
 completion has a constructive classical repair.  The repair uses
@@ -673,7 +678,7 @@ modifications.  No pole modification is included in $F_j$.  Define
                       \text{ at every actual pole}\},\\
  Y_j^{s-1}&=H^{s-1}(C,F_j\otimes\overline K_C).
  \end{split}
- \label{eq:mixed-relative-spaces}
+ \label{5.1}
 \end{equation}
 At a pole these are conditions on the original physical coefficient.
 At a permitted Laurent pole at a zero, $f=u/w$ and the numerator
@@ -697,10 +702,10 @@ of that uncompleted strict core or infer a missing restriction on
 proper ghosts.  The source's residue condition alone does not specify
 a unique Hilbert completion of an opposite-chirality zero numerator.
 
-\begin{lemma}[Actual-core density and nonlinear closure]
-\label{lem:mixed-core}
+\begin{lemma}
+\label{thm:5.1}
 The smooth point core and the strict-Laurent comparison core are dense in
-\eqref{eq:mixed-relative-spaces}.  The relative meromorphic
+\eqref{5.1}.  The relative meromorphic
 $\bar\partial:X_j^s\to Y_j^{s-1}$ is bounded Fredholm.  All
 nonlinear Chern--Simons and proper BRST brackets are continuous in
 the corresponding graded relative scale.  The physical cyclic
@@ -714,7 +719,7 @@ smooth bump functions.  Near a zero a smooth numerator has the
 decomposition
 \begin{equation}
  u=u(0)+wa(w,\bar w)+\bar w b(w,\bar w).
- \label{eq:mixed-hadamard}
+ \label{5.2}
 \end{equation}
 Cut the last term off in a radius-$\varepsilon$ disc.  Its omitted
 part has $H^s$ norm $O(\varepsilon^{2-s})$, by the two-dimensional
@@ -737,7 +742,7 @@ The Sobolev product estimates in two dimensions give
 \begin{equation}
  H^sH^s\subset H^s,
  \qquad H^sH^{s-1}\subset H^{s-1},\qquad s>1.
- \label{eq:mixed-sobolev-products}
+ \label{5.3}
 \end{equation}
 At a pole, $\h_\Delta$ preserves every $L_j$, and
 $[L_+,L_-]\subset L_2$.  At a zero each A- or B-sector singularity
@@ -764,7 +769,7 @@ Cauchy inverse normalized at infinity.  It is bounded and satisfies
 \begin{equation}
  \bar\partial R_0f=f,
  \qquad R_0\bar\partial u=u-u(\infty).
- \label{eq:normalized-cauchy}
+ \label{5.4}
 \end{equation}
 Here $H^{0,1}(\mathbb P^1)=0$ gives surjectivity, and bounded point
 evaluation fixes the constant kernel.  Choose smooth real bumps
@@ -775,7 +780,7 @@ supports avoiding every zero and infinity.  Set
  &\iota_0(q)&=-\bar\partial Jq,\nonumber\\
  Pf&=-\left((R_0f)_A(p_i)-\iota((R_0f)_B(p_i))\right)_i,
  &hf&=R_0f+JPf.
- \label{eq:explicit-proper-contraction}
+ \label{5.5}
 \end{align}
 Here $\iota:\h\hookrightarrow\g$ is the given embedding;
 $\iota_0$ is the displayed finite-dimensional section.  Direct
@@ -784,7 +789,7 @@ evaluation proves
  P\iota_0=1,\qquad
  \bar\partial h=1-\iota_0P,\qquad
  h\bar\partial c=c,\qquad h\iota_0=0,
- \label{eq:proper-contraction-identities}
+ \label{5.6}
 \end{equation}
 where $c$ is any based proper ghost.  Indeed $hf$ has matching
 $A/B$ values at every finite pole and vanishes at infinity.
@@ -807,8 +812,8 @@ smooth, with surjective derivative by disjoint bump functions.
 Hence the original matching conditions define a split Banach Lie
 subgroup.  Denote its based subgroup by $\mathcal G_b^s$.
 
-\begin{theorem}[Global spectral proper slice]
-\label{thm:mixed-proper-slice}
+\begin{theorem}
+\label{thm:5.2}
 Every sufficiently small transverse pair
 $\mathcal A_{\bar z}\in Y_0^{s-1}$ has a unique local factorization
 \begin{equation}
@@ -816,11 +821,11 @@ $\mathcal A_{\bar z}\in Y_0^{s-1}$ has a unique local factorization
    =\Phi(g,q)
    =g^{-1}\iota_0(q)g+g^{-1}\bar\partial g,
  \qquad g\in\mathcal G_b^s,\quad q\in\g^n.
- \label{eq:global-proper-slice}
+ \label{5.7}
 \end{equation}
 The $q_i$ are the regular logarithms of the actual relative group
 fields $\gamma_i$ used in the Darboux chart.  The inverse derivative
-at the origin is $(h,P)$ of~\eqref{eq:explicit-proper-contraction}.
+at the origin is $(h,P)$ of~\eqref{5.5}.
 The construction is analytic, uses the entire compact curve, and
 is independent of the common sources $a_t,a_x$.
 \end{theorem}
@@ -834,7 +839,7 @@ normalized trivializer $U(\mathcal A_{\bar z})$ near one.  Its full
 derivative is explicit: for $\delta U=U\xi$,
 \begin{equation}
  \delta\Omega(U)=-\Ad_U(\bar\partial\xi).
- \label{eq:full-trivializer-derivative}
+ \label{5.8}
 \end{equation}
 This is a nonlinear solution operator on the full spectral domain.
 
@@ -843,14 +848,14 @@ Define
  \gamma_i=U_B(p_i)^{-1}U_A(p_i),\qquad
  q_i=\log\gamma_i,\qquad
  \sigma(q)=\left(\exp\left(\sum_i\eta_iq_i\right),1\right).
- \label{eq:actual-q-reference}
+ \label{5.9}
 \end{equation}
 The $H$ embedding in the first formula is understood.  The supports
 are disjoint, so $[Jq,\bar\partial Jq]=0$ pointwise.  Therefore
 \begin{equation}
  -\bar\partial\sigma\,\sigma^{-1}
        =-\bar\partial Jq=\iota_0(q)
- \label{eq:exact-linear-reference}
+ \label{5.10}
 \end{equation}
 exactly, despite the non-Abelian exponential.
 
@@ -859,20 +864,20 @@ $U_A(p_i)=U_B(p_i)e^{q_i}$ and hence
 \begin{equation}
  g_A(p_i)=e^{q_i}U_A(p_i)^{-1}
           =U_B(p_i)^{-1}=g_B(p_i).
- \label{eq:actual-proper-matching}
+ \label{5.11}
 \end{equation}
 Also $g(\infty)=1$.  Thus $g$ is an actual based proper
 transformation, and $U=g^{-1}\sigma$ gives
-\eqref{eq:global-proper-slice}.  The construction is unique in the
+\eqref{5.7}.  The construction is unique in the
 regular logarithmic chart.  Differentiating at arbitrary points,
 with $\xi=g^{-1}\delta g$, gives
 \begin{equation}
  \delta\mathcal A_{\bar z}
     =\bar D_{\mathcal A}\xi
          +\Ad_{g^{-1}}\iota_0(\delta q).
- \label{eq:full-slice-derivative}
+ \label{5.12}
 \end{equation}
-At the origin~\eqref{eq:proper-contraction-identities} gives the
+At the origin~\eqref{5.6} gives the
 claimed inverse.  No source enters any spectral construction.
 \end{proof}
 
@@ -884,7 +889,7 @@ transformation acts by
  U\longmapsto k^{-1}U,
  \qquad q\longmapsto q,
  \qquad g\longmapsto gk.
- \label{eq:full-proper-action-slice}
+ \label{5.13}
 \end{equation}
 The action is free on this trivialized stratum: a stabilizer becomes
 a holomorphic matrix function after trivialization, is constant on
@@ -899,10 +904,10 @@ Dress the worldsheet fields by
 \begin{equation}
  \mathcal B_\mu
    =g\mathcal A_\mu g^{-1}-(\partial_\mu g)g^{-1}.
- \label{eq:global-dressed-worldsheet}
+ \label{5.14}
 \end{equation}
 Then $q$ and $\mathcal B_\mu$ are invariant under the full proper
-action~\eqref{eq:full-proper-action-slice}.  At poles, the value of
+action~\eqref{5.13}.  At poles, the value of
 $g$ is the actual common $H$ value and its worldsheet derivative is
 in the common $\h$ tangent, so every light-cone condition is
 preserved.  At a zero, the transformed Laurent numerator is
@@ -916,7 +921,7 @@ $\alpha_\mu$ and $\mathcal A_{\bar z}$,
  \delta_a\mathcal B_\mu=\Ad_g(\delta a_\mu),\qquad
  \delta_ag=\delta_aq=0,\qquad
  \delta_a\delta_b\mathcal B_\mu=0.
- \label{eq:source-retaining-classical-chart}
+ \label{5.15}
 \end{equation}
 All classical source insertions therefore retain their full
 nonlinear chain rule.  The analytic coordinate change also gives
@@ -933,7 +938,7 @@ small $q_i(t,x)$ set
  A_{\bar z}=-\bar\partial\sum_i\eta_iq_i,
  \quad B_{\bar z}=0,
  \qquad A_\mu=B_\mu=a_\mu.
- \label{eq:exact-original-source-section}
+ \label{5.16}
 \end{equation}
 Every original boundary condition holds, and
 $\gamma_i=e^{q_i}$ exactly.  On this section the original action
@@ -948,7 +953,7 @@ calculation therefore gives
     =\sum_i\ell_i\int_W\kappa(q_i,F_{tx})
        -\frac12[G]_{t_i}^{t_f},
  \qquad \ell_i=\frac{k_i}{2\pi},
- \label{eq:exact-section-curvature}
+ \label{5.17}
 \end{equation}
 Indeed the local raw density after the spectral residue is
 \begin{equation}
@@ -956,7 +961,7 @@ Indeed the local raw density after the spectral residue is
   \kappa(q_i,F_{tx})
   +\frac12\partial_x\kappa(q_i,a_t)
   -\frac12\partial_t\kappa(q_i,a_x)\right].
- \label{eq:raw-section-density}
+ \label{5.18}
 \end{equation}
 The spatial derivative integrates to zero on the circle.  These
 formulas hold for all small $q$, not merely to first order in $q$.  Compact
@@ -968,7 +973,7 @@ retained, the raw source symplectic potential is
        \bigl(\kappa(q_i,\delta a_x)-\kappa(a_x,\delta q_i)\bigr),
  \qquad
  G=\sum_i\ell_i\int\kappa(a_x,q_i).
- \label{eq:section-temporal-primitive}
+ \label{5.19}
 \end{equation}
 The two polarized choices are explicit:
 \begin{align}
@@ -980,7 +985,7 @@ The two polarized choices are explicit:
        =\sum_i\ell_i\int_W\kappa(q_i,F_{tx}),\nonumber\\
  S_q&=S_{\mathrm{raw}}-\tfrac12[G]
        =\sum_i\ell_i\int_W\kappa(q_i,F_{tx})-[G].
- \label{eq:source-section-polarizations}
+ \label{5.20}
 \end{align}
 Thus $S_{a_x}-S_q=[G]$, while the raw-to-polarized half-boundaries
 are retained separately.  The $q$ polarization has the $-[G]$ in
@@ -1000,7 +1005,7 @@ $a_x^h=h^{-1}a_xh+h^{-1}\partial_xh$ give
    :=\sum_i\ell_i\int\kappa(q_i,\partial_xh\,h^{-1}),\\
  \mathcal B_{hk}(q)&=\mathcal B_h(q)+\mathcal B_k(q^h).
  \end{aligned}
- \label{eq:original-endpoint-finite-cocycle}
+ \label{5.21}
 \end{equation}
 The bulk curvature term is invariant.  Consequently the raw
 section changes by $-\tfrac12[\mathcal B_h]$ and the $q$-polarized
@@ -1027,7 +1032,7 @@ $a_x$.  The proper $A_t$ multiplier imposes the normal component of
 \begin{equation}
  F_{x\bar z}=\partial_x\mathcal A_{\bar z}
               -\bar D_{\mathcal A}\mathcal A_x.
- \label{eq:normal-spatial-constraint}
+ \label{5.22}
 \end{equation}
 The moment-map Green identity identifies the operator on a
 compatible normal $A_x$ coordinate with the cyclic transpose of
@@ -1061,13 +1066,13 @@ Ward class with the target affine index.
 
 % BEGIN sections/06_gaussian_residual.tex
 \section{A strict all-mode residual implementation in the positive target}
-\label{sec:gaussian-residual}
+\label{sec:6}
 
 The positive-scalar chamber has a nonchiral Gaussian polarization.
 This permits a direct representation theorem stronger than the
 statement that its affine index vanishes. We use the compact real
 slice $SU(2)^2/SU(2)_{\rm diag}$ and the positive forms induced by
-\eqref{eq:physical-forms}. The assertion concerns the logarithmic
+\eqref{2.2}. The assertion concerns the logarithmic
 Gaussian target. It does not construct a pointwise nonlinear group
 field or a proper-gauge implementation on original bulk fields.
 
@@ -1088,7 +1093,7 @@ For the three poles one may use the real spectral matrix
  \end{pmatrix},\qquad
  S^{\mathsf T}\operatorname{diag}(3,2,3)S
                   =\operatorname{diag}(8,64/3,64/3).
- \label{eq:spectral-covariance-matrix}
+ \label{6.2}
 \end{equation}
 Consequently the complementary site covariance is proportional to
 $\delta_{ij}/k_i$, while the propagating $\h$ covariance is
@@ -1102,7 +1107,7 @@ The resulting convenient full site covariance is
 \begin{equation}
  C_{i,n}=\frac{\hbar_{\rm phys}}{\ell_i\omega_n}\kappa_\g^{-1},
  \qquad \omega_n=|n|\ (n\ne0),\quad \omega_0=\mu>0.
- \label{eq:full-gaussian-covariance}
+ \label{6.3}
 \end{equation}
 It defines a centered Gaussian measure on
 $H^{-s}(S^1,\g_c^3)$ for every $s>0$, with Cameron--Martin space
@@ -1113,11 +1118,11 @@ $H^{1/2}$. In particular $q$ is distribution valued.
 For a smooth residual loop $h$, put $T_h=\Ad_{h^{-1}}$.
 This pointwise orthogonal transformation commutes with the constant
 site weights and preserves $H^{1/2}$. The covariance criterion for
-equivalence of centered Gaussian measures~\cite[Theorem~5.78]{DG}
+equivalence of centered Gaussian measures~\cite{DG}
 is satisfied because
 \begin{equation}
  B_h=C^{-1/2}(T_hCT_h^*-C)C^{-1/2}
- \label{eq:covariance-change}
+ \label{6.4}
 \end{equation}
 has pseudodifferential order $-1$: $[T_h,C]$ has order $-2$.
 An operator of order $-1$ on the circle is Hilbert--Schmidt.
@@ -1137,7 +1142,7 @@ Its exact scalar Hilbert--Schmidt sum is
       \frac{(\omega_{n+m}-\omega_n)^2}{\omega_n\omega_{n+m}}
  =4mH_m-4m+2+\frac{2(m-\mu)^2}{m\mu}}
  \quad(m\geq1),
- \label{eq:exact-hs-sum}
+ \label{6.6}
 \end{equation}
 where $H_m=\sum_{r=1}^m1/r$. Each infinite tail contributes
 $mH_m$, the interior interval contributes
@@ -1147,22 +1152,22 @@ a finite sum. For $\mu=1$, the first four values are
 $2,7,44/3,143/6$. The argument retains the full loop algebra;
 it is not an assertion based on a finite Fourier cutoff.
 
-\begin{theorem}[Strict Gaussian implementation of the actual residual action]
-\label{thm:strict-residual}
+\begin{theorem}
+\label{6.1}
 On $L^2(\mu)$ define
 \begin{align}
  r_h(q)&=\left(\frac{d((T_h^{-1})_*\mu)}{d\mu}(q)\right)^{1/2},\\
  S_h(q)&=\sum_i\ell_i\int\kappa(h'h^{-1},q_i)dx,\\
  (U_h\Psi)(q)&=e^{iS_h(q)/\hbar_{\rm phys}}\,r_h(q)
                                          \Psi(T_hq).
- \label{eq:strict-unitary}
+ \label{6.9}
 \end{align}
 The square root is positive. These operators are unitary and obey
 the strict group law $U_hU_k=U_{hk}$. They implement
 \begin{equation}
  q_i\longmapsto\Ad_{h^{-1}}q_i,
  \qquad p_i\longmapsto\Ad_{h^{-1}}p_i-\ell_i h^{-1}h'.
- \label{eq:physical-affine-action}
+ \label{6.10}
 \end{equation}
 There is no affine central cocycle or global sign in this
 representation. The same formula descends to effective adjoint
@@ -1191,7 +1196,7 @@ The half-density pullback implements the cotangent linear action.
 Multiplication by the displayed phase shifts the momentum by minus
 its gradient. After applying $T_h$, this is exactly
 $-\ell_i h^{-1}h'$. Thus the action agrees with the exact
-physical moment in~\eqref{eq:exact-moment}.
+physical moment in~\eqref{2.7}.
 
 For a lift with central monodromy, both $\Ad_h$ and $h'h^{-1}$
 are periodic and are unchanged if the lift is multiplied by a
@@ -1203,11 +1208,11 @@ global logarithm on every nonlinear target winding sector.
 \subsection{Generators and the exact scope of BRST closure}
 
 Let $V_\eta q=[q,\eta]$ and $A_\eta=-\ad_\eta$. Differentiating
-\eqref{eq:strict-unitary} gives the smeared generator
+\eqref{6.9} gives the smeared generator
 \begin{equation}
  \widehat C[\eta]=\nu\left(V_\eta+\tfrac12\divg_\mu V_\eta\right)
                     +\sum_i\ell_i\int\kappa(\eta,q_i')dx,
- \label{eq:gaussian-generator}
+ \label{6.13}
 \end{equation}
 where
 \begin{equation}
@@ -1235,7 +1240,7 @@ analytic-vector bounds. Differentiating the strict group law yields
 \begin{equation}
  [\widehat C[\eta],\widehat C[\xi]]
                       =\nu\widehat C[[\eta,\xi]].
- \label{eq:strict-generator-algebra}
+ \label{6.15}
 \end{equation}
 The ordinary continuous Chevalley--Eilenberg differential on the
 smooth vectors therefore squares to zero.
@@ -1257,7 +1262,7 @@ problems. The next section tests precisely that distinction.
 % Mission VII, new target-side results. This file is designed for inclusion
 % in an amsmath/amsthm manuscript. It defines no global macros.
 \section{A non-Abelian Wick contact that survives residual anomaly cancellation}
-\label{mvii:wick-intertwiner}
+\label{sec:7}
 
 The vanishing affine detector of the positive-scalar chamber does not
 by itself identify a quantum group field or its pole-current transport.
@@ -1273,21 +1278,21 @@ Fix one pole and one simple factor, with
 \begin{equation}
  \kappa=d\operatorname{Tr}_2,\qquad d=-2\ \hbox{physically},
  \qquad Q=q^aT_a,\qquad \nu=i\hbar_{\rm phys}.
- \label{mvii:wick-conventions}
+ \label{7.1}
 \end{equation}
 The exact Darboux formula for the physical source current implies
 \begin{equation}
  \Gamma_X=-p(A_X(q))+m_X(q,q'),\qquad
  A_X(q)=E_-^{-1}(\operatorname{ad}_Q)X,
  \qquad E_-(u)=\frac{1-e^{-u}}u.
- \label{mvii:one-sided-frame}
+ \label{7.2}
 \end{equation}
 Here $m_X$ is momentum-free. The independently specified full target
 current uses
 \begin{equation}
  B_X(q)=E_+^{-1}(\operatorname{ad}_Q)X,
  \qquad A_X-B_X=[Q,X].
- \label{mvii:two-frame-difference}
+ \label{7.3}
 \end{equation}
 Their difference is the exact physical moment
 $[q,p]+\ell q'$. No target current is defined by demanding the desired
@@ -1301,7 +1306,7 @@ the original site variables is
  \langle q_i^a(x)q_j^b(y)\rangle
  =\frac{\hbar_{\rm phys}}{k_i}\delta_{ij}\kappa^{ab}
        \sum_{n\ne0}\frac{e^{in(x-y)}}{|n|}.
- \label{mvii:target-q-covariance}
+ \label{7.4}
 \end{equation}
 The zero modes have a separately declared finite Gaussian reference.
 The choice of the longitudinal reference in this formula is target
@@ -1310,7 +1315,7 @@ For a smooth contraction regulator, write its coincident scalar
 coefficient as
 \begin{equation}
  \tau_i=\hbar_{\rm phys}G_{i,\epsilon}(0).
- \label{mvii:tau-definition}
+ \label{7.5}
 \end{equation}
 Thus $\tau_i=-i\nu G_{i,\epsilon}(0)$, rather than $\nu$ times a
 real positive covariance. For example, Poisson damping of the
@@ -1318,14 +1323,14 @@ oscillator contraction gives
 \begin{equation}
  \tau_i=-\frac{2\hbar_{\rm phys}}{k_i}
                       \log(1-e^{-\epsilon}).
- \label{mvii:tau-cutoff}
+ \label{7.6}
 \end{equation}
 This regularizes contractions while retaining the full loop Lie
 algebra. It is not a Fourier truncation of a non-Abelian bracket.
 
 The following formulas are coefficientwise local Wick identities.
 Their continuum meaning is a point-split contact or OPE coefficient.
-The logarithmically correlated field in~\eqref{mvii:target-q-covariance}
+The logarithmically correlated field in~\eqref{7.4}
 is a distribution; we do not assume that $e^q$ is an ordinary
 pointwise group-valued random variable.
 The Bernoulli current coefficients are used as regular germs or
@@ -1340,7 +1345,7 @@ The bare symbols we test are
 \begin{equation}
  g(q)=e^Q,\qquad \Gamma_X(q,p,q'),\qquad
  \Lambda_X(q,p,q'),
- \label{mvii:independent-wick-symbols}
+ \label{7.7}
 \end{equation}
 all Wick-ordered independently. For coordinate composites the
 Wick-to-ordinary-multiplier map is
@@ -1348,14 +1353,14 @@ Wick-to-ordinary-multiplier map is
  T_\tau=\exp\!\left(-\frac\tau2\Delta_\kappa\right),
  \qquad \Delta_\kappa=\kappa^{ab}\partial_a\partial_b,
  \qquad g_\tau=T_\tau e^Q.
- \label{mvii:wick-heat-map}
+ \label{7.8}
 \end{equation}
 The entries of $g_\tau$, being functions of commuting equal-time
 coordinates, commute as multiplication operators. Their ordinary
 product must be distinguished from multiplication of bare Wick symbols.
 
-\begin{proposition}[First non-Abelian one-sided contact]
-\label{mvii:mixed-wick-contact}
+\begin{proposition}
+\label{thm:7.1}
 For the prescription above, the local current--coordinate commutator
 has Wick symbol
 \begin{align}
@@ -1365,11 +1370,11 @@ has Wick symbol
      (\partial^{a_1}\cdots\partial^{a_n}\partial_c e^Q)
  \nonumber\\
  &=\nu gX+\nu\tau\mathcal D_X(Q)+O(\nu\tau^2),
- \label{mvii:exact-mixed-series}\\
+ \label{7.9}\\
  \mathcal D_X(Q)
  &=\kappa^{ab}(\partial_a A_X^c)
                          (\partial_b\partial_c e^Q).
- \label{mvii:contact-tensor}
+ \label{7.10}
 \end{align}
 The density formula includes the canonical spatial delta function;
 smearing the current inserts the corresponding smooth test parameter
@@ -1380,14 +1385,14 @@ and $X=H$, set $b(r)=\sinh(r)/r$. Then
  \mathcal D_H(rH)
  =-\frac{r\coth r-1}{dr}
                    \bigl(b(r)\mathbf1+b'(r)H\bigr).}
- \label{mvii:explicit-nonabelian-contact}
+ \label{7.11}
 \end{equation}
 In particular,
 \begin{equation}
  \mathcal D_H(rH)
  =-\frac r{3d}\mathbf1-\frac{r^2}{9d}H
                       -\frac{r^3}{30d}\mathbf1+O(r^4).
- \label{mvii:contact-expansion}
+ \label{7.12}
 \end{equation}
 The traceless term is a non-scalar correction of order
 $\nu\tau=O(\hbar_{\rm phys}^2)$.
@@ -1397,7 +1402,7 @@ $\nu\tau=O(\hbar_{\rm phys}^2)$.
 Because the current is momentum-linear and the other factor depends
 only on $q$, an odd commutator has exactly one canonical $pq$
 contraction. All additional contractions are the symmetric $qq$
-ones. Wick's formula gives~\eqref{mvii:exact-mixed-series}. The magnetic
+ones. Wick's formula gives~\eqref{7.9}. The magnetic
 term is a coordinate multiplication and does not contribute to this
 commutator. The identity $A_X\cdot\partial e^Q=e^QX$ gives its leading
 term.
@@ -1425,21 +1430,21 @@ $-8ar\,(b\mathbf1+b'H)/(2d)$, proving the formula. Every quotient
 has its regular Taylor value at $r=0$.
 \end{proof}
 
-The coefficient in~\eqref{mvii:explicit-nonabelian-contact} is an
+The coefficient in~\eqref{7.11} is an
 explicit logarithmically divergent contact in the stated regulator.
 We do not replace it by a claimed finite four-dimensional Wilson
 coefficient. Momentum-free current counterterms commute with the
 group composite and cannot remove it. A scalar normalization of the
 group matrix scales both the proposed Ward identity and its remainder.
 
-\begin{corollary}[Exact cancellation in the residual action]
-\label{mvii:residual-contact-cancellation}
+\begin{corollary}
+\label{thm:7.2}
 The extra contractions in the left and right current actions are
 identical. The exact physical residual action therefore satisfies
 \begin{equation}
  [\Gamma_X-\Lambda_X,g]_{\rm W}
                        =\nu(gX-Xg)
- \label{mvii:residual-gamma-action}
+ \label{7.13}
 \end{equation}
 to every order in the declared product. After the actual sum and
 diagonal projection, $\int f(x)\operatorname{Tr}g(x)dx$ is residual
@@ -1448,7 +1453,7 @@ ghost-free trace vanishes.
 \end{corollary}
 \begin{proof}
 The difference of the two frames is the linear adjoint vector field
-in~\eqref{mvii:two-frame-difference}. Its first derivative is
+in~\eqref{7.3}. Its first derivative is
 $\kappa$-skew, so its contraction with the symmetric Hessian of $e^Q$
 vanishes. All higher derivatives of that frame difference vanish.
 The remaining term is $[Q,X]\cdot\partial e^Q=e^QX-Xe^Q$.
@@ -1463,19 +1468,19 @@ contact cannot be diagnosed by the residual affine detector alone.
 
 \subsection{A determinant obstruction to the bare intertwiner}
 
-\begin{lemma}[Exact rank-one heat formula]
-\label{mvii:rank-one-heat}
+\begin{lemma}
+\label{thm:7.3}
 Let $a=-\tau/(4d)$ and $c_1(r)=b'(r)/r$. The multiplier associated
 with the independently Wick-ordered fundamental exponential is
 \begin{align}
  g_\tau
  &=e^a\bigl[(\cosh r+2ab)\mathbf1+(b+2ac_1)Q\bigr],
- \label{mvii:heated-group-matrix}\\
+ \label{7.14}\\
  \det g_\tau
  &=e^{2a}\bigl[1+4ab^2+4a^2(b^2-r^2c_1^2)\bigr]
  \nonumber\\
  &=1-\frac\tau d\left(\frac12+b^2\right)+O(\tau^2).
- \label{mvii:heated-determinant}
+ \label{7.15}
 \end{align}
 The identities are formal and regular in $r^2$.
 \end{lemma}
@@ -1493,7 +1498,7 @@ This follows equally by conjugating the radial operator by multiplication
 by $r$ and applying the one-dimensional heat operator to $r\cosh r$.
 Commuting the heat operator with the gradient gives the corresponding
 vector coefficient $e^a(b+2ab'/r)$. Since $Q^2=r^2\mathbf1$,
-taking the determinant proves~\eqref{mvii:heated-determinant}.
+taking the determinant proves~\eqref{7.15}.
 \end{proof}
 
 The determinant has unit classical term, so a matrix inverse exists
@@ -1502,14 +1507,14 @@ $g_\tau(-q)/\det g_\tau(q)$, not the independently Wick-ordered
 $e^{-q}$. This formal inverse is not a claim of a global pointwise
 inverse for a limiting quantum group field.
 
-\begin{theorem}[A scoped one-sided Ward obstruction]
-\label{mvii:determinant-obstruction}
+\begin{theorem}
+\label{thm:7.4}
 Keep $g_\tau$ and the commuting-entry product just specified, and keep
 the classical source-current action. No regular perturbative correction
 of the currents, of arbitrary operator order, can satisfy
 \begin{equation}
  [D_X,g_\tau]=\nu g_\tau X\qquad(X\in\mathfrak{sl}_2)
- \label{mvii:forbidden-bare-ward}
+ \label{7.16}
 \end{equation}
 in a neighborhood of the identity. Its first obstruction is of order
 $\nu\tau$ and, on $Q=rH$ with $X=H$, is
@@ -1517,7 +1522,7 @@ $\nu\tau$ and, on $Q=rH$ with $X=H$, is
  [D_H,\det g_\tau]
                   =-\frac{2\nu\tau}{d}b(r)b'(r)
                          +O(\nu\tau^2).
- \label{mvii:determinant-ward-remainder}
+ \label{7.17}
 \end{equation}
 A c-number renormalization of the group matrix cannot change this
 obstruction. The theorem allows a field-dependent change of that matrix,
@@ -1533,7 +1538,7 @@ $D_X=D_X^{(0)}+\tau D_X^{(1)}+\cdots$. At the first nontrivial
 order, the necessary condition is $A_X(d_1)=0$: no correction to the
 current contributes because its commutator with the unit is zero.
 On the Cartan line, $A_H=\partial_r$ and
-$d_1=-(1/2+b^2)/d$, which gives~\eqref{mvii:determinant-ward-remainder}.
+$d_1=-(1/2+b^2)/d$, which gives~\eqref{7.17}.
 The nonzero coefficient is also the direct matrix check
 \[
  \operatorname{Tr}\bigl(e^{-rH}\mathcal D_H(rH)\bigr)
@@ -1558,7 +1563,7 @@ if the fixed numerical matrix $K$ commutes with the residual
 $\mathfrak{sl}_2$. In an irreducible auxiliary representation, Schur's
 lemma makes $K$ scalar. Likewise replacing the determinant by
 $g_{11}g_{22}-\mathfrak q g_{12}g_{21}$ with a constant
-$\mathfrak q$ does not fix~\eqref{mvii:heated-determinant}: the
+$\mathfrak q$ does not fix~\eqref{7.15}: the
 Cartan test matrix is diagonal, so its off-diagonal product vanishes.
 These observations do not exclude a genuine braided action, a deformed
 moment map or noncommuting quantum matrix entries. They exclude only
@@ -1573,7 +1578,7 @@ $\sum_a[T_a,[T^a,T_b]]=C_{\rm ad}T_b$, its Wick vacuum coefficient is
  =\mathbf1-\tau C_R+
        \frac{\tau^2}{2}\left(C_R^2-\frac14C_{\rm ad}C_R\right)
        +O(\tau^3).
- \label{mvii:inverse-root-contact}
+ \label{7.18}
 \end{equation}
 Indeed the second cross-contraction is the product of the two
 symmetrized Hessians, and
@@ -1596,29 +1601,29 @@ group-valuedness:
 \begin{equation}
  \widetilde g_\tau=\frac{g_\tau}{\sqrt{\det g_\tau}}
              =\exp\!\left(\frac{\theta_\tau(r)}rQ\right).
- \label{mvii:normalized-group}
+ \label{7.19}
 \end{equation}
 The square root is the formal branch with constant term one.
 The normalized ratio of the vector and scalar coefficients in
-\eqref{mvii:heated-group-matrix} gives
+\eqref{7.14} gives
 \begin{align}
  \theta_\tau(r)
  &=r+\frac{\tau}{2d}
        \frac{\sinh r\cosh r-r}{r^2}+O(\tau^2),
- \label{mvii:radial-repair}\\
+ \label{7.20}\\
  \theta_\tau'(r)
  &=1+\frac\tau d
        \left(\frac13+\frac{r^2}{5}+\frac{2r^4}{63}+\cdots\right)
        +O(\tau^2).
- \label{mvii:radial-repair-prime}
+ \label{7.21}
 \end{align}
 It is an invertible, regular, Ad-equivariant coordinate change.
 It nevertheless does not preserve the fixed physical magnetic moment
 automatically.
 
-\begin{proposition}[Magnetic-moment and stabilizer obstruction]
-\label{mvii:radial-magnetic-obstruction}
-Consider the determinant repair~\eqref{mvii:normalized-group}, its
+\begin{proposition}
+\label{thm:7.5}
+Consider the determinant repair~\eqref{7.19}, its
 cotangent lift, an arbitrary momentum shift, and the standard magnetic
 current pair in the repaired group coordinate. These operations cannot
 preserve the original exact moment $[q,p]+\ell q'$.
@@ -1629,7 +1634,7 @@ loop $q=r(x)H$, the centralizer component
  \delta C_{\rm cent}
    =\frac{\ell\tau}{d}
             \left(\frac{r^2}{5}+O(r^4)\right)r'H+O(\tau^2).
- \label{mvii:magnetic-residual}
+ \label{7.22}
 \end{equation}
 Equivalently, the corresponding standard magnetic lifts have different
 characters on a residual Cartan stabilizer. A multiplication by a phase,
@@ -1652,7 +1657,7 @@ fixes $q=rH$ under conjugation. Its actual magnetic lift has infinitesimal
 fiber character generated by $\ell\int\kappa(\eta,q')dx$; the
 standard lift based on $\widetilde g_\tau$ instead has
 $\widetilde\ell\int\kappa(\eta,\widetilde q')dx$. The difference is
-\eqref{mvii:magnetic-residual}. A coboundary has value
+\eqref{7.22}. A coboundary has value
 $u(hq)/u(q)=1$ when $h$ fixes the base configuration, so it cannot change
 a stabilizer character. The cotangent momentum need not be fixed by
 that gauge transformation; the character is a statement about the
@@ -1665,10 +1670,10 @@ and set
 \begin{equation}
  q_1=r(x)H,\qquad q_2=-\frac32r(x)H,
  \qquad q_3=0,\qquad p_i=0,
- \label{mvii:constraint-witness}
+ \label{7.23}
 \end{equation}
 with every other component zero. Then the original $C_\infty$ vanishes
-pointwise. In the reference~\eqref{mvii:target-q-covariance}, write
+pointwise. In the reference~\eqref{7.4}, write
 $\tau_i=\hbar_{\rm phys}G_\epsilon/k_i$, so
 $\ell_i\tau_i=\hbar_{\rm phys}G_\epsilon/(2\pi)$. Even after the
 independent constant level shifts just allowed, the identified
@@ -1679,7 +1684,7 @@ diagonal-$\mathfrak h$ component becomes
  =-\frac{19\hbar_{\rm phys}G_\epsilon}{160\pi d}
                     r^2r'H
      +O(\hbar_{\rm phys}r^4r',\hbar_{\rm phys}^2).}
- \label{mvii:actual-constraint-remainder}
+ \label{7.24}
 \end{equation}
 The factor $1/2$ from diagonal projection is included. The coefficient
 is $+19\hbar_{\rm phys}G_\epsilon/(320\pi)$ for $d=-2$.
@@ -1707,7 +1712,7 @@ four-dimensional source selection of those counterterms.
 The concrete task for a physical quantum comparison is therefore to
 derive a joint source-current, group-composite, and constraint
 renormalization, or a deformed line exchange law, that resolves
-\eqref{mvii:explicit-nonabelian-contact} while respecting the original
+\eqref{7.11} while respecting the original
 magnetic lift. The residual affine anomaly and this one-sided contact
 test distinct structures. The full quantum holonomy map and the
 original doubly-affine Harish--Chandra conjecture remain open.
@@ -1718,7 +1723,7 @@ original doubly-affine Harish--Chandra conjecture remain open.
 % BEGIN sections/07_wilson.tex
 % Additional Mission VII target calculations. Include after holonomy_target.tex.
 \section{A fixed-source pole-Wilson Ward remainder}
-\label{mvii:pole-wilson-remainder}
+\label{sec:8}
 
 The preceding one-sided contact can be propagated along an independently
 specified pole-current transport. Before doing so, one must check the
@@ -1734,7 +1739,7 @@ In the exact Darboux chart, write the physical source current as
  \Gamma=-E_+^{-1}(\operatorname{ad}_q)p
                    +\ell M(\operatorname{ad}_q)q',\qquad
  M(u)=\frac{1-E_+^{-1}(u)}u.
- \label{mvii:magnetic-M}
+ \label{8.1}
 \end{equation}
 The quotient is regular; $M(u)=1/2-u/12+u^3/720+\cdots$.
 The actual residual action is
@@ -1746,23 +1751,23 @@ The actual residual action is
 At a fixed common source $a_x=0$, take the reflection-symmetric local
 contractions $C_{qq}=\tau\kappa^{-1}$, $C_{qp}^{\rm sym}=0$ and
 $C_{qq'}=0$. The coefficient heat map is the one in
-\eqref{mvii:wick-heat-map}. Momentum-free ordering terms do not affect
+\eqref{7.8}. Momentum-free ordering terms do not affect
 the centralizer test used below.
 
-\begin{proposition}[Bare source-current Ward remainder]
-\label{mvii:source-current-remainder}
+\begin{proposition}
+\label{thm:8.1}
 The independently Wick-ordered current has residual transformation
 \begin{equation}
  \delta_\eta\Gamma_{\rm W}
  =[\Gamma_{\rm W},\eta]+\ell\eta'
              +\ell\tau\mathcal R(q)\eta'+O(\tau^2),
- \label{mvii:source-Ward-defect}
+ \label{8.2}
 \end{equation}
 where
 \begin{equation}
  \mathcal R(q)=\kappa^{ab}(\partial_a M(q))
                                    \operatorname{ad}_{T_b}.
- \label{mvii:R-definition}
+ \label{8.3}
 \end{equation}
 For $\mathfrak{sl}_2$, put
 $a(r)=(r\coth r-1)/(4r^2)$. Then
@@ -1771,19 +1776,19 @@ $a(r)=(r\coth r-1)/(4r^2)$. Then
  \mathcal R(q)=-\frac{4a(r)}d\mathbf1_{
               \mathfrak{sl}_2}
         -\frac{a'(r)}{2dr}(\operatorname{ad}_q)^2.}
- \label{mvii:R-exact}
+ \label{8.4}
 \end{equation}
 On $q=rH$,
 \begin{align}
  \mathcal R(rH)H
  &=-\frac{r\coth r-1}{dr^2}H
   =\left(-\frac1{3d}+\frac{r^2}{45d}+O(r^4)\right)H,
- \label{mvii:R-Cartan}\\
+ \label{8.5}\\
  \mathcal R(rH)E
  &=-\frac{(r\coth r)'}{2dr}E,
  \qquad
  \mathcal R(rH)F=-\frac{(r\coth r)'}{2dr}F.
- \label{mvii:R-root}
+ \label{8.6}
 \end{align}
 The full right current has the same extra term, so the exact residual
 moment is unchanged.
@@ -1802,7 +1807,7 @@ $\operatorname{ad}_q$ is linear in $q$, the heat product identity gives
        -\tau\kappa^{ab}(\partial_aT_\tau M)
                                       \operatorname{ad}_{T_b}.
 \]
-This proves~\eqref{mvii:source-Ward-defect} at the stated order.
+This proves~\eqref{8.2} at the stated order.
 The terms without derivatives of $\eta$ transform covariantly because
 the coefficient heat operator is Ad-invariant.
 
@@ -1810,7 +1815,7 @@ In rank one, $M(q)=\tfrac12-a(r)\operatorname{ad}_q$. The contracted
 derivative of its second factor is
 $\sum\operatorname{ad}_{T_a}\operatorname{ad}_{T^a}=4/d$.
 The coefficient gradient is
-$\nabla_\kappa a=a'(r)q/(2dr)$, giving~\eqref{mvii:R-exact}.
+$\nabla_\kappa a=a'(r)q/(2dr)$, giving~\eqref{8.4}.
 The right-current magnetic coefficient differs by the constant identity,
 so its differentiated remainder is identical. Equivalently,
 $T_\tau([q,p]+\ell q')=[q,p]+\ell q'$.
@@ -1819,7 +1824,7 @@ $T_\tau([q,p]+\ell q')=[q,p]+\ell q'$.
 On a Cartan configuration, a coordinate-only derivative improvement
 $K(q)q'$ has inhomogeneous variation $K(q)[q,\eta']$, which vanishes
 for a Cartan stabilizer. Such terms cannot cancel
-\eqref{mvii:R-Cartan}. A constant level correction removes its constant
+\eqref{8.5}. A constant level correction removes its constant
 part, but not its field dependence. Momentum-dependent counterterms
 can change it. Also, an independently transforming common background
 connection is additional source data and supplies a different escape:
@@ -1839,7 +1844,7 @@ representation $R$, the ordinary source word is the pole transport
  \mathcal U_R(b,a)
    =\operatorname{Pexp}\left(-\int_a^b
                               \frac{\Gamma_R(s)}{\ell_1}ds\right).
- \label{mvii:pole-source-word}
+ \label{8.7}
 \end{equation}
 It is specified before assigning a doubled target image. The bare
 assignment tested here sends its connection to the independently
@@ -1864,7 +1869,7 @@ $\delta A=[A,\eta]+\eta'+\mathcal E$, the exact Duhamel identity is
  =-\eta(b)\mathcal U(b,a)+\mathcal U(b,a)\eta(a)
        -\int_a^b\mathcal U(b,s)\mathcal E(s)
                                       \mathcal U(s,a)ds.
- \label{mvii:transport-Ward}
+ \label{8.8}
 \end{equation}
 For a closed circle and periodic numerical gauge parameter, the
 endpoint term has zero auxiliary trace. This use of cyclicity is
@@ -1872,14 +1877,14 @@ legitimate because the gauge parameter has scalar matrix entries;
 cyclicity is not asserted for arbitrary matrices of differential
 operators.
 
-\begin{proposition}[A nonzero bare pole-Wilson remainder]
-\label{mvii:bare-Wilson-obstruction}
+\begin{proposition}
+\label{thm:8.2}
 At the poles of residues $3$ and $2$, choose only the first simple
 factor and put
 \begin{align}
  q_1&=A\cos x\,H,&q_2&=-\tfrac32q_1,\nonumber\\
  p_1&=\ell_1(q_1'/2-hH),&p_2&=0,
- \label{mvii:Wilson-constraint-witness}
+ \label{8.9}
 \end{align}
 with all other components zero. Then the exact original
 $C_\infty$ vanishes pointwise and the classical pole connection at
@@ -1894,14 +1899,14 @@ fundamental Wilson trace has
  \nu^{-1}[\widehat C[\eta],W_{2,\epsilon}^{\rm bare}]
    =\frac{2\pi\tau_1 A^2}{45d}\sinh(2\pi h)
      +O(\tau_1A^4,\tau_1^2).}
- \label{mvii:bare-Wilson-remainder}
+ \label{8.10}
 \end{equation}
 The corresponding center-neutral adjoint source has
 \begin{equation}
  \nu^{-1}[\widehat C[\eta],W_{3,\epsilon}^{\rm bare}]
    =\frac{4\pi\tau_1 A^2}{45d}\sinh(4\pi h)
      +O(\tau_1A^4,\tau_1^2).
- \label{mvii:adjoint-Wilson-remainder}
+ \label{8.11}
 \end{equation}
 The coefficients are independent of a normalized smooth current
 convolution on this test. They are nonzero for generic $h$ and
@@ -1913,7 +1918,7 @@ $\ell_1q_1'+\ell_2q_2'=0$, proving the actual constraint assertion,
 including its diagonal projection. The commuting Cartan current has
 $\Gamma_1=-p_1+\ell_1q_1'/2=\ell_1hH$.
 
-Equation~\eqref{mvii:source-Ward-defect} gives the additional
+Equation~\eqref{8.2} gives the additional
 connection variation
 $\tau_1\mathcal R(rH)\eta'H$, with $r=A\cos x$. Its constant
 term integrates to zero around the circle. The first nonzero term is
@@ -1922,12 +1927,12 @@ term integrates to zero around the circle. The first nonzero term is
                             =\frac{\pi\tau_1A^2}{45d}.
 \]
 The classical parallel transports in the remainder of
-\eqref{mvii:transport-Ward} multiply to $e^{-2\pi hH}$, and
+\eqref{8.8} multiply to $e^{-2\pi hH}$, and
 \[
  \operatorname{Tr}_2(e^{-2\pi hH}H)=-2\sinh(2\pi h).
 \]
 The minus sign in the Duhamel insertion gives
-\eqref{mvii:bare-Wilson-remainder}. In the adjoint representation,
+\eqref{8.10}. In the adjoint representation,
 the weights are $2,0,-2$, so the same trace is
 $-4\sinh(4\pi h)$, proving the second formula.
 A normalized convolution preserves the integral. Its classical
@@ -1946,7 +1951,7 @@ The center-neutral adjoint principal coefficient is then
        \right|_{\rm compact\ test}
    =\frac{4\pi\tau_1 A^2}{45d}\sin(4\pi h)
                          +O(\tau_1A^4,\tau_1^2).
- \label{mvii:compact-Wilson-remainder}
+ \label{8.12}
 \end{equation}
 It follows either directly or by the analytic substitutions
 $A\mapsto iA$, $h\mapsto ih$, together with the additional factor
@@ -1966,21 +1971,21 @@ depending only on $q$ is also fixed; a source-dependent or
 momentum-dependent improvement is needed.
 
 \subsection{The first target observable lift}
-\label{mvii:first-Wilson-lift}
+\label{sec:8.3}
 
 The preceding nonzero remainder is not a nontrivial BFV cohomology
 class by itself. It has an explicit fixed-source target improvement.
 This supplies a positive observable result while keeping the original
 four-dimensional source comparison separate.
 
-\begin{proposition}[A common current correction and a Wilson lift]
-\label{mvii:Wilson-lift}
+\begin{proposition}
+\label{thm:8.3}
 Use the same symmetric momentum ordering in the two currents and set
 \begin{equation}
  \Gamma_{\rm imp}=\Gamma_{\rm W}+\tau\mathcal R(q)p,
  \qquad
  \Lambda_{\rm imp}=\Lambda_{\rm W}+\tau\mathcal R(q)p.
- \label{mvii:common-current-improvement}
+ \label{8.13}
 \end{equation}
 Then each improved current transforms as a connection through first
 order in $\tau$, and their difference is the unchanged exact magnetic
@@ -1991,12 +1996,12 @@ trace is
        \operatorname{Tr}_R\bigl(
          \mathcal U(2\pi,s)\mathcal R(q(s))p(s)
                                   \mathcal U(s,0)\bigr)ds.
- \label{mvii:Wilson-counterterm}
+ \label{8.14}
 \end{equation}
 It satisfies the target lift equation
 \begin{equation}
  Q_0W_{\rm ct}=-\bigl(\widehat QW^{\rm bare}\bigr)_{O(\tau)}.
- \label{mvii:Wilson-lift-equation}
+ \label{8.15}
 \end{equation}
 Thus $W^{\rm bare}+W_{\rm ct}$ passes the residual target Ward test
 through $O(\tau)$, or through $O(\nu\tau)$ in the charge commutator.
@@ -2007,7 +2012,7 @@ The endomorphism $\mathcal R$ is Ad-equivariant. Hence
  \delta_\eta(\mathcal R(q)p)
        =[\mathcal R(q)p,\eta]-\ell\mathcal R(q)\eta'.
 \]
-Its affine term cancels~\eqref{mvii:source-Ward-defect}. The same
+Its affine term cancels~\eqref{8.2}. The same
 correction was added on both sides, so the full moment is unchanged
 before the sum and diagonal projection. Symmetric and left momentum
 orderings differ here by a term of order $\nu\tau$, which affects
@@ -2015,7 +2020,7 @@ the next order of the BRST lift rather than the displayed $O(\tau)$
 equation.
 
 The first variation of the path-ordered exponential gives
-\eqref{mvii:Wilson-counterterm}. The covariant variations of its
+\eqref{8.14}. The covariant variations of its
 transports and insertion cancel inside the closed trace; the remaining
 inhomogeneous variation is
 \[
@@ -2025,8 +2030,8 @@ inhomogeneous variation is
                                   \mathcal U(s,0)\bigr)ds.
 \]
 This is the negative of the bare remainder from
-\eqref{mvii:transport-Ward}. On the constrained witness, it is
-precisely the negative of~\eqref{mvii:bare-Wilson-remainder} (and of
+\eqref{8.8}. On the constrained witness, it is
+precisely the negative of~\eqref{8.10} (and of
 its adjoint counterpart).
 \end{proof}
 
@@ -2038,7 +2043,7 @@ The one-sided group contact becomes
 \begin{equation}
  \mathcal D_X^{\rm imp}
    =\mathcal D_X-(\mathcal R^tX)\cdot\partial e^Q.
- \label{mvii:improved-mixed-contact}
+ \label{8.16}
 \end{equation}
 In rank one $\mathcal R^t=\mathcal R$, and the explicit Cartan
 coefficient simplifies to
@@ -2046,11 +2051,11 @@ coefficient simplifies to
  \boxed{\displaystyle
  \mathcal D_H^{\rm imp}(rH)=\frac{b'(r)}{dr}H
        =\left(\frac1{3d}+\frac{r^2}{30d}+\cdots\right)H.}
- \label{mvii:improved-Cartan-contact}
+ \label{8.17}
 \end{equation}
 It remains nonzero. Its contraction with $e^{-rH}$ gives the same
 determinant obstruction $-2bb'/d$, as required by
-Theorem~\ref{mvii:determinant-obstruction}. Therefore restoring
+Theorem~\ref{thm:7.4}. Therefore restoring
 residual covariance of the pole source does not restore the bare
 group-matrix intertwining law.
 
@@ -2060,7 +2065,7 @@ $N_\tau=T_\tau M$. With a common product ordering, define
 \begin{equation}
  \Gamma_N=-p+N_\tau(q)J,\qquad
  \Lambda_N=-p+(N_\tau(q)-1)J.
- \label{mvii:factorized-Ward-completion}
+ \label{8.18}
 \end{equation}
 Since $J$ transforms adjointly, these expressions have the exact
 residual connection law and exact difference $J$ at the algebraic
@@ -2071,7 +2076,7 @@ $\mathcal R_\tau(q)p$, where
   =T_\tau E_+^{-1}+(T_\tau M)\operatorname{ad}_q-1
   =\tau\kappa^{ab}(\partial_aT_\tau M)
                             \operatorname{ad}_{T_b}.
- \label{mvii:all-order-source-contact}
+ \label{8.19}
 \end{equation}
 Its first coefficient is $\tau\mathcal R$. The all-orders statement
 is an identity in this declared algebraic target ordering; existence
@@ -2081,7 +2086,7 @@ analytic question.
 \paragraph{Residual Ward covariance does not select the current pair.}
 More generally, any regular Ad-equivariant $N(q)=M(q)+O(\hbar)$
 has the same residual transformation property in
-\eqref{mvii:factorized-Ward-completion}. This freedom can change a
+\eqref{8.18}. This freedom can change a
 physical pole-Wilson image. At one actual $SL_2^2/SL_{2,\rm diag}$
 pole, choose
 \[
@@ -2096,7 +2101,7 @@ connection Ward law fixed, but changes the first-factor Wilson image by
 \begin{equation}
  \delta W=-\frac{4\varepsilon Lr^2s^2}{\ell\mu}
                             \sinh(L\mu/\ell),\qquad L=2\pi.
- \label{mvii:Ward-compatible-image-ambiguity}
+ \label{8.20}
 \end{equation}
 Indeed $\delta\Gamma=\varepsilon J$ and
 $\delta\mu^2=-4\varepsilon r^2s^2$.
@@ -2105,7 +2110,7 @@ corresponding first symbol variation is
 \begin{equation}
  \delta W_{\rm ad}=-\frac{8\varepsilon Lr^2s^2}{\ell\mu}
                                 \sinh(2L\mu/\ell).
- \label{mvii:adjoint-image-ambiguity}
+ \label{8.21}
 \end{equation}
 This follows directly from its weights $2,0,-2$, without using a
 quantum identity between fundamental and adjoint traces.
@@ -2129,10 +2134,10 @@ from the interval endpoints. Define
 \begin{equation}
  \Omega_{R,S}=\sum_aT_R^a\otimes T_{a,S},\qquad
  \mathcal D_{R,S}(q)=\sum_aT_R^a\otimes\mathcal D_{T_a,S}(q).
- \label{mvii:mixed-tensors}
+ \label{8.22}
 \end{equation}
 The fundamental group insertion uses the explicit
-$\mathcal D$ in~\eqref{mvii:contact-tensor}. Commuting it through the
+$\mathcal D$ in~\eqref{7.10}. Commuting it through the
 independently specified bare transport gives
 \begin{align}
  [\mathcal U_{R,\epsilon}(b,a),g_{S,\tau}(x)]
@@ -2143,7 +2148,7 @@ independently specified bare transport gives
    \mathcal U_{R,\epsilon}(s,a)ds
  \nonumber\\
  &\hspace{2cm}+O(\nu\tau^2).
- \label{mvii:regulated-mixed-Wilson}
+ \label{8.23}
 \end{align}
 The ordering in this formula is part of the statement. It is the
 commutator version of Duhamel's identity and follows directly from the
@@ -2157,7 +2162,7 @@ $\Gamma_R/\ell=hH$ and $q=rH$, its additional closed-trace coefficient is
 \begin{equation}
  \Delta_{\nu\tau}[W_2,g_{2,\tau}]
        =\frac{\nu\tau}{d\ell}\sinh(2\pi h)\mathcal D_H(rH),
- \label{mvii:Wilson-D-coefficient}
+ \label{8.24}
 \end{equation}
 and after tracing the group auxiliary space,
 \begin{equation}
@@ -2165,7 +2170,7 @@ and after tracing the group auxiliary space,
  \Delta_{\nu\tau}[W_2,S_2]
  =-\frac{2\nu\tau}{d^2\ell}\sinh(2\pi h)
                       \frac{r\cosh r-\sinh r}{r^2}.}
- \label{mvii:Wilson-trace-D-coefficient}
+ \label{8.25}
 \end{equation}
 For the center-neutral adjoint pole source, the same calculation
 uses $\operatorname{Tr}_{\rm ad}(e^{-2\pi h\operatorname{ad}H}
@@ -2177,24 +2182,24 @@ uses $\operatorname{Tr}_{\rm ad}(e^{-2\pi h\operatorname{ad}H}
  \Delta_{\nu\tau}[W_3,S_2]
   &=-\frac{4\nu\tau}{d^2\ell}\sinh(4\pi h)
                     \frac{r\cosh r-\sinh r}{r^2}.
- \label{mvii:adjoint-Wilson-trace-D-coefficient}
+ \label{8.27}
 \end{align}
 The relative fundamental group insertion transforms by conjugation
 and is itself center neutral, so this version needs no fundamental
 pole lift.
 Here $\Delta_{\nu\tau}$ denotes the additional local contraction term
-in the ordered identity~\eqref{mvii:regulated-mixed-Wilson}; it does
+in the ordered identity~\eqref{8.23}; it does
 not stand for every finite term of a renormalized quantum Wilson
 commutator. Ordinary path-ordering and endpoint contributions remain
 in the displayed transports. With $\tau$ logarithmically divergent,
 the formula determines a specific logarithmic coefficient, not an
 arbitrarily chosen finite exchange phase.
-Because the bare Wilson fails Proposition~\ref{mvii:bare-Wilson-obstruction},
+Because the bare Wilson fails Proposition~\ref{thm:8.2},
 these regulated relations do not yet define a product of two classes
 in physical quantum BFV cohomology. The smoothed trace of the group
 insertion passes the residual test; its bare pole-Wilson partner does
 not. Replacing it by the lifted target Wilson of
-Proposition~\ref{mvii:Wilson-lift} replaces $\mathcal D$ by
+Proposition~\ref{thm:8.3} replaces $\mathcal D$ by
 $\mathcal D^{\rm imp}$ and supplies a residual-closed comparison to
 the checked order in that target. Neither version establishes the
 original four-dimensional source transfer.
@@ -2218,13 +2223,13 @@ The second ordered insertion of its leading term is
  K_\epsilon(s,x)K_\epsilon(t,x)
  \mathcal U(b,s)\Omega_{R,S}\mathcal U(s,t)
               \Omega_{R,S}\mathcal U(t,a)\,dsdt.
- \label{mvii:double-Casimir-insertion}
+ \label{8.28}
 \end{equation}
 It must be retained. For $R=S=\mathbb C^2$,
 \begin{equation}
  \Omega_{2,2}=\frac1d(P-\tfrac12\mathbf1),\qquad
  \Omega_{2,2}^2=\frac1{d^2}(\tfrac54\mathbf1-P).
- \label{mvii:Casimir-square}
+ \label{8.29}
 \end{equation}
 Thus the root contributions and the auxiliary representation Casimir
 are present. A contact exponential is not thereby a quantum
@@ -2241,7 +2246,7 @@ statements.
 % Main quantum claim is frame rigidity. Full N=M uniqueness is only a
 % canonical/PVA-symbol statement unless quantum contact levels are controlled.
 \section{Rigidity of a local first-order current--intertwiner realization}
-\label{mvii:current-frame-rigidity}
+\label{sec:9}
 
 The explicit Ward-compatible family above illustrates the data that
 residual covariance leaves free. Adding the separate one-sided current
@@ -2272,17 +2277,17 @@ noncommutative matrix/fusion products are outside this class. They are
 possible routes for a more general quantum completion, not excluded
 by the theorem below.
 
-\begin{lemma}[The residual Ward law fixes the form of the frame]
-\label{mvii:Ward-implies-frame-form}
+\begin{lemma}
+\label{thm:9.1}
 Write a current in this class as
 \begin{equation}
  \Gamma=-L(q)p+\ell N(q)q'+F(q).
- \label{mvii:general-first-order-current}
+ \label{9.1}
 \end{equation}
 The residual connection law implies
 \begin{equation}
  L(q)+N(q)\operatorname{ad}_q=1.
- \label{mvii:Ward-coefficient-condition}
+ \label{9.2}
 \end{equation}
 Its momentum part is therefore that of
 $-p+N(q)([q,p]+\ell q')$, and the paired full target current
@@ -2291,7 +2296,7 @@ For $\Gamma_X=\kappa(\Gamma,X)$, their vector fields are
 \begin{equation}
  A_X=(1+\operatorname{ad}_qN^t)X,
  \qquad B_X=A_X-[q,X].
- \label{mvii:general-frames}
+ \label{9.3}
 \end{equation}
 \end{lemma}
 \begin{proof}
@@ -2303,21 +2308,21 @@ $\operatorname{ad}_q^t=-\operatorname{ad}_q$. The coordinate
 multiplication $F$ does not affect the differential frame.
 \end{proof}
 
-\begin{theorem}[Regular rank-one frame rigidity]
-\label{mvii:frame-rigidity-theorem}
+\begin{theorem}
+\label{thm:9.2}
 Suppose $N$ is regular and Ad-equivariant, possibly coefficientwise
 formal in the quantum parameter. If its first-order source frames
 obey
 \begin{equation}
  [A_X,A_Y]=A_{[X,Y]},
- \label{mvii:frame-Lie-law}
+ \label{9.4}
 \end{equation}
 then necessarily
 \begin{equation}
  \boxed{\displaystyle
  A_X=E_-^{-1}(\operatorname{ad}_q)X,
  \qquad B_X=E_+^{-1}(\operatorname{ad}_q)X.}
- \label{mvii:unique-frames}
+ \label{9.5}
 \end{equation}
 Thus the nonlinear momentum frame admits no nontrivial regular
 deformation within this class. Momentum-free ordering or Schwinger
@@ -2329,11 +2334,11 @@ For the rank-one adjoint representation, a regular equivariant
 endomorphism is a combination of $1$, $\operatorname{ad}_q$ and
 $(\operatorname{ad}_q)^2$ with coefficients regular in $r^2$.
 Equivalently, using $q\cdot X=\operatorname{Tr}(qX)/2$, the most
-general frame~\eqref{mvii:general-frames} has the form
+general frame~\eqref{9.3} has the form
 \begin{equation}
  A_X=u(r)X+v(r)[q,X]+w(r)(q\cdot X)q,
  \qquad u(r)+r^2w(r)=1.
- \label{mvii:rank-one-frame-form}
+ \label{9.6}
 \end{equation}
 The last equality expresses the exact radial action. The equivariant
 form can be verified on regular semisimple $q=rH$ using its torus
@@ -2345,7 +2350,7 @@ $A_{[E,F]}=A_H=H$. Therefore $v=1/2$ pointwise. The $E$ component
 of $[A_H,A_E]=2A_E$ becomes
 \begin{equation}
  u'(r)+\frac{u(r)(u(r)-1)}r=r.
- \label{mvii:rigidity-Riccati}
+ \label{9.7}
 \end{equation}
 Regularity gives $u(0)=1$ and $u$ even. If
 $u=1+\sum_{m\ge1}u_{2m}r^{2m}$, the coefficient equation has
@@ -2353,7 +2358,7 @@ nonzero factor $2m+1$ multiplying $u_{2m}$, and fixes all
 coefficients successively. Its unique regular solution is
 $u=r\coth r$, as direct substitution verifies. Consequently
 $w=-(r\coth r-1)/r^2$, which is precisely the Bernoulli frame in
-\eqref{mvii:unique-frames}. The argument is coefficientwise in any
+\eqref{9.5}. The argument is coefficientwise in any
 formal quantum parameter as well; no quantum deformation survives
 the same regular initial condition.
 \end{proof}
@@ -2365,18 +2370,18 @@ $[R_X,R_Y]=R_{[X,Y]}$. Together with $B=A-R$ and the one-sided
 Lie law, these identities imply
 \begin{equation}
  [A_X,B_Y]=0,\qquad [B_X,B_Y]=-B_{[X,Y]}.
- \label{mvii:automatic-mixed-frame-closure}
+ \label{9.8}
 \end{equation}
 Thus no independent mixed-current hypothesis is hidden in the
 frame-rigidity proof. Scalar Schwinger and derivative contacts are
 separate operator data, as explained below.
 
-\begin{corollary}[Rigidity of an ordinary multiplier intertwiner]
-\label{mvii:multiplier-rigidity}
+\begin{corollary}
+\label{thm:9.3}
 Assume the theorem's hypotheses. If a regular multiplier $G(q)$ obeys
 \begin{equation}
  A_XG=GX\qquad(X\in\mathfrak{sl}_2),
- \label{mvii:multiplier-right-PDE}
+ \label{9.9}
 \end{equation}
 then $G(q)=S e^q$ for a constant matrix $S$. Residual conjugation
 covariance in the fundamental irreducible representation forces
@@ -2417,7 +2422,7 @@ symbol level, the coefficient of the source $\delta'$ bracket is
 \begin{equation}
  \ell\bigl(LN^t+NL^t\bigr)
                          =\ell(N+N^t),
- \label{mvii:principal-derivative-coefficient}
+ \label{9.10}
 \end{equation}
 and the mixed source--target derivative coefficient is
 $\ell(N+N^t-1)$. Thus the fixed canonical affine level and a vanishing
@@ -2426,16 +2431,16 @@ this gives
 \begin{equation}
  N(q)=M(\operatorname{ad}_q)
       =\frac12-\frac{r\coth r-1}{4r^2}\operatorname{ad}_q.
- \label{mvii:canonical-N-rigidity}
+ \label{9.11}
 \end{equation}
-The proof of~\eqref{mvii:principal-derivative-coefficient} is the
+The proof of~\eqref{9.10} is the
 canonical $pq'$ contraction; substituting
 $L=1-N\operatorname{ad}_q$ cancels its two mixed terms.
 
 This last inference must not be promoted to an unrestricted quantum
 level theorem. Current-current double contractions can add a quantum
 $\delta'$ contact. A fixed full quantum affine level alone does not
-force~\eqref{mvii:principal-derivative-coefficient} unless that contact
+force~\eqref{9.10} unless that contact
 has been independently controlled. The frame-rigidity theorem and
 multiplier corollary do not use this extra level assumption and remain
 the robust statements in a first-order differential-operator
@@ -2447,19 +2452,19 @@ There is a direct obstruction to realizing the rigid multiplier as a
 nontrivial Gaussian field. In the compact real form, fix positive
 $\hbar$ and Abel-regularize $q=i y\cdot\sigma$. Its component variance
 $s_\epsilon^2$ diverges logarithmically, while its covariance at
-separated points remains finite. Appendix~\ref{vii:bare-group-limit}
+separated points remains finite. Appendix~\ref{sec:E}
 proves
 \begin{equation}
  \int f(x)e^{q_\epsilon(x)}dx\longrightarrow0
                 \quad\text{in Gaussian }L^2
- \label{eq:main-raw-collapse}
+ \label{9.12}
 \end{equation}
 for every smooth test $f$. The bounded multiplication operators
 converge strongly to zero. In spin $j$, the corresponding raw matrix
 converges after smearing to $I/(2j+1)$ for integer $j$ and to zero
 for half-integer $j$; its field-dependent part always disappears.
 
-To combine this limit with Corollary~\ref{mvii:multiplier-rigidity},
+To combine this limit with Corollary~\ref{thm:9.3},
 one must additionally require the regulated multiplier to be the
 single globally analytic continuation of the normalized local
 solution on the full Gaussian support. Under that hypothesis it is
@@ -2476,7 +2481,7 @@ product can survive, as we now prove.
 % BEGIN sections/07_wick_matrix_limit.tex
 % A genuine Gaussian construction, not an original four-dimensional transfer.
 \section{A nontrivial subcritical Wick matrix distribution}
-\label{mvii:wick-matrix-limit}
+\label{sec:10}
 
 The collapse of the raw compact exponential does not imply that every
 renormalized matrix field is trivial. In the same full-mode Gaussian
@@ -2494,13 +2499,13 @@ real form
 \begin{equation}
  q=i y^a\sigma_a,\qquad \kappa=-2\operatorname{Tr}_2,
  \qquad \kappa(i\sigma_a,i\sigma_b)=4\delta_{ab}.
- \label{mvii:compact-coordinate-normalization}
+ \label{10.1}
 \end{equation}
 All spatial modes are retained. Set
 \begin{equation}
  \alpha=\frac{\hbar}{2k_i},\qquad
  y_\epsilon=e^{-\epsilon|D_x|/2}y.
- \label{mvii:wick-alpha}
+ \label{10.2}
 \end{equation}
 An independent finite zero-mode covariance $v_0\delta_{ab}$ may be
 included. The component cross-covariance is then
@@ -2512,14 +2517,14 @@ included. The component cross-covariance is then
  \qquad
  v_\epsilon=c_{\epsilon\epsilon}(0)
             =\frac{\tau_{i,\epsilon}}4.
- \label{mvii:matrix-cross-covariance}
+ \label{10.4}
 \end{align}
 In the equality with $\tau_{i,\epsilon}$, that contact includes the
 optional finite zero-mode contribution $4v_0$.
 Thus $v_\epsilon\sim\alpha\log(1/\epsilon)$, and, for distinct points,
 \begin{equation}
  c(s)=v_0-\alpha\log|2\sin(s/2)|.
- \label{mvii:matrix-limit-covariance}
+ \label{10.5}
 \end{equation}
 The finite choice $v_0$ does not change any ultraviolet threshold below.
 This is an actual fixed-positive-$\hbar$ Gaussian construction, not a
@@ -2535,7 +2540,7 @@ Let $R=|y|$ and define the ordinary matrix-valued function
   +i\left(\frac{\sin R}{R}
        +v\frac{\sin R-R\cos R}{R^3}\right)y\cdot\sigma
                \right].
- \label{mvii:compact-wick-exact-function}
+ \label{10.7}
 \end{align}
 Every quotient has its regular value at $R=0$. This is the compact-real
 form of the exact rank-one heat formula. It is also the $L^2$-convergent
@@ -2544,14 +2549,14 @@ Gaussian Wick series
  \Phi_v(y)=\sum_{n\geq0}\frac{i^n}{n!}
        \sigma_{(a_1}\cdots\sigma_{a_n)}
        :y^{a_1}\cdots y^{a_n}:_v.
- \label{mvii:matrix-chaos-series}
+ \label{10.8}
 \end{equation}
 The symmetric Pauli tensors in this formula retain all three compact
 directions. Replacing them by a single commuting charge gives a
 different covariance.
 
-\begin{lemma}[Complete Wick matrix two-point function]
-\label{mvii:exact-matrix-two-point}
+\begin{lemma}
+\label{thm:10.1}
 For two three-component centered Gaussian vectors with scalar
 component variances $v,w$ and cross-covariance $c\delta_{ab}$,
 \begin{equation}
@@ -2559,14 +2564,14 @@ component variances $v,w$ and cross-covariance $c\delta_{ab}$,
     =F(c)\mathbf1,
  \qquad
  \boxed{F(c)=(1+c)e^c+\sinh c.}
- \label{mvii:matrix-two-point-F}
+ \label{10.9}
 \end{equation}
 For the normalized trace $S_v=\frac12\operatorname{Tr}\Phi_v$,
 \begin{equation}
  \mathbb E S_v=1,\qquad
  \mathbb E[S_v(y)S_w(z)]
       =F_{\mathrm{even}}(c)=\cosh c+c\sinh c.
- \label{mvii:trace-two-point}
+ \label{10.10}
 \end{equation}
 In particular, $F(c)=1+3c+\frac32c^2+\frac56c^3+\cdots$;
 the second coefficient is not that of the scalar Casimir ansatz
@@ -2582,7 +2587,7 @@ matrix coefficient
        \sigma_{(a_1}\cdots\sigma_{a_n)}
        \sigma_{(a_1}\cdots\sigma_{a_n)}
    =\left.\frac1{n!}P_n(\partial_y)P_n(y)\right|_{y=0}.
- \label{mvii:pauli-fischer-norm}
+ \label{10.11}
 \end{equation}
 For $n=2m$, $P_n=R^{2m}\mathbf1$, and
 \begin{equation}
@@ -2602,7 +2607,7 @@ Consequently
  \sum_{n\ \mathrm{odd}}\frac{s_n c^n}{n!}
      &=c\cosh c+2\sinh c.
 \end{align}
-Their sum is~\eqref{mvii:matrix-two-point-F}. These series converge
+Their sum is~\eqref{10.9}. These series converge
 absolutely for every finite $c$, which also proves the claimed
 finite-variance Wick-series convergence. The zeroth chaos gives the
 mean. Taking the trace keeps exactly the even chaoses.
@@ -2614,7 +2619,7 @@ vertex singularity:
  F(c(s))\sim e^{v_0}|s|^{-\alpha}
        \left(\alpha\log(1/|s|)+v_0+\frac32\right),
  \qquad s\longrightarrow0.
- \label{mvii:matrix-singularity}
+ \label{10.16}
 \end{equation}
 It comes from the full symmetric non-Abelian tensors. It is not an
 assumed affine level, a quantum-group deformation parameter, or a
@@ -2622,14 +2627,14 @@ replacement of the compact field by its Cartan component.
 
 \subsection{Existence and the sharp \texorpdfstring{$L^2$}{L2} boundary}
 
-\begin{theorem}[Nontrivial subcritical matrix distribution]
-\label{mvii:matrix-L2-theorem}
+\begin{theorem}
+\label{thm:10.2}
 For $0<\alpha<1$, the random matrices
 \begin{equation}
  \Phi_\epsilon(f)=\int_{S^1}f(x)
                \Phi_{v_\epsilon}(y_\epsilon(x))\,dx,
  \qquad f\in C^\infty(S^1),
- \label{mvii:smeared-matrix-field}
+ \label{10.17}
 \end{equation}
 converge in Gaussian $L^2$ as $\epsilon\downarrow0$. Their limits
 define a nontrivial matrix-valued random distribution $\Phi$ with
@@ -2637,7 +2642,7 @@ define a nontrivial matrix-valued random distribution $\Phi$ with
  \mathbb E\Phi(f)&=\left(\int f\right)\mathbf1,\\
  \mathbb E\operatorname{Tr}\bigl(\Phi(f)\Phi(g)^\dagger\bigr)
   &=2\int\!dx\,dz\,f(x)\overline{g(z)}F(c(x-z)).
- \label{mvii:matrix-distribution-inner-product}
+ \label{10.19}
 \end{align}
 For every nonzero nonnegative smooth $f$, the variance of
 $\frac12\operatorname{Tr}\Phi(f)$ is strictly positive.
@@ -2649,7 +2654,7 @@ exclude constructions in other distributional or fusion categories.
 \end{theorem}
 \begin{proof}
 For $s\ne0$, all mixed covariances
-$c_{\epsilon\delta}(s)$ tend to~\eqref{mvii:matrix-limit-covariance}.
+$c_{\epsilon\delta}(s)$ tend to~\eqref{10.5}.
 They have a uniform lower bound and the upper bound
 \begin{equation}
  c_{\epsilon\delta}(s)\leq C+\alpha\log(1/|s|)
@@ -2658,7 +2663,7 @@ on a fixed fundamental interval. Therefore
 \begin{equation}
  |F(c_{\epsilon\delta}(s))|
  \leq C'\bigl(1+|\log|s||\bigr)|s|^{-\alpha},
- \label{mvii:matrix-dominated-bound}
+ \label{10.21}
 \end{equation}
 which is integrable exactly when $\alpha<1$. Applying the two-point
 lemma to the squared $L^2$ norm of
@@ -2701,13 +2706,13 @@ The beta integral gives
  J(t)=\frac1{2\pi}\int_0^{2\pi}|2\sin(s/2)|^t\,ds
       =\frac{\Gamma(1+t)}{\Gamma(1+t/2)^2},\qquad t>-1.
 \end{equation}
-Integrating~\eqref{mvii:trace-two-point} therefore yields
+Integrating~\eqref{10.10} therefore yields
 \begin{align}
  \operatorname{Var}(\overline S)
  =\frac12\Bigl[&e^{v_0}\bigl((1+v_0)J(-\alpha)-\alpha J'(-\alpha)\bigr)
  \nonumber\\
  &+e^{-v_0}\bigl((1-v_0)J(\alpha)+\alpha J'(\alpha)\bigr)\Bigr]-1.
- \label{mvii:exact-circle-trace-variance}
+ \label{10.24}
 \end{align}
 For $v_0=0$ this reduces to
 $\frac12[J(\alpha)+J(-\alpha)+\alpha(J'(\alpha)-J'(-\alpha))]-1$.
@@ -2715,12 +2720,12 @@ In particular,
 \begin{equation}
  \operatorname{Var}(\overline S)
       \sim\frac{e^{v_0}}{2\pi(1-\alpha)^2},\qquad\alpha\uparrow1.
- \label{mvii:critical-double-pole}
+ \label{10.25}
 \end{equation}
 The double pole, rather than a simple integrability pole, reflects
 the logarithmic enhancement from the full Pauli contraction.
 
-The spatial regularity can be sharpened. Appendix~\ref{vii:wick-sobolev-regularity}
+The spatial regularity can be sharpened. Appendix~\ref{sec:F.2}
 proves that the matrix and trace converge in mean-square $H^{-s}$
 exactly for $s>\alpha/2$, with a logarithmically enhanced Fourier
 spectrum. This threshold concerns the expected Sobolev norm; no
@@ -2732,8 +2737,8 @@ The Abel regulator does not commute with a spatially varying gauge
 rotation. This issue can be resolved directly here; formal
 equivariance of the Wick coefficients alone would not suffice.
 
-\begin{proposition}[Exact compact residual covariance in the limit]
-\label{mvii:matrix-continuum-covariance}
+\begin{proposition}
+\label{10.3}
 Assume a strictly positive finite zero-mode covariance $v_0>0$,
 as in the quasi-equivalent Gaussian reference used for the residual
 unitary representation.
@@ -2742,7 +2747,7 @@ residual transformation $h(x)$. In the subcritical range $\alpha<1$,
 the matrix distribution constructed above obeys
 \begin{equation}
  \Phi(Ty)(x)=h(x)^{-1}\Phi(y)(x)h(x)
- \label{mvii:matrix-residual-covariance}
+ \label{10.26}
 \end{equation}
 almost surely as a random distribution, with the convention that
 $i(Ty)\cdot\sigma=h^{-1}(iy\cdot\sigma)h$.
@@ -2755,19 +2760,19 @@ commute with that action.
 \end{proposition}
 \begin{proof}
 Write $\Phi_v=e^{v/2}(g+vL)$ using
-\eqref{mvii:compact-wick-exact-function}. The matrix $g(y)=e^{iy\cdot\sigma}$
+\eqref{10.7}. The matrix $g(y)=e^{iy\cdot\sigma}$
 has operator-norm Lipschitz constant at most one, by the Duhamel
 formula and compact unitarity. The second term has the useful exact
 integral representation
 \begin{equation}
  L(y)=\int_{S^2}(\mathbf1+n\cdot\sigma)e^{in\cdot y}
                          \frac{d\Omega(n)}{4\pi}.
- \label{mvii:L-spherical-integral}
+ \label{10.27}
 \end{equation}
 Thus $\|DL\|\leq2$ and
 \begin{equation}
  \operatorname{Lip}(\Phi_v)\leq(1+2v)e^{v/2}.
- \label{mvii:matrix-Lipschitz-bound}
+ \label{10.28}
 \end{equation}
 
 Put $S_\epsilon=e^{-\epsilon|D|/2}$ and
@@ -2785,19 +2790,19 @@ gives the bound
  |e^{-\epsilon|n+k|/2}-e^{-\epsilon|n|/2}|^2}{|n|}
  \leq C\epsilon^2 k^2
           \bigl(\log(1/\epsilon)+\log(2+|k|)\bigr).
- \label{mvii:Abel-commutator-estimate}
+ \label{10.30}
 \end{equation}
 Minkowski's inequality and the rapid decrease of the Fourier
 coefficients of smooth $T$ therefore yield
 \begin{equation}
  \sup_x\mathbb E|Z_\epsilon(x)|^2
                    \leq C_T\epsilon^2\log(1/\epsilon).
- \label{mvii:rotation-regulator-error}
+ \label{10.31}
 \end{equation}
 A finite zero mode contributes only $O(\epsilon^2)$.
 
 Since $v_\epsilon=\alpha\log(1/\epsilon)+O(1)$,
-\eqref{mvii:matrix-Lipschitz-bound} implies
+\eqref{10.28} implies
 \begin{align}
  &\sup_x\left\|
  \Phi_{v_\epsilon}(S_\epsilon(Ty)(x))
@@ -2806,7 +2811,7 @@ Since $v_\epsilon=\alpha\log(1/\epsilon)+O(1)$,
  &\hspace{25mm}\leq
  C_T\epsilon^{1-\alpha/2}\bigl(\log(1/\epsilon)\bigr)^{3/2}
                          \longrightarrow0.
- \label{mvii:matrix-covariance-limit-error}
+ \label{10.33}
 \end{align}
 The right side vanishes even for $\alpha<2$; the matrix field itself
 has been constructed in $L^2$ for $\alpha<1$. The finite-cutoff
@@ -2820,7 +2825,7 @@ $\mu$-probability implies convergence in $T_*\mu$-probability because
 $T_*\mu\ll\mu$. Hence $\Phi_\epsilon(f)\circ T$ converges in
 $\mu$-probability to $\Phi(f)\circ T$. The explicit estimate above
 identifies the same sequence's $L^2(\mu)$ limit with the smeared
-right-hand side of~\eqref{mvii:matrix-residual-covariance}. Uniqueness
+right-hand side of~\eqref{10.26}. Uniqueness
 of limits in probability proves the assertion, first for a countable
 dense set of test functions and then as distributions. No bound on a
 Radon--Nikodym derivative in a higher $L^p$ space is needed.
@@ -2849,7 +2854,7 @@ group-multiplier conclusion of the frame-rigidity theorem. It has a
 nontrivial two-point function even though the bare compact matrix
 exponential has the trivial smeared limit established above. Its
 renormalization is explicit and matrix-valued: the term proportional
-to $v$ in~\eqref{mvii:compact-wick-exact-function} is essential.
+to $v$ in~\eqref{10.7} is essential.
 A scalar rescaling of the raw exponential does not reproduce it.
 
 The analytic cutoff here is $q_\epsilon=S_\epsilon q$ on a common
@@ -2887,12 +2892,12 @@ or its finite counterterms.
  of the exact all-mode Abel kernel gives the variance of
  $\overline S_\epsilon=(2\pi)^{-1}\int S_\epsilon(x)\,dx$.
  Dashed horizontal lines are the exact subcritical limits
- \eqref{mvii:exact-circle-trace-variance}. The cutoff variances
+ \eqref{10.24}. The cutoff variances
  converge for $\alpha<1$ and grow without bound at and above the
  sharp $L^2$ threshold. No Fourier-mode truncation or Monte Carlo
  sampling is used. These are target-reference results, not an
  original four-dimensional line construction.}
- \label{mvii:fig-wick-matrix-limit}
+ \label{fig:1}
 \end{figure}
 
 % END sections/07_wick_matrix_limit.tex
@@ -2900,7 +2905,7 @@ or its finite counterterms.
 
 % BEGIN sections/07_source_covariant.tex
 \section{Source-covariant normal ordering and a missing contact}
-\label{sec:source-covariant-wick}
+\label{sec:11}
 
 The bare Wilson remainder and the exact residual implementation do not
 contradict background covariance. They refer to different operations:
@@ -2913,51 +2918,51 @@ parallel transport the full reference covariance. With
 $(\partial_x+\ad a_x)\Ad U_a(x,y)=0$, its local form is
 \begin{equation}
  C_a(x,y)=\Ad U_a(x,y)\,C_0(x-y)\kappa^{-1}.
- \label{eq:transported-covariance}
+ \label{11.1}
 \end{equation}
 On a generic source orbit this expression specifies only the singular
 part of a covariant point-splitting prescription. Global holonomy and
 finite covariance parts need separate specification. This distinction
 will be maintained throughout the calculation.
 
-\begin{proposition}[The source derivative of the actual Wick current]
-\label{prop:source-normal-order-contact}
+\begin{proposition}
+\label{thm:11.1}
 At coincidence, with a reflection-symmetric scalar regulator, the
-covariance in~\eqref{eq:transported-covariance} gives
+covariance in~\eqref{11.1} gives
 \begin{equation}
  C_{qq}^{ab}=\tau\kappa^{ab},\qquad
  C_{q^a q'^b}=\tau(\ad a_x)^a{}_c\kappa^{cb}.
- \label{eq:qqprime-source}
+ \label{11.2}
 \end{equation}
 For the actual magnetic current, source-covariant Wick ordering
 therefore has the expansion
 \begin{equation}
  \boxed{\Gamma_{\rm cov}[a]
        =\Gamma_{\rm W}-\ell\tau\mathcal R(q)a_x+O(\tau^2),}
- \label{eq:source-wick-improvement}
+ \label{11.3}
 \end{equation}
 where $\mathcal R$ is the full root-contracted endomorphism in
-\eqref{mvii:R-exact}. Under the combined transformation of the fields
+\eqref{8.4}. Under the combined transformation of the fields
 and $\delta_\eta a_x=\eta'+[a_x,\eta]$, it obeys
 \begin{equation}
  \delta_\eta\Gamma_{\rm cov}
    =[\Gamma_{\rm cov},\eta]+\ell\eta'+O(\tau^2).
- \label{eq:source-family-Ward}
+ \label{11.4}
 \end{equation}
 At $a_x=0$ its value is the bare current, but its first source
 variation contains $-\ell\tau\mathcal R(q)\delta a_x$.
 \end{proposition}
 \begin{proof}
-Differentiate~\eqref{eq:transported-covariance} in the second
+Differentiate~\eqref{11.1} in the second
 coordinate before setting $y=x$. The symmetric scalar derivative
-vanishes, leaving~\eqref{eq:qqprime-source}. Its internal matrix is
+vanishes, leaving~\eqref{11.2}. Its internal matrix is
 antisymmetric, as required by invariance of $\kappa$, while the full
 covariance on the jet variables $(q,q')$ is symmetric: the opposite
 mixed block is its transpose. Thus the mixed Wick operator is
 \begin{equation}
  -\tau(\ad a_x)^a{}_c\kappa^{cb}
                   \partial_{q^a}\partial_{q'^b}.
- \label{eq:mixed-Wick-operator}
+ \label{11.5}
 \end{equation}
 It acts on the magnetic coefficient $\ell M(q)q'$ of the current.
 Invariance of $\kappa$ and
@@ -2965,8 +2970,8 @@ $\mathcal R(q)=\kappa^{ab}(\partial_aM)\ad T_b$ identify the result
 with $-\ell\tau\mathcal R(q)a_x$. The remaining coincident $qq$
 contraction is precisely the heat map defining $\Gamma_{\rm W}$.
 Since $\mathcal R$ is Ad-equivariant, the source shift in
-\eqref{eq:source-wick-improvement} cancels the additional
-$\ell\tau\mathcal R\eta'$ in~\eqref{mvii:source-Ward-defect}.
+\eqref{11.3} cancels the additional
+$\ell\tau\mathcal R\eta'$ in~\eqref{8.2}.
 \end{proof}
 
 This computation identifies a concrete source contact which is lost
@@ -2977,14 +2982,14 @@ at every regulator. The displayed coefficient is the actual
 first nontrivial local term of that statement.
 
 The physical residual generator at a fixed external source does not
-differentiate $a_x$. Hence~\eqref{eq:source-family-Ward} does not turn
+differentiate $a_x$. Hence~\eqref{11.4} does not turn
 the bare fixed-source Wilson trace into a BRST-closed observable.
-Conversely, the momentum correction in~\eqref{mvii:common-current-improvement}
+Conversely, the momentum correction in~\eqref{8.13}
 is a fixed-source target lift and does not specify the original
 source family. A source-to-operator comparison must relate the two
 constructions, including the derivative of the covariance.
 
-The added term in~\eqref{eq:source-wick-improvement} is a coordinate
+The added term in~\eqref{11.3} is a coordinate
 multiplier. It commutes with the coordinate group matrix and cannot
 remove its one-sided contact or its nonconstant determinant. One also
 cannot replace $a_x$ by $\Gamma_\infty^\h/\ell_\Sigma$ here merely
@@ -2998,7 +3003,7 @@ would have to pass the same Ward and product tests.
 
 % BEGIN sections/07_fusion_source.tex
 \section{Wick fusion repairs a point inverse but needs bilocal source data}
-\label{mvii:fusion-source-test}
+\label{sec:12}
 
 The positive matrix distribution suggests a concrete escape from an
 ordinary group-multiplier realization: one may declare a Gaussian
@@ -3018,7 +3023,7 @@ the Gaussian Wick product is
                          (\mathcal W_C^{-1}G)\bigr)
  =\left.e^{-C^{AB}\partial_{u^A}\partial_{v^B}}
                                       F(u)G(v)\right|_{u=v=Y}.
- \label{mvii:declared-fusion-product}
+ \label{12.1}
 \end{equation}
 Auxiliary matrix indices keep their displayed matrix order. This is
 not ordinary multiplication of random variables and is not the
@@ -3033,7 +3038,7 @@ identity is
  \Phi\diamond\Phi^-=\mathbf1,
  \qquad
  \det_{\diamond}\Phi=1.
- \label{mvii:Wick-fusion-inverse}
+ \label{12.2}
 \end{equation}
 Indeed, the Wick product removes cross contractions, so its underlying
 polynomial coefficients are those of $e^q e^{-q}=1$ and
@@ -3059,7 +3064,7 @@ $c\mathbf1$. Their individually invariant Wick quadratic Casimirs
 are
 \begin{equation}
  B_Y=|Y|^2-3v,\qquad B_Z=|Z|^2-3w.
- \label{mvii:quadratic-invariants}
+ \label{12.3}
 \end{equation}
 Under independent rotations of their two local frames they remain
 invariant. The exact Wick product, however, is
@@ -3067,7 +3072,7 @@ invariant. The exact Wick product, however, is
  B_Y\diamond_C B_Z
    &=B_YB_Z-4c\,Y\cdot Z+6c^2\\
    &=B_YB_Z-4c:\!Y\cdot Z\!:-6c^2.
- \label{mvii:quadratic-fusion-formula}
+ \label{12.5}
 \end{align}
 Consequently, if $\delta Y=\Omega_xY$ and
 $\delta Z=\Omega_zZ$, where each $\Omega$ is skew,
@@ -3075,7 +3080,7 @@ $\delta Z=\Omega_zZ$, where each $\Omega$ is skew,
  \boxed{\displaystyle
  \delta(B_Y\diamond_C B_Z)
        =-4c\,Y^t(\Omega_z-\Omega_x)Z.}
- \label{mvii:bilocal-fusion-Ward-remainder}
+ \label{12.6}
 \end{equation}
 This need not vanish. For example, take $Y=e_1$, $Z=e_2$,
 $\Omega_x=0$ and $\Omega_z e_2=-e_1$. The right-hand side is
@@ -3084,7 +3089,7 @@ three commuting scalar transformations.
 
 For the continuum target, take
 $Y=y(x)$, $Z=y(z)$ and
-$c=c(x-z)$ from~\eqref{mvii:matrix-limit-covariance}. The displayed
+$c=c(x-z)$ from~\eqref{10.5}. The displayed
 identities have a well-defined distributional interpretation after
 independent smooth smearing. They involve only Gaussian chaoses of
 order at most four, whose kernels have powers of logarithmic
@@ -3093,7 +3098,7 @@ The individually invariant quadratic smearings are in every finite
 $L^p$. Their Wick product is therefore an actual finite-chaos random
 variable, and its non-invariance is not a purely formal convergence
 issue. Smooth smearings supported near two separated points where
-\eqref{mvii:bilocal-fusion-Ward-remainder} is nonzero preserve the
+\eqref{12.6} is nonzero preserve the
 counterexample.
 
 The remainder can also be tested on the actual proper-subgroup
@@ -3102,7 +3107,7 @@ in the first simple factor, set
 \begin{equation}
  q_2(x)=-\frac32q_1(x),\qquad q_3=0,
  \qquad p_1=p_2=p_3=0,
- \label{mvii:fusion-constrained-witness}
+ \label{12.7}
 \end{equation}
 and set the other simple factors to zero. Then the actual
 $k=(3,2,3)$ magnetic residual constraint vanishes identically.
@@ -3114,7 +3119,7 @@ removed by imposing $C_\infty=0$.
 
 At the same point the two rotations coincide and the obstruction
 vanishes. This is exactly why the single-point identity
-\eqref{mvii:Wick-fusion-inverse} can hold while a fixed-reference
+\eqref{12.2} can hold while a fixed-reference
 bilocal fusion fails to preserve invariant observables. A product
 on a quantum observable algebra must pass both tests.
 
@@ -3125,15 +3130,15 @@ vector field $V=(\Omega Y)^A\partial_A$ on a finite Gaussian
 configuration space, define
 \begin{equation}
  \dot C=\Omega C+C\Omega^t.
- \label{mvii:covariance-source-transformation}
+ \label{12.8}
 \end{equation}
 Directly commuting $V$ through the exponential in
-\eqref{mvii:declared-fusion-product} gives
+\eqref{12.1} gives
 \begin{align}
  &V(F\diamond_C G)-(VF)\diamond_C G-F\diamond_C(VG)\\
  &\hspace{15mm}=
  \dot C^{AB}(\partial_AF)\diamond_C(\partial_BG).
- \label{mvii:fusion-derivation-defect}
+ \label{12.10}
 \end{align}
 The variation of the product with respect to the covariance itself
 is the negative of this expression. Thus the product becomes
@@ -3141,15 +3146,15 @@ covariant as a family if the contraction is transformed as a
 background source. For two spatial points this means
 \begin{equation}
  C(x,z)\longmapsto T(x)C(x,z)T(z)^t.
- \label{mvii:bilocal-covariant-contraction}
+ \label{12.11}
 \end{equation}
 For a general real cross-covariance matrix $C_{xz}$,
-\eqref{mvii:quadratic-fusion-formula} reads
+\eqref{12.5} reads
 \begin{equation}
  B_Y\diamond_C B_Z
  =B_YB_Z-4Y^tC_{xz}Z
                     +2\operatorname{Tr}(C_{xz}C_{xz}^t),
- \label{mvii:matrix-contractor-quadratic-fusion}
+ \label{12.12}
 \end{equation}
 which is invariant under simultaneous field and source
 transformations. Parallel transport for a background connection
@@ -3164,7 +3169,7 @@ For a source variation $\delta$, set
  \nabla^W_\delta
    =\mathcal W_C\,\delta\,\mathcal W_C^{-1}
    =\delta+\frac12(\delta C^{AB})\partial_A\partial_B.
- \label{mvii:flat-Wick-family-connection}
+ \label{12.13}
 \end{equation}
 Conjugation by $\mathcal W_C$ proves that it is a derivation of
 $\diamond_C$. Its curvature is zero: the constant-coefficient
@@ -3177,7 +3182,7 @@ additional objects can carry data not measured by this elementary
 algebraic flatness.
 
 The coincidence expansion of
-\eqref{mvii:bilocal-covariant-contraction} is the same source data
+\eqref{12.11} is the same source data
 that controls the $qq'$ Wick contraction in the pole-current Ward
 test. The finite separated-point calculation therefore identifies
 which additional information a fusion-based repair needs: a
@@ -3195,16 +3200,16 @@ absence of any available connection. Define
 \begin{equation}
  \ell_\Sigma=\sum_i\ell_i=\frac8{2\pi},\qquad
  b_x=-\frac1{\ell_\Sigma}\left(\sum_i p_i\right)^{\mathfrak h}.
- \label{mvii:common-momentum-connection}
+ \label{12.14}
 \end{equation}
 The exact Darboux residual action immediately gives
 \begin{equation}
  \delta b_x=[b_x,\eta]+\eta'.
- \label{mvii:common-connection-Ward}
+ \label{12.15}
 \end{equation}
 Thus, at the classical symbol level, its parallel transporter has
 the endpoint law required by
-\eqref{mvii:bilocal-covariant-contraction}. It retains the common
+\eqref{12.11}. It retains the common
 momentum/BF direction; it does not discard that direction as a
 zero-mode or impose $H=G$.
 
@@ -3214,7 +3219,7 @@ both arrows:
 \begin{equation}
  \delta\Gamma_i=\delta\Lambda_i
                   =-\ell_i\tau_i\mathcal R_i(q_i)b_x
- \label{mvii:common-connection-current-correction}
+ \label{12.16}
 \end{equation}
 It cancels the residual inhomogeneous term
 $\ell_i\tau_i\mathcal R_i(q_i)\eta'$ of the independently Wick
@@ -3232,7 +3237,7 @@ target,
 \begin{equation}
  \{b^a(x),b^b(z)\}=0,
  \qquad [\widehat b^a(x),\widehat b^b(z)]=0
- \label{mvii:common-connection-self-bracket}
+ \label{12.17}
 \end{equation}
 on the regulated linear-field algebra. This is not the ordinary
 affine self-bracket of any proper-pole current. Moreover, for
@@ -3241,7 +3246,7 @@ $X\in\mathfrak h$ and every pole $j$, the canonical contact is
  [b_X(x),g_{j,\tau}(z)]
     =\frac{\nu}{\ell_\Sigma}\,\delta(x-z)
              \partial_{X^{\mathfrak h}}g_{j,\tau}(z),
- \label{mvii:common-connection-cross-site-contact}
+ \label{12.18}
 \end{equation}
 where $b_X=\kappa_{\mathfrak h}(b,X)$ and the direction $X$ is
 embedded diagonally in the site's two simple factors. Thus all
@@ -3258,7 +3263,7 @@ At one finite pole choose, in its two simple factors,
 \begin{equation}
  q_i=(r(x)H,-r(x)H),\qquad
  p_i=(s(x)(E+F),s(x)(E+F)),
- \label{mvii:common-source-distinction-witness}
+ \label{12.19}
 \end{equation}
 and set all other site fields to zero. Here $r,s$ are smooth,
 with $r$ in the regular logarithmic chart. Both $[q_i,p_i]$
@@ -3272,7 +3277,7 @@ The exact Bernoulli frame then gives
  \nonumber\\
  j_{\rm cl}(a_x)-b_x
    &=-\frac{s(r\coth r-1)}{\ell_\Sigma}(E+F).
- \label{mvii:common-source-distinction}
+ \label{12.20}
 \end{align}
 The last expression is nonzero for generic $r,s$. Thus the two
 connections have the same residual transformation law but different
@@ -3296,7 +3301,7 @@ first target lift, not a complete quantum holonomy or source map.
 
 % BEGIN sections/07_fusion_associator.tex
 \subsection{A momentum-dependent contractor requires additional canonical contacts}
-\label{vii:frozen-contractor-associator}
+\label{sec:12.5}
 
 The common momentum connection supplies covariant source data, but it
 cannot simply be substituted into a constant-coefficient Wick formula
@@ -3312,7 +3317,7 @@ coefficient function. Define a \emph{frozen-coefficient} product by
  \frac\nu2(\partial_q\otimes\partial_p
                  -\partial_p\otimes\partial_q)
              -C(p)\partial_q\otimes\partial_q\right](F\otimes G).
- \label{vii:frozen-qq-qp-product}
+ \label{12.21}
 \end{equation}
 Here the exponential means the bidifferential expansion with all
 coefficients frozen: derivatives act on $F,G$, not on the displayed
@@ -3321,14 +3326,14 @@ degrees used below the calculation terminates. A pure $qq$ fusion with
 $p$ treated as an external commuting parameter is associative. The
 canonical $qp$ term changes that conclusion.
 
-\begin{proposition}[Exact frozen-contractor associator]
-The product~\eqref{vii:frozen-qq-qp-product} retains
+\begin{proposition}
+The product~\eqref{12.21} retains
 $[q,p]_{\star_{\rm fr}}=\nu$ and $q\star_{\rm fr}q=q^2-C(p)$,
 but obeys the exact identity
 \begin{equation}
  \boxed{(q\star_{\rm fr}q)\star_{\rm fr}q
        -q\star_{\rm fr}(q\star_{\rm fr}q)=\nu C'(p).}
- \label{vii:exact-cubic-associator}
+ \label{12.22}
 \end{equation}
 Thus a momentum-dependent contraction needs further canonical contacts.
 \end{proposition}
@@ -3348,7 +3353,7 @@ the same calculation gives
  \operatorname{Assoc}_{\rm fr}(q_A,q_B,q_C)
   =\frac\nu2\left(
        \partial_{p_C}C_{AB}+\partial_{p_A}C_{BC}\right).
- \label{vii:multi-coordinate-associator}
+ \label{12.23}
 \end{equation}
 This includes the cross-site dependence of the common connection.
 For example, retain site-diagonal $qq$ contractors but let the site-$i$
@@ -3368,17 +3373,17 @@ At $p=0$ one has $b=0$, and an interior insertion gives
    =\frac{K_i(x-y)}{\ell_\Sigma}
                     (\ad T_c)^a{}_b,
  \qquad y<z<x.
- \label{vii:contractor-momentum-derivative}
+ \label{12.24}
 \end{equation}
 Choose $j\ne i$. The other contractor in
-\eqref{vii:multi-coordinate-associator} is then zero by site diagonality.
+\eqref{12.23} is then zero by site diagonality.
 Consequently the frozen prescription has the nonzero cross-site test
 \begin{equation}
  \operatorname{Assoc}_{\rm fr}
        (q_i^a(x),q_i^b(y),q_j^c(z))\big|_{p=0}
    =\frac{\nu K_i(x-y)}{2\ell_\Sigma}
                          (\ad T_c)^a{}_b.
- \label{vii:actual-cross-site-associator}
+ \label{12.25}
 \end{equation}
 The sign follows from the two minus signs in the transporter and
 $b=-\sum p^\h/\ell_\Sigma$. The three points are distinct, so this
@@ -3397,7 +3402,7 @@ Then
 \begin{equation}
  b=-\frac1{8\ell_\Sigma}
              \sum_i(P_i^{(1)}+P_i^{(2)})^aT_a.
- \label{vii:Pauli-common-connection}
+ \label{12.26}
 \end{equation}
 Let $\widetilde c_i$ denote the previously displayed Pauli component
 covariance. The two normalizations obey $K_i=4\widetilde c_i$, since
@@ -3408,17 +3413,17 @@ Since $[T_3,T_2]=2T_1$, for $z<u<x$ and $i\ne j$,
  \operatorname{Assoc}_{\rm fr}
     (y_i^{(1),1}(x),y_i^{(1),2}(z),y_j^{(1),3}(u))\big|_{p=0}
         =\frac{\nu\widetilde c_i(x-z)}{8\ell_\Sigma}.
- \label{vii:Pauli-associator}
+ \label{12.27}
 \end{equation}
 For $i=1$, $k_1=3$, the reference $\mu=1$, and $x-z=\pi/2$,
 $\widetilde c_1=\hbar_{\rm phys}(1-\log2)/12$ and
 $\ell_\Sigma=4/\pi$. The coefficient is therefore
 \begin{equation}
                \frac{\pi\nu\hbar_{\rm phys}(1-\log2)}{384}\ne0.
- \label{vii:numerical-normalization-associator}
+ \label{12.28}
 \end{equation}
 The two projection and metric factors in
-\eqref{vii:Pauli-common-connection} are included; this is not the
+\eqref{12.26} are included; this is not the
 coefficient obtained by treating the two numerator factors as one.
 Already $q=p=0$ obeys the exact actual $C_\infty=0$, while the
 displayed associator coefficient is nonzero there. Hence this
@@ -3437,7 +3442,7 @@ defined associative canonical Moyal product, and set
  T_C=\exp\left(-\tfrac12C(p)\partial_q^2\right),\qquad
  F\star_C G
    =T_C\left((T_C^{-1}F)\star_M(T_C^{-1}G)\right).
- \label{vii:associative-contractor-equivalence}
+ \label{12.29}
 \end{equation}
 This product is associative by construction. To first order in the
 covariance and in $\nu$, its difference from the frozen formula is
@@ -3446,26 +3451,26 @@ covariance and in $\nu$, its difference from the frozen formula is
   =\frac\nu4C'(p)
        (F_qG_{qq}-F_{qq}G_q)
       +O(C^2\nu,C\nu^2).
- \label{vii:first-associativity-contact}
+ \label{12.30}
 \end{equation}
 For example,
 $q\star_Cq^2=q^3-2Cq+\nu C'/2$ and
 $q^2\star_Cq=q^3-2Cq-\nu C'/2$; these additional terms cancel
-\eqref{vii:exact-cubic-associator} in the two triple products.
+\eqref{12.22} in the two triple products.
 
 For a tensor contractor independent of $q$, the corresponding first
 correction is
 \begin{equation}
  \frac\nu4\sum_{A,B,K}(\partial_{p_K}C_{AB})
      \bigl(F_{q_K}G_{q_Aq_B}-F_{q_Aq_B}G_{q_K}\bigr).
- \label{vii:tensor-associativity-contact}
+ \label{12.31}
 \end{equation}
 On $(q_Aq_B,q_C)$ it contributes
 $-\nu\partial_{p_C}C_{AB}/2$; on $(q_A,q_Bq_C)$ it contributes
 $+\nu\partial_{p_A}C_{BC}/2$. These terms cancel
-\eqref{vii:multi-coordinate-associator}. In the actual common-momentum
+\eqref{12.23}. In the actual common-momentum
 candidate their coefficient is precisely the interior parallel-transport
-insertion~\eqref{vii:contractor-momentum-derivative}. This supplies one representative solving
+insertion~\eqref{12.24}. This supplies one representative solving
 the required first mixed associativity equation through a cross-site
 path contact; the representative is not asserted to be unique.
 
@@ -3489,7 +3494,7 @@ common-momentum fusion must contain.
 
 % BEGIN sections/07_product_diagnostic.tex
 \subsection{The frozen failure and the invariant product question}
-\label{vii:post-recovery-product-diagnostic}
+\label{sec:12.6}
 
 The preceding associator is a failure of a specified product. It is
 not, by itself, an obstruction class for every quantum holonomy
@@ -3499,13 +3504,13 @@ Hochschild differential
 \begin{align}
  (\delta_H R)(F,G,H)={}&F R(G,H)-R(FG,H)
                   +R(F,GH)-R(F,G)H .
- \label{vii:Hochschild-convention}
+ \label{12.32}
 \end{align}
 For a symmetric contractor $C_{AB}(p)$ independent of $q$, put
 \begin{equation}
  R(F,G)=\frac\nu4\sum_{A,B,K}\partial_{p_K}C_{AB}
      \bigl(F_{q_K}G_{q_Aq_B}-F_{q_Aq_B}G_{q_K}\bigr).
- \label{vii:associator-Hochschild-primitive}
+ \label{12.33}
 \end{equation}
 Indices may include site and spatial labels, with integration
 understood. Leibniz differentiation gives, at the first mixed order,
@@ -3516,7 +3521,7 @@ understood. Leibniz differentiation gives, at the first mixed order,
             +F_{q_K}G_{q_A}H_{q_B}\bigr)
        +O(\nu C^2,\nu^2C)\nonumber\\
  &=\delta_HR(F,G,H)+O(\nu C^2,\nu^2C).
- \label{vii:associator-is-coboundary}
+ \label{12.34}
 \end{align}
 Adding $R$ to the binary product changes its associator by
 $-\delta_HR$ at this order. Thus the ambient differential Hochschild
@@ -3532,13 +3537,13 @@ this cancellation.
 The failure is not confined to gauge-variant coordinate inputs.
 Use the actual Pauli convention $T_a=i\sigma_a$ and
 $P_i^{(r),a}=4p_i^{(r),a}$ from
-\eqref{vii:Pauli-common-connection}. At distinct ordered points
+\eqref{12.26}. At distinct ordered points
 $x>u>z$, choose the residual-invariant quadratic symbols
 \begin{equation}
  F=\tfrac12|y_1^{(1)}(x)|^2,\qquad
  G=\tfrac12|y_1^{(1)}(z)|^2,\qquad
  H=\tfrac12|y_2^{(1)}(u)|^2.
- \label{vii:invariant-Casimir-inputs}
+ \label{12.35}
 \end{equation}
 They are $Q_0$-closed. Point Wick subtractions are constants and do
 not change the following coefficient. Set all momenta to zero, retain
@@ -3548,7 +3553,7 @@ only the first simple factors, and choose a smooth periodic field with
  y_1^{(1)}(x)=a e_1,\quad
  y_1^{(1)}(z)=b e_2,\quad
  y_1^{(1)}(u)=c e_3.
- \label{vii:invariant-Casimir-witness}
+ \label{12.36}
 \end{equation}
 All other site fields vanish. Since $\ell_1=3/(2\pi)$ and
 $\ell_2=2/(2\pi)$, the exact $C_\infty$ vanishes pointwise,
@@ -3559,7 +3564,7 @@ site-$1$ contractor gives
  \operatorname{Assoc}_{\rm fr}(F,G,H)\big|_{p=0}
    =-\frac{3\nu\widetilde c_1(x-z)}{16\ell_\Sigma}\,abc
             +O(\nu C^2,\nu^2C).
- \label{vii:closed-input-associator}
+ \label{12.37}
 \end{equation}
 The two other cross-site contractors vanish. Nonnegative smooth
 smearings on three disjoint small intervals, with the field constant
@@ -3587,7 +3592,7 @@ piece $Q_{\rm KT}=J_a\partial_{\bar c_a}$ one has
  [D_C,Q_{\rm KT}]
    =-C_{AB}(p)(\partial_{q_A}J_a)
                     \partial_{q_B}\partial_{\bar c_a},
- \label{vii:transported-Koszul-contact}
+ \label{12.38}
 \end{equation}
 which is generally nonzero. Here $\bar c_a$ denotes a ghost
 momentum, not the common connection. The identity follows directly
@@ -3606,7 +3611,7 @@ The precise conclusion is therefore twofold. The frozen prescription
 fails on an explicit actual residual-constraint witness, including
 classically closed Casimir inputs. Its leading ambient associator
 nevertheless has the explicit primitive
-\eqref{vii:associator-Hochschild-primitive}. An invariant obstruction
+\eqref{12.33}. An invariant obstruction
 to the original comparison would require a nonzero class after
 restricting to the product contacts, BRST homotopies and source
 identifications actually allowed by the original Ward construction.
@@ -3619,8 +3624,8 @@ Harish--Chandra obstruction.
 
 
 % BEGIN sections/08_consequences.tex
-\section{Consequences for the quantum Harish--Chandra comparison}
-\label{sec:consequences}
+\section{Conclusion}
+\label{sec:13}
 
 \subsection{A joint compatibility problem}
 
@@ -3664,7 +3669,7 @@ The comparison requested by the quantum problem is
 \begin{equation}
  \Delta_{\rm Ward}
        =D([\A_{4d}])-D([\A_{\rm target}])\stackrel{?}=0.
- \label{eq:missing-Ward-equality}
+ \label{13.1}
 \end{equation}
 For a common local class even to exist, the original pushforward must
 carry its complete local descent, including matter-dependent
@@ -3672,7 +3677,7 @@ coboundaries. The explicit failure of an off-shell Hessian-only
 complex is a failure before that comparison; it is not a computation
 of a nonzero $\Delta_{\rm Ward}$.
 
-Appendix~\ref{sec:next-two-source-kernel} specifies the required
+Appendix~\ref{sec:C.8} specifies the required
 normal two-source kernel, its seagull and a nonzero-mode root test.
 The current results sharpen the missing calculation. One must compare
 the source-dependent original elliptic/temporal boundary amplitude
@@ -3691,7 +3696,7 @@ conditional physical conclusion
 \begin{equation}
  D([\A_{4d}])=\frac{2\nu}{\pi i}[\omega_3^B],
  \qquad D_{\rm aff}([\A_{4d}])=-4\nu[\omega_3^B],
- \label{eq:conditional-mixed-conclusion}
+ \label{13.2}
 \end{equation}
 using the inherited $K=-8B$. These coefficients are not newly
 established original-field anomaly values. For the positive-scalar
@@ -3753,7 +3758,7 @@ nontrivial associator on physical BRST cohomology.
 
 % BEGIN sections/05_weighted_domain.tex
 \section{A weighted completion of the original spectral domain}
-\label{sec:weighted-domain}
+\label{sec:A}
 
 The existence of a smooth relative Dolbeault resolution does not specify
 a closed Gaussian domain.  There is already a local obstruction in the
@@ -3764,7 +3769,7 @@ linearly in $\log r$.  Smoothing its corners does not change
  \int |\nabla u_\varepsilon|^2d^2w
        =\frac{2\pi}{\log(1/\varepsilon)}+o(1),
  \qquad u_\varepsilon\longrightarrow1\quad\hbox{in }H^1.
- \label{eq:unweighted-capacity}
+ \label{A.1}
 \end{equation}
 Consequently the closure of $f(p)=0$ in the unweighted first-order
 Dolbeault graph norm loses that point restriction.  This matters for
@@ -3790,7 +3795,7 @@ cores, and complete them in
  \|f\|_{\mathrm{phys}}^2
  =\|f\|_{L^2(\rho)}^2+
    \|\bar\partial_{\mathrm{mer}}f\|_{L^2(\rho)}^2.
- \label{eq:physical-weighted-graph}
+ \label{A.2}
 \end{equation}
 For a permitted pole at a zero of $\omega$, the extension is specified
 by $f=s/w$ and
@@ -3801,15 +3806,15 @@ coefficients use the full-disc distributional $\bar\partial$.
 Write $H_\pm=W^{1,2}(D,r^{\pm1}d^2w)$.  All subsequent local
 estimates allow smooth positive bounded factors in the weights.
 
-\begin{lemma}[Trace and change of frame]
-\label{lem:weighted-frame}
+\begin{lemma}
+\label{thm:A.1}
 There is a bounded point trace $\operatorname{tr}_0:H_-\to\C$,
 agreeing with evaluation on smooth functions.  Multiplication by $w$
 is a bounded isomorphism
 \begin{equation}
  w:H_+\xrightarrow{\ \sim\ }
           \ker(\operatorname{tr}_0:H_-\to\C).
- \label{eq:weighted-frame-isomorphism}
+ \label{A.3}
 \end{equation}
 \end{lemma}
 \begin{proof}
@@ -3821,24 +3826,24 @@ The two required Hardy estimates are
 \begin{align}
  \int_D |u|^2r^{-3}d^2w
  &\leq4\int_D|\partial_ru|^2r^{-1}d^2w,
-       &&\operatorname{tr}_0u=0, \label{eq:hardy-minus}\\
+       &&\operatorname{tr}_0u=0, \label{A.4}\\
  \int_D |v|^2r^{-1}d^2w
- &\leq C\|v\|_{H_+}^2. \label{eq:hardy-plus}
+ &\leq C\|v\|_{H_+}^2. \label{A.5}
 \end{align}
 The first is the one-dimensional zero-trace Hardy inequality on each
 radial ray.  For the second, insert an outer cutoff and integrate
 $(r|v|^2)'$; Cauchy--Schwarz gives
 $\int|v|^2dr\leq4\int r^2|v'|^2dr$ for a radially compactly
 supported function.  The cutoff annulus contributes the lower-order
-term in~\eqref{eq:hardy-plus}.  Both arguments can be integrated in
+term in~\eqref{A.5}.  Both arguments can be integrated in
 $\theta$.
 
 Smooth zero-trace functions are dense in the trace kernel: subtract
 $u_n(0)\eta$ from a smooth approximating sequence, with $\eta=1$
-near zero.  Thus~\eqref{eq:hardy-minus} extends to that kernel.
+near zero.  Thus~\eqref{A.4} extends to that kernel.
 For $wv$, the derivative falling on $w$ is controlled
-by~\eqref{eq:hardy-plus}; for $u/w$, the extra $u/w^2$ term is
-controlled by~\eqref{eq:hardy-minus}.  These estimates prove both
+by~\eqref{A.5}; for $u/w$, the extra $u/w^2$ term is
+controlled by~\eqref{A.4}.  These estimates prove both
 bounded maps and their inverse relationship.
 \end{proof}
 
@@ -3854,10 +3859,10 @@ the original pole flags
 \begin{equation}
  L_0=\h_\Delta,\qquad L_2=L_0^\perp,
  \qquad L_+(p)^\perp=L_-(p),
- \label{eq:weighted-flags}
+ \label{A.6}
 \end{equation}
 and the original A- and B-sector zero assignments.  The orthogonal
-complements in~\eqref{eq:weighted-flags} use the physical bilinear
+complements in~\eqref{A.6} use the physical bilinear
 form.  At a pole, split $V=L_j\oplus M_j$.  An allowed coefficient
 has weight $r^{-1}$; a complementary physical coefficient vanishes
 and can be written $f=ws$, with coefficient weight $r$.
@@ -3877,9 +3882,9 @@ Zero, allowed simple pole & $f=s/w$ & $r^{-1}$\\
 \end{tabular}
 \end{center}
 
-\begin{theorem}[Linear weighted domain]
-\label{thm:weighted-fredholm}
-For the norm~\eqref{eq:physical-weighted-graph}, the completions of
+\begin{theorem}
+\label{thm:A.2}
+For the norm~\eqref{A.2}, the completions of
 the original point-value and strict-Laurent cores agree with the
 weighted Dolbeault graph domains of $E_j$ specified in the table.
 Their compact-$C$ Dolbeault operators are closed Fredholm operators,
@@ -3888,12 +3893,12 @@ $E_0$ with $E_2$ and $E_+$ with $E_-$ extend continuously and obey
 the Green identity on these completed domains.
 \end{theorem}
 \begin{proof}
-At a pole, Lemma~\ref{lem:weighted-frame} proves the assertion for
+At a pole, Lemma~\ref{thm:A.1} proves the assertion for
 the complementary component; the allowed component is unchanged.
 At a zero with a permitted Laurent pole, the graph norm is the
 $r^{-1}$ graph norm of $s=wf$.  The strict-Laurent core consists
 locally of $s=c+wf_{\mathrm{sm}}$.  Subtract its trace and apply
-Lemma~\ref{lem:weighted-frame}; smooth density in $H_+$ then proves
+Lemma~\ref{thm:A.1}; smooth density in $H_+$ then proves
 that this core is dense in $H_-$.  The residue is the continuous
 functional $\operatorname{tr}_0s$.
 
@@ -3905,7 +3910,7 @@ The weighted solid Cauchy estimate of Pan and Zhang gives
 \begin{equation}
  \|Tf\|_{W^{1,2}(D,\mu)}\leq C\|f\|_{L^2(D,\mu)},
  \qquad \bar\partial Tf=f,\qquad \mu\in A_2.
- \label{eq:weighted-cauchy}
+ \label{A.7}
 \end{equation}
 Here we use only their local theorem~\cite{PanZhang}.
 Applying it after a cutoff gives the interior graph-to-$W^{1,2}$
@@ -3916,17 +3921,17 @@ graph-norm equivalence and a weighted parametrix.
 
 The weighted first-order embedding is compact.  Ordinary Rellich
 compactness applies away from the marked points.  Near them,
-\eqref{eq:hardy-minus}--\eqref{eq:hardy-plus} give uniform tail bounds
+\eqref{A.4}--\eqref{A.5} give uniform tail bounds
 \begin{align}
  \int_{r<\varepsilon}|v|^2r\,d^2w
     &\leq C\varepsilon^2\|v\|_{H_+}^2,\\
  \int_{r<\varepsilon}|u|^2r^{-1}d^2w
     &\leq C\varepsilon|\operatorname{tr}_0u|^2
             +C\varepsilon^2\|u\|_{H_-}^2.
- \label{eq:weighted-rellich-tail}
+ \label{A.9}
 \end{align}
 The parametrix therefore has compact remainders.  Local exactness
-follows from~\eqref{eq:weighted-cauchy}.  The distributional kernel
+follows from~\eqref{A.7}.  The distributional kernel
 is the holomorphic sheaf, since weighted $L^2$ for an $A_2$ weight
 embeds locally in some unweighted $L^q$, $q>1$, and hence the
 distributional holomorphic regularity theorem applies.  Conversely
@@ -3966,7 +3971,7 @@ Thus
        =\dim\h-n\dim\g,
  \qquad
  \ker\bar\partial_{\mathrm{proper}}=\h_\Delta.
- \label{eq:weighted-ghost-index}
+ \label{A.10}
 \end{equation}
 Fixing the common value at infinity removes that kernel and
 decreases the index by $\dim\h$.  The based operator is injective,
@@ -3981,8 +3986,8 @@ The linear theorem does not produce a nonlinear Hilbert gauge group.
 The obstruction can be exhibited by actual smooth proper ghosts at
 an allowed zero, with support disjoint from every pole.
 
-\begin{proposition}[Unbounded proper action]
-\label{prop:weighted-bracket-failure}
+\begin{proposition}
+\label{thm:A.3}
 At a zero where a numerator field may have a simple pole, the proper
 bracket does not extend to a bounded map from the completed regular
 ghost space and the completed Laurent-field space to the latter.
@@ -3995,7 +4000,7 @@ for $r<R$, supported away from all other marked points.  Set
 \begin{equation}
  A=\eta\frac{Y}{w},\qquad c=\eta r^\beta X,
  \qquad 0<\beta\leq\frac12.
- \label{eq:weighted-bracket-witness}
+ \label{A.11}
 \end{equation}
 The ghost lies in $H_+$ and is continuous with $c(0)=0$; its radial
 derivative norm involves $\int_0^R r^{2\beta}dr$.  The Laurent
@@ -4003,7 +4008,7 @@ coefficient of the bracket is $w[c,A]=r^\beta[X,Y]$ near zero.
 Its $H_-$ derivative energy contains
 \begin{equation}
  2\pi\beta^2\|[X,Y]\|^2\int_0^Rr^{2\beta-2}dr=\infty.
- \label{eq:weighted-bracket-divergence}
+ \label{A.12}
 \end{equation}
 
 To witness this with smooth core elements, replace $c$ by
@@ -4011,7 +4016,7 @@ To witness this with smooth core elements, replace $c$ by
  c_\varepsilon
  =\eta\bigl[(r^2+\varepsilon^2)^{\beta/2}
                  -\varepsilon^\beta\bigr]X.
- \label{eq:smooth-weighted-ghost-sequence}
+ \label{A.13}
 \end{equation}
 Then $c_\varepsilon\to c$ in $H_+$.  Each numerator is $r^2$ times
 a smooth function of $r^2$ near zero.  Thus each $c_\varepsilon$ is
@@ -4023,7 +4028,7 @@ The output derivative energy for $r<R$ is
  E_\varepsilon
   =2\pi\beta^2\|[X,Y]\|^2
     \int_0^Rr^2(r^2+\varepsilon^2)^{\beta-2}dr.
- \label{eq:weighted-output-energy}
+ \label{A.14}
 \end{equation}
 For $0<\beta<1/2$, the substitution $r=\varepsilon s$ gives
 \begin{equation}
@@ -4031,7 +4036,7 @@ For $0<\beta<1/2$, the substitution $r=\varepsilon s$ gives
  =\frac{\pi^{3/2}\beta^2\Gamma(\frac12-\beta)}
         {2\Gamma(2-\beta)}\|[X,Y]\|^2
        \varepsilon^{2\beta-1}+O(1).
- \label{eq:weighted-output-asymptotic}
+ \label{A.15}
 \end{equation}
 At $\beta=1/2$ the leading term is
 $\frac\pi2\|[X,Y]\|^2\log(R/\varepsilon)$.
@@ -4042,7 +4047,7 @@ the squared output norm has leading coefficient
 \begin{equation}
  \frac{\pi^{3/2}\Gamma(1/4)}{8\Gamma(7/4)}
            \varepsilon^{-1/2}.
- \label{eq:sl2-weighted-growth}
+ \label{A.16}
 \end{equation}
 The input norms converge, whereas the output norms diverge.
 \end{proof}
@@ -4053,7 +4058,7 @@ For $\alpha>-2$, $1<p<\infty$, a field $Y/w$ belongs to
 $L^p(r^\alpha d^2w)$ exactly when
 \begin{equation}
  p<\alpha+2.
- \label{eq:laurent-integrability-threshold}
+ \label{A.17}
 \end{equation}
 In this range a point has zero $W^{1,p}(r^\alpha)$ capacity: the
 gradient norm to the $p$th power of $\eta(r/\varepsilon)$ is
@@ -4086,15 +4091,15 @@ determinant phases or complete the off-shell source-to-BFV bridge.
 
 % BEGIN sections/10_weighted_schatten.tex
 \subsection{A Schatten bound for the normal weighted block}
-\label{sec:weighted-schatten}
+\label{sec:A.4}
 
 The weighted completion also supplies a useful ultraviolet estimate
 for a specified normal Gaussian reference.  This estimate does not
 select that reference as the original temporal state.
 
-\begin{proposition}[Normal Schatten estimate]
-\label{prop:weighted-schatten}
-For the weighted domains of Theorem~\ref{thm:weighted-fredholm}, the
+\begin{proposition}
+\label{thm:A.4}
+For the weighted domains of Theorem~\ref{thm:A.2}, the
 inclusion $J:W^{1,2}_\mu(C,E_j)\to L^2_\mu(C,E_j)$ has
 approximation numbers $a_N(J)=O(N^{-1/2})$.  The normal Dolbeault
 inverse, and the inverse of its skew Hodge double, belong to
@@ -4103,7 +4108,7 @@ normal Hodge operator $m$ has positive singular values
 $\lambda_k$ (its inverse has singular values $\lambda_k^{-1}$) satisfying
 \begin{equation}
  \sum_k\lambda_k^{-3}<\infty.
- \label{eq:weighted-schatten-three}
+ \label{A.18}
 \end{equation}
 \end{proposition}
 \begin{proof}
@@ -4122,7 +4127,7 @@ inequality yield a finite-rank approximation $R_h$ such that
 \begin{equation}
  \operatorname{rank}R_h\leq Ch^{-2},\qquad
  \|J-R_h\|\leq Ch.
- \label{eq:weighted-finite-rank}
+ \label{A.19}
 \end{equation}
 A fixed finite system of bundle frames and a partition of unity
 only change $C$.  The outputs lie in the $L^2$ target; they need not
@@ -4138,7 +4143,7 @@ The Hodge double here is
 $m=\left(\begin{smallmatrix}0&-D^\dagger\\D&0\end{smallmatrix}\right)$
 on its normal summand, with the genuine weighted positive-Hilbert
 adjoint.  A bounded source-independent identification with a cyclic
-normal block preserves~\eqref{eq:weighted-schatten-three}.  This
+normal block preserves~\eqref{A.18}.  This
 qualification separates the analytic estimate from a claim about
 the full four-dimensional measure or its endpoint polarization.
 
@@ -4148,7 +4153,7 @@ the full four-dimensional measure or its endpoint polarization.
 % BEGIN sections/05_proper_jets.tex
 % Mission VII: exact local formal proper-jet result.
 \section{An exact nonlinear proper-jet gauge slice}
-\label{vii:proper-jets}
+\label{sec:B}
 
 The normal antiholomorphic jets that compare a smooth point condition
 with a holomorphic bundle frame cannot be discarded as an independent
@@ -4166,7 +4171,7 @@ Put $v=\bar w$ in a local spectral chart and use the K\"ahler pair
  R_N=\mathbb C[v]/(v^{N+1}),\qquad
  \Omega_N^1=(\mathbb C[v]/(v^N))\,dv,
  \qquad d(v^r)=r v^{r-1}dv.
- \label{vii:kahler-pair}
+ \label{B.1}
 \end{equation}
 The relation $v^N dv=0$ is essential: differentiation would not be a
 well-defined operation into $R_Ndv$ with the same cutoff. The based
@@ -4177,7 +4182,7 @@ Let $\mathfrak v=\mathfrak g\oplus\mathfrak h$ and let
 \begin{equation}
  \mathfrak n_N=v\mathfrak v[v]/(v^{N+1}),\qquad
  \mathcal N_N=\ker\bigl((G\times H)(R_N)\longrightarrow G\times H\bigr).
- \label{vii:proper-jet-group}
+ \label{B.2}
 \end{equation}
 The full positive-jet ideal is used. The vector-space normal complement
 to the pole matching condition is not generally a Lie subalgebra. Over
@@ -4185,13 +4190,13 @@ characteristic zero, $\mathcal N_N$ is a unipotent group with polynomial
 exponential and logarithm. Its coefficients may depend smoothly on the
 worldsheet and formally on the holomorphic spectral coordinate.
 
-\begin{theorem}[Exact finite proper-jet slice and Jacobian]
-\label{vii:jet-slice}
+\begin{theorem}
+\label{thm:B.1}
 Write $A_v=\sum_{r=0}^{N-1}A_rv^r\,dv$ in $\mathfrak v\otimes\Omega_N^1$.
 There is a unique $g\in\mathcal N_N$ satisfying
 \begin{equation}
  A_v=g^{-1}d_vg.
- \label{vii:jet-ode}
+ \label{B.3}
 \end{equation}
 If $g=e^\chi$ and $\chi=\sum_{r=1}^N\chi_rv^r$, the map $\chi\mapsto A_v$
 is a polynomial isomorphism with constant Jacobian
@@ -4199,12 +4204,12 @@ is a polynomial isomorphism with constant Jacobian
  \det\frac{\partial(A_0,\ldots,A_{N-1})}
               {\partial(\chi_1,\ldots,\chi_N)}
  =(N!)^{\dim\mathfrak v}.
- \label{vii:jet-jacobian}
+ \label{B.4}
 \end{equation}
 For every worldsheet component define
 \begin{equation}
  B_\mu=gA_\mu g^{-1}-(\partial_\mu g)g^{-1}.
- \label{vii:jet-dressing}
+ \label{B.5}
 \end{equation}
 Under the full based proper-jet transformation
 $A\mapsto A^u=u^{-1}Au+u^{-1}du$, $u\in\mathcal N_N$, one has
@@ -4223,12 +4228,12 @@ The identity
 terminates in $R_N$. At order $v^r$, its first term is
 $(r+1)\chi_{r+1}$ and every other term involves only
 $\chi_1,\ldots,\chi_r$. Recursive solution proves existence, uniqueness,
-polynomial invertibility and~\eqref{vii:jet-jacobian}. Equivalently,
+polynomial invertibility and~\eqref{B.4}. Equivalently,
 $d_vg=gA_v$ is a triangular matrix differential equation with initial
 condition $g(0)=1$.
 
 The Maurer--Cartan product rule proves the transformation of $g$.
-Substituting it into~\eqref{vii:jet-dressing} cancels both terms involving
+Substituting it into~\eqref{B.5} cancels both terms involving
 $\partial_\mu u$, proving invariance. Since $g(0)=1$ and
 $\partial_\mu g(0)=0$, the value of every $A_\mu$ at the spectral base point
 is unchanged. This preserves the original pole flags. At a zero the
@@ -4244,7 +4249,7 @@ The first nonlinear coefficients are particularly informative:
  A_1&=2\chi_2,&
  A_2&=3\chi_3-\tfrac12[\chi_1,\chi_2],\nonumber\\
  \chi_3&=\tfrac13 A_2+\tfrac1{12}[A_0,A_1].
- \label{vii:jet-nonlinear-contact}
+ \label{B.6}
 \end{align}
 Thus the bilinear contact $[A_0,A_1]/12$ is compulsory. For example its
 mixed second variation in independent sources $\delta A_0=X$ and
@@ -4256,12 +4261,12 @@ visible in the previous residual-representation index calculation.
 For based ghosts $c\in\mathfrak n_N[1]$, the actual nonlinear laws are
 \begin{equation}
  sA_v=d_vc+[A_v,c],\qquad sc=-\tfrac12[c,c],\qquad sg=gc.
- \label{vii:jet-brst}
+ \label{B.7}
 \end{equation}
 In logarithmic coordinates set
 \begin{equation}
  \zeta=s\chi=E_-^{-1}(\operatorname{ad}_\chi)c.
- \label{vii:jet-doublet}
+ \label{B.8}
 \end{equation}
 Then $s\chi=\zeta$, $s\zeta=0$, and $sB_\mu=0$. Both the coordinate
 change and the ghost change are triangular in positive jet degree; the
@@ -4269,8 +4274,8 @@ latter has unit determinant. Thus the based proper sector is an actual
 BRST doublet after this nonlinear transformation, not merely a linear
 complex of virtual index zero.
 
-\begin{proposition}[Finite proper-jet Ward identity]
-\label{vii:jet-ward}
+\begin{proposition}
+\label{thm:B.2}
 At fixed $N$, the Faddeev--Popov map for the gauge $A_v=0$ is
 \[
  D_{A_v}:c\longmapsto d_vc+[A_v,c],
@@ -4279,11 +4284,11 @@ At fixed $N$, the Faddeev--Popov map for the gauge $A_v=0$ is
 Consequently its Jacobian and proper-ghost determinant are independent
 of worldsheet background sources and of the physical fields. If an
 original proper-invariant formal action and its sources are transformed
-by~\eqref{vii:jet-dressing}, finite-dimensional gauge fixing in this
+by~\eqref{B.5}, finite-dimensional gauge fixing in this
 proper-jet sector commutes with differentiation of those sources. The
 assertion includes second derivatives and their chain-rule contact terms.
 In particular it is invalid to retain only the linear term of
-\eqref{vii:jet-nonlinear-contact} in a two-source calculation.
+\eqref{B.6} in a two-source calculation.
 
 The statement also holds in the cotangent BV extension with the canonical
 half-density convention, provided source antifields are transformed along
@@ -4297,7 +4302,7 @@ $(r+1)c_{r+1}+\sum_{j=0}^{r-1}[A_j,c_{r-j}]$. This is block triangular
 with the displayed scalar diagonal. On all other finite jet coefficients,
 $\operatorname{Ad}_g-1$ strictly increases positive jet degree, so its
 determinant is one. The inhomogeneous connection term in
-\eqref{vii:jet-dressing} changes no Jacobian. These facts compute the
+\eqref{B.5} changes no Jacobian. These facts compute the
 complete finite change-of-variables factor, not only its absolute value;
 any factor from the chosen integration contour is source independent.
 
@@ -4305,7 +4310,7 @@ Add antighost and multiplier pairs and use the gauge fermion imposing
 $A_v=0$. The multiplier integration sets $A_v=0$, the proper-ghost
 integration gives the constant determinant above, and division by the fixed based-gauge volume leaves only a
 source-independent normalization. Normalizing this constant once leaves
-exactly the action in the invariant coordinates. The BRST doublet~\eqref{vii:jet-doublet} gives the equivalent
+exactly the action in the invariant coordinates. The BRST doublet~\eqref{B.8} gives the equivalent
 algebraic cochain contraction. Since the determinant is independent of the
 sources, differentiating once or twice yields precisely the transformed
 insertions, including the derivatives of the nonlinear coordinate map.
@@ -4342,7 +4347,7 @@ in the bundle difference frame $(w,-w)$ is proportional to $\bar w/w$.
 It therefore lies outside the strict bundle-frame domain. Its normal
 part is the $r=0$ relative homotopy of $[d_vc,A_+]$; in the
 normalization $(H_A,0)=\tfrac12(H_A,H_B)+\tfrac12(H_A,-H_B)$ the coefficient
-is $1/2$. Expanding~\eqref{vii:jet-dressing} supplies the compensating term
+is $1/2$. Expanding~\eqref{B.5} supplies the compensating term
 $[\chi,A_+]$, with exactly that coefficient after normal projection.
 A scalar counterterm cannot turn a nonsmooth vector coefficient into a
 smooth bundle section. The nonlinear proper-jet transfer supplies the
@@ -4359,7 +4364,7 @@ regularize an infinite worldsheet functional determinant.
 % BEGIN sections/05_normal_boundary.tex
 % Mission VII independent audit: a finite cyclic normal-block theorem.
 \subsection{The temporal boundary of a cyclic normal block}
-\label{vii:normal-boundary}
+\label{sec:B.3}
 
 The nonlinear proper-jet slice does not by itself identify the phase on a
 time boundary. The following finite normal-block calculation supplies that
@@ -4388,7 +4393,7 @@ action coefficient,
  S_N=\int dt\,dx\left\{
  \langle\chi,D_tA_x-D_xA_t\rangle-
  \langle A_t,mA_x\rangle\right\}.
- \label{vii:normal-original-block}
+ \label{B.9}
 \end{equation}
 This formula chooses the canonical temporal potential
 $\int\langle\chi,\delta A_x\rangle dx$.
@@ -4396,7 +4401,7 @@ The symmetric Chern--Simons potential is instead
 $\tfrac12\int(\langle\chi,\delta A_x\rangle
 -\langle A_x,\delta\chi\rangle)dx$.
 Thus the passage from that symmetric primitive to
-\eqref{vii:normal-original-block} adds the explicit polarization endpoint
+\eqref{B.9} adds the explicit polarization endpoint
 $\tfrac12[\int\langle\chi,A_x\rangle dx]$.
 This is a declared boundary choice, rather than a discarded phase.
 In a proper normal spectral range the pairing of $\chi$ with a common
@@ -4410,34 +4415,34 @@ Put
 \begin{equation}
  \psi=m^{-1}\chi,\qquad
  B_\mu=A_\mu-D_\mu\psi,\qquad \pi=mB_x.
- \label{vii:normal-dressed-block}
+ \label{B.10}
 \end{equation}
 The linear proper transformations $\delta\chi=m\epsilon$ and
 $\delta A_\mu=D_\mu\epsilon$ act by $\delta\psi=\epsilon$ and
 $\delta\pi=\delta B_\mu=0$.
 
-\begin{proposition}[Exact curvature remainder and endpoint primitive]
-\label{vii:normal-endpoint-proposition}
+\begin{proposition}
+\label{thm:B.3}
 For a periodic spatial circle,
 \begin{align}
  S_N={}&\int dt\,dx\left\{-\langle B_t,mB_x\rangle
        +\frac12\langle m\psi,\rho(F_{tx})\psi\rangle\right\}
        +\left[\mathcal F_N\right]_{t_0}^{t_1},
- \label{vii:normal-complete-identity}\\
+ \label{B.11}\\
  \mathcal F_N
    ={}&\int dx\left\{\langle m\psi,B_x\rangle
                   -\frac12\langle\psi,mD_x\psi\rangle\right\}
  \nonumber\\
    ={}&\int dx\left\{\langle m\psi,A_x\rangle
                   +\frac12\langle\psi,mD_x\psi\rangle\right\}.
- \label{vii:normal-generating-function}
+ \label{B.12}
 \end{align}
 In particular the phase is not zero merely because a proper spectral
 dressing equals the identity at its spectral base point.
 \end{proposition}
 
 \begin{proof}
-Substitute~\eqref{vii:normal-dressed-block}. The terms linear in $B_x$
+Substitute~\eqref{B.10}. The terms linear in $B_x$
 form $\partial_t\langle m\psi,B_x\rangle$, and those linear in $B_t$
 form $-\partial_x\langle m\psi,B_t\rangle$. The remaining derivative
 product obeys the pointwise identity
@@ -4447,11 +4452,11 @@ product obeys the pointwise identity
      -\frac12\partial_x\langle\psi,mD_t\psi\rangle
      +\frac12\langle m\psi,\rho(F_{tx})\psi\rangle.
 \end{align*}
-Combining these expressions proves~\eqref{vii:normal-complete-identity}.
+Combining these expressions proves~\eqref{B.11}.
 The omitted spatial derivative has primitive
 $-\langle m\psi,B_t\rangle+\tfrac12\langle\psi,mD_t\psi\rangle$.
 It integrates to zero on the circle. Skewness of $m$ proves the second
-expression in~\eqref{vii:normal-generating-function}.
+expression in~\eqref{B.12}.
 \end{proof}
 
 The first-order source curvature remainder is exactly the finite cyclic
@@ -4461,14 +4466,14 @@ opposite sign. Define this completed normal Gaussian block by
 \begin{equation}
  S_N^{\mathrm{comp}}=S_N-\frac12\int dt\,dx\,
                     \langle m\psi,\rho(F_{tx})\psi\rangle.
- \label{vii:normal-completed-action}
+ \label{B.13}
 \end{equation}
 Then
 \begin{equation}
  S_N^{\mathrm{comp}}=\int dt\,dx\,
            \langle\pi,D_t\psi-A_t\rangle
            +\left[\mathcal F_N\right]_{t_0}^{t_1}.
- \label{vii:normal-canonical-action}
+ \label{B.14}
 \end{equation}
 Here the subtraction is a derived normal-coordinate source vertex, not
 a local differential correction to the original Hessian: it contains
@@ -4493,7 +4498,7 @@ The uncompleted bulk has the mixed seagull
        \langle m\psi,\rho([\delta a_t,\delta a_x])\psi\rangle.
 \]
 The compulsory tadpole correction in
-\eqref{vii:normal-completed-action} cancels this term, including its sign
+\eqref{B.13} cancels this term, including its sign
 and factor $1/2$. Dropping either the tadpole or the endpoint therefore
 changes the differentiated normal amplitude.
 
@@ -4503,7 +4508,7 @@ At fixed sources the integrated canonical one-forms obey
  \int dx\,\langle\chi,\delta A_x\rangle
  =\int dx\,\langle\pi,\delta\psi\rangle
       +\delta\mathcal F_N .
- \label{vii:normal-canonical-primitive}
+ \label{B.15}
 \end{equation}
 Consequently the finite-dimensional boundary transformation has kernel
 proportional to
@@ -4511,7 +4516,7 @@ proportional to
  K_a(\psi,A_x)=\exp\left[-\frac{i}{\hbar}
    \left\{\langle m\psi,A_x\rangle
            +\frac12\langle\psi,mD_x\psi\rangle\right\}\right].
- \label{vii:normal-boundary-kernel}
+ \label{B.16}
 \end{equation}
 Spatial integration and a fixed finite canonical regulator are understood
 in this formula. It is a fixed Fourier transform, with constant normalization
@@ -4527,11 +4532,11 @@ There is no choice of a square-root determinant phase varying with $a$
 in this finite canonical transform: the Fourier transform is normalized
 once and the displayed phase is a single-valued polynomial exponential.
 
-In~\eqref{vii:normal-canonical-action} the multiplier $A_t$ imposes
+In~\eqref{B.14} the multiplier $A_t$ imposes
 $\pi=0$. The proper gauge $\psi=0$ has Faddeev--Popov map equal to the
 identity. A canonical BV extension with the corresponding antighost and
 multiplier pairs therefore has a source-independent finite normal
-pushforward. Boundary states must first be transformed by~\eqref{vii:normal-boundary-kernel};
+pushforward. Boundary states must first be transformed by~\eqref{B.16};
 the reduced boundary functional then evaluates the transformed state at
 $\psi=0$. Since the source-dependent quadratic phase is one at that
 point, no source-dependent normal boundary factor remains. Sewing two
@@ -4552,7 +4557,7 @@ the curvature term and the canonical endpoint are both indispensable.
 % BEGIN sections/11_normal_endpoint_ultraviolet.tex
 % Mission VII: audited all-mode relative normal-endpoint theorem.
 \section{A relative normal endpoint phase and its gauge limitation}
-\label{vii:normal-endpoint-uv}
+\label{sec:C}
 
 The finite cyclic normal block has a source-dependent endpoint phase.
 We now give an explicit all-mode Gaussian realization of that relative
@@ -4582,7 +4587,7 @@ the centered reference covariance
  \qquad
  C_\psi(n,\lambda)=
        \frac{\hbar}{\lambda^2\sqrt{n^2+\lambda^2}} .
- \label{vii:normal-reference-covariance}
+ \label{C.1}
 \end{equation}
 It defines a Gaussian distribution on a sufficiently negative Sobolev
 space. No spatial Fourier mode is removed. The possible finite spectral
@@ -4604,7 +4609,7 @@ the bounded normal Cauchy inverse proves the Schatten assertion. In
 particular,
 \begin{equation}
              \operatorname{Tr}|m|^{-3}<\infty .
- \label{vii:normal-schatten-three}
+ \label{C.2}
 \end{equation}
 This is a sufficient condition for the phase theorem below, rather than
 a computation of an original determinant.
@@ -4615,18 +4620,18 @@ For a real residual source $a_x(x)$ define the formal quadratic functional
 \begin{equation}
  S_a(\psi)=\frac12\int_0^{2\pi}
                 \langle\psi,m\rho(a_x)\psi\rangle\,dx .
- \label{vii:relative-normal-phase}
+ \label{C.3}
 \end{equation}
 Since $m$ and $\rho(a_x)$ are commuting skew operators, their product is
 symmetric. This is precisely the $a_x$-dependent part of the endpoint
 generating function in the original $(A_x,\psi)$ coordinates. The sign
 reverses if the fixed boundary coordinate is $B_x$ instead.
 
-\begin{theorem}[All-mode relative endpoint implementation]
-\label{vii:relative-normal-phase-theorem}
-Assume~\eqref{vii:normal-schatten-three}, a finite set of compact residual
+\begin{theorem}
+\label{thm:C.1}
+Assume~\eqref{C.2}, a finite set of compact residual
 representation types, and the covariance
-\eqref{vii:normal-reference-covariance}. For every smooth $a_x$, the
+\eqref{C.1}. For every smooth $a_x$, the
 Wick quadratic functional $:S_a:$ is a real $L^2$ Gaussian random
 variable. Its multiplication phase
 \[
@@ -4655,7 +4660,7 @@ Cauchy--Schwarz and the elementary circle sum give
  &\leq \sum_{n\in\mathbb Z}\frac1{n^2+\lambda^2}
  \nonumber\\
  &=\frac{\pi}{\lambda}\coth(\pi\lambda).
- \label{vii:normal-fourier-bound}
+ \label{C.4}
 \end{align}
 Parseval therefore gives, with a representation-dependent constant $C_\rho$,
 \begin{equation}
@@ -4663,7 +4668,7 @@ Parseval therefore gives, with a representation-dependent constant $C_\rho$,
  \leq C_\rho\pi\hbar^2
        \|a_x\|_{L^2(S^1)}^2
        \sum_\lambda\lambda^{-3}\coth(\pi\lambda)<\infty .
- \label{vii:normal-phase-HS-bound}
+ \label{C.5}
 \end{equation}
 The gap bounds $\coth(\pi\lambda)$ uniformly. In fact the estimate allows
 $L^2$ sources.
@@ -4703,12 +4708,12 @@ The relative phase theorem must not be promoted to a full residual Ward
 implementation. The normal reference has infinitely many spectral
 multiplicities, unlike the finite-site positive-scalar target.
 
-\begin{proposition}[A smooth gauge loop singularizes the reference]
-\label{vii:normal-gauge-singularity}
+\begin{proposition}
+\label{thm:C.2}
 Assume that a nontrivial adjoint root sector has spectral counting
 $N(\Lambda)\geq c\Lambda^2$ for large $\Lambda$, as for the actual
 two-dimensional elliptic normal sector. Then the Gaussian reference
-\eqref{vii:normal-reference-covariance} is mutually singular with its
+\eqref{C.1} is mutually singular with its
 transform by a suitable smooth periodic compact residual gauge loop.
 In particular its bosonic configuration measure does not by itself
 provide a quasi-invariant implementation of the full residual loop group.
@@ -4729,7 +4734,7 @@ For every fixed nonzero $k$,
              {\omega_{n,\lambda}}-1\right)^2
        \sim \frac{\pi k^2}{2\lambda}
        \qquad(\lambda\longrightarrow\infty).
- \label{vii:normal-gauge-divergence}
+ \label{C.6}
 \end{equation}
 For example rescale $n=\lambda u$ and use
 $\omega_{n+k}/\omega_n-1
@@ -4769,7 +4774,7 @@ gauge implementation remain separate tasks.
 
 % BEGIN sections/11_normal_roughness.tex
 \subsection{Gaussian support and the classical spectral chart}
-\label{sec:normal-gaussian-support}
+\label{sec:C.4}
 
 The existence of a classical analytic slice does not make that slice
 an almost-sure Gaussian change of variables.  This can be quantified
@@ -4780,7 +4785,7 @@ for the specified normal reference
  C_\psi(n,\lambda)
        =\frac{\hbar}{\lambda^2\sqrt{n^2+\lambda^2}},
  \qquad \psi=m^{-1}\chi.
- \label{eq:normal-reference-support}
+ \label{C.7}
 \end{equation}
 The conclusion below concerns this reference, not every possible
 original temporal state.  The local Sobolev assertions use the
@@ -4790,8 +4795,8 @@ block preserves the singular-value estimates and the corresponding
 graph-space conclusion; it need not preserve ordinary local Sobolev
 regularity of that other field.
 
-\begin{proposition}[Support misses the classical proper chart]
-\label{prop:normal-gaussian-support}
+\begin{proposition}
+\label{thm:C.3}
 For any nonzero smooth spatial test function $f$, the smeared field
 $\psi_f=\int f(x)\psi(x,\cdot)dx$ belongs almost surely to the
 spectral graph space $H_m^r$ exactly when $r<1/2$.  On any nonempty
@@ -4801,7 +4806,7 @@ the mixed classical $H^s$ gauge chart, $s>1$, even after spatial
 smearing.  The field $\chi_f=m\psi_f$ is not locally $L^2$ there.
 \end{proposition}
 \begin{proof}
-Proposition~\ref{prop:weighted-schatten} gives
+Proposition~\ref{thm:A.4} gives
 $\lambda_j\geq c\sqrt j$.  A reverse bound follows by minmax:
 put $j$ normalized disjoint bumps of radius comparable to
 $j^{-1/2}$ in a fixed interior disc.  The weights are bounded there,
@@ -4816,7 +4821,7 @@ The independent smeared spectral coordinates have variances
  =\frac{\hbar}{\lambda_j^2}
    \sum_n\frac{|f_n|^2}{\sqrt{n^2+\lambda_j^2}}
  \sim\hbar\|f\|_{L^2}^2\lambda_j^{-3}.
- \label{eq:smeared-normal-variance}
+ \label{C.8}
 \end{equation}
 Dominated convergence proves the asymptotic.  Retaining one
 nonzero Fourier coefficient of $f$ also gives global two-sided
@@ -4827,7 +4832,7 @@ For necessity, independent real standard Gaussians $Z_j$ obey
  \mathbb E\exp\left(-t\sum_j a_jZ_j^2\right)
        =\prod_j(1+2ta_j)^{-1/2},\qquad
  a_j=\lambda_j^{2r}\sigma_j^2.
- \label{eq:gaussian-series-divergence}
+ \label{C.9}
 \end{equation}
 For $r\geq1/2$, $\sum_j\min(a_j,1)=\infty$, so the product
 vanishes and the graph norm is infinite almost surely.
@@ -4848,7 +4853,7 @@ function $t^{-3/2}$, gives
 \begin{equation}
  \langle v_k,Q_fv_k\rangle
       \geq c(1+|k|^2)^{-3/2}.
- \label{eq:interior-normal-roughness}
+ \label{C.10}
 \end{equation}
 The expected local $H^r$ norm therefore diverges for $r\geq1/2$.
 For finite partial norms $S_N$, Gaussian fourth moments imply
@@ -4867,7 +4872,7 @@ has variance
  \frac{\hbar}{\lambda^2}
    \sum_{|n|\leq N}\frac1{\sqrt{n^2+\lambda^2}}
        =\frac{2\hbar}{\lambda^2}\log N+O(1).
- \label{eq:normal-selected-mode-log}
+ \label{C.11}
 \end{equation}
 The stronger proposition shows that smoothing the spatial variable
 does not restore the spectral regularity of the classical chart.
@@ -4881,7 +4886,7 @@ possible and is additional quantum data.
 
 % BEGIN sections/11_normal_fibers.tex
 \subsection{An infinitesimal score and covariant source fibers}
-\label{sec:normal-covariant-fibers}
+\label{sec:C.5}
 
 The fixed-reference difficulty also has an infinitesimal test.  Let
 $A_\eta=\rho(\eta(x))$ be skew in the compact real representation,
@@ -4896,7 +4901,7 @@ $\det e^{sA_\eta}=1$.  Define the symmetric whitened matrix
 \begin{equation}
  B_\eta=C^{-1/2}A_\eta C^{1/2}
                   -C^{1/2}A_\eta C^{-1/2}.
- \label{eq:normal-infinitesimal-score-matrix}
+ \label{C.12}
 \end{equation}
 Writing $\psi=C^{1/2}Z$, the vacuum derivative and its norm are
 \begin{equation}
@@ -4905,7 +4910,7 @@ Writing $\psi=C^{1/2}Z$, the vacuum derivative and its norm are
  \qquad
  \left\|\left.\frac d{ds}U_s1\right|_0\right\|^2
        =\frac18\|B_\eta\|_{\mathrm{HS}}^2.
- \label{eq:normal-score-variance}
+ \label{C.13}
 \end{equation}
 The opposite pullback convention reverses the first sign and leaves
 the norm unchanged.  The trace of $B_\eta$ is zero at each paired
@@ -4924,7 +4929,7 @@ For each fixed $k\ne0$,
  \sum_n\frac{(\omega_{n+k,\lambda}-\omega_{n,\lambda})^2}
                   {\omega_{n+k,\lambda}\omega_{n,\lambda}}
        \sim\frac{\pi k^2}{2\lambda}.
- \label{eq:normal-score-asymptotic}
+ \label{C.14}
 \end{equation}
 Thus any single nonconstant test such as
 $\eta(x)=\sin x\,H$ in an actual adjoint sector gives a divergent
@@ -4943,7 +4948,7 @@ compact-real $a_x$ let
  C_{\psi,a}=\hbar|m|^{-2}
        \bigl[-(D_x^a)^2+|m|^2\bigr]^{-1/2},
  \qquad D_x^a=\partial_x+\rho(a_x).
- \label{eq:normal-covariant-source-family}
+ \label{C.15}
 \end{equation}
 The spectral gap makes this positive, and $m$ commutes with the
 residual representation.  The associated Gaussian measures are
@@ -4955,13 +4960,13 @@ functional calculus gives
 \begin{equation}
  C_{\psi,a^g}=R_g^{-1}C_{\psi,a}R_g,
  \qquad \mu_{a^g}=(R_g^{-1})_*\mu_a.
- \label{eq:normal-source-family-equivariance}
+ \label{C.16}
 \end{equation}
 Consequently
 \begin{equation}
  U_g^a:L^2(\mu_a)\longrightarrow L^2(\mu_{a^g}),
  \qquad (U_g^aF)(\psi')=F(R_g\psi')
- \label{eq:normal-between-fiber-unitary}
+ \label{C.17}
 \end{equation}
 is unitary and obeys
 $U_h^{a^g}U_g^a=U_{gh}^a$ exactly.  This uses pushforward between
@@ -4977,7 +4982,7 @@ compatibility problem rather than an anomaly calculation.
 
 % BEGIN sections/11_normal_fiber_endpoint.tex
 \subsection{A quadratic endpoint cocycle between source fibers}
-\label{sec:normal-fiber-endpoint-cocycle}
+\label{sec:C.6}
 
 The relative normal endpoint phase and the covariant Gaussian source
 fibers admit a further compatible construction.  It does not require
@@ -4990,12 +4995,12 @@ For smooth compact-real sources write
 \end{equation}
 The notation refers to the previously declared normal reference.
 
-\begin{lemma}[Quadratic phases throughout the source family]
-\label{lem:normal-source-family-quadratic}
+\begin{lemma}
+\label{thm:C.4}
 For every smooth $a,b$, the centered quadratic
 \begin{equation}
  S_b^a(\psi)=\frac12:\!\langle\psi,M_b\psi\rangle\!:\!_{C_a}
- \label{eq:normal-centered-source-quadratic}
+ \label{C.19}
 \end{equation}
 is a real $L^2(\mu_a)$ random variable.  Wick centering is the
 canonical second-Gaussian-chaos definition; no infinite expectation
@@ -5011,7 +5016,7 @@ quadratic-form comparisons
 \begin{equation}
  c_a Q_0\leq Q_a\leq C_a' Q_0,
  \qquad 0<c_a\leq C_a'<\infty.
- \label{eq:normal-covariance-comparison}
+ \label{C.20}
 \end{equation}
 Indeed both $\|D_x^a u\|^2+\|mu\|^2$ and
 $\|\partial_xu\|^2+\|mu\|^2$ bound each other, since
@@ -5024,7 +5029,7 @@ $C_a^{1/2}=C_0^{1/2}T_a$ with $T_a$ bounded.  Consequently
  C_a^{1/2}M_bC_a^{1/2}
    =T_a^*\bigl(C_0^{1/2}M_bC_0^{1/2}\bigr)T_a
    \in\mathcal S_2.
- \label{eq:normal-family-HS-transfer}
+ \label{C.21}
 \end{equation}
 The middle factor is Hilbert--Schmidt by the relative endpoint
 estimate.  The centered Gaussian quadratic criterion proves the
@@ -5037,7 +5042,7 @@ For a smooth residual loop $g$, put
  \theta_g=(\partial_xg)g^{-1},\qquad
  \mathcal B_g^a=S_{\theta_g}^a,
  \qquad \psi^g=R_g^{-1}\psi.
- \label{eq:normal-quadratic-gauge-cocycle}
+ \label{C.22}
 \end{equation}
 The Maurer derivative obeys
 $\theta_{gh}=\theta_g+\Ad_g\theta_h$.
@@ -5048,7 +5053,7 @@ identity
  \mathcal B_{gh}^a(\psi)
     =\mathcal B_g^a(\psi)
        +\mathcal B_h^{a^g}(\psi^g).
- \label{eq:normal-fiber-cocycle-law}
+ \label{C.23}
 \end{equation}
 There is no scalar remainder from Wick centering: the covariance
 is transported together with the field.  This would not follow
@@ -5062,7 +5067,7 @@ kernel, choose
                 \mathcal B_g^a(R_g\psi')\right]F(R_g\psi'),
  \quad
  \mathcal T_g^a:L^2(\mu_a)\longrightarrow L^2(\mu_{a^g}).
- \label{eq:normal-twisted-fiber-unitary}
+ \label{C.24}
 \end{equation}
 It is unitary and
 $\mathcal T_h^{a^g}\mathcal T_g^a=\mathcal T_{gh}^a$.
@@ -5073,7 +5078,7 @@ $V_a=\exp(-iS_a^a/\hbar)$,
  \mathcal T_g^a=V_{a^g}U_g^aV_a^{-1},
  \qquad
  S_{a^g}^{a^g}(\psi^g)=S_a^a(\psi)+\mathcal B_g^a(\psi).
- \label{eq:normal-endpoint-fiber-coboundary}
+ \label{C.25}
 \end{equation}
 Thus the quadratic endpoint twist introduces no group two-cocycle
 in this source family.
@@ -5088,8 +5093,8 @@ The right-hand side has the all-mode centered realization just
 constructed, although the two terms on the left do not individually
 have $L^2$ Wick limits.  We do not infer convergence of their ratio
 under an arbitrary cutoff or construct the baseline polarization
-transform.  Equations~\eqref{eq:normal-twisted-fiber-unitary}--
-\eqref{eq:normal-endpoint-fiber-coboundary} give a covariant endpoint
+transform.  Equations~\eqref{C.24}--
+\eqref{C.25} give a covariant endpoint
 family with a specified centering.  They still supply neither a local
 fixed-fiber source connection nor the bulk original determinant
 phase and consistent Ward descent.
@@ -5099,7 +5104,7 @@ phase and consistent Ward descent.
 
 % BEGIN sections/11_source_connection_diagnostic.tex
 \subsection{What strict source-fiber composition fixes}
-\label{sec:source-fiber-connection-diagnostic}
+\label{sec:C.7}
 
 The strict law for $\mathcal T_g^a$ determines transport on gauge
 arrows.  It does not specify transport on arbitrary source paths.
@@ -5118,7 +5123,7 @@ Define the gauge derivative by transporting back to the original fiber:
  \mathscr D_\eta s(a)
   =\left.\frac{d}{du}\right|_{0}
     (\mathcal T_{e^{u\eta}}^a)^{-1}s(a^{e^{u\eta}}).
- \label{eq:groupoid-gauge-derivative}
+ \label{C.28}
 \end{equation}
 On the covariant polynomial and Gaussian-chaos section core this is
 \begin{equation}
@@ -5126,7 +5131,7 @@ On the covariant polynomial and Gaussian-chaos section core this is
  \qquad
  \mathscr W_\eta
    =\delta^a_{D_x^a\eta}-D_\psi(\rho(\eta)\psi).
- \label{eq:groupoid-infinitesimal-phase}
+ \label{C.29}
 \end{equation}
 The first derivative includes the transported covariance.  In
 particular Wick naturality gives
@@ -5136,7 +5141,7 @@ $\mathscr W_\eta S_b^a=S_{[\eta,b]}^a$ for fixed $b$.  Hence
    &=S_{[\eta,\xi']-[\xi,\eta']}^a=b_{[\eta,\xi]}^a,\\
  [\mathscr D_\eta,\mathscr D_\xi]
    &=\mathscr D_{[\eta,\xi]}.
- \label{eq:strict-action-algebroid-flatness}
+ \label{C.31}
 \end{align}
 This is zero projective curvature of the declared action
 Lie-algebroid representation.  No infinite Wick expectation is
@@ -5163,7 +5168,7 @@ consequence is
  F_\nabla(v_\eta,v_\xi)
  +\nabla_{v_\eta}\mu_\xi-\nabla_{v_\xi}\mu_\eta
  +[\mu_\eta,\mu_\xi]-\mu_{[\eta,\xi]}=0,
- \label{eq:equivariant-connection-combination}
+ \label{C.33}
 \end{equation}
 not a separate assertion that $F_\nabla=0$ in every source
 direction.  Conjugating by $V_a$ transports this identity but
@@ -5182,14 +5187,14 @@ patch, and define the local invariant jet densities
  I=\kappa(F_{tx},F_{tx}),\qquad
  J=\kappa(D_tF_{tx},D_tF_{tx}),\qquad
  \vartheta=\int_W\chi(t) I\,\delta J\,dt\,dx.
- \label{eq:basic-source-one-form}
+ \label{C.34}
 \end{equation}
 This real source one-form is invariant and horizontal for the
 full smooth gauge group: $\delta_\eta I=\delta_\eta J=0$.
 It is therefore basic, as is
 \begin{equation}
        d\vartheta=\int_W\chi(t)\,\delta I\wedge\delta J\,dt\,dx.
- \label{eq:basic-source-curvature}
+ \label{C.35}
 \end{equation}
 The latter need not vanish.  Put $T=i\operatorname{diag}(1,-1)$,
 $c=\kappa_\h(T,T)=8$, and, on the support of $\chi$, take
@@ -5212,7 +5217,7 @@ Consequently
 \begin{equation}
  d\vartheta(u_t,v_x)
    =-4\pi c^2m\int\chi(t)(1+t)dt\ne0
- \label{eq:nonzero-basic-source-curvature}
+ \label{C.37}
 \end{equation}
 if the patch lies in $|t|<1/4$ and $\chi$ is nonzero.
 This individual temporal/spatial component is nonzero even though
@@ -5225,7 +5230,7 @@ gauge-arrow action.  A compatible source connection changes by
 \begin{equation}
  \nabla\longmapsto\nabla+i\lambda\vartheta\,1,
  \qquad F_\nabla\longmapsto F_\nabla+i\lambda d\vartheta\,1.
- \label{eq:scalar-source-connection-ambiguity}
+ \label{C.38}
 \end{equation}
 Since $\vartheta$ is basic, this changes neither vertical gauge
 curvature nor the infinitesimal gauge action.  It illustrates
@@ -5237,7 +5242,7 @@ adds an exact one-form and cannot generate this nonzero curvature.
 Finally the induced algebra connection satisfies
 \begin{equation}
        F_{\operatorname{End}(\mathcal H)}(A)=[F_\mathcal H,A].
- \label{eq:endomorphism-central-invisibility}
+ \label{C.39}
 \end{equation}
 Scalar module curvature is invisible to this algebra transport.
 Thus even flat algebra transport and strict vertical gauge
@@ -5251,7 +5256,7 @@ original anomaly follows from this diagnostic.
 
 % BEGIN sections/11_remaining_kernel.tex
 \subsection{The remaining normal two-source kernel}
-\label{sec:next-two-source-kernel}
+\label{sec:C.8}
 
 An acyclic determinant-line trivialization is not yet a comparison
 of local source connections.  Off shell, $D_a^2=\ad F$ first
@@ -5289,7 +5294,7 @@ $S_{tx}(u,v)=\delta_t(u)\delta_x(v)K_N$.  The required kernel is
        \bigl(W_{\mathrm{coord},\varepsilon}
                     +W_{\partial,\varepsilon}\bigr).
  \end{split}
- \label{eq:remaining-normal-two-source-kernel}
+ \label{C.40}
 \end{equation}
 Its coincident consistent equal-time Ward exchange and local
 descent, rather than only its separated-source Hessian, must be
@@ -5304,7 +5309,7 @@ contact $N_F=-h(dx\ad F)+P(dx\ad F)h$ has mixed derivative
  \delta_t(u)\delta_x(v)N_F
       =-h\bigl(dx\ad[u,v]\bigr)
          +P\bigl(dx\ad[u,v]\bigr)h.
- \label{eq:mandatory-normal-source-seagull}
+ \label{C.41}
 \end{equation}
 Its first derivatives use $F\mapsto-\partial_xu$ and
 $F\mapsto\partial_tv$, respectively.  They generally do not
@@ -5320,21 +5325,21 @@ $[E,F]=H$.  It probes a nonzero invariant two-root trace and the
 mixed curvature $f(t)g(t)H$, while leaving all internal spatial
 and compact-curve modes unrestricted.  It is not a Fourier
 Lie-algebra truncation.  Proving that the local finite part
-of~\eqref{eq:remaining-normal-two-source-kernel}, with its descent
+of~\eqref{C.40}, with its descent
 and endpoint sewing, is a permitted local coboundary would transport
 the Ward class.  A surviving nontrivial remainder would instead
 be an original obstruction.  Neither outcome is asserted here.
 
 \subsection{One direct source seagull cancels, while parity is insufficient}
-\label{sec:isolated-normal-seagull}
+\label{sec:C.9}
 
 There is a useful exact diagnostic of one entry of
-\eqref{eq:remaining-normal-two-source-kernel}.  It is stronger than
+\eqref{C.40}.  It is stronger than
 leaving every individual term unevaluated, but much weaker than
 evaluating that kernel.
 
-\begin{proposition}[The isolated direct curvature seagull]
-\label{prop:isolated-normal-seagull}
+\begin{proposition}
+\label{thm:C.5}
 Set the retained Darboux fields $q_i=P_i=0$ and the common
 background $a=0$.  The spectral cohomology projection $P$ in
 $N_F$ is unchanged.
@@ -5342,11 +5347,11 @@ Assume a finite regulator for the normal block, including its
 temporal boundary conditions, which preserves the actual common
 $H$ representation.  Let $S^F_{tx}$ denote only the explicit
 mixed derivative of $N_F$ in
-\eqref{eq:mandatory-normal-source-seagull}.  In its factorizing
+\eqref{C.41}.  In its factorizing
 normal realization,
 \begin{equation}
        \operatorname{STr}(G_NS^F_{tx}(u,v))=0.
- \label{eq:isolated-seagull-zero}
+ \label{C.42}
 \end{equation}
 The equality holds at every such finite regulator before taking
 a spectral or spatial ultraviolet limit.  It does not set the
@@ -5377,10 +5382,10 @@ The same argument is unavailable for a two-vertex contraction:
 \begin{equation}
  \Tr_{\mathrm{ad}}(\ad E\,\ad F)=4B(E,F)=4,
  \qquad E=E_{12},\quad F=E_{21}.
- \label{eq:normal-bubble-root-trace}
+ \label{C.43}
 \end{equation}
 Nor does it extend automatically to nonzero retained $q_i,P_i$ or to
-other gauge-fixing seagulls.  Equation~\eqref{eq:isolated-seagull-zero}
+other gauge-fixing seagulls.  Equation~\eqref{C.42}
 is a checkpoint for a full calculation, not an original anomaly
 coefficient.
 
@@ -5405,7 +5410,7 @@ one finds exactly
  \qquad
  \left.\frac12\partial_u\partial_v
             \log\operatorname{sdet}\mathscr K\right|_{0}=2.
- \label{eq:parity-only-counterexample}
+ \label{C.46}
 \end{equation}
 This matrix is not asserted to be the original propagator or a
 cutoff of it.  It disproves only a cancellation argument using
@@ -5419,7 +5424,7 @@ and its consistent local descent remain to be computed.
 % BEGIN sections/12_frame_verification.tex
 
 \section{The individual nonlinear current frames also require improvement}
-\label{mvii:frame-appendix}
+\label{sec:D}
 
 The same independent Wick prescription does not preserve the separate
 left and right affine-current embeddings automatically. This is visible
@@ -5446,21 +5451,21 @@ Consequently $V_X=(u+\tau U_1)X+\tfrac12[q,X]
    &=\tau\mathcal F(r)\partial_e+O(\tau^2),
    \nonumber\\
  [V_H,W_E]&=\tau\mathcal F(r)\partial_e+O(\tau^2),
- \label{mvii:individual-frame-defects}\\
+ \label{D.3}\\
  \mathcal F(r)
    &=\frac{(r^2-\sinh^2r)
                  (r^2+2r\sinh r\cosh r-3\sinh^2r)}
                    {2dr^3\sinh^4r}
      \nonumber\\
    &=-\frac r{18d}+\frac{r^3}{135d}+O(r^5).
- \label{mvii:frame-defect-explicit}
+ \label{D.4}
 \end{align}
 The expression is regular at zero. One way to verify it without
 expanding Bernoulli series is to put
 $U=u+\tau U_1$, $W=w+\tau W_1$ and $R=U+r^2W$.
 Both bracket remainders reduce to
 $RU'-rWU-r$. Its classical term vanishes, and its first derivative
-in $\tau$ is~\eqref{mvii:frame-defect-explicit}.
+in $\tau$ is~\eqref{D.4}.
 
 These are field-dependent momentum-coefficient remainders in the
 corresponding operator currents. Momentum-free improvements, including
@@ -5476,7 +5481,7 @@ a new quantum group by renaming the deformed bare operators.
 
 % BEGIN sections/07_gaussian_group_limit.tex
 \section{The bare compact group exponential has a trivial smeared limit}
-\label{vii:bare-group-limit}
+\label{sec:E}
 
 The inverse-heat escape restores ordinary group multiplication at a
 fixed contraction regulator. Its continuum behavior is a separate
@@ -5487,7 +5492,7 @@ cutoff, and write in one $SU(2)$ factor
 \begin{equation}
  q_\epsilon(x)=i\sum_{a=1}^3y_\epsilon^a(x)\sigma_a,
  \qquad g_\epsilon(x)=\exp q_\epsilon(x),
- \label{vii:compact-bare-field}
+ \label{E.1}
 \end{equation}
 where $\sigma_a$ are the Pauli matrices. With the physical pairing
 $\kappa=-2\Tr_2$, the $y^a$ have independent identical covariances.
@@ -5497,15 +5502,15 @@ may be included. For distinct $x,y$, the off-diagonal covariance
 $k_\epsilon(x-y)$ has a finite limit, whereas
 $s_\epsilon^2\to+\infty$.
 
-\begin{theorem}[Vanishing of the unrenormalized group distribution]
-\label{vii:bare-limit-theorem}
+\begin{theorem}
+\label{thm:E.1}
 For every smooth matrix-valued or scalar test function $f$ on the
 circle,
 \begin{equation}
        \int_{S^1}f(x)g_\epsilon(x)\,dx
                     \longrightarrow0
        \quad\hbox{in }L^2(\mu)\otimes\operatorname{Mat}_2.
-       \label{vii:bare-smeared-zero}
+       \label{E.2}
 \end{equation}
 On the common Gaussian Schr\"odinger space the corresponding bounded
 smeared multiplication operators converge strongly to zero.
@@ -5521,7 +5526,7 @@ component variance $s^2$,
  \mathbb E\,e^{iY\cdot\sigma}
     =\mathbb E\cos|Y|\,\mathbf1
     =(1-s^2)e^{-s^2/2}\mathbf1.
-    \label{vii:bare-mean}
+    \label{E.3}
 \end{equation}
 The odd vector part vanishes by rotational symmetry. The scalar
 formula follows by differentiating the one-dimensional Gaussian
@@ -5542,7 +5547,7 @@ is $-\tfrac32\log(1-\rho_\epsilon^2)$, which tends to zero and
 controls total variation. This estimate applies uniformly to bounded
 test functions even when they themselves depend on $s_\epsilon$.
 The entries of $e^{iY\cdot\sigma}$ are bounded by one, so
-\eqref{vii:bare-mean} implies
+\eqref{E.3} implies
 \begin{equation}
  \mathbb E\,\Tr\bigl(g_\epsilon(x)^\dagger
                          g_\epsilon(y)\bigr)\longrightarrow0
@@ -5550,7 +5555,7 @@ The entries of $e^{iY\cdot\sigma}$ are bounded by one, so
 \end{equation}
 The trace has absolute value at most two. The diagonal has zero
 measure in $S^1\times S^1$; dominated convergence proves
-\eqref{vii:bare-smeared-zero}. The matrix-valued test case follows
+\eqref{E.2}. The matrix-valued test case follows
 entrywise. Finally the smeared multiplier has operator norm at most
 $\int\|f(x)\|dx$. Its $L^2$ convergence gives strong convergence on
 bounded cylinder vectors, and the uniform bound extends this to
@@ -5567,8 +5572,8 @@ repair at fixed $\tau$ is insufficient as a continuum construction.
 At each cutoff $\det g_\epsilon=1$; taking a nonlinear pointwise
 product after the distributional limit is not a valid operation.
 
-\begin{corollary}[Center-neutral representations also lose their field dependence]
-\label{vii:all-spin-limit}
+\begin{corollary}
+\label{thm:E.2}
 In the spin-$j$ irreducible representation of $SU(2)$, the analogous
 smeared raw field converges in $L^2$ to
 \begin{equation}
@@ -5611,7 +5616,7 @@ The centered variance is therefore $O(1/\log(1/\epsilon))$.
 
 % BEGIN sections/07_wick_character_limits.tex
 \section{All spin characters and the absence of a common \texorpdfstring{vacuum-$L^2$}{vacuum-L2} range}
-\label{sec:all-spin-wick}
+\label{sec:F}
 
 The fundamental matrix has a useful extension which constrains the
 completion of a whole holonomy algebra. Fix a positive integer or half-integer
@@ -5619,15 +5624,15 @@ $j\in\tfrac12\mathbb Z_{>0}$, write $d_j=2j+1$, and normalize its compact charac
 \begin{equation}
  s_j(y)=\frac1{d_j}\chi_j(e^{iy\cdot\sigma})
        =\frac1{d_j}\sum_{m=-j}^{j}\cos(2m|y|).
- \label{eq:spin-character-symbol}
+ \label{F.1}
 \end{equation}
 Define $S_{j,\epsilon}$ by applying the same three-coordinate Wick
 heat operator with variance $v_\epsilon$. It is not obtained by
 applying a classical character polynomial to the already renormalized
 fundamental matrix with ordinary multiplication.
 
-\begin{theorem}[Exact character covariance and its sharp threshold]
-\label{thm:all-spin-threshold}
+\begin{theorem}
+\label{thm:F.1}
 For two cutoffs and spins $j,l$, the normalized character covariance is
 \begin{align}
  \mathbb E[S_{j,\epsilon}(x)S_{l,\delta}(z)]
@@ -5635,13 +5640,13 @@ For two cutoffs and spins $j,l$, the normalized character covariance is
  K_{jl}(c)&=\frac1{d_jd_l}
        \sum_{m=-j}^{j}\sum_{n=-l}^{l}
        \bigl\{\cosh(4mnc)+4mnc\sinh(4mnc)\bigr\}.
- \label{eq:all-spin-kernel}
+ \label{F.2}
 \end{align}
 Each character has mean one. Its smearing against any smooth test
 function converges in Gaussian $L^2$ if
 \begin{equation}
                    4j^2\alpha<1.
- \label{eq:all-spin-threshold}
+ \label{F.3}
 \end{equation}
 For every nonzero nonnegative test function its variance is nonzero
 in this range and diverges at and above the boundary. If the finite
@@ -5661,7 +5666,7 @@ For any real frequency $a$, the exact radial heat identity is
  e^{-v\Delta_y/2}\cos(aR)
   =e^{a^2v/2}\left\{\cos(aR)+av\frac{\sin(aR)}R\right\},
                   \qquad R=|y|.
- \label{eq:radial-frequency-heat}
+ \label{F.4}
 \end{equation}
 It follows either from the radial Laplacian or from
 $R^{-1}e^{-v\partial_R^2/2}[R\cos(aR)]$.
@@ -5675,14 +5680,14 @@ $a,b$ is
  \sum_{r\geq0}\frac{(2r+1)(ab c)^{2r}}{(2r)!}
                     =\cosh(ab c)+ab c\sinh(ab c).
 \end{equation}
-Summation over the actual weights gives~\eqref{eq:all-spin-kernel}.
+Summation over the actual weights gives~\eqref{F.2}.
 
 The largest absolute product of two weights of spin $j$ is $j^2$.
 Its four extreme-weight pairs all have positive coefficient. Thus,
 as $c\to+\infty$,
 \begin{equation}
  K_{jj}(c)\sim\frac{2}{d_j^2}(1+4j^2c)e^{4j^2c}.
- \label{eq:highest-weight-singularity}
+ \label{F.7}
 \end{equation}
 Combined with $c(s)=v_0+\alpha\log(1/|s|)+O(s^2)$, the connected
 kernel is comparable near the diagonal to
@@ -5691,13 +5696,13 @@ convergence and nonnegative-kernel argument as for the fundamental
 trace gives the sharp $L^2$ statement. No cancellation can remove
 the leading singularity.
 
-The exact expression~\eqref{eq:radial-frequency-heat} has global
+The exact expression~\eqref{F.4} has global
 Lipschitz bound at most $C_j(1+v)e^{2j^2v}$. The Fourier commutator
 between local adjoint rotation and the Abel regulator has pointwise
 $L^2$ size $O(\epsilon\sqrt{\log(1/\epsilon)})$. Their composition
 error is therefore
 $O(\epsilon^{1-2j^2\alpha}\log^{3/2}(1/\epsilon))$, which tends
-to zero throughout~\eqref{eq:all-spin-threshold}. With strictly positive zero-mode covariance, Gaussian
+to zero throughout~\eqref{F.3}. With strictly positive zero-mode covariance, Gaussian
 quasi-equivalence then identifies the limiting pullback in probability,
 proving exact residual invariance without a Radon--Nikodym $L^p$
 assumption.
@@ -5710,7 +5715,7 @@ For example,
  K_{1/2,1}(c)&=\frac{1+2F_{\rm even}(2c)}3,&
  K_{3/2,3/2}(c)&=\frac{F_{\rm even}(9c)+2F_{\rm even}(3c)
                           +F_{\rm even}(c)}4,
- \label{eq:spin-kernel-examples}
+ \label{F.8}
 \end{align}
 where $F_{\rm even}(c)=\cosh c+c\sinh c$. In the actual three-pole
 normalization the simultaneous bound is $\hbar<1/j^2$; it is
@@ -5725,7 +5730,7 @@ At $y=0$, using unnormalized characters,
  :\chi_{1/2}:_v^{\,2}-\bigl(:\chi_1:_v+1\bigr)
  &=4e^v(1+v)^2-2-2e^{2v}(1+4v)\nonumber\\
  &=-6v^2+O(v^3).
- \label{eq:character-fusion-discrepancy}
+ \label{F.9}
 \end{align}
 The classical Clebsch--Gordan identity therefore does not survive
 this ordinary matrix-entry product. An alternative fusion operation
@@ -5737,7 +5742,7 @@ its relation to genuine source multiplication are additional tests.
 
 % BEGIN sections/13_angular_chaos.tex
 \subsection{Angular imaginary chaos and the logarithmic enhancement}
-\label{sec:angular-chaos}
+\label{sec:F.1}
 
 The non-Abelian Wick field has a useful representation in terms of
 angular averages and charge derivatives of ordinary imaginary
@@ -5755,7 +5760,7 @@ $d\Omega/(4\pi)$ on the unit two-sphere and define
                       \frac{d\Omega(n)}{4\pi},\nonumber\\
  V_\lambda(y)&=\int_{S^2}n:e^{i\lambda n\cdot y}:_v
                       \frac{d\Omega(n)}{4\pi}.
- \label{eq:angular-vertex-fields}
+ \label{F.10}
 \end{align}
 These are respectively a scalar and a three-vector. Direct integration
 gives
@@ -5773,7 +5778,7 @@ Consequently the full matrix is
      \bigl(\lambda Z_\lambda(y)\mathbf1
                     +\lambda^2 V_\lambda(y)\cdot\sigma\bigr)
                                   \right|_{\lambda=1}.}
- \label{eq:angular-matrix-reconstruction}
+ \label{F.12}
 \end{equation}
 All apparent singularities at $R=0$ are removable.
 
@@ -5794,7 +5799,7 @@ The scalar functions are
 \end{equation}
 The mixed scalar--vector channel vanishes. In the vector--vector
 channel the cross-product Pauli term averages to zero, leaving
-$K_1(z)\mathbf1$. Applying~\eqref{eq:angular-matrix-reconstruction}
+$K_1(z)\mathbf1$. Applying~\eqref{F.12}
 at both points yields
 \begin{align}
  \left.\partial_\lambda\partial_\mu
@@ -5803,7 +5808,7 @@ at both points yields
  \left.\partial_\lambda\partial_\mu
        [\lambda^2\mu^2 K_1(\lambda\mu c)]\right|_{1,1}
        &=c\cosh c+2\sinh c.
- \label{eq:angular-kernel-reconstruction}
+ \label{F.15}
 \end{align}
 Their sum reproduces $(1+c)e^c+\sinh c$ independently of the
 Pauli-tensor calculation. The extra power of $c$ is a charge-derivative
@@ -5820,7 +5825,7 @@ one Cartan field.
 
 % BEGIN sections/13_wick_sobolev.tex
 \subsection{Sharp mean-square Sobolev regularity of the Wick fields}
-\label{vii:wick-sobolev-regularity}
+\label{sec:F.2}
 
 The exact two-point kernel also gives a quantitative version of the
 random-distribution assertion. This result concerns mean-square Sobolev
@@ -5835,20 +5840,20 @@ Here $\|-\|_{\rm F}$ is the matrix Frobenius norm. Set
 \begin{equation}
  J_n(t)=\frac1{2\pi}\int_0^{2\pi}
       e^{-inx}|2\sin(x/2)|^t dx,\qquad t>-1.
- \label{vii:power-kernel-Fourier}
+ \label{F.16}
 \end{equation}
 For $n\geq0$ one has the exact expression
 \begin{equation}
  J_n(t)=\frac{\Gamma(1+t)}{\Gamma(1+t/2)^2}
           \frac{(-t/2)_n}{(1+t/2)_n},\qquad J_{-n}=J_n.
- \label{vii:power-kernel-Pochhammer}
+ \label{F.17}
 \end{equation}
 To verify it without an asymptotic Fourier theorem, first evaluate
 $J_0$ by the beta integral. For $f_t(x)=|2\sin(x/2)|^t$,
 $\sin x\,f_t'=(t/2)(1+\cos x)f_t$. Integration by parts gives
 \begin{equation}
  (2n-2-t)J_{n-1}-(2n+2+t)J_{n+1}=2tJ_n.
- \label{vii:power-kernel-recurrence}
+ \label{F.18}
 \end{equation}
 Its boundary term vanishes for $t>-1$ because
 $\sin x\,f_t(x)=O(|x|^{t+1})$.
@@ -5866,7 +5871,7 @@ Fourier coefficient
  =e^{v_0}\left[(v_0+\tfrac32)J_n(-\alpha)
                          -\alpha J_n'(-\alpha)\right]
        -\tfrac12e^{-v_0}J_n(\alpha).
- \label{vii:matrix-kernel-exact-Fourier}
+ \label{F.19}
 \end{equation}
 For the normalized trace kernel $F_{\rm even}(c)$, it is
 \begin{align}
@@ -5875,20 +5880,20 @@ For the normalized trace kernel $F_{\rm even}(c)$, it is
  \nonumber\\
  &+\frac{e^{-v_0}}2
        \left[(1-v_0)J_n(\alpha)+\alpha J_n'(\alpha)\right].
- \label{vii:trace-kernel-exact-Fourier}
+ \label{F.20}
 \end{align}
 Both coefficients are nonnegative, as also follows directly from
 their Gaussian-chaos expansions and the nonnegative Fourier
 coefficients of $c$.
 
-\begin{proposition}[Sharp mean-square regularity]
-\label{vii:matrix-mean-square-Sobolev}
+\begin{proposition}
+\label{thm:F.2}
 For $0<\alpha<1$ and finite $v_0\geq0$, the Abel-regulated Wick
 matrix converges in
 \begin{equation}
        L^2\bigl(\Omega;H^{-s}(S^1;\operatorname{Mat}_2)\bigr)
              \quad\hbox{if and only if}\quad s>\frac\alpha2.
- \label{vii:matrix-Sobolev-threshold}
+ \label{F.21}
 \end{equation}
 The normalized trace has the same threshold. At and below it the
 limiting field has infinite mean-square Sobolev norm; this statement
@@ -5897,13 +5902,13 @@ distributional construction has a genuine Sobolev-valued version
 for every $s>\alpha/2$.
 \end{proposition}
 \begin{proof}
-The gamma-ratio asymptotic in~\eqref{vii:power-kernel-Pochhammer}
+The gamma-ratio asymptotic in~\eqref{F.17}
 gives
 \begin{equation}
  J_n(-\alpha)\sim A_\alpha n^{\alpha-1},\qquad
  A_\alpha=\frac{\Gamma(1-\alpha)}
        {\Gamma(1-\alpha/2)\Gamma(\alpha/2)}>0.
- \label{vii:Fourier-leading-amplitude}
+ \label{F.22}
 \end{equation}
 Differentiating that asymptotic locally uniformly in
 $t$ near $-\alpha$ supplies the additional $-\log n$ in
@@ -5917,7 +5922,7 @@ Consequently
                             n^{\alpha-1}\log n,\nonumber\\
  \widehat K_n&\sim \tfrac12e^{v_0}\alpha A_\alpha
                             n^{\alpha-1}\log n.
- \label{vii:Wick-Fourier-asymptotic}
+ \label{F.23}
 \end{align}
 The matrix normalization is
 $\mathbb E\|\widehat\Phi_n\|_{\rm F}^2=2\widehat F_n$;
@@ -5961,14 +5966,14 @@ in the exact normalized character kernel yield
  \widehat K_{jj,n}\sim
    \frac{2}{d_j^2}e^{4j^2v_0}\beta A_\beta
                               n^{\beta-1}\log n.
- \label{vii:character-Fourier-asymptotic}
+ \label{F.24}
 \end{equation}
 All remaining weights have a smaller singular exponent. Therefore
 the normalized spin-$j$ Wick character converges in mean-square
 $H^{-s}$ exactly for
 \begin{equation}
                   s>\frac\beta2=2j^2\alpha.
- \label{vii:character-Sobolev-threshold}
+ \label{F.25}
 \end{equation}
 The failure at the endpoint is again a mean-square statement.
 These bounds refine the subcritical field construction; they do not
@@ -5980,7 +5985,7 @@ same-point product.
 
 % BEGIN sections/09_verification.tex
 \section{Reproducible checks and claim boundaries}
-\label{sec:verification}
+\label{sec:G}
 
 The accompanying research package contains the unchanged input archive,
 a complete flattened manuscript, modular sources, independent audit
@@ -6008,18 +6013,15 @@ The runner writes return codes, wall times, stdout/stderr and SHA-256
 hashes. Failed exploratory checks are preserved with their corrections
 and are not counted as successful verification.
 
-The status vocabulary in the package is literal. \textsc{Proved}
+\textsc{Proved}
 means the hypotheses and completion of a stated theorem.
 \textsc{Checked to order} marks a perturbative insertion or observable
 lift. \textsc{Obstruction} names the class of repairs it excludes.
 \textsc{Conditional} marks a remaining comparison assumption.
 \textsc{Open} is used for the original quantum Ward and fusion maps.
-Independent review in this package is internal mathematical and
-computational review, not external peer review.
 
-The provenance record supplies the actual execution start and end
-readings and reports elapsed wall time without adding parallel-agent
-times. The record distinguishes newly run programs from inherited
+
+The record distinguishes newly run programs from inherited
 results. Bibliographic comparisons were checked against primary
 sources available on 25 November 2026. The earlier Harish-Chandra papers and the holonomy-index paper \cite{TrilogyI,TrilogyII,MissionVI} provide the earlier results used here.
 

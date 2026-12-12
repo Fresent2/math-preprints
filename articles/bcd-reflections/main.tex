@@ -1,0 +1,951 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{jheppub}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}[SmallCapsFont={Latin Modern Roman Caps}]
+\setsansfont{Latin Modern Sans}
+\setmonofont{Latin Modern Mono}
+\usepackage{amsthm,mathtools,booktabs,longtable,array}
+\usepackage{unicode-math}
+\setmathfont{Latin Modern Math}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\id}{I}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tB}{t_B}
+\newcommand{\Rcal}{\mathsf R}
+\newcommand{\Jcal}{\mathcal J}
+\newcommand{\eps}{\epsilon}
+\newcommand{\Mer}{\mathcal M}
+\newcommand{\RE}{\mathcal E}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\let\OriginalTableOfContents\tableofcontents
+\renewcommand{\tableofcontents}{\begingroup\small\OriginalTableOfContents\endgroup}
+\renewcommand{\afterTocRuleSpace}{\clearpage}
+
+\abstract{We classify all nonzero numerical meromorphic solutions of the ordinary rational orthogonal and symplectic reflection equation with two independent blocks when either block is generically singular. No invertibility, polynomial ansatz, growth condition, prescribed rank or adjoint parity is imposed. The solutions are either scalar multiples of one square-zero matrix of definite form-adjoint parity, or rank-two affine pencils supported on a fixed totally isotropic plane. The latter mix the two adjoint parities and have a dimension-dependent spectral centre. A diagonal-residue argument and a finite-row-span descent show that arbitrary local meromorphic solutions, even on disjoint domains, are projectively rational. An expansion at infinity then reduces completeness to explicitly computed coefficient centralizers. Independently, the invariant-image equation has an exact rank-two contraction defect, which yields a direct rigidity theorem in the middle-dimensional range. We describe the associated isotropic flags, rank restrictions and nilpotent orbits, and distinguish the ordinary equation from a specified categorical-dual mixed equation. In the bare, same-origin inverse-transpose normalization, the latter has no nonzero meromorphic pair at any rank. The orthogonal rank-two family is an explicit degeneration of an established invertible family; no exhaustive priority claim or singular four-dimensional Chern--Simons boundary realization is made. All-dimensional proofs are accompanied by exact symbolic certificates and negative controls.}
+\keywords{Reflection equations, Yangians, classical Lie algebras, singular matrices, nilpotent orbits, four-dimensional Chern--Simons theory}
+\title{Singular Orthogonal and Symplectic Reflections}
+\author{Wentao Zeng}
+\preprint{6 December 2026}
+\makeatletter
+\renewcommand{\@fpheader}{}
+\makeatother
+\renewcommand{\afterLogoSpace}{}
+\hypersetup{colorlinks=true, linkcolor=blue, citecolor=blue, urlcolor=blue,
+  pdfborder={0 0 0}, pdfauthor={Wentao Zeng},
+  pdftitle={Singular Orthogonal and Symplectic Reflections}}
+\begin{document}
+\maketitle
+\flushbottom
+
+\section{Problem, main result and scope}\label{sec:1}
+
+Which singular meromorphic reflection matrices are allowed in the orthogonal and symplectic cases?
+Numerical reflection matrices are usually classified with regularity or generic invertibility assumptions. Those assumptions are natural for scattering and boundary unitarity, but they exclude the identically singular locus. The present problem is to determine all solutions on that locus, without first prescribing a diagonal, antidiagonal or rank-one ansatz.
+
+Let $V=\C^N$ carry a nondegenerate bilinear form
+\begin{equation}
+ B(p,q)=p^T Gq,\qquad G^T=\eps G,\qquad
+ X^{\tB}=G^{-1}X^T G,\qquad \eps\in\{1,-1\}.
+\end{equation}
+We treat $N\geq3$ when $\eps=1$, and even $N\geq2$ when $\eps=-1$. Let $P$ be the ordinary tensor flip and $Q=P^{t_{B,1}}$. Throughout,
+\begin{equation}\label{1.2}
+ R(s)=I-\frac Ps+\frac Q{s-\kappa},\qquad
+ \kappa=\frac N2-\eps\ne0,\qquad d=\frac{\kappa-1}{2}.
+\end{equation}
+This is the standard vector RTT normalization \cite{AMR}. It is part of the problem, particularly when a different scattering channel is introduced.
+
+The ordinary two-block equation is the identity in $\End(V\otimes V)$
+\begin{equation}\label{1.3}
+ R(u-v)K_1(u)R(u+v)T_2(v)
+ =T_2(v)R(u+v)K_1(u)R(u-v).
+\end{equation}
+Here $K$ and $T$ have commuting complex meromorphic entries on nonempty connected open domains $D_1,D_2\subset\C$. The domains may be disjoint. An identity means a meromorphic identity in the independent variables, away from its displayed poles before continuation. A matrix is nonzero if not identically zero, and singular if its determinant vanishes identically. We do not impose boundary unitarity, a value at the spectral origin, or any auxiliary reflection-algebra symmetry relation.
+
+For an isotropic subspace $U$ with an ordered basis, let $E:\C^r\hookrightarrow V$ be its inclusion matrix and put
+\begin{equation}\label{1.4}
+ \ell_U=E^T G:V\longrightarrow\C^r,\qquad
+ \Jcal_U(C)=E C E^T G.
+\end{equation}
+Thus $\im\Jcal_U(C)\subset U$, its kernel contains $U^\perp$, and
+\begin{equation}\label{1.5}
+ \Jcal_U(C)\Jcal_U(D)=0,\qquad
+ \Jcal_U(C)^{\tB}=\eps\Jcal_U(C^T).
+\end{equation}
+
+\begin{theorem}\label{1.1}
+Let $K,T$ be nonzero and satisfy \eqref{1.3}. If either is singular, the pair is of precisely one of the following two kinds, up to the indicated choices of constant data and nonzero meromorphic scalar functions.
+\begin{enumerate}
+\item \emph{A fixed matrix direction:}
+\begin{gather}\label{1.6}
+ K(u)=g(u)M,\qquad T(v)=f(v)M,\\
+ M\ne0,\quad M^2=0,\quad M^{\tB}=\sigma M,
+ \quad\sigma\in\{1,-1\}.\notag
+\end{gather}
+\item \emph{A genuine rank-two pencil:} there is a fixed totally isotropic two-plane $U$, a nonzero symmetric $2\times2$ matrix $S$, and a nonzero alternating $2\times2$ matrix $A$, such that
+\begin{align}\label{1.7}
+ K(u)&=g(u)\Jcal_U\bigl((u-d)S+A\bigr),\\
+ T(v)&=f(v)\Jcal_U\bigl((v-d)S+A\bigr).\notag
+\end{align}
+\end{enumerate}
+Conversely, every displayed pair solves the full equation. Both blocks are generically singular and have the same generic rank. In the first kind, if $r=\rk M$, then
+\begin{equation}\label{1.8}
+ 1\le r\le\lfloor N/2\rfloor,\qquad
+ r\text{ is even if }\eps\sigma=-1.
+\end{equation}
+Every rank allowed by \eqref{1.8} occurs. The second kind has generic rank two and exists exactly when a totally isotropic two-plane exists: $N\ge4$ in either series.
+\end{theorem}
+
+The two kinds have different projective spectral behaviour: in \eqref{1.7}, $S$ and $A$ are linearly independent and the matrix direction changes with the parameter. Allowing $S=0$ or $A=0$ would merely reinclude fixed directions. The classification is a description in fixed tensor spaces, not a claim of uniqueness of the chosen basis of $U$ or the scalar functions.
+
+In particular, every classified block is square-zero at every regular spectral value. Its generic image is a fixed isotropic space and its generic kernel is the orthogonal complement of that space. These conclusions are proved from the equation; they are not assumptions. A generic pencil does not have a fixed form-adjoint parity and is not generally Lie-algebra valued. The Lie-algebra nilpotent-orbit restrictions therefore apply to the $\sigma=-1$ part of \eqref{1.6}, not to all singular $K$ matrices.
+
+\paragraph{Proof structure.}
+Section~\ref{sec:3} establishes the requested image--kernel reduction, including its rank-two error and a counterexample to unrestricted type-A scalar rigidity. Section~\ref{sec:4} proves that any meromorphic two-block solution is a pair of scalar multiples of a rational one-block solution. Sections~\ref{sec:5}--\ref{sec:7} classify those rational solutions without an entrywise ansatz. Section~\ref{sec:8} gives the geometric normal forms. Section~\ref{sec:9} treats tensor types, scalar normalization and the dual-channel no-go theorem.
+
+\paragraph{Relation to earlier work.}
+The vector $R$ matrix and its identities are established results \cite{AMR,GR}. The diagonal, antidiagonal and mixed-ansatz classifications of \cite{AACDFR} explicitly assume invertibility. The orthogonal pencils in \eqref{1.7} are nevertheless singular limits of that paper's D2 family; we prove the precise limit in section~\ref{sec:10}. Square-zero parametrizations also have a clear precedent in the different Temperley--Lieb reflection problem \cite{AKR}. Our claim here is a complete proof for the stated numerical meromorphic equation. A bounded comparison with primary sources is not an exhaustive proof of literature priority.
+
+\section{Tensor conventions and exact \texorpdfstring{$R$}{R}-matrix identities}\label{sec:2}
+
+Set
+\begin{equation}\label{2.1}
+ \Omega=\sum_{i,j}(G^{-T})_{ij}e_i\otimes e_j
+       =\eps\sum_{i,j}(G^{-1})_{ij}e_i\otimes e_j,
+ \qquad \beta(p\otimes q)=B(p,q).
+\end{equation}
+The factor $\eps$ in the second expression is essential in the symplectic case. Directly from matrix units,
+\begin{equation}
+ P=\sum_{i,j}E_{ij}\otimes E_{ji},\qquad
+ Q=\sum_{i,j}(G^{-1}E_{ji}G)\otimes E_{ji}=\Omega\beta.
+\end{equation}
+Consequently
+\begin{gather}\label{2.3}
+ P^2=I,\qquad Q^2=NQ,\qquad PQ=QP=\eps Q,
+ \qquad\rk Q=1,\\
+ X_1\Omega=(X^{\tB})_2\Omega,\qquad
+ P X_1\Omega=\eps(X^{\tB})_1\Omega,\qquad
+ QX_1Q=(\tr X)Q.\label{2.4}
+\end{gather}
+For example $\beta(\Omega)=N$, and the coefficient matrix of $X_1\Omega$ is $XG^{-T}$. These identities establish the contraction conventions independently of any classification result.
+
+Partial form-adjoint transpose exchanges $P$ and $Q$. Hence the crossing identity in this normalization is exact:
+\begin{equation}\label{2.5}
+ R^{t_{B,1}}(\kappa-s)=R(s),\qquad
+ R^{t_{B,2}}(\kappa-s)=R(s),\qquad
+ R^{t_{B,1}t_{B,2}}(s)=R(s).
+\end{equation}
+Direct multiplication using \eqref{2.3} gives
+\begin{equation}\label{2.6}
+ R(s)R(-s)=c(s)I,\qquad c(s)=1-s^{-2}.
+\end{equation}
+The remaining $Q$ coefficient is proportional to $2\kappa+2\eps-N$ and therefore vanishes. These are rational identities; a value of $R$ at a pole has not been assigned.
+
+For completeness, the all-dimensional Yang--Baxter identity is
+\begin{equation}\label{2.7}
+ R_{12}(x)R_{13}(x+y)R_{23}(y)
+ =R_{23}(y)R_{13}(x+y)R_{12}(x).
+\end{equation}
+It can be checked in the three-strand Brauer algebra. Put $s_i=\eps P_i$, $e_i=\eps Q_i$, $\delta=\eps N$, and $z=\eps x$. The matrix becomes
+\begin{equation}
+ I-\frac{s_i}{z}+\frac{e_i}{z-(\delta/2-1)}.
+\end{equation}
+The local identities are $s_i^2=1$, $s_ie_i=e_i$, $e_i^2=\delta e_i$, the braid relation, $e_ie_{i+1}e_i=e_i$, and $e_is_{i+1}e_i=e_i$, together with their reflected versions. They follow by contracting \eqref{2.1}. Expanding both sides of \eqref{2.7} in the fifteen pairings of six endpoints gives zero for every coefficient after clearing denominators. The supplied \texttt{check\_brauer\_ybe.py} performs precisely this formal calculation with $\delta,x,y$ indeterminate. Thus its certificate is independent of matrix dimension; it is not an extrapolation from a few vector representations. It also gives nonzero coefficient witnesses for an incorrect $\kappa$ and for the incorrect sign of $Q$.
+
+\subsection{All exceptional spectral ranks}
+
+The polynomial representative
+\begin{equation}\label{2.9}
+ \Rcal(s)=s(s-\kappa)I-(s-\kappa)P+sQ
+\end{equation}
+has three invariant summands: $\C\Omega$, the trace-free $P=+1$ space, and the trace-free $P=-1$ space. Their dimensions and eigenvalues are
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Summand & Dimension & Eigenvalue of $\Rcal(s)$\\
+\midrule
+$\C\Omega$ & $1$ & $(s+\eps)(s+\kappa)$\\
+$P=+1$, $\beta=0$ & $N(N+1)/2-\mathbf1_{\eps=1}$ & $(s-\kappa)(s-1)$\\
+$P=-1$, $\beta=0$ & $N(N-1)/2-\mathbf1_{\eps=-1}$ & $(s-\kappa)(s+1)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+This table specifies the rank at every spectral value, including coincidences among exceptional points. In particular $\Rcal(0)=\kappa P$ has full rank and $\Rcal(\kappa)=\kappa Q$ has rank one. Apart from coincidences, $\Rcal(-\kappa)$ has rank $N^2-1$. At $s=1$ and $s=-1$ the ranks are respectively $N(N-1)/2+\eps$ and $N(N+1)/2-\eps$. The only coincidence in our dimension range is orthogonal $N=4$, $\kappa=1$: the ranks at $1,-1$ are $1,9$. In symplectic dimension two, $\Rcal(1)=0$ while $\Rcal(-1)$ has full rank four. For the rational matrix, the residues at $0,\kappa$ are $-P,Q$, of ranks $N^2,1$; these are distinct statements from ranks of a chosen polynomial representative.
+
+\section{Invariant images with a rank-two contraction defect}\label{sec:3}
+
+The elementary intertwining principle remains useful even though the complete proof below also uses the diagonal pole. If
+\begin{equation}
+ A(I\otimes T)=(I\otimes T)B_{\rm right},
+\end{equation}
+then $V\otimes\im T$ is $A$-invariant and $V\otimes\ker T$ is $B_{\rm right}$-invariant. Writing $A=\sum E_{ij}\otimes A_{ij}$ makes these ordinary invariant-subspace statements. A rank-$r$ intertwiner factors through an isomorphism from $V/\ker T$ to $\im T$, intertwining the induced coefficient actions. No inverse of $T$ is needed. This general observation is inherited from the supplied type-A notes and is independently elementary.
+
+Let $a=u-v$, $b=u+v$ and abbreviate
+\begin{equation}\label{3.2}
+ c=-a^{-1},\quad e=-b^{-1},\quad h=(a-\kappa)^{-1},\quad f=(b-\kappa)^{-1}.
+\end{equation}
+Fix $X=K(u)$ and $U=\im T(v)$. Let $\pi:V\to V/U$,
+\begin{equation}
+ \Omega_\pi=(I\otimes\pi)\Omega,\qquad
+ W_X=(I\otimes\pi)(I+cP)X_1\Omega.
+\end{equation}
+
+\begin{proposition}\label{3.1}
+If $R(a)X_1R(b)$ preserves $V\otimes U$, then for $p\in V$, $y\in U$,
+\begin{align}\label{3.4}
+ eXy\otimes\pi p+c y\otimes\pi Xp+ce p\otimes\pi Xy
+ ={}&-fB(p,y)W_X\\
+ &-h\bigl(B(Xp,y)+eB(Xy,p)+f\tr(X)B(p,y)\bigr)\Omega_\pi.\notag
+\end{align}
+Thus the pure permutation part on the left has rank at most two as a map $V\otimes U\to V\otimes(V/U)$.
+\end{proposition}
+\begin{proof}
+Expand the nine terms of $(I+cP+hQ)X_1(I+eP+fQ)$. The $I,P$ terms give the left side because the $X_1$ term has second factor in $U$. The $X_1Q$ and $PX_1Q$ terms combine into $fB(p,y)W_X$. The remaining three contraction terms are $hQX_1$, $heQX_1P$ and $hfQX_1Q$, giving the three pairings multiplying $\Omega_\pi$. This proves both the formula and its common-image bound.
+\end{proof}
+
+The correction has two common output tensors, although five contraction terms occurred before combining them. Merely counting the rank of $Q$ would miss this structure.
+
+\begin{corollary}\label{thm:3.2}
+At generic spectral parameters, if $\dim U\ge3$ then $XU\subset U$. If also $\dim(V/U)\ge3$, then
+\begin{equation}\label{3.5}
+ X|_U=\lambda I_U,\qquad \overline X=\mu I_{V/U},\qquad a\lambda+b\mu=0.
+\end{equation}
+If $u\ne0$ is fixed, $X$ is independent of $v$, and a nonzero meromorphic $T(v)$ with $3\le\rk T\le N-3$ supplies this invariant image for every generic $v$, then
+\begin{equation}\label{3.6}
+ X^2=0,\qquad \im X\subset\im T(v)\subset\ker X.
+\end{equation}
+\end{corollary}
+\begin{proof}
+For $p,y\in U$ put $Z=\pi X|_U$. The left side of \eqref{3.4} is
+$c(I_U\otimes Z)(P_U+eI)(p\otimes y)$. Since $P_U+eI$ is generically invertible, its rank is $(\dim U)\rk Z\le2$, so $Z=0$ when $\dim U\ge3$.
+The quotient equation is then the rank-at-most-two operator
+\begin{equation}
+ eX|_U\otimes I+cI\otimes\overline X.
+\end{equation}
+If $X|_U$ were nonscalar, choose $y$ with $y,Xy$ independent and project the first output factor modulo $\C y$. The restricted map has rank $\dim(V/U)$. The analogous argument exchanges the factors. Thus both operators are scalar under the stated dimensions, and their tensor sum must be zero, rather than a nonzero scalar of rank at least nine. This gives \eqref{3.5}.
+
+Both $\lambda,\mu$ belong to the finite spectrum of the fixed matrix $X$. A pair other than $(0,0)$ satisfies $u(\lambda+\mu)+v(\mu-\lambda)=0$ at at most one $v$ when $u\ne0$. Exclude this finite set to obtain $\lambda=\mu=0$, which is exactly \eqref{3.6}. The identities extend meromorphically.
+\end{proof}
+
+\subsection{The contraction closes the extra flags}
+Under \eqref{3.6}, \eqref{3.4} reduces to
+\begin{equation}\label{3.8}
+ fB(p,y)(X\otimes\pi)\Omega+hB(Xp,y)\Omega_\pi=0.
+\end{equation}
+The tensor $\Omega_\pi$ is nonzero for proper $U$. Choose $y\ne0$ and $p$ with $B(p,y)\ne0$. Equation \eqref{3.8} gives $(X\otimes\pi)\Omega=t\Omega_\pi$. Apply $X_1$ and use $X^2=0$ to obtain $t^2\Omega_\pi=0$, so $t=0$. The transfer identity then gives
+\begin{equation}
+ \im X^{\tB}\subset U,\qquad X^{\tB}U=0.
+\end{equation}
+The full form adjoint preserves the ordinary equation, with its sides exchanged. Applying the same argument to $(X^{\tB},T^{\tB})$ gives
+\begin{equation}\label{3.10}
+ XT=TX=X^{\tB}T=XT^{\tB}=0,
+ \qquad Q(X\otimes T)=(X\otimes T)Q=0.
+\end{equation}
+If $Z=X\otimes T$, $A_0=X_1QT_2$ and $B_0=T_2QX_1$, the complete residual now is
+\begin{equation}\label{3.11}
+ c[P,Z]+f(A_0-B_0)+cf(PA_0-B_0P)=0.
+\end{equation}
+After multiplication on the right by $P$, the contraction side has image in
+\begin{equation}
+ \Span\{X_1\Omega,PX_1\Omega,T_2\Omega\},
+\end{equation}
+so $\rk(T\otimes X-X\otimes T)\le3$.
+
+\begin{lemma}\label{3.3}
+If $A,B$ are linearly independent linear maps of the same finite type and $\rk B=r\ge2$, then
+\begin{equation}
+ \rk(A\otimes B-B\otimes A)\ge2r-2.
+\end{equation}
+In particular, a nonscalar $r\times r$ matrix $C$ satisfies $\rk(C\otimes I-I\otimes C)\ge2r-2$.
+\end{lemma}
+\begin{proof}
+Choose source and target bases with $B=\diag(I_r,0)$. There are an inclusion $E$ and a projection $F$ with $FBE=I_r$ and $C=FAE$ nonscalar. If $A_{11}$ is nonscalar, use the coordinate maps. Otherwise a nonzero off-diagonal block produces a nonzero rank-one perturbation of $A_{11}=\lambda I_r$ by choosing $E=[I;H]$ or $F=[I,G]$. If only $A_{22}$ remains, use both maps and choose $GA_{22}H$ nonzero of rank one. The remaining case would be $A=\lambda B$.
+The tensor difference compresses to $C\otimes I-I\otimes C$. Its kernel has the dimension of the centralizer of $C$. For the Jordan partitions at all eigenvalues, let the lengths of their columns be $c_j$. This dimension is $\sum c_j^2$, with $\sum c_j=r$. For nonscalar $C$ the list is not the single entry $r$, and $\sum c_j^2\le(r-1)^2+1$. The claimed lower bound follows. The centralizer formula itself follows by solving a rectangular commutation equation between two Jordan blocks: its solution dimension is the smaller block size for a common eigenvalue, and zero for distinct eigenvalues.
+\end{proof}
+
+If $3\le\rk T\le N-3$, the last lemma contradicts \eqref{3.11} unless $X,T$ are proportional. Fixing one regular spectral value on each side gives a fixed matrix direction. This reduces the middle-dimensional portion of theorem~\ref{1.1} directly to the fixed-direction classification below, without the rationality argument.
+
+\subsection{A precise counterexample to unqualified type-A rigidity}
+
+Take $N=3$, $\eps=1$, $G$ the antidiagonal identity matrix, $U=\C e_1$, and generic independent $a,b$. Then
+\begin{equation}\label{3.14}
+ X=\frac{b+1/2}{a}E_{12}+E_{23}
+\end{equation}
+has $R(a)X_1R(b)(V\otimes U)\subset V\otimes U$, as direct substitution in \eqref{3.4} shows. But the quotient operator on $V/U$ is nonzero nilpotent, and $X^2=(b+1/2)E_{13}/a\ne0$. Thus the old permutation-only scalar lemma is false for an arbitrary BCD invariant image. This is a left-channel, fixed-parameter counterexample; $X$ varies with $a,b$ and it is not asserted to solve the full two-block equation.
+
+\section{Diagonal proportionality and descent to a rational direction}\label{sec:4}
+
+\subsection{A reshuffling involution at the diagonal pole}
+
+\begin{lemma}\label{4.1}
+Suppose nonzero meromorphic $K,T$ obey \eqref{1.3} on a common connected spectral domain. Then $T(z)=h(z)K(z)$ for a nonzero meromorphic scalar $h$.
+\end{lemma}
+\begin{proof}
+At $u=v=z$, the residue of $R(u-v)$ is $-P$. For generic $z$, set $X=K(z)$, $Y=T(z)$ and $s=2z$. Multiplying the residue equation on the left by $P$ gives
+\begin{equation}
+ X_1R(s)Y_2=Y_1R(s)X_2.
+\end{equation}
+Put $D=X\otimes Y-Y\otimes X$, $C=[X,Y]$, $p=-1/s$, $q=1/(s-\kappa)$. Define a linear map on $\End(V)\otimes\End(V)$ by
+\begin{equation}\label{4.2}
+ \mathcal F(X\otimes Y)=X_1QY_2.
+\end{equation}
+Its components are
+\begin{equation}
+ \mathcal F(D)_{ij,kl}
+ =\sum_{a,b}(G^{-T})_{aj}G_{kb}D_{ib,al}.
+\end{equation}
+Contracting $G^{-1}G$ twice proves $\mathcal F^2=I$. The residue equation is
+\begin{equation}\label{4.4}
+ D+pC_1P+q\mathcal F(D)=0.
+\end{equation}
+Multiply by $P$ on the right and trace the first factor. The three terms are $-C$, $p\tr(C)I=0$, and $-\eps q C^{\tB}$ respectively. For the last one, use $Y_2P=PY_1$, $QP=\eps Q$, and $\tr_1(A_1Q)=A^{\tB}$. Hence $C=-\eps qC^{\tB}$, and transposing again gives $(1-q^2)C=0$. At generic $z$, $q^2\ne1$, so $C=0$. Apply $I-q\mathcal F$ to \eqref{4.4} to obtain $(1-q^2)D=0$, hence $D=0$.
+Nonzero tensors $X,Y\in\End V$ with $X\otimes Y=Y\otimes X$ are proportional. Read one nonzero meromorphic entry to obtain $h$; all identities extend over the connected domain. No invertibility assumption was used.
+\end{proof}
+
+\subsection{Why local meromorphic dependence causes no extra branches}
+
+\begin{proposition}\label{thm:4.2}
+Every nonzero meromorphic pair in \eqref{1.3}, on arbitrary nonempty connected domains $D_1,D_2$, has the form
+\begin{equation}\label{4.5}
+ K(u)=g(u)L(u),\qquad T(v)=f(v)L(v),
+\end{equation}
+where $L\in\End(V)\otimes\C(z)$ is a nonzero rational one-block solution. If either original block is singular, $L$ is singular.
+\end{proposition}
+\begin{proof}
+For every regular fixed $v_0\in D_2$, the equation is a homogeneous linear system in the $N^2$ entries of $K(u)$, with coefficient rows in $\C(u)^{N^2}$. Let $W$ be the $\C(u)$-span of all such component rows for all regular $v_0$. It is finite-dimensional, even though it is generated by infinitely many rows. The field $\C(u)$ embeds into the field $\Mer(D_1)$ of meromorphic functions on $D_1$. The nonzero vector $K(u)$ annihilates $W$ over that extension. If $W$ had dimension $N^2$, finitely many rows would form an invertible rational matrix and force $K=0$. Thus $W$ has a nonzero rational nullvector $L(u)$.
+
+For each regular $v_0$, the equation for $(L(u),T(v_0))$ is a rational identity in $u$. Consequently $(L,T)$ satisfies the equation on the product, and its first variable can be evaluated at $u=v$ in $D_2$ without continuing $T$ beyond $D_2$. Lemma~\ref{4.1} gives $T(v)=f(v)L(v)$ there.
+
+Cancel $f(v)$ in the original equation. For each regular $u\in D_1$, the resulting equation for $(K(u),L(v))$ is rational in $v$, and so extends from $D_2$ to all generic $v$. Its diagonal residue at $v=u$ is legitimate and gives $K(u)=g(u)L(u)$ on $D_1$. Substituting both identities shows that the rational one-block residual of $L$ vanishes on a nonempty product domain, hence identically. Finally, multiplication by a nonzero scalar does not change generic rank, so singularity transfers to $L$.
+\end{proof}
+
+The proposition continues rational identities in the variable occupied by $L$; it never assumes continuation of the original arbitrary scalar functions or overlap of their domains. It removes the growth assumption that would otherwise be hidden in an expansion at infinity. It also shows that the rational row space $W$ has codimension one: any two rational nullvectors are pointwise proportional to $T$ by the same diagonal argument.
+
+\subsection{An independent classification of fixed directions}
+
+\begin{proposition}\label{4.3}
+For nonzero constant matrices $X,Y$, scalar multiples $K(u)=g(u)X$, $T(v)=f(v)Y$ solve \eqref{1.3} with a singular block if and only if $Y$ is proportional to $X$ and the common direction satisfies $M^2=0$, $M^{\tB}=\pm M$.
+\end{proposition}
+\begin{proof}
+First cancel the nonzero scalar functions. The resulting equation in constant matrices is rational in both variables, so it extends to a common domain; proportionality follows from lemma~\ref{4.1}. For $X=Y=M$, use the independent variables $a=u-v$, $b=u+v$ and set
+\begin{gather}
+ A_1^0=(M_1^2-M_2^2)P,\quad F=M_1QM_2-M_2QM_1,\quad
+ C_0=[Q,M\otimes M],\\
+ D_0=[Q,M_2^2],\qquad E_0=[Q,M_2].
+\end{gather}
+The exact residual is
+\begin{equation}\label{4.8}
+ -\frac{A_1^0}{b}+\frac F{b-\kappa}
+ +\frac{C_0}{a-\kappa}
+ -\frac{\eps D_0}{b(a-\kappa)}
+ +\frac{\tr(M)E_0}{(a-\kappa)(b-\kappa)}.
+\end{equation}
+After multiplication by $b(b-\kappa)(a-\kappa)$, the coefficient of $a$ with $b$-degree zero is $\kappa A_1^0$, so $M^2=\lambda I$. Singularity gives $\lambda=0$. The $ab$ coefficient then gives $F=0$.
+
+The equality $F=0$ is an equality of nonzero rank-one maps,
+\begin{equation}\label{4.9}
+ (M_1\Omega)(\beta M_2)=(M_2\Omega)(\beta M_1).
+\end{equation}
+All four factors are nonzero because $G$ is invertible and $M\ne0$. Their image lines agree, and \eqref{2.4} implies $M^{\tB}=\sigma M$ for a scalar $\sigma$. Applying the adjoint twice gives $\sigma^2=1$.
+Conversely, these two matrix conditions imply $\tr M=0$, $F=0$, $Q(M\otimes M)=(M\otimes M)Q=0$, and $D_0=0$. Every term of \eqref{4.8} vanishes.
+\end{proof}
+
+\section{The leading matrix and its coefficient centralizer}\label{sec:5}
+
+By proposition~\ref{thm:4.2}, it remains to classify a nonzero singular rational one-block solution. Divide it by a nonzero rational scalar so that
+\begin{equation}\label{5.1}
+ K(u)=M+O(u^{-1}),\qquad M\ne0.
+\end{equation}
+Since $\det K(u)=0$, the limiting matrix $M$ is singular. This normalization is now justified by descent, rather than imposed on the original meromorphic functions.
+
+\begin{lemma}\label{thm:5.1}
+For $N\ge3$, the leading matrix in \eqref{5.1} satisfies
+\begin{equation}\label{5.2}
+ M^2=0,\qquad M^{\tB}=\sigma M,\qquad
+ MM^{\tB}=M^{\tB}M=0,\qquad\sigma=\pm1.
+\end{equation}
+For every regular $v$, the full matrix $K(v)$ satisfies
+\begin{equation}\label{5.3}
+ [\{Q-P,M_1\},K_2(v)]=0.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Set $u=tx$, $v=ty$ and expand to first order in $t^{-1}$. Corrections to $K$ in the bare product cancel because matrices on distinct tensor legs commute. The remaining two independent rational functions $1/(x-y)$ and $1/(x+y)$ give
+\begin{align}\label{5.4}
+ [Q,M\otimes M]&=0,\\
+ -(M_1^2-M_2^2)P+M_1QM_2-M_2QM_1&=0.\notag
+\end{align}
+For the first identity, write $Z=M\otimes M$. If $Z\Omega$ were nonzero, equality $QZ=ZQ$ would imply $Z\Omega=\lambda\Omega$ with $\lambda\ne0$. The coefficient matrix of $Z\Omega$ has rank at most $\rk M<N$, whereas that of $\Omega$ has rank $N$. This is impossible. Thus $QZ=ZQ=0$, equivalently $MM^{\tB}=M^{\tB}M=0$.
+
+The second identity in \eqref{5.4} has a right side of rank at most two after moving its permutation term. If $M^2$ were nonscalar, lemma~\ref{3.3}, applied with $B=I_N$, would give rank at least $2N-2>2$. Hence $M^2=\lambda I$, and singularity forces $\lambda=0$. The remaining rank-one equality is \eqref{4.9}, which proves $M^{\tB}=\pm M$. This reasoning does not assume that the leading matrix already solves the full constant reflection equation.
+
+Finally expand only $u\to\infty$, keeping $v$ fixed. Since $R(u\pm v)=I+(Q-P)/u+O(u^{-2})$, the coefficient of $u^{-1}$ is precisely \eqref{5.3}. Again the correction to $K(u)$ commutes with $K_2(v)$ in the bare term and cancels.
+\end{proof}
+
+\subsection{The centralizer when the leading rank is at least two}
+
+Let $r=\rk M\ge2$, $U=\im M$, and choose a Witt decomposition
+$V=U\oplus W\oplus U'$ with $m=\dim W=N-2r$. In suitable bases,
+\begin{equation}\label{5.5}
+ G=\begin{pmatrix}0&0&I_r\\0&G_W&0\\\eps I_r&0&0\end{pmatrix},
+ \qquad M=\begin{pmatrix}0&0&C\\0&0&0\\0&0&0\end{pmatrix},
+ \quad C^T=\tau C,\quad \tau=\eps\sigma,
+\end{equation}
+where $C$ is invertible. Denote the full solution space of \eqref{5.3} for the second factor by $\mathcal C_M$.
+
+\begin{proposition}\label{thm:5.2}
+For the data \eqref{5.5}:
+\begin{enumerate}
+\item If $\tau=-1$, or if $\tau=1$ and $r\ge3$, then $\mathcal C_M=\Span\{I,M\}$.
+\item If $\tau=1$ and $r=2$, normalize $C=I_2$, let
+$J=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$, and let $N_J$ have only top-right block $J$. Then $\mathcal C_M=\Span\{I,M,N_J\}$, except in orthogonal dimension four.
+\item In that exceptional case, $\mathcal C_M=\Span\{I,M,N_J,D_J\}$, where $D_J=\diag(J,J)$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Taking a first partial trace after multiplication by $A_1$, for arbitrary $A\in\End V$, gives
+\begin{equation}\label{5.6}
+ \tr_1\bigl(A_1\{Q-P,M_1\}\bigr)
+ =\sigma\{A^{\tB},M\}-\{A,M\}
+ =\{\sigma A^{\tB}-A,M\}.
+\end{equation}
+Thus $\mathcal C_M$ is the common centralizer of $\{L,M\}$ for all $L^{\tB}=\eta L$, where $\eta=-\sigma$.
+Write $L$ in the blocks of \eqref{5.5}. Its independently variable relevant blocks give three families of coefficient matrices:
+\begin{align}\label{5.7}
+ Z_H&=\diag(S,0,-S^T),& SC+CS^T&=0,\\
+ Z_E&=\begin{pmatrix}0&\eta C E^T G_W&0\\0&0&EC\\0&0&0\end{pmatrix},&E&\text{ arbitrary},\notag\\
+ Z_D&=\begin{pmatrix}0&0&D\\0&0&0\\0&0&0\end{pmatrix},&D^T&=-\eps D.\notag
+\end{align}
+For an explicit check, if the lower-left block of $L$ is $H$ and its upper-left block is $A$, the adjoint condition gives $H^T=-\tau H$. The diagonal blocks of $\{L,M\}$ are $CH,0,HC$, and $HC=-(CH)^T$. Its top-right block is $AC+\eta CA^T=F-\eps F^T$ with $F=AC$, which has exactly the range stated for $D$.
+
+When $\tau=-1$, the $S$ family is the standard $\mathfrak{sp}_r$ action; when $\tau=1$ and $r\ge3$, it is the standard $\mathfrak{so}_r$ action. These standard modules are irreducible and nontrivial. The $U'$ action is the dual, identified with $U$ by $C$, while $W$ is trivial. Schur's lemma gives the following complete form of a matrix commuting with $Z_H$:
+\begin{equation}
+ Y=\begin{pmatrix}\alpha I_r&0&\beta C\\0&F&0\\\gamma C^{-1}&0&\delta I_r\end{pmatrix}.
+\end{equation}
+Commutation with any nonzero $Z_D$ forces $\gamma=0$ and $\alpha=\delta$. Commutation with every $Z_E$ gives $F=\alpha I_m$ when $m>0$. Thus $Y=\alpha I+\beta M$, and both terms indeed commute with the coefficient family.
+
+For $r=2$, $C=I_2$, the $S$ family is $\C J$. The four blocks between $U,U'$ therefore lie in $\Span\{I_2,J\}$ and there are no maps commuting between these modules and the trivial $W$. If $\eps=-1$, the $D$ family consists of all symmetric matrices. Its identity member kills the lower-left block and identifies the two diagonal blocks; the other symmetric members force those blocks to be scalar. The arbitrary $E$ family then fixes the middle block. This leaves $I,M,N_J$.
+If $\eps=1$, the $D$ family is $\C J$. The diagonal blocks may initially be $\alpha I+\delta J$. If $m>0$, the arbitrary rectangular $E$ in \eqref{5.7} forces $\delta=0$ and the middle block to be scalar. If $m=0$, no such condition remains and $D_J$ survives. This is exactly $N=4$, $\eps=1$. The displayed matrices exhaust the centralizer in every case.
+\end{proof}
+
+If the first case of the proposition applies, $K(u)=a(u)I+b(u)M$. Since $M^2=0$,
+\begin{equation}
+ \det K(u)=a(u)^N,
+\end{equation}
+so singularity forces $a=0$. This is a fixed direction. In the second case the same determinant argument kills the scalar term, and $K$ is supported on the fixed isotropic plane $U$, with its coefficient matrix in $\Span\{I_2,J\}$. Section~\ref{sec:7} classifies the full reflection equation on that support.
+
+\subsection{The exceptional centralizer in \texorpdfstring{$\mathfrak{so}_4$}{so(4)}}
+
+Write
+\begin{equation}
+ K(u)=a(u)I+b(u)M+c(u)N_J+d(u)D_J.
+\end{equation}
+The two diagonal $2\times2$ blocks are $aI+dJ$, so $\det K=(a^2+d^2)^2$. In a rational function field, singularity implies $a=\pm i d$ identically, with a fixed sign. For the polynomial representative $\Rcal(s)$ and row--column tensor indices $(1,1),(1,2)$, an entry of the full reflection residual is
+\begin{equation}\label{5.11}
+ 2(u-v-1)(u+v-1)
+ \bigl(a(v)d(u)v-d(v)a(u)u\bigr).
+\end{equation}
+Substituting $a=\pm i d$ gives a nonzero scalar multiple of $(u-v)d(u)d(v)$. Hence $d=0$ and $a=0$. Thus the extra centralizer generator produces no extra singular solution, and the fixed-plane classification again applies. Formula \eqref{5.11} is also supplied as an exact symbolic coefficient certificate; it does not rely on generic invertibility.
+
+\section{Rank-one leading matrices and the moving-image question}\label{sec:6}
+
+This step is necessary because a rational matrix may have leading rank one and generic rank two. It cannot be omitted by classifying constant limits alone.
+By lemma~\ref{thm:5.1}, a rank-one leading matrix is
+\begin{equation}
+ M=aa^\flat,\qquad a^\flat=B(a,\cdot),\qquad B(a,a)=0,
+ \qquad M^{\tB}=\eps M,
+\end{equation}
+after rescaling $a$ over $\C$. Choose a Witt decomposition
+\begin{equation}
+ V=\C a\oplus W\oplus\C b,\qquad B(a,b)=1,
+ \qquad B(b,a)=\eps,
+\end{equation}
+with $a,b$ isotropic and $W$ nondegenerate. For $w\in W$ set
+\begin{equation}\label{6.3}
+ N_w=a w^\flat-w a^\flat.
+\end{equation}
+
+\begin{lemma}\label{6.1}
+If $\dim W\ge1$, the entire solution space of \eqref{5.3} is
+\begin{equation}\label{6.4}
+ Y=\lambda I+xM+N_w,\qquad \lambda,x\in\C,\quad w\in W.
+\end{equation}
+Moreover $\det Y=\lambda^N$.
+\end{lemma}
+\begin{proof}
+Put $\alpha=a^\flat$ and $H=\{Q-P,M_1\}$. On decomposable tensors,
+\begin{equation}\label{6.5}
+ H(p\otimes q)=\alpha(p)\alpha(q)\Omega
+ +\eps B(p,q)a\otimes a
+ -\alpha(q)a\otimes p-\alpha(p)q\otimes a.
+\end{equation}
+The common right kernel $\{q:H(V\otimes q)=0\}$ is precisely $\C a$. Indeed, take $p\in W$; the independent $a\otimes p$ and $a\otimes a$ components force $\alpha(q)=0$ and $B(W,q)=0$. Commutation implies $Ya=\lambda a$. Subtract $\lambda I$.
+
+For $p,q\in W$, the equation $H(p\otimes Yq)=(I\otimes Y)H(p\otimes q)=0$ similarly forces $Yq=\ell(q)a$. Write $Yb=xa+z+\nu b$, $z\in W$. Evaluating at $p\in W,q=b$ gives
+\begin{equation}
+ \eps B(p,z)a\otimes a-\nu a\otimes p=-\ell(p)a\otimes a.
+\end{equation}
+Thus $\nu=0$ and $\ell(p)=-B(z,p)$. Put $w=-z$ to obtain \eqref{6.4}.
+Conversely the displayed matrices commute by \eqref{6.5}. The only additional input pair is $b\otimes b$: here $H(b\otimes b)=(\eps-1)b\otimes a+\Omega_W$ and $(I\otimes N_w)\Omega_W=w\otimes a$, giving equality directly. Finally
+\begin{equation}
+ M^2=MN_w=N_wM=0,\qquad N_w^2=-B(w,w)M,
+\end{equation}
+so $xM+N_w$ has cube zero. The determinant assertion follows.
+\end{proof}
+
+Singularity now forces
+\begin{equation}\label{6.8}
+ K(u)=x(u)M+N_{w(u)}.
+\end{equation}
+We next determine $w(u)$, rather than assume its direction is fixed. For independent $u,v$, write $X=xM+N_w$, $Y=yM+N_z$, $h_0=B(w,z)$ and $m=N-2$. With the scalar coefficients of \eqref{3.2}, the products are
+\begin{equation}
+ XY=-h_0M,\qquad YX=-\eps h_0M.
+\end{equation}
+Let $F$ be the full rational reflection residual. Evaluate $F(b\otimes b)$, where $b$ is the Witt vector, and project both output factors to $W$. Direct expansion gives the exact equation
+\begin{equation}\label{6.10}
+ c(z\otimes w-w\otimes z)+h(1-e)h_0\Omega_W=0.
+\end{equation}
+The $QX_1P$ term supplies the factor $-e$ and cannot be dropped before proving $XY=0$.
+Contract \eqref{6.10} with $B|_W$. Since $B(z,w)=\eps h_0$ and $\beta_W(\Omega_W)=m$,
+\begin{equation}
+ \bigl[c(\eps-1)+m h(1-e)\bigr]h_0=0.
+\end{equation}
+The bracket is a nonzero rational function of the independent parameters. For $\eps=1$ it is $m(b_{\rm sp}+1)/[b_{\rm sp}(a_{\rm sp}-\kappa)]$, with $a_{\rm sp}=u-v$, $b_{\rm sp}=u+v$. For $\eps=-1$, its numerator has a nonzero $a_{\rm sp}b_{\rm sp}$ coefficient $N$. Therefore
+\begin{equation}\label{6.12}
+ B(w(u),w(v))=0,\qquad w(u)\wedge w(v)=0.
+\end{equation}
+The remaining $a\otimes W$ and $W\otimes a$ components give
+\begin{equation}\label{6.13}
+ (u-d)y\,w=(v-d)x\,z.
+\end{equation}
+More explicitly, their vector coefficient before division by $2$ is
+\begin{equation}
+ \frac{(a_{\rm sp}-b_{\rm sp}+\kappa-1)xz
+ +(a_{\rm sp}+b_{\rm sp}-\kappa+1)yw}
+ {a_{\rm sp}(b_{\rm sp}-\kappa)}.
+\end{equation}
+These projections can also be reproduced from the complete expansion in appendix~\ref{sec:A}.
+
+If $w$ vanishes identically, \eqref{6.8} is a fixed direction. Otherwise fix a regular value with $w\ne0$. The wedge identity gives $w(u)=g(u)w_0$ for one fixed nonzero $w_0\in W$, and the pairing identity gives $B(w_0,w_0)=0$. Separating variables in \eqref{6.13} gives
+\begin{equation}\label{6.15}
+ K(u)=g(u)\bigl[C(u-d)aa^\flat+a w_0^\flat-w_0a^\flat\bigr],
+\end{equation}
+where $C$ is constant. In the rank-one-leading case $C\ne0$; if $C=0$ the direction has leading rank two. The plane $\Span\{a,w_0\}$ is totally isotropic and fixed. Formula \eqref{6.15} is a special case of \eqref{1.7}, with a symmetric coefficient of rank one. Sufficiency follows from the full plane calculation below. This proves that no moving-image branch has escaped the rank-one limit.
+
+\subsection{The separate \texorpdfstring{$\mathfrak{sp}_2$}{sp(2)} calculation}
+
+Here $Q=I-P$ and $\kappa=2$, so
+\begin{equation}\label{6.16}
+ R(s)=\frac{s-1}{s-2}\left(I-\frac{2P}{s}\right).
+\end{equation}
+The scalar cancels from the ordinary equation. For a rational singular one-block matrix normalized at infinity, the leading equation for $I-2P/s$ gives $M^2=\lambda I$ directly, and singularity gives $M^2=0$. Thus $M$ has rank one and can be put in the form $E_{12}$. The fixed-$v$ coefficient condition has coefficient family $\{A,M\}$ for arbitrary $2\times2$ matrices $A$. This family is exactly $\Span\{I,M\}$, whose centralizer is itself. Hence $K=aI+bM$ and $\det K=a^2$ forces $a=0$. Every such $M$ has $M^{\tB}=-M$. Together with proposition~\ref{thm:4.2}, this is a direct proof for all meromorphic two-block pairs in this low-rank case, without invoking an unreviewed inherited classification.
+
+\section{Complete calculation on an isotropic plane}\label{sec:7}
+
+Let $U$ be a fixed isotropic space of any dimension $r$, and write $X=\Jcal_U(C(u))$, $Y=\Jcal_U(D(v))$. All mutual products with form-adjoints vanish. Thus \eqref{3.11} is valid without further assumptions. The residual has image in $U\otimes U$ and factors through $(V/U^\perp)^{\otimes2}$. Put $a=u-v$, $b=u+v$. Its $(ij,kl)$ coefficient multiplied by $a(b-\kappa)$ is
+\begin{align}\label{7.1}
+ F_{ij,kl}={}&(b-\kappa)(C_{il}D_{jk}-D_{il}C_{jk})\\
+ &+a(C_{ij}D_{kl}-D_{ji}C_{lk})
+ -C_{ji}D_{kl}+D_{ji}C_{kl}.\notag
+\end{align}
+Both form signs cancel in these coordinates. For instance, $X_1QY_2$ contributes $C_{ij}D_{kl}$ and $Y_2QX_1$ contributes $D_{ji}C_{lk}$.
+
+\begin{proposition}\label{thm:7.1}
+For $r=2$, all nonzero pairs $C(u),D(v)$ satisfying \eqref{7.1} are
+\begin{equation}\label{7.2}
+ C(u)=g(u)((u-d)S+A),\qquad
+ D(v)=f(v)((v-d)S+A),
+\end{equation}
+with constant $S^T=S$, $A^T=-A$, not both zero. No prescribed rank, polynomial degree or spectral ansatz is needed.
+\end{proposition}
+\begin{proof}
+Write
+\begin{equation}
+ C=\begin{pmatrix}p&q+t\\q-t&r\end{pmatrix},\qquad
+ D=\begin{pmatrix}P&Q+T\\Q-T&R\end{pmatrix}.
+\end{equation}
+Lowercase entries depend on $u$ and uppercase entries on $v$. Formula \eqref{7.1} implies, at generic parameters,
+\begin{gather}\label{7.4}
+ pR-rP=pQ-qP=rQ-qR=0,\\
+ (u-d)t(P,Q,R)=(v-d)T(p,q,r).\label{7.5}
+\end{gather}
+For explicit derivations, $F_{11,22}=(a-1)(pR-rP)$ and $F_{12,21}=(b-\kappa)(pR-rP)$. Also
+\begin{align}
+ F_{11,12}&=2\bigl[(d-v)(pQ-qP)+(u-d)tP-(v-d)Tp\bigr],\\
+ F_{12,11}&=2\bigl[(v-d)(pQ-qP)+(u-d)tP-(v-d)Tp\bigr],\\
+ F_{12,12}&=4\bigl[(u-d)tQ-(v-d)Tq\bigr].
+\end{align}
+Exchanging the labels $1,2$ supplies the remaining equations. These component choices do not divide by matrix entries.
+
+If both symmetric parts vanish, both matrices are scalar multiples of the same $J$, giving $S=0$. If just one symmetric part vanished, \eqref{7.5} would force the other to vanish as well. Otherwise \eqref{7.4} says that the nonzero vectors $(p,q,r)$ and $(P,Q,R)$ are proportional for all independent parameters. Fixing one regular value on each side gives a fixed nonzero symmetric $S$ and scalar functions $g_0,f_0$. Equation \eqref{7.5} then gives
+\begin{equation}
+ \frac{(u-d)t(u)}{g_0(u)}=
+ \frac{(v-d)T(v)}{f_0(v)}=c_0\in\C.
+\end{equation}
+Set $A=c_0J$ and absorb $(u-d)^{-1},(v-d)^{-1}$ into the scalar functions. This gives \eqref{7.2}, with meromorphic continuation at exceptional values.
+
+For sufficiency, in arbitrary $r$ substitute $C=(u-d)S+A$, $D=(v-d)S+A$ into \eqref{7.1}. One obtains
+\begin{align}\label{7.10}
+ F_{ij,kl}&=a(b-\kappa)H_{ij,kl},\\
+ H_{ij,kl}&=S_{il}A_{jk}-A_{il}S_{jk}+S_{ij}A_{kl}+A_{ij}S_{kl}.\notag
+\end{align}
+For $r=2$, $H$ vanishes identically. This follows either by the sixteen index choices or the determinant identity for an alternating form on a two-dimensional space. It proves the entire reflection equation, not just the components used for necessity.
+\end{proof}
+
+The same calculation explains why mixed-parity pencils are restricted to two-dimensional support. If $S,A\ne0$ in arbitrary dimension and $H=0$, diagonalize $S$ by congruence over $\C$. For an index $i$ with $S_{ii}\ne0$, take $j=i$ and $k,l\ne i$ in \eqref{7.10}; then $S_{ii}A_{kl}=0$. Three nonzero diagonal entries would force $A=0$. If $\rk S=2$, $A$ is supported on those two coordinates. If $\rk S=1$, $A=e_i\wedge w$ and the common support is $\Span\{e_i,w\}$. Conversely the two-dimensional identity applies on any such support.
+
+\begin{proof}[Completion of theorem~\ref{1.1}]
+Projective rationality reduces the pair to a singular rational one-block matrix. In dimensions at least three, lemma~\ref{thm:5.1} restricts its leading coefficient to a square-zero parity matrix. Proposition~\ref{thm:5.2} covers all leading ranks at least two: either the direction is fixed or the full matrix is supported on a fixed isotropic two-plane, including the independently eliminated $\mathfrak{so}_4$ exception. Lemma~\ref{6.1} and equations \eqref{6.12}--\eqref{6.15} cover leading rank one and exclude a moving support. Proposition~\ref{thm:7.1} classifies all remaining plane solutions, and \eqref{6.16} handles symplectic dimension two. The constant and plane residual calculations prove sufficiency. The rank restrictions and their realizations follow in the next section. These steps exhaust all possibilities for the nonzero leading rank.
+\end{proof}
+
+\section{Isotropic flags, orbit geometry and explicit small models}\label{sec:8}
+
+\subsection{The fixed directions}
+
+For $M^2=0$ and $M^{\tB}=\sigma M$, set $U=\im M$, $r=\rk M$. Then
+\begin{equation}
+ B(Mp,Mq)=B(p,M^{\tB}Mq)=\sigma B(p,M^2q)=0,
+ \qquad \ker M=U^\perp.
+\end{equation}
+Thus
+\begin{equation}
+ 0\subset U\subset U^\perp\subset V,
+ \qquad r\le\lfloor N/2\rfloor.
+\end{equation}
+Every such matrix is uniquely $M=ECE^TG$ for a fixed basis of $U$, where $C$ is invertible and
+\begin{equation}\label{8.3}
+ C^T=\eps\sigma C.
+\end{equation}
+Indeed $E^TG$ is surjective with kernel $U^\perp$, so the factorization follows from the kernel; the adjoint relation gives \eqref{8.3}. Conversely the factorization gives all the required conditions. Invertible alternating matrices have even dimension, whereas invertible symmetric matrices exist in every dimension. This proves both necessity and sufficiency of \eqref{1.8}.
+
+For each allowed $(\sigma,r)$, these matrices form one orbit under the full complex isometry group $O_N$ or $Sp_N$. The group is transitive on isotropic $r$-planes, and nondegenerate symmetric or alternating forms of a fixed dimension are congruent. Under $SO_N$, an orthogonal orbit with $2r<N$ remains one orbit: a reflection on the nonzero nondegenerate quotient $U^\perp/U$ supplies a determinant-minus-one stabilizer. At $2r=N$, every stabilizer of $U$ has determinant one, and the orbit splits into the two components of the maximal orthogonal Grassmannian. This splitting also occurs in the positive-adjoint branch, although that branch is not a Lie-algebra orbit.
+
+The stratum dimension can be read off from the isotropic Grassmannian and its open nondegenerate-form fibre:
+\begin{align}
+ \dim\operatorname{IGr}_B(r,V)&=r(N-r)-\frac{r(r+\eps)}2,\\
+ \dim\mathcal O_{\sigma,r}
+ &=r(N-r)+\frac{\eps r(\sigma-1)}2.
+\end{align}
+In the Lie-algebra branch $\sigma=-1$, the Jordan partition is $(2^r,1^{N-2r})$. Orthogonal even parts must have even multiplicity, so $r$ is even. In the symplectic case the odd part $1$ already has even multiplicity, and no further parity restriction on $r$ occurs \cite{CM}. The orthogonal maximal skew-adjoint case is very even when $N$ is divisible by four and splits under $SO_N$ as just described. These partition rules must not be applied to a generic pencil.
+
+\subsection{A one-parameter normal form for the genuine pencils}
+
+On an isotropic two-plane, every nonzero alternating $A$ is a multiple of $J$. Under simultaneous congruence of $S,A$ and a common scalar, the invariant
+\begin{equation}\label{8.6}
+ \rho=\frac{\det S}{(\operatorname{pf}A)^2}\in\C
+\end{equation}
+is unchanged. If $S\ne0$, one can normalize $A=J$ and then, by an $SL_2$ congruence, $S=\diag(1,\rho)$. Hence a canonical polynomial representative is
+\begin{equation}\label{8.7}
+ K_\rho(u)=\Jcal_U\begin{pmatrix}u-d&1\\-1&\rho(u-d)\end{pmatrix}.
+\end{equation}
+Its support block has determinant $1+\rho(u-d)^2$. If $\rho=0$, its leading symmetric coefficient has rank one and the polynomial representative has rank two at every finite $u$. If $\rho\ne0$, the chosen polynomial representative drops to rank one at the two roots of $1+\rho(u-d)^2$. Additional scalar zeros and poles of $g$ or $f$ are separate from these projective rank drops. Under the full isometry group, $\rho$ is the remaining pencil invariant. To check uniqueness even under a meromorphic overall scalar, compare the nonzero alternating parts of two canonical pencils: their equality forces that scalar to be constant, and the ratio in \eqref{8.6} is unchanged. Under $SO_4$ there are two copies, distinguished by the maximal isotropic support component; for $SO_N$, $N>4$, a two-plane has $2\dim U<N$, so $U^\perp/U$ is nonzero and there is no such splitting. This includes a maximal isotropic two-plane in odd dimension five.
+
+\subsection{Small-model conclusions}
+
+\begin{center}
+\small
+\begin{tabular}{llll}
+\toprule
+Vector type & Positive-adjoint fixed ranks & Negative-adjoint fixed ranks & Genuine pencils\\
+\midrule
+$\mathfrak{so}_3$ & $1$ & none & none\\
+$\mathfrak{so}_4$ & $1,2$ & $2$ & $d=0$\\
+$\mathfrak{so}_5$ & $1,2$ & $2$ & $d=1/4$\\
+$\mathfrak{so}_6$ & $1,2,3$ & $2$ & $d=1/2$\\
+$\mathfrak{sp}_2$ & none & $1$ & none\\
+$\mathfrak{sp}_4$ & $2$ & $1,2$ & $d=1$\\
+$\mathfrak{sp}_6$ & $2$ & $1,2,3$ & $d=3/2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+This is a consequence of the complete meromorphic theorem, not merely a list of tested ansätze. In particular the $\mathfrak{so}_3$ singular problem is fully exhausted by $K(u)=g(u)aa^\flat$, $B(a,a)=0$. Its nonzero Lie-algebra nilpotent orbit has Jordan type $(3)$ and is not square-zero; there is no nonzero skew-adjoint square-zero branch in this dimension.
+
+For an explicit $\mathfrak{so}_5$ example, order a Witt basis as $(e_1,e_2,h,f_1,f_2)$ with $B(e_i,f_j)=\delta_{ij}$, $B(h,h)=1$. Then
+\begin{equation}\label{8.8}
+ K(u)=\begin{pmatrix}
+ 0&0&0&u-\tfrac14&1\\
+ 0&0&0&-1&2(u-\tfrac14)\\
+ 0&0&0&0&0\\0&0&0&0&0\\0&0&0&0&0
+ \end{pmatrix}
+\end{equation}
+has rank two generically, $K(u)K(v)=0$, and changing matrix direction. It satisfies the entire two-parameter equation and neither fixed adjoint-parity condition at generic $u$.
+In $\mathfrak{sp}_4$ with $G=\left(\begin{smallmatrix}0&I_2\\-I_2&0\end{smallmatrix}\right)$, the analogous matrix is
+\begin{equation}\label{8.9}
+ K(u)=\begin{pmatrix}
+ 0&0&u-1&1\\0&0&-1&2(u-1)\\0&0&0&0\\0&0&0&0
+ \end{pmatrix}.
+\end{equation}
+Both examples are verified symbolically with independent $u,v$. As a higher-rank counterexample to a universal rank-one claim, in orthogonal dimension six with split $G$, $M=E_{14}+E_{25}+E_{36}$ is positive-adjoint, square-zero and has rank three. The contraction $Q$ still has rank one.
+
+\section{Dual channels, spectral origins and a mixed no-go theorem}\label{sec:9}
+
+The ordinary theorem cannot be transferred to a two-channel equation by replacing a symbol for $R$. One must specify the tensor type, duality operation, evaluation labels and scalar factors.
+
+\subsection{The categorical inverse-transpose channel}
+
+Let $\iota_B:V\to V^*$ be $\iota_B(v)(w)=B(w,v)$, with matrix $G$. We choose the second-leg right dual: its Hopf action is $(h\cdot f)(v)=f(S_H^{-1}(h)v)$ and its evaluation is $V\otimes V^\vee\to\C$. The identity $(\id\otimes S_H^{-1})\mathcal R_H=\mathcal R_H^{-1}$ for a universal $R$ explains the corresponding matrix operation \cite{EGNO}. This choice does not itself fix a physical scattering scalar. With the specified bare matrix, set
+\begin{equation}\label{9.1}
+ \overline R_{V,V^*}(s)=\bigl(R_{V,V}(s)^{-1}\bigr)^{T_2},
+\end{equation}
+where ordinary transposition in the second matrix factor is interpreted on $V^*$. After transport by $\iota_B$,
+\begin{align}\label{9.2}
+ \widehat{\overline R}(s)
+ &:=(I\otimes\iota_B^{-1})\overline R(s)(I\otimes\iota_B)
+ =\bigl(R(s)^{-1}\bigr)^{t_{B,2}}\\
+ &=\frac{R(s+\kappa)}{c(s)},\qquad c(s)=1-s^{-2}.\notag
+\end{align}
+This follows by first using unitarity to invert and then crossing to transpose $R(-s)$. Inversion and transposition have not been interchanged. The finite-dimensional self-duality of $V$ therefore leaves an evaluation shift and a definite scalar in this convention.
+
+Now let $X(u):V\to V$, $T(v):V^*\to V$, and $\widehat T=T\iota_B$. The following equation is typed as a map $V\otimes V^*\to V\otimes V$:
+\begin{equation}\label{9.3}
+ R(a)X_1R(b)T_2=T_2\overline R(b)X_1\overline R(a),
+ \qquad a=u-v,\quad b=u+v.
+\end{equation}
+With the same spectral origin for the vector and dual labels and the fixed normalization \eqref{9.1}, it is exactly
+\begin{equation}\label{9.4}
+ c(a)c(b)R(a)X_1R(b)\widehat T_2
+ =\widehat T_2R(b+\kappa)X_1R(a+\kappa).
+\end{equation}
+This algebraic equation is specified without ambiguity. It has not been derived from a new Wilson-line boundary diagram. Such a physical derivation would additionally fix orientations, framings, boundary maps and evaluation origins.
+
+\begin{theorem}\label{thm:9.1}
+For $\kappa\ne0$, equation \eqref{9.4} admits no pair of nonzero numerical meromorphic matrices on independent nonempty connected open domains, at any rank.
+\end{theorem}
+\begin{proof}
+First suppose the matrices are rational. The equation is separately homogeneous in each block. Normalize them by scalar powers of their own variables so that $X(\infty)=M\ne0$, $\widehat T(\infty)=N\ne0$. Let $Z=M\otimes N\ne0$. Keep $a$ fixed and let $b\to\infty$, so $u=(b+a)/2$ and $v=(b-a)/2$ both tend to infinity. Equation \eqref{9.4} becomes
+\begin{equation}\label{9.5}
+ c(a)R(a)Z=ZR(a+\kappa).
+\end{equation}
+At $a=0$ the left side has a third-order pole with coefficient $PZ\ne0$. The right side has at most a simple pole, from $Q/a$, because $\kappa\ne0$. This is impossible.
+
+For the general meromorphic case we use the following elementary existence descent. A finite homogeneous bilinear system with coefficients in $\C(u,v)$, on independent unknown vectors $x(u),y(v)$, has a nonzero rational separated pair whenever it has a nonzero meromorphic separated pair. Indeed, fix all regular $v_0$ and take the $\C(u)$-span of all coefficient rows of the linear system in $x$. The nonzero meromorphic $x$ makes that finite-dimensional span proper, exactly as in proposition~\ref{thm:4.2}; choose a nonzero rational nullvector $\ell(u)$. Then $(\ell,y)$ satisfies all slices and hence the equation. Next fix all regular $u_0$ and repeat over $\C(v)$ to obtain a nonzero rational $m(v)$ such that $(\ell,m)$ solves the system. Denominators can be cleared before specializing. The descent does not preserve ranks or a condition $x=y$, neither of which is needed here. Apply it to \eqref{9.4} and use the rational contradiction.
+\end{proof}
+
+This theorem concerns the exact bare same-origin normalization, not every physical mixed boundary. The third-order pole is the precise obstruction, not an inferred universal prohibition from finite-dimensional self-duality.
+
+\subsection{What the standard twisted equivalence does establish}
+
+The standard twisted equation of \cite{GR} is
+\begin{align}\label{9.6}
+ R(u-v)S'_1(u)R^{t_{B,2}}(-u-v)S'_2(v)
+ =S'_2(v)R^{t_{B,2}}(-u-v)S'_1(u)R(u-v).
+\end{align}
+Crossing turns its middle factor on both sides into $R(u+v+\kappa)$. Therefore $S'(u)=S(u+\kappa/2)$ converts it into the ordinary equation. This observation does not convert \eqref{9.4}: there the two shifted factors occur on only one side, and the categorical-dual scalars remain.
+
+Suppose instead that the full scattering matrix is $\mathcal R(s)=\rho(s)R(s)$ with
+\begin{equation}\label{9.7}
+ \rho(s)\rho(-s)c(s)=1,\qquad \rho(s)=\rho(\kappa-s).
+\end{equation}
+Then
+\begin{equation}
+ \widehat{\overline{\mathcal R}}(s)
+ =\frac{R(s+\kappa)}{\rho(s)c(s)}
+ =\rho(-s)R(s+\kappa)=\mathcal R(s+\kappa).
+\end{equation}
+If the dual label is independently matched so that its channel argument is $s-\kappa$, the transported dual channel is $\mathcal R(s)$. A mixed equation built with those matched data reduces to the ordinary equation. Keeping the bare $R$ instead leaves the scalar $1/c(s-\kappa)$, which cannot simply be deleted. This is a conditional equivalence with specified data, not a redefinition of \eqref{9.4} to obtain desired solutions.
+
+In the orthogonal case, CWY I appendix A gives precisely the scalar constraints \eqref{9.7} after $z=-\hbar s$, as well as meromorphic solutions \cite{CWY}. Its discussion of the framing anomaly explains why orientations and spectral origins cannot be ignored. The symplectic physical coupling needs its own normalization conversion; the type-A shift $N/2$ cannot be copied into the BCD matrix convention.
+
+\subsection{The present four-dimensional gauge-theory boundary}
+
+The perturbative orbifold boundary construction of Bittleston--Skinner has an invertible leading group element and boundary unitarity \cite{BS}. An identically singular numerical matrix cannot satisfy an identity $K(z)K(-z)=\pm I$. It therefore cannot be directly identified with that perturbative boundary matrix. The algebraic pencils may suggest a category of projected or noninvertible boundary morphisms, but no such category, boundary action, gauge-covariant variational principle or commuting transfer-matrix construction has been established here. The complete numerical classification and the normalization-specific no-go theorem do not supply those missing physical structures.
+
+\section{Prior families, originality audit and reproducibility}\label{sec:10}
+
+\subsection{An exact degeneration of the orthogonal D2 family}
+
+The existence of the orthogonal pencils is already contained in the closure of the D2 solutions of \cite{AACDFR}. We give the normalization conversion because it is essential for an honest comparison. That paper uses $R_{\rm old}(s)=I+P/s-Q/(s+\kappa)$; put $s=-u$.
+Choose orthogonal Witt vectors $a,b$ with $B(a,a)=B(b,b)=0$, $B(a,b)=1$. In the present spectral convention the D2 matrix can be written
+\begin{equation}\label{10.1}
+ D(u)=I+\alpha(u)ab^\flat+\beta(u)ba^\flat,
+ \quad \alpha=-\frac{2u}{u+x},\quad
+ \beta=-\frac{2u}{u+y},\quad x+y=-2d.
+\end{equation}
+Let $n^{\tB}=-n$, $n^2=0$, with $p=na$ and $q=nb$ independent. Then $g_t=I+tn$ is an orthogonal isometry and
+\begin{equation}
+ \lim_{t\to\infty}t^{-2}g_tD(u)g_t^{-1}
+ =-nD(u)n=\alpha(u)pq^\flat+\beta(u)qp^\flat.
+\end{equation}
+Such choices exist in every orthogonal dimension at least four. For example, in a split four-dimensional subspace take $n=e_1e_2^\flat-e_2e_1^\flat$, $a=f_1$, $b=f_2+e_1$; then $p=-e_2$, $q=e_1$ are independent. Set $x=-d-e_0$, $y=-d+e_0$ and multiply the limit by the specified scalar
+\begin{equation}
+ -\frac{(u+x)(u+y)}{2u}.
+\end{equation}
+The result is
+\begin{equation}\label{10.4}
+ (u-d)(pq^\flat+qp^\flat)+e_0(pq^\flat-qp^\flat).
+\end{equation}
+Congruence on the isotropic plane gives every nondegenerate symmetric coefficient $S$; degenerate $S$ follows by a further algebraic limit with the alternating coefficient fixed. The latter may be an iterated limit, and no uniform single-parameter degeneration with fixed source parameters is assumed. This proves an existence relation to prior work, not completeness of the singular locus. The no-ansatz necessity proofs in sections~\ref{sec:4}--\ref{sec:7} are logically independent of it.
+
+\subsection{A bounded distinction in symplectic type}
+
+The pure symplectic families listed in \cite{AACDFR} satisfy one of two closed adjoint conditions: the D1/C1 families have $K+K^{\tB}\in\C(u)I$, and D3 has $K^{\tB}=K$. These conditions persist under scalar multiplication, symplectic conjugation and coefficientwise limits. For a generic symplectic pencil,
+\begin{equation}
+ K=\Jcal_U((u-d)S+A),\qquad
+ K^{\tB}=\Jcal_U(-(u-d)S+A).
+\end{equation}
+With $S,A$ both nonzero, it has neither property. Thus it is not in the closure of those particular listed families under those operations. This source-specific statement is not an exclusion of all older constructions or all coupled trigonometric limits.
+
+\subsection{Scope of the primary-source comparison}
+
+The accompanying audit records exact versions, URLs, hashes and locators for the inspected primary sources, including a separate reference for the right-dual convention. The distinctions relevant to assessing the theorem are:
+\begin{itemize}
+\item Arnaudon--Molev--Ragoucy \cite{AMR} supplies the BCD RTT conventions and low-rank representation isomorphisms; it is not a singular numerical boundary classification.
+\item Arnaudon et al. \cite{AACDFR} explicitly assume invertibility in their diagonal, antidiagonal and mixed entry-pattern classes. Singular degenerations remain important antecedents, as \eqref{10.4} demonstrates.
+\item Guay--Regelskis \cite{GR} proves PBW and structural results for reflection algebras with specified symmetric-pair leading data and additional relations. Such theorems do not classify all characters with singular leading data. The revision inspected here is v6, dated 25 October 2026.
+\item The Temperley--Lieb problem of \cite{AKR} already allows square-zero numerical matrices, image--kernel parametrization and Baxterization. Its bulk algebra differs from the independent permutation and contraction channels used here.
+\item Gombor's asymptotic classification \cite{Gombor} primarily assumes an invertible leading coefficient. Its nonquasiclassical $\mathfrak{sl}_n$ example $K(u)=M+I/u$, $M^2=0$, is generically invertible, so a singular limit at infinity must be distinguished from an identically singular function.
+\item The affine BCD classifications in \cite{MLS} use regularity $K(0)=I$. Their possible nonregular coupled degeneration limits have not all been classified in this audit. The recent orthosymplectic work \cite{RS} concerns a constant quantum-group equation and an invertible invariant-matrix setting, not the present unrestricted additive rational equation.
+\end{itemize}
+Within these inspected sources, no statement of the complete two-family theorem~\ref{1.1} was located. That bounded negative evidence is not a universal priority claim. The mathematical classification proved here is complete in its stated setting; exhaustive historical attribution remains a separate task.
+
+\subsection{What was computed and what was proved}
+
+The numerical dimension checks supplement explicit all-dimensional arguments. The symbolic suite uses exact SymPy expressions and independent spectral variables, clears denominators, and tests whole residual matrices. It includes:
+\begin{enumerate}
+\item $P,Q$ identities, form transpose, crossing, unitarity and all exceptional polynomial ranks in the small models;
+\item a fifteen-diagram formal Brauer-algebra certificate for the Yang--Baxter identity in arbitrary dimension;
+\item arbitrary-matrix expansion checks, the reshuffling involution and diagonal partial-trace identity;
+\item constant solutions of every admissible parity and rank in the tested dimensions, as well as forbidden parity examples;
+\item full centralizer calculations in low dimensions, the $\mathfrak{so}_4$ extra-generator coefficient, and the rank-one-leading projections with arbitrary vector components;
+\item the complete two-dimensional component reduction, full pencil residuals, the higher-rank counterexamples to a rank-one bound, and incorrect-centre negative controls;
+\item the original D2 family, its exact degeneration, the categorical-dual formula and the mixed asymptotic pole obstruction.
+\end{enumerate}
+Incorrect $Q$ signs, incorrect $\kappa$, incorrect spectral centring, inadmissible adjoint parity and an unequal right-side scalar are required to produce nonzero witnesses. A common scalar multiplier of $R$ in the ordinary equation cancels and is not a valid negative control. The code distinguishes that harmless change from changing only one channel or side.
+
+The classification does not use trigonometric completeness. In particular, the contraction calculation must retain $M_1QM_2$ even when $M^2=0$.
+
+\section{Conclusion}\label{sec:11}
+
+The ordinary numerical BCD singular equation has two complete meromorphic branches. A fixed square-zero parity matrix gives all ranks allowed by isotropic geometry; a two-plane affine pencil gives the entire nonconstant projective branch. Local meromorphic scalar freedom introduces no further matrix directions. The fixed image and orthogonal kernel are consequences of the equation, including in the low-rank cases where the direct image lemma alone is insufficient.
+
+The same bulk matrix also produces a different answer for a specified categorical-dual two-channel equation: with bare normalization and a common spectral origin, there are no nonzero meromorphic pairs. The obstruction is a mismatch of pole orders after descent and an asymptotic limit. A crossing-compatible scalar and matched evaluation origins can instead identify a mixed equation with the ordinary one. Consequently the ordinary classification, the standard twisted equation and the bare same-origin mixed no-go must remain separate statements.
+
+Several questions remain outside the proved scope. The classification does not construct an admissible singular CWY or orbifold boundary, an operator-valued boundary algebra, a commuting transfer matrix, or a new integrable field theory. Noncommuting coefficients invalidate the numerical partial-trace and scalar-function arguments. Orthogonal dimension two has $\kappa=0$ and was excluded from the diagonal-pole analysis. Higher representations and trigonometric BCD matrices have different coefficient algebras. Finally, the precise relationship of the symplectic pencils to every previous Baxterization or nonregular affine degeneration remains an originality question, not a missing step in the present ordinary-equation proof.
+
+\appendix
+\section{The complete two-block expansion}\label{sec:A}
+
+For arbitrary numerical $X,Y$, set $a=u-v$, $b=u+v$, $p_s=-1/s$, $q_s=1/(s-\kappa)$. The residual of the ordinary equation is exactly
+\begin{align}\label{A.1}
+ \RE(X,Y)={}&p_b\bigl((XY)_1-(YX)_2\bigr)P
+ +p_a\bigl(Y\otimes X-X\otimes Y\bigr)P\\
+ &+q_b(X_1QY_2-Y_2QX_1)+q_a[Q,X\otimes Y]\notag\\
+ &+p_ap_b[X,Y]_2
+ +\eps p_aq_b(X_2QY_2-Y_2QX_2)\notag\\
+ &+\eps q_ap_b\bigl(Q(XY)_2-(YX)_2Q\bigr)
+ +q_aq_b\tr(X)[Q,Y_2].\notag
+\end{align}
+It follows by expanding the nine terms on each side and using only \eqref{2.3}--\eqref{2.4}. In particular, square-zero matrices do not justify discarding $X_1QY_2$. For $X=Y=M$ with $M^2=0$, $M^{\tB}=\sigma M$, put $Z=M\otimes M$, $A=M_1QM_2$, $\tau=\eps\sigma$. Then
+\begin{align}
+ R(a)M_1R(b)M_2&=Z-\frac{PZ}{a}
+ +\frac{1-\tau/a}{b-\kappa}A,\\
+ M_2R(b+\kappa)M_1R(a+\kappa)&=Z-\frac{PZ}{a+\kappa}
+ +\frac{1-\tau/(a+\kappa)}{b}A.
+\end{align}
+The tensor $A$ is generally nonzero. These identities are useful checks on the distinction between ordinary and mixed equations.
+
+\section{Exact checks of the contraction identities}\label{sec:B}
+
+The scripts in the accompanying \texttt{checks} directory use SymPy
+and the Python standard library. From that directory, the commands
+\begin{verbatim}
+python check_R_structure.py
+python check_brauer_ybe.py
+python check_constant_branch.py
+\end{verbatim}
+test the form and tensor conventions, the Yang--Baxter identity in
+the Brauer algebra, and constant solutions, respectively. Finite
+matrix examples test normalizations. The dimension-independent
+classification uses the preceding contraction and centralizer arguments.
+
+\begin{thebibliography}{99}
+\bibitem{EGNO}
+P. Etingof, S. Gelaki, D. Nikshych and V. Ostrik,
+\emph{Tensor Categories}, Mathematical Surveys and Monographs \textbf{205},
+American Mathematical Society (2015),
+\href{https://math.mit.edu/~etingof/egnobookfinal.pdf}{author's final version}.
+Right-dual conventions: definition 2.10.2, corollary 5.3.7(ii), and proposition 8.9.5(i).
+
+\bibitem{AMR}
+D. Arnaudon, A. Molev and E. Ragoucy,
+\emph{On the R-matrix realization of Yangians and their representations},
+\href{https://arxiv.org/abs/math/0511481}{arXiv:math/0511481}.
+The vector conventions are in section 2, equations (2.7)--(2.14), and unitarity in (2.23).
+
+\bibitem{AACDFR}
+D. Arnaudon, J. Avan, N. Cramp\'e, A. Doikou, L. Frappat and E. Ragoucy,
+\emph{Classification of reflection matrices related to (super) Yangians and application to open spin chain models},
+Nucl. Phys. B \textbf{668} (2003) 469--505,
+\href{https://arxiv.org/abs/math/0304150v3}{arXiv:math/0304150v3}.
+
+\bibitem{GR}
+N. Guay and V. Regelskis,
+\emph{Twisted Yangians for symmetric pairs of types B, C, D},
+\href{https://arxiv.org/abs/1407.5247v6}{arXiv:1407.5247v6}, revision of 25 October 2026.
+In particular definition 4.1, remark 4.1 and lemma 4.1 distinguish reflection, symmetry and twisted equations.
+
+\bibitem{AKR}
+J. Avan, P. Kulish and G. Rollet,
+\emph{Reflection K-matrices related to Temperley--Lieb R-matrices},
+\href{https://arxiv.org/abs/1012.3012v2}{arXiv:1012.3012v2}.
+
+\bibitem{CM}
+D. H. Collingwood and W. M. McGovern,
+\emph{Nilpotent Orbits in Semisimple Lie Algebras},
+Van Nostrand Reinhold, 1993.
+Theorems 5.1.2--5.1.4 and 5.1.6, pp. 70--71;
+\href{https://www.math.utah.edu/~ptrapa/math-library/mcgovern/CollingwoodMcGovern1.6.pdf}{publicly available scan consulted}.
+
+\bibitem{CWY}
+K. Costello, E. Witten and M. Yamazaki,
+\emph{Gauge Theory and Integrability, I},
+\href{https://arxiv.org/abs/1709.09993v2}{arXiv:1709.09993v2}.
+
+\bibitem{BS}
+R. Bittleston and D. Skinner,
+\emph{Gauge Theory and Boundary Integrability},
+\href{https://arxiv.org/abs/1903.03601}{arXiv:1903.03601}.
+
+\bibitem{Gombor}
+T. Gombor,
+\emph{On the classification of rational K-matrices},
+\href{https://arxiv.org/abs/1904.03044v3}{arXiv:1904.03044v3}.
+
+\bibitem{MLS}
+R. Malara and A. Lima-Santos,
+\emph{On A$_{n-1}^{(1)}$, B$_n^{(1)}$, C$_n^{(1)}$, D$_n^{(1)}$, A$_{2n}^{(2)}$, A$_{2n-1}^{(2)}$ and D$_{n+1}^{(2)}$ reflection K-matrices},
+\href{https://arxiv.org/abs/nlin/0412058v5}{arXiv:nlin/0412058v5}.
+
+\bibitem{MS}
+N. J. MacKay and B. J. Short,
+\emph{Boundary scattering, symmetric spaces and the principal chiral model on the half-line},
+\href{https://arxiv.org/abs/hep-th/0104212v3}{arXiv:hep-th/0104212v3}.
+The source comparison does not rely on an uncorrected crossing formula from this work.
+
+\bibitem{RS}
+E. Ryzhkin and V. Stukopin,
+\emph{Orthosymplectic K-matrices in small dimensions},
+\href{https://arxiv.org/abs/2611.28767v1}{arXiv:2611.28767v1}, November 2026.
+
+\bibitem{Inherited}
+Supplied unpublished research materials,
+\emph{Singular reflection matrices and nilpotent rigidity: an invariant-image approach to rational and trigonometric reflection equations},
+and the accompanying numerical mixed-reflection proof notes.
+
+\end{thebibliography}
+\end{document}

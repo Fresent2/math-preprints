@@ -1,0 +1,950 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{jheppub}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsthm,mathtools,booktabs,microtype,xcolor}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\C}{\mathsf C}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Kt}{\widetilde K}
+\newcommand{\trans}{\mathsf T}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\abstract{We classify all numerical solutions of a rational mixed reflection equation
+with a fixed first spectral parameter and meromorphic dependence on the
+second. For $N\geq3$, in the polynomial normalization
+$R(s)=s\mathbf{1}+P$ and $\bar R(s)=-(s+N/2)\mathbf{1}+\mathsf C$, every nonzero
+pair is supported on the unique slice $u=-N/4$. Its complete form is
+$X=ab^{\mathsf T}$ and $T(v)=f(v)aa^{\mathsf T}$, where
+$a,b\neq0$, $b^{\mathsf T}a=0$, and $f$ is an arbitrary nonzero
+meromorphic scalar. Thus both matrices have rank one at a generic point,
+and $X$ is square-zero. It follows that the full two-parameter meromorphic
+equation has only the branches $K\equiv0$ or $\widetilde K\equiv0$,
+without any invertibility assumption. The proof combines invariant image
+subspaces, a partial-trace identity and a rank-one contraction. For the
+ABJM chain we prove the associated product states satisfy the chiral
+transfer-matrix identity for every length, using global covariance and an
+explicit eigenvalue. We describe the flag geometry of the singular data,
+the limitations of quotient-space cancellation, and the extensions that
+remain open for operator-valued matrices and four-dimensional
+Chern--Simons theory.}
+\keywords{Integrable Spin Chains, Boundary Integrability, Quantum Groups}
+\title{Classification of Numerical Mixed Reflections}
+\author{Wentao Zeng}
+\preprint{1 December 2026}
+\makeatletter
+\renewcommand{\@fpheader}{}
+\makeatother
+\renewcommand{\afterLogoSpace}{}
+\hypersetup{colorlinks=true, linkcolor=blue, citecolor=blue, urlcolor=blue,
+  pdfborder={0 0 0}, pdfauthor={Wentao Zeng},
+  pdftitle={Classification of Numerical Mixed Reflections}}
+\begin{document}
+\maketitle
+
+\section{Introduction}
+
+For which values of the first spectral parameter can two nonzero numerical matrices solve the rational mixed reflection equation?
+The mixed soliton-preserving and soliton-non-preserving reflection equation
+of Liu, Bai, Shao and Wu \cite{LBSW}, equation (27), raises two different
+classification problems. In the first, both reflection matrices depend on
+independent spectral parameters. In the second, one freezes the first
+parameter at the value used to prepare a two-site boundary block. A
+nonexistence statement for the first problem need not exclude a nonzero
+solution of the second.
+
+Reference \cite{LBSW}, section 3.2, conjectures an obstruction to nonzero
+numerical solutions with an invertible auxiliary matrix. Its section 5
+also reports singular solutions at $u=-1$ and a rank-one observation.
+The related two-site chiral $KT$ relation is studied in
+reference \cite{BYS}, section 4.1. These observations motivate a
+classification that treats singular matrices directly and does not
+assume invertibility at any selected spectral point.
+
+We solve both problems for the rational fundamental--dual equation in
+dimension $N\geq3$. The answer is particularly rigid. At a fixed first
+parameter the only nontrivial solutions occur at $u=-N/4$, and every such
+solution is a rank-one square-zero block together with a symmetric
+rank-one auxiliary tensor on the same image line. In contrast, the full
+two-parameter equation has no pair in which both matrix functions are
+nonzero. No polynomial ansatz, bound on pole orders, or assumption at
+spectral infinity is used.
+
+The central argument is structural. A singular intertwiner forces its
+image to be invariant under one side of the equation. This reduces the
+fixed block to a scalar plus a square-zero matrix; a partial trace removes
+the scalar. The rank-one contraction in the fundamental--dual
+$R$-matrix then forces both remaining matrices to have rank one.
+All implications are derived from the mixed equation itself, without
+imposing separate reflection equations.
+
+For $N=4$, the resulting states are factorized product states in the
+orbit of $|1,\bar2\rangle^{\otimes L}$. This basis-state family was already
+known to be chiral integrable \cite{LW,LBSW}. We give a direct
+all-length proof for the entire classified orbit. Thus the contribution
+of the classification is an exhaustive description of the numerical
+mixed-reflection data, not the discovery of a new entangled family of
+boundary states.
+
+\section{Conventions and classification statements}
+\label{sec:2}
+
+\subsection{Tensor spaces and normalization}
+
+Let $V=\mathbb C^N$, with basis $e_i$ and dual basis $e^i$. Define
+\begin{equation}
+ P(p\otimes y)=y\otimes p,\qquad
+ \Omega=\sum_i e_i\otimes e^i,\qquad
+ \varepsilon(p\otimes q)=q(p),\qquad
+ \C=\Omega\varepsilon .
+ \label{2.1}
+\end{equation}
+Thus $P\in\End(V\otimes V)$ and
+$\C\in\End(V\otimes V^*)$. In the indicated bases,
+\begin{equation}
+ P=\sum_{i,j}E_{ij}\otimes E_{ji},\qquad
+ \C=\sum_{i,j}E_{ij}\otimes E_{ij},\qquad
+ P^2=\id,\quad \C^2=N\C,\quad \rk\C=1 .
+\end{equation}
+The matrix units in the second formula act on the dual basis. Set
+\begin{equation}
+ c=\frac N2,\qquad
+ R(s)=s\id+P,\qquad
+ \bar R(s)=-(s+c)\id+\C .
+ \label{2.3}
+\end{equation}
+The subscript $21$ means that the reversed operator has been transported
+back to the stated ordering by the canonical flip. Its matrix expression
+in the conventions above is the same as the corresponding $12$ expression.
+There is no implicit extra permutation in $R$.
+
+For a fixed $u\in\mathbb C$, let $X\in\End(V)$ be independent of $v$ and
+let $T(v)\in\Hom(V^*,V)$ be meromorphic on a nonempty connected open
+domain $D\subset\mathbb C$. We study the identity
+\begin{equation}
+ R_{12}(u-v)X_1 R_{21}(u+v)T_2(v)
+ =T_2(v)\bar R_{12}(u+v)X_1\bar R_{21}(u-v).
+ \label{2.4}
+\end{equation}
+It is a map $V\otimes V^*\longrightarrow V\otimes V$.
+All entries are commuting complex numbers. A transpose refers to the
+chosen dual bases and never denotes complex conjugation.
+
+Write
+\begin{equation}
+ A=R(u-v)X_1R(u+v),\qquad
+ B=\bar R(u+v)X_1\bar R(u-v).
+ \label{2.5}
+\end{equation}
+Then \eqref{2.4} is $AT_2=T_2B$. A \emph{generic} $v$ lies away
+from the discrete poles and rank-drop points of meromorphic matrices
+and from the finitely many additional algebraic values excluded in a
+given step. Every asserted functional equality is a meromorphic identity,
+not an equation at only one chosen value of $v$.
+
+\subsection{Complete answers}
+
+\begin{theorem}
+\label{thm:2.1}
+Let $N\geq3$. Suppose $X\neq0$ and $T\not\equiv0$ satisfy
+\eqref{2.4}. Then, and only then,
+\begin{equation}
+ \boxed{\quad
+ u=-\frac N4,\qquad X=ab^{\trans},\qquad
+ b^{\trans}a=0,\qquad T(v)=f(v)aa^{\trans}.
+ \quad}
+ \label{2.6}
+\end{equation}
+Here $a,b\in\mathbb C^N$ are fixed nonzero column vectors, with
+$b^{\trans}$ interpreted as a covector, and $f$ is any nonzero
+meromorphic scalar function on $D$.
+In particular, $X^2=0$, $\rk X=1$, and, at every regular value with
+$f(v)\neq0$,
+\begin{equation}
+ \rk T(v)=1,\qquad T(v)^{\trans}=T(v),\qquad
+ \im T(v)=\im X .
+ \label{2.7}
+\end{equation}
+The remaining solutions are precisely the trivial branches $X=0$
+with arbitrary $T$, or $T\equiv0$ with arbitrary $X$.
+\end{theorem}
+
+\begin{theorem}
+\label{2.2}
+Let $N\geq3$, and let
+$K(u)\in\End(V)$ and $\Kt(v)\in\Hom(V^*,V)$ be meromorphic on
+nonempty connected open domains in their independent variables.
+The full mixed equation
+\begin{equation}
+ R(u-v)K_1(u)R(u+v)\Kt_2(v)
+ =\Kt_2(v)\bar R(u+v)K_1(u)\bar R(u-v)
+ \label{2.8}
+\end{equation}
+holds if and only if
+\begin{equation}
+ \boxed{\qquad K\equiv0\quad\text{or}\quad\Kt\equiv0.\qquad}
+ \label{2.9}
+\end{equation}
+There is no invertibility hypothesis.
+\end{theorem}
+
+For the $N=4$ normalization in the question, the unique nontrivial
+slice is $u=-1$. Up to the natural changes of bases described in
+section \ref{sec:5}, its standard representative is
+\begin{equation}
+ X=E_{12},\qquad T(v)=f(v)E_{11}.
+ \label{2.10}
+\end{equation}
+In particular, allowing rank-two or rank-three auxiliary matrices adds
+no nonzero solutions.
+
+\section{Algebraic preliminaries}
+\label{sec:3}
+
+Put
+\begin{equation}
+ \alpha=u-v,\qquad \beta=u+v,\qquad
+ d=u^2-(u+c)^2=-c(2u+c).
+ \label{3.1}
+\end{equation}
+Using $PX_1P=X_2$ and $\C X_1\C=(\tr X)\C$ gives
+\begin{align}
+ A&=(u^2-v^2)X_1+\alpha X_1P+\beta PX_1+X_2,
+ \label{3.2}\\
+ B&=((u+c)^2-v^2)X_1-(\beta+c)X_1\C
+       -(\alpha+c)\C X_1+(\tr X)\C .
+ \label{3.3}
+\end{align}
+
+\begin{lemma}
+\label{thm:3.1}
+Every solution of \eqref{2.4} satisfies
+\begin{equation}
+ (2u+N)(XT+TX^{\trans})
+ =\left(Nu+\frac{N^2}{4}+1\right)(\tr X)T.
+ \label{3.4}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Taking the trace over the first factor in \eqref{3.2} and
+\eqref{3.3} gives
+\begin{align}
+ \tr_1A&=(u^2-v^2)(\tr X)\id+(2u+N)X,\\
+ \tr_1B&=\big((u+c)^2-v^2+1\big)(\tr X)\id
+                  -(2u+N)X^{\trans}.
+\end{align}
+Since $T$ acts only on the second factor,
+$(\tr_1 A)T=T(\tr_1 B)$. Rearranging yields
+\eqref{3.4}. This uses no cancellation of $T$.
+\end{proof}
+
+\begin{lemma}
+\label{thm:3.2}
+For $N\geq3$, $X\neq0$ and $T\not\equiv0$ in
+\eqref{2.4} imply $\det T\equiv0$.
+\end{lemma}
+\begin{proof}
+Assume instead that $T$ is generically invertible. The equality
+$A=T_2BT_2^{-1}$ and invariance of the second partial trace under
+a change of bases in that factor imply $\tr_2A=\tr_2B$.
+Directly,
+\begin{align}
+ \tr_2A&=\big[N(u^2-v^2)+2u\big]X+(\tr X)\id,\\
+ \tr_2B&=\big[N((u+c)^2-v^2)-2(u+c)\big]X+(\tr X)\id.
+\end{align}
+Consequently
+\begin{equation}
+ 0=\tr_2(A-B)=-(N^2-4)\left(u+\frac N4\right)X,
+ \label{3.9}
+\end{equation}
+and hence $u=-N/4$.
+
+Write $h=N/4$ at this value. After removing the common scalar
+multiple $(h^2-v^2)X_1$, the equation becomes
+$L(v)T_2(v)=T_2(v)M(v)$, where
+\begin{align}
+ L(v)&=(-h-v)X_1P+(-h+v)PX_1+X_2,\\
+ M(v)&=(-h-v)X_1\C+(-h+v)\C X_1+(\tr X)\C.
+\end{align}
+The image of $M(v)$ lies in
+$\operatorname{span}\{X_1\Omega,\Omega\}$, so $\rk M(v)\leq2$.
+Generic invertibility gives $\rk L(v)\leq2$ on an open set.
+Every $3\times3$ minor of the polynomial matrix $L(v)$ therefore
+vanishes identically. In particular $\rk L(h)\leq2$.
+But
+\begin{equation}
+ L(h)P=(P-c\id)X_1.
+\end{equation}
+Since the eigenvalues of $P$ are $\pm1$ and $c=N/2>1$,
+$P-c\id$ is invertible. Thus
+$\rk L(h)=N\rk X\geq N>2$, a contradiction.
+This specialization uses polynomial minors of $L$ and makes no
+assumption about the value, regularity or invertibility of $T(h)$.
+\end{proof}
+
+\begin{lemma}
+\label{thm:3.3}
+Suppose \eqref{2.4} holds at a regular value of $v$ with
+$0<\rk T<N$, and assume
+$\alpha\beta(\beta+1)\neq0$. Let $U=\im T$.
+Then $XU\subseteq U$, and there are $\lambda,\mu\in\mathbb C$ with
+\begin{equation}
+ X|_U=\lambda\id_U,\qquad
+ X_{V/U}=\mu\id_{V/U},\qquad
+ \alpha\lambda+\beta\mu=0.
+ \label{3.13}
+\end{equation}
+\end{lemma}
+\begin{proof}
+The intertwining relation implies
+$A(V\otimes U)\subseteq V\otimes U$.
+For $p\in V$, $y\in U$, formula \eqref{3.2} reads
+\begin{equation}
+ A(p\otimes y)=
+ \alpha\beta Xp\otimes y+
+ \alpha Xy\otimes p+\beta y\otimes Xp+p\otimes Xy.
+\end{equation}
+Let $\pi:V\to V/U$ be the quotient map. Applying $\id\otimes\pi$ gives
+\begin{equation}
+ \alpha Xy\otimes\pi(p)+\beta y\otimes\pi(Xp)
+       +p\otimes\pi(Xy)=0.
+ \label{3.15}
+\end{equation}
+Set $p=y$. Then $(\beta+1)y\otimes\pi(Xy)=0$, and so
+$XU\subseteq U$. Equation \eqref{3.15} now gives, on
+$U\otimes(V/U)$,
+\begin{equation}
+ \alpha X|_U\otimes\id+\beta\id\otimes X_{V/U}=0.
+\end{equation}
+Both tensor factors are nonzero. An equality
+$S\otimes\id+\id\otimes Q=0$ on two nonzero finite-dimensional
+spaces forces $S$ and $Q$ to be scalar and opposite: this follows
+by taking either partial trace and substituting back.
+Since $\alpha,\beta\neq0$, \eqref{3.13} follows.
+\end{proof}
+
+\section{Proof of the fixed-parameter classification}
+\label{sec:4}
+
+Assume throughout this section that $X\neq0$ and $T\not\equiv0$.
+Lemma \ref{thm:3.2} makes $0<\rk T(v)<N$ at a generic point.
+We can therefore apply Lemma \ref{thm:3.3}.
+
+\subsection{The fixed block is square-zero}
+
+The scalars $\lambda$ and $\mu$ in \eqref{3.13}
+are eigenvalues of the fixed matrix $X$. Hence they take values
+in its finite spectrum, even though $U=\im T(v)$ can depend on $v$.
+Their constraint is
+\begin{equation}
+ u(\lambda+\mu)+v(\mu-\lambda)=0.
+ \label{4.1}
+\end{equation}
+If $u\neq0$, a fixed pair $(\lambda,\mu)$ other than $(0,0)$
+satisfies this equation at at most one value of $v$, or at no value.
+Discarding the resulting finite set of values gives
+$\lambda=\mu=0$. It follows that
+\begin{equation}
+ XU=0,\qquad \im X\subseteq U,\qquad X^2=0,\qquad XT=0.
+ \label{4.2}
+\end{equation}
+This argument does not require a continuous choice of eigenvalues
+or a fixed image subspace.
+
+It remains to handle $u=0$. Equation \eqref{4.1}
+then implies $\lambda=\mu$ for generic $v$. Relative to $U$ and
+a complementary space, $X$ has the form
+\begin{equation}
+ X=\begin{pmatrix}\lambda\id&*\\0&\lambda\id\end{pmatrix}
+       =\lambda\id+J,\qquad
+ \lambda=\frac{\tr X}{N},\quad J^2=0,\quad JT=0.
+ \label{4.3}
+\end{equation}
+The scalar $\lambda$ is independent of $v$.
+Substitute $XT=\lambda T$ and $X=\lambda\id+J$ into
+\eqref{3.4} at $u=0$. Since $c=N/2$, the result is
+\begin{equation}
+ TJ^{\trans}=(c^2-1)\lambda T.
+ \label{4.4}
+\end{equation}
+Multiplying once more by $J^{\trans}$ and using $J^2=0$ gives
+$((c^2-1)\lambda)^2T=0$. Since $c^2\neq1$ and $T\neq0$
+at a generic point, $\lambda=0$.
+
+Thus for every value of the fixed parameter $u$ under consideration,
+\begin{equation}
+ \boxed{\quad
+ X^2=0,\quad \tr X=0,\quad XT=0,\quad
+ \im X\subseteq\im T .
+ \quad}
+ \label{4.5}
+\end{equation}
+The image inclusion is asserted at a generic $v$; the matrix equalities
+hold meromorphically. In particular, the image inclusion need not hold
+at an isolated zero of $T$.
+This establishes in particular that $u=0$ supplies no unexamined
+scalar branch.
+
+\subsection{Eliminating the second contraction}
+
+Define the tensor
+\begin{equation}
+ Q_T=(\id\otimes T)\Omega\in V\otimes V.
+ \label{4.6}
+\end{equation}
+Its coefficient matrix is $T^{\trans}$, so the coefficient
+matrix of $(X\otimes\id)Q_T$ is $XT^{\trans}$.
+
+Choose $0\neq p\in\ker X$, which exists by $X^2=0$, and
+$q\in V^*$ with $q(p)=1$. Apply \eqref{2.4} to
+$p\otimes q$. The four terms in
+$AT_2(p\otimes q)=A(p\otimes Tq)$ vanish, by
+$Xp=0$ and $XT=0$.
+On the right, expansion \eqref{3.3} leaves only
+\begin{equation}
+ 0=-(\beta+c)(X\otimes\id)Q_T .
+\end{equation}
+For generic $v$, $\beta+c\neq0$. Therefore
+\begin{equation}
+ XT^{\trans}=0.
+ \label{4.8}
+\end{equation}
+No inverse or generalized inverse of $T$ has been used.
+
+\subsection{A rank-one contraction forces both ranks}
+
+Use \eqref{4.5} and
+\eqref{4.8} in the expanded mixed equation.
+The only terms left are
+\begin{equation}
+ \big(d\id+\beta P\big)(X\otimes T)
+       +(\alpha+c)T_2\C X_1=0.
+ \label{4.9}
+\end{equation}
+Here $X\otimes T:V\otimes V^*\to V\otimes V$.
+For fixed $u$, the eigenvalues $d+\beta$ and $d-\beta$ of
+$d\id+\beta P$ are nonzero outside a finite set of values of $v$.
+Hence that factor is generically invertible. Since $\rk\C=1$,
+\begin{equation}
+ 1\leq\rk X\,\rk T
+ =\rk\big((d\id+\beta P)(X\otimes T)\big)
+ \leq1.
+ \label{4.10}
+\end{equation}
+Consequently $\rk X=\rk T=1$.
+
+The image inclusion in \eqref{4.5} now becomes an
+equality of one-dimensional spaces. Choose a fixed generator
+$a\neq0$ of $\im X$ and write
+\begin{equation}
+ X=ab^{\trans},\qquad T=ar^{\trans},\qquad b^{\trans}a=0,
+ \label{4.11}
+\end{equation}
+where $b\neq0$ is fixed and $r$ may depend on $v$.
+In this notation $P(X\otimes T)=X\otimes T$ and
+$Q_T=r\otimes a$. On $p\otimes q$, equation
+\eqref{4.9} becomes
+\begin{equation}
+ b^{\trans}p\,
+ \big[(d+\beta)q(r)a+(\alpha+c)q(a)r\big]\otimes a=0.
+\end{equation}
+Equivalently, as a map from $V^*$ to $V$,
+\begin{equation}
+ (d+\beta)ar^{\trans}+(\alpha+c)ra^{\trans}=0.
+ \label{4.13}
+\end{equation}
+Projecting the output to $V/\mathbb Ca$, and using
+$\alpha+c\neq0$ at a generic point, forces $r\in\mathbb Ca$.
+Thus $T=faa^{\trans}$.
+If $a_i\neq0$, the scalar can be fixed globally as
+\begin{equation}
+ f(v)=T_{ii}(v)/a_i^2.
+\end{equation}
+It is meromorphic, and the equality for $T$ extends to the entire
+domain as a meromorphic identity.
+
+Finally, \eqref{4.13} gives
+\begin{equation}
+ 0=d+\beta+\alpha+c
+   =(1-c)(2u+c)=-(N-2)\left(u+\frac N4\right).
+ \label{4.15}
+\end{equation}
+Since $N\geq3$, $u=-N/4$ is necessary.
+
+\subsection{Sufficiency and the exact residual}
+
+Conversely, let $X=ab^{\trans}$ and $T=faa^{\trans}$ with
+$b^{\trans}a=0$. Then
+\begin{equation}
+ XT=XT^{\trans}=0,\qquad \tr X=0,\qquad
+ P(X\otimes T)=T_2\C X_1=X\otimes T.
+\end{equation}
+For arbitrary $u$, direct substitution into the expansions gives
+\begin{equation}
+ \boxed{\quad
+ AT_2-T_2B
+ =-(N-2)\left(u+\frac N4\right)(X\otimes T).
+ \quad}
+ \label{4.17}
+\end{equation}
+It vanishes exactly at $u=-N/4$ when $X,T\neq0$.
+This proves both necessity and sufficiency in
+Theorem \ref{thm:2.1}.
+
+\section{Two parameters, normal forms and geometry}
+\label{sec:5}
+
+\subsection{Proof of the full no-go theorem}
+
+If either matrix in \eqref{2.8} is identically zero, the equation
+is immediate. Conversely suppose $\Kt\not\equiv0$.
+At each regular $u$ with $K(u)\neq0$,
+Theorem \ref{thm:2.1} requires $u=-N/4$.
+Thus $K(u)=0$ on the open set of regular values away
+from that one point. The identity theorem for meromorphic matrix
+entries gives $K\equiv0$, proving Theorem \ref{2.2}.
+
+A matrix function cannot be nonzero only at $u=-N/4$ while remaining
+meromorphic. Nor does allowing a pole there avoid the argument:
+a meromorphic entry vanishing on an open set is identically zero,
+so its principal part at that point also vanishes.
+A nontrivial fixed-slice block therefore has no nontrivial
+meromorphic extension solving the full two-parameter equation.
+
+\subsection{Covariance and the standard representative}
+
+The equation is covariant under
+\begin{equation}
+ X\longmapsto gXg^{-1},\qquad
+ T\longmapsto gTg^{\trans},\qquad g\in\GL(V).
+ \label{5.1}
+\end{equation}
+Indeed $P$ is invariant under $g\otimes g$, whereas $\C$ is
+invariant under $g\otimes g^{-\trans}$.
+
+For $X=ab^{\trans}$ with $b^{\trans}a=0$, choose $w$ such that
+$b^{\trans}w=1$. Extend $(a,w)$ to a basis using further vectors
+in $\ker b^{\trans}$. If $g$ has these basis vectors as columns,
+\begin{equation}
+ X=gE_{12}g^{-1},\qquad T(v)=g\big(f(v)E_{11}\big)g^{\trans}.
+ \label{5.2}
+\end{equation}
+This proves the standard form, including both directions of the
+equivalence.
+
+For $N=4$ and $f=1$, substitution in the original equation at
+$u=-1$ gives
+\begin{equation}
+ AT_2=T_2B=v(1-v)\,E_{12}\otimes E_{11}.
+ \label{5.3}
+\end{equation}
+At general $u$ its residual is
+$-2(u+1)E_{12}\otimes E_{11}$.
+This explicitly distinguishes a fixed-slice solution from a
+two-parameter solution.
+
+\subsection{The algebraic parameter space}
+
+The nonzero fixed blocks form the orbit
+\begin{equation}
+ \mathcal O_{\min}
+ =\{X\in\mathfrak{sl}_N:\rk X=1,\ X^2=0\}
+ \label{5.4}
+\end{equation}
+of Jordan type $(2,1,\ldots,1)$, the minimal nonzero nilpotent
+orbit. A direct count from $X=ab^{\trans}$ gives
+\begin{equation}
+ \dim_{\mathbb C}\mathcal O_{\min}
+ =N+(N-1)-1=2N-2.
+\end{equation}
+The last subtraction accounts for
+$(a,b)\sim(ta,t^{-1}b)$.
+Its projectivization is the incidence flag variety
+\begin{equation}
+ \mathbb P\mathcal O_{\min}\simeq
+ \{(\ell,H):\dim\ell=1,\ \dim H=N-1,\ \ell\subset H\},
+ \qquad \ell=\im X,\ H=\ker X.
+ \label{5.6}
+\end{equation}
+It has dimension $2N-3$. For a fixed flag, the nonzero map
+$V/H\to\ell$ supplies the scale of $X$.
+
+The auxiliary map is a symmetric tensor
+$T(v)\in\Sym^2\ell\subset V\otimes V=\Hom(V^*,V)$.
+At one regular value where $T\neq0$, it adds one nonzero
+line-fiber parameter, giving dimension $2N-1$ for pairs.
+The full solution space retains the arbitrary meromorphic
+function $f(v)$ and is not a finite-dimensional variety.
+The redundancy in the factorized description is
+\begin{equation}
+ (a,b,f)\longmapsto(ta,t^{-1}b,t^{-2}f).
+\end{equation}
+At $N=4$ the dimensions of the block orbit, its projectivization
+and the nonzero pair at one regular value are $6$, $5$ and $7$,
+respectively.
+
+\section{Global boundary states of the ABJM chain}
+\label{sec:6}
+
+\subsection{Definitions and the all-length statement}
+
+Now set $N=4$ and
+$\mathcal H_L=(V\otimes V^*)^{\otimes L}$.
+Write $\bar i$ for the basis vector $e^i$ at a dual site.
+For $X\in\End(V)$ define
+\begin{equation}
+ |X\rangle=\sum_{i,j}X^i{}_j\,|i,\bar j\rangle,\qquad
+ |\mathcal B_{X,L}\rangle=|X\rangle^{\otimes L}.
+ \label{6.1}
+\end{equation}
+Let an unbarred auxiliary index $a$ carry $V$ and a barred
+index $\bar a$ carry $V^*$. With the same un-checked $R$ matrices
+as above, define
+\begin{align}
+ \mathcal M_a(s)&=
+ R_{a1}(s)\bar R_{a\bar1}(s)\cdots
+ R_{aL}(s)\bar R_{a\bar L}(s),
+ &\tau(s)&=\tr_a\mathcal M_a(s),\\
+ \bar{\mathcal M}_{\bar a}(s)&=
+ \bar R_{\bar a1}(s)R_{\bar a\bar1}(s)\cdots
+ \bar R_{\bar aL}(s)R_{\bar a\bar L}(s),
+ &\bar\tau(s)&=\tr_{\bar a}\bar{\mathcal M}_{\bar a}(s).
+ \label{6.3}
+\end{align}
+Here permutation acts between like representations and contraction
+between unlike representations. Products act on kets from right to
+left. The chiral transfer-matrix condition in these conventions is
+\begin{equation}
+ \tau(s)|\mathcal B\rangle=\bar\tau(-s-2)|\mathcal B\rangle.
+ \label{6.4}
+\end{equation}
+
+\begin{proposition}
+\label{thm:6.1}
+For every nonzero $X=ab^{\trans}$ with $b^{\trans}a=0$, and
+every integer $L\geq1$,
+\begin{align}
+ \tau(s)|\mathcal B_{X,L}\rangle
+ &=\bar\tau(s)|\mathcal B_{X,L}\rangle
+   =\lambda_L(s)|\mathcal B_{X,L}\rangle,\\
+ \lambda_L(s)
+ &=[-(s+1)(s+2)]^L+[-s(s+1)]^L+2[-s(s+2)]^L.
+ \label{6.6}
+\end{align}
+Since $\lambda_L(-s-2)=\lambda_L(s)$, equation
+\eqref{6.4} holds for all $L$.
+\end{proposition}
+
+\begin{proof}
+The permutation and contraction tensors imply that both transfer
+matrices commute with
+\begin{equation}
+ G_L(g)=(g\otimes g^{-\trans})^{\otimes L},
+ \qquad g\in\GL_4.
+ \label{6.7}
+\end{equation}
+For example, the monodromy commutes with $g_a\otimes G_L(g)$;
+taking its auxiliary trace removes conjugation by $g_a$.
+The same argument uses $g^{-\trans}$ for the dual auxiliary space.
+
+First take $X=E_{12}$ and
+$|\Omega_L\rangle=|1,\bar2\rangle^{\otimes L}$.
+Its Cartan weight is $L(\epsilon_1-\epsilon_2)$, and its weight
+space in $\mathcal H_L$ is one-dimensional.
+Indeed, the first weight component is $n_1^+-n_1^-=L$, where
+$n_i^+$ and $n_i^-$ count color $i$ on fundamental and dual sites.
+Since each sublattice contains exactly $L$ sites, this forces
+$n_1^+=L$ and $n_1^-=0$. The second weight component forces
+$n_2^-=L$ and $n_2^+=0$. Hence the indicated basis state is
+the unique state of that weight. By \eqref{6.7},
+both transfer matrices act by scalars on it.
+
+To find those scalars, take the physical diagonal matrix element
+of the monodromy. Every physical site appears exactly once.
+The local auxiliary matrices are
+\begin{align}
+ \langle1|R_{a1}(s)|1\rangle&=s\id+E_{11},
+ &\langle\bar2|\bar R_{a\bar1}(s)|\bar2\rangle&=-(s+2)\id+E_{22},\\
+ \langle1|\bar R_{\bar a1}(s)|1\rangle&=-(s+2)\id+E_{11},
+ &\langle\bar2|R_{\bar a\bar1}(s)|\bar2\rangle&=s\id+E_{22}.
+\end{align}
+They are diagonal, so their products and auxiliary traces give
+\eqref{6.6}. For the second monodromy the contributions
+of auxiliary colors $1$ and $2$ are exchanged.
+The substitution $s\mapsto-s-2$ exchanges the same two terms.
+
+For general $X$, use $X=gE_{12}g^{-1}$ from
+\eqref{5.2} and
+\begin{equation}
+ |gXg^{-1}\rangle=(g\otimes g^{-\trans})|X\rangle.
+\end{equation}
+Then $|\mathcal B_{X,L}\rangle=G_L(g)|\Omega_L\rangle$, so
+\eqref{6.7} transports the eigenvalue identities
+to every classified block.
+\end{proof}
+
+The basis states $|A,\bar B\rangle^{\otimes L}$ with $A\neq B$
+already appear in \cite{LW} and in equation (144) of \cite{LBSW}.
+Proposition \ref{thm:6.1} explains their role in the complete
+singular classification. Notice also that
+$\tau(s)|\mathcal B_{X,L}\rangle=\tau(-s-2)|\mathcal B_{X,L}\rangle$.
+Thus these states satisfy both transfer-matrix symmetries;
+the labels chiral and achiral do not separate this vacuum-type
+family into disjoint sets.
+
+The vectorization of a classified block factorizes:
+$|X\rangle=a\otimes b^{\trans}$, with the second factor understood
+as a vector in $V^*$. These are bond-dimension-one states,
+factorized even within each two-site block. The auxiliary function
+$f(v)$ does not enter the physical state \eqref{6.1}.
+
+\subsection{What effective invertibility on a quotient does establish}
+
+For any finite-dimensional intertwining relation $AS=SB$,
+the operator $A$ preserves $\im S$, while $B$ preserves $\ker S$.
+The induced map
+\begin{equation}
+ \widehat S:E_{\mathrm{in}}/\ker S
+       \xrightarrow{\ \sim\ }\im S
+\end{equation}
+intertwines the corresponding quotient and restricted operators.
+Their traces are equal. This controls only those subquotients,
+not the traces on the original full spaces.
+
+For instance,
+\begin{equation}
+ S=\begin{pmatrix}1&0\\0&0\end{pmatrix},\qquad
+ A=\begin{pmatrix}0&0\\0&1\end{pmatrix},\qquad B=0
+\end{equation}
+satisfy $AS=SB$, although $\tr A=1\neq0=\tr B$.
+In our problem one applies this observation to $S=T_2$.
+For a classified rank-one $T$, the effective auxiliary map
+$V^*/\ker T\to\im T$ is one-dimensional and invertible,
+but that alone says nothing about the missing auxiliary channels.
+Proposition \ref{thm:6.1} establishes the full transfer-matrix
+identity independently, through symmetry and the explicit
+eigenvalue. It is therefore compatible with the absence of an
+invertible local numerical $KT$ pair.
+
+\section{Scope and questions that remain open}
+\label{sec:7}
+
+\subsection{What has been classified}
+
+Theorems \ref{thm:2.1} and \ref{2.2} are exhaustive for
+the displayed mixed equation, commuting numerical matrices and
+the stated meromorphic dependence. They require no separate SP
+or SNP reflection equations. They classify the entire fixed-slice
+solution set, including higher-rank singular candidates, and
+all full two-parameter pairs.
+Zeros of $f$ give isolated zero auxiliary matrices and do not
+create new branches. Poles are handled meromorphically.
+
+An equation imposed at a single pair $(u_0,v_0)$ is a different
+problem: accidental additional solutions can occur at that point.
+Our fixed-slice theorem requires an identity on an open set of $v$.
+The case $N=2$ is also outside the theorem. Its exceptional behavior
+can already be seen from the factors $N^2-4$ and $N-2$ in
+\eqref{3.9} and \eqref{4.17}.
+For example, with the $N=2$ version of \eqref{2.3},
+$K(u)=\id_2$ and
+$\Kt(v)=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$
+solve the full equation, by direct substitution.
+
+\subsection{Operator-valued reflection matrices}
+
+The first remaining algebraic problem is to allow a shared boundary
+space $W$. Then
+$K_{1W}$ and $T_{2W}$ act on the same noncommutative internal
+degrees of freedom. They no longer commute merely because the
+physical labels are $1$ and $2$. Moreover,
+$\im T\subset V\otimes W$ need not produce an invariant subspace
+of the product form $V\otimes U$ used in Lemma \ref{thm:3.3}.
+Accordingly, the present proof gives no classification in this setting.
+
+Merely requiring both operator-valued matrices to be nonzero is
+insufficient to define a substantive existence problem. For
+$W=\mathbb C^2$, choose $0\neq J=E_{12}$, so $J^2=0$, and set
+$K_{1W}=X_1\otimes J$ and $T_{2W}=Y_2\otimes J$ with $X,Y\neq0$.
+Both sides of the mixed equation are then zero. Dimension two is
+already enough for such zero-product solutions.
+
+A concrete next task is to determine whether finite-dimensional
+operator-valued solutions exist with $T$ generically invertible
+as a map $V^*\otimes W\to V\otimes W$, or with nonvanishing mixed
+products after excluding a common square-zero internal ideal.
+One can then ask for the least possible $\dim W$ under these
+conditions and classify the resulting solutions. Nonzero traced
+MPS with genuine bond dimension greater than one need further
+data of this kind or another extension of the scalar construction.
+
+\subsection{Relative normalization, fusion and other spectral curves}
+
+A common nonzero meromorphic scalar normalization applied to
+both $R(s)$ and $\bar R(s)$ cancels from the mixed equation and
+leaves our results unchanged. A different relative normalization
+can change the equation. More explicitly, if
+$R(s)\mapsto r(s)R(s)$ and
+$\bar R(s)\mapsto\bar r(s)\bar R(s)$, then
+\begin{equation}
+ AT_2=\chi(u,v)T_2B,\qquad
+ \chi(u,v)=
+ \frac{\bar r(u+v)\bar r(u-v)}{r(u-v)r(u+v)}.
+ \label{7.1}
+\end{equation}
+The case $\chi\neq1$ requires its own classification.
+The invariance of the image still gives a starting point at
+generic nonzero $\chi$, but several trace and rank identities
+used above change.
+
+Fusion replaces the fundamental spaces and their contraction
+channels, so it can also change the decisive rank-one argument.
+Classifications for fused blocks, trigonometric or elliptic
+exchange matrices, and larger translation periods are separate
+questions. Likewise, a classification of all globally chiral
+boundary states is not a consequence of our classification of
+this particular local mixed equation.
+
+\subsection{Consequences for ordinary four-dimensional Chern--Simons theory}
+
+Wilson lines in four-dimensional Chern--Simons theory provide
+exchange matrices for quantum integrability \cite{CWY}.
+The reflection-orbifold construction of Bittleston and Skinner
+realizes boundary exchange structures and twisted Yangians
+\cite{BS}. These works motivate a geometric realization of
+mixed reflection data, but do not identify an arbitrary
+rank-one numerical tensor with an allowed quantum defect.
+
+For the exact normalization and tensor spaces used here,
+Theorem \ref{2.2} obstructs a construction whose complete
+boundary data reduce to a nonzero ordinary numerical pair
+$K(u),\Kt(v)$ satisfying the full mixed equation. The theorem
+does not exclude a construction with shared boundary quantum
+degrees of freedom or different exchange data.
+
+At the fixed spectral value $u=-N/4$, the classification gives
+precise candidate geometric data: an incidence flag
+$\ell\subset H$, a nonzero map $V/H\to\ell$, and a symmetric
+tensor in $\Sym^2\ell$. A focused geometric question is whether
+a boundary condition or junction with the required reduction of
+gauge symmetry can realize these data and satisfy the quantum
+Ward identities. One must derive the tensor maps from admissible
+defects and verify their spectral dependence. The flag
+description alone is not a construction of such defects.
+All these questions concern ordinary four-dimensional
+Chern--Simons theory; no doubled theory is invoked.
+
+\section{Conclusion}
+
+The singular numerical mixed-reflection problem has a complete
+answer in the specified rational setting. At a fixed first
+parameter, every nontrivial pair is equivalent to
+$u=-N/4$, $X=E_{12}$ and $T(v)=f(v)E_{11}$.
+Away from that slice there are no nontrivial pairs.
+Meromorphic dependence on both independent parameters therefore
+forces one matrix function to vanish identically.
+
+The associated $N=4$ boundary blocks nevertheless generate
+globally integrable product states for every chain length.
+This follows from an explicit transfer-matrix calculation and
+global symmetry, without cancelling a singular intertwiner.
+The scalar classification is complete; operator-valued
+reflections, changed exchange data and gauge-theoretic
+realizations remain distinct problems.
+
+\appendix
+\section{Component formula and exact checks}
+\label{sec:A}
+
+For readers wishing to reproduce the tensor manipulations,
+the $(ij,kl)$ matrix entry of $AT_2-T_2B$ is
+\begin{align}
+ &dX_{ik}T_{jl}
+ +(u-v)(XT)_{il}\delta_{jk}
+ +(u+v)T_{il}X_{jk}
+ +\delta_{ik}(XT)_{jl}\notag\\
+ &\quad +(u+v+c)(XT^{\trans})_{ij}\delta_{kl}
+ +(u-v+c)T_{ji}X_{lk}
+ -(\tr X)T_{ji}\delta_{kl}.
+ \label{A.1}
+\end{align}
+No repeated free index is summed in this formula. Matrix
+products already include their usual contracted indices.
+The input index $l$ belongs to $V^*$ and both output indices
+belong to $V$. Formula \eqref{A.1} independently
+checks the transpose in
+\eqref{3.4} and \eqref{4.8}.
+
+The accompanying Python/SymPy script
+\texttt{verify\_classification.py} performs exact arithmetic.
+It verifies \eqref{4.17} symbolically in $u,v$ for
+$N=3,4,5$, with non-coordinate vectors
+\begin{equation}
+ a=(1,2,\ldots,N)^{\trans},\qquad
+ b=(2,\ldots,2,-(N-1))^{\trans},\qquad
+ f(v)=\frac{v+1}{v-7}.
+\end{equation}
+Here $b^{\trans}a=0$ exactly. It also checks the expansions and
+both partial traces using nonsymmetric numerical matrices.
+As a further diagnostic, it computes the exact linear kernel
+in the entries of $T$ at the sample values $v=3,4,6$:
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Fixed block $X$ & Fixed $u$ & Kernel in $T$ at each sample value\\
+\midrule
+$E_{12}$ & $-1$ & $\mathbb C E_{11}$\\
+$E_{12}+E_{34}$ & $-1$ & $\{0\}$\\
+$\id_4$ & $0$ & $\{0\}$\\
+$\id_4+E_{12}$ & $0$ & $\{0\}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+These finite calculations are checks of algebra and representative
+cases. The necessity, sufficiency and completeness statements
+are established by the analytic proofs in the main text,
+independently of these checks.
+
+\begin{thebibliography}{9}
+\bibitem{LBSW}
+Y.~Liu, N.~Bai, M.-Z.~Shao and J.-B.~Wu,
+\emph{Chiral Integrable Boundary States of ABJM Spin Chain from Reflection Equations},
+\href{https://arxiv.org/abs/2602.01697v3}{arXiv:2602.01697v3}
+[hep-th] (2026).
+\bibitem{BYS}
+N.~Bai, H.~Yang and M.-Z.~Shao,
+\emph{Solving for the integrable boundary states of the ABJM spin chain from
+$KT$-relations},
+\href{https://arxiv.org/abs/2607.04203v1}{arXiv:2607.04203v1}
+[hep-th] (2026).
+\bibitem{LW}
+Y.~Liu and J.-B.~Wu,
+\emph{Chiral Integrable Boundary States in the SU(4) Alternating Spin Chain},
+\href{https://arxiv.org/abs/2507.03489v3}{arXiv:2507.03489v3}
+[hep-th] (2025).
+\bibitem{CWY}
+K.~Costello, E.~Witten and M.~Yamazaki,
+\emph{Gauge Theory and Integrability, I},
+\href{https://arxiv.org/abs/1709.09993}{arXiv:1709.09993}
+[hep-th] (2017).
+\bibitem{BS}
+R.~Bittleston and D.~Skinner,
+\emph{Gauge Theory and Boundary Integrability},
+JHEP \textbf{05} (2019) 195,
+\href{https://doi.org/10.1007/JHEP05(2019)195}{doi:10.1007/JHEP05(2019)195},
+\href{https://arxiv.org/abs/1903.03601}{arXiv:1903.03601}.
+\end{thebibliography}
+\end{document}

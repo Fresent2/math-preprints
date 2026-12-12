@@ -1,0 +1,181 @@
+\section{Complete local-integral classification through field weight eight}
+\label{sec:AN}
+
+The separation theorem reduces the full four-factor coset problem to
+three small single-factor calculations.  This yields an exact
+full-module result with a bound on the density's conformal weight.
+It is not an inference from operator matrices on finitely many
+energy levels.
+
+\subsection{The pair-coset calculation}
+
+Let $D=V_{\sqrt{12}\mathbb Z}^{+}$ with stress tensor of charge one.
+Through conformal weight eight, its Virasoro decomposition is exhausted
+by
+\begin{equation}\label{AN.1}
+ D_{\leq8}=
+ \left(L(1,0)\oplus L(1,4)\oplus L(1,6)\right)_{\leq8}.
+\end{equation}
+The weight-four highest vector is the even-Heisenberg primary $P$,
+with norm $54$.  The weight-six highest vector is
+$E=e^\alpha+e^{-\alpha}$, $(\alpha,\alpha)=12$, with norm $2$.
+The dimensions of the three summands add to
+\[
+ (\dim D_n)_{n=0}^8=(1,0,1,1,3,3,7,8,14),
+\]
+so no further source field occurs in the stated range.
+The vacuum summand supplies the eight quasiprimary representatives
+$1,T,U_4,U_{6a},U_{6b},V_{8a},V_{8b},V_{8c}$.
+The $P$ summand supplies the following five:
+\begin{align}
+ P,\qquad
+ &(L_{-1}^2-6L_{-2})P,\notag\\
+ &(L_{-1}^3-10L_{-2}L_{-1}+20L_{-3})P,\notag\\
+ &(L_{-2}^2-\tfrac32L_{-3}L_{-1}+\tfrac95L_{-4})P,\notag\\
+ &(L_{-1}^4-\tfrac{44}{3}L_{-2}L_{-1}^2
+                    +66L_{-3}L_{-1}-\tfrac{528}{5}L_{-4})P.
+ \label{AN.2}
+\end{align}
+Their weights are $4,6,7,8,8$.  The charged summand supplies
+\begin{equation}
+ E,\qquad (L_{-1}^2-\tfrac{26}{3}L_{-2})E
+\end{equation}
+of weights six and eight.  These fifteen representatives agree with
+the exact local-space dimension $1+\dim D_8=15$.
+
+For every representative $v$, the program
+\path{pair_local_commutant.py} computes the actual commutator state
+\[
+ b_3(v)=\sum_{j=0}^{3}\binom3j
+                   (L_{-2}^2|0\rangle)_{(j)}v
+             -\frac94(L_{-1}+L_0)v .
+\]
+It then computes its class modulo $(L_{-1}+L_0)D$.
+The module-radical theorem makes vanishing of this class equivalent
+to $[I_3,o(v)]=0$ on every nonzero admissible pair module, and also
+after embedding the factor into the full physical coset.
+Because the calculation is performed inside irreducible Virasoro
+summands, their actual Gram radicals must be removed.
+In $L(1,4)$ the relative-grade $5,6,7$ nullities are
+$1,1,2$, respectively; all three are imposed explicitly.
+The charged $L(1,6)$ Gram forms through relative grade five are
+nondegenerate.  No generic-level or universal-Verma replacement is
+made at the singular $c=1,h=4$ point.
+
+In each summand, quotient coordinates are obtained from an exact
+positive Gram minor.  Columns of $L_{-1}+L_0$ span the derivative
+relations, and a rational left annihilator gives a matrix of
+commutator classes.  The resulting certificates are
+\[
+\begin{array}{c|c|c|c|c}
+ \text{summand}&\text{candidate weights}&
+ \text{number}&\text{rank}&\text{nonzero rank minor}\\\hline
+ L(1,0)&0,2,4,6,6,8,8,8&8&3&-178464/6125\\
+ L(1,4)&4,6,7,8,8&5&5&135650944/375\\
+ L(1,6)&6,8&2&2&13741/270
+\end{array}.
+\]
+Every state, quotient matrix, nullity, kernel coefficient and minor
+is supplied in \path{pair_local_commutant.json}.
+These are finite computations in a bounded field space, giving exact
+operators on entire modules.  They are not finite-energy tests.
+
+The five explicitly constructed canonical operators
+$1,I_1,I_3,I_5,I_7$ are independent and commute with $I_3$ by the
+universal certificates above.  They saturate the vacuum-summand
+kernel.  The two other summands have zero kernel.  Therefore
+\begin{equation}\label{AN.4}
+ \boxed{
+ \ker_{\mathscr L_{\leq8}(D)}\operatorname{ad}I_3
+     =\operatorname{span}\{1,I_1,I_3,I_5,I_7\}.}
+\end{equation}
+At field bounds five, six and seven the kernel dimensions are
+$3,4,4$, with the evident initial segments of these charges.
+An independent oscillator calculation confirms the weight-six result:
+on the neutral Heisenberg sector the local space has dimension seven
+and the commutator rank is three, with a nonzero $3\times3$ minor
+$44789760$.  The charged weight-six field is excluded independently
+by its nonzero primary Ward witness.
+The independent oscillator computation also reaches weight eight:
+the neutral local space has rank thirteen and the commutator rank
+is eight, with nonzero minor
+$16816378873121656012800000$.
+For the charged sector an independent leading-state argument uses
+the representatives $E$ and $L_{-2}E$ modulo $L_{-1}+L_0$.
+The first commutator has nonzero leading class $10L_{-3}E$.
+For the second, the relative-weight-five class is
+\[
+ 14L_{-3}L_{-2}E+31L_{-5}E .
+\]
+The two displayed level-five classes are independent modulo
+$L_{-1}$ in the nondegenerate $c=1,h=6$ module, so this cannot be
+cancelled by the first commutator, whose relative weight is at most
+three.  Thus the charged rank two, and the complete pair kernel
+five, have a separate verification not using the producer's
+Virasoro mode engine.
+
+\subsection{The full physical local centralizer}
+
+Let $M$ be any nonzero admissible module of the simple physical
+coset $\mathcal C_2$, in the specified gauged-WZW completion.
+Let $\mathscr L_{\leq8}(\mathcal C_2;M)$ be the linear span of
+individual physical zero modes with density weight at most eight.
+It has dimension $1+\dim(\mathcal C_2)_8=1354$, independently of $M$.
+
+\begin{theorem}
+\label{thm:AN.1}
+For the channel $f\in\{13,24,Y\}$,
+\begin{equation}\label{AN.5}
+ \boxed{\begin{aligned}
+ &\{A\in\mathscr L_{\leq8}(\mathcal C_2;M):
+       [A,I_{f,1}]=[A,I_{f,3}]=0\ \text{for every }f\}\\
+ &\hspace{8mm}=
+ \operatorname{span}\{\mathbf1,\,
+       I_{f,1},I_{f,3},I_{f,5},I_{f,7}:
+          f=13,24,Y\},\qquad \dim=13 .
+ \end{aligned}}
+\end{equation}
+At density-weight bounds $5,6,7,8$, the corresponding dimensions
+are $7,10,10,13$.
+\end{theorem}
+
+\begin{proof}
+The all-weight separation theorem first restricts $A$ to a sum of
+local zero modes from $D^{13}$, $D^{24}$ and $Y_{00}$.
+The field-weight bound is preserved.  These three factor algebras
+commute, so imposing $I_3^f$ only constrains the term in its own
+factor.  Equation~\eqref{AN.4} and the already
+proved residual $Y$ classification leave five directions in each
+factor.  The three identities are the same operator, and all other
+directions are independent in the exact local zero-mode quotient.
+Thus the total dimension is $5+5+5-2=13$.
+The same argument at the lower bounds gives the displayed dimensions.
+\end{proof}
+
+Using the named all-order local-density theorem and the proved
+coordinate transport in Section~\ref{sec:5}, the
+right side of \eqref{AN.5} commutes with every member
+of all three selected towers.  Conversely any operator commuting
+with those towers commutes with their $I_1$ and $I_3$.  Hence
+\begin{equation}\label{AN.6}
+ \boxed{
+ \operatorname{Cent}_{\mathscr L_{\leq8}(\mathcal C_2;M)}
+    (\mathcal I_{\mathrm{selected}})
+ =\operatorname{span}\{\mathbf1,I_{f,1},I_{f,3},I_{f,5},I_{f,7}\},
+ \quad \dim=13 .}
+\end{equation}
+The first theorem has a direct local-commutator proof.
+The last all-tower interpretation uses the standard higher-qKdV
+input explicitly.  Both statements concern the whole admissible
+module and a bounded local field space.
+
+The opposite chirality follows by site permutation.
+For sums of left and right chiral local zero modes on a paired state
+space containing a full nonzero left--right module tensor product,
+with one common identity, the analogous dimension is $25$ through
+field weight eight.
+This assertion does not include mixed left--right densities,
+products of integrals, finite spectral projectors or arbitrary
+endomorphisms of an energy eigenspace.
+The noncommutative finite-grade centralizers found earlier are
+therefore compatible with this local completeness theorem.

@@ -1,0 +1,134 @@
+\section{All local zero modes at fixed grade and a universal qKdV obstruction}
+\label{sec:AJ}
+
+\subsection{The higher-Zhu consequence at one fixed grade}
+
+Let $V$ be a simple VOA and $M=\bigoplus_{n\geq0}M(n)$ an irreducible
+ordinary $V$-module, graded from its lowest conformal weight.  For a
+nonzero finite-dimensional $M(N)$ define
+\[
+ \mathcal Z_N(M)=\operatorname{Alg}_{\mathbb C}
+ \{o(v)|_{M(N)}:v\in V\},\qquad
+ o(v)=v_{(\mathrm{wt}(v)-1)}
+\]
+for homogeneous $v$, extended linearly.  Dong--Li--Mason's
+Theorem~3.2 and Proposition~3.4(iii) give an action of the higher Zhu
+algebra $A_N(V)$ through these zero modes, with $M(N)$ irreducible
+\cite{DLM1998HigherZhu}.  Burnside's theorem therefore implies
+\begin{equation}\label{AJ.1}
+ \boxed{\mathcal Z_N(M)=\operatorname{End}_{\mathbb C}M(N).}
+\end{equation}
+Rationality of $V$ is not required for this implication.  In fact the
+zero modes already span this endomorphism algebra: the $A_N$ product
+satisfies $o(u*_Nv)=o(u)o(v)$ on $M(N)$.
+
+Apply this to the simple coset vacuum module $M=V=\mathcal C_2$.
+The previously computed centralizer in
+$\operatorname{End}\mathcal C_2[6]$ is consequently also the centralizer
+inside the algebra of \emph{all} local zero modes:
+\[
+ \operatorname{Com}_{\mathcal Z_6}(\mathfrak I)
+ =\mathbb C^{263}\oplus M_2(\mathbb C)^{\oplus3}\oplus M_3(\mathbb C).
+\]
+This does not show that any prescribed finite list of low-weight zero
+modes generates the whole endomorphism algebra.  A result for the six
+$o(X_{ij})$ alone remains a stronger, separate representation claim.
+Nor does~\eqref{AJ.1} construct one local field
+whose zero mode realizes an arbitrary infinite sequence of matrices on
+all grades.  The representative supplied by $A_N(V)$ may depend on
+$N$, and fixed-grade interpolation gives no uniform all-grade local
+operator or operator-norm bound.
+
+\subsection{A universal Ward obstruction for a primary zero mode}
+
+Let $U$ be a nonzero Virasoro primary field of integer weight $h\geq2$
+in a unitary VOA with central charge $c>0$.  Write its physical modes
+as $U(z)=\sum_{n\in\mathbb Z}U_nz^{-n-h}$, so $o(U)=U_0$ and
+$|U\rangle=U_{-h}|0\rangle$.  First choose the Hermitian convention
+$U_n^\dagger=U_{-n}$ and put $\mathcal N=\|U\|^2>0$.
+Then
+the full mode commutator is
+\begin{align}\label{AJ.2}
+ [I_3,U_m]={}&2\sum_{n\geq1}\left[
+    ((h-1)n-m)L_{-n}U_{m+n}
+   -((h-1)n+m)U_{m-n}L_n\right]\notag\\
+ &-m\{L_0,U_m\}+\frac{c+2}{12}mU_m.
+\end{align}
+This follows by applying the primary Ward commutator to each term
+of the exact $I_3$ mode formula. Each sum is locally finite on the
+positive-energy algebraic domain. In particular,
+\[
+ [I_3,U_0]=2(h-1)\sum_{n\geq1}n
+                  (L_{-n}U_n-U_{-n}L_n).
+\]
+These identities hold on the stated BRST representations whenever
+$U$ is a primary of one of the selected Virasoro factors. They give
+an all-energy relation between the integral algebra and the extra
+local fields, beyond the finite matrices. A particularly useful
+nonvanishing witness is
+\begin{equation}\label{AJ.3}
+ \boxed{\displaystyle
+ \langle0|L_h[I_3,o(U)]|U\rangle
+ =\frac{h^2(h-1)^2}{6}
+  \bigl[(3h-1)(h-2)+c(h+1)\bigr]\mathcal N.}
+\end{equation}
+The coefficient is strictly positive for every integer $h\geq2$ and
+$c>0$.  Thus $o(U)$ does not commute with $I_3$ on the full vacuum
+module.  Integer weight is essential to this particular mode identity:
+for a noninteger conformal weight, $L_h$ is not an ordinary Virasoro
+mode and the displayed expression is not a literal operator equation.
+
+\begin{proof}
+On fixed energy $h$, the scalar polynomial in $L_0$ in $I_3$ cancels
+from the commutator.  Primarity gives
+\[
+ [L_m,U_n]=((h-1)m-n)U_{m+n},\qquad L_m|U\rangle=0\quad(m>0).
+\]
+Consequently
+\[
+ [I_3,U_0]|U\rangle
+ =2(h-1)\sum_{n=1}^{h}nL_{-n}U_n|U\rangle.
+\]
+For $1\leq n<h$, commuting $L_h$ and then $L_{h-n}$ to the right
+gives
+\[
+ \langle0|L_hL_{-n}U_n|U\rangle
+ =(h+n)h(h-1-n)\mathcal N.
+\]
+For $n=h$ the Virasoro central term contributes
+$c(h^3-h)\mathcal N/12$; its $L_0$ term kills the vacuum.
+Thus the required coefficient is
+\[
+ 2(h-1)\left[
+ h\sum_{n=1}^{h-1}n(h+n)(h-1-n)
+ +\frac{ch(h^3-h)}{12}\right].
+\]
+Using
+\[
+ \sum_{n=1}^{h-1}n(h+n)(h-1-n)
+ =\frac{h(h-1)(3h-1)(h-2)}{12}
+\]
+proves~\eqref{AJ.3}.
+\end{proof}
+
+At $h=6$ the factor is $10200+1050c$.  At $c=8/5$ it is $11880$,
+in agreement with the explicit $R$ and $G$ calculations.  At $h=2$
+the factor reduces to $2c$; the vanishing at formal $h=1$ is consistent
+with a current zero mode commuting with the Virasoro action.
+
+For a charged complex primary, the same-field two-point coefficient
+can vanish even though the Hermitian norm is positive.  In that case
+apply the Ward calculation to
+$\langle0|L_h[I_3,o(U^\dagger)]|U\rangle$, obtaining the same positive
+right-hand side.  Since $I_3$ is self-adjoint on each finite grade,
+commutation of $o(U)$ would imply commutation of its adjoint, which is
+impossible.  Thus the noncommutation conclusion remains valid for a
+general nonzero primary, while the literal same-field norm formula
+requires the stated Hermitian convention.
+
+This result explains the role of spectral compression in the
+multiplicity examples.  A matrix intertwiner between equal Virasoro
+modules can commute with every qKdV charge, while the zero mode of a
+nontrivial primary generally sends a primary into descendant directions.
+Fixed-grade projectors remove those directions; the uncompressed
+primary zero mode cannot be substituted for the resulting intertwiner.

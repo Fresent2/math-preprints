@@ -1,0 +1,88 @@
+\section{Six quadratic zero modes generate the full weight-six matrix algebra}
+\label{sec:AI}
+
+The distinction between the complete endomorphism algebra and a
+specified low-weight local-zero-mode algebra can be resolved at weight
+six. This calculation uses only the six quadratic pair fields in one
+chirality. They are not the six commuting left/right charge families.
+
+\begin{theorem}
+\label{AI.1}
+On the simple physical vacuum space $\C[6]$,
+\begin{equation}
+ \operatorname{Alg}_{\mathbb C}\{o(X_{ij}):1\leq i<j\leq4\}
+   =M_{272}(\mathbb C).
+\end{equation}
+Consequently the centralizer of the selected qKdV towers inside this
+explicitly named algebra is
+\begin{equation}
+ \mathbb C^{263}\oplus M_2(\mathbb C)^{\oplus3}\oplus M_3(\mathbb C).
+\end{equation}
+The statement holds on this grade. It does not supply a single
+polynomial in these six zero modes that realizes an arbitrary chosen
+sequence of operators on all grades simultaneously.
+\end{theorem}
+
+\begin{proof}
+Use the independently certified 272-state simple-coset Fock basis,
+which already incorporates all level-two affine null vectors.
+Its vectors have rational coefficients on 7288 occupied fermion masks.
+An invertible coordinate minor identifies each $M_{ij}=o(X_{ij})$
+with a rational $272\times272$ matrix. Ward closure ensures that
+the image stays in the full coset grade; selected complete Fock
+residual checks independently audit this coordinate conversion.
+
+Reduce the matrices modulo the prime $p=1000003$. All denominators
+and the chosen coordinate minor are units at $p$. The exact program
+\path{characters/grade_six_zero_modes.py} first verifies
+$\sum_{i<j}M_{ij}=10\one$, as required by
+$T_{\C}=3\sum X_{ij}/5$ on energy six. Set
+\begin{equation}
+ K=M_{12}+2M_{13}+5M_{14}+11M_{23}+23M_{24}+47M_{34},
+ \qquad v=(1,2,\ldots,272)^{\mathsf T}.
+\end{equation}
+The Krylov matrix
+$(v,Kv,\ldots,K^{271}v)$ has rank 272 modulo $p$, and therefore
+over $\mathbb Q$. Thus $K$ is cyclic and its commutant over
+$\mathbb C$ is precisely the 272-dimensional polynomial algebra
+$\mathbb C[K]$.
+
+Next consider the map
+\[
+ \mathbb C[K]\longrightarrow M_{272}(\mathbb C),\qquad
+ p(K)\longmapsto[p(K),M_{12}].
+\]
+The program retains 1200 explicitly listed matrix entries of this
+map and certifies rank 271 modulo $p$. This is a lower bound for the
+characteristic-zero rank. The constant polynomial is in the kernel,
+so the rank is at most 271 and hence exactly 271. Only scalar
+matrices commute with both $K$ and $M_{12}$.
+
+All $M_{ij}$ are self-adjoint in the positive physical Gram form.
+Their finite-dimensional generated algebra is therefore closed under
+the adjoint. If it had a nontrivial invariant subspace, its orthogonal
+projection would give a nonscalar element of the commutant. The
+scalar-commutant result excludes this. Burnside's theorem now gives
+the full matrix algebra. Combining it with the independently proved
+joint-spectrum theorem gives the stated centralizer.
+\end{proof}
+
+The companion JSON contains the coordinate masks, basis labels,
+cyclic-rank data, sampled matrix entries and nonzero-minor row choices.
+The six modular matrices are supplied as a compressed numerical array;
+every entry is an exact residue, not a floating-point approximation.
+The rational Fock inputs and program reconstruct the entire certificate.
+
+An independent audit supplies a smaller certificate, with the same
+prime and coordinate vector:
+\begin{align*}
+ \det[v,Kv,\ldots,K^{271}v]&\equiv956810\pmod p,\\
+ \det\bigl([K^i,M_{12}]v\bigr)_{\substack{1\leq i\leq271\\
+                       \text{first 271 rows}}}&\equiv168440\pmod p.
+\end{align*}
+Both residues are nonzero. The coordinate minor and full Fock Gram
+determinants are respectively $941618$ and $880476$ modulo $p$.
+The independent program also checks all six Gram adjoint identities,
+all three disjoint-pair commutators, the stress sum, and eighteen
+additional full-Fock column residuals. Thus the proof does not rely
+on the producer's sampled-entry rank routine alone.

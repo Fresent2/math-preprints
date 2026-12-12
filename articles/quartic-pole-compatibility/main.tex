@@ -1,0 +1,696 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{jheppub}
+\usepackage{amsthm,mathtools,booktabs,array,longtable}
+\usepackage{fontspec}
+\setmainfont[SmallCapsFont={Latin Modern Roman Caps}]{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont{Latin Modern Mono}
+\usepackage{unicode-math}
+\setmathfont{Latin Modern Math}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\g}{\mathfrak{g}}
+\newcommand{\h}{\mathfrak{h}}
+\newcommand{\f}{\mathfrak{f}}
+\newcommand{\slc}{\mathfrak{sl}_2}
+\newcommand{\Com}{\operatorname{Com}}
+\newcommand{\Res}{\operatorname*{Res}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\sg}{\mathcal S}
+\newcommand{\W}{\mathcal W}
+\newcommand{\JJ}{\mathcal J}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\vac}{\lvert0\rangle}
+\newcommand{\Ical}{\mathcal I}
+\newcommand{\normal}[1]{\mathopen{:}#1\mathclose{:}}
+
+\abstract{We construct a common algebra of quantum local charges in a specified paired WZW completion of the constrained doubled affine Gaudin system with three poles and two regular zeros. For $\mathfrak g=\mathfrak{sl}_2\oplus\mathfrak{sl}_2$ and diagonal $\mathfrak h=\mathfrak{sl}_2$, the residues $(3,2,3)$ give basic affine levels $(6M,4M,6M)$ when $\hbar=M^{-1}$. The exact quartic states of Franzini--Young are integrated over normalized spectral contours associated with the two real zero chambers. At integral levels these contours are ordinary residue cycles, their scalar normalizers never vanish, and their classical limits are the individual DS--Evans quartic zero charges. We prove mixed commutativity with all finite-pole and infinity coset quantum KdV charges by nested commutants, retain the common vector constraint, and establish nonzero BRST classes and conservation under the translation-normalized boundary Hamiltonian. A direct quartic Ward remainder, its first local correction, an exact quartic complementary-current anomaly and universal PBW checks make the construction independently testable. The result is exact in the declared two-dimensional completion; an equivalence with the original four-dimensional quantum path integral is not established.}
+\keywords{affine Gaudin models, quantum local charges, coset conformal field theory, BRST reduction, doubled Chern--Simons theory}
+\title{Quartic Charges in Constrained Affine Gaudin Models}
+\author{Wentao Zeng}
+\preprint{22 November 2026}
+\makeatletter
+\renewcommand{\@fpheader}{}
+\makeatother
+\renewcommand{\afterLogoSpace}{}
+\hypersetup{colorlinks=true, linkcolor=blue, citecolor=blue, urlcolor=blue,
+  pdfborder={0 0 0}, pdfauthor={Wentao Zeng},
+  pdftitle={Quartic Charges in Constrained Affine Gaudin Models}}
+\begin{document}
+\maketitle
+
+\section{Introduction}
+\label{sec:1}
+
+Can quartic charges at two regular zeros commute with all pole charges in a single constrained affine Gaudin model?
+The classical manuscript \cite{ClassicalInput} constructs three compatible families on the defect phase space of doubled four-dimensional Chern--Simons theory: regular-zero DS--Evans charges, finite-pole complementary-current charges, and an infinity family. The last two contain physical information not determined by the regular-zero invariants. Quantizing only an unconstrained Gaudin sector therefore leaves the main compatibility question unanswered. The common residual gauge constraint and the composite right moment map must remain part of the construction.
+
+The preceding report \cite{PreviousReport} settled the corrected quadratic Gaudin family in a paired current-algebra completion. We take that result as an input. The new step here is a controlled use of the exact $\slc$ quartic construction of Franzini--Young (FY) \cite{FranziniYoung2023}. Its finite-level Hamiltonians are spectral periods, not evaluations of a normally ordered quartic at a twist zero. This distinction leads to both a calculable failure of the naive prescription and a workable completion.
+
+Our main result concerns a concrete quantum model. It uses six compact WZW factors, correlated left/right representation labels, the common diagonal $SU(2)$ vector gauging, and the original allowed boundary signs. Within that model the two zero chambers select nonzero, exact, local quartic operators. Their classical limits are the two separate zero charges. Together with the corrected zero quadratics and the finite-pole and infinity quantum KdV integrals, they form a commuting algebra of physical operators. Theorem~\ref{thm:5.1} states the precise representation and domain.
+
+Several ingredients are established theory. The unconstrained quartic Hamiltonian and its commutativity are due to FY; spectral periods and their classical saddle limit are discussed in \cite{LacroixVicedoYoung2019,KotousovLacroixTeschner2024}; the coset, BRST and quantum KdV constructions are standard \cite{GKO1985,HwangRhedin1993,BLZ1996}. The contribution of this report is their compatible assembly on the constrained paired model, the explicit two-zero normalization through integral-level resonance, the mixed commutant theorem, and independently checked obstruction and counterterm formulas. No new quantum group is claimed.
+
+\paragraph{Scope of the conclusion.}
+``Physical'' below means an operator on the stated paired WZW/coset BRST theory, with the Hamiltonian fixed in Section~\ref{sec:6}. The classical defect symplectic structure motivates this completion and fixes its classical limit. It does not prove that a particular four-dimensional regularization, measure and defect renormalization selects it. The unresolved comparison is stated explicitly in Section~\ref{sec:7}.
+
+\section{Classical constrained affine Gaudin structure}
+\label{sec:2}
+
+\subsection{The composite right current and actual spectral data}
+
+We retain the finite-defect variables and the common constraint of \cite{ClassicalInput,Stedman2026}:
+\begin{align}
+ \Lambda_q&=\Ad_{\gamma_q}\Gamma_q-\frac{k_q}{2\pi}\gamma'_q\gamma_q^{-1},
+ &\Delta_q&=\pi_{\h}\Lambda_q,\label{2.1}\\
+ \Gamma(z)&=\sum_{q=0}^2\frac{\Gamma_q}{z-z_q},
+ &\Delta(z)&=\sum_{q=0}^2\frac{\Delta_q}{z-z_q},\\
+ C_\infty&=\Gamma_\infty^{\h}-\Delta_\infty\simeq0,
+ &\Gamma_\infty&=\sum_q\Gamma_q .\label{2.3}
+\end{align}
+The left and right current actions commute, but they are moment maps on the same magnetic defect phase space. Equation~\eqref{2.1} is not replaced by two arbitrary unrelated affine modules.
+
+Take
+\begin{gather}
+ G=SU(2)\times SU(2),\qquad H=SU(2)_{\rm diag},\\
+ (z_0,z_1,z_2)=(0,1,2),\qquad (k_0,k_1,k_2)=(3,2,3),\\
+ \varphi(z)=\frac3z+\frac2{z-1}+\frac3{z-2}
+ =\frac{8(z-\frac12)(z-\frac32)}{z(z-1)(z-2)},\quad K=8,\label{2.6}\\
+ \zeta_1=\frac12,\qquad\zeta_2=\frac32,\qquad
+ \varphi'(\zeta_i)=-\frac{64}{3},\qquad
+ \varphi''(\zeta_{1,2})=\pm\frac{128}{9}.\label{2.7}
+\end{gather}
+Infinity is a simple pole of $\omega=\varphi\dd z$ of residue $-K$. It remains in the Hamiltonian and in the charge algebra. Fields are smooth and periodic on a circle of length $2\pi R$, in the single-valued reduction-field sector of the classical manuscript.
+
+The invariant form is the sum of $-2\Tr$ on the two compact ideals. For $X=(X_1,X_2)$,
+\begin{equation}
+ \pi_{\h} X=\tfrac12(X_1+X_2,X_1+X_2),\qquad
+ \|\pi_{\f} X\|^2=\tfrac12|X_1-X_2|^2 .
+\end{equation}
+This factor of two matters both for the induced diagonal level and for the normalization of the $\h$ quartic charge.
+
+\subsection{Allowed boundary signs and the Hamiltonian}
+
+We make an explicit choice among the original four-dimensional signs:
+\begin{equation}
+ \epsilon_q=+1,\qquad\epsilon_\infty=-1,
+ \qquad\alpha_i=-1,\qquad\beta_i=+1.\label{2.9}
+\end{equation}
+These are not continuously adjustable replacements for the boundary conditions. The quadratic source Hamiltonian is
+\begin{align}
+ H_0={}&\sum_q\frac{\pi\epsilon_q}{k_q}\int\|\Lambda_q^{\f}\|^2\dd x
+ -\frac{\pi\epsilon_\infty}{K}\int\|\Gamma_\infty^{\f}\|^2\dd x\nonumber\\
+ &+\sum_i\frac\pi{\varphi'(\zeta_i)}\int
+ \bigl(\alpha_i\|\Gamma(\zeta_i)\|^2-\beta_i\|\Delta(\zeta_i)\|^2\bigr)\dd x .\label{2.10}
+\end{align}
+For $A(z)=\sum A_q/(z-z_q)$ the residue theorem gives
+\begin{equation}
+ \sum_i\frac{\|A(\zeta_i)\|^2}{\varphi'(\zeta_i)}
+ =\frac{\|A_\infty\|^2}{K}-\sum_q\frac{\|A_q\|^2}{k_q}.\label{2.11}
+\end{equation}
+Substituting \eqref{2.9} and using $\Delta_q=\Lambda_q^{\h}$ yields the exact classical identity
+\begin{equation}
+ H_0=\pi\int\left[
+ \sum_q\frac{\|\Gamma_q\|^2+\|\Lambda_q\|^2}{k_q}
+ -\frac{\|\Gamma_\infty^{\h}\|^2+\|\Delta_\infty\|^2}{K}\right]\dd x .\label{2.12}
+\end{equation}
+Together with the magnetic defect symplectic form, this is the common vector-gauged WZW Hamiltonian for the six factors at unequal positive levels. It is the three-site extension of the local classical correspondence used in the source. The residual term $-C_\infty[a]$ is still present before the final reduction.
+
+\section{Quantum currents and BRST constraints}
+\label{sec:3}
+
+\subsection{Level conversion and the paired representation}
+
+In the compact Cartesian convention of the source, the quantum central coefficient is $k_q/\hbar$, while the standard affine $\slc$ level has Cartesian coefficient $\ell_q/2$. Thus
+\begin{equation}
+ \ell_q=\frac{2k_q}{\hbar}.
+ \label{3.1}
+\end{equation}
+Fix the unitary semiclassical sequence $\hbar=M^{-1}$, $M\in\mathbb Z_{>0}$. Then
+\begin{equation}
+ \ell=(6M,4M,6M),\quad L=\sum_q\ell_q=16M,
+ \quad\ell_q^h=2\ell_q,
+ \quad\ell_{H,\rm total}=2L=32M.\label{3.2}
+\end{equation}
+All compact WZ levels are integral, and all Sugawara denominators used below are nonzero. The numerical levels $(3,2,3)$ as \emph{basic affine levels} would describe $\hbar=2$, not the $\hbar=1$ model in the source normalization.
+
+At each of the six factors use the diagonal full WZW state space
+\begin{equation}
+ \mathcal H_{q,r}=\bigoplus_{\lambda=0}^{\ell_q}
+ L_{\ell_q}(\lambda)\otimes\overline{L_{\ell_q}(\lambda)^*},
+ \qquad q=0,1,2,\quad r=1,2.\label{3.3}
+\end{equation}
+The full parent is the tensor product of these spaces, followed by the common vector gauging. The current actions commute between chiralities, but the representation labels are correlated. The matrix WZW primary is the quantum group field; its left/right current Ward identities implement right/left multiplication on its indices. In a compatible convention they read $J^a(u)\gamma(v)\sim\gamma t^a/(u-v)$ and $\bar J^a(\bar u)\gamma(v)\sim-t^a\gamma/(\bar u-\bar v)$. The Sugawara descendant relation gives the corresponding KZ derivative identity with denominator $\ell+2$. These are genuine quantum current--group-field data \cite{Witten1984}; they do not assert a pointwise unrenormalized product $\Ad_\gamma J$ involving a quantum inverse. The semiclassical relation is \eqref{2.1}.
+
+Use an orthonormal complex basis for the basic form with $f^{abc}=i\sqrt2\epsilon^{abc}$ and $h^\vee=2$. Holomorphic currents satisfy
+\begin{equation}
+ J_{q,r}^a(u)J_{p,s}^b(v)\sim\delta_{qp}\delta_{rs}
+ \left(\frac{\ell_q\delta^{ab}}{(u-v)^2}
+ +\frac{f^{ab}{}_cJ_{q,r}^c(v)}{u-v}\right).\label{3.4}
+\end{equation}
+Barred currents obey the same chiral convention. The physical right moment-map modes are $R_{q,n}=-\hbar\bar J_{q,-n}/\sqrt2$ in Cartesian source components. The negative right-action sign together with reversed Fourier orientation restores both opposite equal-time affine signs. Put
+\begin{equation}
+ A_r=\sum_qJ_{q,r},\quad D_L=A_1+A_2,\qquad
+ D_q=\bar J_{q,1}+\bar J_{q,2},\quad D_R=\sum_qD_q .\label{3.5}
+\end{equation}
+
+The holomorphic numerator and physical chiral algebra are
+\begin{equation}
+ \mathcal A_M=\bigotimes_{q=0}^2L_{\ell_q}(\slc)^{\otimes2},
+ \qquad\mathcal C_M=\Com\bigl(L_{2L}(\slc),\mathcal A_M\bigr).\label{3.6}
+\end{equation}
+An antiholomorphic copy acts on the correlated sectors of \eqref{3.3}. We use the simply connected $SU(2)$ vector gauging and the periodic-lift sector. No additional $SO(3)$ bundle sectors are implicitly inserted.
+
+\subsection{The common constraint and its BRST realization}
+
+The equal-time vector constraint has modes proportional to $D_{L,n}+D_{R,-n}$. Their affine central terms cancel. A holomorphic BRST description is different: it introduces an auxiliary diagonal current $\widetilde D$ and adjoint ghosts, rather than treating $D_R$ as an independent negative-level holomorphic copy.
+
+For each chirality use
+\begin{align}
+ \widetilde\ell_H&=-2L-4,\\
+ Q_{\rm B}&=\oint\frac{\dd u}{2\pi i}
+ \left[\normal{c_a(D^a+\widetilde D^a)}
+ -\frac12 f_{ab}{}^c\normal{c^ac^bb_c}\right].\label{3.8}
+\end{align}
+The ghost shift is $2h_H^\vee=4$, and $2L+(-2L-4)+4=0$. Hence $Q_{\rm B}^2=0$. At $M=1$ the matter, auxiliary and ghost levels are $32,-36,4$.
+
+We use the standard \emph{relative} coset BRST modules: a diagonal matter weight $\mu$ is paired with the anti-dominant auxiliary weight $-\mu-2\rho$, and the relative Cartan and antighost conditions are imposed. In particular, vacuum branching uses auxiliary highest weight $-2$ for $\slc$, not an arbitrary auxiliary vacuum module. Under these hypotheses the ghost-number-zero cohomology is the usual coset branching space \cite{HwangRhedin1993}. The common vector gauging pairs the denominator branching labels $\mu$ between left and right, in addition to the numerator labels in \eqref{3.3}; the two chiral reductions are not independent unglued sums. The vacuum sector $\mathcal C_M\otimes\overline{\mathcal C_M}$ is retained. Every charge below preserves these labels because it commutes with all denominator affine modes. All operator statements are on the common algebraic finite-energy domain. No self-adjoint extension theorem is asserted.
+
+\subsection{The quadratic input, with its physical normalization}
+
+For one simple Gaudin block with site levels $\ell_q^s$, let
+\begin{equation}
+ I(z)=\sum_q\frac{I_q}{z-z_q},\quad
+ \phi_s(z)=\sum_q\frac{\ell_q^s}{z-z_q},\quad
+ T_q=\frac{\normal{I_q^2}}{2(\ell_q^s+2)},\quad
+ \Omega(z)=\sum_q\frac{T_q}{z-z_q} .
+\end{equation}
+The input from \cite{PreviousReport} is
+\begin{align}
+ s_1(z)&=\tfrac12\normal{I(z)^2}+2\partial_z\Omega(z)-\phi_s(z)\Omega(z)\label{3.10}\\
+ &=\sum_{q<p}\frac{\normal{I_q\cdot I_p}-\ell_q^s T_p-\ell_p^sT_q}
+ {(z-z_q)(z-z_p)}=\sum_q\frac{H_q^{\rm dens}}{z-z_q}.\label{3.11}
+\end{align}
+The double poles cancel because of the shift $2$. Its Fourier-zero Laurent coefficients are the ordinary affine quadratic Gaudin Hamiltonians, with derivations represented by minus site Sugawara zero modes, up to fixed scalar cylinder shifts.
+
+For the source convention $\frac12\int\|j_i^s\|^2\dd x$, the translation-normalized lifts are
+\begin{align}
+ \widehat Q_{i,2}^{g,r}
+ &=\frac{\pi\hbar^2}{R\varphi'(\zeta_i)^2}
+ \frac{L}{L+2}\,s_1^{g,r}(\zeta_i)_{[0]},\label{3.12}\\
+ \widehat Q_{i,2}^{h}
+ &=\frac{\pi\hbar^2}{2R\varphi'(\zeta_i)^2}
+ \frac{2L}{2L+2}\,s_1^{h}(\zeta_i)_{[0]} .\label{3.13}
+\end{align}
+Here $[0]$ is the cylinder/Fourier zero mode; it is not the VOA zero product $(0)$. At $M=1$ the finite normalization factors are $8/9$ and $16/17$. They preserve commutation and fix the translation speed in the chosen quantum Hamiltonian, as checked in Section~\ref{sec:6}.
+
+\section{Quartic local Hamiltonians}
+\label{sec:4}
+
+\subsection{The exact FY state}
+
+Write $I_n^a(z)=\sum_q I_n^{a,(q)}/(z-z_q)$; primes in this section are spectral derivatives. FY's exact representative is \cite{FranziniYoung2023}
+\begin{align}
+ \varsigma_3(z)=\Big[&
+ \delta_{(ab}\delta_{cd)}I_{-1}^a I_{-1}^b I_{-1}^c I_{-1}^d
+ +\frac{20}{3}f_{abc}I_{-2}^aI_{-1}^{b\prime}I_{-1}^c\nonumber\\
+ &+\frac{40}{9}I_{-3}^aI_{-1}^{a\prime\prime}
+ -\frac{20}{3}I_{-2}^{a\prime\prime}I_{-2}^a
+ +\frac{40}{9}I_{-3}^{a\prime}I_{-1}^{a\prime}\nonumber\\
+ &-\frac{10}{3}I_{-2}^{a\prime}I_{-2}^{a\prime}
+ -\frac{20}{3}\phi_s'I_{-3}^aI_{-1}^a\Big]\vac .\label{4.1}
+\end{align}
+The tensor is $(\delta_{ab}\delta_{cd}+\delta_{ac}\delta_{bd}+\delta_{ad}\delta_{bc})/3$. Products are the displayed ordered mode products. Equivalently, the state--field map uses recursively ordered normal products, with $I_{-2}\vac$ mapping to a worldsheet derivative and $I_{-3}\vac$ to half a second derivative. This distinction prevents an accidental reassociation of quartic normal products.
+
+Let
+\begin{equation}
+ \mathscr P_s(z)=\prod_q(z-z_q)^{\ell_q^s},\qquad
+ D_z^{(n,s)}=\partial_z-\tfrac n2\phi_s(z).
+\end{equation}
+The exact FY theorem, specifically Corollary~4.5.1 and Proposition~4.7.2, supplies mutually commuting quadratic and quartic Fourier-zero periods with weights $\mathscr P_s^{-1/2}$ and $\mathscr P_s^{-3/2}$. They centralize every mode of the total affine current and the Hamiltonians in \eqref{3.11}. The proof uses twisted spectral derivatives and worldsheet translates. We use this theorem rather than reproduce its full quartic--quartic Wick calculation.
+
+\subsection{A finite-level definition associated with each zero}
+\label{sec:4.2}
+
+For the left simple ideals put $\iota_s=1$ and $I_q=J_{q,r}$; for the right diagonal block put $\iota_s=2$ and $I_q=D_q$. In both cases
+\begin{equation}
+ \ell_q^s=2\iota_s M k_q,\qquad
+ w_{s,M}(z)=\mathscr P_s(z)^{-3/2}
+ =z^{-9\iota_sM}(z-1)^{-6\iota_sM}(z-2)^{-9\iota_sM}.\label{4.3}
+\end{equation}
+Let $\gamma_i$ be the upward vertical line through $\zeta_i$. We apply the following functional coefficientwise to rational current states $F(z)$ whose only finite poles are $0,1,2$ and for which $w_{s,M}F$ decays faster than $z^{-1}$ at infinity. All states used below satisfy these conditions. Define
+\begin{equation}
+ \LL_{i,3}^{s,M}(F)=
+ \frac{\int_{\gamma_i}w_{s,M}(z)F(z)\,\dd z/(2\pi i)}
+ {\int_{\gamma_i}w_{s,M}(z)\,\dd z/(2\pi i)} .\label{4.4}
+\end{equation}
+The integrands are rational at every allowed $M$; closing to the left is permitted by their decay at infinity. Reflection about $z=1$ gives $\Res_1w=0$ and $\Res_2w=-\Res_0w$. Consequently
+\begin{equation}
+ \LL_{1,3}^{s,M}(F)=\frac{\Res_0(wF\dd z)}{\Res_0(w\dd z)},\qquad
+ \LL_{2,3}^{s,M}(F)=\frac{\Res_2(wF\dd z)}{\Res_2(w\dd z)} .\label{4.5}
+\end{equation}
+They are ordinary closed FY cycles, not vanishing Pochhammer commutator contours at integral monodromy.
+
+\begin{lemma}
+For every $M\ge1$, both denominators in \eqref{4.5} are nonzero. The functionals annihilate $D_z^{(3,s)}F$ for any of the meromorphic current states used here.
+\end{lemma}
+\begin{proof}
+Set $a=9\iota_sM$, $b=6\iota_sM$. Directly,
+\begin{equation}
+ \Res_0w\dd z=(-1)^{a+b}2^{-a}
+ [z^{a-1}](1-z)^{-b}(1-z/2)^{-a}\ne0 .\label{4.6}
+\end{equation}
+The coefficient is strictly positive. Reflection proves the other claim. Finally $wD_z^{(3,s)}F=\partial_z(wF)$, whose residue vanishes. This argument also shows that the normalization is scalar, so it cannot alter a charge commutator.
+\end{proof}
+
+The completed quartic state is
+\begin{equation}
+ \W_{i,4}^{s}(M)=\LL_{i,3}^{s,M}\bigl(\hbar^4\varsigma_3^s(z)\bigr),\qquad\hbar=M^{-1}.\label{4.7}
+\end{equation}
+It is a finite linear combination of weight-four current states. The spectral integration does not introduce a worldsheet nonlocality. At $M=1$ this is the entirely explicit prescription
+\begin{align}
+ \W_{1,4}^{g,r}&=-\frac{65536}{2909907}\Res_0(w_g\varsigma_3^{g,r}\dd z),&
+ \W_{2,4}^{g,r}&=\frac{65536}{2909907}\Res_2(w_g\varsigma_3^{g,r}\dd z),\label{4.8}\\
+ \W_{1,4}^{h}&=\frac{8589934592}{224875576747575}\Res_0(w_h\varsigma_3^h\dd z),&
+ \W_{2,4}^{h}&=-\frac{8589934592}{224875576747575}\Res_2(w_h\varsigma_3^h\dd z),\label{4.9}
+\end{align}
+where $w_g=z^{-9}(z-1)^{-6}(z-2)^{-9}$ and $w_h=z^{-18}(z-1)^{-12}(z-2)^{-18}$. Equations~\eqref{4.1}, \eqref{4.8} and \eqref{4.9} define every coefficient without a mode cutoff. Appendix~\ref{sec:A} supplies finite derivative formulas and exact coefficients.
+
+\subsection{Classical limit and the first local correction}
+\label{sec:4.3}
+
+Let $S'(z)=\varphi(z)$. Along the vertical line through a zero,
+\begin{equation}
+ \operatorname{Re}\bigl[S(\zeta_i+iy)-S(\zeta_i)\bigr]
+ =\frac12\sum_qk_q\log\left(1+\frac{y^2}{(\zeta_i-z_q)^2}\right)>0\quad(y\ne0).\label{4.10}
+\end{equation}
+The phase has a nondegenerate stationary point because $\varphi(\zeta_i)=0$ and $\varphi'(\zeta_i)<0$. The normalized ratio therefore localizes at $\zeta_i$ as $M\to\infty$. This identifies the \emph{individual} classical zero, not an unspecified linear combination. The general period/saddle mechanism is established in \cite{LacroixVicedoYoung2019,KotousovLacroixTeschner2024}; here the positive rational data make the cycles and nonvanishing normalizers explicit at the physical integral levels.
+
+Put $\JJ=\hbar I$. The exactly rescaled FY state has the form
+\begin{align}
+ \sg_4^s=\hbar^4\varsigma_3^s
+ ={}&\delta_{(ab}\delta_{cd)}\JJ_{-1}^a\JJ_{-1}^b\JJ_{-1}^c\JJ_{-1}^d\nonumber\\
+ &+\hbar\left[\frac{20}{3}f_{abc}\JJ_{-2}^a\JJ_{-1}^{b\prime}\JJ_{-1}^c
+ -\frac{40\iota_s}{3}\varphi'\JJ_{-3}^a\JJ_{-1}^a\right]\nonumber\\
+ &+\hbar^2\left[\frac{40}{9}\JJ_{-3}^a\JJ_{-1}^{a\prime\prime}
+ -\frac{20}{3}\JJ_{-2}^{a\prime\prime}\JJ_{-2}^a
+ +\frac{40}{9}\JJ_{-3}^{a\prime}\JJ_{-1}^{a\prime}
+ -\frac{10}{3}\JJ_{-2}^{a\prime}\JJ_{-2}^{a\prime}\right].\label{4.11}
+\end{align}
+The $\varphi'$ term is order $\hbar$, because the quantum levels scale as $\hbar^{-1}$. Keeping the levels fixed, as in FY's separate next-to-leading-order discussion of all higher spins, would be a different limit.
+
+The normalized formal expansion of \eqref{4.4} is characterized by
+\begin{equation}
+ \LL_{i,n}^s\bigl[(\hbar\partial_z-n\iota_s\varphi)F\bigr]=0,
+ \qquad\LL_{i,n}^s1=1,
+\end{equation}
+and begins as
+\begin{equation}
+ \LL_{i,n}^sF=F(\zeta_i)+\frac{\hbar}{2n\iota_s}
+ \left(\frac{F''}{\varphi'}-\frac{\varphi''F'}{(\varphi')^2}\right)_{\zeta_i}
+ +O(\hbar^2).\label{4.13}
+\end{equation}
+In particular,
+\begin{align}
+ \W_{1,4}^{g,r}&=\left[\sg_4^{g,r}-\hbar
+ \left(\frac{\partial_z^2\sg_{4,0}^{g,r}}{128}
+ +\frac{\partial_z\sg_{4,0}^{g,r}}{192}\right)\right]_{z=1/2}
+ +O(\hbar^2),\label{4.14}\\
+ \W_{2,4}^{g,r}&=\left[\sg_4^{g,r}-\hbar
+ \left(\frac{\partial_z^2\sg_{4,0}^{g,r}}{128}
+ -\frac{\partial_z\sg_{4,0}^{g,r}}{192}\right)\right]_{z=3/2}
+ +O(\hbar^2).\label{4.15}
+\end{align}
+Here $\sg_{4,0}$ is the quartic first line of \eqref{4.11}. In the $h$ block the two displayed derivative coefficients are halved, and the $\varphi'$ coefficient inside $\sg_4^h$ is doubled. This specifies a local normal-ordering completion with actual numerical coefficients. The formal series is useful for comparison with classical charges; the finite-level operators are defined by the exact residues, without a claim that the series converges at $\hbar=1$.
+
+For $P_4(X)=\langle X,X\rangle^2$ on each relevant simple block, the physical normalization is
+\begin{equation}
+ \widehat Q_{i,4}^{g,r}=\frac{\pi}{2R^3\varphi'(\zeta_i)^4}
+ \W_{i,4}^{g,r}{}_{[0]},\qquad
+ \widehat Q_{i,4}^{h}=\frac{\pi}{8R^3\varphi'(\zeta_i)^4}
+ \W_{i,4}^{h}{}_{[0]} .\label{4.16}
+\end{equation}
+Indeed, with $\theta=x/R$ and physical Fourier modes $P_{q,n}=\int e^{-in\theta}\Gamma_q\dd x$, the basic modes are $I_n=\sqrt2P_n/\hbar$, so $\JJ(\theta)=\sqrt2(2\pi R)\Gamma(x)$. For a left ideal $j_i=\JJ(\zeta_i)/(\sqrt2R\varphi')$. For the embedded right diagonal, $\|j_i^h\|^2=\JJ_h(\zeta_i)^2/(4R^2\varphi'^2)$. This proves \eqref{4.16} and its classical limit. On $\g=\slc\oplus\slc$ we may take the compatible polynomial $|X_1|^4+|X_2|^4$ and sum the two left charges. We do not assume an arbitrary cross-ideal quartic satisfies the DS--Evans compatibility identity.
+
+\subsection{What goes wrong with direct zero evaluation}
+
+The exact first-mode Ward identity is
+\begin{equation}
+ \Delta I_1^r\varsigma_3(z)=D_z^{(3,s)}G^r(z),\label{4.17}
+\end{equation}
+where
+\begin{equation}
+ G^r=\left[-\frac83\Sym(I_{-1}^a I_{-1}^r I_{-1}^a)
+ -\frac{40}{9}f^{rab}I_{-2}^aI_{-1}^{b\prime}
+ +\frac{40}{9}\phi_s'I_{-3}^r\right]\vac .\label{4.18}
+\end{equation}
+The symmetrization averages the three distinct orders. We derived this primitive from the FY coefficient equations and independently verified it by exact universal affine PBW reduction. At $M=1$ in a left ideal the coefficient of $(I_{-1}^{r,(0)})^3\vac$ in the uncompleted zero variation is
+\begin{equation}
+ \left.\Delta I_1^r\varsigma_3\right|_{\zeta_1}: 128,
+ \qquad
+ \left.\Delta I_1^r\varsigma_3\right|_{\zeta_2}: \frac{128}{81}.\label{4.19}
+\end{equation}
+The zero of $\phi_s$ removes its multiplicative term, not $\partial_zG$. The double OPE pole produces a smeared variation containing $\int\mu_r'Y(\partial_zG^r)\dd x$. Its derivative-free cubic PBW part cannot cancel against the lower-current-degree higher poles. The raw point prescription therefore fails local gauge invariance.
+
+The first saddle correction cancels precisely this remainder. Writing $C=\Sym\JJ^3$, the unscaled gauge generator acts on the unaveraged rescaled state at a zero as $-\frac83\hbar\partial_z C+O(\hbar^2)$. The order-$\hbar$ part of \eqref{4.13}, applied to the classical Ward term $8\iota_s\varphi C$, gives $+\frac83\hbar\partial_z C$. The sum vanishes. Equation~\eqref{4.17} and the exact residue identity prove the cancellation to all orders, not only to the displayed first order.
+
+\section{Mixed commutativity with pole and infinity charges}
+\label{sec:5}
+
+\subsection{Quantum complementary-current fields}
+
+The relevant finite-pole and infinity fields are the genuine coset stresses
+\begin{align}
+ T_q^R&=\frac{\normal{\bar J_{q,1}^2}+\normal{\bar J_{q,2}^2}}{2(\ell_q+2)}
+ -\frac{\normal{D_q^2}}{2(2\ell_q+2)},\label{5.1}\\
+ T_\infty^L&=\frac{\normal{A_1^2}+\normal{A_2^2}}{2(L+2)}
+ -\frac{\normal{D_L^2}}{2(2L+2)}.\label{5.2}
+\end{align}
+At $M=1$ their central charges are
+\begin{equation}
+ (c_0,c_1,c_2)=\left(\frac{27}{14},\frac85,\frac{27}{14}\right),
+ \qquad c_\infty=\frac{128}{51},\qquad c_{\mathcal C}=\frac{173}{17}.\label{5.3}
+\end{equation}
+In particular the infinity sector is nonzero. Replacing $L$ by a single-site level or using $2L$ in its numerator denominators would give an incorrect stress tensor.
+
+Let $\Ical_{2m-1}[T]$ be the standard Virasoro quantum KdV integrals, with Fourier-average normalization and leading density $T^m$ \cite{BLZ1996}. The first two are
+\begin{align}
+ \Ical_1&=L_0-c/24,\\
+ \Ical_3&=2\sum_{n\ge1}L_{-n}L_n+L_0^2
+ -\frac{c+2}{12}L_0+\frac{c(5c+22)}{2880}.\label{5.5}
+\end{align}
+Higher members include the standard derivative counterterms; arbitrary powers $\normal{T^m}$ are not assumed to commute. The physical pole lifts are
+\begin{align}
+ \widehat I_{q,m}&=2\pi R\left(\frac{k_q\hbar}{4\pi^2R^2}\right)^m\Ical_{2m-1}[T_q^R],\label{5.6}\\
+ \widehat I_{\infty,m}&=2\pi R\left(\frac{K\hbar}{4\pi^2R^2}\right)^m\Ical_{2m-1}[T_\infty^L].\label{5.7}
+\end{align}
+Since $T=O(\hbar^{-1})$ with bounded coset central charge in this limit, the lower-power derivative terms vanish in the leading symbol after multiplication by $\hbar^m$. Equations~\eqref{5.6}--\eqref{5.7} therefore recover $\int\tau_q^m\dd x$ and $\int\tau_\infty^m\dd x$.
+
+\subsection{A mixed commutativity theorem}
+
+\begin{theorem}
+\label{thm:5.1}
+For $M\in\mathbb Z_{>0}$, take the paired WZW model \eqref{3.3}, common relative coset BRST reduction \eqref{3.8}, levels \eqref{3.2}, and boundary signs \eqref{2.9}. On its algebraic finite-energy domain, the following operators are mutually commuting:
+\begin{enumerate}
+ \item the corrected point-zero quadratics \eqref{3.12}--\eqref{3.13};
+ \item the two normalized quartic zero charges in each left simple ideal and the right diagonal block, defined by \eqref{4.7} and \eqref{4.16};
+ \item the finite-pole and infinity quantum KdV families \eqref{5.6}--\eqref{5.7}.
+\end{enumerate}
+They commute with the common gauge current action and the BRST differential, and with the specified translation-normalized quantum Hamiltonian in \eqref{6.5}. Each pair of quartic operators associated with the two zeros in a fixed block is nonzero and linearly independent in the physical coset/BRST representation. Their classical limits are the corresponding individual DS--Evans quartic charges. No claim of algebraic independence or completeness of the entire charge algebra is included.
+\end{theorem}
+
+\begin{proof}[Proof of commutativity and BRST closure]
+FY's exact period theorem applies to the residue cycles \eqref{4.5}; all normalizers are nonzero scalars. It gives, in each simple block,
+\begin{equation}
+ [\widehat Q_{1,4},\widehat Q_{2,4}]=0,\qquad
+ [\widehat Q_{i,4},H_q]=0 .\label{5.8}
+\end{equation}
+The Laurent expression \eqref{3.11} therefore proves the distinct-zero relations
+\begin{equation}
+ [\widehat Q_{1,4},\widehat Q_{2,2}]
+ =[\widehat Q_{1,2},\widehat Q_{2,4}]=0.\label{5.9}
+\end{equation}
+Section~\ref{sec:B} also supplies an explicit rational change of basis between point and period quadratics at $M=1$. Distinct left ideals commute. Left and right actions commute on the paired representation, so all mixed $g$--$h$ relations vanish.
+
+The state-level assertion uses FY's definition (4.4.56) and Proposition~4.4.2, rather than only its theorem about integrated operators. For every nonnegative total-current mode,
+\begin{equation}
+ \Delta x_m\varsigma_3=D_z^{(3,s)}G_m^x
+ \quad\Longrightarrow\quad
+ \Delta x_m\Res_a(w\varsigma_3\,\dd z)
+ =\Res_a\partial_z(wG_m^x)\,\dd z=0,\qquad m\ge0.
+\end{equation}
+Thus the spectrally integrated quartic state is annihilated by every nonnegative mode of the total affine current. Its field lies in that affine commutant; this is stronger than invariance under the finite-dimensional Lie algebra alone or a statement about a single Fourier mode. For a left block, $\W_{i,4}^{g,r}$ has regular OPE with $A_r$. It also has regular OPE with $A_{3-r}$. Both terms in \eqref{5.2}, and all their normally ordered differential polynomials, have regular OPE with the completed left quartic. This proves its mixed commutativity with the infinity family.
+
+At a finite pole, $T_q^R$ has regular OPE with $D_q$, and with every $D_p$ for $p\ne q$. Each right FY density is a normally ordered polynomial in these currents and their derivatives. Repeated noncommutative Wick identities therefore give
+\begin{equation}
+ T_q^R(u)Y(\varsigma_3^h(z),v)\sim0,
+ \qquad
+ T_q^R(u)Y(\W_{i,4}^h,v)\sim0.\label{5.11}
+\end{equation}
+No spectral integration is needed for the first equality. All quantum KdV densities in $T_q^R$ obey the same relation. The remaining left/finite and right/infinity pairs commute by opposite chirality. Different finite-pole cosets commute by disjoint site support, while each individual Virasoro hierarchy commutes by its quantum KdV construction.
+
+Every charge centralizes the relevant total diagonal $\h$ current. It acts trivially on auxiliary currents and ghosts; hence its commutator with each term in \eqref{3.8} vanishes. The charges are BRST closed before taking cohomology. There is no discarded BRST-exact remainder in these mixed relations: their representatives already commute. Nontriviality and Hamiltonian conservation are proved in Section~\ref{sec:6}.
+\end{proof}
+
+\subsection{A complete nontrivial local calculation}
+\label{sec:5.3}
+
+The cancellation in \eqref{5.11} depends on real quantum counterterms. At one pole let $A,B$ be the two basic-level-$\ell$ currents, $D=A+B$, and $S_X=\frac12\normal{X^2}$. Define a raw current-unit complementary square
+\begin{equation}
+ \Theta_0=S_A+S_B-\tfrac12S_D=\tfrac14\normal{(A-B)^2}.
+\end{equation}
+Sugawara contraction gives
+\begin{equation}
+ [D^a{}_\lambda(S_A+S_B)]=(\ell+2)\lambda D^a,
+ \quad [D^a{}_\lambda S_D]=(2\ell+2)\lambda D^a,
+ \quad [D^a{}_\lambda\Theta_0]=\lambda D^a.\label{5.13}
+\end{equation}
+The unique repair within $\Theta_0+aS_D$ is
+\begin{equation}
+ \Theta_c=\Theta_0-\frac{S_D}{2(\ell+1)}=(\ell+2)T_C,
+ \qquad[D^a{}_\lambda\Theta_c]=0.\label{5.14}
+\end{equation}
+This current-unit normalization is distinguished from the translation-fixed physical normalization in \eqref{5.6}; both have the same required invariant leading symbol after their stated scalar factors.
+
+Now take the explicit quartic fields $W_0=\normal{\Theta_0\Theta_0}$ and $W_c=\normal{\Theta_c\Theta_c}$. The noncommutative Wick formula \cite{DeSoleKac2006} gives the entire singular bracket
+\begin{align}
+ [D^a{}_\lambda W_0]
+ &=\lambda\bigl(\normal{D^a\Theta_0}+\normal{\Theta_0D^a}\bigr)
+ +\int_0^\lambda\lambda\mu D^a\dd\mu\nonumber\\
+ &=\lambda\bigl(\normal{D^a\Theta_0}+\normal{\Theta_0D^a}\bigr)
+ +\tfrac12\lambda^3D^a .\label{5.15}
+\end{align}
+Equivalently,
+\begin{equation}
+ D^a(u)W_0(v)\sim\frac{3D^a(v)}{(u-v)^4}
+ +\frac{\normal{D^a\Theta_0}+\normal{\Theta_0D^a}}{(u-v)^2}.\label{5.16}
+\end{equation}
+There are no omitted first- or third-order poles in this displayed normal-product convention. The exact counterterm is
+\begin{equation}
+ W_c=W_0-a\bigl(\normal{\Theta_0S_D}+\normal{S_D\Theta_0}\bigr)
+ +a^2\normal{S_DS_D},\qquad a=\frac1{2(\ell+1)},\label{5.17}
+\end{equation}
+and its Ward OPE is regular. At the finite poles $a=1/14,1/10,1/14$; at infinity $a=1/34$. With rescaled physical currents the first term in \eqref{5.15} is order $\hbar^2$ and the last is order $\hbar^4$, so the correction disappears in the classical limit.
+
+This calculation checks a quartic gauge remainder, its exact local repair, and the current-commutant input used in the genuine Gaudin/pole mixed OPE \eqref{5.11}. An independent all-mode argument starts from $[D_m,S_{A,n}+S_{B,n}]=(\ell+2)mD_{m+n}$ and $[D_m,S_{D,n}]=(2\ell+2)mD_{m+n}$. The repaired combination commutes for every pair of integers $m,n$. Normal ordering, derivatives and the finite spectral residues preserve this exact identity. The accompanying universal PBW computation exhausts all singular products of the quartic field, rather than testing a truncated Hilbert-space matrix.
+
+\section{Quantum integrability and general conditions}
+\label{sec:6}
+
+\subsection{Nontrivial BRST classes and genuine quartic operators}
+
+Nonzero state, nonzero integrated operator, and algebraically independent family are distinct assertions. We prove the first two and linear independence across the two zeros in each block.
+
+For $M=1$ the pure-site quartic PBW coefficients of the two normalized left states are
+\begin{equation}
+ \begin{pmatrix}
+ \frac{11399407}{1193808}&\frac{575}{63}&\frac{643789}{3581424}\\[1mm]
+ \frac{643789}{3581424}&\frac{575}{63}&\frac{11399407}{1193808}
+ \end{pmatrix}.\label{6.1}
+\end{equation}
+The analogous right matrix is given in Appendix~\ref{sec:A}; both have rank two. More generally, a positive Laplace representation of the first-chamber scalar integral gives a measure on $t_1,t_2>0$ proportional to
+\begin{equation}
+ (t_1+t_2)^{a-1}t_1^{b-1}t_2^{a-1}e^{-t_1-2t_2}\dd t_1\dd t_2,
+ \qquad a=9\iota_sM,\quad b=6\iota_sM .\label{6.2}
+\end{equation}
+In the scaled currents $\JJ=\hbar I$, the pure site-0 and site-2 quartic coefficients are $A=\mathbb E[(t_1+t_2)^4]/(a)_4$ and $B=\mathbb E[t_2^4]/(a)_4$. Hence $A>B>0$. Reflection exchanges them for the second zero, so $A^2-B^2>0$ proves independence for every $M$.
+
+The maximal ideal of the universal integrable-level vacuum module is generated by $(e_\theta t^{-1})^{\ell_q+1}\vac$, of weight $\ell_q+1\ge5$ \cite{Arakawa2017}. Thus all weight-four universal states inject into the actual simple numerator VOA. A state with a nonzero four-current PBW component also cannot be the translation of a weight-three state.
+
+There is a direct operator witness. Write $T=L_{-1}^{\mathcal A_M}$ and $L_j=L_j^{\mathcal A_M}$ for numerator Virasoro operators. For a homogeneous weight-four coset state $W$, the conformal zero mode $o(W)$ obeys
+\begin{equation}
+ o(W)L_{-4}^{\mathcal C}\vac
+ =12W-6T L_1W+5T^2L_2W-\tfrac52T^3L_3W.\label{6.3}
+\end{equation}
+This follows from the VOA Virasoro commutator and the vacuum creation axiom. The denominator diagonal-affine Sugawara part of $L_{-4}$ drops out because $W$ lies in its commutant. Every term after $12W$ has current degree at most three. The quartic PBW component therefore cannot vanish. FY's Fourier map differs from $o(W)$ only by lower-weight cylinder-coordinate terms. Positive numerator Virasoro modes preserve the diagonal commutant, so these correction states remain coset states and contribute current degree at most three to this witness. They cannot cancel its quartic component. On the full paired model use $L_{-4}^{\mathcal C}\vac\otimes\overline{\vac}$ in the retained vacuum sector, or its opposite-chirality counterpart. This proves nonzero Fourier-zero operators, and the same argument applied to a linear combination proves independence across the two zeros. The standard relative coset--BRST identification then makes their action nonzero in physical cohomology. This is stronger than showing only $[Q_{\rm B},Q]=0$.
+
+The quartic invariant of $\slc$ is a square of the quadratic invariant; that does not turn its integral into a polynomial of the quadratic integrals. A regular constrained classical witness makes the distinction explicit. Let $v=(3,-2,-1)$, choose a unit $t\in\mathfrak{su}(2)$, and set
+\begin{equation}
+ \Gamma_q=(v_qf(x)t,-v_qf(x)t),\qquad\gamma_q=(g_q,g_q),\label{6.4}
+\end{equation}
+where the $g_q$ are constant and two have nonparallel axes. Their common stabilizer is discrete. Then $\Delta_q=0$, $\Gamma_\infty=0$, and $C_\infty=0$, while $\Gamma(\zeta_2)=0$ and $\Gamma(\zeta_1)=\frac{32}{3}f(t,-t)$. All quadratic zero and pole charges depend only on $\int f^2$, whereas the first quartic zero charge depends on $\int f^4$. The profiles $1$ and $\sqrt2\sin(x/R)$ have equal second moments but fourth moments $2\pi R$ and $3\pi R$. Consequently the quartic classical symbol is not a polynomial in the entire quadratic charge list on this family. Full algebraic independence of all quantum generators remains a separate question.
+
+\subsection{Conservation for the fixed boundary Hamiltonian}
+
+The actual quantum Hamiltonian of the chosen completion is
+\begin{equation}
+ \widehat H_{\rm phys}=\frac\hbar R
+ \left(L_0^{\mathcal C_M}+\bar L_0^{\mathcal C_M}-\frac{c_{\mathcal C_M}}{12}\right).
+ \label{6.5}
+\end{equation}
+It is the translation-normalized Sugawara completion of \eqref{2.12}. The stress decompositions are
+\begin{align}
+ T_{\mathcal C}^L&=\sum_{r=1}^2
+ \left(\sum_qT[J_{q,r}]-T[A_r]\right)+T_\infty^L,\label{6.6}\\
+ T_{\mathcal C}^R&=\sum_qT_q^R+\left(\sum_qT[D_q]-T[D_R]\right).\label{6.7}
+\end{align}
+All three types of spectral contribution are retained.
+
+For a simple block of total level $K_s$ the corrected quadratic residue identity is
+\begin{equation}
+ \sum_i\frac{s_1(\zeta_i)}{\phi_s'(\zeta_i)}
+ =-\frac{K_s+2}{K_s}\left(\sum_qT_q-T_{\rm total}\right).\label{6.8}
+\end{equation}
+Combining this with \eqref{3.12}--\eqref{3.13} reproduces the chain terms in \eqref{6.6}--\eqref{6.7} with coefficient $\hbar/R$. The finite-pole and infinity terms in \eqref{5.6}--\eqref{5.7}, multiplied by the original boundary coefficients, reproduce the other stresses with the same coefficient. This verifies the boundary Hamiltonian normalization explicitly; Ward regularity alone would not fix it.
+
+Each completed charge has Fourier degree zero and commutes with the denominator affine currents. It therefore commutes with both numerator and denominator $L_0$, and hence with \eqref{6.5}. The same follows by expressing the Hamiltonian in the common commuting algebra. On BRST cohomology an external multiplier term is invisible. At $M=1$, $c_{\mathcal C}=173/17$ and the cylinder vacuum energy is $-173/(204R)$ in this completion. No agreement of that number with an original four-dimensional vacuum amplitude is claimed.
+
+\subsection{A structural sufficient condition}
+
+The mixed part of the proof extends beyond $\slc$. Suppose a paired current representation for a reductive inclusion $\h\subset\g$ is available, with its actual embedding-index level matrix, noncritical Sugawara denominators, and a valid common gauge/BRST realization. Assume a commuting left family centralizes every mode of the total affine $\g$, and a commuting right family belongs to the algebra generated by the site affine $\h$ currents and centralizes their total affine $\h$. Then finite-pole cosets
+\begin{equation}
+ \Com(V^{\ell_q^h}(\h),V^{\ell_q^g}(\g))
+\end{equation}
+and the total-current infinity coset commute with these families exactly as in Theorem~\ref{thm:5.1}. This is a sufficient condition on existing operators, not an existence theorem for arbitrary higher Hamiltonians in a general semisimple algebra.
+
+For several simple ideals one must use the separate dual Coxeter shifts and the sum of embedding indices in each $\h$ factor. For an abelian factor the Sugawara inverse is the inverse induced level form. Unequal levels do not invalidate the commutant argument, but may change which spectral zeros coincide between sectors. Invariance under zero Lie-algebra modes alone is insufficient: \eqref{4.19} and \eqref{5.15} are explicit counterexamples to that shortcut. The quartic existence and same-sector commutation used here rely on the exact $\slc$ theorem.
+
+\section{Conclusion}
+\label{sec:7}
+
+An exact common quantum charge algebra has been constructed for the declared three-site, two-zero paired WZW completion. It contains the source-normalized quadratic zero charges, finite-level quartic charges attached to each zero by specified spectral chambers, and the finite-pole and infinity coset quantum KdV towers. The quartics centralize the common gauge current, act nontrivially on relative BRST cohomology, and are conserved by the fixed conformal boundary Hamiltonian. The result retains the composite origin of the right currents through paired WZW data and does not discard infinity.
+
+The two essential corrections are explicit. Bare evaluation of the FY state at a zero leaves a nonzero spectral-derivative Ward term; normalized spectral periods remove it and yield computable local semiclassical counterterms. Bare complementary-current powers likewise leave a quartic gauge anomaly; the true coset subtraction removes it. The source of mixed commutativity is the resulting nested affine commutants.
+
+The remaining four-dimensional issue is precise: construct a renormalized quantum reduction map from the original doubled 4dCS defect theory to this paired WZW/BRST completion, including the group-field composite prescription, measure, contact terms and Hamiltonian finite normalization. Other boundary-sign choices need an equally specified quantum Hamiltonian. General semisimple quartics, global gauge-bundle sectors, analytic self-adjointness and maximality or full algebraic independence of the common charge algebra are not established here. These limitations do not weaken the exact operator identities in the chosen model; they delimit what they prove about the original four-dimensional theory.
+
+\appendix
+\section{Exact residues and two-zero coefficient certificates}
+\label{sec:A}
+
+Every coefficient of $\varsigma_3$ has at most a fourth-order pole at a site. At $M=1$ one may compute the left first-zero state by the finite operation
+\begin{equation}
+ \Res_0(w_g\varsigma_3\dd z)
+ =\left.\frac1{12!}\partial_z^{12}
+ \left[(z-1)^{-6}(z-2)^{-9}z^4\varsigma_3(z)\right]\right|_{z=0}.\label{A.1}
+\end{equation}
+The analogous right operation has $21!$ and derivative order $21$, with $(z-1)^{-12}(z-2)^{-18}z^4\varsigma_3^h$. Reflection gives the second-zero operation. Together with \eqref{4.1} these are full explicit local densities, not an ansatz for unknown coefficients.
+
+For a fixed colour $r$, the unnormalized left coefficients of $(I_{-1}^{r,(q)})^4\vac$, with residue sites as rows and current sites as columns, are
+\begin{equation}
+ \begin{pmatrix}
+ -444576873/1048576&-26558675/65536&-8369257/1048576\\
+ 416&0&-416\\
+ 8369257/1048576&26558675/65536&444576873/1048576
+ \end{pmatrix}.\label{A.2}
+\end{equation}
+The upper-left minor is $345262775/2048$. The normalized right two-zero matrix is
+\begin{equation}
+ \begin{pmatrix}
+ \frac{12285318149101}{1009259250480}&\frac{2303}{195}&\frac{38138048713}{201851850096}\\[1mm]
+ \frac{38138048713}{201851850096}&\frac{2303}{195}&\frac{12285318149101}{1009259250480}
+ \end{pmatrix}.\label{A.3}
+\end{equation}
+The standalone rational program \texttt{residue\_symbols.py} obtains these numbers by Taylor convolution with exact fractions. Its output includes every scalar denominator and both unnormalized matrices.
+
+The positive measure \eqref{6.2} follows by writing the first-chamber weight, up to a constant phase, as $z^{-a}(1-z)^{-b}(2-z)^{-a}$. The Laplace parameters of the last two factors are $t_1,t_2$; the vertical integral constrains the first parameter to $t_1+t_2$. Shifting one exponent by four gives the rising-factorial coefficients used in the all-$M$ independence proof. This supplies a separate positivity proof of nonzero normalization.
+
+\section{Point quadratics versus period quadratics}
+\label{sec:B}
+
+At $M=1$, let $q_{i,2}=\frac12\LL_{i,1}(\varsigma_1)$, where $\varsigma_1=I_{-1}^aI_{-1}^a\vac$ and the normalized functional now uses $\mathscr P^{-1/2}$. Since $s_1=\frac12\varsigma_1+2D^{(1)}\Omega$, one has $q_{i,2}=\LL_{i,1}(s_1)$. Exact rational residues give
+\begin{align}
+ \begin{pmatrix}s_1^g(\zeta_1)\\s_1^g(\zeta_2)\end{pmatrix}
+ &=\frac1{56}\begin{pmatrix}67&-3\\-3&67\end{pmatrix}
+ \begin{pmatrix}q_{1,2}^g\\q_{2,2}^g\end{pmatrix},\label{B.1}\\
+ \begin{pmatrix}s_1^h(\zeta_1)\\s_1^h(\zeta_2)\end{pmatrix}
+ &=\frac1{3840}\begin{pmatrix}4193&-97\\-97&4193\end{pmatrix}
+ \begin{pmatrix}q_{1,2}^h\\q_{2,2}^h\end{pmatrix}.\label{B.2}
+\end{align}
+Thus exact commutation of quartic and quadratic FY periods directly implies both quartic--point-quadratic commutators at the actual levels. This numerical change of basis is not required for the general proof from the Laurent Hamiltonians, but makes the two-zero matching independently checkable.
+
+\section{OPE and PBW verification}
+\label{sec:C}
+
+\paragraph{FY Ward calculation.}
+The program \texttt{fy\_pbw.py} implements the full affine mode relations over $\mathbb Q(t)$ with $t^2=-2$, acting on the universal induced vacuum module. For levels $(6,4,6)$, it reduces the quartic state to $279$ PBW terms. It independently computes the first-current-mode action and the right side of \eqref{4.17} for every colour. Checks at the nine spectral values $1/2,3/2,3,4,5,6,7,8,9$ are exact. Each coefficient has denominator dividing $[z(z-1)(z-2)]^4$ and numerator degree at most eight, so these nine identities prove the corresponding rational identity for the declared site data. This is polynomial interpolation with a proved degree bound, not sampling used as a substitute for an operator theorem.
+
+\paragraph{Complementary quartic calculation.}
+The program \texttt{coset\_pbw.py} uses a separate Chevalley-basis implementation with symbolic $\ell$. It verifies \eqref{5.13} and every singular product of \eqref{5.16} and \eqref{5.17}. The corrected quartic state has $73$ PBW terms. Products with current modes $n=0,1,2,3,4$ exhaust the possible singular terms by conformal weight; $n\ge5$ vanish because the induced vacuum module has no negative weights. This is an exact universal calculation, not a truncation of an interacting Hilbert space.
+
+\paragraph{A Virasoro operator witness.}
+An independent exact mode program gives, on the span of $L_{-4}\vac,L_{-2}^2\vac$,
+\begin{equation}
+ \Ical_3-\Ical_3(\vac)=
+ \begin{pmatrix}
+ (29c+106)/3&6c+12\\
+ 12&(5c+94)/3
+ \end{pmatrix}.\label{C.1}
+\end{equation}
+The Gram determinant is $c^2(5c+22)/2>0$ for our positive central charges. Since $\Ical_1$ is scalar on this weight space and the displayed off-diagonal entry is nonzero, the pole/infinity quartic operator is not a polynomial of its quadratic operator. This is a nonvanishing witness; the universal commutation proofs do not rest on it.
+
+\paragraph{Mode conventions.}
+For the simple current Ward cancellation the physical-index mode identity is $[D_m,\Theta_{0,n}]=mD_{m+n}$. For the quartic raw field the safest universal expression uses VOA product indices:
+\begin{equation}
+ [D_{(m)}^a,W_{0,(n)}]
+ =mX^a_{(m+n-1)}+3\binom m3D^a_{(m+n-3)},\quad
+ X^a=\normal{D^a\Theta_0}+\normal{\Theta_0D^a} .
+\end{equation}
+This avoids identifying VOA residue modes with cylinder Fourier modes. Exact regular OPEs, which are the mixed theorem's input, imply vanishing commutators in either coordinate convention.
+
+\section{Formal saddle coefficients beyond first order}
+\label{sec:D}
+
+Let $\epsilon=\hbar/(n\iota_s)$ and $u=z-\zeta_i$. Expand $S$ about the critical point and use formal Gaussian moments
+\begin{equation}
+ \langle u^{2m}\rangle_0=(2m-1)!!\left(\frac\epsilon{\varphi'(\zeta_i)}\right)^m,
+ \qquad\langle u^{2m+1}\rangle_0=0.
+\end{equation}
+Divide the expansion of $\langle F\exp[-(S-S_0-\frac12\varphi'u^2)/\epsilon]\rangle_0$ by the same expression with $F=1$. This defines the normalized functional algebraically and proves its integration-by-parts identity to all formal orders. For the left quartic first zero,
+\begin{align}
+ \LL_{1,3}^g={}&\operatorname{ev}_{1/2}\Bigg[1
+ -\hbar\left(\frac{\partial_z}{192}+\frac{\partial_z^2}{128}\right)\nonumber\\
+ &+\hbar^2\left(-\frac{49\partial_z}{36864}
+ -\frac{97\partial_z^2}{73728}
+ +\frac{5\partial_z^3}{73728}+\frac{\partial_z^4}{32768}\right)
+ +O(\hbar^3)\Bigg].\label{D.2}
+\end{align}
+Reflection reverses odd spectral derivatives for the second zero; replacing $\hbar$ by $\hbar/2$ gives the right diagonal block. The exact rational script \texttt{formal\_saddles.py} computes through $\hbar^3$ and checks integration by parts through that order on polynomial and pole-rational test functions. These checks validate the coefficients; the formal proof and exact residue definition supply the all-orders statements.
+
+For distinct zero germs the FY product identities have no $z=w$ singularity, and the two formal functionals kill their respective twisted derivatives. The remaining worldsheet translate has zero Fourier integral. Hence the semiclassical expansions of \eqref{5.8} and \eqref{5.9} commute to every formal order. No finite-order statement about higher spins is promoted to an exact all-spin theorem.
+
+\section{A failed chiral substitute for the paired theory}
+\label{sec:E}
+
+There is a useful explicit obstruction to a different proposed quantization. In a chiral differential-operator realization on $SL(2)$, commuting left and right affine actions have levels $\ell$ and $-\ell-4$ \cite{ArkhipovGaitsgory2000}. Six such factors would give the diagonal conjugation current level $-24$. Adding only one $\slc$ adjoint ghost system gives the nilpotence coefficient
+\begin{equation}
+ -24+4=-20\ne0 .
+\end{equation}
+With the basic-orthonormal ghost convention of \eqref{3.8},
+\begin{equation}
+ Q_{\rm B}^2=-10\oint\frac{\dd u}{2\pi i}\normal{\partial c^a c_a}.
+\end{equation}
+The script \texttt{brst\_anomaly\_check.py} verifies the ghost shift by both explicit fermionic contractions and the adjoint-matrix trace. This is an obstruction to that single-chiral-VOA substitute, not an unavoidable anomaly in the nonchiral vector-gauged WZW model. Adding an auxiliary level $+20$ would change that substitute. The construction in this report instead uses the paired theory and its standard level $-2L-4$ coset BRST auxiliary sector.
+
+\section{Scope of the results}
+
+The following table distinguishes the pole-compatibility theorem from its conditional applications.
+\begin{center}
+\begin{tabular}{p{.45\textwidth}p{.43\textwidth}}
+\toprule
+Statement&Status\\\midrule
+Quartic spectral-period existence and unconstrained commutation&Established FY theorem, applied with verified levels and cycles\\
+Two zero-labelled quartic lifts for $M\ge1$&Proved in the specified paired WZW completion; exact residues and classical limit\\
+Mixed finite-pole/infinity commutativity&Proved by affine commutants; no omitted BRST remainder\\
+BRST closure and nonzero quartic action&Proved in the stated relative coset modules\\
+Conservation for signs \eqref{2.9}&Proved for the translation-normalized quantum Hamiltonian\\
+First local counterterm and Ward remainder&Exact formulas; independent universal PBW verification\\
+Identification with original quantum 4dCS reduction&Unresolved\\
+General semisimple higher-spin existence, completeness, analytic operator closures&Unresolved\\\bottomrule
+\end{tabular}
+\end{center}
+
+
+\bibliographystyle{JHEP}
+\bibliography{references}
+\end{document}

@@ -1,0 +1,2253 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{iftex}
+\ifPDFTeX\pdfoutput=1\fi
+% The unmodified official SISSA jheppub.sty is distributed beside this file.
+\usepackage{jheppub}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsthm,mathtools,booktabs,microtype,xcolor}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+% Keep the detailed contents on one page without altering jheppub.sty.
+\let\fulltableofcontents\tableofcontents
+\renewcommand{\tableofcontents}{\begingroup\footnotesize\fulltableofcontents\endgroup}
+
+\abstract{We study the rational fundamental--dual mixed reflection equation
+for $V=\mathbb C^N$, $N\geq3$. For numerical matrices and an arbitrary
+meromorphic scalar multiplier, we give a necessary and sufficient
+classification: every nonzero two-parameter pair has a fixed common image
+line, a square-zero rank-one physical matrix, and a symmetric rank-one
+auxiliary matrix; the multiplier is uniquely determined. Consequently
+no nonzero numerical pair survives either a common scalar convention or
+orientation-dependent normalizations obeying inverse-crossing identities.
+At a fixed physical spectral parameter, the unmodified numerical equation has
+precisely the rank-one family at $u=-N/4$.
+For operator-valued matrices with an arbitrary meromorphic scalar
+multiplier, we prove that any finite-dimensional shared boundary space
+and any generically invertible auxiliary matrix force the physical
+matrix to vanish. The proof combines vanishing trace words, a preserved
+nilpotent filtration, polynomial rationalization, Schur's lemma and a
+projective polynomial-pencil argument that removes the scalar multiplier.
+No global spectral continuation is assumed. We also construct
+a noncommuting pair with two singular reflection matrices and nonzero
+products, and determine a sharp boundary dimension within its factorized
+class. Finally, a Clifford fixed-slice solution gives a positive benchmark
+and explains why known matrix product states remain compatible with the
+full two-parameter obstruction. Within the class of nonzero fixed-slice
+tensors with $Y(v)=vI+L$ and an irreducible block algebra, orthogonal
+covariance gives sharp
+boundary dimensions two for $N=3,4$ and four for $N=5,6$ in that class.
+All classification and nonexistence
+statements are proved; accompanying exact computations check the
+identities and examples.}
+\keywords{Integrable Spin Chains, Boundary Integrability, Quantum Groups}
+\title{Singular and Operator-Valued Mixed Reflections}
+\author{Wentao Zeng}
+\preprint{1 December 2026}
+\makeatletter
+\renewcommand{\@fpheader}{}
+\makeatother
+\renewcommand{\afterLogoSpace}{}
+\hypersetup{colorlinks=true, linkcolor=blue, citecolor=blue, urlcolor=blue,
+  pdfborder={0 0 0}, pdfauthor={Wentao Zeng},
+  pdftitle={Singular and Operator-Valued Mixed Reflections}}
+\begin{document}
+\maketitle
+\clearpage
+
+\section{Introduction}
+
+Which singular solutions of the mixed reflection equation survive a change of scalar normalization?
+An alternating rational spin chain uses both the fundamental representation
+and its dual. A reflection that preserves one of these representations and
+a reflection that exchanges them therefore involve different bulk channels.
+Their mixed consistency equation is especially restrictive. In the ABJM
+normalization, Liu, Bai, Shao and Wu formulated the two-parameter equation
+and conjectured that a nonzero numerical physical block cannot coexist
+with an invertible auxiliary block \cite{LiuBaiShaoWu2026}, section 3.2.
+The related fixed-parameter chiral $KT$ problem, including Clifford
+operator-valued one-site states, is studied by Bai, Yang and Shao
+\cite{BaiYangShao2026}, sections 3.1 and 4.1.
+
+The distinction between independent spectral parameters and a fixed
+preparation parameter is essential. A nonzero meromorphic family cannot
+be supported at one spectral point, whereas a local tensor used to prepare
+a state may be specified at precisely that point. Similarly, an auxiliary
+matrix can be generically invertible while becoming singular at the value
+chosen in a rank argument. We treat these distinctions explicitly.
+
+Our first result is a full numerical classification with an arbitrary
+two-variable scalar multiplier. It gives a normalization-independent
+obstruction to an invertible auxiliary matrix and a precise description
+of the singular exceptions. It also shows that the two relative scalar
+factors needed for those exceptions cannot be a single repeated function.
+Even independent factors are incompatible with algebraic inverse crossing.
+This addresses the scalar ambiguity that arises when comparing polynomial
+spin-chain conventions with Wilson-line crossing amplitudes
+\cite{CostelloWittenYamazakiI,CostelloWittenYamazakiII}.
+
+The second result treats arbitrary finite-dimensional shared internal
+spaces. In the original polynomial convention the obstruction strengthens
+from $\tr_W K=0$ to the vanishing of every boundary trace word, and then to
+$K=0$ itself. No commutativity of boundary operators, irreducibility,
+polynomial spectral ansatz, or value at spectral infinity is assumed.
+An additional projective-pencil argument proves that any meromorphic
+scalar multiplier in a putative solution must be independent of the
+physical spectral parameter. A block embedding then removes the remaining
+multiplier. Thus the full equation prevents a finite-dimensional
+operator-valued escape under every scalar normalization whenever the
+auxiliary matrix is generically invertible. The argument works on local
+spectral domains and does not assume global single-valued continuation.
+
+There are nevertheless meaningful positive examples once a hypothesis is
+changed. We give a four-dimensional boundary representation with two
+singular matrices whose noncommuting products are nonzero. Its dimension
+is minimal within the displayed factorized physical branch. Its trace
+words vanish, so this example alone gives no nonzero periodic matrix
+product state. The Clifford fixed-slice construction has a different
+behavior: it has a generically invertible auxiliary matrix and a nonzero
+periodic state. These examples identify the exact scope of the obstruction.
+
+The companion article \cite{GeometryCompanion} uses the numerical
+inverse-crossing corollary and the finite-dimensional theorem to study
+ordinary four-dimensional Chern--Simons theory with outer automorphism
+defects. Its canonical-Casimir formal obstruction uses different hypotheses
+and is not identified with the polynomial theorem here.
+
+\paragraph{Organization and status.}
+Section~\ref{sec:2} fixes the tensor conventions.
+Section~\ref{sec:3} proves the fixed-slice
+classification. Section~\ref{sec:4} proves the arbitrary
+scalar classification and its normalization corollaries.
+Sections~\ref{sec:5} and \ref{sec:6} prove the
+finite-dimensional operator theorem in the unmodified convention.
+Section~\ref{sec:7} proves its
+normalization-independent extension. Sections~\ref{sec:8}
+and \ref{sec:10} give positive examples with different
+assumptions. The mathematical arguments and computations are provided for
+independent checking. This draft makes no claim to an exhaustive
+bibliographic priority search, an all-orders quantum defect construction,
+or a new ABJM boundary state.
+
+\section{Conventions and basic contractions}
+\label{sec:2}
+
+Let $V=\mathbb C^N$ with a fixed basis and the corresponding dual basis.
+We use the numerical realizations
+\begin{equation}
+ P=\sum_{i,j}E_{ij}\otimes E_{ji},\qquad
+ C=\sum_{i,j}E_{ij}\otimes E_{ij}=\Omega\varepsilon,
+ \qquad \Omega=\sum_i e_i\otimes e^i,
+ \label{2.1}
+\end{equation}
+where $P$ acts on $V\otimes V$ and
+$\varepsilon(x\otimes\phi)=\phi(x)$ on $V\otimes V^*$.
+Thus $P^2=I$, $C^2=NC$, and $C$ has rank one. Numerical matrices for
+these two different tensor spaces are compared only in the stated dual
+bases; the map $T:V^*\to V$ supplies the actual change of second factor.
+Set
+\begin{equation}
+ c=\frac N2,\qquad R(t)=tI+P,\qquad
+ \bar R(t)=-(t+c)I+C,\qquad a=u-v,\quad b=u+v.
+ \label{2.2}
+\end{equation}
+The leg-reversed matrices have the same numerical entries in these
+conventions. The unmodified relation is
+\begin{equation}
+ R(a)K_1(u)R(b)T_2(v)
+ =T_2(v)\bar R(b)K_1(u)\bar R(a).
+ \label{2.3}
+\end{equation}
+All spectral identities hold on products of nonempty connected open
+domains and extend meromorphically. ``Nonzero'' means not identically
+zero; ``generically invertible'' means the determinant is not identically
+zero. No SP or SNP reflection equation for either factor is imposed.
+
+For a numerical $X$, put $A=R(a)X_1R(b)$ and
+$B=\bar R(b)X_1\bar R(a)$. Useful coefficients are
+\begin{align}
+ F_A&=Nab+a+b,&
+ F_B&=N(a+c)(b+c)-(a+b+2c),\\
+ \tr_2 A&=F_A X+(\tr X)I,&
+ \tr_2 B&=F_B X+(\tr X)I,\\
+ F_B-F_A&=(N^2-4)(u+N/4).
+ \label{2.6}
+\end{align}
+These formulas use $\tr_2 P=\tr_2 C=I$ and
+$\tr_2(PX_1P)=\tr_2(CX_1C)=(\tr X)I$.
+If $T$ is invertible, partial trace is invariant under the similarity
+$A=T_2BT_2^{-1}$. This is the elementary obstruction, but its zero at
+$u=-N/4$ requires a separate argument.
+
+The numerical equation is covariant under
+\begin{equation}
+ X\longmapsto gXg^{-1},\qquad
+ T\longmapsto gTg^{\mathsf T},\qquad g\in\GL(V).
+ \label{2.7}
+\end{equation}
+Indeed $P$ commutes with $g\otimes g$, and $C$ with
+$g\otimes g^{-\mathsf T}$. The transpose of a numerical matrix denotes
+the ordinary transpose in the chosen dual bases, without complex
+conjugation. For operator-valued matrices we never use a partial transpose
+to reverse the order of boundary operators.
+% Self-contained fixed-slice proof, independently audited against the user's
+% earlier classification manuscript.  This is an integration fragment.
+
+\section{The fixed-slice classification in the polynomial convention}
+\label{sec:3}
+
+Let $V=\mathbb C^N$, $N\geq3$, $c=N/2$, and fix $u\in\mathbb C$.
+For a constant matrix $X\in\operatorname{End}V$ and a meromorphic map
+$T(v):V^*\to V$ on a nonempty connected open domain, consider
+\begin{equation}
+ R(u-v)X_1R(u+v)T_2(v)
+ =T_2(v)\bar R(u+v)X_1\bar R(u-v).
+ \label{3.1}
+\end{equation}
+Here $R(t)=tI+P$, $\bar R(t)=-(t+c)I+C$, and
+$C=\Omega\varepsilon$ with $\varepsilon(x\otimes\phi)=\phi(x)$.
+
+\begin{samepage}
+\begin{theorem}
+\label{thm:3.1}
+Apart from $X=0$ or $T\equiv0$, all solutions of
+\eqref{3.1} are
+\begin{equation}
+ u=-\frac N4,\qquad X=pr^{\mathsf T},\qquad
+ r^{\mathsf T}p=0,\qquad T(v)=\eta(v)pp^{\mathsf T},
+ \label{3.2}
+\end{equation}
+where $p,r$ are fixed nonzero vectors and $\eta$ is a nonzero
+meromorphic scalar.  In particular both generic ranks equal one and
+$X^2=0$.
+\end{theorem}
+\end{samepage}
+
+Put $a=u-v$, $b=u+v$, $d=ab-(a+c)(b+c)=-c(2u+c)$, and write
+$A=R(a)X_1R(b)$ and $B=\bar R(b)X_1\bar R(a)$.
+The elementary expansions are
+\begin{align}
+ A&=abX_1+aX_1P+bPX_1+X_2,\\
+ B&=(a+c)(b+c)X_1-(b+c)X_1C-(a+c)CX_1
+          +(\operatorname{tr}X)C.
+ \label{3.4}
+\end{align}
+Their first partial traces, without any assumption on $T$, give
+\begin{equation}
+ (2u+N)(XT+TX^{\mathsf T})
+ =\left(Nu+\frac{N^2}{4}+1\right)(\operatorname{tr}X)T.
+ \label{3.5}
+\end{equation}
+
+\subsection{Excluding a generically invertible auxiliary map}
+
+Suppose $X\neq0$ and $T$ is generically invertible.  Then
+$A=T_2BT_2^{-1}$, so the second partial traces coincide.  Directly,
+\begin{equation}
+ \operatorname{tr}_2(A-B)
+ =-(N^2-4)\left(u+\frac N4\right)X.
+\end{equation}
+Thus $u=-N/4$.  Set $h=N/4$.  After cancelling the common term
+$(h^2-v^2)X_1$, the similarity is $L=T_2MT_2^{-1}$, where
+\begin{align}
+ L(v)&=(-h-v)X_1P+(-h+v)PX_1+X_2,\\
+ M(v)&=(-h-v)X_1C+(-h+v)CX_1+(\operatorname{tr}X)C.
+\end{align}
+The image of $M$ lies in the span of $X_1\Omega$ and $\Omega$;
+hence $\operatorname{rank}L(v)\leq2$ on an open set.
+Every $3\times3$ minor of the polynomial matrix $L(v)$ vanishes
+identically.  In particular, $\operatorname{rank}L(h)\leq2$.
+But
+\[
+ L(h)P=(P-cI)X_1.
+\]
+As $c>1$ and $P$ has eigenvalues $\pm1$, the first factor is invertible,
+so $\operatorname{rank}L(h)=N\operatorname{rank}X\geq N>2$.
+This contradiction proves that $T$ must be generically singular.
+Only polynomial minors of $L$ were specialized; $T(h)$ need not exist
+or be invertible.
+
+\subsection{Invariant images and the square-zero block}
+
+At a generic regular $v$, let $U=\operatorname{im}T(v)$.
+Then $0<\dim U<N$ and $A(V\otimes U)\subseteq V\otimes U$.
+For $y\in U$, $x\in V$, and $\pi:V\to V/U$, the latter inclusion reads
+\begin{equation}
+ aXy\otimes\pi(x)+by\otimes\pi(Xx)+x\otimes\pi(Xy)=0.
+\end{equation}
+Taking $x=y$ gives $XU\subseteq U$ whenever $b+1\neq0$.
+For generic $a,b\neq0$ the remaining equation is
+\[
+ aX|_U\otimes I+bI\otimes X_{V/U}=0.
+\]
+It follows that $X|_U=\lambda I$, $X_{V/U}=\mu I$, and
+$a\lambda+b\mu=0$.  Both scalars lie in the finite spectrum of the
+fixed matrix $X$.
+
+If $u\neq0$, the relation
+$u(\lambda+\mu)+v(\mu-\lambda)=0$ allows no pair other than
+$(0,0)$ for all but finitely many $v$.  Therefore
+$X^2=0$, $XT=0$, and $\operatorname{im}X\subseteq U$ generically.
+This argument permits $U$ to vary with $v$.
+
+If $u=0$, the same relation gives $\lambda=\mu$ and hence
+$X=\lambda I+J$, where $\lambda=\operatorname{tr}X/N$,
+$J^2=0$, and $JT=0$.
+Equation \eqref{3.5} at $u=0$ becomes
+\[
+ TJ^{\mathsf T}=(c^2-1)\lambda T.
+\]
+Right multiplication once more by $J^{\mathsf T}$ shows
+$((c^2-1)\lambda)^2T=0$.
+Because $T$ is nonzero and $c^2\neq1$, $\lambda=0$.
+Thus in every case
+\begin{equation}
+ X^2=0,\quad \operatorname{tr}X=0,\quad XT=0,
+ \quad\operatorname{im}X\subseteq\operatorname{im}T.
+ \label{3.10}
+\end{equation}
+
+Choose $0\neq x\in\ker X$ and $\phi\in V^*$ with $\phi(x)=1$.
+Applying \eqref{3.1} to $x\otimes\phi$, its left side
+vanishes by \eqref{3.10}.  The only term remaining
+on the right is $-(b+c)(X\otimes I)(I\otimes T)\Omega$.
+Hence
+\begin{equation}
+ XT^{\mathsf T}=0.
+ \label{3.11}
+\end{equation}
+The equality extends meromorphically from generic $v$.
+
+\subsection{The contraction channel fixes the ranks and the slice}
+
+Substituting \eqref{3.10} and
+\eqref{3.11} in the equation leaves
+\begin{equation}
+ (dI+bP)(X\otimes T)+(a+c)T_2CX_1=0.
+ \label{3.12}
+\end{equation}
+For fixed $u$, $dI+bP$ is invertible for generic $v$ because its two
+eigenvalues are $d\pm b$.  The map $T_2CX_1$ has rank one when
+$X,T\neq0$.  Therefore
+$\operatorname{rank}X\operatorname{rank}T=1$.
+The image inclusion now gives a common line, so write
+$X=pr^{\mathsf T}$ and $T=ps^{\mathsf T}$, with
+$r^{\mathsf T}p=0$.
+Equation \eqref{3.12} reduces to
+\[
+ (d+b)ps^{\mathsf T}+(a+c)sp^{\mathsf T}=0.
+\]
+Projecting its output to $V/\mathbb Cp$ forces $s=\eta p$.
+The final scalar condition is
+\[
+ d+b+a+c=(1-c)(2u+c)=0.
+\]
+Since $c>1$, this is $u=-c/2=-N/4$.
+Choose a nonzero component $p_i$; then
+$\eta(v)=T_{ii}(v)/p_i^2$ is meromorphic, establishing the asserted
+form on the whole domain.
+
+Conversely, for $X=pr^{\mathsf T}$, $r^{\mathsf T}p=0$, and
+$T=\eta pp^{\mathsf T}$, direct substitution gives the exact residual
+\begin{equation}
+ AT_2-T_2B=(1-c)(2u+c)(X\otimes T).
+\end{equation}
+It vanishes at the asserted slice, proving sufficiency.
+All nonzero pairs are covariantly equivalent to
+$X=E_{12}$, $T(v)=\eta(v)E_{11}$ under
+$X\mapsto gXg^{-1}$ and $T\mapsto gTg^{\mathsf T}$.
+
+\paragraph{Two independent parameters.}
+If $K(u)$ and $T(v)$ solve the unmodified full equation and neither
+is identically zero, every regular $u$ with $K(u)\neq0$ would have
+to equal $-N/4$.  A nonzero meromorphic matrix cannot be supported on
+one point.  The identity theorem therefore gives $K\equiv0$, a
+contradiction.  This proves the full numerical no-go without an
+invertibility hypothesis.
+
+\paragraph{The exceptional dimension.}
+The restriction $N\geq3$ is essential.  At $N=2$, $c=1$,
+$K(u)=I_2$ and $T(v)=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$
+satisfy the full equation and are invertible.  The scalar equations
+used above then have different kernels; none of the conclusions is
+claimed for that dimension.
+
+\section{Complete classification with an arbitrary scalar multiplier}
+\label{sec:4}
+
+Retain the conventions of section~\ref{sec:2}, and now allow
+an arbitrary nonzero meromorphic scalar function of two variables:
+\begin{equation}
+ A(u,v)T_2(v)=\chi(a,b)T_2(v)B(u,v),\qquad
+ A=R(a)K_1(u)R(b),\quad B=\bar R(b)K_1(u)\bar R(a).
+ \label{4.1}
+\end{equation}
+No separation assumption is made on $\chi$. The classification will
+force a separated expression whenever both numerical matrices are
+nonzero.
+\begin{samepage}
+\begin{theorem}
+\label{thm:4.1}
+Suppose that both numerical meromorphic matrices $K$ and $T$ in
+\eqref{4.1} are not identically zero.  Such a pair exists
+if and only if
+\begin{equation}
+ \chi(a,b)=\frac{b(a+1)}{(a+c)(b+c-1)}.
+ \label{4.2}
+\end{equation}
+All nonzero pairs are precisely
+\begin{equation}
+ K(u)=p\rho(u)^{\mathsf T},\qquad
+ T(v)=\eta(v)pp^{\mathsf T},\qquad
+ \rho(u)^{\mathsf T}p=0,
+ \label{4.3}
+\end{equation}
+where $p\in\mathbb C^N\setminus\{0\}$ is fixed, $\rho$ is a
+nonzero meromorphic covector-valued function, and $\eta$ is a nonzero
+meromorphic scalar.  If one initially writes $\chi(a,b)=h_-(a)h_+(b)$, its factors must be
+\[
+ h_-(t)=q\frac{t+1}{t+c},\qquad
+ h_+(t)=q^{-1}\frac{t}{t+c-1},\qquad q\in\mathbb C^\times.
+\]
+As always, $K\equiv0$ or $T\equiv0$ gives trivial branches for arbitrary
+normalizations.
+\end{theorem}
+\end{samepage}
+\subsection{The auxiliary matrix must be singular}
+\begin{samepage}
+\begin{lemma}
+\label{thm:4.2}
+For $X\in\operatorname{End}(\mathbb C^N)$, $N\geq3$, define the linear map
+\[
+ \mathcal L_X(Y)_{ij,kl}
+ =-(XY)_{il}\delta_{jk}+Y_{il}X_{jk}
+  +(XY^{\mathsf T})_{ij}\delta_{kl}-Y_{ji}X_{lk}.
+\]
+If $X$ is not scalar, its kernel is nonzero if and only if
+\[
+ X=\alpha\mathbf1+pr^{\mathsf T},\qquad
+ r^{\mathsf T}p=0,\qquad p,r\neq0.
+\]
+In this case $\ker\mathcal L_X=\mathbb C pp^{\mathsf T}$.
+If $X$ is scalar, $\mathcal L_X=0$.
+\end{lemma}
+\end{samepage}
+\begin{proof}
+Write $t=\operatorname{tr}X$ and $Z=X-t\mathbf1/N$.
+Contraction over $j=k$, and over $k=l$, respectively, gives
+\begin{align}
+ -NXY+tY+XY^{\mathsf T}-Y^{\mathsf T}X^{\mathsf T}&=0,\\
+ -XY+YX^{\mathsf T}+NXY^{\mathsf T}-tY^{\mathsf T}&=0.
+\end{align}
+Subtract the transpose of the second equality from the first.
+The result is $ZY+YZ^{\mathsf T}=0$.
+Substitution into the first equality yields $NZY=2ZY^{\mathsf T}$.
+Transposing and reusing the first relation yields
+$NZY^{\mathsf T}=2ZY$.  Since $N^2-4\neq0$,
+\[
+ ZY=ZY^{\mathsf T}=0.
+\]
+The remaining components of $\mathcal L_Z(Y)=0$ are
+\[
+ Y_{il}Z_{jk}=Y_{ji}Z_{lk}.
+\]
+Suppose $Z\neq0$ and $Y\neq0$.  Choose a nonzero column $p$ of $Z$
+and an index $j_0$ with $p_{j_0}\neq0$.  The displayed relation gives
+$Y_{il}=p_lY_{j_0i}/p_{j_0}$, so $Y=q p^{\mathsf T}$.
+Putting this back into the same relation shows $q$ is proportional to
+$p$, hence $Y=\beta pp^{\mathsf T}$ with $\beta\neq0$.
+Applying the relation to every column of $Z$ shows that each is
+proportional to $p$.  Thus $Z=pr^{\mathsf T}$, and $ZY=0$ implies
+$r^{\mathsf T}p=0$.  Conversely these data give
+$\mathcal L_X(pp^{\mathsf T})=0$ by substitution.
+\end{proof}
+
+\begin{samepage}
+\begin{proposition}
+\label{thm:4.3}
+For $N\geq3$, let $\chi(u,v)$ be any nonzero meromorphic scalar of two
+independent variables.  The full numerical equation
+\[
+ A(u,v)T_2(v)=\chi(u,v)T_2(v)B(u,v)
+\]
+has no solution with $K\not\equiv0$ and $T$ generically invertible.
+No separability condition is needed.
+\end{proposition}
+\end{samepage}
+\begin{proof}
+Partial trace over the second factor gives
+\[
+ (F_A-\chi F_B)K+(1-\chi)\operatorname{tr}(K)\mathbf1=0.
+\]
+If both the scalar and traceless components of $K$ are nonzero on an
+open set, they force $\chi=1$ and $F_A=F_B$, impossible for an open set
+of $u$ when $N\geq3$.  Thus one may work on an open set on which either
+$K$ is scalar or $\operatorname{tr}K=0$.
+
+For scalar $K=\alpha\mathbf1$, $\alpha\neq0$, the equation is
+\[
+ qT_2+2u(T_1P+\chi T_2\mathsf C)=0,
+ \qquad q=ab+1-\chi(a+c)(b+c).
+\]
+Its $(ij,kl)$ component with $i=k$ distinct from $j,l$ forces
+$qT_{jl}=0$.  Hence $q=0$ for nonzero $T$.
+If $u\neq0$, taking $j=k\neq l$ then forces every $T_{il}=0$.
+The scalar case is consequently impossible on an open set of $u$.
+
+For the traceless case, fix any regular $u$ with $X=K(u)\neq0$.
+The partial-trace identity requires $\chi=F_A/F_B$ as a meromorphic
+identity in $v$.  After clearing $F_B$, the equation is a polynomial
+linear system in the entries of $T(v)$.
+Its leading coefficient, at degree $v^3$, is $-N\mathcal L_X$:
+indeed $F_B=-Nv^2+O(1)$, $F_B-F_A$ is independent of $v$, and the
+coefficient of $v$ in $AT_2-T_2B$ is exactly $\mathcal L_X(T)$.
+
+A polynomial matrix with a nonzero meromorphic kernel on an open set
+has a nonzero kernel over $\mathbb C(v)$: otherwise some maximal
+square minor would be a nonzero polynomial and the kernel would vanish
+generically.  Choose a nonzero rational vector in that kernel and take
+its highest nonzero Laurent coefficient at infinity, denoted $Y_0$.
+The degree-$v^3$ term gives $\mathcal L_X(Y_0)=0$.
+Lemma~\ref{thm:4.2}, together with $\operatorname{tr}X=0$,
+therefore forces $X$ to be rank one and square-zero.
+After the covariant transformation $X\mapsto gXg^{-1}$,
+$T\mapsto gTg^{\mathsf T}$, put $X=E_{12}$.
+
+The component of the original equation with $i\neq1$, $j\neq1$,
+$k=2$, $l=1$ is simply
+\[
+ \chi(a+c)T_{ji}=0.
+\]
+Thus the entire $(N-1)\times(N-1)$ block of $T$ outside its first row
+and first column vanishes.  This gives $\operatorname{rank}T\leq2<N$,
+a contradiction.  The rational kernel was used only to determine the
+constant matrix $X$; no rationality assumption has been made on the
+original invertible function $T$.
+\end{proof}
+
+\subsection{Image invariance removes the semisimple part}
+
+Fix a regular $u\neq0$ with $X=K(u)\neq0$.  At a generic $v$, let
+$U=\operatorname{im}T(v)$, a nonzero proper subspace of $V$.
+Since $\chi$ is a nonzero scalar at such a point,
+$A(V\otimes U)\subseteq V\otimes U$.
+For $y\in U$ and $p\in V$,
+\[
+ A(p\otimes y)=abXp\otimes y+aXy\otimes p
+                 +by\otimes Xp+p\otimes Xy.
+\]
+Applying $\mathbf1\otimes\pi$, with $\pi:V\to V/U$, and first taking
+$p=y$, shows $XU\subseteq U$ outside the finite set $b=-1$.
+For generic nonzero $a,b$ the remaining equation on $U\otimes(V/U)$ is
+\[
+ aX|_U\otimes\mathbf1+b\mathbf1\otimes X_{V/U}=0.
+\]
+Thus $X|_U=\lambda\mathbf1$ and $X_{V/U}=\mu\mathbf1$, where
+$a\lambda+b\mu=0$.  Both $\lambda,\mu$ belong to the finite spectrum
+of the fixed matrix $X$.  As $v$ varies on an open set and $u\neq0$,
+only $\lambda=\mu=0$ can occur generically.  Consequently
+\begin{equation}
+ X^2=0,\quad \operatorname{tr}X=0,\quad XT=0,
+ \quad\operatorname{im}X\subseteq\operatorname{im}T.
+ \label{4.6}
+\end{equation}
+These statements suffice on the dense open set $u\neq0$; the final
+classification then extends across $u=0$ meromorphically.
+
+Take $0\neq p_0\in\ker X$ and $q\in V^*$ with $q(p_0)=1$.
+The left side of \eqref{4.1} applied to $p_0\otimes q$
+vanishes.  The right side reduces to
+$-\chi(b+c)(X\otimes\mathbf1)(\mathbf1\otimes T)\Omega$.
+It follows that
+\begin{equation}
+ XT^{\mathsf T}=0.
+ \label{4.7}
+\end{equation}
+Using these equalities, the full equation becomes
+\begin{equation}
+ (D\mathbf1+bP)(X\otimes T)
+ +\chi(a+c)T_2\mathsf C X_1=0,
+ \qquad D=ab-\chi(a+c)(b+c).
+ \label{4.8}
+\end{equation}
+The map $T_2\mathsf C X_1$ has rank exactly one whenever $X,T\neq0$:
+it is the outer product of the nonzero vector
+$Q_T=(\mathbf1\otimes T)\Omega$ and the nonzero covector
+$\varepsilon(X\otimes\mathbf1)$.
+
+\subsection{The generic rank argument}
+
+First suppose $D^2-b^2$ does not vanish identically.
+The first factor in \eqref{4.8} is then
+invertible on a nonempty open set.  Therefore
+$\operatorname{rank}X\,\operatorname{rank}T\leq1$,
+so both ranks equal one generically.  Because their image lines agree,
+write $X=p r^{\mathsf T}$ and $T=p s^{\mathsf T}$, with
+$r^{\mathsf T}p=0$.  Equation \eqref{4.8}
+reduces to
+\[
+ (D+b)ps^{\mathsf T}+\chi(a+c)sp^{\mathsf T}=0.
+\]
+Projection of the output to $V/\mathbb Cp$ forces $s$ to be proportional
+to $p$.  Its remaining scalar coefficient is
+\[
+ D+b+\chi(a+c)=b(a+1)-\chi(a+c)(b+c-1)=0,
+\]
+which is precisely \eqref{4.2}.
+Fixing one generic $u$ shows that the image line of $T(v)$ is constant;
+then varying $u$ shows that the same fixed line is the image of $K(u)$.
+This gives \eqref{4.3} on a dense open set and hence
+as a meromorphic identity.
+Choose an index $i$ with $p_i\neq0$. Then
+$\rho_j(u)=K_{ij}(u)/p_i$ and
+$\eta(v)=T_{ii}(v)/p_i^2$ are meromorphic on the original connected
+domains. Thus this parametrization requires neither a moving choice of
+image vector nor a square root with a possible monodromy.
+
+\subsection{The two degenerate rank branches}
+
+It remains to exclude $D^2=b^2$ identically.  On a connected open
+parameter set, one of $D=b$ and $D=-b$ then holds identically.
+Let $r=\dim\operatorname{im}X$ and $s=\dim\operatorname{im}T$,
+so $1\leq r\leq s$.  For subspaces $U\subseteq Z$ with dimensions
+$r,s$, respectively,
+\begin{align}
+ \operatorname{rank}(\mathbf1+P)|_{U\otimes Z}
+ &=rs-\frac{r(r-1)}2,\\
+ \operatorname{rank}(P-\mathbf1)|_{U\otimes Z}
+ &=rs-\frac{r(r+1)}2.
+ \label{4.10}
+\end{align}
+To see this, the kernels consist of $\wedge^2U$ and
+$\operatorname{Sym}^2U$, respectively: symmetry or antisymmetry forces
+a tensor in $U\otimes Z$ to lie also in $Z\otimes U$, whose intersection
+with the first space is $U\otimes U$.
+
+If $D=b$, rank one on the right of
+\eqref{4.8} forces $r=s=1$ by the first formula.
+As above, $T$ is symmetric on the common image line and
+$2b+\chi(a+c)=0$.  But $D=b$ also gives
+$\chi=b(a-1)/((a+c)(b+c))$.
+Together these require $a+2b+2c-1=0$, which cannot hold for independent
+$a,b$ on an open set.
+
+If $D=-b$, the left side has antisymmetric image.  Hence $Q_T$ is
+antisymmetric, equivalently $T^{\mathsf T}=-T$.
+The second formula in \eqref{4.10}, together with the
+evenness of the rank of a skew matrix, forces $s=2$ and $r\in\{1,2\}$.
+Write $T=pq^{\mathsf T}-qp^{\mathsf T}$ with $p,q$ independent.
+As $\operatorname{im}X\subseteq\operatorname{span}\{p,q\}$, a direct
+exterior-product calculation gives
+\begin{equation}
+ (P-\mathbf1)(X\otimes T)=-T_2\mathsf C X_1.
+\end{equation}
+For completeness, if $Xx=p\alpha(x)+q\beta(x)$ then both sides applied
+to $x\otimes\varphi$ equal
+$(p\otimes q-q\otimes p)\varphi(Xx)$.
+Thus the reduced equation requires $\chi(a+c)=b$.
+Combining it with $D=-b$ gives $a-b=c-1$, again impossible on an open
+set of independent spectral parameters.  This eliminates both branches.
+
+Conversely, substitution of \eqref{4.3} gives the
+exact residual
+\begin{equation}
+ AT_2-\chi T_2B
+ =\big[b(a+1)-\chi(a+c)(b+c-1)\big](K\otimes T).
+\end{equation}
+It vanishes for \eqref{4.2}; this proves the theorem.
+
+
+\subsection{Consequences for a common scalar convention}
+\begin{samepage}
+\begin{corollary}
+\label{4.4}
+Let $f,g$ be nonzero meromorphic scalar functions on a common connected
+spectral domain, used at both occurrences of the corresponding
+$R$-matrix:
+\[
+ R_f(t)=f(t)R(t),\qquad \bar R_g(t)=g(t)\bar R(t).
+\]
+For $N\geq3$, the full two-parameter numerical mixed equation has only
+$K\equiv0$ or $T\equiv0$.  Neither matrix is assumed invertible.
+\end{corollary}
+\end{samepage}
+\begin{proof}
+To prove the corollary, set $h_-=h_+=h=g/f$.  Separation of variables
+in \eqref{4.2} would force the two rational functions
+$(t+1)/(t+c)$ and $t/(t+c-1)$ to be proportional.  Their ratio is
+\[
+ \frac{(t+1)(t+c-1)}{t(t+c)}
+ =1+\frac{c-1}{t(t+c)}.
+\]
+It is nonconstant for $c=N/2\neq1$.  The identity theorem on the common
+connected spectral domain therefore excludes any nonzero pair.
+
+
+\end{proof}
+\subsection{A fixed spectral slice can react differently}
+
+The full two-parameter corollary must not be applied to a single fixed
+slice.  For example, set
+\[
+ h(t)=\frac{t+1}{t+c},\qquad u=0,\qquad X=\mathbf1.
+\]
+Then
+\[
+ R(-v)R(v)=(1-v^2)\mathbf1,\qquad
+ \bar R(v)\bar R(-v)=(c^2-v^2)\mathbf1,
+\]
+and $h(-v)h(v)=(1-v^2)/(c^2-v^2)$.  Consequently every meromorphic
+$T(v)$, including invertible ones, satisfies the normalized fixed-slice
+equation.  This example proves that normalization independence of the
+full obstruction does not imply normalization independence of the
+fixed-slice classification.
+
+\subsection{Orientation-dependent factors constrained by inverse scattering}
+
+\begin{samepage}
+\begin{corollary}
+\label{4.5}
+Allow four independent nonzero meromorphic scalar functions on $\mathbb C$ by setting
+\[
+ R_{12}^{\mathrm{sc}}(t)=f_{12}(t)R(t),\quad
+ R_{21}^{\mathrm{sc}}(t)=f_{21}(t)R(t),\quad
+ \bar R_{12}^{\mathrm{sc}}(t)=g_{12}(t)\bar R(t),\quad
+ \bar R_{21}^{\mathrm{sc}}(t)=g_{21}(t)\bar R(t).
+\]
+Suppose the reversed crossings satisfy the algebraic inverse relations
+\[
+ R_{12}^{\mathrm{sc}}(t)R_{21}^{\mathrm{sc}}(-t)=\mathbf1,
+ \qquad
+ \bar R_{12}^{\mathrm{sc}}(t)\bar R_{21}^{\mathrm{sc}}(-t)=\mathbf1.
+\]
+For $N\geq3$, the associated full numerical mixed equation has only
+$K\equiv0$ or $T\equiv0$.
+\end{corollary}
+\end{samepage}
+\begin{proof}
+The scalar multiplier in the mixed equation is
+\[
+ \chi(a,b)=h_-(a)h_+(b),\quad
+ h_-(t)=\frac{g_{21}(t)}{f_{12}(t)},\quad
+ h_+(t)=\frac{g_{12}(t)}{f_{21}(t)}.
+\]
+The bare matrices obey
+\[
+ R(t)R(-t)=(1-t^2)\mathbf1,\qquad
+ \bar R(t)\bar R(-t)=(c^2-t^2)\mathbf1.
+\]
+Using unitarity for $R$ at $-t$ and for $\bar R$ at $t$ gives
+\begin{equation}
+ h_+(t)h_-(-t)=\frac{1-t^2}{c^2-t^2}.
+ \label{4.13}
+\end{equation}
+If a nonzero pair existed, Theorem~\ref{thm:4.1}
+would instead require
+\[
+ h_-(-t)h_+(t)=\frac{t(1-t)}{(c-t)(t+c-1)}.
+\]
+Equality of these rational functions requires
+\[
+ \frac{t}{t+c-1}=\frac{1+t}{c+t},
+\]
+after cancellation on an open set.  Cross multiplication yields
+$c-1=0$, contrary to $c=N/2>1$.
+All comparisons are meromorphic identities, so zeros at isolated values
+of $t$ do not affect the argument.
+\end{proof}
+
+This is algebraic unitarity, meaning invertibility of opposite
+crossings; it does not assert a positive-definite Hilbert-space inner
+product or physical Hermitian unitarity.  Its geometric use requires
+that the four factors actually represent the inverse crossings in the
+same line category.  The corollary alone does not establish that a
+proposed mixed Wilson-line network exists.
+
+\subsection{Why a first-order scalar check can miss the obstruction}
+
+Restore a formal parameter by writing $A=\hbar a$ and $B=\hbar b$.
+The two independent factors allowed by the exceptional singular
+classification become
+\[
+ H_-(z)=\frac{z+\hbar}{z+c\hbar},\qquad
+ H_+(z)=\frac{z}{z+(c-1)\hbar}.
+\]
+They have the same first-order expansion,
+\begin{align}
+ H_-(z)&=1-\frac{(c-1)\hbar}{z}
+       +\frac{c(c-1)\hbar^2}{z^2}+O(\hbar^3),\\
+ H_+(z)&=1-\frac{(c-1)\hbar}{z}
+       +\frac{(c-1)^2\hbar^2}{z^2}+O(\hbar^3).
+\end{align}
+Their difference at order $\hbar^2$ is
+$(c-1)\hbar^2/z^2$.  Equivalently, for
+$\chi_{\mathrm{req}}(A,B)=H_-(A)H_+(B)$,
+\[
+ \log\chi_{\mathrm{req}}(A,B)-\log\chi_{\mathrm{req}}(B,A)
+ =(c-1)\hbar^2\left(\frac1{A^2}-\frac1{B^2}\right)
+ +O(\hbar^3).
+\]
+Thus a calculation limited to the first formal order cannot detect this
+position dependence.  This statement is a formal expansion of an exact
+matrix identity, not an identification with a particular four-dimensional
+loop diagram or a claimed quantum anomaly.
+% Self-contained section draft; needs amsmath, amssymb, amsthm.
+\section{Trace words and a preserved boundary filtration}
+\label{sec:5}
+Let $V=\mathbb C^N$, $N\geq3$, and let $W$ be a finite-dimensional
+complex vector space of dimension $d$. We use the matrix realization
+$P=\sum E_{ij}\otimes E_{ji}$ and $C=\sum E_{ij}\otimes E_{ij}$, acting
+trivially on $W$. Write
+\[
+ K(u)=\sum_{i,j}E_{ij}\otimes K_{ij}(u),\qquad
+ Y(v)=\sum_{i,j}E_{ij}\otimes Y_{ij}(v).
+\]
+Both families are meromorphic, and $Y(v)$ is generically invertible.
+Throughout this section the scalar normalization of the mixed relation is
+\begin{equation}
+ R_{12}(u-v)K_{1W}(u)R_{12}(u+v)Y_{2W}(v)
+ =Y_{2W}(v)\bar R_{12}(u+v)K_{1W}(u)\bar R_{12}(u-v),
+ \label{5.1}
+\end{equation}
+where $R(t)=tI+P$ and $\bar R(t)=-(t+N/2)I+C$.
+The nilpotence results below concern this relation; arbitrary unequal
+scalar normalizations require a separate argument.
+
+\subsection{All boundary trace words vanish}
+\begin{samepage}
+\begin{theorem}
+\label{thm:5.1}
+For every $m\geq1$, all auxiliary indices and all regular spectral values,
+\begin{equation}
+ \operatorname{tr}_W\bigl[
+ K_{i_1j_1}(u_1)\cdots K_{i_mj_m}(u_m)\bigr]=0.
+ \label{5.2}
+\end{equation}
+Equivalently, for arbitrary $Q_1,\ldots,Q_{m-1}\in\operatorname{End}V$,
+\begin{equation}
+ \operatorname{tr}_W\bigl[K(u_1)(Q_1\otimes I_W)K(u_2)
+ \cdots(Q_{m-1}\otimes I_W)K(u_m)\bigr]=0.
+ \label{5.3}
+\end{equation}
+\end{theorem}
+\end{samepage}
+\begin{proof}
+Put $c=N/2$, $X_i=K_{1W}(u_i)$, and define
+\[
+ A_i(v)=R(u_i-v)X_iR(u_i+v),\quad
+ B_i(v)=\bar R(u_i+v)X_i\bar R(u_i-v).
+\]
+Equation~\eqref{5.1} says $A_i=Y_{2W}B_iY_{2W}^{-1}$.
+Since $Y_{2W}$ commutes with $Q_{i,1}$, the same similarity holds for the
+products $A_1Q_{1,1}\cdots Q_{m-1,1}A_m$ and their $B$ counterparts.
+Partial trace over $V_2\otimes W$ therefore identifies these two products.
+For fixed regular $u_i$ their partial traces are polynomials in $v$, so
+all coefficients agree even if $Y(v)$ is only meromorphic on an open set.
+
+Write $A_i=-v^2X_i+vD_i^P+E_i^P$ and
+$B_i=-v^2X_i+vD_i^C+E_i^C$, where
+\begin{align*}
+ D_i^P&=PX_i-X_iP,& D_i^C&=CX_i-X_iC,\\
+ E_i^P&=u_i^2X_i+u_i(PX_i+X_iP)+PX_iP,\\
+ E_i^C&=(u_i+c)^2X_i-(u_i+c)(CX_i+X_iC)+CX_iC.
+\end{align*}
+Let $\tau_2$ mean partial trace over $V_2$ alone. If $L,Z,R$ act on
+$V_1\otimes W$, elementary index contraction gives
+\begin{align}
+ \tau_2(LPR)&=LR=\tau_2(LCR),\\
+ \tau_2(LPZPR)&=L(I_V\otimes\operatorname{tr}_V Z)R
+              =\tau_2(LCZCR).
+ \label{5.5}
+\end{align}
+No commutativity of the entries in $\operatorname{End}W$ is used.
+Consequently,
+\begin{align}
+ \tau_2\bigl(L(E_i^P-E_i^C)R\bigr)
+ & =-(N^2-4)(u_i+N/4)LX_iR,\\
+ \tau_2\bigl(LD_i^PZD_j^PR\bigr)
+ & =\tau_2\bigl(LD_i^CZD_j^CR\bigr).
+ \label{5.7}
+\end{align}
+In the coefficient of $v^{2m-2}$, the terms containing two $D$ factors
+therefore cancel. Each of the $m$ remaining terms contains one $E$
+factor. The coefficient of the difference of the two partial traces is
+\begin{equation}
+ (-1)^m(N^2-4)\left(\sum_{i=1}^m u_i+\frac{mN}{4}\right)
+ \operatorname{tr}_W\bigl[K(u_1)Q_1\cdots Q_{m-1}K(u_m)\bigr].
+\end{equation}
+It vanishes identically. The scalar prefactor is nonzero on a dense open
+set of the independent spectral variables. Meromorphic continuation
+proves~\eqref{5.3} everywhere it is defined.
+Taking $Q_s=E_{j_s,i_{s+1}}$ and the $(i_1,j_m)$ matrix entry yields
+\eqref{5.2}.
+\end{proof}
+
+\begin{samepage}
+\begin{corollary}
+\label{thm:5.2}
+Let $\mathcal A\subset\operatorname{End}W$ be the nonunital associative
+algebra generated by all regular values of all $K_{ij}(u)$. Every element
+of $\mathcal A$ is nilpotent. There is a complete flag of $W$ on which
+all these generators act strictly triangularly. In particular
+$\mathcal A^d=0$ and $K(u)^d=0$.
+\end{corollary}
+\end{samepage}
+\begin{proof}
+An arbitrary power of an element of $\mathcal A$ is a linear combination
+of nonempty generator words and hence has zero trace by
+Theorem~\ref{thm:5.1}. Newton identities show that its
+characteristic polynomial is $t^d$. The Lie algebra underlying
+$\mathcal A$ thus consists entirely of nilpotent endomorphisms; Engel's
+theorem gives simultaneous strict triangularization. This also proves
+the claimed uniform nilpotence bound.
+\end{proof}
+
+\begin{samepage}
+\begin{corollary}
+Any periodic matrix product tensor obtained by taking a trace over $W$
+of a nonempty product of the blocks $K_{ij}(u)$ is zero. This includes
+inhomogeneous choices of the spectral parameters and arbitrary scalar
+linear combinations of local blocks. Thus a finite-dimensional solution
+with invertible $Y$ cannot produce a nonzero periodic MPS by using these
+blocks directly as the local tensor.
+\end{corollary}
+\end{samepage}
+This statement does not exclude open-boundary matrix elements, an
+additional boundary insertion, a different local tensor extracted from
+another relation, or infinite-dimensional boundary spaces. The full vanishing of $K$ will follow in section~\ref{sec:6}.
+
+\subsection{An invariant boundary filtration}
+Set $F_0=0$ and
+\[
+ F_s=\{w\in W:\mathcal A^s w=0\}.
+\]
+Then $F_d=W$ and $K_{ij}(u)F_s\subset F_{s-1}$.
+\begin{samepage}
+\begin{proposition}
+Every block $Y_{ij}(v)$ preserves every $F_s$. At every regular $v$ where $Y(v)$ is invertible, its restrictions and induced operators on $V\otimes(F_s/F_{s-1})$ are invertible.
+\end{proposition}
+\end{samepage}
+\begin{proof}
+First take $w\in F_1$. The right hand side of
+\eqref{5.1} kills $V_1\otimes V_2\otimes w$.
+For generic $u,v$, invertibility of $R(u-v)$ gives
+$K_{1W}(u)R(u+v)Y_{2W}(v)(V_1\otimes V_2\otimes w)=0$.
+Put $b=u+v$. Its $(i,j)$ output component on the input $e_p\otimes e_q$
+is
+\[
+ bK_{ip}(u)Y_{jq}(v)w+
+ \delta_{jp}\sum_k K_{ik}(u)Y_{kq}(v)w=0.
+\]
+For $j\ne p$ the first term vanishes. For $j=p$, let
+$Z_p=K_{ip}(u)Y_{pq}(v)w$. The equations are
+$bZ_p+\sum_k Z_k=0$. Summation gives $(b+N)\sum_kZ_k=0$;
+for generic $b$ all $Z_p$ vanish. Thus every $Y_{jq}(v)w$ is in $F_1$.
+Meromorphic continuation removes the generic restrictions.
+Since $Y(v)$ is injective, its restriction to the invariant
+finite-dimensional subspace $V\otimes F_1$ is invertible. The quotient
+$W/F_1$ inherits the same mixed relation and an invertible auxiliary
+matrix. Repeating the argument proves the assertion for the full
+annihilator filtration.
+\end{proof}
+This is a block triangular filtration for $Y$. It need not refine to a
+complete flag invariant under every $Y_{ij}$.
+
+% Final strengthening of operator_results.tex. This file uses the proved
+% word-trace theorem and invariant filtration from that companion fragment.
+\section{The complete finite-dimensional obstruction}
+\label{sec:6}
+The nilpotence and filtration results imply a complete nonexistence theorem. The argument uses only finite-dimensional
+linear algebra and the full independent spectral-parameter dependence.
+It does not assume that the original meromorphic $K(u)$ is rational.
+
+\begin{samepage}
+\begin{lemma}
+\label{thm:6.1}
+Let $U,V$ be connected nonempty open subsets of $\mathbb C$. Suppose a
+homogeneous linear system for an unknown vector $x(u)\in\mathbb C^q$
+has the form
+\[
+ M(u,v)x(u)=0\qquad(v\in V),
+\]
+where each matrix entry of $M$ is polynomial in $u$ and meromorphic in
+$v$. If the simultaneous system has a nonzero meromorphic solution on
+$U$, it has a nonzero polynomial solution $p(u)\in\mathbb C[u]^q$.
+\end{lemma}
+\end{samepage}
+\begin{proof}
+For every regular $v_0$, regard the rows of $M(u,v_0)$ as vectors in
+$\mathbb C(u)^q$. Their collective span has a finite basis, consisting
+of finitely many such rows. Let $M_0(u)$ be the resulting finite matrix.
+The given nonzero meromorphic solution belongs to its kernel over the
+field of meromorphic functions on $U$. A full-column-rank minor over
+$\mathbb C(u)$ would remain nonzero over that field, contradicting the
+existence of the solution. Thus $M_0$ has a nonzero rational kernel
+vector $r(u)$. Every row from every regular $v_0$ is a rational linear
+combination of the chosen rows, so $r$ solves the entire original
+system. Clearing a common denominator gives a nonzero polynomial
+solution. The identities extend meromorphically in $v$.
+\end{proof}
+
+\begin{samepage}
+\begin{lemma}
+\label{6.2}
+Let $S_a,S_b$ be finite-dimensional nonzero complex spaces and let
+$Y_a(v)$ and $Y_b(v)$ be generically invertible meromorphic matrices on
+$V\otimes S_a$ and $V\otimes S_b$, respectively. Assume that each space
+is irreducible under the unital algebra generated by all blocks
+$Y_{a,ij}(v)$ or $Y_{b,ij}(v)$ at all regular $v$.
+There is no nonzero meromorphic family
+$X(u):V\otimes S_b\to V\otimes S_a$ satisfying
+\begin{equation}
+ R(u-v)X_{1}(u)R(u+v)Y_{b,2}(v)
+ =Y_{a,2}(v)\bar R(u+v)X_{1}(u)\bar R(u-v).
+ \label{6.1}
+\end{equation}
+\end{lemma}
+\end{samepage}
+\begin{proof}
+The relation is a homogeneous linear system in the entries of $X(u)$
+whose coefficients have degree at most two in $u$. By
+Lemma~\ref{thm:6.1}, a nonzero meromorphic solution would
+imply a nonzero polynomial solution
+$X(u)=\sum_{k=0}^p u^kX_k$, $X_p\neq0$.
+The coefficient of $u^{p+2}$ is
+\[
+ X_{p,1}Y_{b,2}(v)=Y_{a,2}(v)X_{p,1}.
+\]
+Consequently every auxiliary block $(X_p)_{ij}:S_b\to S_a$
+intertwines every pair of corresponding auxiliary generators:
+\[
+ (X_p)_{ij}Y_{b,kl}(v)=Y_{a,kl}(v)(X_p)_{ij}.
+\]
+The two families are representations of the same free unital algebra
+with generators indexed by $(k,l,v)$. Schur's lemma implies that they
+must be isomorphic, since at least one $(X_p)_{ij}$ is nonzero. Fix an
+isomorphism $J:S_b\to S_a$. Every leading block is a scalar multiple
+of $J$, so $X_p=A_p\otimes J$ for a nonzero $A_p\in\operatorname{End}V$.
+
+Identify $S_b$ with $S_a$ using $J$. Equation
+\eqref{6.1} now has the same auxiliary matrix
+on both sides. Partial trace over $V_2\otimes S_a$ of the associated
+similarity gives
+\[
+ (N^2-4)(u+N/4)\operatorname{tr}_{S_a}X(u)=0.
+\]
+Hence $\operatorname{tr}_{S_a}X(u)$ is the zero polynomial. Its leading
+coefficient, however, is $(\dim S_a)A_p\neq0$, a contradiction.
+\end{proof}
+
+\begin{samepage}
+\begin{theorem}
+\label{6.3}
+Let $N\geq3$ and $0<\dim W<\infty$. Suppose that $K(u)$ and $Y(v)$ are
+meromorphic families on nonempty connected open spectral domains,
+$Y(v)$ is generically invertible, and the full two-parameter mixed
+relation~\eqref{5.1} holds. Then
+\begin{equation}
+ K(u)\equiv0.
+\end{equation}
+No rationality assumption on $K$ or $Y$, no individual SP or SNP
+reflection equation, and no irreducibility or complete reducibility
+assumption on the boundary degrees of freedom is required.
+\end{theorem}
+\end{samepage}
+\begin{proof}
+By Theorem~\ref{thm:5.1}, the algebra generated by the blocks of
+$K$ is nilpotent. Its annihilator filtration
+$0=F_0\subset F_1\subset\cdots\subset F_d=W$ is invariant under every
+block of $Y$, and every block of $K$ maps $F_s$ into $F_{s-1}$.
+Let $\mathcal B$ be the unital subalgebra of $\operatorname{End}W$
+generated by all regular values of all $Y_{ij}(v)$.
+On each quotient $F_s/F_{s-1}$ choose a composition series as a
+finite-dimensional $\mathcal B$-module, and lift these series to $W$.
+This produces a common filtration
+\[
+ 0=G_0\subset G_1\subset\cdots\subset G_\ell=W
+\]
+with simple nonzero $\mathcal B$-quotients. Relative to any vector-space
+splitting of this filtration, $Y(v)$ is block upper triangular and
+$K(u)$ is strictly block upper triangular. Indeed each newly inserted
+subspace lies between consecutive $F$ levels and its image under $K$
+lies in the lower entire $F$ level. The diagonal auxiliary blocks
+$Y_a(v)$ are generically invertible: the determinant of a block upper
+triangular $Y(v)$ is the product of their determinants, and the total
+determinant is not identically zero.
+
+If $K\not\equiv0$, choose a nonzero block $K_{ab}(u)$ of minimal
+positive distance $b-a$ from the diagonal. In the $(a,b)$ block of
+the mixed relation, all terms involving an intermediate filtration
+index contain a $K$ block at a smaller distance and hence vanish.
+The remaining equation is exactly
+\eqref{6.1} for $X=K_{ab}$ and the two simple
+diagonal auxiliary modules $Y_a,Y_b$. Lemma~\ref{6.2}
+excludes this nonzero block. Therefore $K$ is identically zero.
+\end{proof}
+
+\paragraph{Scope.}
+The theorem concerns the displayed, unmodified mixed equation and
+finite-dimensional shared boundary spaces with a generically invertible
+auxiliary reflection matrix. It excludes the proposed finite-dimensional
+operator-valued escape route under precisely those hypotheses. It does
+not classify pairs for which both reflection matrices are singular,
+fixed-$u$ relations, infinite-dimensional boundary representations, or genuinely altered
+relations containing additional junction operators. Merely replacing the
+shared space by two different finite boundary spaces does not evade the
+theorem: an unchanged heterogeneous relation with invertible $Y_a,Y_b$
+embeds into the theorem by taking $W=W_a\oplus W_b$, $Y=\operatorname{diag}(Y_a,Y_b)$,
+and $K$ in one off-diagonal block. 
+\section{The exact obstruction with an arbitrary scalar multiplier}
+\label{sec:7}
+The finite-dimensional theorem extends to every nonzero meromorphic
+scalar multiplier. Neither global continuation of that multiplier nor
+an asymptotic condition on the boundary matrices is needed.
+
+\begin{samepage}
+\begin{lemma}
+\label{thm:7.1}
+Let $N\geq3$, $c=N/2$, and let
+$X\in\operatorname{End}(V\otimes W)$. For every finite
+$s\in\mathbb C$, each of
+\[
+ R(s)X_{1W}=0,\quad X_{1W}R(s)=0,\quad
+ \bar R(s)X_{1W}=0,\quad X_{1W}\bar R(s)=0
+\]
+implies $X=0$.
+\end{lemma}
+\end{samepage}
+\begin{proof}
+Away from $s=\pm1$, $R(s)=sI+P$ is invertible. At $s=\pm1$,
+partial trace over the second auxiliary space gives $(Ns+1)X=0$,
+whose coefficient is nonzero. Likewise $\bar R(s)$ is invertible
+away from $s=\pm c$. At $s=-c$ it equals $C$, while at $s=c$ it
+equals $C-NI$. The second partial traces of their left or right
+products with $X_{1W}$ are $X$ and $(1-N^2)X$, respectively.
+No commutativity of the boundary entries is used.
+\end{proof}
+
+\begin{samepage}
+\begin{lemma}
+\label{7.2}
+Let $L(u),M(u)$ be $r\times q$ polynomial matrices of a common degree
+$d$, where $r\geq q>0$. Suppose both have column rank $q$ at every
+finite $u$, and that both degree-$d$ coefficient matrices also have
+column rank $q$. If on a connected nonempty open set $U$ a nonzero
+meromorphic vector $k(u)$ obeys
+\[
+ L(u)k(u)=\lambda(u)M(u)k(u)
+\]
+for a meromorphic scalar $\lambda(u)$, then $\lambda$ is constant.
+\end{lemma}
+\end{samepage}
+\begin{proof}
+Use homogeneous coordinates $[u_0:u_1]$ on the first projective line
+and set
+\[
+ L_h(u_0,u_1)=u_0^d L(u_1/u_0),\qquad
+ M_h(u_0,u_1)=u_0^d M(u_1/u_0).
+\]
+The hypotheses mean that both matrices have full column rank at every
+point of this projective line, including $[0:1]$, where their values
+are the leading coefficient matrices. For a second projective
+coordinate $[z_0:z_1]$, let
+\[
+ \mathcal Z=\left\{([u_0:u_1],[z_0:z_1]):
+ \operatorname{rank}(z_0L_h-z_1M_h)<q\right\}.
+\]
+Its defining maximal minors are bihomogeneous of degree $(dq,q)$,
+so $\mathcal Z$ is a closed algebraic subset of
+$\mathbb P^1\times\mathbb P^1$. Projection onto the second factor
+is a projective, hence proper, morphism: the image of a closed
+algebraic subset is closed \cite{StacksProject}. That image contains neither $z=0$ nor
+$z=\infty$, because $L_h$ and $M_h$ are everywhere injective.
+It is therefore a proper closed subset of $\mathbb P^1$, and hence
+a finite set.
+
+At every generic regular $u\in U$ the nonzero vector $k(u)$ places
+the point $(u,\lambda(u))$ in $\mathcal Z$. Thus the meromorphic
+function $\lambda$ takes values in a finite set on a dense open
+subset of the connected domain $U$. It is constant, as claimed.
+\end{proof}
+
+\begin{samepage}
+\begin{theorem}
+\label{7.3}
+Let $N\geq3$ and $0<\dim W<\infty$. Let $K(u)$ and $Y(v)$ be
+meromorphic on nonempty connected open spectral domains $U,V$,
+respectively, with $Y$ generically invertible. Let $\chi(u,v)$ be
+any nonzero meromorphic scalar on $U\times V$. If
+\begin{equation}
+ R(u-v)K_{1W}(u)R(u+v)Y_{2W}(v)
+ =\chi(u,v)Y_{2W}(v)\bar R(u+v)K_{1W}(u)\bar R(u-v),
+ \label{7.1}
+\end{equation}
+then $K\equiv0$. In particular the conclusion holds for arbitrary
+independent scalar factors $h_-(u-v)h_+(u+v)$ whenever that product
+is meromorphic on the stated spectral domain. No rationality, global
+continuation, inverse-crossing condition, or individual SP or SNP
+equation is required.
+\end{theorem}
+\end{samepage}
+\begin{proof}
+Suppose $K\not\equiv0$, and fix a generic regular $v\in V$ with
+$Y(v)$ invertible and
+\[
+ v\notin\{0,1,-1,c,-c\}.
+\]
+Consider the polynomial linear maps
+\begin{align*}
+ L_v(u)(X)&=R(u-v)X_{1W}R(u+v)Y_{2W}(v),\\
+ M_v(u)(X)&=Y_{2W}(v)\bar R(u+v)X_{1W}\bar R(u-v)
+\end{align*}
+from $\operatorname{End}(V\otimes W)$ into the full two-auxiliary
+matrix space. Their matrix representations have
+$q=N^2(\dim W)^2$ columns and degree two in $u$.
+
+For this $v$, the two factors $R(u-v)$ and $R(u+v)$ are never
+simultaneously singular at a finite $u$: otherwise
+$v\in\{0,\pm1\}$. If one factor is singular, invert the other
+factors and use Lemma~\ref{thm:7.1}.
+Thus $L_v(u)$ is injective for every finite $u$. Similarly the two
+crossed factors can be simultaneously singular only when
+$v\in\{0,\pm c\}$, so $M_v(u)$ is also injective for every finite
+$u$. Their leading coefficient maps are
+\[
+ X\longmapsto X_{1W}Y_{2W}(v),\qquad
+ X\longmapsto Y_{2W}(v)X_{1W},
+\]
+which are injective because $Y(v)$ is invertible. These leading maps
+are determined entirely by the bulk polynomials; no value or asymptotic
+expansion of $K(u)$ is taken.
+
+Apply Lemma~\ref{7.2} to the vector of entries of
+$K(u)$. It proves that $\chi(u,v)$ is independent of $u$ for each
+such generic $v$. The joint meromorphic identity consequently gives
+$\chi(u,v)=\lambda(v)$ for a nonzero meromorphic function on $V$.
+
+On $\widehat W=W\oplus W$, define
+\[
+ \widehat K(u)=
+ \begin{pmatrix}0&K(u)\\0&0\end{pmatrix},\qquad
+ \widehat Y(v)=
+ \begin{pmatrix}\lambda(v)Y(v)&0\\0&Y(v)\end{pmatrix}.
+\]
+The $(1,2)$ block of their unmodified mixed equation is precisely
+\eqref{7.1}, and all other blocks are
+zero. Since $\widehat Y$ is generically invertible, the complete
+finite-dimensional obstruction of
+Theorem~\ref{6.3} forces $\widehat K=0$.
+This contradicts the assumed nonzero $K$ and proves the theorem.
+\end{proof}
+
+\paragraph{Scope of normalization independence.}
+The theorem permits an arbitrary scalar multiplier on a local product
+of spectral domains, including multipliers with zeros, poles or local
+algebraic branches away from their branch points. It concerns the
+displayed independent two-parameter equation with a finite shared
+boundary space and a generically invertible auxiliary matrix. It does
+not apply to a fixed-$u$ tensor, a singular auxiliary matrix, an
+infinite-dimensional boundary space, or a genuinely modified equation
+with additional junction operators. The scalar-normalized numerical
+fixed-slice counterexample and the operator-valued Clifford benchmark
+therefore remain compatible with this result.
+
+
+An alternative proof of Lemma~\ref{7.2}, using bounded
+algebraic roots instead of projective morphisms, is provided in
+appendix~\ref{sec:B}.
+
+\section{A noncommuting solution with two singular reflection matrices}
+\label{sec:8}
+The finite-dimensional obstruction depends on generic invertibility of
+the auxiliary reflection matrix. Dropping that hypothesis admits genuine
+nonzero operator products, even though the numerical equation has no
+nonzero full two-parameter pair in the common normalization.
+
+Set $c=N/2$ and introduce
+\begin{align}
+ L(u,v)&=(u+v)(u-v+1)=u^2+u-v^2+v,\\
+ D(u,v)&=(u-v+c)(u+v+c-1)
+       =u^2+(N-1)u+c(c-1)-v^2+v.
+\end{align}
+For the numerical matrices $X=E_{12}$ and $T=E_{11}$, direct contraction
+of $P$ and $C$ gives
+\begin{align}
+ R(u-v)X_1R(u+v)T_2&=L(u,v)(X\otimes T),\\
+ T_2\bar R(u+v)X_1\bar R(u-v)&=D(u,v)(X\otimes T).
+ \label{8.4}
+\end{align}
+The two coefficients differ for $N\geq3$.
+
+Let $W=\mathbb C^4$ with ordered basis $(s,p_1,p_2,t)$, and use
+$E_{ab}=|a\rangle\langle b|$ for its matrix units. Put
+\[
+ p(u)=u^2+u,\qquad r(u)=u^2+(N-1)u+c(c-1),\qquad q(v)=-v^2+v,
+\]
+and define
+\begin{align}
+ A(u)&=r(u)E_{t,p_1}+E_{t,p_2}
+       +p(u)E_{p_1,s}+E_{p_2,s},\\
+ B(v)&=E_{p_1,s}+q(v)E_{p_2,s}
+       +E_{t,p_1}+q(v)E_{t,p_2}.
+ \label{8.6}
+\end{align}
+Equivalently,
+\[
+ A(u)=\begin{pmatrix}
+ 0&0&0&0\\p(u)&0&0&0\\1&0&0&0\\0&r(u)&1&0
+ \end{pmatrix},\qquad
+ B(v)=\begin{pmatrix}
+ 0&0&0&0\\1&0&0&0\\q(v)&0&0&0\\0&1&q(v)&0
+ \end{pmatrix}.
+\]
+Their only two-step products are
+\begin{equation}
+ A(u)B(v)=D(u,v)E_{ts},\qquad
+ B(v)A(u)=L(u,v)E_{ts}.
+ \label{8.7}
+\end{equation}
+
+\begin{samepage}
+\begin{proposition}
+For every $N\geq3$, the polynomial matrices
+\begin{equation}
+ K(u)=E_{12}\otimes A(u),\qquad
+ Y(v)=E_{11}\otimes B(v)
+ \label{8.8}
+\end{equation}
+satisfy the original full two-parameter mixed reflection equation.
+Both have rank two, and their embedded operators fail to commute at
+ generic spectral values. The two sides of the mixed relation are
+nonzero generically.
+\end{proposition}
+\end{samepage}
+\begin{proof}
+Combining~\eqref{8.4} and
+\eqref{8.7}, both sides are exactly
+\[
+ L(u,v)D(u,v)\,E_{12}\otimes E_{11}\otimes E_{ts}.
+\]
+The two nonzero column directions in each of $A$ and $B$ are independent,
+so both ranks equal two for every spectral value. Moreover
+\[
+ [K_{1W}(u),Y_{2W}(v)]
+ =(N-2)(u+N/4)\,E_{12}\otimes E_{11}\otimes E_{ts},
+\]
+which is not identically zero for $N\geq3$.
+\end{proof}
+
+\paragraph{What the example does and does not establish.}
+The equality is not made vacuous by setting both products to zero.
+It establishes that finite-dimensional, noncommuting, simultaneously
+singular representations of the displayed relation do exist.
+Nevertheless all $A(u)$ and $B(v)$ strictly increase the three-step
+filtration $\mathbb Cs\to\operatorname{span}(p_1,p_2)\to\mathbb Ct$.
+Every product of three such boundary operators is zero, and every
+nonempty trace word is zero. In particular the direct periodic MPS
+construction produces the zero state. This example is not a new
+nonzero chiral integrable boundary state, a nondegenerate quantum group,
+or a four-dimensional defect construction. It is an explicit algebraic
+counterexample to extending the finite-dimensional no-go theorem to the
+case in which both reflection matrices are singular.
+
+\paragraph{A general elementary construction.}
+The mechanism has a transparent finite-path interpretation. If two
+polynomials admit a common separated expansion
+$F(u,v)=\sum_{k=1}^m f_k(u)b_k(v)$ and
+$G(u,v)=\sum_{k=1}^m g_k(u)b_k(v)$, take
+$W=\mathbb Cs\oplus\mathbb C^m\oplus\mathbb Ct$ and set
+\[
+ A(u)=\sum_k\bigl(f_k(u)E_{t,p_k}+g_k(u)E_{p_k,s}\bigr),\qquad
+ B(v)=\sum_k b_k(v)(E_{p_k,s}+E_{t,p_k}).
+\]
+Then $AB=F E_{ts}$ and $BA=G E_{ts}$. The four-state example uses the
+two functions $b_1(v)=1$ and $b_2(v)=q(v)$. This elementary construction
+also explains its nilpotent and trace-degenerate character.
+
+\subsection{Four boundary states are minimal in this factorized sector}
+The construction also admits a limited but exact minimality statement.
+It concerns the prescribed physical factors $E_{12},E_{11}$, and must
+not be extrapolated to all operator-valued singular solutions.
+
+\begin{samepage}
+\begin{proposition}
+\label{8.2}
+Let $N\geq3$. Suppose meromorphic matrices $A(u),B(v)$ on a
+finite-dimensional space $W$ give a solution
+$K=E_{12}\otimes A(u)$, $Y=E_{11}\otimes B(v)$ of the full original
+mixed equation, and suppose $A(u)B(v)$ is not identically zero.
+Then $\dim W\geq4$. The example~\eqref{8.6}
+attains this minimum.
+\end{proposition}
+\end{samepage}
+\begin{proof}
+Equation~\eqref{8.4} reduces the problem to
+\begin{equation}
+ B(v)A(u)=\lambda(u,v)A(u)B(v),\qquad
+ \lambda(u,v)=\frac{L(u,v)}{D(u,v)}.
+ \label{8.9}
+\end{equation}
+For generic fixed $u$, $\lambda$ is a nonconstant function of $v$;
+for generic fixed $v$, it is a nonconstant function of $u$.
+It is also not a separated product of a function of $u$ and a function
+of $v$. Indeed, with $p,r,q$ as above,
+\[
+ \partial_u\partial_v\log\lambda
+ =-q'(v)\left[\frac{p'(u)}{(p(u)+q(v))^2}
+             -\frac{r'(u)}{(r(u)+q(v))^2}\right],
+\]
+which is not identically zero: the numerator
+$p'(u)D(u,v)^2-r'(u)L(u,v)^2$ has leading term
+$3(N-2)u^4$.
+
+Fix a generic $u$ and let $P_A$ be the spectral projection of $A(u)$
+onto its generalized zero-eigenspace. Relation
+\eqref{8.9} maps the generalized $\alpha$-eigenspace
+of $A$ under $B(v)$ into its generalized $\alpha/\lambda$-eigenspace.
+As $v$ varies, generic values of $\lambda$ avoid all ratios of the
+finitely many nonzero eigenvalues of the fixed matrix $A$.
+Consequently $B(v)$ kills every nonzero generalized eigenspace of $A$
+and preserves its zero-eigenspace. Meromorphic continuation yields
+$B=P_ABP_A$. Similarly, at a generic fixed $v$, one has
+$A=P_BAP_B$, with $P_B$ the zero-spectral projection of $B(v)$.
+For a chosen generic pair $(u,v)$, both spectral projections commute
+with both $A=A(u)$ and $B=B(v)$, and hence with each other.
+The nonzero product $AB$ for this pair is therefore supported on
+\[
+ E=\operatorname{im}(P_AP_B),
+\]
+where both operators are nilpotent. No parameter-independent space
+$E$ for the whole family has been assumed at this stage.
+
+If a nilpotent operator $A|_E$ had rank one while $AB\ne0$, the
+proportionality $BA=\lambda AB\ne0$ would force the nilpotent $B$ to
+act by a nonzero eigenvalue on the line $\operatorname{im}A$.
+This is impossible. Thus both nilpotent restrictions have rank at
+least two, so $\dim E\geq3$.
+Suppose now $\dim W\leq3$. Then necessarily $E=W$, $\dim W=3$, and
+both $A$ and $B$ are regular nilpotent $3\times3$ matrices at generic
+spectral values. Relation~\eqref{8.9} makes $B$
+preserve the unique Jordan flag of $A$. Since $B$ is also regular
+nilpotent, its unique Jordan flag is the same. Fixing a generic $u$
+and then a generic $v$ shows that this flag is independent of both
+spectral parameters.
+
+In a single basis adapted to that flag,
+\[
+ A=a_{12}(u)E_{12}+a_{23}(u)E_{23}+a_{13}(u)E_{13},\quad
+ B=b_{12}(v)E_{12}+b_{23}(v)E_{23}+b_{13}(v)E_{13},
+\]
+with the first-superdiagonal entries nonzero generically.
+Consequently
+\[
+ \lambda(u,v)=\frac{b_{12}(v)a_{23}(u)}{a_{12}(u)b_{23}(v)},
+\]
+a separated product, contradicting the mixed logarithmic derivative
+above. Therefore $\dim W\geq4$.
+\end{proof}
+% Follow-up to singular_operator_example.tex. This fragment fixes the scope
+% of the four-state example and gives a five-state simultaneous solution.
+\subsection{Individual reflection equations and a five-state extension}
+The mixed relation alone does not impose the individual reflection
+equations. We now check those equations explicitly. In the same numerical
+dual-basis convention, take the SP and SNP equations to mean
+\begin{align}
+ R(u-w)K_{1W}(u)R(u+w)K_{2W}(w)
+ &=K_{2W}(w)R(u+w)K_{1W}(u)R(u-w),
+ \label{8.10}\\
+ R(v-w)Y_{1W}(v)\bar R(v+w)Y_{2W}(w)
+ &=Y_{2W}(w)\bar R(v+w)Y_{1W}(v)R(v-w).
+ \label{8.11}
+\end{align}
+The tensor factors on either side are identified only through the stated
+fundamental and dual bases. In particular no transpose is used to reverse
+the order of the shared boundary operators.
+The SNP identity is a map from $V^*\otimes V^*\otimes W$ to
+$V\otimes V\otimes W$: its rightmost $R$ acts on the dual--dual
+channel and its leftmost $R$ acts on the fundamental--fundamental
+channel. Their identical numerical expressions do not identify $V$
+and $V^*$ as $SL_N$ modules.
+
+For $X=E_{12}$ and $T=E_{11}$, direct contraction gives
+\begin{align}
+ R(u-w)X_1R(u+w)X_2
+ &=X_2R(u+w)X_1R(u-w)
+   =(u+w)(u-w+1)X\otimes X,\\
+ R(v-w)T_1\bar R(v+w)T_2
+ &=T_2\bar R(v+w)T_1R(v-w)
+   =(v-w+1)(1-v-w-c)T\otimes T.
+\end{align}
+Consequently, for the factorized matrices
+$K(u)=X\otimes A(u)$ and $Y(v)=T\otimes B(v)$, the two individual
+equations are equivalent to
+\[
+ [A(u),A(w)]=0,\qquad [B(v),B(w)]=0,
+\]
+respectively, as meromorphic identities.
+
+The four-state example has
+\begin{align}
+ [A(u),A(w)]
+ &=(N-2)(w-u)\left[uw+\frac N4(u+w+1)\right]E_{ts},\\
+ B(v)B(w)&=[1+q(v)q(w)]E_{ts}=B(w)B(v).
+\end{align}
+It therefore satisfies the individual SNP equation for $Y$, but fails
+the individual SP equation for $K$. Its role above is precisely as a
+solution of the mixed equation; it is not claimed to solve the three
+equations simultaneously.
+
+There is a simple five-state extension which does solve all three.
+Let $W=\mathbb C^5$ have basis $(s,p_1,p_2,p_3,t)$, retain
+$p(u)=u^2+u$, $r(u)=u^2+(N-1)u+c(c-1)$ and $q(v)=-v^2+v$, and set
+\begin{align}
+ A(u)&=r(u)E_{t,p_1}+E_{t,p_2}+p(u)E_{t,p_3}
+       +p(u)E_{p_1,s}+E_{p_2,s}+r(u)E_{p_3,s},\\
+ B(v)&=E_{p_1,s}+q(v)E_{p_2,s}
+       +E_{t,p_1}+q(v)E_{t,p_2}.
+ \label{8.17}
+\end{align}
+The additional state changes the same-family products while preserving
+the two mixed products:
+\begin{align}
+ A(u)B(v)&=D(u,v)E_{ts},& B(v)A(u)&=L(u,v)E_{ts},\\
+ A(u)A(w)&=[r(u)p(w)+p(u)r(w)+1]E_{ts},\\
+ B(v)B(w)&=[1+q(v)q(w)]E_{ts}.
+\end{align}
+The last two expressions are symmetric under exchange of their spectral
+parameters. Thus $K=E_{12}\otimes A$ and $Y=E_{11}\otimes B$ satisfy
+the original mixed equation together with
+\eqref{8.10} and
+\eqref{8.11}. Both reflection matrices have rank
+two at every spectral value. Their mixed commutator is still
+\[
+ [K_{1W}(u),Y_{2W}(v)]
+ =(N-2)(u+N/4)E_{12}\otimes E_{11}\otimes E_{ts},
+\]
+and the products in all three displayed reflection relations are
+generically nonzero. Every boundary operator still follows the common
+three-level filtration
+$\mathbb Cs\to\operatorname{span}(p_1,p_2,p_3)\to\mathbb Ct$;
+all products of three such operators and all nonempty trace words vanish.
+This is a simultaneous solution of the three displayed relations with
+singular reflection matrices. It supplies neither an invertible
+reflection, a nonzero periodic MPS, nor a geometric defect construction.
+No minimality claim is made for its five-dimensional boundary space.
+\section{The fixed-slice trace dichotomy}
+\label{sec:9}
+Let $u=u_0$ be fixed, let $X\in\operatorname{End}(V\otimes W)$ be
+independent of the remaining spectral parameter, and assume that
+\begin{equation}
+ R(u_0-v)X_{1W}R(u_0+v)Y_{2W}(v)
+ =Y_{2W}(v)\bar R(u_0+v)X_{1W}\bar R(u_0-v)
+ \label{9.1}
+\end{equation}
+holds with finite-dimensional $W$ and generically invertible $Y(v)$.
+
+\begin{samepage}
+\begin{theorem}
+\label{thm:9.1}
+If $u_0\neq-N/4$, then every nonempty trace word of the blocks of $X$
+vanishes:
+\[
+ \operatorname{tr}_W(X_{i_1j_1}\cdots X_{i_mj_m})=0,
+ \qquad m\geq1.
+\]
+Thus the block algebra is nilpotent and every direct periodic MPS made
+from these blocks is zero. Consequently a nonzero finite-boundary
+periodic tensor satisfying~\eqref{9.1} can exist
+only at $u_0=-N/4$. The Clifford benchmark shows existence at that
+value for every $N\geq3$.
+\end{theorem}
+\end{samepage}
+\begin{proof}
+The inserted-word coefficient calculation of
+Theorem~\ref{thm:5.1} remains valid with all $u_i$ set to $u_0$
+and all $K(u_i)$ replaced by $X$. The coefficient is
+\[
+ (-1)^m m(N^2-4)(u_0+N/4)
+ \operatorname{tr}_W(XQ_1X\cdots Q_{m-1}X).
+\]
+It must vanish by partial-trace invariance under the same $Y(v)$.
+If $u_0\neq-N/4$, matrix-unit choices of the $Q_i$ isolate all block
+trace words. Nilpotence then follows as before. The sufficient
+Clifford example is proved separately in
+section~\ref{sec:10}.
+\end{proof}
+
+\paragraph{Nonzero operators need not vanish away from the selected slice.}
+Fix $u_0=0$, take $W=\mathbb C^2$, and set
+\[
+ X=I_N\otimes E_{12},\qquad
+ Y(v)=I_N\otimes
+ \begin{pmatrix}1-v^2&0\\0&c^2-v^2\end{pmatrix},\qquad c=N/2.
+\]
+Then $Y$ is generically invertible and $X\ne0$, while
+\[
+ R(-v)X_1R(v)=(1-v^2)X_1,\qquad
+ \bar R(v)X_1\bar R(-v)=(c^2-v^2)X_1.
+\]
+Since $X_1Y_2=(c^2-v^2)X_1$ and
+$Y_2X_1=(1-v^2)X_1$, equation~\eqref{9.1} holds
+exactly, with a nonzero common product at generic $v$.
+Also $[X_1,Y_2]=(c^2-1)X_1\neq0$ for $N\geq3$.
+All periodic trace tensors nevertheless vanish, as the theorem requires.
+The boundary dimension two is minimal for this nonzero $u_0=0$ problem:
+dimension one is excluded by the numerical fixed-slice theorem.
+Unlike the Clifford example, this strictly nilpotent tensor does not
+produce a nonzero periodic state.
+\section{A Clifford benchmark at the exceptional fixed spectral value}
+\label{sec:10}
+The full two-parameter theorem must not be read as a no-go theorem for
+all operator-valued KT pairs. A particularly useful benchmark is the
+Clifford construction of chiral one-site MPS; its $N=4$ realization is
+discussed in section 3.1 of Bai--Yang--Shao~\cite{BaiYangShao2026}.
+The general-$N$ auxiliary matrix below and its twisted Yangian
+identification already appear in Pozsgay--Piroli--Vernier
+\cite{PozsgayPiroliVernier2019}.
+We fix all block conventions explicitly, so no partial transpose is
+implicit in the following formulas.
+
+Let $\gamma_1,\ldots,\gamma_N\in\operatorname{End}W$ satisfy
+\[
+ \gamma_a\gamma_b+\gamma_b\gamma_a=2\delta_{ab}I_W.
+\]
+Finite-dimensional complex Clifford modules exist, for example with
+$d=2^{\lfloor N/2\rfloor}$. Define
+\begin{equation}
+ M_{ab}=\gamma_a\gamma_b,\qquad
+ Y_{ab}(s)=2s\delta_{ab}I_W+\gamma_a\gamma_b.
+ \label{10.1}
+\end{equation}
+Here the first index is the matrix row and the second is its column.
+Then $M^2=NM$, $\operatorname{rank}M=d$, and
+\begin{equation}
+ Y(s)^{-1}=\frac1{2s}I-\frac1{2s(2s+N)}M.
+ \label{10.2}
+\end{equation}
+The inverse is meromorphic, with possible poles at $s=0,-N/2$.
+
+\begin{samepage}
+\begin{proposition}
+For $c=N/2$, the pair~\eqref{10.1} obeys
+\begin{equation}
+ R_{12}(s)M_{1W}R_{12}(-s-c)Y_{2W}(s)
+ =Y_{2W}(s)\bar R_{12}(-s-c)M_{1W}\bar R_{12}(s).
+ \label{10.3}
+\end{equation}
+This is the slice $u=-N/4$, $v=-s-N/4$ of the mixed equation, with
+$K(u)$ fixed to $M$ only at that value of $u$.
+\end{proposition}
+\end{samepage}
+\begin{proof}
+Introduce the one-site tensor
+$|\Omega\rangle=\sum_a|a\rangle\gamma_a$, regarded as a map
+$W\to V\otimes W$. Clifford contraction gives the two local identities
+\begin{align}
+ R_{01}(s)|\Omega\rangle_1Y_{0W}(s)
+ &=Y_{0W}(s)\bar R_{01}(-s-c)|\Omega\rangle_1,\\
+ \bar R_{02}(s)|\Omega\rangle_2Y_{0W}(s)
+ &=Y_{0W}(s)R_{02}(-s-c)|\Omega\rangle_2.
+ \label{10.5}
+\end{align}
+For example, the first identity in components is
+\[
+ s[\gamma_k,Y_{\beta\alpha}]
+ +\gamma_\beta Y_{k\alpha}-Y_{\beta k}\gamma_\alpha=0,
+\]
+which follows immediately from
+$[\gamma_k,\gamma_\beta\gamma_\alpha]
+=2\delta_{k\beta}\gamma_\alpha-2\delta_{k\alpha}\gamma_\beta$.
+For the second identity use
+$\sum_j\gamma_jY_{j\alpha}=(2s+N)\gamma_\alpha$,
+$\sum_jY_{\beta j}\gamma_j=(2s+N)\gamma_\beta$, and $2c=N$.
+Composing the two identities, retaining the order of all boundary
+operators, gives the two-site KT relation for coefficients
+$\gamma_a\gamma_b$. Reshuffling the second physical index with
+$\bar R(s)^{ab}_{cd}=R(-s-c)^{ad}_{cb}$ gives exactly
+\eqref{10.3} in the convention
+\eqref{10.1}. This also provides a direct component
+verification of the fixed-slice equation.
+\end{proof}
+
+\paragraph{Why no contradiction arises.}
+The finite-dimensional theorem uses independent $u_1,\ldots,u_m$ and
+then the highest $u$ coefficient of a polynomial solution. It cannot be
+applied when the physical reflection matrix is defined only at
+$u=-N/4$. Indeed the trace-word coefficient
+$(N^2-4)(\sum_i u_i+mN/4)$ vanishes on this fixed slice.
+Also $[M_{1W},Y_{2W}(s)]$ is nonzero. The numerical fixed-slice rank
+extension, which subtracts a scalar multiple of $M_1$ from both sides of
+a similarity, depends on commuting the numerical $M_1$ through the
+second auxiliary matrix; that step is unavailable here.
+
+At the two especially tempting rank-evaluation points,
+\[
+ \operatorname{rank}Y(0)=d,\qquad
+ \operatorname{rank}Y(-N/2)=(N-1)d.
+\]
+Thus $Y$ is singular at both points even though it is generically
+invertible. At $s=-N/2$, for example,
+$M_{1W}P_{12}Y_{2W}(-N/2)=P_{12}M_{2W}(M_{2W}-NI)=0$;
+no conclusion about $\operatorname{rank}M$ can be drawn by cancelling
+$Y$ there. For $N=4,d=4$, these ranks are $4$ and $12$, while
+$\operatorname{rank}M=4$. Exact symbolic checks for $N=3,4,5$ are
+included with the accompanying code. These checks corroborate the
+Clifford proof; they are not its replacement.
+
+The existing Clifford state is therefore a useful positive example of
+an operator-valued fixed-slice KT construction. It is not a solution of
+the independent two-parameter mixed equation with the same nonzero
+$K(u)$ at generic $u$, and the theorem does not exclude it.
+
+\subsection{A nonzero state at every even chain length}
+For an alternating chain of length $2L$, define
+\begin{align}
+ T_0(s)&=R_{01}(s)\bar R_{02}(s)\cdots
+          R_{0,2L-1}(s)\bar R_{0,2L}(s),\\
+ \bar T_0(s)&=\bar R_{01}(s)R_{02}(s)\cdots
+          \bar R_{0,2L-1}(s)R_{0,2L}(s),\\
+ |\Psi_{2L}\rangle
+ &=\sum_{i_1,\ldots,i_{2L}}
+   \operatorname{tr}_W(\gamma_{i_1}\cdots\gamma_{i_{2L}})
+   |i_1,\bar i_2,\ldots,i_{2L-1},\bar i_{2L}\rangle.
+\end{align}
+The train argument obtained by iterating
+\eqref{10.5} gives the operator-valued identity
+\[
+ T_0(s)|\Omega\rangle_1\cdots|\Omega\rangle_{2L}Y_{0W}(s)
+ =Y_{0W}(s)\bar T_0(-s-c)
+   |\Omega\rangle_1\cdots|\Omega\rangle_{2L}.
+\]
+At generic $s$, conjugate by $Y$ and take the ordinary trace over the
+auxiliary and boundary spaces. Thus
+\begin{equation}
+ \tau(s)|\Psi_{2L}\rangle
+ =\bar\tau(-s-c)|\Psi_{2L}\rangle,
+ \qquad \tau=\operatorname{tr}_0T_0,
+ \quad\bar\tau=\operatorname{tr}_0\bar T_0.
+\end{equation}
+The state is nonzero for every $L\geq1$: its coefficient when every
+physical index equals a fixed $a$ is
+$\operatorname{tr}_W(\gamma_a^{2L})=d$.
+For $N=4$ this is the known chiral Clifford MPS construction, not a new
+boundary state claimed here. For general $N$, the displayed crossed
+transfer-matrix identity follows from the same exact local calculation.
+Its existence emphasizes why a fixed-slice KT construction cannot be
+identified with the full two-parameter mixed reflection algebra.
+
+\subsection{Minimum dimension within the Clifford ansatz}
+A Pauli-matrix construction realizes $N=2k$ generators on
+$(\mathbb C^2)^{\otimes k}$:
+\[
+ \gamma_{2j-1}=\sigma_z^{\otimes(j-1)}\otimes\sigma_x
+                \otimes I^{\otimes(k-j)},\qquad
+ \gamma_{2j}=\sigma_z^{\otimes(j-1)}\otimes\sigma_y
+                \otimes I^{\otimes(k-j)}.
+\]
+For $N=2k+1$, add $\gamma_{2k+1}=\sigma_z^{\otimes k}$.
+These have $d=2^{\lfloor N/2\rfloor}$.
+The complex Clifford algebra is
+\[
+ \mathrm{Cl}_{2k}(\mathbb C)\simeq\operatorname{Mat}_{2^k}(\mathbb C),
+ \qquad
+ \mathrm{Cl}_{2k+1}(\mathbb C)\simeq
+ \operatorname{Mat}_{2^k}(\mathbb C)\oplus
+ \operatorname{Mat}_{2^k}(\mathbb C).
+\]
+These identities follow inductively from
+$\mathrm{Cl}_{n+2}\simeq\mathrm{Cl}_n\otimes\operatorname{Mat}_2$,
+with bases $\mathrm{Cl}_0=\mathbb C$ and
+$\mathrm{Cl}_1=\mathbb C\oplus\mathbb C$.
+Every nonzero finite-dimensional unital Clifford module therefore has
+dimension a positive multiple of $2^{\lfloor N/2\rfloor}$.
+This is a minimum only inside the unital Clifford ansatz. It is not a
+classification or a minimum-dimension theorem for all operator-valued
+fixed-slice solutions.
+
+\subsection{Even-Clifford reduction and a minimal \texorpdfstring{$N=4$}{N=4} two-site tensor}
+When $N=2k$, the Dirac Clifford module splits into two chirality
+subspaces $S_+\oplus S_-$, each of dimension $2^{k-1}$.
+Let $\Gamma$ be the chirality operator and
+$\Pi_\pm=(I\pm\Gamma)/2$. Although the individual $\gamma_a$ exchange
+these subspaces, every bilinear $\gamma_a\gamma_b$ preserves them.
+Consequently both $M$ and $Y(s)$ in
+\eqref{10.1} restrict to $V\otimes S_\pm$, and
+all their fixed-slice identities remain valid there. This restriction
+must not be described as a unital representation of the full
+$\mathrm{Cl}_{2k}$ on $S_\pm$; it is a representation of its even
+subalgebra. The restricted matrices obey $M_\pm^2=NM_\pm$ and
+$\operatorname{rank}M_\pm=\dim S_\pm$.
+
+Grouping the physical sites into pairs gives the two-site local tensors
+\[
+ A^{ab}_\pm=(\gamma_a\gamma_b)|_{S_\pm},\qquad
+ |\Psi^\pm_{2L}\rangle
+ =\sum_{i_1,\ldots,i_{2L}}
+  \operatorname{tr}_{S_\pm}
+   (\gamma_{i_1}\cdots\gamma_{i_{2L}})
+  |i_1,\bar i_2,\ldots,i_{2L-1},\bar i_{2L}\rangle.
+\]
+The two-site KT train identity preserves each chirality subspace, so
+both states separately obey the same crossed transfer-matrix identity.
+They are nonzero for every $L\geq1$, since the all-equal-index
+coefficient is $\dim S_\pm$. Their sum is the original Dirac trace
+state. A cyclic shift of the coefficient word exchanges the two
+chirality traces because $\gamma_a\Pi_\pm=\Pi_\mp\gamma_a$; this
+coefficient identity should not be confused with an unqualified
+one-site spatial symmetry of a chain with labelled fundamental and
+dual sites.
+
+For $N=4$, take the Pauli realization displayed above and choose
+$S_+$ spanned by the first and fourth basis vectors of $\mathbb C^4$.
+The resulting $2\times2$ blocks form the explicit $8\times8$ matrix
+\begin{equation}
+ M_+=\begin{pmatrix}
+ I&i\sigma_z&-i\sigma_y&i\sigma_x\\
+ -i\sigma_z&I&i\sigma_x&i\sigma_y\\
+ i\sigma_y&-i\sigma_x&I&i\sigma_z\\
+ -i\sigma_x&-i\sigma_y&-i\sigma_z&I
+ \end{pmatrix},\qquad Y_+(s)=2sI_8+M_+.
+ \label{10.10}
+\end{equation}
+It has $M_+^2=4M_+$ and rank two, while $Y_+$ is generically
+invertible. Direct symbolic substitution in the fixed-slice mixed
+relation is included in the verification code.
+This gives a bond-dimension-two nonzero periodic tensor at $u_0=-1$.
+Dimension one is impossible by the numerical fixed-slice classification;
+therefore two is the global minimum for the stated $N=4$ fixed-slice
+problem with generically invertible auxiliary $Y$ and a nonzero periodic
+trace tensor. This does not contradict the dimension-four minimum
+for a one-site unital $\mathrm{Cl}_4$ realization.
+
+The two chirality components need not coincide: the four-site
+coefficient with indices $(1,2,3,4)$ is $-2$ in $S_+$ and $+2$ in
+$S_-$. They are derived components of the existing Clifford
+construction, not an independently claimed new family of integrable
+boundary states. In the displayed basis $M_-=D M_+D$ with
+$D=\operatorname{diag}(1,1,1,-1)$ on the physical matrix index, so the
+components are also related by an orthogonal change of physical basis.
+
+\paragraph{Twisted Yangian identification.}
+Put $F_{ab}=(\gamma_a\gamma_b-\delta_{ab}I)/2$.
+Then $Y(s)/(2s+1)=I+F/(s+1/2)$ is the spinorial specialization of
+the standard orthogonal twisted Yangian evaluation
+\cite{MolevNazarovOlshanskii1996}, after a consistent
+choice of orthogonal basis and spectral-sign convention.
+The Clifford example and its even-algebra restrictions are therefore
+used as established representation-theoretic benchmarks, without a
+claim of a new twisted Yangian or an independent family of boundary
+states. The companion paper examines the corresponding orthogonal
+boundary Wilson-line coupling and its global spin-lift requirement.
+\subsection{An affine auxiliary matrix forces orthogonal covariance}
+The following statement derives a boundary symmetry from a fixed-slice
+equation; it does not assume that symmetry in advance. Its irreducibility
+hypothesis concerns the algebra generated by the physical tensor blocks.
+
+\begin{samepage}
+\begin{proposition}
+\label{thm:10.2}
+Let $N\geq3$, let $0<d=\dim W<\infty$, and suppose a nonzero constant
+$X\in\operatorname{End}(V\otimes W)$ satisfies the fixed-slice mixed
+equation at $u=u_0$ with
+\[
+ Y(v)=vI_{V\otimes W}+L.
+\]
+Assume that the blocks $X_{ij}$ generate
+$\operatorname{End}W$ as a unital algebra. Then $u_0=-N/4$.
+Moreover there is a nonzero Lie-algebra representation
+$\rho:\mathfrak{so}_N\to\mathfrak{sl}(W)$ such that, for
+$J_{ab}=E_{ab}-E_{ba}$,
+\begin{equation}
+ [J_{ab}^{(1)}+\rho(J_{ab})_W,X_{1W}]=0,
+ \qquad
+ L_{ab}=\ell_{ab}I_W-\rho(J_{ab}),
+ \qquad
+ \ell_{ab}=\frac1d\operatorname{tr}_W L_{ab}.
+ \label{10.11}
+\end{equation}
+\end{proposition}
+\end{samepage}
+\begin{proof}
+The auxiliary matrix $Y(v)$ is generically invertible because its
+leading coefficient is the identity. If $u_0\neq-N/4$, the
+fixed-slice trace theorem makes the nonunital block algebra of $X$
+nilpotent. Together with the identity such an algebra cannot equal
+$\operatorname{End}W$ when $X\neq0$. For example, simultaneous
+strict triangularization gives an invariant proper subspace for
+$d>1$, while $d=1$ would force every $X_{ij}$ to vanish. Thus
+$u_0=-N/4$.
+
+Independently of this value of $u_0$, the coefficient of $v^2$ in
+the fixed-slice equation is
+\[
+ [L_{2W}+P_{12}-C_{12},X_{1W}]=0.
+\]
+The coefficient of $E_{ab}$ on the second auxiliary factor gives
+\[
+ [L_{ab},X_{1W}]=[J_{ab}^{(1)},X_{1W}].
+\]
+In particular $L_{ab}+L_{ba}$ commutes with every block of $X$ and
+is therefore scalar. Define
+\[
+ \rho(J_{ab})=\ell_{ab}I_W-L_{ab}.
+\]
+The preceding scalar identity ensures that this assignment is
+antisymmetric in $(a,b)$ and vanishes for $a=b$, so it defines a
+linear map on $\mathfrak{so}_N$. Its image is traceless and it obeys
+the covariance relation in~\eqref{10.11}.
+
+The Jacobi identity now implies that
+\[
+ [\rho(A),\rho(B)]-\rho([A,B])
+\]
+commutes with every block of $X$, for all
+$A,B\in\mathfrak{so}_N$. It is scalar by the generation hypothesis,
+but its trace is zero. Hence it vanishes and $\rho$ is a genuine
+Lie-algebra representation. No central-extension theorem is needed.
+If $\rho=0$, all $L_{ab}$ are scalar and
+$Y(v)=(vI_V+\ell)\otimes I_W$. Expand $X$ in any basis of
+$\operatorname{End}W$. Each numerical auxiliary coefficient would
+then satisfy the numerical fixed-slice mixed equation with the same
+generically invertible matrix $vI_V+\ell$. The numerical theorem
+forces each coefficient to vanish, contradicting $X\neq0$.
+Thus $\rho$ is nonzero.
+\end{proof}
+
+\begin{samepage}
+\begin{corollary}
+\label{thm:10.3}
+Under the hypotheses of Proposition~\ref{thm:10.2},
+for $N\geq5$ one has
+\begin{equation}
+ d^2-1\geq\frac{N(N-1)}2,
+ \qquad
+ d\geq\left\lceil\sqrt{1+\frac{N(N-1)}2}\right\rceil.
+ \label{10.12}
+\end{equation}
+Within this class the minimum is two for $N=3,4$, and four for
+$N=5,6$.
+\end{corollary}
+\end{samepage}
+\begin{proof}
+For $N\geq5$ the complex Lie algebra $\mathfrak{so}_N$ is simple,
+so the nonzero representation $\rho$ is injective. Its image lies
+in the $(d^2-1)$-dimensional space $\mathfrak{sl}(W)$, proving the
+bound. It gives $d\geq4$ for $N=5,6$. Dimension one is excluded
+by the numerical fixed-slice theorem for every $N\geq3$.
+
+The Clifford constructions attain the stated values: use the
+two-dimensional module for $N=3$, a halfspin module of dimension two
+for $N=4$, the four-dimensional module for $N=5$, and a halfspin
+module of dimension four for $N=6$. Their bilinears generate the
+full matrix algebra on the chosen spinor or halfspin space. Indeed
+the bilinears generate the even Clifford algebra
+$\mathrm{Cl}_N^0(\mathbb C)\simeq\mathrm{Cl}_{N-1}(\mathbb C)$,
+whose action on each of these modules is the full matrix algebra.
+The isomorphism follows by taking the generators
+$i\gamma_a\gamma_N$, $a<N$, which again obey the Clifford
+relations. If $M$ denotes
+the corresponding two-site tensor, its fixed-slice auxiliary family
+can be written in the present normalization as
+\[
+ Y(v)=vI+\frac{cI-M}{2}.
+\]
+This is $-\tfrac12Y_{\mathrm{KT}}(-v-c/2)$ and has scalar leading
+coefficient one. Hence all the hypotheses hold and the lower bounds
+are attained.
+\end{proof}
+
+The dimension statement is restricted to an affine auxiliary matrix
+and a block algebra equal to $\operatorname{End}W$. It does not
+classify arbitrary meromorphic fixed-slice auxiliaries, reducible
+tensors, or all possible periodic bond dimensions for general $N$.
+
+\section{Conclusion}
+
+\subsection{Flags, quotients and the exceptional dimension}
+
+The nonzero numerical fixed-slice solutions determine an incidence flag
+\[
+ L=\mathbb Cp\ \subset\ H=\ker r^{\mathsf T}\ \subset\ V,
+ \qquad \dim L=1,\quad \dim H=N-1.
+\]
+The projective data form the flag variety $F(1,N-1;N)$ of dimension
+$2N-3$. The nonzero rank-one square-zero matrices form the minimal
+nonzero nilpotent $\mathfrak{sl}_N$ orbit, of dimension $2N-2$.
+At one regular auxiliary parameter, specifying the nonzero tensor in
+$L\otimes L$ gives a further one-dimensional factor. These statements
+follow directly from the pairs $(p,r)$ with $r^{\mathsf T}p=0$ and the
+rescaling $(p,r)\sim(\lambda p,\lambda^{-1}r)$; they require no orbit
+classification beyond elementary linear algebra.
+
+Although $X:V/\ker X\to\im X$ is an isomorphism of two one-dimensional
+spaces, its induced endomorphism on any $X$-stable subquotient is still
+square-zero. It therefore cannot be invertible on a nonzero such
+subquotient. An effective crossing or transfer trace on a quotient also
+requires the bulk maps, pairings and all intermediate tensor spaces to
+descend. The numerical classification by itself does not supply those
+additional data.
+
+For $N=2$ the fundamental representation is self-dual through its
+invariant antisymmetric form. This agrees with the explicit invertible
+exception given above. For $N\geq3$, the fundamental and dual are
+inequivalent as $SL(N)$ modules. That observation explains the natural
+representation labels, but it is not a substitute for the proofs:
+the numerical $K$ matrices need not be $SL(N)$ intertwiners, and a
+reflection can reduce the boundary symmetry. The tensor contractions
+and spectral dependence supply the actual obstruction.
+
+\subsection{What changes under a different crossing shift}
+
+There is a useful algebraic check on the role of normalization. If one
+temporarily writes $\bar R_c(t)=-(t+c)I+C$ with an arbitrary constant
+$c$, the trace difference is
+\[
+ \tr_2(A-B)=-(Nc-2)(2u+c)K.
+\]
+The trace-word, filtration and rationalization proof then gives the
+same finite-dimensional operator no-go whenever $Nc\neq2$.
+This is a statement about that polynomial relation. The value $c=N/2$
+is fixed in the fundamental--dual spin-chain setting, and arbitrary
+changes of $c$ are not asserted to preserve its mixed Yang--Baxter data.
+In particular the factor $N^2-4$ records both a representation contraction
+and the prescribed crossing shift.
+
+\subsection{Scope of the remaining operator problem}
+
+Theorem~\ref{7.3} excludes every
+finite-dimensional operator pair with a generically invertible auxiliary
+matrix under an arbitrary nonzero local meromorphic scalar multiplier.
+Its fixed input is the rational matrix part $tI+P$ and
+$-(t+N/2)I+C$, together with two independent spectral parameters.
+Changing these matrix parts or adding junction operators is a different
+problem. The canonical formal Wilson-line problem is addressed separately
+in \cite{GeometryCompanion}; its arbitrary-coefficient-algebra theorem
+does not require a finite boundary space, and its finite-boundary
+extension uses only the first-order residues, without specifying the
+higher-order crossing matrices.
+
+Three concrete problems remain. First, classify simultaneously singular
+operator-valued solutions beyond the factorized branch constructed here,
+including solutions with nonzero periodic trace tensors. Second,
+classify fixed-slice operator solutions beyond the Clifford and
+even-Clifford constructions, and determine the minimum nonzero
+periodic bond dimensions for general $N$. The $N=4$ minimum two is
+already attained above. Within the affine-auxiliary irreducible class,
+Corollary~\ref{thm:10.3} also fixes the minima for
+$N=3,5,6$; it does not settle arbitrary meromorphic auxiliaries.
+Third, derive from a geometric junction the actual exchange
+relation between different boundary sectors, with its additional
+transport operators. Merely replacing a single finite space by two finite
+spaces in the same heterogeneous equation is already excluded by
+Theorem~\ref{6.3} and its block embedding corollary.
+
+The literature comparison is restricted to the precise equations and
+hypotheses checked in the cited sources. The fixed-slice rank argument,
+the full two-parameter equation and an operator-valued $KT$ pair must be
+compared separately before drawing any conclusion about overlap with
+an earlier result.
+
+\appendix
+\section{Components and reproducible verification}
+\label{sec:A}
+
+For numerical $X,T$, the $(ij,kl)$ component of the unmodified residual
+is
+\begin{align}
+ &-c(2u+c)X_{ik}T_{jl}
+ +a(XT)_{il}\delta_{jk}+bT_{il}X_{jk}
+ +\delta_{ik}(XT)_{jl} \nonumber\\
+ &\qquad +(b+c)(XT^{\mathsf T})_{ij}\delta_{kl}
+ +(a+c)T_{ji}X_{lk}
+ -(\tr X)T_{ji}\delta_{kl}.
+ \label{A.1}
+\end{align}
+This provides an independent route to the trace identities and a direct
+check of the rank-one representatives. It must not be interpreted with
+commuting entries when the matrices share an internal space.
+
+The accompanying Python/SymPy files use exact rational and polynomial
+arithmetic. They check the contraction identities, the principal-pencil
+kernel at representative ranks, the arbitrary-multiplier rank-one family,
+both degenerate projection branches, the $N=2$ exception, inverse-crossing
+incompatibility, the singular operator construction and the Clifford
+fixed-slice relation. The Clifford checks include $N=3,4,5$ and preserve
+the order of all internal operators. The verification manifest records
+the commands, versions and outputs. These computations are checks of
+identities and possible edge cases; the proofs of classification and
+nonexistence do not infer generality from a finite sample.
+
+\section{An elementary proof of projective-pencil rigidity}\label{sec:B}
+The projective argument can also be checked through bounded algebraic
+roots. A nonzero maximal minor of $L-zM$ gives a nonzero polynomial
+relation for $\lambda$, so its monic minimal polynomial lies in
+$\mathbb C(u)[z]$. Every maximal minor is divisible by that minimal
+polynomial. Hence all its algebraic conjugate roots $z_j(u)$ are
+rank-drop values of the same pencil at generic $u$. The finite-point
+and leading-coefficient assumptions on $M$ imply a uniform positive
+lower bound for the least singular value of
+$M(u)/(1+|u|^2)^{d/2}$, while
+$L(u)/(1+|u|^2)^{d/2}$ has uniformly bounded norm. If
+$(L-z_jM)k=0$ with $k\neq0$, these bounds give $|z_j(u)|\leq C$
+uniformly. The coefficients of the monic minimal polynomial are
+elementary symmetric functions of these roots, so they are bounded
+rational functions of $u$ and therefore constants. The locally
+meromorphic $\lambda$ consequently takes values among finitely many
+constant roots and is constant on its connected domain. This also
+shows why the common degree and injective leading coefficient cannot
+be omitted from the lemma.
+
+\section{Defining-module controls and the extra four-dimensional invariant}\label{sec:C}
+The spinorial benchmark does not automatically extend by replacing the
+spinor module with the defining orthogonal module. The following exact
+calculation rules out one natural ansatz, without claiming a
+classification of all fixed-slice solutions.
+
+\begin{samepage}
+\begin{proposition}
+Let $N\geq3$, let $W=\mathbb C^N$ be the defining orthogonal module,
+and set
+\[
+ X=xI+yP_{VW}+zC_{VW},\qquad
+ Y(s)=sI+hI+pP_{VW}+qC_{VW},
+\]
+with constant complex coefficients. If
+\[
+ R_{12}(s)X_{1W}R_{12}(-s-c)Y_{2W}(s)
+ =Y_{2W}(s)\bar R_{12}(-s-c)X_{1W}\bar R_{12}(s),
+ \qquad c=N/2,
+\]
+then $X=0$.
+\end{proposition}
+\end{samepage}
+\begin{proof}
+Let $F_j$ denote the coefficient of $s^j$ in the residual, with
+matrix entries indexed by output and input triples in $V_1\otimes
+V_2\otimes W$. The following seven entries must vanish; the labels
+$1,2,3$ are distinct and therefore available for every $N\geq3$:
+\[
+\begin{array}{ccl}
+ F_2{}_{112,233}&=&y(1-q),\\
+ F_2{}_{112,323}&=&z(1+p),\\
+ F_2{}_{121,233}&=&z(1-q),\\
+ F_1{}_{112,332}&=&-cx-y-z(1+p),\\
+ F_1{}_{122,133}&=&z(1-q)+yq,\\
+ F_1{}_{112,323}&=&z(c+h+cp),\\
+ F_1{}_{121,233}&=&z(h+p+cq)+y(p+q).
+\end{array}
+\]
+These are direct contractions of permutation and contraction tensors;
+no limit in $N$ is used. The first, third and fifth equations give
+$y=0$, and the second and fourth then give $x=0$. If $z\neq0$,
+the second, third and sixth equations require
+$p=-1$, $q=1$ and $h=0$. The last equation becomes $z(c-1)=0$,
+which is impossible for $N\geq3$. Hence also $z=0$.
+\end{proof}
+
+The accompanying verification gives an independent three-strand Brauer
+calculation. The residual coefficients are linear in the twelve
+monomials $x,y,z$ and their products with $h,p,q$; a specified
+$12\times12$ minor of this coefficient system is
+$-N^4(N-2)/32$. Direct matrix computations at $N=3,4,5$ corroborate
+the same exclusion. The proposition concerns the displayed
+three-tensor $O(N)$-invariant ansatz with a scalar linear leading term
+in $Y$. In particular it must not be described as a classification of
+all $SO(4)$-invariant tensors: the Levi-Civita tensor supplies an
+additional invariant in four dimensions.
+% Optional scope-control example following the three-tensor O(N) exclusion.
+\paragraph{The additional $SO(4)$ invariant.}
+In four dimensions define
+$H_{aw,bz}=\varepsilon_{awbz}$ with $\varepsilon_{1234}=1$.
+Then $H^2=2(I-P)$, $PH=-H$, and $CH=0$. The matrices
+\[
+ X_\pm=I-P+C\pm H,\qquad Y_\pm(s)=2sI+X_\pm
+\]
+on $V\otimes W$, $W=\mathbb C^4$, obey the same exceptional
+fixed-slice mixed relation. They have $X_\pm^2=4X_\pm$,
+$\operatorname{rank}X_\pm=4$ and generically invertible $Y_\pm$.
+This illustrates why the three-tensor $O(N)$ ansatz must not be
+identified with all $SO(4)$-invariant tensors.
+
+This example is a reformulation of the existing halfspin benchmark,
+not a new boundary-state family. Indeed, for
+$J_{ab}=E_{ab}-E_{ba}$ and
+$(*J)_{ab}=\tfrac12\varepsilon_{abcd}J_{cd}$, its boundary blocks are
+\[
+ (X_\pm)_{ab}=\delta_{ab}I+J_{ab}\mp(*J)_{ab}
+ =\delta_{ab}I+2J^{\mp}_{ab}.
+\]
+The defining $\mathrm{Spin}(4)$ module is $S_+\otimes S_-$.
+The generators $J^{\mp}$ act on only one of its two factors,
+so $X_\pm$ is the corresponding halfspin tensor tensored with an
+identity spectator of dimension two. Its periodic trace state is
+therefore twice the appropriate halfspin state, and is nonzero.
+With the displayed bulk conventions, the ordinary SNP reflection
+matrix is the reflected spectral family
+$\mathcal K_\pm(u)=Y_\pm(-u-1)$, rather than the unshifted
+$Y_\pm(u)$. Exact fixed-slice and SNP checks are included in the
+verification files.
+
+\begin{thebibliography}{99}
+\bibitem{LiuBaiShaoWu2026}
+Y.~Liu, N.~Bai, M.-Z.~Shao and J.-B.~Wu,
+\emph{Chiral Integrable Boundary States of ABJM Spin Chain from Reflection Equations},
+\href{https://arxiv.org/abs/2602.01697v3}{arXiv:2602.01697v3} [hep-th] (2026).
+\bibitem{BaiYangShao2026}
+N.~Bai, H.~Yang and M.-Z.~Shao,
+\emph{Solving for the integrable boundary states of the ABJM spin chain from
+$KT$-relations},
+\href{https://arxiv.org/abs/2607.04203}{arXiv:2607.04203} [hep-th] (2026).
+\bibitem{CostelloWittenYamazakiI}
+K.~Costello, E.~Witten and M.~Yamazaki,
+\emph{Gauge Theory and Integrability, I},
+ICCM Not. \textbf{6} (2018) 46--119,
+\href{https://arxiv.org/abs/1709.09993}{arXiv:1709.09993} [hep-th].
+\bibitem{CostelloWittenYamazakiII}
+K.~Costello, E.~Witten and M.~Yamazaki,
+\emph{Gauge Theory and Integrability, II},
+ICCM Not. \textbf{6} (2018) 120--146,
+\href{https://doi.org/10.4310/ICCM.2018.v6.n1.a7}{doi:10.4310/ICCM.2018.v6.n1.a7},
+\href{https://arxiv.org/abs/1802.01579}{arXiv:1802.01579} [hep-th].
+\bibitem{BittlestonSkinner2019}
+R.~Bittleston and D.~Skinner,
+\emph{Gauge Theory and Boundary Integrability},
+JHEP \textbf{05} (2019) 195,
+\href{https://doi.org/10.1007/JHEP05(2019)195}{doi:10.1007/JHEP05(2019)195},
+\href{https://arxiv.org/abs/1903.03601}{arXiv:1903.03601} [hep-th].
+\bibitem{MolevNazarovOlshanskii1996}
+A.~Molev, M.~Nazarov and G.~Olshanskii,
+\emph{Yangians and Classical Lie Algebras},
+Russ. Math. Surveys \textbf{51} (1996) 205--282,
+\href{https://arxiv.org/abs/hep-th/9409025}{arXiv:hep-th/9409025}.
+\bibitem{PozsgayPiroliVernier2019}
+B.~Pozsgay, L.~Piroli and E.~Vernier,
+\emph{Integrable Matrix Product States from boundary integrability},
+SciPost Phys. \textbf{6} (2019) 062,
+\href{https://doi.org/10.21468/SciPostPhys.6.5.062}{doi:10.21468/SciPostPhys.6.5.062},
+\href{https://arxiv.org/abs/1812.11094}{arXiv:1812.11094} [cond-mat.stat-mech].
+\bibitem{GeometryCompanion}
+\emph{Geometric Obstructions and Boundary-Changing Defects in
+Four-Dimensional Chern--Simons Theory}, companion research draft
+distributed with this manuscript, 1 December 2026.
+\bibitem{StacksProject}
+The Stacks Project Authors, \emph{The Stacks Project},
+\href{https://stacks.math.columbia.edu/tag/01WC}{Tag 01WC}
+and \href{https://stacks.math.columbia.edu/tag/01W0}{Tag 01W0},
+accessed 1 December 2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,220 @@
+% Complete ordinary generation, requiring only the already proved C_{<=6} data.
+\section{A Potts self-OPE completes all-weight ordinary generation}
+\label{sec:L}
+
+The remaining nested-sector generation question can be settled by one
+small exact OPE calculation. It removes any dependence of ordinary
+VOA generation on a full weight-eight rank calculation in
+$\mathcal C_2$.
+
+Write $V_0=L(4/5,0)$ and $J=L(4/5,3)$, so the Potts VOA is
+$\mathcal P=V_0\oplus J$. Normalize its odd weight-three primary $W$
+by $\langle W,W\rangle=4/15$. For the two Potts factors set
+\[
+ R=(V_0\otimes V_0)^{S_2},\qquad
+ G=W\otimes W,\qquad
+ Y=(\mathcal P\otimes\mathcal P)^{
+              \langle\theta\otimes\theta,\sigma\rangle}.
+\]
+Here $\theta(W)=-W$ and $\sigma$ exchanges the factors. The established
+embedding identifies this $Y$ with the outer $L_4\otimes L_4/L_8$
+coset in the original channel.
+
+\subsection{The complete singular coefficient calculation}
+
+Use physical Virasoro modes and set
+$v_{a_1\cdots a_r}=L_{-a_1}\cdots L_{-a_r}\mathbf1$, with
+$a_1\geq\cdots\geq a_r\geq2$. The Potts sign involution implies that
+every coefficient of $W(z)W(0)$ lies in $V_0$. Define
+\[
+ W(z)W(0)=\sum_{n\geq0}z^{n-6}U_n,
+ \qquad U_n=W_{3-n}W.
+\]
+For $n\leq11$ the Virasoro vacuum Gram matrix is invertible: the first
+nontrivial vacuum singular vector of the $(5,6)$ minimal model is at
+level twenty. The coefficients are uniquely fixed by the exact
+positive-mode Ward equations
+\begin{equation}\label{L.1}
+ L_mU_n=(n+2m-3)U_{n-m}\quad(m>0),\qquad
+ U_0=\frac4{15}\mathbf1,
+\end{equation}
+where $U_j=0$ for $j<0$. Explicitly their Gram pairings are
+\[
+ \langle v,U_n\rangle=
+ \frac4{15}\,[W]\bigl(W_{n-3}v\bigr).
+\]
+The last coefficient is computed by
+$[L_m,W_n]=(2m-n)W_{m+n}$. The accompanying exact program gives every
+$U_0,\ldots,U_{11}$ and checks all 78 positive-mode Ward equations.
+Consequently the \emph{entire singular} self OPE of the physical
+weight-six primary is
+\begin{equation}\label{L.2}
+ G(z)G(w)\sim
+ \sum_{n=0}^{11}\frac{\displaystyle
+                  \sum_{r=0}^{n}U_r\otimes U_{n-r}(w)}{(z-w)^{12-n}}.
+\end{equation}
+All coefficients in this formula are explicit rational PBW states in
+\path{y_low_generation_check.json}, including the regular
+single-factor coefficients required to determine the singular
+two-factor OPE. For example the first three nonzero poles are
+\[
+ \frac{16/225}{(z-w)^{12}}
+ +\frac{(8/15)(T_A+T_B)(w)}{(z-w)^{10}}
+ +\frac{(4/15)\partial(T_A+T_B)(w)}{(z-w)^9}.
+\]
+No closure conclusion below rests on symmetry alone.
+
+The coefficient needed for generation is the fourth-order pole,
+$G_{(3)}G=\sum_{r=0}^{8}U_r\otimes U_{8-r}$, where parentheses denote
+VOA mode indices. Let $s(u,v)=u\otimes v+v\otimes u$ for $u\ne v$.
+The following ordered basis $b_i$ of $R[8]$ gives its full state and a
+useful quotient functional $\lambda$:
+\[
+\begin{array}{c|l|r|r}
+ i&b_i&[b_i](G_{(3)}G)&\lambda(b_i)\\\hline
+ 1&s(v_8,\mathbf1)&-2452/6435&0\\
+ 2&s(v_{62},\mathbf1)&-544/585&1/4\\
+ 3&s(v_{53},\mathbf1)&458/6435&-1\\
+ 4&s(v_{44},\mathbf1)&256/3575&3/2\\
+ 5&s(v_{422},\mathbf1)&-142/6435&-1/2\\
+ 6&s(v_{332},\mathbf1)&262/1287&1\\
+ 7&s(v_{2222},\mathbf1)&6/143&9/5\\
+ 8&s(v_2,v_{222})&190/117&-9/5\\
+ 9&s(v_3,v_{32})&16/13&-1\\
+ 10&v_4\otimes v_4&81/4225&-3/4\\
+ 11&s(v_4,v_{22})&-144/845&1/2\\
+ 12&v_{22}\otimes v_{22}&256/169&9/10\\
+ 13&s(v_5,v_3)&-6/65&1\\
+ 14&s(v_6,v_2)&-36/13&-1/4\\
+ 15&s(v_{42},v_2)&-154/39&0\\
+ 16&s(v_{33},v_2)&85/39&1
+\end{array}
+\]
+
+Let $T=T_A+T_B$, and choose the weight-four and weight-six diagonal
+Virasoro primaries $Q$ and $\widehat R$ in $R$ with coefficients one
+on $s(v_{22},\mathbf1)$ and $s(v_{222},\mathbf1)$ respectively.
+Their explicit normalizations are
+\begin{align*}
+ Q={}&s(v_{22},\mathbf1)-\frac35s(v_4,\mathbf1)
+                           -13v_2\otimes v_2,\\
+ \widehat R={}&s(v_{222},\mathbf1)-\frac{458}{271}s(v_6,\mathbf1)
+ -\frac{5599}{1355}s(v_{42},\mathbf1)
+ +\frac{395}{271}s(v_{33},\mathbf1)\\
+ &-\frac{276}{271}s(v_2,v_{22})
+ -\frac{299}{271}v_3\otimes v_3
+ +\frac{2024}{1355}s(v_4,v_2).
+\end{align*}
+The normalization $R_6$ used for the weight-six projected zero-mode
+matrices elsewhere is $R_6=(1355/99)\widehat R$.
+
+The weight-eight differential normal-product span
+$\mathscr P_8(T,Q,\widehat R)$ has the following fifteen ordered
+monomials, with right-associated normal products understood:
+\[
+\begin{gathered}
+ TTTT,\ TTQ,\ TT\partial^2T,\ T(\partial T)(\partial T),\
+ T\widehat R,\ T\partial^2Q,\ T\partial^4T,\
+ (\partial T)(\partial Q),\\
+ (\partial T)(\partial^3T),\ QQ,\ Q\partial^2T,\
+ (\partial^2T)^2,\ \partial^2\widehat R,\ \partial^4Q,\ \partial^6T.
+\end{gathered}
+\]
+Direct exact evaluation gives $\lambda=0$ on every one of these
+fifteen states, whereas
+\begin{equation}\label{L.3}
+ \lambda(G_{(3)}G)=-\frac{1867}{111540}\ne0.
+\end{equation}
+For the displayed row and column ordering, the determinant obtained
+by appending $G_{(3)}G$ to these fifteen columns is
+\[
+ -\frac{2103117970350086553600000}{12411529}\ne0.
+\]
+Thus the fifteen normal monomials are independent and the appended
+state completes all of $R[8]$. Equivalently, for
+$V_8=:(T_A-T_B)\partial^4(T_A-T_B):$ one has
+\begin{equation}\label{L.4}
+ G_{(3)}G\equiv-\frac{1867}{1338480}V_8
+                 \pmod{\mathscr P_8(T,Q,\widehat R)}.
+\end{equation}
+Here $\lambda(V_8)=12$. The exact lower normal-polynomial coefficients
+are also retained in the certificate, so this statement is directly
+checkable as an equality of finite vectors.
+
+\subsection{The all-weight conclusion}
+
+\begin{proposition}
+\label{thm:L.1}
+The ordinary vertex algebra $Y$ is generated by its states of weights
+at most six.
+\end{proposition}
+\begin{proof}
+Milas--Penn--Sadowski's Theorem~3.1 states that the universal permutation
+orbifold $(\mathcal V_c^{\otimes2})^{S_2}$ is strongly generated in
+weights $2,4,6,8$ for $c\ne256/47$~\cite{MPS2021}. It applies at
+$c=4/5$. Taking the simple quotient commutes with passage to fixed
+points as a surjection, by averaging a lift over $S_2$. Hence $R$ is
+generated by states of weights at most eight. Its spaces below eight
+are spanned by normal products and derivatives of $T,Q,\widehat R$;
+their dimensions are $1,1,3,3,7,8$ in weights two through seven.
+Equations~\eqref{L.3} and
+\eqref{L.4} show that adding $G$, already
+of weight six, supplies the entire remaining space $R[8]$. Thus the
+ordinary vertex algebra generated by $Y[\leq6]$ contains all of $R$.
+
+For completeness the complementary-module step is made at the level
+of a vacuum algebra. The simple intermediate orbifold
+\[
+ E=(\mathcal P\otimes\mathcal P)^{\theta\otimes\theta}
+   =(V_0\otimes V_0)\oplus(J\otimes J)
+\]
+has commuting faithful involutions
+$\rho=\theta\otimes1$ and $\sigma$, whose common fixed algebra is
+$R$. Quantum Galois theory for this Klein-four action on the simple
+VOA $E$ makes every nonzero group-character subspace an irreducible
+$R$-module~\cite{DongMasonQuantumGalois}. In particular,
+$(J\otimes J)^+$ is irreducible and contains the nonzero top $G$.
+The modes of $R$ acting on $G$ therefore give all of that summand.
+Since $Y=R\oplus(J\otimes J)^+$, the proposition follows.
+\end{proof}
+
+\begin{theorem}
+\label{thm:L.2}
+The complete simple coset is generated as a vertex algebra by
+\[
+ \mathcal C_2=\langle X_{12},X_{13},X_{14},X_{23},X_{24},X_{34}\rangle.
+\]
+\end{theorem}
+\begin{proof}
+Let $\mathcal V_X$ be the right-hand vertex subalgebra. The already
+proved finite-weight OPE calculation gives
+$(\mathcal V_X)_n=(\mathcal C_2)_n$ for $n\leq6$. Each complete pair
+coset $D=V_{\sqrt{12}\mathbb Z}^+$ is generated in weights $2,4,6$,
+so both pair factors lie in $\mathcal V_X$.
+Proposition~\ref{thm:L.1} gives the same conclusion
+for the outer factor $Y$. Thus the entire nested conformal subalgebra
+$D^{(13)}\otimes D^{(24)}\otimes Y$ lies in $\mathcal V_X$.
+
+The exact branching theorem gives nine irreducible modules for that
+nested subalgebra inside $\mathcal C_2$,
+\[
+ \mathcal C_2=\bigoplus_{d,e\in\{0,2,4\}}
+ D_d^{(13)}\otimes D_e^{(24)}\otimes Y_{d,e;0}.
+\]
+Their one-dimensional top spaces have weights
+$\left(\begin{smallmatrix}0&2&4\\2&2&4\\4&4&4\end{smallmatrix}\right)$.
+They all belong to $\mathcal V_X$, already at weights at most four.
+Acting by the full nested subalgebra on a nonzero top generates each
+irreducible summand. Therefore every summand is in $\mathcal V_X$,
+which proves the claimed equality at all conformal weights.
+\end{proof}
+
+The primary exact calculation is
+\path{check_y_low_generation.py}; an independent implementation
+in \path{y_ordinary_generation_audit.py} reconstructs the
+single-factor coefficients from its own Ward and Gram routines and
+the normal products by Borcherds iteration. It reproduces the
+nonzero determinant and quotient coefficient above. The theorem is
+an ordinary-generation result. A bounded list of strong generators
+requires its separate OPE-closure argument; it is not inferred merely
+from this ordinary-generation proof.

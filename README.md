@@ -1,6 +1,8 @@
 # 数学预印本
 
-本仓库收录数学与数学物理预印本。稿件由生成式 AI 辅助形成。点击篇名可阅读 PDF，源码目录包含编译所需的文件。表中列出原稿日期。
+本仓库收录数学与数学物理预印本。稿件由生成式 AI 辅助形成。点击篇名可阅读 PDF，源码目录包含编译所需的文件。表中列出原稿日期，部分新稿按研究包日期编目。
+
+[个人主页](https://fresent2.github.io/) · [按主题浏览并检索摘要](https://fresent2.github.io/#papers) · [BibTeX](https://fresent2.github.io/preprints.bib)
 
 ## 双仿射 Harish–Chandra 对应与边界几何
 
@@ -62,8 +64,49 @@
 | [Finite Frobenius Drinfel’d–Sokolov Reduction and Circle Locality Obstructions](articles/finite-frobenius-ds/Finite%20Frobenius%20Drinfel%E2%80%99d%E2%80%93Sokolov%20Reduction%20and%20Circle%20Locality%20Obstructions.pdf) | 2026-11-25 | 对有限维交换 Frobenius 系数建立主 Drinfel’d–Sokolov 约化，推导低秩算符乘积，分析把有限公式推广到光滑圆周时出现的障碍。 | [LaTeX](articles/finite-frobenius-ds/) |
 | [Critical Centers and Nodal Fibers of Frobenius W-Algebras](articles/critical-centers/Critical%20Centers%20and%20Nodal%20Fibers%20of%20Frobenius%20W-Algebras.pdf) | 2026-11-26 | 求出两个具体有限约化的完整临界中心。例外的节点纤维出现需要无穷多个微分生成元的中心，从而可以检验取中心与基变换的次序。 | [LaTeX](articles/critical-centers/) |
 
+## 量子局域荷与物理陪集
+
+| 文章（PDF） | 原稿日期 | 研究内容 | 源码 |
+| --- | --- | --- | --- |
+| [Quantum Lifts of Doubled Chern–Simons Charges](articles/quantum-charge-lifts/Quantum%20Lifts%20of%20Doubled%20Chern%E2%80%93Simons%20Charges.pdf) | 2026-11-22 | 从作用量归一化确定双极点模型的仿射层级，计算 Ward 余项、陪集修正与线算符的整体下降障碍。 | [LaTeX](articles/quantum-charge-lifts/) |
+| [Physical Charges and the Doubled Chern–Simons Coset](articles/physical-coset-charges/Physical%20Charges%20and%20the%20Doubled%20Chern%E2%80%93Simons%20Coset.pdf) | 2026-11-23 | 在对角规范 WZW 模型中量子化六族物理荷，确定陪集的强生成元与量子 KdV 荷。 | [LaTeX](articles/physical-coset-charges/) |
+| [BRST Reduction and Physical Coset Modules](articles/coset-modules/BRST%20Reduction%20and%20Physical%20Coset%20Modules.pdf) | 2026-11-23 | 物理荷的扩展稿。展开分支模、算符乘积、强生成关系和局域积分的计算与证明。 | [LaTeX](articles/coset-modules/) |
+| [Quartic Charges in Constrained Affine Gaudin Models](articles/quartic-pole-compatibility/Quartic%20Charges%20in%20Constrained%20Affine%20Gaudin%20Models.pdf) | 2026-11-22 | 在三极点、双零点模型的配对 WZW 实现中，用嵌套交换子代数证明四次谱荷与各极点的荷对易。 | [LaTeX](articles/quartic-pole-compatibility/) |
+| [Quantum Descent of Higher Chern–Simons Charges](articles/higher-charge-descent/Quantum%20Descent%20of%20Higher%20Chern%E2%80%93Simons%20Charges.pdf) | 2026-11-23 | 研究二次缺陷扇区的 BV 推前、谱导数的规范修正，以及哈密顿量保持四次荷的条件。 | [LaTeX](articles/higher-charge-descent/) |
+| [Calculations for Quantum Descent of Higher Charges](articles/descent-calculations/Calculations%20for%20Quantum%20Descent%20of%20Higher%20Charges.pdf) | 2026-11-23 | 计算补篇。给出高斯收缩、复合电流、四次荷的 Ward 检验和哈密顿量中央化子的推导。 | [LaTeX](articles/descent-calculations/) |
+
+## 反射方程与边界融合
+
+| 文章（PDF） | 原稿日期 | 研究内容 | 源码 |
+| --- | --- | --- | --- |
+| [Mixed Reflections and Wilson Networks](articles/wilson-reflection/Mixed%20Reflections%20and%20Wilson%20Networks.pdf) | 2026-12-01 | 从 Wilson 线的碰撞留数出发，给出保持表示的探针必须自对偶的条件，研究改变边界类型的交汇。 | [LaTeX](articles/wilson-reflection/) |
+| [Ward Identities at a Charged Spinor Junction](articles/spinor-junction/Ward%20Identities%20at%20a%20Charged%20Spinor%20Junction.pdf) | 2026-12-02 | 计算带荷自旋交汇的局域规范障碍、两种有序融合的矩阵元及滑移响应。 | [LaTeX](articles/spinor-junction/) |
+| [Singular and Operator-Valued Mixed Reflections](articles/mixed-reflection-obstructions/Singular%20and%20Operator-Valued%20Mixed%20Reflections.pdf) | 2026-12-01 | 允许亚纯标量因子，分类有理混合反射方程的数值解，并检验算子值解的障碍。 | [LaTeX](articles/mixed-reflection-obstructions/) |
+| [Boundary-Changing Defects in Chern–Simons Theory](articles/reflection-defects/Boundary-Changing%20Defects%20in%20Chern%E2%80%93Simons%20Theory.pdf) | 2026-12-01 | 考察反射提升的外自同构类，用环路平衡律刻画改变边界类型所需的几何数据。 | [LaTeX](articles/reflection-defects/) |
+| [Invertibility Obstructions for Mixed Reflections](articles/invertibility-obstruction/Invertibility%20Obstructions%20for%20Mixed%20Reflections.pdf) | 2026-12-01 | 对交替自旋链的有理混合反射方程，研究非零保型反射与可逆变型反射能否共存。 | [LaTeX](articles/invertibility-obstruction/) |
+| [Symplectic Defects and Oscillator Reflections](articles/symplectic-defects/Symplectic%20Defects%20and%20Oscillator%20Reflections.pdf) | 2026-12-02 | 从带规范作用的余切物质线构造辛反射提升，比较极小幂零轨道、振子表示与手征边界态。 | [LaTeX](articles/symplectic-defects/) |
+| [Noncommutative Mixed Reflection Equations](articles/noncommutative-reflections/Noncommutative%20Mixed%20Reflection%20Equations.pdf) | 2026-12-06 | 用有序辅助迹研究算子值混合反射方程，构造奇异边界表示并分析带荷轨道量子化。 | [LaTeX](articles/noncommutative-reflections/) |
+| [Classification of Numerical Mixed Reflections](articles/numerical-reflections/Classification%20of%20Numerical%20Mixed%20Reflections.pdf) | 2026-12-01 | 分类固定首个谱参数时的数值混合反射矩阵，给出秩一解与交替链手征乘积态的联系。 | [LaTeX](articles/numerical-reflections/) |
+| [Singular Reflections and Nilpotent Rigidity](articles/nilpotent-rigidity/Singular%20Reflections%20and%20Nilpotent%20Rigidity.pdf) | 2026-12-06 | 用像空间的不变性分析有理与三角反射方程中的奇异矩阵和幂零刚性。 | [LaTeX](articles/nilpotent-rigidity/) |
+| [Singular Orthogonal and Symplectic Reflections](articles/bcd-reflections/Singular%20Orthogonal%20and%20Symplectic%20Reflections.pdf) | 2026-12-06 | 分类正交与辛型奇异亚纯反射矩阵，刻画对偶通道的归一化障碍。 | [LaTeX](articles/bcd-reflections/) |
+| [Singular Trigonometric Reflections of Type A](articles/trigonometric-reflections/Singular%20Trigonometric%20Reflections%20of%20Type%20A.pdf) | 2026-12-06 | 分类 A 型三角反射方程的奇异解，描述有限轨道与常数代表。 | [LaTeX](articles/trigonometric-reflections/) |
+| [Singular Yangian Intertwiners and Boundary Fusion](articles/yangian-fusion/Singular%20Yangian%20Intertwiners%20and%20Boundary%20Fusion.pdf) | 2026-12-06 | 研究奇异 Yangian 交织算子的系数重建、退化子商模与外幂边界的递归融合。 | [LaTeX](articles/yangian-fusion/) |
+| [Crossing Supports in Trigonometric Reflections](articles/crossing-counterexamples/Crossing%20Supports%20in%20Trigonometric%20Reflections.pdf) | 2026-12-06 | 研究札记。用两个四阶矩阵检验 Regelskis–Vlaar 预印本第二版中标准形列表的完备性，分别讨论幺幂情形和秩二幂等情形。 | [LaTeX](articles/crossing-counterexamples/) |
+| [Type A Reflections and Inverse Affinization](articles/inverse-affinization/Type%20A%20Reflections%20and%20Inverse%20Affinization.pdf) | 2026-12-06 | 在指定等价关系下研究 A 型三角反射方程，重构单向支撑解的常数幂等矩阵，并比较双向与奇异分支。 | [LaTeX](articles/inverse-affinization/) |
+
 ## 编译与计算
 
 在相应的文章目录执行 `latexmk -pdf main.tex` 可编译英文稿。中文稿使用 XeLaTeX 和 Fandol 字体，命令为 `latexmk -xelatex main.tex`。
 
 中文零模论文和英文三电流论文各附 8 个计算检验，可在各自的文章目录执行 `python -X utf8 verify.py`。中文稿的检验使用 Python 标准库。英文稿的检验需要先执行 `python -m pip install -r requirements.txt` 安装 SymPy。
+
+反射方程系列另附符号计算和部分有限证书。在相应目录安装 SymPy 后，可执行 `python -X utf8 文件名.py`。部分融合计算还需要 NumPy。下列检验只覆盖所列的恒等式或算例，全部稿件均为预印本。仓库收录编译所需文件及选定的计算材料，文中提到的原始研究包、审读记录与完整运行日志未一并公开。
+
+| 稿件与源码 | 计算内容 |
+| --- | --- |
+| [交错支撑札记](articles/crossing-counterexamples/verify_rv.py) | 两个四阶矩阵的反射方程逐项检验及对照算例 |
+| [逆仿射化](articles/inverse-affinization/checks/) | 单向和双向支撑的恒等式 |
+| [奇异 Yangian 交织算子](articles/yangian-fusion/checks/algebra/) | 例外参数下的秩公式算例 |
+| [A 型三角反射](articles/trigonometric-reflections/checks/) | Baxter 化恒等式 |
+| [幂零刚性](articles/nilpotent-rigidity/checks/) | 分量方程及奇异分支 |
+| [正交与辛型反射](articles/bcd-reflections/checks/) | R 矩阵结构、Brauer 代数中的 Yang–Baxter 方程和常数分支 |

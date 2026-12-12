@@ -1,0 +1,151 @@
+% Exact finite-algebra generation; independent of the all-weight VOA gate.
+\section{Six physical quadratic classes generate the entire Zhu algebra}
+\label{sec:Z}
+
+The six quadratic fields have a stronger consequence on ground states
+than their six-dimensional Griess algebra suggests. Their associative
+zero-mode algebra distinguishes every simple coset module and acts as
+the full matrix algebra on every ground space.
+
+\begin{theorem}
+\label{thm:Z.1}
+For the simple coset
+$\mathcal C_2=\operatorname{Com}(L_8(\mathfrak{sl}_2),
+L_2(\mathfrak{sl}_2)^{\otimes4})$, the six classes
+\[
+ [X_{12}],\ [X_{13}],\ [X_{14}],\ [X_{23}],\ [X_{24}],\ [X_{34}]
+\]
+generate the ordinary Zhu algebra as a unital associative algebra.
+In particular their joint action on the direct sum of all 184 simple
+ground spaces has algebra dimension $920$, with Wedderburn blocks
+given by Theorem~\ref{thm:X.1}.
+This conclusion does not assume that the six fields generate the
+whole VOA under arbitrary modes.
+\end{theorem}
+
+\subsection{The 179 finite-spin realizations}
+
+Except for the four nonfixed modules of top weight $3/2$ treated in
+Section~\ref{sec:Y}, and the resolved fixed module
+$F_-$, every simple module has a simple-current-equivalent branching
+label whose first nonzero coefficient is at numerator grade zero.
+These 179 cases admit a particularly transparent rational construction.
+For a level-two label $m\in\{0,1,2\}$ use the finite-spin basis
+$v_r=F^rv_0$, $0\leq r\leq m$, with
+\[
+ Hv_r=(m-2r)v_r,\qquad
+ Ev_r=r(m-r+1)v_{r-1},\qquad Fv_r=v_{r+1},\qquad
+ \|v_r\|^2=\frac{r!m!}{(m-r)!}.
+\]
+For a chosen representative $(\boldsymbol m;d)$ its coset top is the
+finite highest-weight multiplicity space
+\[
+ \mathcal T_{\boldsymbol m;d}=
+ \ker E_{\rm diag}\cap
+ \left(\bigotimes_{i=1}^4 L_{m_i}\right)[H_{\rm diag}=d].
+\]
+Set $C_i=m_i(m_i+2)/4$. Since all positive affine modes annihilate
+the numerator ground space, the exact quadratic zero modes are
+\begin{equation}\label{Z.1}
+ o(X_{ij})=
+ \frac{C_i+C_j}{12}
+ -\frac{E_iF_j+F_iE_j}{6}-\frac{H_iH_j}{12}.
+\end{equation}
+This follows directly by subtracting the pair level-four Sugawara
+Casimir from the two level-two Casimirs. The displayed operators
+commute with the diagonal finite algebra and hence preserve
+$\mathcal T_{\boldsymbol m;d}$. Rational row reduction gives its basis,
+positive Gram form, and all six exact matrices. The simple-current
+intertwiner commutes with the coset action, so the use of an equivalent
+grade-zero representative changes no coset representation.
+
+For the remaining five modules, the affine-grade-one calculation in
+Section~\ref{sec:Y} supplies the four
+three-dimensional top spaces and the six-dimensional $F_-$ top.
+In the latter case the known $\Gamma$-even descendant subspace is
+quotiented out of a twelve-dimensional diagonal-highest space. Its
+rank is independently checked before forming the quotient; the
+procedure does not presuppose six-field VOA generation.
+
+\subsection{A certificate for simultaneous block separation}
+
+It is not enough to show that the matrices generate each individual
+matrix block: two inequivalent modules could still have equivalent
+representations of the proposed smaller algebra. We therefore test
+their simultaneous action, retaining the identity of every block.
+
+Let $\mathscr H$ be the set of 34 true lowest conformal weights in the
+complete ground-space table. The relation
+\[
+ t=[T_{\mathcal C}]=\frac35\sum_{i<j}[X_{ij}]
+\]
+puts the conformal class in the proposed associative algebra. Since
+$t$ is central, the polynomials
+\begin{equation}\label{Z.2}
+ p_h(t)=\prod_{h'\in\mathscr H,\ h'\ne h}
+              \frac{t-h'}{h-h'}\qquad(h\in\mathscr H)
+\end{equation}
+project onto the entire collection of simple blocks of lowest weight
+$h$. For each $h$, concatenate the entries of the six matrices on
+\emph{all} those blocks and compute the span of their associative
+words, starting with the identity. The target dimension is
+\[
+ D_h=\sum_{M:\ h_M=h}(\dim M[h_M])^2.
+\]
+The exact certificate obtains rank $D_h$ for every $h$. The largest
+target is $100$, and the longest word needed in any one of these
+central blocks has length four. Summing the 34 certified ranks gives
+\[
+ \sum_{h\in\mathscr H}D_h=920.
+\]
+
+For reproducibility, the calculation is carried out over the finite
+field of prime order $1000003$. Every rational matrix denominator
+and every denominator in~\eqref{Z.2} is
+invertible at this prime; the 34 values of $h$ remain distinct.
+The certificate retains the chosen word at every rank increase and
+its nonzero elimination pivot. Thus each certified minor is nonzero
+over this finite field and consequently over $\mathbb Q$. This is
+an exact lower bound over characteristic zero, rather than a numerical
+rank estimate. The source data are exact rational matrices, not
+finite-field representations guessed independently.
+
+\begin{proof}[Proof of Theorem~\ref{thm:Z.1}]
+Strong regularity and the complete irreducible-module classification
+identify $A_0(\mathcal C_2)$ with the direct sum of the 184 matrix
+blocks on their top spaces. Its dimension is $920$ and this action
+is faithful. The explicit matrices above are the actual zero-mode
+images of the six Zhu classes. Equations
+\eqref{Z.2} and the certified ranks show that
+the subalgebra they generate has image of dimension at least $920$.
+It is contained in a $920$-dimensional algebra, so equality holds.
+\end{proof}
+
+The primary certificate is
+\path{zhu_quadratic_generation_check.json}, produced from
+\path{grade0_top_matrices.json} and
+\path{grade1_top_matrices.json} by
+\path{check_zhu_quadratic_generation.py}.
+An independent verifier, \path{zhu_quadratic_independent_audit.py},
+reconstructs all 179 grade-zero matrices directly from the finite
+tensor-product Casimirs and all five grade-one matrices from the
+adjoint-current-slot action, positive-current constraints, and
+Gram-orthogonal fixed-point quotient. It then uses the different
+prime $1000033$ and a different criterion: every simultaneous
+self-intertwiner space has dimension one, and every pair of distinct
+modules of the same lowest weight has zero simultaneous intertwiner
+space. Different weights are separated by $t$. The matrices are
+self-adjoint for their independently reconstructed positive Gram
+forms, so their generated algebra is a finite-dimensional
+$*$-algebra and acts completely reducibly. The self-intertwiner and
+pair-intertwiner tests therefore prove, respectively, irreducibility
+on every top and pairwise inequivalence of all these representations.
+The finite-dimensional $*$-algebra decomposition then gives the same
+full direct sum of matrix blocks. Here the modular intertwiner ranks
+again provide exact upper bounds on characteristic-zero kernel
+dimensions; the scalar identity supplies the required lower bound
+for a self-intertwiner space. Thus this audit independently verifies
+both the matrices and the simultaneous block-separation argument.
+The result concerns the ordinary Zhu algebra of the specified simple
+quantum coset. It neither identifies the Zhu algebra with the VOA nor
+requires a choice of a full two-dimensional modular invariant.

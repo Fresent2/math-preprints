@@ -1,0 +1,359 @@
+\section{An explicit singular operator-valued family}
+\label{sec:3}
+
+The obstruction for currents with leading term $\one$ does not extend to
+arbitrary singular currents. We now construct polynomial solutions with
+nonzero mixed products and nonzero mixed commutators for every $N\geq3$.
+The construction uses a five-dimensional boundary space and a
+six-dimensional nonsemisimple coefficient algebra. It establishes an
+algebraic existence result; its strong nilpotency and reducibility will be
+made explicit below.
+
+Throughout this section $c=N/2$. The symbols $E_{ij}$ denote matrix units
+on $V=\C^N$, whereas $B_{ij}$ denote matrix units on the boundary space
+$W=\C^5$. This distinction is essential: two different auxiliary legs
+still act on the same boundary factor.
+
+\subsection{Boundary currents and the main construction}
+
+Set $Z=B_{15}$ and $F(v)=v-v^2$, and define
+\begin{align}
+\mathsf{k}(u)={}&B_{12}+uB_{13}+u^2B_{14}
+                    +u^2B_{25}+uB_{35}+B_{45},
+\label{3.1}\\
+\mathsf{t}(v)={}&B_{12}+B_{13}+F(v)B_{14}
+       +\bigl[c(c-1)+F(v)\bigr]B_{25}
+       +(N-1)B_{35}+B_{45}.
+\label{3.2}
+\end{align}
+Introduce the two scalar polynomials
+\begin{align}
+D(u,v)&=(u+v)(u-v+1)
+       =u^2+u+F(v),\label{3.3}\\
+Q(u,v)&=(u+c-v)(u+c+v-1)
+       =u^2+(N-1)u+c(c-1)+F(v).
+\label{3.4}
+\end{align}
+The letter $D$ here denotes a polynomial, not a boundary-space dimension.
+
+\begin{theorem}
+\label{thm:3.1}
+For every integer $N\geq3$, the operator-valued matrices
+\begin{equation}
+\K(u)=E_{12}\otimes\mathsf{k}(u),\qquad
+\T(v)=E_{11}\otimes\mathsf{t}(v)
+\label{3.5}
+\end{equation}
+satisfy the mixed reflection equation with
+$R(s)=s\one+P$ and $\Rbar(s)=-(s+c)\one+C$.
+Here $\K(u)\in\End(V\otimes W)$ and
+$\T(v)\in\operatorname{Hom}(V^*\otimes W,V\otimes W)$.
+Their mixed products are not identically zero, and
+\begin{equation}
+[\K_1(u),\T_2(v)]
+=(N-2)\left(u+\frac N4\right)
+ E_{12}\otimes E_{11}\otimes Z
+\not\equiv0.
+\label{3.6}
+\end{equation}
+The commutator notation in this formula denotes the difference of the two
+well-typed mixed compositions, represented in the chosen dual bases.
+\end{theorem}
+
+\begin{proof}
+Every product of two boundary currents can have a nonzero entry only in
+position $(1,5)$. Indeed, the matrices have a top row supported in
+positions $2,3,4$ and a final column supported in rows $2,3,4$.
+Multiplying these row and column vectors gives
+\begin{align}
+\mathsf{k}(u)\mathsf{t}(v)
+&=\bigl[c(c-1)+F(v)+(N-1)u+u^2\bigr]Z
+ =Q(u,v)Z,\label{3.7}\\
+\mathsf{t}(v)\mathsf{k}(u)
+&=\bigl[u^2+u+F(v)\bigr]Z
+ =D(u,v)Z.\label{3.8}
+\end{align}
+Both polynomials are nonzero. Their difference is
+\begin{equation}
+Q(u,v)-D(u,v)
+=(N-2)u+c(c-1)
+=(N-2)\left(u+\frac N4\right),
+\label{3.9}
+\end{equation}
+which proves the claimed noncommutativity once the auxiliary factors are
+restored.
+
+For the mixed equation itself, write $X=E_{12}$ and $S=E_{11}$, with
+$S:V^*\to V$. Let $\alpha=u-v$ and $\beta=u+v$.
+Direct auxiliary-space identities give
+\begin{gather}
+X_1PS_2=0,\qquad X_2S_2=0,\qquad
+P(X\otimes S)=X\otimes S,\label{3.10}\\
+S_2X_1C=0,\qquad S_2CX_1=X\otimes S,
+\qquad \tr X=0.\label{3.11}
+\end{gather}
+For example, $XS=0$ proves the first two vanishing statements, and
+$S_2CX_1(p\otimes q)=e^2(p)q(e_1)e_1\otimes e_1$ proves the
+second identity in \eqref{3.11}.
+Expanding the numerical bulk factors therefore yields
+\begin{align}
+R(\alpha)X_1R(\beta)S_2
+ &=\beta(\alpha+1)(X\otimes S)
+   =D(u,v)(X\otimes S),\label{3.12}\\
+S_2\Rbar(\beta)X_1\Rbar(\alpha)
+ &=(\alpha+c)(\beta+c-1)(X\otimes S)
+   =Q(u,v)(X\otimes S).\label{3.13}
+\end{align}
+The boundary multiplication orders must not be interchanged. Thus the
+full residual, as a map $V\otimes V^*\otimes W\to V\otimes V\otimes W$,
+is
+\begin{equation}
+(X\otimes S)\otimes
+\bigl[D(u,v)\mathsf{k}(u)\mathsf{t}(v)
+      -Q(u,v)\mathsf{t}(v)\mathsf{k}(u)\bigr].
+\label{3.14}
+\end{equation}
+Equations \eqref{3.7} and
+\eqref{3.8} make this expression zero identically.
+No cancellation of a singular boundary operator has been used.
+\end{proof}
+
+Multiplying $\K(u)$ and $\T(v)$ by arbitrary separate nonzero scalar
+meromorphic functions preserves the identities, wherever the resulting
+currents are defined. The polynomial family above already suffices for
+existence.
+
+\subsection{The two self-reflection equations}
+
+The boundary currents also obey
+\begin{align}
+\mathsf{k}(u)\mathsf{k}(w)
+ &=(u^2+uw+w^2)Z
+  =\mathsf{k}(w)\mathsf{k}(u),\label{3.15}\\
+\mathsf{t}(v)\mathsf{t}(w)
+ &=\bigl[c(c-1)+N-1+F(v)+F(w)\bigr]Z
+  =\mathsf{t}(w)\mathsf{t}(v).
+\label{3.16}
+\end{align}
+These products are generally nonzero. Since $X^2=0$ and
+$P(X\otimes X)=(X\otimes X)P=X\otimes X$, the SP equation
+\begin{equation}
+R_{12}(u-w)\K_1(u)R_{21}(u+w)\K_2(w)
+=\K_2(w)R_{12}(u+w)\K_1(u)R_{21}(u-w)
+\label{3.17}
+\end{equation}
+reduces to $(u+w)(u-w+1)(X\otimes X)$ times the commutator in
+\eqref{3.15}. It consequently holds.
+
+For clarity, the SNP convention checked here is the explicitly typed
+equation
+\begin{equation}
+\begin{aligned}
+&R_{12}(v-w)\T_1(v)\Rbar_{21}(v+w)\T_2(w)\\
+={}&\T_2(w)\Rbar_{12}(v+w)\T_1(v)R^{**}_{21}(v-w),
+\end{aligned}
+\label{3.18}
+\end{equation}
+from $V^*\otimes V^*\otimes W$ to $V\otimes V\otimes W$.
+The operator $R^{**}$ acts on two dual auxiliary spaces and has the
+matrix $s\one+P$ in the dual bases. On the left,
+$\T_2(w)$ first produces $V^*\otimes V$;
+$\Rbar_{21}$ is the contraction operator on that ordered pair;
+$\T_1(v)$ then produces $V\otimes V$. The right-hand side passes
+through $V\otimes V^*$ instead. Thus the two compositions have the same
+domain and codomain without identifying representations abstractly.
+
+The relevant numerical identities are
+\begin{equation}
+S_1\Rbar_{21}(s)S_2
+=S_2\Rbar_{12}(s)S_1
+=(1-s-c)(S\otimes S),
+\label{3.19}
+\end{equation}
+and $P(S\otimes S)=(S\otimes S)P^{**}=S\otimes S$.
+Equation \eqref{3.18} therefore reduces to
+\begin{equation}
+(v-w+1)(1-v-w-c)(S\otimes S)
+\otimes[\mathsf{t}(v),\mathsf{t}(w)]=0,
+\end{equation}
+which follows from \eqref{3.16}. This proves the two
+specified self-reflection identities in addition to the original mixed
+equation. It does not assert an unproved compatibility statement for all
+possible orientations, reverse mixed relations, or boundary networks.
+
+\subsection{The exact six-dimensional coefficient algebra}
+
+Put
+\begin{equation}
+x=B_{12}+B_{45},\quad y=B_{13}+B_{35},\quad
+z=B_{14}+B_{25},\quad q=\mathsf{t}(0).
+\end{equation}
+Then $\mathsf{k}(u)=x+uy+u^2z$ and $\mathsf{t}(v)=q+F(v)z$.
+The unital subalgebra $\mathcal B_N\subset\End(W)$ generated by the
+current coefficients has the vector-space basis
+\begin{equation}
+\one,\ x,\ y,\ z,\ q,\ Z.
+\label{3.22}
+\end{equation}
+The products among $x,y,z,q$ are the entries of the following matrix
+multiplied by $Z$, with the same ordering for rows and columns:
+\begin{equation}
+\begin{array}{c|cccc}
+ &x&y&z&q\\ \hline
+x&0&0&1&c(c-1)\\
+y&0&1&0&N-1\\
+z&1&0&0&1\\
+q&0&1&1&c(c-1)+N-1
+\end{array}.
+\label{3.23}
+\end{equation}
+Moreover $Z$ annihilates each of $x,y,z,q,Z$ from both sides.
+
+Here is a direct proof that no linear relations have been overlooked.
+In a relation
+$a\one+b x+d y+e z+f q+gZ=0$, diagonal entries force $a=0$.
+The $(1,4)$ entry then gives $e=0$. The $(1,2)$ and $(1,3)$ entries
+give $b+f=0$ and $d+f=0$. Finally the $(3,5)$ entry gives
+$d+(N-1)f=(N-2)f=0$. For $N\geq3$ this implies $f=b=d=0$,
+and the $(1,5)$ entry gives $g=0$. Thus the six displayed matrices are
+linearly independent. The multiplication table proves closure, so they
+are indeed a basis and the representation on $W$ is faithful.
+
+Let $J=\operatorname{span}_{\C}(x,y,z,q,Z)$. Then
+\begin{equation}
+J^2=\C Z\ne0,\qquad J^3=0,\qquad
+\mathcal B_N/J\simeq\C.
+\label{3.24}
+\end{equation}
+In particular, $J$ is exactly the Jacobson radical and $\mathcal B_N$
+is a local algebra. The table also gives an abstract presentation:
+take the six basis elements with the stated multiplication, let $\one$
+be the unit, and let $Z$ annihilate the radical. All products of three
+radical elements vanish, so associativity follows immediately; the
+matrix model proves that the presentation has the stated dimension.
+This is a normal basis for this explicit finite quotient, not a PBW
+theorem for a universal mixed reflection algebra.
+
+\paragraph{Center and grading.}
+The exact center is
+\begin{equation}
+\operatorname{Cent}(\mathcal B_N)
+=\operatorname{span}_{\C}
+\left\{\one,\ z,\ x-\frac N4 y,\ Z\right\},
+\qquad \dim\operatorname{Cent}(\mathcal B_N)=4.
+\label{3.25}
+\end{equation}
+Indeed, $x,y,z$ commute pairwise, $z$ and $Z$ are central, and the only
+potentially nonzero commutators among the degree-one generators are
+$[x,q]=c(c-1)Z$ and $[y,q]=(N-2)Z$.
+For $a x+b y+d z+f q$ to be central, its commutator with $x$ first forces
+$f=0$, since $c(c-1)\ne0$. Its commutator with $q$ then requires
+$a c(c-1)+b(N-2)=0$, equivalently $b=-aN/4$.
+This proves \eqref{3.25} and its dimension by the
+already established basis.
+
+The multiplication table is homogeneous for
+$\deg\one=0$, $\deg x=\deg y=\deg z=\deg q=1$, and $\deg Z=2$.
+Thus $\mathcal B_N$ is a graded algebra with Hilbert polynomial
+\begin{equation}
+\operatorname{Hilb}_{\mathcal B_N}(t)=1+4t+t^2.
+\label{3.26}
+\end{equation}
+These center and grading statements concern this finite quotient and
+make no claim about the center or PBW property of a universal algebra.
+
+\subsection{Minimal boundary dimension for this quotient}
+
+The dimension five has an intrinsic meaning for the algebra just
+constructed; it is not merely the size of a convenient matrix example.
+
+\begin{theorem}
+\label{thm:3.2}
+Let $M$ be a finite-dimensional unital $\mathcal B_N$-module. If $Z$
+acts nontrivially on $M$, then $\dim M\geq5$. Thus the preceding
+five-dimensional faithful module has the smallest possible dimension
+among modules of this quotient in which a mixed product survives.
+\end{theorem}
+
+\begin{proof}
+Let $\Gamma$ be the $4\times4$ scalar matrix in
+\eqref{3.23}. Its top-left $3\times3$ minor has
+determinant $-1$, while its fourth row is the sum of its first two rows.
+Hence $\operatorname{rank}\Gamma=3$.
+
+Choose $w\in M$ with $Zw\ne0$, and a linear functional
+$\ell\in M^*$ with $\ell(Zw)=1$. Put $U=Jw$. We have $Zw\in U$,
+and $w\notin U$: otherwise $w=aw$ for some $a\in J$, contradicting
+the invertibility of $\one-a$, since $J^3=0$.
+Consequently $\dim U\leq\dim M-1$.
+
+Write $(g_1,g_2,g_3,g_4)=(x,y,z,q)$. The vectors $g_jw$ belong to
+$U$, and each functional $\ell\circ g_i$ on $U$ annihilates $Zw$
+because $g_iZ=0$. The matrix
+\begin{equation}
+\ell(g_i g_jw)=\Gamma_{ij}\ell(Zw)=\Gamma_{ij}
+\end{equation}
+therefore factors through the quotient $U/\C Zw$. It follows that
+\begin{equation}
+3=\operatorname{rank}\Gamma
+\leq\dim(U/\C Zw)=\dim U-1\leq\dim M-2.
+\end{equation}
+Thus $\dim M\geq5$, and the existing matrix representation attains
+the bound.
+\end{proof}
+
+This theorem concerns the specified six-dimensional quotient. It does
+not rule out operator-valued mixed-reflection solutions on smaller
+boundary spaces arising from other coefficient algebras.
+
+\subsection{Scope, degeneration and exact verification}
+
+The family deliberately lies outside unit-leading asymptotics. Its
+highest $u$ coefficient is $E_{12}\otimes z$, a nonzero singular
+nilpotent matrix. Every scalar rescaling retains the auxiliary factor
+$E_{12}$ and cannot give a leading term $\one$. In fact
+$\K(u)^2=0$ for every $u$, while the boundary currents satisfy
+$\mathsf{k}(u)^3=\mathsf{t}(v)^3=0$. None of this contradicts the
+normalized no-go theorems or the obstruction to two invertible currents.
+
+The representation is reducible. Its invariant filtration includes
+\begin{equation}
+0\subset\C e_1\subset
+\operatorname{span}(e_1,e_2,e_3,e_4)\subset W.
+\end{equation}
+Nevertheless, this module is \emph{indecomposable}, rather than a direct
+sum of smaller independent sectors. Indeed,
+\begin{equation}
+J^2W=\C e_1,\qquad
+JW=\operatorname{span}(e_1,e_2,e_3,e_4),\qquad
+\operatorname{Soc}(W)=\{w\in W:Jw=0\}=\C e_1.
+\label{3.30}
+\end{equation}
+The socle equality follows directly from
+$\ker x\cap\ker y\cap\ker z=\C e_1$; all the generators also kill
+$e_1$. If $W$ were a direct sum of two nonzero submodules, each summand
+would contain a simple submodule, and their direct sum would give a
+socle of dimension at least two, contradicting
+\eqref{3.30}. The radical, or Loewy, layers have
+dimensions $1,3,1$: $J^2W$ has dimension one,
+$JW/J^2W$ has dimension three, and $W/JW$ has dimension one.
+
+Every simple $\mathcal B_N$-module factors through
+$\mathcal B_N/J\simeq\C$ and therefore kills both currents. Hence this
+quotient provides no irreducible representation in which both sectors
+remain nonzero. All triple products of current coefficients vanish;
+the construction does not establish nondegenerate many-particle boundary
+scattering. No four-dimensional Chern--Simons realization, universal
+PBW theorem, Yangian coaction or commuting-transfer-matrix construction
+is claimed here.
+
+The accompanying SymPy program constructs the shared boundary factor
+explicitly and checks the complete mixed, SP and typed SNP residuals as
+polynomial matrices. The checks were completed for $N=3$ on
+$45\times45$ matrices and for $N=4$ on $80\times80$ matrices. It also
+checks the nonzero commutator, the multiplication table, radical
+nilpotency and six-dimensional linear independence. The spectral
+parameters remain symbolic throughout. These computations are
+independent verification of the implementation; the all-$N$ proof is
+the auxiliary reduction and exact multiplication above, not an
+extrapolation from the two checked dimensions.

@@ -1,0 +1,101 @@
+\subsection{A direct universal proof of the first three integral commutators}
+\label{sec:AQ.5}
+
+The global lower bound for the weight-eight local-integral theorem can
+be established directly at $c=8/5$, without extrapolating any finite
+matrix commutator.  Work first in the universal Virasoro vacuum VOA
+at this charge, with only $L_{-1}|0\rangle=0$ imposed.  If
+$A=\sum_r A_r$ and $B=\sum_s B_s$ are finite sums of homogeneous
+states, define
+\begin{equation}
+ \mathfrak b(A,B)=
+ \sum_{r>0,s\geq0}\sum_{j=0}^{r-1}
+       \binom{r-1}{j}(A_r)_{(j)}B_s,
+ \qquad A_r\in V_r,\quad B_s\in V_s .
+\end{equation}
+The Borcherds mode commutator identity implies on every VOA module
+\begin{equation}\label{AQ.20}
+ [o(A),o(B)]=o\bigl(\mathfrak b(A,B)\bigr).
+\end{equation}
+Here $o$ is applied separately to each homogeneous component.
+The elementary translation identity gives the sufficient relation
+\begin{equation}\label{AQ.21}
+ o\bigl((L_{-1}+L_0)u\bigr)=0
+\end{equation}
+for every state $u$.  This is an all-module zero-mode relation.
+It does not use reduction modulo Zhu's $O(V)$, which would by itself
+control only top levels.
+
+The plane states for the first two nontrivial integrals are
+\begin{align}
+ A_3={}&L_{-2}^2|0\rangle-\frac{23}{10}L_{-2}|0\rangle
+                              +\frac1{60}|0\rangle,\notag\\
+ A_5={}&\left(L_{-2}^3-\frac3{10}L_{-3}^2
+                    -\frac{11}{2}L_{-2}^2
+                    +\frac{991}{200}L_{-2}
+                    -\frac{517}{63000}\right)|0\rangle .
+\end{align}
+Let $A_7$ be the explicit inhomogeneous diagonal-Virasoro state in
+the canonical $I_7$ formula, so that $o(A_r)=I_r$.
+Exact rational PBW calculation gives states $u_{35},u_{37},u_{57}$
+such that
+\begin{equation}\label{AQ.23}
+ \mathfrak b(A_3,A_5)=(L_{-1}+L_0)u_{35},\qquad
+ \mathfrak b(A_3,A_7)=(L_{-1}+L_0)u_{37},\qquad
+ \mathfrak b(A_5,A_7)=(L_{-1}+L_0)u_{57}.
+\end{equation}
+All coefficients of the three commutator states and all three
+preimages are supplied in
+\path{global_integral_commutators.json}.  Their sizes are
+\[
+\begin{array}{c|ccc}
+ (r,s)&(3,5)&(3,7)&(5,7)\\\hline
+ \text{maximum commutator-state weight}&9&11&13\\
+ \text{nonzero PBW coefficients}&29&55&100\\
+ \text{nonzero preimage coefficients}&21&41&76 .
+\end{array}
+\]
+For example, the highest-weight component of the first preimage is
+\begin{align}
+ (u_{35})_8=\bigl(&\tfrac92L_{-2}^4
+ -\tfrac{18}{5}L_{-3}^2L_{-2}
+ +\tfrac{63}{5}L_{-4}L_{-2}^2
+ -\tfrac{69}{50}L_{-4}^2
+ -\tfrac{39}{25}L_{-5}L_{-3}\notag\\
+ &+\tfrac{84}{5}L_{-6}L_{-2}
+ +\tfrac{369}{175}L_{-8}\bigr)|0\rangle .
+\end{align}
+The lower components are essential in the inhomogeneous plane
+zero-mode relation.
+
+The first implementation evaluates every $(A_r)_{(j)}B_s$ by
+Borcherds iteration and finds the preimages by descending weight.
+At weight $N$ it solves the exact equation
+$L_{-1}(u_{rs})_{N-1}=(\mathfrak b_{\mathrm{residue}})_N$, then
+subtracts both that derivative and $(N-1)(u_{rs})_{N-1}$.
+A separate implementation,
+\path{global_integral_commutators_verify.py}, constructs the same
+mode products from derivative normal ordering and independently
+reconstructs the full right side of
+\eqref{AQ.23}.  Both implementations agree
+on every rational coefficient.
+
+It follows immediately from
+\eqref{AQ.20}--\eqref{AQ.23}
+that
+\begin{equation}
+ \boxed{[I_3,I_5]=[I_3,I_7]=[I_5,I_7]=0}
+\end{equation}
+on every Virasoro module at $c=8/5$, before passing to any simple
+quotient and hence on every physical $\mathcal Y$ module.
+Together with the independent coefficient rank five, these identities
+provide the global lower bound
+$\operatorname{span}\{1,I_1,I_3,I_5,I_7\}$ for the bounded local
+commutant.  Combining it with the finite rank-fifteen upper bound
+proves the weight-eight local classification directly.
+The canonical BLZ formulas fix the normalization through $I_7$.
+The named recent-preprint existence theorem and coordinate transport
+in Section~\ref{sec:5} give its commutativity with all
+higher members of the specified transported hierarchy. That
+all-order input is not needed to establish the five-dimensional
+bounded local kernel.

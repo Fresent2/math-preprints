@@ -1,0 +1,357 @@
+% Mission A: concrete relative BRST realization of the diagonal coset.
+% This file is a section fragment, not a standalone document.
+\section{A concrete relative BRST realization}
+\label{sec:A}
+
+Let $V=L_2(\mathfrak{sl}_2)^{\otimes4}$ and let
+$A=L_8(\mathfrak{sl}_2)$ be its diagonal affine subalgebra. Throughout,
+$L_k(d)$ denotes the integrable highest-weight module of basic level $k$
+and finite Dynkin label $d$. We use the Cartesian convention
+\[
+ J^a(u)J^b(v)\sim\frac{K\delta^{ab}/2}{(u-v)^2}
+       +\frac{i\epsilon^{ab}{}_cJ^c(v)}{u-v},
+ \qquad T_J=\frac{:J^aJ^a:}{K+2}.
+\]
+The following result makes the module choice in the BRST completion
+explicit. It does not identify a four-dimensional path integral with a
+coset CFT.
+
+\subsection{The relative complex and its stress homotopy}
+
+More generally fix a positive integer $K$ and $d\in\{0,\ldots,K\}$.
+Introduce the affine Verma module
+\[
+ E_d=M_{-K-4}(-d-2)
+\]
+of auxiliary level $-K-4$ and finite highest Dynkin label $-d-2$.
+It is \emph{not} the auxiliary vacuum vertex algebra.
+Its shifted affine Dynkin labels are
+\[
+ (d-K-1,-d-1),
+\]
+which are strictly negative. The module is therefore in the
+antidominant range used in the standard coset BRST construction.
+The auxiliary highest conformal weight is
+\[
+ h_{-K-4}(-d-2)=-h_K(d),\qquad
+ h_K(d)=\frac{d(d+2)}{4(K+2)}.
+\]
+
+Use adjoint $(b,c)$ ghosts with weights $(1,0)$ and
+$b^a(u)c^b(v)\sim\delta^{ab}/(u-v)$. Their ordinary vertex vacuum is
+annihilated by $b_n$ for $n\geq0$ and $c_n$ for $n>0$.
+The root ghost $c_0^+$ has Dynkin weight $2$; set
+$|+\rangle_{\rm gh}=c_0^+|0\rangle_{\rm gh}$ and assign it shifted ghost
+number zero. Its conformal weight is zero.
+The BRST charge is
+\[
+ Q=\mathop{\rm Res}_u\left(:c^a(J^a+\widetilde J^a):
+       -\frac{i}{2}\epsilon_{abc}:c^ac^bb^c:\right),
+ \qquad Q^2=0.
+\]
+Let $H^{\rm tot}_0$ be the Dynkin-normalized Cartan zero mode of
+$J+\widetilde J+J_{\rm gh}$. The Cartan-relative complex is
+\[
+ K^{\bullet}_{e,d}=\left\{v\in L_K(e)\otimes E_d\otimes F_{bc}:
+ b^H_0v=0,\ H^{\rm tot}_0v=0\right\},
+ \qquad 0\leq e\leq K.
+\]
+This is a complex of vector spaces and modules with a BRST differential.
+A tensor product with the non-vacuum module $E_d$ must not silently be
+called a differential graded vertex algebra.
+
+Define the odd field of weight two
+\[
+ G(u)=\frac{1}{K+2}:b^a(J^a-\widetilde J^a):(u).
+\]
+Then the exact operator identity is
+\begin{equation}\label{A.1}
+ \{Q,G(u)\}=T_J(u)+T_{\widetilde J}(u)+T_{bc}(u)
+          =:T_{\rm gauge}(u).
+\end{equation}
+This is the standard stress homotopy of coset BRST
+\cite{HwangRhedin}; it can also be checked directly here.
+The BRST variations are
+\[
+ QJ^a=-i\epsilon^{ab}{}_c:c^bJ^c:+\frac K2\partial c^a,
+ \qquad
+ Q\widetilde J^a=-i\epsilon^{ab}{}_c:c^b\widetilde J^c:
+                     +\frac{-K-4}{2}\partial c^a,
+\]
+\[
+ Qb^a=J^a+\widetilde J^a-i\epsilon^{ab}{}_c:b^bc^c:.
+\]
+Since $Q$ is a derivation of normally ordered products, the two cubic
+$b c(J-\widetilde J)$ contributions cancel. The remaining expression is
+\[
+ \{Q,:b\cdot(J-\widetilde J):\}
+ =:J^2:-:\widetilde J^2:-(K+2):b\cdot\partial c:.
+\]
+Dividing by $K+2$ gives~\eqref{A.1}, including its
+coefficient and sign. Its conformal zero mode $G_0$ preserves the
+relative conditions: it supercommutes with $b^H_0$ and commutes with
+$H^{\rm tot}_0$. Hence
+\begin{equation}\label{A.2}
+ \{Q,G_0\}=L^{\rm gauge}_0
+\end{equation}
+is a valid contracting identity on the relative complex.
+
+\subsection{The vacuum operator algebra: an actual dg-VOA statement}
+\label{sec:A.2}
+
+There is also a separate vacuum construction, for which a genuine
+differential graded vertex algebra is available. Use the universal
+auxiliary \emph{vacuum} VOA
+$U=V^{-12}(\mathfrak{sl}_2)$ and the ordinary ghost vacuum, of ghost
+number zero. Put
+\[
+ \mathscr K=V\otimes U\otimes F_{bc},\qquad
+ \mathscr K_{\rm rel}=\ker b^H_0\cap\ker H^{\rm tot}_0.
+\]
+Both $b^H_0$ and $H^{\rm tot}_0$ are vertex zero-mode derivations. Their
+common kernel is therefore a vertex subalgebra containing the vacuum.
+The relation $\{Q,b^H_0\}=H^{\rm tot}_0$ shows that it is $Q$-stable,
+and $Q$ is an odd square-zero vertex derivation. Thus
+$(\mathscr K_{\rm rel},Q)$ is a relative differential graded vertex
+algebra. The auxiliary choice here is different from the non-vacuum
+Verma modules $E_d$ used for physical sectors below.
+
+\begin{theorem}
+\label{thm:A.1}
+The map
+\[
+ \mathcal C_2\longrightarrow H^0(\mathscr K_{\rm rel},Q),\qquad
+ a\longmapsto[a\otimes\mathbf1_U\otimes\mathbf1_{bc}]
+\]
+is an isomorphism of conformal vertex algebras. More precisely,
+\[
+ H^n(\mathscr K_{\rm rel},Q)=
+ \begin{cases}\mathcal C_2,&n=0,2,\\0,&\text{otherwise},\end{cases}
+\]
+and the full cohomology is the graded vertex algebra
+$\mathcal C_2\otimes\mathbb C[u]/(u^2)$, with ghost degree
+$|u|=2$, conformal weight zero and translation $\partial u=0$.
+The stress tensor induced on ghost degree zero is precisely
+$T_{\mathcal C_2}$.
+\end{theorem}
+\begin{proof}
+Write the unitary matter decomposition as
+$V=\bigoplus_{e=0}^8L_8(e)\otimes B_{\boldsymbol0,e}$.
+Although the auxiliary level is negative, its vacuum Sugawara $L_0$
+is exactly its nonnegative oscillator grading. The ghost oscillator
+grading is also nonnegative. Consequently the gauge energy on every
+summand is
+\[
+ L_0^{\rm gauge}=h_8(e)+N_m+N_U+N_{bc}\geq0.
+\]
+All positive eigenspaces are contracted by
+\eqref{A.2}. Zero gauge energy requires $e=0$ and
+$N_m=N_U=N_{bc}=0$. Its matter multiplicity is
+$B_{\boldsymbol0,0}=\mathcal C_2$; both gauge matter and auxiliary factors
+are vacuum lines. The remaining ghost zero-mode complex is exactly the
+relative finite-dimensional Chevalley--Eilenberg complex
+$C^\bullet(\mathfrak{sl}_2,\mathfrak h;\mathbb C)$.
+
+Explicitly, $b_0^H=0$ removes $c_0^H$ and Cartan invariance leaves only
+$1$ and $c_0^+c_0^-$. They have ghost degrees zero and two and their
+differential is zero. The ghost-degree-zero representative is therefore
+unique and none is exact, proving bijectivity of the displayed map.
+The map preserves every vertex product before taking cohomology, hence
+is a VOA isomorphism. At ghost degree two, set
+$u=[c_0^+c_0^-]$. Its square is zero, and its translation has positive
+gauge energy, so is exact. Finally
+$T_{\mathscr K}-T_{\mathcal C_2}=\{Q,G\}$ identifies the physical
+conformal vector.
+\end{proof}
+
+For comparison, the absolute complex has
+$H^\bullet(\mathscr K,Q)\cong\mathcal C_2\otimes
+H^\bullet(\mathfrak{sl}_2;\mathbb C)$, with the second factor one
+dimensional in ghost degrees zero and three. Thus absolute ghost-degree
+zero gives the same vacuum VOA, but the higher cohomology depends on the
+relative prescription. Neither construction should be identified with
+all sectors of a global gauged theory without specifying its state space.
+
+\subsection{An elementary projection proof for integrable \texorpdfstring{$\mathfrak{sl}_2$}{sl2}}
+
+\begin{proposition}\label{thm:A.2}
+For $K\in\mathbb Z_{>0}$ and $e,d\in\{0,\ldots,K\}$,
+\[
+ H^n(K^\bullet_{e,d},Q)=
+ \begin{cases}
+ \mathbb C[\,|e\rangle\otimes|-d-2\rangle\otimes|+\rangle_{\rm gh}\,],
+       &e=d,\ n=0,\\
+ 0,&\text{otherwise}.
+ \end{cases}
+\]
+The ghost number in this formula is shifted as specified above.
+\end{proposition}
+
+\begin{proof}
+At total oscillator grade $N\geq0$ the gauge energy is
+\[
+ \lambda_{e,d,N}=h_K(e)-h_K(d)+N.
+\]
+A closed eigenvector with $\lambda_{e,d,N}\neq0$ is exact, by
+$v=Q(G_0v/\lambda_{e,d,N})$. Thus only zero gauge energy can contribute.
+
+The matter Dynkin weights at grade $N_m$ are bounded above by
+$e+2N_m$, and the auxiliary weights at grade $N_a$ are bounded above by
+$-d-2+2N_a$. These follow directly from their PBW spanning sets:
+each negative current mode can raise Dynkin weight by at most two and
+costs at least one oscillator grade; auxiliary zero-mode lowering
+operators only lower the weight. Ghost weights at grade $N_{\rm gh}$
+are at most $2+2N_{\rm gh}$. At ghost grade zero, after imposing
+$b_0^H=0$, the possible Cartan weights are those of
+$1,c_0^+,c_0^-,c_0^+c_0^-$, with maximum two. Each additional negative
+ghost mode again contributes at most two per unit grade. Consequently
+all relative candidates obey
+\begin{equation}\label{A.3}
+ H^{\rm tot}_0\ \leq\ e-d+2N,
+ \qquad N=N_m+N_a+N_{\rm gh}.
+\end{equation}
+
+If $e>d$, the gauge energy is positive already at grade zero.
+If $e<d$, a zero gauge energy would require
+\[
+ N=\frac{(d-e)(d+e+2)}{4(K+2)}<\frac{d-e}{2},
+\]
+because $d+e+2<2(K+2)$. The upper bound
+\eqref{A.3} is then strictly negative, so there is no
+Cartan-relative vector. This argument also covers the exceptional
+instances where the displayed value of $N$ is an integer.
+
+If $e=d$, zero gauge energy requires $N=0$. Write the matter and
+auxiliary ground weights as $d-2r$ and $-d-2-2s$, with
+$r,s\geq0$. Their sum is $-2-2(r+s)$. The only ghost weight that can
+make the total zero is $+2$, and this forces $r=s=0$.
+The relative zero-energy subspace is therefore exactly the line in the
+statement. It has shifted ghost number zero, while the neighbouring
+ghost degrees have no zero-energy vectors. It is closed and cannot be
+exact. This proves the claim in every ghost degree.
+\end{proof}
+
+The proposition is a concrete $\mathfrak{sl}_2$ specialization of the
+standard coset BRST projection, consistent with
+\cite{HwangRhedin} and the relative semi-infinite
+cohomology description in \cite{BMP1992}.
+The proof above makes the representation assumptions and the
+non-exactness mechanism explicit; it does not infer non-exactness from
+BRST closure alone.
+
+\subsection{Branching spaces, faithful physical fields, and non-exact states}
+
+Let $\boldsymbol m=(m_1,m_2,m_3,m_4)$ with $m_a\in\{0,1,2\}$, and set
+\[
+ M_{\boldsymbol m}=\bigotimes_{a=1}^4L_2(m_a).
+\]
+Its unitary positive-energy diagonal action is integrable at level eight,
+so it decomposes algebraically as
+\[
+ M_{\boldsymbol m}
+ =\bigoplus_{e=0}^{8}L_8(e)\otimes B_{\boldsymbol m,e}.
+\]
+Zero branching spaces are simply omitted. The coset
+$\mathcal C_2=\operatorname{Com}(L_8(\mathfrak{sl}_2),V)$ acts on each
+multiplicity space $B_{\boldsymbol m,e}$.
+For a fixed target $d$, form the relative BRST complex using
+$M_{\boldsymbol m}\otimes M_{-12}(-d-2)\otimes F_{bc}$.
+Because $Q$ acts trivially on the branching multiplicities,
+Proposition~\ref{thm:A.2} yields the exact identification
+\begin{equation}\label{A.4}
+ H^n_{\rm rel}(M_{\boldsymbol m}\otimes M_{-12}(-d-2)\otimes F_{bc},Q)
+ \cong\delta_{n0}B_{\boldsymbol m,d}.
+\end{equation}
+An explicit representative of $v\in B_{\boldsymbol m,d}$ is
+\[
+ |d;v\rangle_{\rm matter}\otimes|-d-2\rangle_{\rm aux}
+                      \otimes|+\rangle_{\rm gh},
+\]
+where $|d;v\rangle$ is the corresponding diagonal highest vector.
+
+For $a\in\mathcal C_2$, every mode of its matter field commutes with
+$Q$, preserves the relative conditions, and induces
+\[
+ \rho_{\boldsymbol m,d}(a,z)[s]
+   =[Y_{M_{\boldsymbol m}}(a,z)s].
+\]
+This is a representation of the \emph{vertex algebra}: its OPEs and all
+mode identities are inherited from $V$. It should not be confused with
+a homomorphism from the vector space $\mathcal C_2$ to ordinary
+endomorphisms with composition as its sole product.
+
+For the vacuum labels $(\boldsymbol m,d)=(\boldsymbol0,0)$,
+\[
+ B_{\boldsymbol0,0}=\mathcal C_2.
+\]
+Indeed, the multiplicity of the diagonal vacuum module is precisely the
+space annihilated by every nonnegative diagonal-current mode.
+Thus~\eqref{A.4} identifies this relative cohomology with
+the regular coset module. The representation $\rho_{\boldsymbol0,0}$ is
+faithful: for nonzero $a\in\mathcal C_2$, the creation property gives
+$Y(a,z)\mathbf1=a+O(z)$, so its induced field cannot vanish.
+In particular every nonzero simple-coset state $X_{ab}$ and $W_{abc}$
+has a non-exact physical representative, and their nonzero OPEs and
+zero-mode matrices remain nonzero on this BRST physical sector.
+
+More generally, the simple coset $\mathcal C_2$ acts faithfully as a
+full vertex field algebra on every nonzero unital $\mathcal C_2$-module:
+the kernel of its field map is an ideal, and cannot contain the vacuum
+because $Y_M(\mathbf1,z)=\operatorname{Id}_M$. This observation concerns
+the whole field, not an individual weight-preserving mode or its
+restriction to a fixed energy subspace. Such a mode can vanish on a
+particular state or subspace. It also applies only after passage to the
+simple integrable quotient: a nonzero vector in a universal affine VOA
+can be a null vector in $L_2(\mathfrak{sl}_2)$ and then has zero physical
+image.
+
+There are nonzero exact fields in the BRST parent algebra. The explicit
+example
+\[
+ \Theta=T_J+T_{\rm aux}+T_{bc}=\{Q,G\}
+\]
+is the gauge-sector stress tensor. It is distinct from the non-exact
+coset stress, from $X_{ab}$, and from the nonzero simple-coset fields
+$W_{abc}$. Nilpotency and Ward closure alone would not have distinguished
+these exact and non-exact cases; the cohomology comparison does so.
+
+This is a faithful chiral physical-field realization on a specified
+BRST sector, and a module-level isomorphism with branching spaces.
+It is not a claim that a tensor product with $M_{-12}(-2)$ is itself a
+vacuum VOA, nor a proof that every possible local field of a global
+nonchiral gauged theory has been classified.
+
+\subsection{From algebraic integrals to strongly commuting observables}
+
+\begin{proposition}
+\label{thm:A.3}
+Let $\mathcal H$ be a unitary Hilbert completion of a finite direct sum
+of paired branching sectors, or of the vacuum sector, and suppose its
+total conformal-energy eigenspaces are finite dimensional. Let
+$\mathcal D_{\rm fin}$ be the algebraic sum of these eigenspaces. Suppose
+the chosen local integrals $I_{f,2r-1}$ preserve energy, are symmetric
+on $\mathcal D_{\rm fin}$, and commute pairwise there. Then each
+$I_{f,2r-1}$ is essentially self-adjoint on $\mathcal D_{\rm fin}$,
+and their self-adjoint closures strongly commute.
+\end{proposition}
+\begin{proof}
+On every fixed energy eigenspace the integrals are commuting Hermitian
+matrices. They therefore have a common orthonormal eigenbasis. This
+also holds for a countable family of integrals: the unital star algebra
+they generate inside a finite-dimensional matrix algebra is a
+commutative finite-dimensional star algebra. Taking the union of these
+orthonormal bases identifies every integral with a real diagonal
+operator on a Hilbert direct sum. Its maximal diagonal realization is
+self-adjoint, and finite-support vectors form a core, proving essential
+self-adjointness of the stated restriction. The spectral projections
+of all these closures are diagonal in the same basis, so they commute.
+\end{proof}
+
+For standard real quantum-KdV normalizations, symmetry follows from
+$L_n^\dagger=L_{-n}$ and the Hermitian normal-ordered formula; the
+normal-ordered mode sums act finitely on every finite-energy vector.
+The algebraic commutation and BRST descent established above thus give
+actual strongly commuting quantum observables in these unitary
+completions. This argument does not assert a domain theorem for an
+unspecified direct integral or a completion with uncontrolled infinite
+energy multiplicities.

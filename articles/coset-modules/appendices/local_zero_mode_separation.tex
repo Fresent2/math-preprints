@@ -1,0 +1,202 @@
+\section{Separation of local zero modes by the three partial energies}
+\label{sec:AL}
+
+The bounded local-integral calculations admit an all-weight structural
+reduction.  The result concerns the linear space of individual local
+zero modes and their finite linear combinations.  It does not concern
+arbitrary associative products of zero modes, which can represent
+bilocal or multilocal observables.
+
+\subsection{The exact local zero-mode quotient}
+
+Let $V$ be a simple VOA of CFT type with $V_1=0$, and let $M$ be a
+nonzero admissible $V$-module.  Extend $o$ linearly over finite sums
+of homogeneous states.  Dong--Mason's module-radical theorem gives
+\begin{equation}\label{AL.1}
+ \ker\bigl(o_M:V\longrightarrow\operatorname{End}M\bigr)
+       =(L_{-1}+L_0)V .
+\end{equation}
+Indeed the additional term in their theorem is contained in
+$V_0\oplus V_1=\mathbb C1$, and $o_M(1)=\operatorname{Id}_M\ne0$
+removes it~\cite{DongMasonModuleRadical}.
+The vacuum-module version is
+\cite{DLMMRadical}.
+Thus the full-module local zero-mode space is faithfully identified
+with the linear, and naturally Lie, quotient
+\begin{equation}
+ \mathscr L(V)=V/(L_{-1}+L_0)V .
+\end{equation}
+This identification is valid on every such full module and is not
+valid after restriction to one fixed finite grade.
+
+A useful consequence answers a representation question directly:
+every nonzero homogeneous state of the simple coset has a nonzero
+physical zero mode on every full nonzero admissible coset module.
+Indeed $(L_{-1}+L_0)V\cap V_n=0$: for a nonzero finite positive-weight
+preimage, its lowest component contributes a nonzero $L_0$ term
+and its highest component a nonzero $L_{-1}$ term in a different
+weight, so its image cannot be homogeneous.  A field nonzero only
+in a universal parent VOA may still vanish in the simple quotient.
+Moreover, a nonzero physical zero mode may vanish on a chosen
+finite energy subspace, and inhomogeneous derivative combinations
+can vanish on the entire module.  These are different statements.
+
+For $d\geq1$, let
+$\mathscr L_{\leq d}(V)=o_M(\bigoplus_{n=0}^dV_n)$.
+Since $L_{-1}$ is injective in positive degree, a highest-weight
+component argument gives
+\begin{equation}\label{AL.3}
+ \boxed{\dim\mathscr L_{\leq d}(V)=1+\dim V_d.}
+\end{equation}
+In particular, the full four-factor coset has local zero-mode
+dimensions $46,97,273$ through field weights $4,5,6$, respectively.
+These dimensions describe full-module operators, not their images
+on a selected finite collection of states.
+
+\subsection{A unitary separation theorem}
+
+Suppose in addition that $V$ is unitary and contains commuting
+Virasoro vectors $T_1,\ldots,T_r$ with
+$T=\sum_iT_i$.  Require each partial Virasoro action to be unitary:
+$(L_n^i)^\dagger=L_{-n}^i$ for the same positive Hermitian form.
+This is satisfied by the Hermitian $X$ and $Y$ stress tensors here;
+it is an explicit hypothesis, not a consequence for arbitrary
+complex Virasoro vectors in a unitary VOA.  Write
+\[
+ H_i=L_0^i,\quad D_i=L_{-1}^i,\quad
+ d_i=D_i+H_i,\qquad
+ C_i=\bigcap_{j\ne i}\ker H_j.
+\]
+Assume that the $H_i$ have nonnegative spectra on $V$.  This holds in
+the present nested unitary coset realization.  The mode commutator
+identity gives
+\begin{equation}
+ [H_i,o(v)]=o(d_i v),\qquad
+ [d_i,d_j]=0,\qquad
+ \sum_i d_i=L_{-1}+L_0 .
+\end{equation}
+
+\begin{theorem}
+\label{thm:AL.1}
+Under these hypotheses, on every nonzero admissible $V$-module,
+\begin{equation}\label{AL.5}
+ \boxed{
+ \{A\in\mathscr L(V):[H_i,A]=0\ \forall i\}
+       =o(C_1+\cdots+C_r).}
+\end{equation}
+The equality preserves the field-weight filtration:
+the intersection with $\mathscr L_{\leq d}(V)$ is represented by
+$\sum_i(C_i)_{\leq d}$.
+\end{theorem}
+
+\begin{proof}
+Use the mutually commuting unitary M\"obius algebras
+$\langle L_{-1}^i,H_i,L_1^i\rangle$.
+Taking orthogonal complements to the images of the $D_i$, in
+successive finite total-weight spaces, decomposes $V$ algebraically
+into a direct sum of tensor products of lowest-weight
+$\mathfrak{sl}_2$ chains.  Each lowest vector can be chosen to have
+a joint partial weight $\boldsymbol h=(h_1,\ldots,h_r)$ and is
+annihilated by every $L_1^i$.  Distinct multiplicity vectors give
+orthogonal copies.  There is no completion or infinite sum of states
+in this decomposition.
+
+If $h_i=0$, positivity gives
+$\|D_iq\|^2=2h_i\|q\|^2=0$, so that factor is trivial.
+If $h_i>0$, the corresponding chain is free over $\mathbb C[d_i]$:
+in the basis $D_i^nq$,
+\[
+ \|D_i^nq\|^2=n!(2h_i)_n\|q\|^2>0,\qquad
+ d_iD_i^nq=D_i^{n+1}q+(h_i+n)D_i^nq,
+\]
+so $d_i^nq$ and $D_i^nq$ are related by a monic triangular change
+of basis.  Let $A=\{i:h_i>0\}$ be the active set.  On this joint
+chain the quotient by $\sum_i d_i$ is therefore
+\[
+ \mathbb C[t_i:i\in A]\Big/\left(\sum_{i\in A}t_i\right),
+\]
+with each $d_i$ acting by multiplication by $t_i$.
+If $|A|\geq2$, this quotient is a polynomial domain in $|A|-1$
+variables and each active $t_i$ is a nonzero divisor.  It has no
+nonzero common kernel of all $d_i$.
+If $|A|=1$, the quotient is $\mathbb C$, represented by the lowest
+vector in $C_i$.  If $|A|=0$, CFT type leaves only the vacuum.
+Taking the direct sum of these chainwise conclusions and using
+\eqref{AL.1} proves
+\eqref{AL.5}.
+The triangular transformations never increase the minimum weight
+of a surviving lowest vector, so the same argument preserves the
+bounded field-weight filtration.
+\end{proof}
+
+The subspaces $C_i$ are the commutants of the other Virasoro factors.
+Indeed a vector with $H_j=0$ is annihilated by $D_j$ by positivity,
+and by positive $L_n^j$ because the $H_j$ spectrum is nonnegative.
+Thus it is annihilated by all nonnegative products of $T_j$.
+In the present model these commutants are identified explicitly below.
+
+\subsection{Application to the physical nested channel}
+
+For $T_1=X_{13}$, $T_2=X_{24}$ and $T_3=Y_{13|24}$, the three
+single-factor algebras are exactly
+\[
+ C_1=D_0^{(13)},\qquad C_2=D_0^{(24)},\qquad C_3=Y_{00}.
+\]
+To check that no extension sector has been missed, use the nine
+irreducible nested branches.  The leaf top weights for
+$d=0,2,4$ are
+\[
+ h(D_d)=0,\ \frac23,\ 1.
+\]
+The residual top weights are
+\[
+\begin{array}{c|ccc}
+ d\backslash e&0&2&4\\\hline
+ 0&0&4/3&3\\
+ 2&4/3&2/3&7/3\\
+ 4&3&7/3&2
+\end{array}.
+\]
+All are positive except the $00$ vacuum entry.
+Consequently vanishing of two partial energies leaves precisely the
+claimed single-factor vacuum algebra.  Its states commute with the
+other two factors because the nested algebra is their conformal
+tensor product.
+
+The theorem therefore proves, at all field weights,
+\begin{equation}
+ \ker_{\mathscr L(\mathcal C_2)}
+   \bigl(\operatorname{ad}I_1^{13},
+         \operatorname{ad}I_1^{24},
+         \operatorname{ad}I_1^Y\bigr)
+ =\mathscr L(D_0^{13})+\mathscr L(D_0^{24})
+                         +\mathscr L(Y_{00}).
+\end{equation}
+The three identities are the same operator.  Thus, for $d\geq1$,
+\begin{equation}
+ \dim\ker_{\mathscr L_{\leq d}(\mathcal C_2)}
+           (\operatorname{ad}\boldsymbol I_1)
+       =1+2\dim(D_0)_d+\dim(Y_{00})_d .
+\end{equation}
+At $d=4,5,6$ this gives exactly $10,10,23$.
+In particular the full-coset weight-five classification follows from
+the already established weight-four result:
+\[
+ \boxed{
+ \ker_{\mathscr L_{\leq5}(\mathcal C_2)}
+       (\operatorname{ad}\boldsymbol I_1,
+        \operatorname{ad}\boldsymbol I_3)
+ =\operatorname{span}\{1,I_1^{13},I_1^{24},I_1^Y,
+                         I_3^{13},I_3^{24},I_3^Y\}.}
+\]
+No new full-coset matrix computation is needed for this conclusion.
+The opposite chiral channel follows by the corresponding site
+permutation.
+
+For transparency, the inexpensive exploratory evaluation on
+$\mathcal C_2[2]\oplus\mathcal C_2[3]$ did not itself attain the
+required modular rank: it gave operator rank $91$ and partial-energy
+commutator rank $81$ among $97$ candidates.
+Those finite results are recorded as an insufficient test, not used
+to infer the theorem.  The all-weight radical and M\"obius-chain
+argument supplies the missing global control.

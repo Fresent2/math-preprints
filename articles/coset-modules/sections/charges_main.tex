@@ -1,0 +1,555 @@
+\section{Quantum local charges and their representations}
+\label{sec:5}
+
+\subsection{The six towers with their original density normalization}
+
+For each of the six stresses $T_f$ in Table~\ref{tab:1},
+use the BLZ circle convention~\cite{BLZ}, with central charge $c_f$.
+\paragraph{A precise all-order theorem input.}
+For arbitrary spin we use the polynomial, monic plane densities
+$H_{2m}^{(c)}$ of Zhao's recent preprint
+\cite{Zhao2026qKdV}. This named external result applies
+at every central charge. We independently prove the exponential
+coordinate transport
+\begin{equation}\label{5.1}
+ I_{2m-1}=o(\Phi H_{2m}^{(c)}),\qquad
+ \Phi D=(D+L_0)\Phi,
+\end{equation}
+and its Hermitian reflection identity in
+Appendices~\ref{sec:AR} and
+\ref{sec:AS}. It yields a regular local
+hierarchy at both required central charges, without applying an
+analytic BLZ monodromy convergence theorem outside its domain.
+The all-order existence theorem is a stated recent-preprint input;
+its contribution is not counted as a result of the present research.
+Two independent algorithms verify the complete transport and
+commutation identities through $I_7$ over $\mathbb Q[c]$ and reproduce
+the canonical BLZ operators exactly. Above that order,
+\eqref{5.1} fixes our density convention;
+no unverified comparison with another higher-spin normalization is
+needed. The first three integrals are
+\begin{align}
+ I_{f,1}&=L_{f,0}-\frac{c_f}{24},\\
+ I_{f,3}&=2\sum_{n\geq1}L_{f,-n}L_{f,n}+L_{f,0}^2
+       -\frac{c_f+2}{12}L_{f,0}
+       +\frac{c_f(5c_f+22)}{2880},\label{5.3}\\
+ I_{f,5}&=\sum_{n_1+n_2+n_3=0}
+            :L_{f,n_1}L_{f,n_2}L_{f,n_3}:
+ +\sum_{n\geq1}\left(\frac{c_f+11}{6}n^2-1-\frac{c_f}{4}\right)
+                           L_{f,-n}L_{f,n}\notag\\
+ &\quad+\frac32\sum_{r\geq1}L_{f,1-2r}L_{f,2r-1}
+       -\frac{c_f+4}{8}L_{f,0}^2
+       +\frac{(c_f+2)(3c_f+20)}{576}L_{f,0}\notag\\
+ &\quad-\frac{c_f(3c_f+14)(7c_f+68)}{290304}.
+ \label{5.4}
+\end{align}
+Mode normal ordering in the cubic sum sorts increasing indices
+from left to right. The odd-mode sum in~\eqref{5.4} is
+required; dropping it changes the operator. On a finite-energy
+vector every displayed sum is finite by the positive-energy bounds.
+
+In angular coordinate $u$, the stress is
+$T_f^{\rm cyl}(u)=-c_f/24+\sum_nL_{f,-n}e^{inu}$.
+The first higher densities are the circle-renormalized
+$:T_f^2:$ and
+$:T_f^3:+(c_f+2):(\partial_uT_f)^2:/12$, modulo total derivatives.
+For the left chirality take $u=-x/R$, and for the right take
+$u=x/R$, consistently with the Fourier conventions above.
+
+Plane and cylinder normal ordering cannot be interchanged. With
+$o(a)=a_{(\mathrm{wt}(a)-1)}$, direct plane mode multiplication gives
+\begin{equation}\label{5.5}
+ o(:TT:)=L_0^2+2L_0+2\sum_{n\geq1}L_{-n}L_n,
+ \quad
+ I_3=o(:TT:)-\frac{c+26}{12}L_0+\frac{c(5c+22)}{2880}.
+\end{equation}
+In particular the cylinder vacuum value is
+$c(5c+22)/2880$, which is not obtained by simply squaring $-c/24$.
+
+The prescribed GKO/coordinate-transport lift of the source's power integral
+$Q_{f,m}^{\rm cl}=\int f(x)^m\dd x$ in this normalization is
+\begin{equation}\label{5.6}
+ \widehat Q_{f,m}=2\pi a_f^m\hbar^m R^{1-2m}I_{f,2m-1},
+ \qquad m=1,2,3,\ldots.
+\end{equation}
+The leading symbol is the specified classical power density. This
+is a \emph{dispersionless} comparison: with $\ell=2/\hbar$, the
+coset central charges remain finite as $\hbar\to0$, and the derivative
+corrections in $\hbar^m I_{2m-1}$ vanish at the appropriate order.
+It is not the conventional large-negative-central-charge limit used
+in another presentation of classical KdV.
+
+\begin{proposition}
+Let the physical algebraic domain be a finite sum of paired
+branching spaces $B_{\boldsymbol m;d}\otimes\overline{B_{\boldsymbol m;d}}$,
+or the vacuum sector $\C\otimes\overline\C$, realized by
+\eqref{3.10}. With the named all-order theorem input and coordinate transport
+above, every integral in
+\eqref{5.6} is well defined on relative
+BRST cohomology, and
+\begin{equation}
+ [I_{f,2m-1},I_{g,2n-1}]=0\qquad
+ \text{for all six selected }f,g\text{ and all }m,n\geq1.
+\end{equation}
+With the inherited positive Hilbert form and finite-dimensional
+total-energy eigenspaces, their closures on the finite-energy core
+are self-adjoint and strongly commute.
+\end{proposition}
+\begin{proof}
+Every mode of each coset stress commutes with $Q$. Normal products,
+derivatives and the locally finite mode sums preserve this property,
+so the operators descend. Within one factor, apply the cited plane local-integral theorem
+and the proved coordinate-transport lemma. The reflection identity
+in Lemma~\ref{AS.1} proves symmetry
+of the transported even-weight real densities. Between the three
+factors the entire
+Virasoro mode algebras commute. Left and right actions commute on
+the paired representation. This proves all six-tower relations.
+For the analytic statement, the real integrals are symmetric and
+preserve each finite-dimensional total-energy block. Commuting
+Hermitian matrices on that block admit a common orthonormal basis.
+Their direct sums are real diagonal multiplication operators;
+finite-support vectors form an essential self-adjointness core,
+and their spectral projections commute. This argument specifies
+the closures instead of asserting strong commutativity for
+arbitrary unbounded extensions.
+\end{proof}
+
+We write
+\begin{equation}
+ \mathcal I_{\rm quant}
+ =\mathbb C[I_{f,2m-1}:f=1,\ldots,6,\ m\geq1]
+ \subset\End(\mathcal H_{\rm phys,alg})
+\end{equation}
+for the represented commuting integral algebra. This notation does
+not claim that the displayed generators are algebraically free,
+or that they generate the complete local operator algebra.
+
+\subsection{Exact bounded local completeness on entire physical modules}
+
+The extra noncommuting fields do not automatically supply further
+local integrals. Let
+$\mathscr L_{\leq d}(\C;M)=o_M(\bigoplus_{n=0}^d\C[n])$,
+a linear space of local zero modes, on any nonzero admissible
+physical chiral module $M$. The precise zero-mode relation is
+$o((L_{-1}+L_0)v)=0$, not $o(\partial v)=0$. The module-radical
+theorem~\cite{DongMasonModuleRadical} proves that these are all
+relations, since $\C[1]=0$.
+
+Using the three commuting Hermitian M\"obius actions gives an
+all-weight separation theorem:
+\begin{equation}\label{5.9}
+ \ker_{\mathscr L(\C;M)}\operatorname{ad}\boldsymbol I_1
+ =\mathscr L(D^{13})+\mathscr L(D^{24})+\mathscr L(Y),
+ \qquad D=V_{\sqrt{12}\mathbb Z}^{+}.
+\end{equation}
+On a joint lowest-weight chain with $r$ active partial energies, the
+local quotient is $\mathbb C[t_1,\ldots,t_r]/(\sum t_i)$.
+Its simultaneous $t_i$ kernel vanishes for $r\geq2$, which excludes
+all mixed local densities. The statement preserves the field-weight
+filtration. Its proof and exact hypotheses are given in
+Appendix~\ref{sec:AL}.
+
+Exact single-factor calculations, with the $c=1,h=4$ singular vectors
+explicitly removed, then give
+\begin{equation}\label{5.10}
+ \boxed{\begin{aligned}
+ &\ker_{\mathscr L_{\leq8}(\C;M)}
+    (\operatorname{ad}\boldsymbol I_1,\operatorname{ad}\boldsymbol I_3)\\
+ &\qquad=\operatorname{span}\{1,I_{f,1},I_{f,3},I_{f,5},I_{f,7}
+                                     :f=13,24,Y\},\quad\dim=13.
+ \end{aligned}}
+\end{equation}
+The dimensions at field bounds $5,6,7,8$ are $7,10,10,13$.
+At bound eight the ambient local space has dimension $1354$.
+Independent oscillator and Virasoro-quotient calculations establish
+the pair-factor kernel, while separate residual-factor calculations
+establish the $Y$ kernel. These are statements about operators on
+whole modules, not extrapolations from a finite set of energy levels.
+Appendix~\ref{sec:AN} supplies the matrices and minors.
+With the named higher-qKdV theorem input above, the same space is the
+local centralizer of all three towers within this field-weight bound.
+The corresponding sum of left and right chiral local spaces has
+dimension $25$ in a fixed simple vacuum component. Mixed nonchiral
+densities and products of spatial integrals are not included.
+
+This result explains why the finite-grade noncommutative centralizers
+below do not contradict bounded local completeness. Spectral
+compressions and arbitrary endomorphisms belong to a larger class of
+operators. In particular a nonvacuum Virasoro primary $v_h$ in one
+of the factor vacuum algebras $D$ or $Y$, with $h\geq4$, obeys the
+explicit global obstruction
+\[
+ [I_3,o(v_h)]=2(h-1)o((L_{-3}+2L_{-2}-h)v_h)\ne0;
+\]
+Appendix~\ref{sec:AM} proves nonvanishing on every
+full physical module. Corrected higher descendant densities beyond
+weight eight remain a separate open problem.
+
+\subsection{An independently verified fourth local integral}
+
+The canonical $I_7$ is also explicitly available for every one of
+the six towers. Appendix~\ref{sec:AQ.6} gives its full
+quasiprimary-state expression at both $c=1$ and $c=8/5$, including all
+lower-order and vacuum terms. Its highest-weight eigenvalues are
+\begin{align}
+ p_7^{(1)}(h)&=h^4-\frac76h^3+\frac{259}{480}h^2
+                     -\frac{341}{3456}h+\frac{30233}{8294400},\\
+ p_7^{(8/5)}(h)&=h^4-\frac{19}{15}h^3+\frac{191}{300}h^2
+                     -\frac{1189}{9000}h+\frac{18923}{2700000}.
+\end{align}
+These polynomials specify the highest-weight normalization, not the
+whole operator on descendants. The supplied density formulas do that.
+For each pair $(I_3,I_5)$, $(I_3,I_7)$ and $(I_5,I_7)$, we construct
+its actual universal zero-mode commutator state $\mathfrak b$ and an
+explicit PBW state $u$ such that
+\[
+ \mathfrak b=(L_{-1}+L_0)u.
+\]
+Since the zero mode of the right-hand side is identically zero on
+all modules, these are all-module commutation proofs, before taking
+any positive-level quotient. A second normal-product implementation
+verifies each rational coefficient at both central charges; the
+coordinate calculation additionally proves the three commutators
+with symbolic central charge. They
+are not top-space-only Zhu calculations or checks at finitely many
+levels; Appendix~\ref{sec:AQ.5} gives the
+complete certificates.
+
+\subsection{Finite-energy matrices that distinguish the two algebras}
+
+On $\C[2]$ use the six physical states $x_{ab}=X_{ab}|0\rangle$.
+The pair zero modes obey
+\begin{equation}
+ M_{ab}x_{ab}=2x_{ab},\quad M_{ab}x_{cd}=0\ (ab\cap cd=\varnothing),
+ \quad M_{ab}x_{ac}=\tfrac13(x_{ab}+x_{ac}-x_{bc}).
+\end{equation}
+Their Gram determinant is $5/432>0$.
+The selected triple $(M_{13},M_{24},2\one-M_{13}-M_{24})$
+has six distinct joint eigenvalues:
+\begin{equation}
+ (2,0,0),\ (0,2,0),\ (0,0,2),\
+ (2/3,0,4/3),\ (0,2/3,4/3),\ (2/3,2/3,2/3).
+\end{equation}
+Its represented algebra is $\mathbb C^6$, whereas the crossed
+zero modes generate $M_6(\mathbb C)$. The exact matrices and a
+spectral-projector proof are in Appendix
+\ref{sec:N}.
+
+The independent fermion calculation extends this distinction:
+\begin{center}
+\begin{tabular}{c r r r}
+\toprule Grade $N$ & $\dim\C[N]$ & $\dim\Cent(I_1\text{ triple})$
+& $\dim\Cent(I_1,I_3\text{ triples})$\\\midrule
+2&6&6&6\\3&10&10&10\\4&45&105&45\\\bottomrule
+\end{tabular}
+\end{center}
+All three $I_1$, three $I_3$ and three $I_5$ matrices were computed
+over the rationals and checked to be Hermitian for the physical
+Gram form. At grade four the $I_1$ joint eigenspaces consist of
+fifteen lines and ten three-dimensional spaces. The higher integrals
+resolve these degeneracies.
+
+For an auditable certificate, the operator
+\begin{equation}\label{5.15}
+ K=I_1^{13}+7I_1^{24}+31I_1^Y
+       +127I_3^{13}+521I_3^{24}+2053I_3^Y
+\end{equation}
+has square-free characteristic polynomial of degrees $6,10,45$
+on the respective grades. Thus its spectral projectors span the
+full diagonal algebra. On the polynomials $p(K)$ of degree below
+$N_\mathrm{dim}$, the map
+$p(K)\mapsto[p(K),M_{12}]$ has exact ranks $5,9,44$.
+The nonzero-minor certificates are computed modulo $1000003$ and
+give exact rational ranks. Only scalar operators commute with both
+$K$ and $M_{12}$. Since their generated algebra is closed under
+the physical adjoint, it is irreducible and hence, by the finite
+matrix density theorem, equals the full matrix algebra.
+
+These charges therefore act independently of total energy: the
+Hamiltonian is scalar on each row of the table, while the selected
+integrals separate its states. The first higher charges are also
+more than functions of the three $I_1$ operators, as the grade-four
+column shows. These finite results do not justify a global
+maximal-commutativity statement.
+
+The full calculation through weight six reveals the first persistent
+representation multiplicities. Exact affine branching into the three
+selected Virasoro factors, followed by their Shapovalov null quotients,
+gives
+\begin{equation}\label{5.16}
+ \operatorname{im}(\mathcal I_{\rm quant}|_{\C[6]})
+     \cong\mathbb C^{267},\qquad
+ \Cent_{\End\C[6]}(\mathcal I_{\rm quant})
+     \cong\mathbb C^{263}\oplus M_2(\mathbb C)^3\oplus M_3(\mathbb C).
+\end{equation}
+Here the antiholomorphic factor is kept in its vacuum. The three
+double spaces have highest-weight triples
+$(0,0,6)$, $(0,2/3,16/3)$, $(2/3,0,16/3)$; the triple space has
+$(2/3,2/3,14/3)$. All other joint eigenspaces are lines.
+The degeneracies persist for every higher charge because the
+multiplicity copies carry identical three-Virasoro representations.
+Squarefree and pairwise-coprime characteristic polynomials of
+$I_3^{13}+17I_3^{24}+101I_3^Y$ prove that there are no other
+coincidences at this grade. Appendix~\ref{sec:AH}
+gives the complete rational certificate. At weight five the image and
+centralizer both equal $\mathbb C^{96}$.
+
+There is also a stronger low-weight realization. On $\C[6]$ the
+six quadratic zero modes $o(X_{ij})$ generate the full
+$M_{272}(\mathbb C)$. A cyclic-matrix and exact rank-271 commutator
+certificate proves this in Appendix~\ref{sec:AI}.
+Thus~\eqref{5.16} is the centralizer within that
+explicit local-zero-mode algebra as well. This does not identify one
+uniform local field realizing arbitrary operators on every grade.
+The following spectral compression gives especially simple named
+representatives of one of its $M_2$ blocks.
+
+\subsection{An explicit local zero mode outside the qKdV centralizer}
+
+For the pair primary $P_{13}$, use the physical weight-four basis
+$(L_{-4}|0\rangle,L_{-2}^2|0\rangle,|P_{13}\rangle)$ in its pair
+coset. Exact mode calculation gives
+\begin{equation}
+ o(P_{13})=\begin{pmatrix}0&0&-72\\0&0&336\\12&24&-60\end{pmatrix},
+ \qquad
+ [I_3^{13},o(P_{13})]=
+ \begin{pmatrix}0&0&3888\\0&0&5184\\-648&-648&0\end{pmatrix}.
+\end{equation}
+All three states have the same total conformal energy. The zero mode
+is conserved under the physical conformal Hamiltonian, but does not
+commute with the chosen higher integral. Thus conservation alone
+does not characterize the quantum commuting family.
+
+\input{sections/centralizer_obstruction}
+
+\subsection{Complete bounded-weight local-integral classifications}
+
+The noncommutative centralizer at fixed energy does not by itself
+produce additional local commuting integrals. This question can be
+answered exactly in two bounded spaces. Define
+\[
+ \mathscr L_{\leq d}(U)=
+ \operatorname{span}_{\mathbb C}\{o(v):v\in U_h,\ 0\leq h\leq d\},
+\]
+where lower weights are retained for cylinder counterterms. This is
+a space of single local-field zero modes, not their associative
+polynomial algebra. Plane derivatives satisfy
+$o(\partial v)=-\operatorname{wt}(v)o(v)$ and are not simply set to zero.
+
+For the full chiral coset, $\dim\mathscr L_{\leq4}(\C)=46$, and
+\begin{equation}\label{5.26}
+ \mathscr L_{\leq4}(\C)\cap\Cent(\mathcal I_{\rm quant})
+ =\operatorname{span}\{\one,I_1^{13},I_1^{24},I_1^Y,
+                            I_3^{13},I_3^{24},I_3^Y\}.
+\end{equation}
+An exact finite-grade matrix rank gives an upper bound; ten explicit
+all-weight operators saturate the intermediate $I_1$ kernel. The
+universal primary Ward obstruction eliminates its three quartic
+primary directions upon imposing $I_3$. This proves the seven-dimensional
+answer globally in the stated local space, not just on the tested
+energy block. The full proof is Appendix~\ref{sec:AK}.
+
+For the residual factor $Y$, the stronger bound is
+\begin{equation}\label{5.27}
+ \dim\mathscr L_{\leq8}(Y)=20,\qquad
+ \mathscr L_{\leq8}(Y)\cap\Cent(I_3^Y)
+ =\operatorname{span}\{\one,I_1^Y,I_3^Y,I_5^Y,I_7^Y\}.
+\end{equation}
+The exhaustive candidate set includes the genuine weight-seven
+quasiprimary and the two weight-eight descendants of the non-Virasoro
+Potts field. An exact rank-fifteen commutator certificate gives the
+upper bound, while the independently checked canonical integrals give
+five independent global solutions. This proves that there is no additional
+local integral in this bounded space. Appendix
+\ref{sec:AQ} gives every coefficient of the
+canonical $I_7^Y$ as a plane zero-mode expression, including all
+lower-weight counterterms. Its eigenvalue on a highest vector of
+weight $h$ is
+\[
+ p_{7,8/5}(h)=h^4-\frac{19}{15}h^3+\frac{191}{300}h^2
+                  -\frac{1189}{9000}h+\frac{18923}{2700000}.
+\]
+The lower bound has an independent universal-mode proof through $I_7$;
+the named all-order hierarchy input is needed only for the extension
+to all higher integrals, as specified above.
+
+\subsection{A nonvacuum physical representation and global qualifications}
+
+An explicit nonvacuum example is $B_{1111;0}$. Its ground space has
+dimension two and conformal weight $3/4$. In a rational basis with
+Gram matrix $\operatorname{diag}(4,12)$,
+\begin{equation}
+ M_{13}=M_{24}=\begin{pmatrix}3/8&0\\0&1/24\end{pmatrix},\qquad
+ M_{12}=\begin{pmatrix}1/8&1/4\\1/12&7/24\end{pmatrix},\qquad
+ [M_{13},M_{12}]=\begin{pmatrix}0&1/12\\-1/36&0\end{pmatrix}.
+\end{equation}
+These follow from actual finite-spin recoupling on the diagonal
+singlet multiplicity space, not from an arbitrary product of affine
+representations. In the paired four-dimensional ground space,
+the six selected towers give $\mathbb C^4$ and the crossed left and
+right zero modes give $M_4(\mathbb C)$.
+
+There are also four especially simple sectors associated with the
+fundamental group fields. The branching modules
+$B_{0\ldots1_i\ldots0;1}$ have one-dimensional tops of weight $9/80$.
+On such a top, $o(X_{ab})$ is $1/16$ if the edge contains $i$ and
+zero otherwise. In each boundary-selected channel the residual
+$Y$ weight is $1/20$. The six chosen $I_1$ therefore distinguish the
+four paired states at their common energy. Appendix
+\ref{sec:AU} explains the renormalized
+gauged-WZW group-field dictionary, its precise limitation, and the
+allowed chiral fusion channels.
+
+The allowed branching labels obey
+$\sum_i m_i-d\in2\mathbb Z$. The simultaneous simple-current twist
+gives a chiral module isomorphism
+\begin{equation}
+ B_{m_1,m_2,m_3,m_4;d}\cong
+ B_{2-m_1,2-m_2,2-m_3,2-m_4;8-d}.
+\end{equation}
+It acts trivially on coset fields and therefore does not depend on
+declaring an additional non-liftable gauge loop to be gauged.
+However it does not identify bulk multiplicities. The labelled
+branch-paired sum contains two vacuum copies, and the fixed label
+$(1111;4)$ splits under its standard intertwiner into nonzero
+submodules of lowest weights $3/20$ and $23/20$.
+Appendix~\ref{sec:Q} gives the exact character
+and intertwiner checks, with the fixed-point theorem cited as known
+input~\cite{Li1995,FSS1995Dynkin,FSS1995Resolution}.
+These issues must be settled by a global sewing and gauge-sector
+prescription before calling one such sum the unique physical
+Hilbert space of the original four-dimensional model.
+
+The chiral classification can nevertheless be completed. The exact
+double-commutant identity $\Com(\C,V)=L_8$ and the exhaustion theorem
+of Krauel--Miyamoto~\cite{KrauelMiyamoto2015} show that every irreducible
+$\C$-module occurs in some branching space. Their quantum dimensions
+follow from the unresolved affine Jacobi-character transformation:
+\begin{equation}
+ \operatorname{qdim}B_{\boldsymbol m;d}
+ =\prod_i\frac{\sin((m_i+1)\pi/4)}{\sin(\pi/4)}
+       \frac{\sin((d+1)\pi/10)}{\sin(\pi/10)}.
+\end{equation}
+At the fixed label each resolved dimension is half the displayed
+unresolved value, namely $2(1+\sqrt5)$. The sum of squared dimensions
+over the 182 nonfixed representatives and the two resolved modules
+equals $\operatorname{glob}(\C)=1920+640\sqrt5$. Positivity and
+exhaustion then force every candidate to be irreducible and every
+irreducible to occur exactly once. This is a dimension-budget proof,
+not an inference from finitely matching characters. Its details are
+in Appendix~\ref{sec:U}; an independent orbifold
+indexing gives the same 184-module count.
+
+The ordinary characters alone need not distinguish these modules.
+Instead one inserts every $v\in\C$ in the numerator Jacobi trace.
+The one-point transformation theorem~\cite{LinTrace2021}, together
+with independence of the denominator affine characters and of the
+irreducible trace functionals, determines the actual resolved matrix
+\begin{equation}
+ S_{ab}=2s_{ab},\qquad S_{aF_\epsilon}=s_{af},\qquad
+ S_{F_\epsilon F_\eta}=\frac{\epsilon\eta}{2},
+ \quad s_{ab}=\prod_{i=1}^4S^{(2)}_{m_i n_i}S^{(8)}_{de}.
+\end{equation}
+The last block is fixed by the modular-group relation on the
+one-dimensional fixed-difference line, whose $T$ eigenvalue is one.
+Verlinde's theorem~\cite{HuangVerlinde2008} then gives every fusion
+coefficient in closed form; Appendix~\ref{sec:W}
+states and proves the four formulas. In particular the sixteen
+simple currents form $(\mathbb Z_2)^4$, and each product of two
+resolved fixed modules has twenty multiplicity-one summands.
+The full $184^3$ integer tensor and its exact associativity
+certificate are supplied.
+
+\subsection{The complete associative algebra on physical chiral ground states}
+
+The exact lowest terms of all branch characters give a further finite
+observable algebra with a complete answer. Zhu's theorem
+\cite{Zhu1996,DongJiaoXu2013} and the classified modules yield
+\begin{equation}\label{5.32}
+ A_0(\C)\cong\mathbb C^{87}\oplus M_2(\mathbb C)^{51}
+ \oplus M_3(\mathbb C)^{29}\oplus M_4(\mathbb C)^{10}
+ \oplus M_5(\mathbb C)^4\oplus M_6(\mathbb C)^3.
+\end{equation}
+Its dimension is $920$ and its center has dimension $184$. The six
+classes $[X_{ij}]$ generate this entire associative algebra. This is
+proved by computing their exact matrices on all 184 module tops and
+their simultaneous word spans, including separation of distinct
+modules with the same conformal weight. A second-prime intertwiner
+test independently verifies the result. No all-weight ordinary VOA
+generation assumption enters this proof.
+
+Let $\mathcal T$ be the direct sum of these tops, one per simple
+module, so $\dim\mathcal T=354$. Every positive mode of the three
+selected Virasoro fields annihilates a top vector. The full qKdV
+action is therefore determined by the three highest weights.
+Each individual module top has simple joint spectrum, but across
+the 184 modules only 166 different triples occur. Consequently
+\begin{align}
+ \operatorname{im}(\mathcal I_{\rm quant}|_{\mathcal T})
+     &\cong\mathbb C^{166},\notag\\
+ \Cent_{A_0(\C)}(\mathcal I_{\rm quant}|_{\mathcal T})
+     &\cong\mathbb C^{354}
+      =\langle \mathcal I_{\rm quant}|_{\mathcal T},Z(A_0(\C))\rangle.
+\end{align}
+In the full $\End(\mathcal T)$, the centralizer is instead
+$\mathbb C^{56}\oplus M_2^{73}\oplus M_4^{36}\oplus M_8$, of
+dimension $988$: it also permits maps between different simple
+modules with identical integral eigenvalues. Such maps are not
+local Zhu actions and need not be VOA intertwiners. Appendices
+\ref{sec:X}--\ref{sec:AB}
+give the classification, complete matrices and proofs. These
+ground-state statements coexist with the noncommutative multiplicity
+centralizer among higher descendants of the single vacuum module.
+
+The boundary-selected left and right triples can also be evaluated
+together on all paired sector tops. In the two effective theta
+pairings described next, the exact results are
+\[
+\begin{array}{c|r|r|r|r}
+ &\dim\mathcal T_{\rm paired}&\dim A_{\rm local,top}
+ &\dim\operatorname{im}\mathcal I_{\rm six}
+ &\dim\Cent_{\End}\mathcal I_{\rm six}\\\hline
+ +&920&12200&867&1032\\
+ -&895&10975&842&1007
+\end{array}
+\]
+Here $A_{\rm local,top}$ is the image of the left and right ordinary
+Zhu algebras; it preserves each labelled paired sector. Within it,
+the respective centralizers are the maximal diagonal algebras
+$\mathbb C^{920}$ and $\mathbb C^{895}$. The larger endomorphism
+centralizers permit additional equal-spectrum maps across sectors.
+These spaces collect each sector's lowest level and are not a common
+energy cutoff. No bulk sector-changing intertwiner is included in
+$A_{\rm local,top}$.
+
+\subsection{The declared nonchiral completion}
+
+For a precise standard global completion, take contragredient vector
+reduction, the equivariant WZW amplitude, and the original periodic
+$SU(2)$ lifts. Its labelled branching Hilbert space has an involution
+$\Omega$ induced by the extra, nonliftable component of $LSO(3)$.
+It is not gauged in this $SU(2)$ prescription. Its exact trace is one:
+nonfixed label pairs are exchanged and the unique fixed branch
+contributes the squared twine $|1|^2$. Hence
+\begin{equation}
+ Z_{SU(2)}=Z_{\rm br}=Z_++Z_-,\qquad
+ Z_\pm=\frac{Z_{\rm br}\pm1}{2}.
+\end{equation}
+The plus sector is diagonal on the 184 resolved modules; the minus
+sector exchanges only the two resolved fixed modules in its left--right
+pairing. Both modular invariants are checked exactly. The groupoid
+of $SU(2)$ lifts supplies the required torus factor of two, without
+applying a faithful-$SO(3)$ gauge formula to an ineffective group.
+Appendix~\ref{sec:AC} states the global quantization
+and sewing assumptions in full. With the stated unitary local sewing,
+state--operator correspondence and local gauge covariance, its
+dimension-zero algebra is $\mathbb C^2$, with primitive projectors
+$p_\pm=(1\pm\Omega)/2$. The two retained vacuum components have
+chiral algebra $\C\oplus\C$, and the current-built BRST algebra
+embeds diagonally. The local-algebra proof explicitly distinguishes
+ordinary insertions from interfaces or operators that change global
+gauge-bundle sectors. All preceding current-built calculations hold
+in each simple vacuum component. This classification does not supply
+all normalized nonchiral bulk OPE constants or replace their sewing
+construction.

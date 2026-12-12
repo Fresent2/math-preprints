@@ -1,0 +1,324 @@
+% TeX-ready notes for the parent report. No claim of 4d quantum equivalence.
+\section{Normalization and the exact two-dimensional benchmark}
+
+\subsection{The integer level is not the coefficient called a level classically}
+The classical manuscript~\cite{source} fixes, in its Section~8.1,
+\begin{equation}
+ t_a=-\frac{i}{2}\sigma_a,\qquad [t_a,t_b]=\epsilon_{ab}{}^ct_c,
+ \qquad \langle X,Y\rangle=-2\operatorname{Tr}_{\mathbf2}(XY),
+ \qquad \langle t_a,t_b\rangle=\delta_{ab}.
+\end{equation}
+Its single-factor current cocycle has coefficient $\kappa/(2\pi)$,
+where $\kappa=1$. Write the quantum weight as $\exp(iS/\hbar)$.
+On a circle of circumference $2\pi R$ define
+\begin{equation}
+ P_n^a=\int_0^{2\pi R}e^{-inx/R}p^a(x)\,dx,\qquad J_n^a=P_n^a/\hbar.
+\end{equation}
+The manuscript's bracket gives
+\begin{align}
+ \{P_m^a,P_n^b\}&=\epsilon^{ab}{}_cP_{m+n}^c-i\kappa m\delta^{ab}\delta_{m+n,0},\\
+ [J_m^a,J_n^b]&=i\epsilon^{ab}{}_cJ_{m+n}^c+
+ \frac{\kappa}{\hbar}m\delta^{ab}\delta_{m+n,0}.
+\end{align}
+The conventional affine $\mathfrak{sl}_2$ level $\ell$ in this Cartesian
+basis is defined by central coefficient $\ell/2$, hence
+\begin{equation}\boxed{\ell=\frac{2\kappa}{\hbar}.}\end{equation}
+This is a change of normalization, not a Sugawara shift.
+In particular, at $\hbar=1$ the displayed classical action gives $\ell=2$.
+Level one would instead require $\hbar=2$ for the same displayed action,
+or division of that action by two while retaining $\hbar=1$.
+The classical paper alone does not specify a nonperturbative choice of
+$\hbar$; claims at finite level must state that choice.
+
+There is an independent topological check. For
+$g^{-1}dg=t_a e^a$, the manuscript's three-form is
+\begin{equation}
+ H=-\frac{1}{4\pi}e^1\wedge e^2\wedge e^3
+   =\frac{1}{6\pi}\operatorname{Tr}_{\mathbf2}(g^{-1}dg)^3.
+\end{equation}
+Euler coordinates with ranges $0\leq\phi<2\pi$,
+$0\leq\theta\leq\pi$, $0\leq\psi<4\pi$ give
+$\left|\int_{SU(2)}e^1\wedge e^2\wedge e^3\right|=16\pi^2$.
+Consequently $\left|\int H\right|=4\pi$. The usual level-$\ell$
+Wess--Zumino period in $S/\hbar$ is $2\pi\ell$, giving the same answer.
+The kinetic coefficient also agrees: the manuscript has
+$|g^{-1}\partial g|^2/(8\pi)=-\operatorname{Tr}(g^{-1}\partial g)^2/(4\pi)$,
+twice the conventional basic level-one coefficient. An orientation change
+exchanges the holomorphic and antiholomorphic descriptions; it does not
+remove this factor of two.
+
+\subsection{Current algebras and their physical interpretation}
+The exact chiral OPE is
+\begin{equation}
+ J_a^\alpha(u)J_b^\beta(v)\sim\delta_{ab}
+ \left\{\frac{\ell\delta^{\alpha\beta}}{2(u-v)^2}
+ +\frac{i\epsilon^{\alpha\beta}{}_{\gamma}J_a^\gamma(v)}{u-v}\right\}.
+\end{equation}
+For the right-moving currents one may use
+$\bar J_n=-\hbar^{-1}\int e^{+inx/R}r(x)\,dx$.
+Both chiral algebras then have positive level $\ell$, and left and right
+currents commute. They act on the chiral factors of one WZW state space:
+their commuting actions do not permit arbitrary independent representation
+sectors. In particular a local classical symplectomorphism does not determine
+the modular invariant, global holonomy sectors, or the physical Hilbert space.
+
+For a nonempty subset $A\subset\{1,2,3,4\}$ let
+\begin{equation}
+ J_A=\sum_{a\in A}J_a,\qquad
+ T_A=\frac{:J_A\cdot J_A:}{|A|\ell+2},\qquad
+ c_A=\frac{3|A|\ell}{|A|\ell+2}.
+\end{equation}
+The diagonal embedding has index four relative to the four basic forms.
+The relevant commutant is
+\begin{equation}
+ \mathcal C_\ell=\operatorname{Com}
+ \left(L_{4\ell}(\mathfrak{sl}_2),L_\ell(\mathfrak{sl}_2)^{\otimes4}\right),
+ \qquad c(\mathcal C_\ell)=\frac{12\ell}{\ell+2}
+                          -\frac{6\ell}{2\ell+1}.
+\end{equation}
+Here $L_\ell$ denotes the simple integrable affine VOA when $\ell$ is a
+positive integer; one must not conflate it with a universal affine VOA.
+At $\ell=1$ this gives $c=2$; at the $\hbar=1$ value $\ell=2$ it gives
+\begin{equation}\boxed{c(\mathcal C_2)=\frac{18}{5}.}\end{equation}
+
+\subsection{The six densities and their fixed stress-tensor normalization}
+For a pair of disjoint blocks define
+\begin{equation}
+ X_{ab}=T_a+T_b-T_{ab},\qquad
+ Y_{ab|cd}=T_{ab}+T_{cd}-T_{1234}.
+\end{equation}
+The standard GKO construction~\cite{GKO} gives that the three fields $(X_{13},X_{24},Y_{13|24})$ commute as vertex algebras;
+the analogous right-moving triple is
+$(\bar X_{12},\bar X_{34},\bar Y_{12|34})$. Their central charges are
+\begin{equation}
+ c_X=\frac{3\ell^2}{(\ell+1)(\ell+2)},\qquad
+ c_Y=\frac{6\ell^2}{(\ell+1)(2\ell+1)}.
+\end{equation}
+Thus the actual $\ell=2$ triple has $(1,1,8/5)$, whereas the alternative
+$\ell=1$ triple has $(1/2,1/2,1)$. The sum of either triple is the full
+coset stress tensor. This assertion follows directly by telescoping the
+Sugawara differences; the regular cross-OPEs follow because an inner coset
+commutes with its intermediate diagonal current algebra.
+
+The original density normalization can be retained explicitly. Set $R=1$
+for the formulas in this paragraph, define $\mathcal J_a=\hbar J_a=2\pi p_a$
+and use the corresponding right-moving currents (whose overall sign drops
+out of squares). With $\kappa=1$ write
+\begin{equation}
+ \mathbb T_A=\hbar T_A
+ =\frac{: \mathcal J_A\cdot\mathcal J_A :}{2(|A|+\hbar)},\qquad
+ \mathbb X=\hbar X,\quad\mathbb Y=\hbar Y.
+\end{equation}
+The normalized quantum candidates are
+\begin{equation}
+\begin{array}{c|c|c}
+\text{original density}&\text{quantum candidate}&\text{chirality}\\ \hline
+q_A&\mathbb X_{13}/2&L\\
+q_B&\mathbb X_{24}/2&L\\
+\tau_\infty&\mathbb Y_{13|24}/(2\pi^2)&L\\
+\tau_-&\bar{\mathbb X}_{12}/(4\pi^2)&R\\
+\tau_+&\bar{\mathbb X}_{34}/(4\pi^2)&R\\
+q_h&\bar{\mathbb Y}_{12|34}/2&R
+\end{array}
+\end{equation}
+Each of the weighted summands of equation~(8.24) in the source therefore
+equals $\mathbb X/(2\pi)$ or $\mathbb Y/(2\pi)$, preserving all displayed
+boundary weights. For general $R$, the quantum-candidate entries acquire $R^{-2}$
+when the VOA currents are referred to the dimensionless cylinder coordinate.
+These expressions have the original densities as their $\hbar\to0$
+symbols. They define a precise two-dimensional conformal quantization;
+their selection by the original four-dimensional path integral remains a
+separate comparison theorem.
+
+\subsection{An explicitly nonzero Ward defect and its allowed correction}
+Put $P=J_a+J_b$ and $D=:(J_a-J_b)^2:$. At any level,
+\begin{equation}\label{2.15}
+ P^\alpha(u)D(v)\sim\frac{2P^\alpha(v)}{(u-v)^2}.
+\end{equation}
+Indeed $P(u)(:J_a^2:+:J_b^2:)(v)$ has double-pole coefficient
+$(\ell+2)P(v)$, whereas $P(u):J_a\cdot J_b:(v)$ has coefficient
+$\ell P(v)/2$. Their difference leaves $2P$.
+There is no simple pole. The obstruction is invisible in the classical
+invariant polynomial, and is precisely the adjoint normal-order contribution.
+Within $\operatorname{span}\{D,:P^2:\}$ there is a unique correction with
+coefficient one on $D$:
+\begin{equation}
+ D_{\mathrm{inv}}=D-\frac{:P^2:}{\ell+1}=2(\ell+2)X_{ab},
+ \qquad P(u)D_{\mathrm{inv}}(v)\ \text{regular}.
+\end{equation}
+At $\ell=2$ this is $D-P^2/3$. In $\hbar$-scaled variables the counterterm
+coefficient is $\hbar/(2+\hbar)$ and vanishes in the classical limit.
+The stress-normalized lift of $q_A$ is more precisely
+\begin{equation}
+ \widehat q_A=
+ \frac{:(\mathcal J_1-\mathcal J_3)^2:}{8(1+\hbar)}
+ -\frac{\hbar:(\mathcal J_1+\mathcal J_3)^2:}
+ {8(1+\hbar)(2+\hbar)}.
+\end{equation}
+No arbitrary change of classical boundary weights was used. Finite
+multiplicative changes of a lift would retain its symbol and its Ward
+property; the displayed choice additionally fixes the conformal
+stress-tensor normalization and propagation speed. This is a standard
+GKO effect, not a new anomaly that obstructs the full physical theory.
+
+\subsection{The vector constraint and the chiral BRST complex are different}
+With the right-moving convention above, the Fourier modes of the vector
+constraint are
+\begin{equation}
+ C_n^a=\hbar\big(J_{\mathrm{diag},n}^a+
+                  \bar J_{\mathrm{diag},-n}^a\big).
+\end{equation}
+Their central terms cancel exactly. Neither the Sugawara denominator shift
+nor the existence of two chiral actions changes the quantized WZ level.
+This calculation does not by itself construct the full gauge-fixed
+four-dimensional quantum theory.
+
+For a holomorphic coset BRST realization, introduce an auxiliary affine
+current $\widetilde J$ at level $\widetilde K$ and ghosts
+$b^a(u)c^b(v)\sim\delta^{ab}/(u-v)$ of weights $(1,0)$. Write
+$K=4\ell$, $M=J_{\mathrm{diag}}+\widetilde J$, and
+\begin{equation}
+ q(u)=:c^a M^a:(u)-\frac{i}{2}\epsilon_{abc}:c^ac^bb^c:(u),
+ \qquad Q=\oint\frac{du}{2\pi i}\,q(u).
+\end{equation}
+An explicit Wick contraction gives
+\begin{equation}\label{2.20}
+ \boxed{Q^2=\frac{K+\widetilde K+4}{4}
+  \oint\frac{du}{2\pi i}:\partial c^a c^a:(u).}
+\end{equation}
+The matter contribution is $(K+\widetilde K)/4$. To check the sign and
+ghost coefficient without convention ambiguity, write
+$q_{\mathrm{gh}}=-i(c^1c^2b^3+c^2c^3b^1+c^3c^1b^2)$.
+Its self-OPE has simple-pole coefficient
+$2\sum_a:\partial c^ac^a:$ from the double contractions.
+The factor $1/2$ relating $\{Q,Q\}$ to $Q^2$ produces the remaining
+coefficient one in~\eqref{2.20}. Single contractions cancel by
+the Jacobi identity, including the mixed ghost--matter terms.
+
+Nilpotency therefore requires $\widetilde K=-K-4$.
+At $\ell=2$, $(K,\widetilde K)=(8,-12)$; at $\ell=1$ it is $(4,-8)$.
+A naive holomorphic replacement of the right sector by level $-K$ leaves
+$Q^2=\oint:\partial c^ac^a:\neq0$. This is an obstruction to that naive
+complex, not a proof of an unavoidable anomaly in vector gauging.
+The current algebra has the familiar auxiliary-plus-ghost cancellation
+$K+(-K-4)+4=0$. The total BRST stress tensor differs from the coset stress
+by an exact term, under the standard coset BRST hypotheses. For example,
+at $\ell=2$ its central charge is
+$4(3/2)+3(-12)/(-10)-6=18/5$.
+The representation conditions in a theorem identifying BRST cohomology
+with a physical coset must still be imposed; nilpotency alone is not that
+theorem. The construction and the auxiliary level shift are standard
+results of the coset BRST formulation; see Hwang--Rhedin~\cite{HwangRhedin}.
+
+\section{A complete nontrivial local coset OPE}
+
+\subsection{The three commuting stress tensors do not exhaust the coset}
+For $\ell=2$, define $S_a=:J_a\cdot J_a:$ and
+$C_{ab}=:J_a\cdot J_b:$. The six pair stresses are
+\begin{equation}
+ X_{ab}=\frac{S_a+S_b}{12}-\frac{C_{ab}}{3},\qquad 1\leq a<b\leq4.
+\end{equation}
+Each belongs to $\mathcal C_2$. The six are independent, since the
+coefficient of each distinct $C_{ab}$ occurs in only one of them.
+In fact $\dim(\mathcal C_2)_2=6$: at numerator weight two the diagonal
+singlets have basis the four $S_a$ and six $C_{ab}$.
+The condition $J_{\mathrm{diag},1}v=0$ imposes four independent linear
+conditions, because its coefficient on $S_a$ is $(\ell+2)J_a$;
+the higher positive-mode conditions are automatic. There are no affine
+null vectors below degree three at level two. The resulting kernel has
+dimension $10-4=6$. On the other hand the tensor product of the three
+chosen Virasoro vacuum algebras has only three weight-two vectors.
+Thus its inclusion in $\mathcal C_2$ is proper, independently of any
+classification of the full coset.
+
+One useful relation is
+\begin{equation}
+ T_{\mathrm{coset}}=\frac35\sum_{a<b}X_{ab}.
+\end{equation}
+The extra fields are physical local coset observables, but are not an
+additional family of mutually commuting Hamiltonians. The left and right
+pairings selected by the original paper remain in opposite chiralities;
+no crossed-pair calculation within one chirality should be used to claim
+that the original six towers fail to commute.
+
+\subsection{Exact crossed-pair exchange}
+Define
+\begin{align}
+ A_{ab}&=:(\partial J_a)\cdot J_b-J_a\cdot\partial J_b:,\\
+ F_{123}&=i\epsilon_{\alpha\beta\gamma}
+          :J_1^\alpha J_2^\beta J_3^\gamma:,\\
+ Z_{123}&=X_{12}+X_{13}-X_{23},\\
+ W_{123}&=\frac{A_{12}-A_{13}+A_{23}}{18}+\frac{F_{123}}9.
+\end{align}
+Then all singular coefficients are
+\begin{equation}\boxed{
+ X_{12}(u)X_{13}(v)\sim
+ \frac{1}{12(u-v)^4}+
+ \frac{Z_{123}(v)}{3(u-v)^2}+
+ \frac{\frac16\partial Z_{123}(v)+W_{123}(v)}{u-v}.}
+\end{equation}
+The third-order pole vanishes. This is an exact identity in the affine
+VOA, hence also in its simple level-two quotient.
+The operator $W_{123}$ is a diagonal-affine-invariant field of weight
+three; its cubic component with site multidegree $(1,1,1,0)$ is nonzero.
+The first null vector of a single level-two factor has site degree three
+and cannot cancel this component.
+This noncommutativity has an explicit action on a physical coset state.
+With $o(X)=X_{(1)}$ the conformal zero mode and $|X\rangle$ the
+corresponding weight-two vacuum state,
+\begin{equation}
+ [o(X_{12}),o(X_{13})]|X_{12}\rangle
+ =\frac49\big(|X_{23}\rangle-|X_{13}\rangle\big)\neq0.
+\end{equation}
+Indeed the double-pole product gives
+$X_{12(1)}X_{13}=(X_{12}+X_{13}-X_{23})/3$, while
+$X_{12(1)}X_{12}=2X_{12}$. Applying these relations twice proves the
+displayed identity. Thus the extra fields cannot all be appended to
+the original commuting Hamiltonian family. Their conformal zero modes
+do commute with the total coset $L_0$, so they are individually conserved
+in the specified conformal quantization.
+
+For transparency, the contractions needed for this result are only
+\begin{align}
+ S_1(u)S_1(v)&\sim
+ \frac{3\ell(\ell+2)/2}{(u-v)^4}
+ +\frac{2(\ell+2)S_1}{(u-v)^2}
+ +\frac{(\ell+2)\partial S_1}{u-v},\\
+ S_1(u)C_{13}(v)&\sim
+ \frac{(\ell+2)C_{13}}{(u-v)^2}
+ +\frac{(\ell+2):(\partial J_1)\cdot J_3:}{u-v},\\
+ C_{12}(u)S_1(v)&\sim
+ \frac{(\ell+2)C_{12}}{(u-v)^2}
+ +\frac{(\ell+2):J_1\cdot\partial J_2:}{u-v},\\
+ C_{12}(u)C_{13}(v)&\sim
+ \frac{\ell C_{23}/2}{(u-v)^2}
+ +\frac{\ell:(\partial J_2)\cdot J_3:/2+F_{123}}{u-v}.
+\end{align}
+Substituting
+$X_{ab}=\ell(S_a+S_b)/[2(\ell+1)(\ell+2)]-C_{ab}/(\ell+1)$
+gives, more generally,
+\begin{align}
+ X_{12}(u)X_{13}(v)&\sim
+ \frac{3\ell^3}{8(\ell+1)^2(\ell+2)(u-v)^4}
+ +\frac{\ell Z_{123}}{2(\ell+1)(u-v)^2}\\
+ &\quad+\frac{\frac{\ell}{4(\ell+1)}\partial Z_{123}
+ +\frac{1}{(\ell+1)^2}
+ [\frac\ell4(A_{12}-A_{13}+A_{23})+F_{123}]}{u-v}.
+\end{align}
+This OPE is a direct calculation of known diagonal-coset structure.
+It is not a new quantum group, nor an original four-dimensional Wilson
+line exchange. It is a complete, independently checkable benchmark that
+any proposed four-dimensional-to-coset comparison must reproduce.
+
+\subsection{Independent computer check}
+The accompanying \texttt{check\_coset\_ope.py} implements affine-current
+commutators on the universal vacuum module, with an explicit PBW reduction
+of all creation modes. It verifies all four singular products, the
+vanishing diagonal Ward products of each $X$, the nonzero naive Ward
+defect, and all diagonal Ward products of $W$. It does not assume the
+claimed OPE as a rewrite rule. The checked weight-three field has 24
+nonzero PBW monomials. The mathematical derivation above is independent
+of that finite verification.
+
+
+The explicit affine PBW calculation confirms this established coset structure. It supplies a benchmark for a future four-dimensional comparison, rather than evidence for a new quantum group.

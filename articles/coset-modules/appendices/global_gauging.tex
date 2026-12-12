@@ -1,0 +1,408 @@
+% Standalone research notes; uses amsmath, amssymb, amsthm, booktabs.
+\section{Periodic lifts, discrete theta angles, and the torus spectrum}
+\label{sec:AC}
+
+The distinction between a chiral module isomorphism and a gauge
+identification is essential in this example.  Here is a precise result
+for a specified global two-dimensional completion.  It sharpens, rather
+than removes, the qualification concerning comparison with the original
+four-dimensional defect theory.
+
+\subsection{The global completion and its hypotheses}
+
+Take the ordinary charge-conjugate $SU(2)^4$ WZW theory with all four
+levels equal to two.  Gauge the common vector action with structure
+group $\widetilde H=SU(2)$, summing over its connections and dividing by
+its actual gauge transformations.  On a spatial circle these are loops
+with periodic $SU(2)$ lifts.  Use the standard canonical/relative-BRST
+reduction in the integrable module category: the denominator left and
+right affine representations pair contragrediently.  In particular, the
+gauge reduction of a denominator pair contributes one copy of the
+multiplicity space for equal integrable labels and zero for unequal
+labels.  This last statement is the usual connected-loop reduction
+prescription; where a full BRST comparison theorem is not available, it
+is part of the definition of this chosen completion, not a conclusion
+deduced from the classical moment map alone.
+
+The Wess--Zumino amplitude is the standard equivariant-gerbe amplitude,
+with the invariant measure and gluing normalization of gauged WZW
+theory.  No further quotient by nonliftable $SO(3)$ loops is taken.
+These hypotheses define a concrete quantum theory.  They do not assert
+that every possible quantization of the doubled four-dimensional model
+selects this global theory.
+
+There is no obstruction to comparing this completion with effective
+$H=SO(3)$ gauging.  The results of
+Gaw\k{e}dzki--Suszek--Waldorf~\cite{GawedzkiSuszekWaldorf2011},
+Theorem 6.9 and Section VII, give adjoint-$SO(3)$-equivariant WZW gerbes
+on simply connected $SU(2)$ at every integral level.  Tensoring the four
+level-two gerbes and restricting to the common $SO(3)$ action gives the
+required equivariant structure on the present target.  Corollary 6.15
+classifies its two choices by
+$\operatorname{Hom}(\pi_1(SO(3)),U(1))=\mathbb Z_2$.
+Theorem 6.19 identifies their relative amplitude on a bundle $P$ as
+$(-1)^{\langle w_2(P),[\Sigma]\rangle}$.  Both structures pull back to
+the same $SU(2)$-equivariant structure.  Thus the two effective theories
+differ by a discrete theta angle, while the periodic-lift theory does
+not select between them.
+
+\begin{proposition}
+In the standard completion just specified, the connected-loop reduction
+gives
+\begin{equation}\label{AC.1}
+ \mathcal H_{SU(2)}=
+ \widehat{\bigoplus}_{\boldsymbol m\in\{0,1,2\}^4}\;
+ \widehat{\bigoplus}_{d=0}^{8}
+ B_{\boldsymbol m;d}\otimes\overline{B_{\boldsymbol m;d}}.
+\end{equation}
+Only parity-allowed, nonzero branches contribute.  Simple-current
+isomorphisms between branches do not remove their labelled
+multiplicities.  The torus partition function is therefore
+\begin{equation}\label{AC.2}
+ Z_{SU(2)}=Z_{\rm br}:=
+ \sum_{\boldsymbol m,d}|b_{\boldsymbol m;d}(\tau)|^2,
+ \qquad b_{\boldsymbol m;d}
+ =\operatorname{Tr}_{B_{\boldsymbol m;d}}q^{L_0-c/24}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Decompose each parent left and right integrable module under the same
+diagonal affine algebra.  The charge-conjugate parent initially has all
+labels $\boldsymbol m$ separately.  Connected vector reduction pairs
+the denominator modules with $d=d'$, leaving precisely the summands in
+\eqref{AC.1}.  Since $LSU(2)$ is connected, there is
+no additional component-group projection in this gauge prescription.
+The central constant transformation acts trivially in the nonchiral
+charge-conjugate representation; dividing by it affects gauge-volume
+normalization, not an extra projection between distinct labels.
+
+There is also a path-integral normalization check that avoids applying
+a faithful-gauge-group formula outside its hypotheses.  Hori's formula
+\cite{Hori1996}, equation (5.16), applies to the effective group
+$SO(3)$ and gives
+\begin{equation}\label{AC.3}
+ Z_{SO(3),w_2=0}=\frac12\sum_{\boldsymbol m,d}|b_{\boldsymbol m;d}|^2.
+\end{equation}
+Do not substitute the ineffective group $SU(2)$ directly into that
+formula.  Instead, fix a liftable $SO(3)$ bundle and its connection and
+matter field.  Its groupoid of $SU(2)$ lifts is a torsor over the
+groupoid of flat $\mathbb Z_2$ bundles.  On a connected genus-$g$
+surface its weighted cardinality is
+\begin{equation}\label{AC.4}
+ \frac{|H^1(\Sigma_g,\mathbb Z_2)|}
+ {|H^0(\Sigma_g,\mathbb Z_2)|}=2^{2g-1}.
+\end{equation}
+The matter and connection actions agree on the lifts, including the WZ
+amplitude, because the equivariant gerbe descends to $SO(3)$.
+Pushforward of the gauge-groupoid measure consequently gives, on a
+torus,
+$Z_{SU(2)}=2Z_{SO(3),w_2=0}=Z_{\rm br}$.  This agrees with the
+canonical reduction and includes the ineffective-center volume factor.
+\end{proof}
+
+\subsection{The missing loop component and its exact trace}
+
+The loop of $SO(3)$ represented by an $SU(2)$ path
+\begin{equation}
+ h(\sigma)=\operatorname{diag}
+ (e^{i\sigma/2},e^{-i\sigma/2}),\qquad
+ h(2\pi)=-h(0),
+\end{equation}
+lies outside the declared gauge transformations.  Its common
+conjugation nevertheless maps periodic group fields and gauge
+connections into periodic ones.  The anomaly-free effective
+equivariant structure provides its unitary action $\Omega$ on the
+periodic-lift theory.  Its square is a liftable loop, so it becomes the
+identity after connected gauge reduction.  Combining it with a
+constant Weyl transformation gives the standard diagram intertwiner.
+It acts on affine branching labels by
+\begin{equation}
+ J:(m_1,m_2,m_3,m_4;d)\longmapsto
+ (2-m_1,2-m_2,2-m_3,2-m_4;8-d).
+\end{equation}
+This is a physical involution of the already reduced periodic-lift
+theory; it is not an extra allowed $SU(2)$ gauge equivalence.
+
+The chiral intertwiner commutes with every coset field, as follows from
+$\Delta(J^3_{\rm diag},z)v=v$ for $v\in\mathcal C$.
+On a two-element label orbit, $\Omega$ exchanges the two isomorphic
+nonchiral summands.  At the unique fixed label
+$f=(1111;4)$, its action is $\Gamma\otimes\bar\Gamma$, for the
+standard normalization of the chiral diagram intertwiner.  A change
+of effective equivariant structure reverses the overall sign used in
+the large-gauge projection; it exchanges the names of the two theta
+theories below.
+
+\begin{theorem}
+\label{thm:AC.2}
+With the above quantization and normalization, put
+$\mathcal H_\pm=\ker(\Omega\mp1)$.  Then
+\begin{align}
+ \mathcal H_{SU(2)}&=\mathcal H_+\oplus\mathcal H_-,\\
+ Z_\pm&=\frac12(Z_{\rm br}\pm1),
+ \qquad Z_+-Z_-=1.\label{AC.8}
+\end{align}
+Each effective theory has one vacuum.  The periodic-lift theory has
+two vacua.  In terms of one branch $B_a$ for each of the 182 nonfixed
+orbits and the two fixed submodules $B_f^\pm$,
+\begin{align}
+ \mathcal H_+={}&
+ \widehat{\bigoplus}_{a\in\mathcal O_{\rm nf}}
+ B_a\otimes\overline{B_a}
+ \;\oplus\;B_f^+\otimes\overline{B_f^+}
+ \;\oplus\;B_f^-\otimes\overline{B_f^-},\label{AC.9}\\
+ \mathcal H_-={}&
+ \widehat{\bigoplus}_{a\in\mathcal O_{\rm nf}}
+ B_a\otimes\overline{B_a}
+ \;\oplus\;B_f^+\otimes\overline{B_f^-}
+ \;\oplus\;B_f^-\otimes\overline{B_f^+}.\label{AC.10}
+\end{align}
+These are exact statements about the specified branching modules and
+their paired representations.  The separate normality, exhaustion and
+quantum-dimension argument of
+Theorem~\ref{U.4} establishes that all 184 displayed chiral
+labels are distinct irreducibles and exhaust the simple
+$\mathcal C$-modules.  That proof does not assume the modular-character
+arithmetic below.  An explicit label-by-label dictionary to the
+independent orbifold-sector classification is not needed here.
+\end{theorem}
+\begin{proof}
+The exact affine twining branching calculation gives
+\begin{equation}
+ \operatorname{Tr}_{B_f}\Gamma q^{L_0-c/24}=1,
+ \qquad b_f^\pm=\frac12(b_f\pm1).
+\end{equation}
+All nonfixed pairs contribute zero to the trace with $\Omega$.  The
+fixed branch contributes the product of its chiral and antichiral
+twines.  Therefore
+\begin{equation}\label{AC.12}
+ \operatorname{Tr}_{\mathcal H_{SU(2)}}
+ \Omega q^{L_0-c/24}\bar q^{\bar L_0-c/24}=1.
+\end{equation}
+Applying the two projectors $(1\pm\Omega)/2$ proves
+\eqref{AC.8}.  The action on individual summands proves
+\eqref{AC.9}--\eqref{AC.10}.
+The two zero-weight labelled branches are exchanged by $J$, so each
+eigenspace has exactly one vacuum.
+
+For the effective group, the additional component of $LSO(3)$ must act
+with the character selected by the discrete theta angle.  This is
+precisely the $\Omega$ projection above.  Equivalently, cutting a
+nontrivial torus bundle along time inserts the nonliftable spatial
+gauge transformation into the trace.  Its contribution is
+\begin{equation}\label{AC.13}
+ Z_{SO(3),w_2=1}=\frac12
+ \operatorname{Tr}_{\mathcal H_{SU(2)}}
+ \Omega q^{L_0-c/24}\bar q^{\bar L_0-c/24}=\frac12,
+\end{equation}
+up to the sign of the chosen theta angle.  Together with
+\eqref{AC.3}, this reproduces the same two partition
+functions.  This argument computes the nontrivial sector for the
+four-factor model; it does not import the numerical value from Hori's
+different two-factor example.
+\end{proof}
+
+For example, the fixed modules start at
+$(h_+,h_-)=(3/20,23/20)$.  With the cylinder Hamiltonian
+$H=R^{-1}(L_0+\bar L_0-c/12)$, the lowest fixed-sector product in the
+plus theory has energy zero and multiplicity one.  The two crossed
+fixed products in the minus theory begin at energy $1/R$, with six
+states in each orientation and momenta $\pm1/R$.  The minus--minus
+fixed product of the plus theory begins at energy $2/R$ and has
+multiplicity 36.  The exact character identity means that the two full
+theta partition functions differ by the single zero-energy contribution
+in~\eqref{AC.8}, despite their different left--right
+module pairings.  These energies use the same fixed conformal cylinder
+normalization as the local charge calculation.
+
+\subsection{An exact modular calculation, independent of the gauge integral}
+
+Set
+\begin{equation}
+ S^{(k)}_{mn}=\sqrt{\frac2{k+2}}
+ \sin\frac{\pi(m+1)(n+1)}{k+2},\qquad
+ s_{ab}=\prod_{i=1}^4S^{(2)}_{m_i n_i}\,S^{(8)}_{de}.
+\end{equation}
+Here $a=(\boldsymbol m;d)$ and $b=(\boldsymbol n;e)$.
+The standard fixed-point resolution formula of
+\cite{FSS1995Resolution}, equation (4.34), specializes to
+\begin{align}
+ S_{a b}&=2s_{ab} &&(a,b\text{ nonfixed orbits}),\\
+ S_{a f_\pm}&=s_{af},\\
+ S_{f_\epsilon f_\eta}&=
+ \frac12\bigl(s_{ff}+\epsilon\eta\bigr)
+ =\frac{\epsilon\eta}{2}.\label{AC.17}
+\end{align}
+In the last equality $S^{(2)}_{11}=0$ was used.  Both fixed $T$ entries
+are one because $h_f^\pm-c/24$ are respectively zero and one.  All other
+entries are
+\begin{equation}
+ T_a=\exp\!\left[2\pi i\left(
+ \sum_i\frac{m_i(m_i+2)}{16}
+ -\frac{d(d+2)}{40}-\frac3{20}\right)\right].
+\end{equation}
+
+There is a short independent proof of the modular representation
+identities.  Start with the 729-dimensional affine product
+representation on all labels, with its unitary $s,t$.  Let $D$ be the
+diagonal parity matrix and $J$ the simple-current permutation.  The
+elementary $SU(2)$ sine identity gives $sJ=Ds$ and $sD=Js$.
+Consequently the simultaneous subspace
+\begin{equation}
+ V_0=\{v:Dv=v,\ Jv=v\}
+\end{equation}
+is $s,t$ invariant.  It has dimension 183, with normalized basis
+$(e_a+e_{Ja})/\sqrt2$ on nonfixed orbits and $e_f$ at the fixed point.
+Adjoin a one-dimensional trivial modular representation $u$.  Replacing
+$e_f,u$ by $e_{f_\pm}=(e_f\pm u)/\sqrt2$ gives exactly the
+184-dimensional matrices above.  The trivial extra representation is
+the character $b_f^+-b_f^-=1$.  Thus symmetry, unitarity,
+$S^2=1$ and $(ST)^3=1$ follow without a numerical approximation.
+
+Let $P$ fix all nonfixed labels and exchange $f_+,f_-$.  In the
+$V_0\oplus\mathbb Cu$ description it is $1\oplus(-1)$, hence
+\begin{equation}
+ [P,S]=[P,T]=0.
+\end{equation}
+The three nonnegative integer pairing matrices are
+\begin{equation}\label{AC.21}
+ M_+=1_{184},\qquad M_-=P,\qquad M_{SU(2)}=1_{184}+P.
+\end{equation}
+At the fixed point the last matrix is
+$\left(\begin{smallmatrix}1&1\\1&1\end{smallmatrix}\right)$;
+on each nonfixed label it is two.  Its vacuum entry is two.  All three
+commute with $S,T$, and the two effective matrices have vacuum entry
+one.  The exact check in \path{global_modular.py} independently
+constructs every entry using integer arithmetic in
+\begin{equation}
+ \mathbb Q[\zeta_{80}],\qquad
+ \Phi_{80}(x)=x^{32}-x^{24}+x^{16}-x^8+1.
+\end{equation}
+It verifies $S^2=1$, $STS=T^{-1}ST^{-1}$, and both commutators with
+$P$ exactly.  The complete integral coefficients of $160S$, all
+$T$ exponents, and verification output are provided.  Thus neither
+the fixed crossed terms nor the labelled multiplicities are a
+failure of modular invariance.
+
+\subsection{Local decomposition and the remaining physical qualification}
+
+The circle Hilbert-space decomposition and the torus formulas above do
+not by themselves prove an equivalence of full local theories.  In the
+standard groupoid path integral with local sewing, the familiar finite
+Fourier decomposition of the ineffective central $\mathbb Z_2$ gives
+the two effective theta theories.  On a connected genus-$g$ surface
+the normalization is explicitly
+\begin{equation}\label{AC.23}
+ Z_{SU(2)}(\Sigma_g)=2^{2g-2}
+ \bigl(Z_+(\Sigma_g)+Z_-(\Sigma_g)\bigr).
+\end{equation}
+Indeed the sum of the two theta weights is two on $w_2=0$ and zero on
+$w_2=1$, and~\eqref{AC.4} supplies the other
+factor.  The factor $2^{2g-2}=2^{-\chi(\Sigma_g)}$ is an Euler/dilaton
+normalization; it is one on the torus.  A full sewing comparison must
+retain it or absorb it in the normalization of each component.
+
+Here is an explicit local-algebra statement, including the assumptions
+that go beyond a circle character computation.
+
+\begin{proposition}
+\label{thm:AC.3}
+Assume the above periodic-lift prescription is completed to a unitary
+local two-dimensional CFT with state--operator correspondence, positive
+sewing inner product and the local gauge covariance of the
+equivariant-gerbe construction.  Its local dimension-zero algebra is
+$\mathbb C\oplus\mathbb C$.  The two central idempotents are the
+projectors $(1\pm\Omega)/2$, regarded as topological point operators.
+They decompose the full local theory into the two effective theta
+components with spectra~\eqref{AC.9} and
+\eqref{AC.10}.  Its full holomorphic vacuum algebra is
+$\mathcal C\oplus\mathcal C$, and current-built coset fields give the
+diagonal copy of $\mathcal C$.
+\end{proposition}
+\begin{proof}
+First, the already proved spectrum has exactly two states with
+$(L_0,\bar L_0)=(0,0)$.  For any such state $v$, unitarity gives
+$\|L_{-1}v\|^2=2\langle v,L_0v\rangle=0$ and its antiholomorphic
+analogue.  Its corresponding local field is therefore constant.
+Their operator products form a finite-dimensional commutative unital
+$*$-algebra.  The positive sewing form makes every multiplication
+operator adjoint to multiplication by its $*$-conjugate.  These
+commuting normal operators are simultaneously diagonalizable.  The
+representation by multiplication is faithful because the algebra has
+a unit, so there are no nilpotents and the two-dimensional algebra is
+$\mathbb C^2$.
+
+To identify its primitive projectors, more than the Hilbert-space
+splitting by $\Omega$ is needed.  The nonliftable $SO(3)$ loop defining
+$\Omega$ has an $SU(2)$ lift on any small interval containing a local
+insertion.  This local lift extends to a periodic $SU(2)$ loop by
+choosing its extension on the complementary interval.  The two
+transformations agree near the insertion.  Local gauge covariance and
+the anomaly-free equivariant structure therefore imply
+\[
+ \Omega\,\mathcal O(x)\,\Omega^{-1}=\mathcal O(x)
+\]
+for every local gauge-invariant observable in this completion.
+Here local observables are the local fields of the specified gauged
+WZW theory, with the anomaly-free $\Omega$ implementation already
+fixed above.  An interface attached to a spatial cut or changing a
+global gauge-bundle sector is not covered by this local-lift argument.
+The transformation can still act on such defects and on nonlocal line
+operators; that does not affect the asserted local commutation.  This is the local
+manifestation of the ineffective-center one-form symmetry, rather than
+an additional projection by an allowed periodic gauge transformation.
+
+Let $|\mathbf1\rangle$ denote the state associated with the full local
+identity.  State--operator correspondence sends
+$\Omega|\mathbf1\rangle$ to a dimension-zero field $u$.
+The just established commutation, applied to the states created by
+local fields, gives $o(u)=\Omega$.  Hence $u^*=u$ and $u^2=\mathbf1$.
+The two weight-zero states are exchanged by the label involution, so
+both signs occur and $p_\pm=(\mathbf1\pm u)/2$ are the two nonzero
+primitive idempotents.  Centrality implies that mixed products between
+the two components vanish and that their local state spaces are
+precisely $\mathcal H_\pm$.  This proves the claimed local direct sum,
+with the Euler normalization in~\eqref{AC.23} retained
+in sewing amplitudes.
+
+Finally, among the 184 irreducible chiral branches only $\mathcal C$
+has lowest weight zero.  The paired spectrum therefore has exactly
+two copies of $\mathcal C$ with antiholomorphic weight zero.  Each
+central component supplies one, and the current-built fields commute
+with $\Omega$ and agree under the branch intertwiners.  This proves the
+last assertion.
+\end{proof}
+
+Consequently the ordinary Zhu algebra of this two-vacuum holomorphic
+algebra is $A_0(\mathcal C)\oplus A_0(\mathcal C)$, of dimension
+$1840$.  The list of 184 irreducibles and the dimension-$920$ Zhu
+algebra elsewhere in this paper refer to one simple chiral component,
+or to the diagonal current-built copy of $\mathcal C$.  The full
+direct sum carries an additional vacuum-component label.
+
+If only the relative vacuum BRST complex is being discussed, its
+identified simple algebra remains $\mathcal C$; no second vacuum is
+created inside that fixed vacuum complex.  Without the local
+state--operator and sewing completion assumed in the proposition,
+the preceding Hilbert-space and torus calculations alone do not
+establish a local $\mathbb C^2$ algebra.
+
+All six qKdV towers commute with $\Omega$, because they are constructed
+from the coset fields whose intertwining was proved above.  Their
+operators therefore descend to either theta component and act on the
+periodic-lift sum.  None of the low-weight matrix calculations requires
+replacing periodic $SU(2)$ gauging by $SO(3)$ gauging.  The chiral vacuum
+modules used there occur in both components.  What remains unproved is
+the quantum comparison selecting this standard global completion from
+the actual doubled four-dimensional path integral, including its
+boundary measure and possible topological sewing data.
+
+\paragraph{Status.}
+The branching intertwiners, fixed twine, projected spectra and exact
+modular matrices are proved within the specified two-dimensional
+completion and module prescription.  The lift-groupoid comparison
+assumes the standard equivariant-gerbe action and compatible gauge
+measure.  The statement about the full local direct sum additionally
+uses its standard local sewing prescription.  None of these results is
+claimed to follow solely from the classical Poisson brackets or to
+establish the original four-dimensional quantum equivalence.

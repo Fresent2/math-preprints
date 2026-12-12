@@ -1,0 +1,334 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{jheppub}
+\usepackage{fontspec}
+\usepackage{amsthm,booktabs,tabularx,xcolor}
+\input{common_macros}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\abstract{We investigate the rational mixed reflection equation with the
+fixed polynomial normalization $R(s)=sI+P$ and
+$\overline R(s)=-(s+N/2)I+C$. An ordered auxiliary trace proves that a
+unit-leading SP current imposes the SNP weight
+$[H_1,t_{ij}]=(N^2-4)t_{ij}$. Centrality within the SP subalgebra alone
+does not imply vanishing in an enlarged mixed algebra. Nevertheless,
+the full spectral equation excludes every Laurent SNP current at
+infinity over an arbitrary coefficient algebra, and every meromorphic
+SNP current on a finite-dimensional boundary space. Outside the
+unit-leading branch, we construct an exact noncommuting polynomial
+family for every $N\ge3$ on a five-dimensional boundary space. Both
+mixed products are nonzero, and the specified SP and SNP self-relations
+hold. Its coefficient algebra has dimension six and radical cube zero;
+five is the minimum module dimension for this quotient when the mixed
+product survives. We also derive the minimal-orbit reduction selected
+by the numerical classification, showing that the SNP tensor carries
+charge two and belongs naturally to a translation bimodule. The
+gauge-theory comparison separates a known first-order boundary
+calculation from the unresolved simultaneous mixed-boundary problem.
+No universal PBW theorem, Yangian coaction, or nondegenerate physical
+boundary model is claimed.}
+\keywords{Reflection equations; noncommutative boundary algebras;
+nilpotent representations; Hamiltonian reduction; four-dimensional Chern--Simons theory}
+\title{Noncommutative Mixed Reflection Equations}
+\author{Wentao Zeng}
+\preprint{6 December 2026}
+\makeatletter
+\renewcommand{\@fpheader}{}
+\makeatother
+\renewcommand{\afterLogoSpace}{}
+\hypersetup{colorlinks=true, linkcolor=blue, citecolor=blue, urlcolor=blue,
+  pdfborder={0 0 0}, pdfauthor={Wentao Zeng},
+  pdftitle={Noncommutative Mixed Reflection Equations}}
+\begin{document}
+\maketitle
+
+\section{Question, starting point and principal results}
+
+What replaces the numerical rank-one restriction when the entries of the reflection matrices no longer commute?
+The numerical classification supplied with this project
+\cite{NumericalDraft} fixes a sharply posed problem. With
+$V=\C^N$, $c=N/2$, $P$ the permutation and $C$ the rank-one
+contraction, the mixed equation compares the fundamental channel with
+the fundamental--dual channel. For $N\ge3$, a nonzero fixed-first-parameter
+numerical solution has
+\begin{equation}
+ u=-\frac N4,\qquad X=ab^t,\qquad b^ta=0,\qquad
+ T(v)=f(v)aa^t.
+ \label{1.1}
+\end{equation}
+When both spectral parameters vary independently and the coefficients
+are ordinary complex meromorphic functions, one block vanishes
+identically. The original theorem does not assume invertibility.
+The issue is whether noncommuting boundary coefficients can remove
+this obstruction, and if so in which normalization and representation
+class.
+
+The answer obtained here has two distinct parts. With
+$\K(u)=I+O(u^{-1})$, the obstruction persists in classes substantially
+larger than numerical matrices. With singular leading coefficients,
+noncommutativity can exactly compensate the mismatch of the two bulk
+channels. An explicit finite-dimensional construction proves this
+second statement. These assertions concern the same polynomial bulk
+matrices; no scalar factor in the mixed equation is altered to obtain
+the example.
+
+\paragraph{A necessary correction to the proposed central argument.}
+The relation $[H_1,t_{ij}]=(N^2-4)t_{ij}$ is correct. The standard SP
+relation does imply that $H_1$ commutes with every SP coefficient.
+It does not imply that it commutes with the newly adjoined SNP
+coefficients. The proof of the normalized no-go theorem must use
+additional information from the mixed equation. We obtain it from
+the highest SNP Laurent coefficient or, alternatively, a fixed linear
+operator whose required eigenvalue varies as $(N^2-4)v^2$.
+
+\paragraph{Main rigorous outcomes.}
+The results are proved in the body, with their precise hypotheses.
+\begin{enumerate}
+\item An exact noncommutative partial trace and the full first-mode
+exchange relation, including the boundary weight.
+\item A Laurent-at-infinity no-go theorem over every associative
+coefficient algebra, and a meromorphic no-go theorem for every finite
+boundary space, both assuming a unit-leading SP current.
+\item Independent determinant and boundary-unitarity obstructions,
+with no unit-leading hypothesis for their basic formulations.
+\item A polynomial mixed family for all $N\ge3$, satisfying the
+specified two self-equations, with nonzero ordered products and a
+nonzero mixed commutator.
+\item An exact six-dimensional local quotient, its center, radical
+and minimal five-dimensional module with surviving mixed product.
+\item A filtered quantization of the minimal orbit closure and a
+charge-two translation bimodule for the SNP tensor. This does not
+give a solution of the original normalized spectral equation.
+\end{enumerate}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/typed_equation.pdf}
+\caption{The two typed compositions defining the mixed equation.
+The vertical map changes the second auxiliary representation. The
+boundary space is shared, so auxiliary separation never makes the
+boundary coefficients commute. This diagram specifies an equation;
+it is not an assertion that a reflection category has been constructed.}
+\label{fig:1}
+\end{figure}
+
+\paragraph{Relation to existing structures.}
+Reflection-algebra coideals and their center are established structures
+\cite{MolevRagoucy2002}; the gauge-theory construction of an orbifold
+boundary supplies a separate, specific setting
+\cite{CWY2018,BittlestonSkinner2019}. They are comparison points, not
+automatic identifications of our mixed quotient. The orbit reduction
+also belongs to an existing geometric framework
+\cite{Juteau2008,Musson1994}. The computations below establish the
+claims displayed here. They do not establish a literature-priority
+claim or a new Yangian.
+
+\input{obstructions_en}
+\input{construction_en}
+
+\section{A universal polynomial presentation and its limitations}
+\label{sec:4}
+
+A universal algebra can be defined without presupposing that it has
+good deformation or coalgebra properties. For a concrete finite
+presentation, introduce free generators
+$k_{ij}^{[r]},t_{ij}^{[r]}$ for $0\le r\le2$, and the polynomial
+currents
+\begin{equation}
+ K^{\mathrm{univ}}(u)=\sum_{r=0}^2\sum_{i,j}E_{ij}k_{ij}^{[r]}u^r,
+ \qquad
+ T^{\mathrm{univ}}(v)=\sum_{r=0}^2\sum_{i,j}E_{ij}t_{ij}^{[r]}v^r.
+\end{equation}
+Let $\mathscr R_N^{(2)}$ be the unital free associative algebra on
+these $6N^2$ generators modulo every coefficient of the original mixed
+equation and the two explicitly typed self-equations used above.
+All these relations are quadratic in the current coefficients, so
+the algebra has its natural nonnegative generator grading.
+
+The explicit family defines a surjective homomorphism
+\begin{equation}
+ \mathscr R_N^{(2)}\longrightarrow\mathcal B_N.
+ \label{4.2}
+\end{equation}
+Indeed, the only nonzero SP images are $x,y,z$ in auxiliary position
+$(1,2)$, while the SNP images in position $(1,1)$ are $q,z,-z$.
+These generate $\mathcal B_N$, including $Z=xz$. Every defining
+coefficient vanishes by the all-parameter identities already proved.
+Thus this particular universal polynomial algebra is nonzero and
+has a quotient in which the mixed products survive.
+
+This statement is stronger than simply writing a formal quotient, but
+weaker than a PBW theorem. The normal basis and Hilbert polynomial
+$1+4t+t^2$ belong to $\mathcal B_N$, not automatically to
+$\mathscr R_N^{(2)}$. Nor has a homomorphism from either algebra to
+a tensor product with a Yangian been supplied. A coaction would require
+an explicitly typed formula that preserves all three coefficient
+ideals. A dressing prescription whose proof begins with a numerical
+mixed seed is not applicable here without checking that such a seed
+exists in the required spectral class.
+
+The normalization issue changes the universal problem itself. If
+one instead presents two ordinary Laurent currents at infinity and
+sets the leading SP coefficient to $I$,
+Theorem~\ref{thm:2.3} forces every SNP coefficient to vanish.
+This normalized presentation therefore cannot be the sought universal
+algebra with two surviving sectors. Singular polynomial currents and
+unit-leading Laurent currents define different representation problems.
+
+\input{orbit_en}
+
+\section{A checked first-order gauge-theory comparison}
+\label{sec:6}
+
+To make the physical comparison computational rather than merely
+terminological, we re-evaluate the scalar boundary-exchange integral
+in the established inner-involution setup of
+\cite{BittlestonSkinner2019}. This is a reproduction of a
+known order-$\hbar$ contribution, not a new mixed-boundary Feynman
+calculation. For $z\ne0$ and $\cos\theta>0$, put $\rho=|z|$. The
+scalar part of one bulk--boundary exchange is
+\begin{equation}
+ I_\theta(z)=\frac{2\bar z\cos\theta}{\pi}
+ \int_{-\infty}^{0}ds\int_{-\infty}^{\infty}dy\,
+ \frac{1}{\bigl(s^2\cos^2\theta+(y-s\sin\theta)^2+\rho^2\bigr)^2}.
+\end{equation}
+Translate $y$ and integrate first in that variable:
+\begin{equation}
+ \int_{-\infty}^{\infty}\frac{dy}{(y^2+A^2)^2}
+ =\frac{\pi}{2A^3}.
+\end{equation}
+It follows that
+\begin{align}
+ I_\theta(z)
+ &=\bar z\cos\theta\int_{-\infty}^0
+      \frac{ds}{(s^2\cos^2\theta+\rho^2)^{3/2}}\notag\\
+ &=\bar z\int_{-\infty}^0
+      \frac{dx}{(x^2+\rho^2)^{3/2}}
+ =\frac{\bar z}{\rho^2}=\frac1z.
+\end{align}
+The reflected segment supplies the equal contribution with its
+orientation and representation signs included. The two terms give
+$2(\tau t_\alpha)_V\otimes t_W^\alpha/z$, agreeing with the boundary
+term displayed in the preceding section. The scalar integrations are
+also checked exactly in the supplied code.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.93\textwidth]{figures/boundary_exchange.pdf}
+\caption{Schematic projection of the known fixed-involution
+bulk--boundary exchange. Dashed segments represent propagators. The
+spectral coordinates $z,-z,0$ are labels outside the depicted
+topological plane. The diagram does not identify a charge-changing
+insertion with a change of geometric involution.}
+\label{fig:2}
+\end{figure}
+
+This computation establishes neither the SNP amplitude nor a junction
+between SP and SNP boundary conditions. The missing input is a
+specified quantum boundary-changing defect and its Ward identities,
+including the relative scalar normalization in the bulk channels.
+The polynomial matrices in this report need not coincide with the
+physical normalization after quantum counterterms and framing data
+are fixed. Section~\ref{sec:2} quantifies this distinction
+already at the first mixed coefficient. The classical defect mechanics
+and translation bimodules establish useful candidate data, while the
+mixed Wilson-network identity remains open.
+
+\section{Conclusion}
+\label{sec:7}
+
+\subsection{Reproducible checks}
+
+The accompanying Python programs use exact SymPy arithmetic and
+preserve the order of boundary multiplication. The file
+\texttt{verify\_explicit.py} constructs the full operators on
+$V_1\otimes V_2\otimes W$ and verifies zero residuals for the mixed,
+SP and specified SNP equations at $N=3$ and $N=4$. The matrices have
+dimensions $45$ and $80$ respectively, with independent symbolic
+spectral parameters. It also verifies nonzero mixed products,
+noncommutativity, the multiplication table, linear independence of
+the six basis matrices and the rank-three bilinear multiplication
+form. These checks support the general-$N$ algebraic proof; numerical
+values of spectral parameters are never substituted.
+
+The independent program \texttt{verify\_structures.py} checks the
+ordered trace and first-mode formulas at $N=3$ with 18 free
+noncommuting symbols. It checks Weyl identities by exact normal
+ordering, without a finite Fock-space cutoff, and verifies the
+scalar unitarity mismatch and the elementary boundary integral.
+The separate \texttt{check\_oscillator\_ansatz.py} considers
+$K(u)=A(u)I+B(u)J$, $T_{ij}=a_i a_j$ at $N=3$. Acting on the constant
+and degree-one polynomials already gives necessary coefficients
+including $B=0$ and incompatible nonzero-$A$ conditions; hence
+$A=B=0$. This is an exact obstruction to that ansatz, not evidence
+from a failed numerical search and not a classification of all
+oscillator representations.
+
+\subsection{Result status}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{.38\textwidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Claim & Status and scope \\
+\midrule
+Ordered trace and boundary weight & Proved for the exact polynomial bulk normalization; checked in a free algebra at $N=3$.\\
+Normalized Laurent and finite-boundary no-go & Proved; no SP relation needed. Finite rectangular boundary sectors are also excluded.\\
+Centrality in SP implies centrality in mixed algebra & Invalid inference; the first-mode oscillator realization demonstrates the distinction.\\
+All-$N$ singular noncommuting family & Proved; complete symbolic mixed/SP/SNP checks at $N=3,4$.\\
+Six-dimensional quotient, center, minimal five-dimensional surviving module & Proved for this quotient. No global minimality claim.\\
+Orbit reduction and translation bimodule & Proved; filtered orbit-closure quantization established.\\
+Boundary Wilson exchange at order $\hbar$ & Known scalar contribution reproduced; no mixed quantum junction computed.\\
+Universal PBW and Yangian coaction & Not established.\\
+Nondegenerate irreducible mixed model and commuting transfer matrices & Not established.\\
+\bottomrule
+\end{tabularx}
+\caption{Statements proved here are distinguished from low-order
+comparisons and unresolved structural questions.}
+\end{table}
+
+\subsection{Three focused continuation problems}
+
+\paragraph{1. Singular representations beyond a cubic-zero radical.}
+Keep the original bulk normalization, drop unit-leading asymptotics,
+and require a nonzero mixed product on an irreducible boundary module.
+The present quotient cannot meet that requirement, because every
+simple module annihilates its radical. Does another finite-dimensional
+polynomial quotient admit such a module? A positive answer must avoid
+the doubly invertible determinant obstruction; a negative answer
+requires an argument beyond the triangular example. The minimum
+boundary dimension across all such quotients remains undetermined.
+
+\paragraph{2. A genuinely compatible charge-changing spectral relation.}
+Use the explicitly constructed bimodules
+$B_{\lambda+2\hbar,\lambda}$ and specify the bulk scalar factors,
+the leading terms of the sector-dependent SP blocks and every source
+and target. Seek a full spectral relation that follows from these
+data. Relabelling two normalized finite-dimensional sectors cannot
+suffice, by Corollary~\ref{thm:2.6}. A modified physical relation
+must be identified as a different equation and derived, not chosen
+solely to evade a theorem.
+
+\paragraph{3. Quantum boundary junctions in four-dimensional CS.}
+Fix the involution or boundary conditions on each segment, the
+junction field and its gauge representation, then compute the first
+nontrivial mixed network and its anomaly. Only after this calculation
+can one identify a coideal, a reflection category or a transfer-matrix
+construction. A charge-two map between moment levels is concrete
+algebraic input for this question, not its solution.
+
+The resulting answer to the original existence question is therefore
+precise: noncommuting boundary degrees of freedom do remove the
+numerical obstruction in a singular polynomial branch, while the
+unit-leading branch remains obstructed for the broad classes proved
+above. The explicit algebraic example and the geometric quantization
+are separate results; connecting them to each other and to a
+nondegenerate four-dimensional boundary theory is additional work.
+
+\bibliographystyle{JHEP}
+\bibliography{references}
+\end{document}

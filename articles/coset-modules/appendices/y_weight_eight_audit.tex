@@ -1,0 +1,68 @@
+\subsection{Independent audit of the residual weight-eight theorem}
+\label{sec:AT.1}
+
+The calculation in \path{y_weight_eight_audit.py} uses a second
+implementation of the Virasoro action, based on PBW insertion and the
+Borcherds iterate identity.  It does not import the producer's
+Virasoro or field-mode engines.  The off-diagonal matrix elements of
+the two weight-eight $W\otimes W$ descendants are evaluated by closed
+highest-vector Ward products.  In particular, for a vacuum PBW word
+$u$ of grade $r$,
+\[
+ \frac{\langle3|(L_{-2}W)_{r-3}|u\rangle}
+      {\langle3|W_{-3}|0\rangle}
+ =\sum_{p=-1}^{r}
+   \frac{\langle3|W_{r-3-p}L_p|u\rangle}
+        {\langle3|W_{-3}|0\rangle}.
+\]
+The creation-mode half of $:TW:$ has zero highest-bra matrix element.
+This gives a direct Ward evaluation independent of the producer's
+construction of the full output state.  The reverse blocks are fixed
+by the positive Gram form.
+
+All twenty candidate zero-mode matrices and the $I_3$ matrices agree
+exactly on the complete grades $0,2,3,4,5,6$.  These grades already
+contain the two advertised certificates:
+\[
+ \det M_{\mathrm{op}}=
+ \frac{17941344991170718850554440782946754363392}
+      {95367431640625}\ne0,
+\]
+\[
+ \det M_{\mathrm{comm}}=
+ -\frac{21249933012470975345118997819832988508300498408113885413376}
+        {476837158203125}\ne0.
+\]
+The first is a $20\times20$ operator-coordinate minor; the second is
+a $15\times15$ commutator-coordinate minor.  Their row and column
+indices are those in the producer's JSON certificate and are
+reconstructed independently, not merely copied into the audit.
+The commutator rank is already fifteen on the single grade
+$\mathcal Y[6]$.  The $L_1$ kernels and positive Gram forms also
+independently give dimensions
+$(1,0,1,1,3,3,8,9,19)$ and quasiprimary counts
+$(1,0,1,0,2,0,5,1,10)$ through grade eight.
+
+The canonical $I_7$ coefficient vector has rank five together with
+$1,I_1,I_3,I_5$.  Its expansion is independently reconstructed as a
+pure diagonal-Virasoro state, and its highest-vector polynomial is
+\[
+ h^4-\frac{19}{15}h^3+\frac{191}{300}h^2
+       -\frac{1189}{9000}h+\frac{18923}{2700000}.
+\]
+The complete $I_7$ matrices through grade six agree with the producer.
+
+The global conclusion retains an explicit external dependency:
+the BLZ commuting local-integral construction and the regular
+weight-eight density of
+\cite{MaloneyNgRossTsiares2019}
+provide the fifth global local operator at $c=8/5$.
+The finite rank computation alone supplies an upper bound, and does
+not establish global commutativity.  With this external lower bound,
+the finite and global kernels both have dimension five.  Moreover,
+the rank-twenty operator certificate makes the coefficient map
+injective.  Equality on the vacuum representation therefore identifies
+the coefficient vectors in the exhaustive quasiprimary basis, modulo
+the universal relation $o(L_{-1}v)=-\mathrm{wt}(v)o(v)$.
+Consequently the displayed canonical $I_7$ formula holds on every
+$\mathcal Y$ module, not only on the finite grades used in the audit.

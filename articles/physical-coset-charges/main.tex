@@ -1,0 +1,1542 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{jheppub}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,amsthm,mathtools,booktabs,xurl}
+\setlength{\emergencystretch}{2em}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\Com}{Com}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\End}{End}
+\newcommand{\C}{\mathcal C}
+\let\mathscr\mathcal
+\newcommand{\one}{\mathbf1}
+\newcommand{\normal}[1]{\mathopen{:}#1\mathclose{:}}
+\newcommand{\dd}{\mathrm d}
+
+\abstract{We quantize the six families of physical local charges in a
+two-pole doubled four-dimensional Chern--Simons model within its
+integrable diagonally gauged WZW completion. At the affine level fixed
+by the action, the ghost-number-zero relative BRST algebra is the
+simple coset $\operatorname{Com}(L_8(\mathfrak{sl}_2),
+L_2(\mathfrak{sl}_2)^{\otimes4})$, with central charge $18/5$.
+We identify it as an order-eight orbifold of
+$L_3(\mathfrak{sl}_2)^{\otimes2}$, prove generation by six quadratic
+pairing fields, and determine its minimal strong generating type
+$\mathcal W(2^6,3^4,4^{14},5^{12})$. The strong-generation proof reduces
+the remaining closure problem to an exact finite Jacobi calculation.
+The original charges lift to six mutually commuting local quantum KdV
+towers on BRST branching modules. Crossed OPEs and an explicit
+two-dimensional physical representation show how the full
+noncommutative operator algebra acts beyond those integrals.
+Finally, the translation Ward identity and the original boundary
+weights fix the physical Hamiltonian in the conformal cylinder
+convention. The result is a quantum realization of the specified
+physical charges; equivalence to an independent four-dimensional
+quantization is not assumed.}
+\keywords{Integrable Field Theories, Conformal Field Theory, BRST Quantization,
+Vertex Operator Algebras}
+\title{Physical Charges and the Doubled Chern--Simons Coset}
+\author{Wentao Zeng}
+\preprint{23 November 2026}
+\makeatletter
+\renewcommand{\@fpheader}{}
+\makeatother
+\renewcommand{\afterLogoSpace}{}
+\hypersetup{colorlinks=true, linkcolor=blue, citecolor=blue, urlcolor=blue,
+  pdfborder={0 0 0}, pdfauthor={Wentao Zeng},
+  pdftitle={Physical Charges and the Doubled Chern–Simons Coset}}
+\begin{document}
+\maketitle
+
+% ---- body ----
+\section{Introduction}
+\label{sec:1}
+
+Which quantum operator algebra acts on the physical states of the two-pole model, and how do its six families of local charges act?
+Quantizing a family of classical conserved charges requires both an
+operator algebra and a physical state space. These questions meet in
+the two-pole model of doubled four-dimensional Chern--Simons theory
+studied in~\cite{source}, following the doubled gauge-theory and
+Hamiltonian constructions of~\cite{StedmanGauged,StedmanHamiltonian}.
+Its reduced phase space has a diagonal
+gauged-WZW realization, and six families of chiral local charges
+reconstruct the Hamiltonian and momentum. This classical construction
+specifies the observables that should survive quantization. It leaves
+open their normal-ordering corrections, their action after imposing
+the gauge constraint, and their relation to the other local observables.
+
+We resolve this problem in the integrable gauged-WZW completion of the
+model. The Wess--Zumino normalization fixes the basic affine level to
+two at $\hbar=1$. The physical chiral algebra is
+\begin{equation}\label{1.1}
+ \C=\Com\!\left(L_8(\mathfrak{sl}_2),
+                         L_2(\mathfrak{sl}_2)^{\otimes4}\right),
+ \qquad c_{\C}=\frac{18}{5}.
+\end{equation}
+Here the identification with physical observables is an actual
+cohomology statement. An auxiliary level-$-12$ current cancels the
+holomorphic BRST anomaly, and a stress-tensor homotopy computes the
+relative cohomology. A separate state complex realizes the branching
+modules on which the observables act. We use the established coset
+BRST construction~\cite{HwangRhedin,BMP1992}, with its hypotheses and
+normalizations fixed for the present model.
+
+The main algebraic result describes the complete simple coset. Twelve
+Majorana fermions identify it as an order-eight orbifold of
+$L_3(\mathfrak{sl}_2)^{\otimes2}$. Six quadratic pairing fields $X_{ij}$
+generate the full vertex algebra. Its minimal strong generating type is
+\begin{equation}\label{1.2}
+ \mathcal W(2^6,3^4,4^{14},5^{12}).
+\end{equation}
+Thus derivatives and normal products require thirty-six generators,
+although arbitrary singular OPE products of six quadratic fields
+suffice. The proof combines an explicit orbifold realization, exact
+low-weight calculations and a finite Jacobi obstruction. The last step
+establishes closure at all weights, rather than extrapolating from a
+truncated character. The orbifold interpretation belongs to the
+orthogonal level-rank framework~\cite{JiangLam2019,ABHS2016}; we give a
+direct proof at the exceptional rank relevant here.
+
+The geometric charge families select three commuting Virasoro fields
+in each chirality, with central charges $1,1,8/5$. Their GKO
+representatives~\cite{GKO} support the usual local quantum KdV
+integrals~\cite{BLZ}. The resulting commuting algebra occupies a
+proper part of the physical operator algebra. This distinction has a
+simple physical test: on a two-dimensional branching ground space,
+crossed pairing zero modes generate the full matrix algebra and fail
+to commute with the first nonlinear KdV charge. These operators
+preserve the energy while mixing states distinguished by the selected
+integrals. The calculation reduces to four spin-$\tfrac12$
+representations and requires no oscillator cutoff.
+
+Finally, the translation Ward identity fixes the physical Hamiltonian
+within this quantum completion. Its finite normalization follows from
+the gauged stress tensor and the original boundary weights; mutual
+commutativity of the charges would leave it undetermined.
+Sections~\ref{sec:2}--\ref{sec:3} establish the physical
+dictionary, section~\ref{sec:4} describes the quantum algebra,
+and sections~\ref{sec:5}--\ref{sec:6} give its charge and
+Hamiltonian representations. The appendices contain the longer proofs.
+The comparison with an independently regularized four-dimensional
+quantum measure remains open. Our statements concern the specified
+two-dimensional completion and its current-built chiral algebra.
+
+\section{The model and its quantum normalization}
+\label{sec:2}
+
+We retain the two-pole data and all boundary weights of~\cite{source}:
+\begin{gather}\label{2.1}
+ G_{4d}=SU(2)\times SU(2),\qquad H=SU(2)_{\rm diag},\qquad
+ \varphi(z)=\frac{2z}{z^2-1},\qquad k_{-1}=k_1=1,\\
+ \epsilon_{-1}=\epsilon_1=1,\qquad
+ \epsilon_\infty=-1,\qquad \alpha=-1,\qquad\beta=1.
+\end{gather}
+Write the four group fields as $\gamma_{-1}=(g_1,g_2)$ and
+$\gamma_1=(g_3,g_4)$. The common gauge transformation is
+$g_a\mapsto h^{-1}g_a h$. The residual moment map is
+\begin{equation}\label{2.3}
+ C=\sum_a p_a-\sum_a r_a\simeq0,\qquad
+ r_a=\operatorname{Ad}_{g_a}p_a-
+                    \frac1{2\pi}(\partial_xg_a)g_a^{-1}.
+\end{equation}
+We keep periodic $SU(2)$ gauge lifts. Choosing a full nonchiral
+spectrum or summing additional gauge-bundle sectors requires further
+global data~\cite{Hori}; none is inferred from the local current algebra.
+
+For $t_a=-i\sigma_a/2$, the invariant form is
+$\langle X,Y\rangle=-2\Tr_{\mathbf2}(XY)$. The symplectic form of the
+classical reduction is
+\begin{equation}\label{2.4}
+ \Omega=\sum_{q=\pm1}\int_{S_R^1}
+ \left[\frac{k_q}{4\pi}\langle\theta_q\wedge,\partial_x\theta_q\rangle
+ -\langle\Gamma_q,\theta_q\wedge\theta_q\rangle
+ -\langle\theta_q\wedge,\delta\Gamma_q\rangle\right]\dd x,
+ \qquad\theta_q=\gamma_q^{-1}\delta\gamma_q.
+\end{equation}
+It fixes the WZ normalization in the actual gauged action,
+\begin{align}\label{2.5}
+ S={}&\sum_{a=1}^4 S_{\rm WZW}[g_a]
+ +\frac1{4\pi}\sum_{a=1}^4\int\dd^2x\,
+ \bigl[A_-\cdot(\partial_+g_a)g_a^{-1}
+       -A_+\cdot g_a^{-1}\partial_-g_a\notag\\[-2pt]
+ &\hspace{43mm}+A_-\cdot A_+
+                  -A_-\cdot\operatorname{Ad}_{g_a}A_+\bigr],\\
+ S_{\rm WZW}[g_a]={}&\int\dd^2x\left[
+ \frac{|\ell_t^a|^2-|\ell_x^a|^2}{8\pi}
+       +B_a(\partial_tg_a,\partial_xg_a)\right],\qquad
+ \dd B_a(u,v,w)=-\frac1{4\pi}u\cdot[v,w].\notag
+\end{align}
+Here $\ell_\mu^a=g_a^{-1}\partial_\mu g_a$ and
+$\partial_\pm=\partial_t\pm\partial_x$. Equations
+\eqref{2.4} and~\eqref{2.5} are the classical input;
+we do not rederive the original Poisson commutativity theorem.
+
+On a circle of length $2\pi R$, define
+\begin{equation}\label{2.6}
+ J_{a,n}^\alpha=\hbar^{-1}\int e^{-inx/R}p_a^\alpha(x)\dd x,
+ \qquad
+ \bar J_{a,n}^\alpha=-\hbar^{-1}\int e^{+inx/R}r_a^\alpha(x)\dd x.
+\end{equation}
+Both chiralities then have positive basic level $\ell=2/\hbar$:
+\begin{equation}\label{2.7}
+ [J_{a,m}^\alpha,J_{b,n}^\beta]
+ =\delta_{ab}\left(i\epsilon^{\alpha\beta}{}_{\gamma}J_{a,m+n}^\gamma
+       +\frac\ell2m\delta^{\alpha\beta}\delta_{m+n,0}\right).
+\end{equation}
+The barred algebra is identical and commutes with the unbarred one.
+The factor of two is fixed by the invariant form, not by the quantum
+Sugawara shift. Independently, the magnitude of the WZ period is
+$4\pi$, giving $2\pi\ell$ in $S/\hbar$.
+Each site has diagonal embedding index one, so the total diagonal
+level is $K=4\ell$. The vector constraint has modes
+\begin{equation}
+ C_n^\alpha=\hbar(J_{{\rm diag},n}^\alpha+
+                           \bar J_{{\rm diag},-n}^\alpha).
+\end{equation}
+Its central terms cancel. This equal-time constraint differs from the
+holomorphic BRST construction below.
+
+From now on $\hbar=1$, unless a classical-symbol comparison is stated.
+We quantize~\eqref{2.5} with integrable numerator modules and the
+standard diagonal coset BRST prescription. Thus
+\begin{equation}\label{2.9}
+ V=L_2(\mathfrak{sl}_2)^{\otimes4},\qquad A=L_8(\mathfrak{sl}_2).
+\end{equation}
+The two current actions originate in the same WZW group fields.
+For example, a charge-conjugate parent pairs equal integrable labels
+on the two sides. Four unrelated left and right affine modules do not
+define that parent theory.
+
+For any subset $A_0$ of the four sites, set
+\begin{equation}\label{2.10}
+ J_{A_0}=\sum_{a\in A_0}J_a,\qquad
+ T_{A_0}=\frac{\normal{J_{A_0}\cdot J_{A_0}}}{|A_0|\ell+2},\qquad
+ X_{ab}=T_a+T_b-T_{ab},\qquad
+ Y_{ab|cd}=T_{ab}+T_{cd}-T_{1234}.
+\end{equation}
+The source selects
+\begin{equation}\label{2.11}
+ (X_{13},X_{24},Y_{13|24})_L,
+ \qquad(\bar X_{12},\bar X_{34},\bar Y_{12|34})_R.
+\end{equation}
+Each triple consists of mutually commuting Virasoro fields of central
+charges $(1,1,8/5)$, and its sum is the corresponding total coset
+stress tensor. We reserve ``six towers'' for these three left and
+three right fields. The six $X_{ab}$ within one chirality will instead
+generate a noncommutative vertex algebra.
+
+\section{Physical operators from BRST reduction}
+\label{sec:3}
+
+Introduce an auxiliary current $\widetilde J$ of basic level $-12$
+and adjoint ghosts with $b^a(z)c^b(w)\sim\delta^{ab}/(z-w)$ and
+weights $(1,0)$. With $J=\sum_aJ_a$, define
+\begin{equation}\label{3.1}
+ Q=\Res_z\left[\normal{c^a(J^a+\widetilde J^a)}
+        -\frac i2\epsilon_{abc}\normal{c^ac^bb^c}\right].
+\end{equation}
+Direct contraction gives
+\begin{equation}\label{3.2}
+ Q^2=\frac{K+\widetilde K+4}{4}\Res\normal{\partial c^ac^a}=0,
+ \qquad (K,\widetilde K)=(8,-12).
+\end{equation}
+In particular, the auxiliary current is not the physical right-moving
+current. Its extra level shift cancels the ghost anomaly.
+The key local identity is
+\begin{equation}\label{3.3}
+ G=\frac1{10}\normal{b\cdot(J-\widetilde J)},\qquad
+ \{Q,G\}=T_J+T_{\widetilde J}+T_{bc}=:T_{\rm gauge}.
+\end{equation}
+This standard stress homotopy~\cite{HwangRhedin} will identify the
+cohomology, rather than merely establish nilpotency.
+
+\begin{theorem}\label{thm:3.1}
+Use the auxiliary universal vacuum VOA in
+\begin{equation}
+ \mathcal K=V\otimes V^{-12}(\mathfrak{sl}_2)\otimes F_{bc},\qquad
+ \mathcal K_{\rm rel}=\ker b_0^H\cap\ker H_0^{\rm tot}.
+\end{equation}
+The natural inclusion $a\mapsto a\otimes\one\otimes\one$ induces
+a VOA isomorphism
+\begin{equation}\label{3.5}
+ \C\xrightarrow{\ \sim\ }H^0(\mathcal K_{\rm rel},Q).
+\end{equation}
+For the integrable numerator module
+$M_{\boldsymbol m}=\bigotimes_a L_2(m_a)$, $0\leq m_a\leq2$,
+write
+\begin{equation}\label{3.6}
+ M_{\boldsymbol m}=\bigoplus_{d=0}^{8}L_8(d)\otimes B_{\boldsymbol m;d}.
+\end{equation}
+The state complex with auxiliary Verma module
+$E_d=M_{-12}(-d-2)$ and charged ghost ground state has
+\begin{equation}\label{3.7}
+ H^n_{\rm rel}(M_{\boldsymbol m}\otimes E_d\otimes F_{bc},Q)
+       \simeq\delta_{n0}B_{\boldsymbol m;d}.
+\end{equation}
+The isomorphism intertwines every mode of $\C$.
+\end{theorem}
+
+\begin{proof}
+The two relative kernels form a vertex subalgebra and are preserved by
+$Q$, since $\{Q,b_0^H\}=H_0^{\rm tot}$. The zero mode of $G$ preserves
+them as well. In the vacuum complex, decompose the matter space into
+integrable $L_8(e)$ modules. Gauge energy is
+\begin{equation}
+ L_0^{\rm gauge}=h_8(e)+N,\qquad
+ h_8(e)=\frac{e(e+2)}{40},\qquad N\in\mathbb Z_{\geq0}.
+\end{equation}
+The negative auxiliary level does not change the nonnegative oscillator
+grading of its vacuum module. By~\eqref{3.3}, every
+nonzero gauge-energy eigenspace contracts. Zero energy forces
+$e=N=0$. The surviving complex is $\C$ tensored with the finite
+relative Chevalley--Eilenberg complex of $(\mathfrak{sl}_2,\mathfrak h)$.
+Its cohomology is $\mathbb C[u]/(u^2)$, with $u$ of ghost number two.
+The ghost-number-zero factor is precisely the vacuum line. The natural
+inclusion therefore gives~\eqref{3.5}, preserving OPEs and
+the conformal vector. No vanishing of the degree-two vacuum cohomology
+is asserted.
+
+The state complex uses a different auxiliary highest weight.
+Appendix~\ref{sec:A} proves~\eqref{3.7} at all
+grades by combining the same homotopy with a Cartan-weight bound.
+Coset modes commute with $Q$ and preserve the relative conditions,
+which proves the intertwining assertion.
+\end{proof}
+
+The theorem identifies the current-built holomorphic vacuum algebra.
+Nonchiral bulk fields in other branching sectors, their left--right
+pairing, and their OPE constants require a full CFT completion. When a
+global theory has several vacuum components, the theorem applies to
+each simple chiral component. This distinction is sufficient for all
+operator statements below.
+
+It is also important to work in the simple integrable quotient.
+For example, $(J^+_{a,-1})^3\one$ is nonzero in the universal
+level-two affine VOA and vanishes in $L_2(\mathfrak{sl}_2)$.
+Our fermion realization and positive norms below establish nonvanishing
+after this quotient. By~\eqref{3.5}, a nonzero such coset
+field has a non-exact BRST representative. In contrast,
+$T_{\rm gauge}$ is explicitly exact by~\eqref{3.3}.
+
+\subsection{The counterterm and the six density lifts}
+\label{sec:3.1}
+
+The quantum correction is already visible for a pair of sites. Let
+$D_{ab}=\normal{(J_a-J_b)^2}$ and $P_{ab}=J_a+J_b$. The diagonal
+Ward OPE and its cancellation are
+\begin{equation}\label{3.9}
+ P_{ab}^\alpha(z)D_{ab}(w)\sim
+             \frac{2P_{ab}^\alpha(w)}{(z-w)^2},\qquad
+ D_{ab}-\frac{\normal{P_{ab}^2}}{\ell+1}=2(\ell+2)X_{ab}.
+\end{equation}
+Thus direct normal ordering of the classical difference square is not
+physical. Sugawara subtraction removes its Ward remainder.
+
+To compare classical symbols, temporarily retain $\ell=2/\hbar$ and
+hold $\mathcal J_a=\hbar J_a$ fixed. Then
+\begin{equation}\label{3.10}
+ \hbar X_{ab}\longrightarrow\frac{(\mathcal J_a-\mathcal J_b)^2}{4},
+ \qquad
+ \hbar Y_{ab|cd}\longrightarrow
+          \frac{(\mathcal J_a+\mathcal J_b-\mathcal J_c-\mathcal J_d)^2}{8}.
+\end{equation}
+The source densities have the stress-normalized lifts in
+table~\ref{tab:1}. The word ``lift'' fixes this GKO prescription;
+it does not assert uniqueness under all finite BRST-closed redefinitions.
+
+\begin{table}[t]
+\centering
+\begin{tabular}{c c c c}
+\toprule
+Classical density $f$ & Chiral field $T_f$ & $a_f$ & $c_f$ at $\hbar=1$\\
+\midrule
+$q_A$ & $X_{13}$ & $1/2$ & $1$\\
+$q_B$ & $X_{24}$ & $1/2$ & $1$\\
+$\tau_\infty$ & $Y_{13|24}$ & $1/(2\pi^2)$ & $8/5$\\
+$q_h$ & $\bar Y_{12|34}$ & $1/2$ & $8/5$\\
+$\tau_-$ & $\bar X_{12}$ & $1/(4\pi^2)$ & $1$\\
+$\tau_+$ & $\bar X_{34}$ & $1/(4\pi^2)$ & $1$\\
+\bottomrule
+\end{tabular}
+\caption{The six physical density lifts are
+$\widehat f=(a_f\hbar/R^2)(T_f)_{\rm cyl}$.
+The cylinder fields include their Schwarzian vacuum subtraction.}
+\label{tab:1}
+\end{table}
+
+For example, in plane normal ordering,
+\begin{equation}\label{3.11}
+ \widehat q_A^{\rm pl}=
+ \frac{\normal{(\mathcal J_1-\mathcal J_3)^2}}{8(1+\hbar)}
+ -\frac{\hbar\normal{(\mathcal J_1+\mathcal J_3)^2}}
+                   {8(1+\hbar)(2+\hbar)}.
+\end{equation}
+Its cylinder transform is
+$R^{-2}[z^2\widehat q_A^{\rm pl}-\hbar c_X/48]$.
+At level two the vacuum value is consequently $-1/(48R^2)$.
+In the formal comparison $c_X$ and $c_Y$ vary with $\hbar$:
+\begin{equation}
+ c_X=\frac6{(1+\hbar)(2+\hbar)},\qquad
+ c_Y=\frac{24}{(2+\hbar)(4+\hbar)}.
+\end{equation}
+The numerical algebra studied below is their $\hbar=1$ specialization.
+
+\section{The complete coset operator algebra}
+\label{sec:4}
+
+\subsection{An exact orbifold realization}
+
+Let $F_{12}$ be the superalgebra of twelve real fermions
+$\psi_i^\alpha$, with $i=1,\ldots,4$ and $\alpha=1,2,3$,
+normalized by
+$\psi_i^\alpha(z)\psi_j^\beta(w)\sim
+\delta_{ij}\delta^{\alpha\beta}/(z-w)$.
+The bilinears
+\begin{equation}\label{4.1}
+ J_i^a=-\frac i2\epsilon_{a\alpha\beta}
+                  \normal{\psi_i^\alpha\psi_i^\beta},\qquad
+ K^{ij}=i\sum_{\alpha=1}^3\normal{\psi_i^\alpha\psi_j^\alpha}
+\end{equation}
+give a free-fermion realization of the site currents. The diagonal
+sums $J^a=\sum_iJ_i^a$ and the six currents $K^{ij}$ generate the
+commuting affine algebras $A=L_8(\mathfrak{sl}_2)$
+and $B=L_3(\mathfrak{so}_4)\cong L_3(\mathfrak{sl}_2)^{\otimes2}$
+inside $F_{12}^{\rm even}=L_1(\mathfrak{so}_{12})$.
+
+\begin{theorem}\label{thm:4.1}
+Let
+\begin{equation}
+ G=\{(\epsilon_1,\ldots,\epsilon_4):\epsilon_i=\pm1\}
+                    /\langle(-1,-1,-1,-1)\rangle\cong(\mathbb Z_2)^3,
+ \quad K^{ij}\longmapsto\epsilon_i\epsilon_jK^{ij}.
+\end{equation}
+Then
+\begin{equation}\label{4.3}
+ \C\cong B^G
+   =\bigl(L_3(\mathfrak{sl}_2)\otimes L_3(\mathfrak{sl}_2)\bigr)^G.
+\end{equation}
+The coset is simple, unitary and strongly rational. The six fields
+$X_{ij}$ generate it as a vertex algebra, and its minimal strong
+generating type is $\mathcal W(2^6,3^4,4^{14},5^{12})$.
+\end{theorem}
+
+\begin{proof}[Proof of the orbifold statement]
+The central charges of $A$ and $B$ add to six, the fermion central
+charge. Unitarity makes the difference stress tensor, of norm zero,
+vanish. Thus $A\otimes B$ is conformally embedded. Any $B$-highest
+vector in the $A$-vacuum branch has energy $h_3(a)+h_3(b)$, where
+\begin{equation}
+ (h_3(0),h_3(1),h_3(2),h_3(3))
+       =\left(0,\frac3{20},\frac25,\frac34\right).
+\end{equation}
+No pairwise sum is a positive integer. The even fermion algebra is
+integrally graded, so only the $B$ vacuum can occur. Its multiplicity
+is one by uniqueness of the fermion vacuum. Therefore
+$\Com(A,F_{12}^{\rm even})=B$.
+
+Independent column sign changes fix $A$ pointwise, and
+$(F_{12}^{\rm even})^G=(F_3^{\rm even})^{\otimes4}=V$.
+Taking the commutant commutes with these fixed points, which proves
+\eqref{4.3}. The finite solvable orbifold theorems
+of~\cite{Miyamoto2013,CarnahanMiyamoto2016} give strong rationality.
+The generation assertions are proved in
+appendix~\ref{sec:C}, using the fields and OPEs below.
+\end{proof}
+
+The even fermion algebra is essential in this argument. In the full
+superalgebra an additional half-integral-energy branch would not be
+excluded. Nor is $A$ the reverse commutant of $B$ in all of
+$F_{12}^{\rm even}$: its level-eight simple-current extension contains
+a weight-two field odd in every column. That field is removed by
+$G$, so it does not enlarge the numerator~\eqref{2.9}.
+
+The quadratic generators have the particularly simple expressions
+\begin{equation}\label{4.5}
+ X_{ij}=\frac16\normal{K^{ij}K^{ij}},\qquad
+ T_{\C}=\frac35\sum_{i<j}X_{ij}.
+\end{equation}
+Their vacuum character begins
+\begin{equation}\label{4.6}
+ \Tr_{\C}q^{L_0}
+ =1+6q^2+10q^3+45q^4+96q^5+272q^6+582q^7+\cdots.
+\end{equation}
+In particular, $\C[1]=0$ and $\dim\C[2]=6$. The chosen three
+commuting stress tensors therefore generate a proper subalgebra,
+\begin{equation}\label{4.7}
+ L(1,0)\otimes L(1,0)\otimes L(8/5,0)\ \subsetneq\ \C.
+\end{equation}
+
+\subsection{Crossed products and additional generators}
+\label{sec:4.2}
+
+Write $t=z-w$. A pair field is a central-charge-one stress tensor;
+disjoint pair fields have regular OPE. For intersecting pairs,
+\begin{align}\label{4.8}
+ X_{12}(z)X_{13}(w)\sim
+ \frac1{12t^4}+\frac{Z(w)}{3t^2}
+       +\frac{\frac16\partial Z(w)+W(w)}{t},\qquad
+ Z=X_{12}+X_{13}-X_{23}.
+\end{align}
+Here $W=W_{123}$ is the explicit weight-three field
+\begin{equation}\label{4.9}
+ W=\frac{A_{12}-A_{13}+A_{23}}{18}
+    +\frac i9\epsilon_{abc}\normal{J_1^aJ_2^bJ_3^c},\qquad
+ A_{ij}=\normal{(\partial J_i)\cdot J_j-J_i\cdot\partial J_j}.
+\end{equation}
+It is antisymmetric in its three site labels. For this triple let
+\begin{equation}
+ T=\frac34(X_{12}+X_{13}+X_{23}),\quad c_T=\frac94,
+ \quad V_2=X_{13}-X_{23},\quad
+ \Lambda=\normal{TT}-\frac3{10}\partial^2T.
+\end{equation}
+Both $V_2$ and $W$ are $T$-primary. The following singular products
+exhibit new weight-four fields:
+\begin{align}\label{4.11}
+ X_{12}(z)W(w)\sim{}&\frac{4V_2}{9t^3}
+       +\frac{\frac43W+\frac19\partial V_2}{t^2}\notag\\
+ &+\frac{U+\frac49\partial W+\frac1{45}\partial^2V_2
+       +\frac{128}{663}(\normal{TV_2}-\frac3{10}\partial^2V_2)}{t},\\
+ W(z)W(w)\sim{}&-\frac5{27t^6}
+       -\frac{40T}{81t^4}-\frac{20\partial T}{81t^3}\notag\\
+ &+\frac{F-\frac{2560}{10773}\Lambda-\frac2{27}\partial^2T}{t^2}
+ +\frac{\frac12\partial F-\frac{1280}{10773}\partial\Lambda
+                       -\frac4{243}\partial^3T}{t}.
+ \label{4.12}
+\end{align}
+All unlisted singular poles vanish. These identities follow from the
+affine OPE~\eqref{2.7}; they are exact field identities, not
+finite-energy matrix fits. Appendix~\ref{sec:B} fixes the explicit
+normal polynomials for $U$ and $F$ and gives independent Ward checks.
+Their norms in the simple unitary quotient are
+\begin{equation}\label{4.13}
+ \|W\|^2=\frac5{27},\qquad
+ \|U\|^2=\frac{40420}{161109},\qquad
+ \|F\|^2=\frac{26870}{96957}.
+\end{equation}
+The crossed-commutator convention makes $W$ anti-Hermitian. This
+accounts for the negative leading coefficient in~\eqref{4.12};
+$iW$ has a positive two-point coefficient. All three fields are
+nonzero physical BRST classes.
+
+The additional strong generators have a concrete organization.
+There are four $W_{ijk}$, six pair quartics
+\begin{equation}\label{4.14}
+ P_{ij}=\normal{H_{ij}^{4}}-\normal{H_{ij}\partial^2H_{ij}}
+                  +\frac32\normal{(\partial H_{ij})^2},
+ \qquad H_{ij}=K^{ij}/\sqrt3,
+\end{equation}
+and two independent mixed quartics per triple, obtained from
+\eqref{4.11} by oriented relabelling, with signs fixed in
+appendix~\ref{sec:C}. Twelve simple-pole products
+of a quadratic and a quartic complete the minimal strong set.
+The exact choices and the all-weight proof are in
+appendix~\ref{sec:C}. A strong generating type records
+the numbers and weights of necessary fields. It does not by itself
+specify the full ideal of normally ordered relations.
+
+With physical modes $X_{ab}(z)=\sum_nL_n^{ab}z^{-n-2}$ and
+$W(z)=\sum_nW_nz^{-n-3}$, equation~\eqref{4.8} becomes
+\begin{equation}\label{4.15}
+ [L_m^{12},L_n^{13}]
+   =W_{m+n}+\frac{m-n}{6}Z_{m+n}
+       +\frac{m(m^2-1)}{72}\delta_{m+n,0}.
+\end{equation}
+This is the relevant quantum-algebra structure: a vertex algebra of
+local products and its noncommutative mode action. Its relation to
+integrability is an inclusion of commuting operators within that
+action, made precise next.
+
+\section{Quantum local charges and a physical representation}
+\label{sec:5}
+
+For any one of the six stress tensors $T_f$, use
+$[L_m,L_n]=(m-n)L_{m+n}+c_f(m^3-m)\delta_{m+n,0}/12$.
+The first cylinder integrals are
+\begin{align}\label{5.1}
+ I_1&=L_0-\frac c{24},\\
+ I_3&=2\sum_{n>0}L_{-n}L_n+L_0^2-\frac{c+2}{12}L_0
+                       +\frac{c(5c+22)}{2880}.
+\end{align}
+A compact exact expression for the next nonlinear integral is
+\begin{align}\label{5.3}
+ I_5=o(A_5),\qquad
+ A_5={}&\left[L_{-2}^3-\frac{c+2}{12}L_{-3}^2
+       -\frac{5(28-c)}{24}L_{-2}^2
+       +\frac{3c^2+74c+2728}{576}L_{-2}\right.\notag\\[-2pt]
+ &\left.\hspace{27mm}
+       -\frac{c(3c+14)(7c+68)}{290304}\right]\one.
+\end{align}
+For homogeneous $a$ of weight $r$, $o(a)=a_{(r-1)}$; on the
+inhomogeneous state $A_5$ this notation is extended linearly.
+It gives the full operator on descendants, rather than only a
+highest-weight eigenvalue. These conventions agree with the standard
+BLZ normalization~\cite{BLZ,MaloneyNgRossTsiares2019}.
+
+Cylinder normal ordering is consequential. Plane ordering instead gives
+\begin{equation}\label{5.4}
+ o(\normal{TT})=L_0^2+2L_0+2\sum_{n>0}L_{-n}L_n.
+\end{equation}
+To obtain $I_3$, its linear subtraction is therefore
+$-(c+26)L_0/12$, together with the vacuum term in~\eqref{5.1}.
+Appendix~\ref{sec:D} derives this conversion by the exponential
+coordinate map and proves the commutativity transport at the operator
+level.
+
+For completeness, the all-order local-density existence input is the
+universal Virasoro construction of~\cite{Zhao2026qKdV}.
+This recent preprint supplies regular monic commuting densities at
+every central charge, including $c=1$ and $8/5$. We use that named
+theorem for the infinite towers. The explicit integrals through $I_7$
+also have independent universal symbolic-$c$ commutator certificates
+in the supplement. No analytic continuation of a monodromy operator
+is needed for the local statements here.
+
+For a precise common domain, fix a nonzero charge-conjugate branching
+sector and let
+\begin{equation}\label{5.5}
+ \mathcal H_{\rm phys,alg}
+   =B_{\boldsymbol m;d}\otimes_{\rm alg}
+                       \overline{B_{\boldsymbol m;d}^{\,*}}
+\end{equation}
+denote its algebraic finite-energy states. The results also hold
+componentwise on a specified direct sum in a chosen nonchiral sewing.
+No global partition function is selected by this domain convention.
+
+\begin{proposition}
+\label{thm:5.1}
+On the BRST branching cohomology of theorem~\ref{thm:3.1}, the
+cylinder qKdV operators of the six fields~\eqref{2.11} are
+well defined and satisfy
+\begin{equation}\label{5.6}
+ [I_{f,2r-1},I_{g,2s-1}]=0
+ \qquad(f,g=1,\ldots,6;\ r,s\geq1).
+\end{equation}
+For the source normalization $Q_{f,m}^{\rm cl}=\int f^m\dd x$,
+their physical normalization is
+\begin{equation}\label{5.7}
+ \widehat Q_{f,m}=2\pi a_f^m\hbar^mR^{1-2m}I_{f,2m-1}.
+\end{equation}
+This family has classical leading symbol $Q_{f,m}^{\rm cl}$ in the
+fixed-action, large-level comparison of~\eqref{3.10}.
+\end{proposition}
+
+\begin{proof}
+Every stress tensor $T_f$ belongs to the coset. Its modes, normal
+polynomials and their zero modes commute with $Q$ and act on the
+relative cohomology. Positive-energy modules make the mode sums
+locally finite. Commutativity within one tower follows from the local
+qKdV identities and the coordinate transport in
+appendix~\ref{sec:D}. The three Virasoro mode algebras in each
+chosen frame commute, and the left and right actions commute on a
+paired physical module. This proves~\eqref{5.6}.
+
+The leading density is $T_f^m$. Multiplying by
+$(a_f\hbar/R^2)^m$ and integrating over length $2\pi R$ gives
+\eqref{5.7}. Terms with fewer stress factors are
+suppressed by positive powers of $\hbar$ when $\hbar T_f$ is held
+fixed. Their coefficients remain regular because the central charges
+have finite large-level limits. Equation~\eqref{3.10} then
+recovers the six classical density powers.
+\end{proof}
+
+We consequently obtain the represented commutative algebra
+\begin{equation}\label{5.8}
+ \mathcal I_{\rm quant}
+  =\mathbb C[I_{f,2m-1}: f=1,\ldots,6,\ m\geq1]
+       \subset\End(\mathcal H_{\rm phys,alg}).
+\end{equation}
+This expression does not assert algebraic independence of all
+generators. It also differs from the VOA $\C$, whose modes supply the
+larger algebra of local operators. On a chosen unitary completion the
+real even qKdV densities give Hermitian finite-energy blocks. Their
+direct-sum self-adjoint closures strongly commute, as explained in
+appendix~\ref{sec:D}.
+
+\subsection{A two-dimensional physical test}
+\label{sec:5.1}
+
+Consider the branch $B_{1111;0}$. At numerator grade zero, four
+spin-$\tfrac12$ representations contain two diagonal singlets.
+Their total coset weight is $h=4(3/16)=3/4$.
+Choose an orthonormal recoupling basis in which the $(13)$ and $(24)$
+pair spins are simultaneously $j=0$ or $j=1$. Let $M_{ab}=o(X_{ab})$.
+On this ground space,
+\begin{equation}\label{5.9}
+ M_{ab}=\frac5{24}\one-\frac16\mathsf P_{ab},
+\end{equation}
+where $\mathsf P_{ab}$ exchanges the two spin-$\tfrac12$ factors.
+Indeed $T_a+T_b=3/8$ and the pair Sugawara energy is $j(j+1)/6$.
+Recoupling gives
+\begin{equation}\label{5.10}
+ M_{13}=M_{24}=\begin{pmatrix}3/8&0\\0&1/24\end{pmatrix},\quad
+ M_{12}=\frac1{24}\begin{pmatrix}3&2\sqrt3\\2\sqrt3&7\end{pmatrix},\quad
+ o(Y_{13|24})=\begin{pmatrix}0&0\\0&2/3\end{pmatrix}.
+\end{equation}
+Therefore
+\begin{equation}\label{5.11}
+ [M_{12},M_{13}]=o(W_{123})
+     =\frac{\sqrt3}{36}\begin{pmatrix}0&-1\\1&0\end{pmatrix}\neq0.
+\end{equation}
+The diagonal matrix has distinct eigenvalues and the crossed matrix
+has nonzero off-diagonal entries. Together they generate
+$M_2(\mathbb C)$.
+
+All positive partial Virasoro modes annihilate this top space, so the
+selected integrals are diagonal. Their exact eigenvalues are
+\begin{equation}\label{5.12}
+\begin{array}{c|c|c}
+(h_{13},h_{24},h_Y)&(I_{13,1},I_{24,1},I_{Y,1})
+ &(I_{13,3},I_{24,3},I_{Y,3})\\ \hline
+(3/8,3/8,0)&(1/3,1/3,-1/15)&(9/160,9/160,1/60)\\
+(1/24,1/24,2/3)&(0,0,3/5)&(1/1440,1/1440,47/180)
+\end{array}
+\end{equation}
+In particular,
+\begin{equation}\label{5.13}
+ [M_{12},I_{13,3}]
+     =\frac{\sqrt3}{216}\begin{pmatrix}0&-1\\1&0\end{pmatrix}\neq0.
+\end{equation}
+The selected integral algebra has image $\mathbb C\oplus\mathbb C$
+on this space, with the same diagonal algebra as its centralizer in
+$M_2(\mathbb C)$. On a paired top space the left and right copies give
+$\mathbb C^4$ inside $M_4(\mathbb C)$. These are explicit physical
+representations by~\eqref{3.7}, not universal-VOA examples.
+
+The two states have the same total conformal weight but different
+partial charges. The charges therefore contain information beyond
+the Hamiltonian, while $M_{12}$ preserves total energy and mixes their
+joint eigenspaces. This is the physical content of the extra coset
+generators. The finite-space centralizer above makes no claim about
+maximality of local integrals on the complete Hilbert space.
+
+\section{The Hamiltonian selected by the action}
+\label{sec:6}
+
+There are three stress tensors to compare:
+\begin{equation}\label{6.1}
+ T_{\rm parent}=\sum_aT_a,\qquad
+ T_{\rm BRST}=T_{\rm parent}+T_{\widetilde J}+T_{bc},\qquad
+ T_{\C}=T_{\rm parent}-T_J.
+\end{equation}
+Their relation is local and exact,
+\begin{equation}\label{6.2}
+ T_{\rm BRST}-T_{\C}=\{Q,G\}.
+\end{equation}
+Thus the gauge-fixed stress represents the coset stress on physical
+states. The central charges agree:
+\begin{equation}
+ c_{\C}=6-\frac{12}{5}=\frac{18}{5},\qquad
+ c_{\rm BRST}=6+\frac{3(-12)}{-12+2}-6=\frac{18}{5}.
+\end{equation}
+More than this numerical agreement is needed: the simple Ward pole
+of $T_{\C}$ produces the worldsheet derivative on every physical
+field, fixing its multiplicative normalization.
+
+\begin{proposition}
+\label{thm:6.1}
+Within $\C[2]$, $T_{\C}$ is the unique field whose simple-pole
+mode is the physical translation operator. With the conformal cylinder
+vacuum convention, the boundary weights~\eqref{2.1} give
+\begin{equation}\label{6.4}
+ \boxed{\displaystyle
+ H_{\rm phys}^{(2d)}=\frac1R
+     \left(L_0^{\C}+\bar L_0^{\C}-\frac3{10}\right),\qquad
+ P_{\rm phys}^{(2d)}=\frac1R(\bar L_0^{\C}-L_0^{\C}).}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+If $T'\in\C[2]$ has the same translation mode, set $u=T'-T_{\C}$.
+Then $u_{(0)}=0$, while $L_1u=0$ because $\C[1]=0$.
+Skew symmetry gives $u_{(0)}T_{\C}=\partial u$; all possible higher
+terms differentiate the vacuum. Hence $\partial u=0$, and
+$0=L_1L_{-1}u=4u$ proves uniqueness.
+
+The source Hamiltonian and momentum use
+\begin{gather}\label{6.5}
+ t_L=(q_A+q_B)/\pi+\pi\tau_\infty,\qquad
+ t_R=q_h/\pi+2\pi(\tau_-+\tau_+),\\
+ H=\int(t_L+t_R)\dd x,\quad P=\int(t_R-t_L)\dd x.
+\end{gather}
+Every entry of table~\ref{tab:1}, multiplied by its coefficient
+in~\eqref{6.5}, has the same prefactor $1/(2\pi R^2)$.
+The two sums of stresses are $T_{\C}$ and $\bar T_{\C}$.
+Integrating their cylinder transforms yields~\eqref{6.4}.
+\end{proof}
+
+The vacuum energy is $-3/(10R)$. A left vacuum-module weight-two
+state has energy $17/(10R)$ and gap $2/R$. The paired ground space
+$B_{1111;0}\otimes\overline{B_{1111;0}}$ has energy $6/(5R)$,
+consistent with both rows of~\eqref{5.12}.
+The momentum sign follows the source convention and gives the
+left/right propagation equations
+$\partial_t f_L=-\partial_xf_L$ and
+$\partial_t f_R=+\partial_xf_R$.
+An overall additive energy constant is invisible to the Ward identity;
+the displayed value uses the stated plane-vacuum-to-cylinder prescription.
+
+Mutual commutativity could not have selected this Hamiltonian. In the
+formal level family, every
+\begin{equation}\label{6.7}
+ H_{\boldsymbol\eta}=\frac\hbar R
+             \sum_f(1+\hbar\eta_f)I_{f,1}
+\end{equation}
+has the same leading classical symbol and commutes with all six
+towers. A nonuniform $\boldsymbol\eta$ changes the partial translation
+speeds. Even an overall finite rescaling changes the time coordinate
+fixed by the action. The local identity~\eqref{6.2} and the
+translation Ward condition remove this freedom in the specified
+completion. They do not fix every separate density counterterm or
+establish equality with a four-dimensional quantum measure.
+
+\section{Conclusion}
+\label{sec:7}
+
+The classical construction selects a distinguished conformal frame
+inside a larger physical operator algebra. In the quantum completion
+studied here, the relationship is precise: relative BRST reduction
+gives the simple diagonal coset, the coset is an explicit finite
+orbifold, and its minimal strong generators can be determined.
+The six charge towers retain their mutual commutativity, while crossed
+local fields act between their eigenspaces. The physical Hamiltonian
+is selected by translations and the original boundary normalization.
+
+The relation to quantum algebra is therefore an explicit chain from
+physical BRST classes to a noncommutative VOA, its mode representations,
+and a chosen commuting integral subalgebra. GKO reduction and quantum
+KdV are established constructions. The contribution is their
+normalized realization for the doubled Chern--Simons model, together
+with the complete generation theorem and the physical action of
+additional coset fields. The strong type is a finite structural
+description; the full ideal of normal-ordering relations remains to
+be determined.
+
+Two further questions follow directly. One is to determine the
+centralizer of the selected integrals among all local densities on
+complete physical modules. A finite-energy matrix centralizer cannot
+settle that problem. The other is to compare this WZW quantization
+with a direct four-dimensional construction, including the measure,
+renormalized insertions and global gauge sectors. A classical
+symplectic correspondence provides the starting point for that
+comparison, but does not prove its quantum extension.
+
+\appendix
+
+% ---- brst_states ----
+\section{BRST cohomology of the branching modules}
+\label{sec:A}
+
+We give the state-space version of the vacuum cohomology argument.
+This also specifies which nonvacuum representations support the physical
+operators. Let $L_K(e)$ denote the integrable affine $\mathfrak{sl}_2$
+module of level $K$ and finite Dynkin label $e$, and write
+\begin{equation}
+ M_{\boldsymbol m}=\bigotimes_{a=1}^4L_2(m_a)
+   =\bigoplus_{e=0}^8 L_8(e)\otimes B_{\boldsymbol m;e},
+ \qquad m_a\in\{0,1,2\}.
+\end{equation}
+The auxiliary factor for a target denominator label $d$ is the Verma
+module $E_d=M_{-12}(-d-2)$, rather than the auxiliary vacuum VOA.
+Its shifted affine Dynkin labels $(d-9,-d-1)$ are strictly negative
+for every $0\leq d\leq8$, including $d=8$.
+Use adjoint ghosts with their usual $(1,0)$ conformal weights and
+the Cartan-relative conditions $b_0^Hv=H_0^{\mathrm{tot}}v=0$.
+The ghost ground state $c_0^+|0\rangle_{bc}$ has Dynkin weight two;
+we assign it ghost number zero. With this shift,
+\begin{equation}\label{A.2}
+ H^n_{\mathrm{rel}}(M_{\boldsymbol m}\otimes E_d\otimes F_{bc},Q)
+   \simeq \delta_{n0}B_{\boldsymbol m;d}.
+\end{equation}
+
+Here is an elementary proof of the projection, which is a specialization
+of the standard coset BRST construction.
+For general $K\in\mathbb Z_{>0}$ replace $E_d$ by
+$M_{-K-4}(-d-2)$ and put
+$h_K(e)=e(e+2)/[4(K+2)]$.
+The auxiliary highest weight is $-h_K(d)$.
+At total oscillator grade $N\geq0$, the stress homotopy gives
+\begin{equation}
+ \{Q,G_0\}=L_0^{\mathrm{gauge}},\qquad
+ \lambda_{e,d,N}=h_K(e)-h_K(d)+N.
+\end{equation}
+The zero mode $G_0$ preserves both relative conditions.
+A closed vector with $\lambda\neq0$ is therefore
+$Q(G_0v/\lambda)$.
+
+Only zero gauge energy remains. Matter weights at oscillator grade
+$N_m$ are bounded above by $e+2N_m$, auxiliary weights at grade
+$N_a$ by $-d-2+2N_a$, and ghost weights at grade $N_{bc}$ by
+$2+2N_{bc}$. Each negative current or ghost mode raises the Dynkin
+weight by at most two while costing at least one grade; auxiliary
+zero-mode lowering operators only decrease it.
+Consequently a relative candidate satisfies
+\begin{equation}\label{A.4}
+ H_0^{\mathrm{tot}}\leq e-d+2N.
+\end{equation}
+For $e>d$ the gauge energy is positive. For $e<d$, zero energy
+would require
+\begin{equation}
+ N=\frac{(d-e)(d+e+2)}{4(K+2)}<\frac{d-e}{2},
+\end{equation}
+so the right-hand side of \eqref{A.4} is
+strictly negative. This excludes a Cartan-relative vector even when
+the required grade happens to be integral.
+
+When $e=d$, zero energy forces $N=0$.
+The two affine ground weights are $d-2r$ and $-d-2-2s$,
+with $r,s\geq0$. Their sum can be cancelled by a ghost weight
+only for $r=s=0$ and the ghost $c_0^+|0\rangle_{bc}$.
+The remaining line lies in shifted ghost number zero, is closed,
+and cannot be exact because the adjacent ghost degrees have no
+zero-energy relative vectors. This proves
+\eqref{A.2}.
+
+All modes of a coset field commute with $Q$ and preserve the relative
+conditions. The isomorphism therefore intertwines the complete
+coset action, not only the selected commuting charges.
+The positive form on $B_{\boldsymbol m;d}$ supplies the physical
+inner product. Left--right sewing is an additional choice and is not
+inferred from this chiral state-space calculation.
+
+% ---- ope_polynomials ----
+\section{Explicit OPE coefficients and their checks}
+\label{sec:B}
+
+This appendix fixes the fields in~\eqref{4.11}--\eqref{4.12} without
+using an unspecified primary remainder. For the triple $123$, define
+the following current contractions in the displayed mode order:
+\begin{align}
+ B^{31}_{ij}&=\tfrac12\normal{(\partial^2J_i)\cdot J_j},
+ &B^{22}_{ij}&=\normal{(\partial J_i)\cdot(\partial J_j)},\\
+ E_{ijk}&=i\epsilon_{abc}\normal{(\partial J_i^a)J_j^bJ_k^c},
+ &G_{ij,kl}&=\sum_{a,b}\normal{J_i^aJ_j^aJ_k^bJ_l^b}.
+\end{align}
+These denote the contractions of creation modes $(-3,-1)$,
+$(-2,-2)$, $(-2,-1,-1)$ and $(-1,-1,-1,-1)$, respectively.
+This prescription fixes the nesting when site labels repeat.
+The simple-pole coefficient $R_X=(X_{12})_{(0)}W$ is
+\begin{align}\label{B.3}
+ 54R_X={}&2B^{31}_{11}+4B^{31}_{12}-4B^{31}_{13}
+          -4B^{31}_{21}-2B^{31}_{22}+4B^{31}_{23}\notag\\
+ &-B^{22}_{11}+2B^{22}_{13}+B^{22}_{22}-2B^{22}_{23}\notag\\
+ &+2E_{112}+2E_{113}+6E_{123}+2E_{212}
+              -6E_{213}-2E_{223}-2E_{312}\notag\\
+ &+2G_{11,23}-2G_{12,13}+2G_{12,23}-2G_{13,22}.
+\end{align}
+The primary field in~\eqref{4.11} is consequently
+\begin{equation}\label{B.4}
+ U=R_X-\frac49\partial W-\frac{128}{663}\normal{TV_2}
+                          +\frac{71}{1989}\partial^2V_2.
+\end{equation}
+For an independent check of its subtraction, let
+$U_{\rm qp}=R_X-4\partial W/9-\partial^2V_2/45$.
+The affine calculation gives
+\begin{equation}
+ L_1U_{\rm qp}=0,\qquad L_2U_{\rm qp}=\frac{16}{15}V_2,
+ \qquad
+ L_2\left(\normal{TV_2}-\frac3{10}\partial^2V_2\right)
+                                      =\frac{221}{40}V_2.
+\end{equation}
+The ratio is $128/663$, fixing the coefficient in~\eqref{B.4}.
+
+The primary in the self OPE of $W$ can be written entirely in terms
+of the pair quartics~\eqref{4.14}. Set
+\begin{equation}
+ Q_4=\sum_{e=12,13,23}\normal{X_eX_e}
+            -\frac{144}{133}\normal{TT}-\frac{10}{133}\partial^2T.
+\end{equation}
+Then direct current contraction gives the exact identity
+\begin{equation}\label{B.7}
+ F=-\frac5{243}(P_{12}+P_{13}+P_{23})-\frac{142}{243}Q_4.
+\end{equation}
+Both $Q_4$ and $F$ are primary under the triple stress $T$, and
+$\|Q_4\|^2=2405/4788$. Thus the new strong-generator content of
+$W(z)W(w)$ is a definite combination of pair-coset quartics.
+Skew symmetry supplies a separate check of its first-order pole:
+\begin{equation}
+ W_{(0)}W=\tfrac12\partial(W_{(1)}W)
+                     -\tfrac1{24}\partial^3(W_{(3)}W).
+\end{equation}
+Substitution of the second- and fourth-order poles of~\eqref{4.12}
+reproduces every coefficient displayed there.
+
+All contractions can be evaluated from~\eqref{2.7} using
+\begin{equation}
+ (:ab:)_{(n)}v=
+ \sum_{r<0}a_{(r)}b_{(n-r-1)}v
+ +\sum_{r\geq0}b_{(n-r-1)}a_{(r)}v.
+\end{equation}
+For fixed input weights these sums terminate. The supplement contains
+the full rational current coefficients and a second calculation in
+the simple fermion realization. Positive norms~\eqref{4.13}
+then establish nonvanishing in the integrable quotient and, by
+theorem~\ref{thm:3.1}, in physical BRST cohomology.
+
+
+% ---- strong_generation ----
+\section{Generation of the complete chiral algebra}
+\label{sec:C}
+
+Here $D=L_{-1}$ and $a_{(n)}b$ denotes the coefficient of
+$(z-w)^{-n-1}$ in $a(z)b(w)$. In particular, $a_{(0)}$ is a
+simple-pole operation, not the weight-preserving mode $o(a)$.
+We prove the all-weight generation statement using finite exact
+calculations and a Jacobi identity. The distinction between ordinary
+vertex-algebra generation and strong generation is essential: the former
+allows singular products, whereas the latter allows only derivatives and
+normally ordered products.
+
+\subsection{The generators and finite calculations}
+
+In addition to the six $X_{ij}$ and four oriented $W_{ijk}$, take the
+fourteen quartics
+\begin{equation}
+ \mathcal Q=\{P_{ij}:i<j\}\cup
+ \{U_{ijk;ij},U_{ijk;ik}:i<j<k\}.
+ \label{C.1}
+\end{equation}
+Here
+$P_{ij}=:H_{ij}^{4}:-:H_{ij}D^2H_{ij}:
++\frac32:(DH_{ij})^2:$, with $H_{ij}=K^{ij}/\sqrt3$.
+For an ordered triple $i<j<k$, write
+$T_{ijk}=\frac34(X_{ij}+X_{ik}+X_{jk})$ and
+$V_{ijk;ij}=X_{ik}-X_{jk}$, $V_{ijk;ik}=X_{jk}-X_{ij}$.
+The primary remainders are defined without a permutation-sign ambiguity by
+\begin{equation}
+ U_{ijk;e}=X_{e(0)}W_{ijk}-\tfrac49DW_{ijk}
+ -\tfrac{128}{663}:T_{ijk}V_{ijk;e}:
+ +\tfrac{71}{1989}D^2V_{ijk;e}.
+\end{equation}
+The third edge gives minus the sum of these two remainders.
+Choose the following twelve quintics, as exact states:
+\begin{align}
+ \mathcal K=\{&X_{12(0)}P_{13},X_{12(0)}P_{14},
+ X_{12(0)}P_{23},X_{12(0)}P_{24},\notag\\
+ &X_{12(0)}U_{123;12},X_{12(0)}U_{124;12},
+ X_{12(0)}U_{134;13},X_{12(0)}U_{134;14},\notag\\
+ &X_{13(0)}P_{14},X_{13(0)}P_{34},
+ X_{13(0)}U_{124;12},X_{13(0)}U_{124;14}\}.
+ \label{C.3}
+\end{align}
+Thus $X_{ij(0)}Q$ means $(X_{ij})_{(0)}Q$; no subtraction of
+lower composites is implicit in \eqref{C.3}. Let
+$\mathcal S=\{X,W,\mathcal Q,\mathcal K\}$.
+
+Exact affine-mode and simple free-fermion calculations give
+\begin{equation}
+\begin{array}{c|rrrrrr}
+ n&2&3&4&5&6&7\\\hline
+ \dim\mathcal C_n&6&10&45&96&272&582\\
+ \text{ordered strong monomials in }\mathcal S&6&10&45&96&291&702\\
+ \text{rank in the simple fermion realization}&6&10&45&96&272&582\\
+ \text{new strong indecomposables}&6&4&14&12&0&0
+\end{array}
+ \label{C.4}
+\end{equation}
+The character upper bounds follow independently from the finite-orbifold
+description: if $\chi(q)$ is the unshifted $L_3(\mathfrak{sl}_2)$
+vacuum character and $\tau(q)$ its trace under a rotation by $\pi$,
+then
+\begin{equation}
+ \operatorname{ch}\mathcal C
+ =\tfrac18\bigl(\chi(q)^2+3\tau(q)^2+4\chi(q^2)\bigr).
+ \label{C.5}
+\end{equation}
+At weight four, the $31$ lower composites are $D^2X$, $DW$ and
+the $21$ unordered $:XX:$ products. Adjoining $X_{(0)}W$ increases
+their rank to $41$; adjoining the four $W_{(1)}W$ increases it to
+$45$. Thus every quartic in \eqref{C.1} belongs to the
+VOA generated by the $X$ fields. At weight five, the $84$ independent
+lower composites have types
+$D^3X,D^2W,DQ,:XDX:,:XW:$; adjoining \eqref{C.3}
+gives rank $96$.
+
+For reproducibility, the supplement records the fields, ordering,
+selected minors and nonzero pivots behind \eqref{C.4}.
+The weight-six and weight-seven calculations are performed in the
+simple fermion quotient; a universal affine PBW calculation alone
+would not suffice there. A nonzero minor modulo $1000003$, with all
+denominators invertible, proves the stated characteristic-zero lower
+bound. Equation \eqref{C.5} supplies the matching upper
+bound. These are finite exact certificates, rather than a numerical
+extrapolation to higher weights.
+
+\subsection{Why the six quadratics generate at all weights}
+
+For the channel $13|24$, let
+\begin{equation}
+ \mathcal D=\operatorname{Com}(L_4,L_2^{\otimes2}),\qquad
+ \mathcal Y=\operatorname{Com}(L_8,L_4^{\otimes2}).
+\end{equation}
+The level labels refer to $\mathfrak{sl}_2$. The pair identification
+$\mathcal D=V_{\sqrt{12}\mathbb Z}^{+}$ is established in
+\cite{AdamovicPerse2010}; it is generated in weights $2,4,6$
+\cite{DongGriess1998}. The rank-two Cartan commutant in the fermion
+realization gives
+\begin{equation}
+ \mathcal Y=(\mathcal P\otimes\mathcal P)^{
+       \langle\theta\otimes\theta,s\rangle},\qquad
+ \mathcal P=L(\tfrac45,0)\oplus L(\tfrac45,3),
+ \label{C.7}
+\end{equation}
+where $s$ exchanges the factors and $\theta$ changes the sign of the
+Potts weight-three field. Indeed the two pair stresses are the
+Heisenberg stresses of $K^{13},K^{24}$; their zero-energy subspace is
+the rank-two parafermion commutant. The column signs act on it as
+$\theta\otimes\theta$ and $s$. The level-three parafermion/Potts
+identification is standard \cite{DLY2008}.
+
+Put $V_0=L(4/5,0)$, $J=L(4/5,3)$ and
+$R=(V_0\otimes V_0)^{S_2}$. Then
+$\mathcal Y=R\oplus(J\otimes J)^+$.
+The permutation-orbifold theorem \cite{MPS2021}, applied
+at $c=4/5$ and passed to the simple quotient, says that $R$ is
+generated in weights $2,4,6,8$. Let $T_A,T_B$ be the two Potts
+stresses and normalize $W_A,W_B$ by $\|W_A\|^2=\|W_B\|^2=4/15$.
+The field $G=W_A\otimes W_B\in\mathcal Y_6$ supplies the last
+generator. More precisely,
+\begin{equation}
+ G_{(3)}G\equiv-\frac{1867}{1338480}
+ :(T_A-T_B)D^4(T_A-T_B):
+ \pmod{\mathscr P_8(T,Q,R_6)},
+ \label{C.8}
+\end{equation}
+where $Q,R_6$ are the unique new diagonal-Virasoro primaries in
+$R$ at weights four and six. The lower strong span in
+\eqref{C.8} has dimension $15$, while $\dim R_8=16$;
+the displayed field represents its nonzero remaining class.
+The coefficient is obtained without any coset ansatz: writing
+$W(z)W(0)=\sum_{n\geq0}z^{n-6}U_n$, the Ward recursion
+\begin{equation}
+ L_mU_n=(n+2m-3)U_{n-m},\qquad U_0=\tfrac4{15}\mathbf1
+ \label{C.9}
+\end{equation}
+determines $U_0,\ldots,U_8$ uniquely. Substituting
+$G_{(3)}G=\sum_{r=0}^8U_r\otimes U_{8-r}$ and projecting onto
+$R_8/\mathscr P_8$ gives \eqref{C.8}; the full rational
+vectors and a nonzero $16\times16$ minor are supplied.
+
+The complement $(J\otimes J)^+$ is an irreducible $R$-module.
+To see this, apply quantum Galois theory \cite{DongMasonQuantumGalois}
+to the faithful Klein-four action generated by
+$\theta\otimes1$ and $s$ on the simple VOA
+$(V_0\otimes V_0)\oplus(J\otimes J)$.
+The complement is one of its character subspaces and is generated
+from $G$. Hence $\mathcal Y$ is ordinarily generated in weights
+at most six.
+
+The remaining input is the irreducibility, rather than merely the
+character decomposition, of the nine nested branches:
+\begin{equation}
+ \mathcal C=\bigoplus_{d,e\in\{0,2,4\}}
+ \mathcal D_d\otimes\mathcal D_e\otimes\mathcal Y_{d,e;0}.
+ \label{C.10}
+\end{equation}
+Here $\mathcal D_d$ is the $L_4(d)$ multiplicity in
+$L_2(0)^{\otimes2}$ and $\mathcal Y_{d,e;0}$ is the $L_8(0)$
+multiplicity in $L_4(d)\otimes L_4(e)$.
+We record the argument to avoid assuming irreducibility from character
+matching. For $p=2,4$, the two-factor cosets are strongly rational by
+their finite-orbifold descriptions. They are normal: a nonvacuum
+diagonal highest vector of label $d$ at numerator grade $N$ satisfies
+$N\geq d/2>h_{2p}(d)$, so zero coset energy in the vacuum numerator
+selects precisely the diagonal vacuum algebra. The exhaustion theorem
+of \cite{KrauelMiyamoto2015} then places every simple coset module in
+an affine branch $B^{(p)}_{a,b;d}$.
+
+The center identification is
+$(a,b;d)\sim(p-a,p-b;2p-d)$. Its sole fixed label
+$(p/2,p/2;p)$ splits under the affine diagram intertwiner.
+Li's $\Delta$ operator~\cite{Li1995} acts trivially on diagonal-current
+invariants, so this map intertwines every coset mode and its eigenspaces
+are coset modules.
+The invariant affine grading is $L_0-H_0/4$; the full-cycle twining
+identity \cite{FSS1995Dynkin} on the fixed module $L_k(k/2)$ is
+$q^{-k/16}$ at even level $k$.
+Consequently the branching twine is
+$(q^{-p/16})^2/q^{-2p/16}=1$.
+Both eigenspaces are nonzero: the even top has positive weight
+$c/24$, so it has a nonzero derivative, whereas the positive-grade
+twining coefficients vanish. Affine character transformations give
+the nonfixed quantum dimension
+$d_a^{(p)}d_b^{(p)}d_d^{(2p)}$, with
+$d_j^{(k)}=\sin((j+1)\pi/(k+2))/\sin(\pi/(k+2))$;
+the fixed dimensions are half this value.
+Only the branches $(0,0;0)$ and $(p,p;2p)$ have zero lowest weight:
+substituting $h_p(a)+h_p(b)+N=h_{2p}(d)$, with
+$N\in\mathbb Z_{\geq0}$ and $d\leq a+b+2N$, verifies this directly
+for $p=2,4$. They are the identified simple vacuum. Thus no additional
+zero-weight character enters the quantum-dimension limit.
+There are $13$ and $58$ resolved candidates. Their squared dimensions
+sum, respectively, to $48$ and $1080+360\sqrt5$, exactly the global
+dimensions of the lattice and Potts orbifolds. Exhaustion and positivity
+force every candidate to be a single simple module occurring once:
+any reducibility or repetition would strictly increase that sum
+\cite{DongJiaoXu2013}. In particular all branches in
+\eqref{C.10} are irreducible; none is a fixed label.
+The branch tops are one dimensional, with weights
+\begin{equation}
+ \left(\begin{array}{ccc}0&2&4\\2&2&4\\4&4&4\end{array}\right).
+ \label{C.11}
+\end{equation}
+These grades and multiplicities follow already from the simple affine
+branching calculation through grade two, also included in the supplement.
+
+Let $\mathcal V_X$ be the VOA generated by the six $X_{ij}$.
+Equation \eqref{C.4} puts all states of $\mathcal C$ through
+weight six in $\mathcal V_X$. It therefore contains
+$\mathcal D\otimes\mathcal D\otimes\mathcal Y$ and every top in
+\eqref{C.11}. Acting with the nested algebra generates
+each irreducible summand in \eqref{C.10}, proving
+\begin{equation}
+ \boxed{\mathcal V_X=\mathcal C.}
+ \label{C.12}
+\end{equation}
+
+\subsection{A finite Jacobi obstruction proves strong closure}
+
+Let $P$ be the span of the vacuum and all arbitrarily bracketed
+differential normal products of $\mathcal S$. Thus $P$ is closed
+under $D$ and normal products, and \eqref{C.4} says
+$P_n=\mathcal C_n$ for $n\leq7$. Let $E_4,E_5$ denote the lower
+strong-composite spaces of dimensions $31,84$ described above.
+For $Q\in\mathcal Q$ and $K\in\mathcal K$, set
+\begin{equation}
+ B([Q],[K])=[Q_{(0)}K]\in\mathcal C_8/P_8.
+ \label{C.13}
+\end{equation}
+This is well defined on
+$(\mathcal C_4/E_4)\otimes(\mathcal C_5/E_5)$.
+Derivatives have zero simple-pole operation. For a lower quartic
+$:XX':$, the normal-product mode identity expresses its zero product
+on a quintic using inner nonnegative modes of output weight at most
+six and outer negative modes. All terms lie in $P$. In the second
+argument, $Q_{(0)}$ is a derivation commuting with $D$; its action on
+each constituent $X,W,Q'$ of $E_5$ has weight at most seven. This
+proves $Q_{(0)}E_5\subset P_8$ without assuming anything about
+$Q_{(0)}K$.
+
+Each $X_{(0)}$ preserves $P$, since it sends every generator to
+weight at most six. Define the rational $12\times14$ matrices
+\begin{equation}
+ X_{(0)}Q_b\equiv\sum_{\mu=1}^{12}(A_X)_{\mu b}K_\mu
+ \pmod{E_5}.
+\end{equation}
+Apply $X_{(0)}$ to $Q_{a(0)}Q_b\in\mathcal C_7=P_7$.
+Jacobi and skew symmetry, modulo $P_8$, give
+\begin{equation}
+ BA_X=(BA_X)^t\qquad\text{for each of the six }X.
+ \label{C.15}
+\end{equation}
+This is a system of $546$ equations on $168$ entries of $B$.
+The supplement specifies all six rational matrices, their full affine
+PBW residual checks, and a selected square minor. Direct calculation
+over $\mathbb Q$ gives
+\begin{equation}
+ \det M_*=-3645\ne0.
+ \label{C.16}
+\end{equation}
+Thus \eqref{C.15} forces $B=0$, including when its entries
+take values in $\mathcal C_8/P_8$. Hence every $Q_{(0)}K$ and,
+by skew symmetry, every $K_{(0)}Q$ lies in $P$.
+
+The derivation property now shows that $X_{(0)},W_{(0)},Q_{(0)}$
+preserve $P$. Since the quintics are exact lifts $K=X_{(0)}Q$,
+\begin{equation}
+ K_{(0)}=[X_{(0)},Q_{(0)}]
+\end{equation}
+also preserves $P$. This settles the possible weight-nine products
+$K_{(0)}K'$. Only the double poles $K_{(1)}K'$, of weight eight,
+remain.
+
+Every $b\in P_{\leq4}$ has $b_{(0)}P\subset P$. For generators and
+derivatives this was just proved. For $b=:XX':$, check its action
+on a generator by the normal-product mode formula, then extend by
+the derivation property. We next show $Q_{(1)}P_6\subset P_8$.
+For $Dv\in P_6$ use
+$Q_{(1)}Dv=D(Q_{(1)}v)+Q_{(0)}v$.
+Otherwise write a weight-six normal product as $a_{(-1)}b$;
+because $\mathcal C_1=0$, both factors have weight at most four.
+The exact identity
+\begin{equation}
+ Q_{(1)}(a_{(-1)}b)=a_{(-1)}Q_{(1)}b
+ +(Q_{(1)}a)_{(-1)}b+(Q_{(0)}a)_{(0)}b
+ \label{C.18}
+\end{equation}
+places the first two terms in $P$. Skew symmetry rewrites the last
+term using $b_{(0)}(Q_{(0)}a)\in P$ and derivatives of coefficients
+of weight at most seven. Therefore
+\begin{equation}
+ K_{(1)}K'=[X_{(0)},Q_{(1)}]K'
+ =X_{(0)}(Q_{(1)}K')-Q_{(1)}(X_{(0)}K')\in P:
+\end{equation}
+the intermediate states have weights seven and six, respectively.
+
+All singular products of generators now lie in $P$. Wick reconstruction
+makes $P$ a vertex subalgebra: assign each generator its original
+weight and derivatives degree zero, so that every singular replacement
+strictly lowers total generator degree. This gives a terminating
+reordering induction for arbitrary products. By
+\eqref{C.12}, $P=\mathcal C$. Finally the independent
+quotients at weights two through five have dimensions $6,4,14,12$,
+so no smaller strong generating set exists. We conclude
+\begin{equation}
+ \boxed{\mathcal C\text{ has minimal strong type }
+        \mathcal W(2^6,3^4,4^{14},5^{12}).}
+ \label{C.20}
+\end{equation}
+The proof needs no weight-eight spanning computation and does not
+identify the $19$ and $120$ linear relation spaces at weights six
+and seven with minimal generators of a defining ideal.
+
+% ---- cylinder ----
+\section{Cylinder transport of local quantum integrals}
+\label{sec:D}
+
+Let $V^c$ be the universal Virasoro VOA with conformal vector $\omega$
+and translation $D=L_{-1}$. The exponential coordinate $x=e^w-1$
+defines Zhu's second vertex algebra~\cite{Zhu1996},
+\begin{equation}
+ Y[a,w]=Y(e^{wL_0}a,e^w-1),\qquad
+ \widetilde\omega=\omega-\frac c{24}\one.
+\end{equation}
+Let $\Phi$ be its coordinate isomorphism. Equivalently,
+\begin{gather}
+ e^z-1=\exp\!\left(\sum_{j\geq1}a_jz^{j+1}\partial_z\right)z,
+ \qquad\Phi=\exp\!\left(\sum_{j\geq1}a_jL_j\right),\\
+ (a_1,a_2,a_3,a_4)=\left(\frac12,-\frac1{12},\frac1{48},-\frac1{180}\right).
+\end{gather}
+At any fixed weight, $\Phi$ is a finite triangular operation. It obeys
+\begin{equation}\label{D.4}
+ Y[\Phi a,w]=\Phi Y(a,w)\Phi^{-1},\qquad
+ \Phi\omega=\widetilde\omega,\qquad \Phi D=(D+L_0)\Phi.
+\end{equation}
+
+For homogeneous $a$ of weight $r$, change of variables gives
+\begin{equation}\label{D.5}
+ a[0]b=\sum_{j\geq0}\binom{r-1}{j}a_{(j)}b,\qquad
+ [o(a),o(b)]=o(a[0]b),\qquad o((D+L_0)a)=0.
+\end{equation}
+All formulas extend linearly to inhomogeneous states. If commuting
+plane local densities satisfy
+$(H_{2r})_{(0)}H_{2s}\in DV^c$, their cylinder operators
+\begin{equation}\label{D.6}
+ I_{2r-1}=o(\Phi H_{2r})
+\end{equation}
+therefore commute on every positive-energy module. The construction
+also descends through a VOA quotient. This is a Lie-algebra transport
+between the quotients by $DV^c$ and $(D+L_0)V^c$; the latter is not
+the associative Zhu algebra.
+
+For $H_2=\omega$ and $H_4=L_{-2}^2\one$, one obtains
+\begin{equation}\label{D.7}
+ \Phi H_4=\left[L_{-2}^2+\frac32L_{-3}
+         +\frac{10-c}{12}L_{-2}
+         +\frac{c(5c+22)}{2880}\right]\one.
+\end{equation}
+Since $o(L_{-3}\one)=-2L_0$, equations~\eqref{D.7}
+and~\eqref{5.4} give precisely~\eqref{5.1}.
+The next plane density is
+\begin{equation}
+ H_6=\left[L_{-2}^3-\frac{c+2}{12}L_{-3}^2\right]\one.
+\end{equation}
+The state $A_5$ in~\eqref{5.3} differs from its cylinder transform
+by the exact zero-mode relation
+\begin{align}\label{D.9}
+ \Phi H_6-A_5=(D+L_0)\left[
+ -\left(\frac{17c}{144}+\frac{19}{9}\right)L_{-2}
+ +\left(\frac{113}{72}-\frac{13c}{144}\right)L_{-3}\right.\notag\\
+ \left.\hspace{27mm}
+ +\left(\frac{23}{12}-\frac c6\right)L_{-2}^2
+ +\frac14L_{-4}\right]\one.
+\end{align}
+This proves equality of the operators on whole modules, not only
+on highest-weight states. The universal coefficients are polynomial
+in $c$ and specialize regularly to both required central charges.
+
+For reference, the weight-eight plane representative used in the
+independent checks is
+\begin{equation}\label{D.10}
+ H_8=\left[L_{-2}^4-\frac{c+8}{3}
+       \left(L_{-3}^2L_{-2}+L_{-5}L_{-3}+\frac43L_{-8}\right)
+       +\frac{c^2+9c-61}{45}L_{-4}^2\right]\one.
+\end{equation}
+The supplement provides explicit $D$-preimages of the three
+commutator states formed from $H_4,H_6,H_8$ over $\mathbb Q[c]$,
+and independent $(D+L_0)$-preimages after cylinder conversion.
+These verify the mutual commutativity through $I_7$ on all modules.
+Higher orders use the external existence theorem stated in
+section~\ref{sec:5}.
+
+\paragraph{The unitary operator domain.}
+Real homogeneous even-weight plane densities produce Hermitian
+cylinder zero modes. To see this directly, write $S=(-1)^{L_0}$
+on the integer-graded VOA and let $\theta$ be its PCT involution.
+The invariant Hermitian form gives
+$o(a)^\dagger=o(e^{L_1}S\theta a)$.
+For $f(z)=e^z-1$, $s(z)=-z$ and $m(z)=z/(1-z)$,
+$m\circ s\circ f\circ s=f$, hence
+$e^{L_1}S\Phi S=\Phi$.
+If $H$ is real and even, $S\theta H=H$, proving
+$o(\Phi H)^\dagger=o(\Phi H)$ on the algebraic finite-energy domain.
+These modes preserve each finite-dimensional energy space. Their
+Hermitian block matrices admit simultaneous orthonormal eigenbases
+when they commute. The direct sums have essentially self-adjoint
+closures on the finite-energy core and commuting spectral projections.
+This argument specifies the unitary completion and the operator
+domain; it does not assign a positive norm to arbitrary auxiliary
+BRST modules.
+
+
+
+\providecommand{\href}[2]{#2}\begingroup\raggedright\begin{thebibliography}{10}
+
+\bibitem{source}
+W.~Zeng, Y.~He and X.~Wu, ``Physical local charges in doubled four-dimensional
+  {Chern--Simons} theory and a diagonal coset realization.'' Unpublished
+  manuscript.
+
+\bibitem{StedmanGauged}
+J.~Stedman, \emph{Four-dimensional {Chern--Simons} and gauged sigma models},
+  \href{https://arxiv.org/abs/2109.08101}{{\ttfamily 2109.08101}}.
+
+\bibitem{StedmanHamiltonian}
+J.~Stedman, \emph{Hamiltonian analysis of doubled 4d {Chern--Simons}},
+  \href{https://arxiv.org/abs/2601.18647}{{\ttfamily 2601.18647}}.
+
+\bibitem{HwangRhedin}
+S.~Hwang and H.~Rhedin, \emph{The {BRST} formulation of {G/H} {WZNW} models},
+  \href{https://doi.org/10.1016/0550-3213(93)90165-L}{\emph{Nucl. Phys. B}
+  {\bfseries 406} (1993) 165}
+  [\href{https://arxiv.org/abs/hep-th/9305174}{{\ttfamily hep-th/9305174}}].
+
+\bibitem{BMP1992}
+P.~Bouwknegt, J.~McCarthy and K.~Pilch, \emph{Semi-infinite cohomology in
+  conformal field theory and 2d gravity},
+  \href{https://doi.org/10.1016/0393-0440(93)90055-J}{\emph{J. Geom. Phys.}
+  {\bfseries 11} (1993) 225}
+  [\href{https://arxiv.org/abs/hep-th/9209034}{{\ttfamily hep-th/9209034}}].
+
+\bibitem{JiangLam2019}
+C.~Jiang and C.H.~Lam, \emph{Level-rank duality for vertex operator algebras of
+  types {B} and {D}},  \href{https://arxiv.org/abs/1703.04889}{{\ttfamily
+  1703.04889}}.
+
+\bibitem{ABHS2016}
+O.~Aharony, F.~Benini, P.-S.~Hsin and N.~Seiberg, \emph{{Chern--Simons}-matter
+  dualities with {SO} and {USp} gauge groups},
+  \href{https://doi.org/10.1007/JHEP02(2017)072}{\emph{JHEP} {\bfseries 02}
+  (2017) 072} [\href{https://arxiv.org/abs/1611.07874}{{\ttfamily
+  1611.07874}}].
+
+\bibitem{GKO}
+P.~Goddard, A.~Kent and D.~Olive, \emph{Virasoro algebras and coset space
+  models}, \href{https://doi.org/10.1016/0370-2693(85)91145-1}{\emph{Phys.
+  Lett. B} {\bfseries 152} (1985) 88}.
+
+\bibitem{BLZ}
+V.V.~Bazhanov, S.L.~Lukyanov and A.B.~Zamolodchikov, \emph{Integrable structure
+  of conformal field theory, quantum {KdV} theory and thermodynamic {Bethe}
+  ansatz}, \href{https://doi.org/10.1007/BF02101898}{\emph{Commun. Math. Phys.}
+  {\bfseries 177} (1996) 381}
+  [\href{https://arxiv.org/abs/hep-th/9412229}{{\ttfamily hep-th/9412229}}].
+
+\bibitem{Hori}
+K.~Hori, \emph{Global aspects of gauged {Wess--Zumino--Witten} models},
+  \href{https://doi.org/10.1007/BF02506384}{\emph{Commun. Math. Phys.}
+  {\bfseries 182} (1996) 1}
+  [\href{https://arxiv.org/abs/hep-th/9411134}{{\ttfamily hep-th/9411134}}].
+
+\bibitem{Miyamoto2013}
+M.~Miyamoto, \emph{{\(C_2\)}-cofiniteness of cyclic-orbifold models},
+  \href{https://doi.org/10.1007/s00220-014-2252-1}{\emph{Commun. Math. Phys.}
+  {\bfseries 335} (2015) 1279}
+  [\href{https://arxiv.org/abs/1306.5031}{{\ttfamily 1306.5031}}].
+
+\bibitem{CarnahanMiyamoto2016}
+S.~Carnahan and M.~Miyamoto, \emph{Regularity of fixed-point vertex operator
+  subalgebras},  \href{https://arxiv.org/abs/1603.05645}{{\ttfamily
+  1603.05645}}.
+
+\bibitem{MaloneyNgRossTsiares2019}
+A.~Maloney, G.S.~Ng, S.F.~Ross and I.~Tsiares, \emph{Thermal correlation
+  functions of {KdV} charges in {2D CFT}},
+  \href{https://doi.org/10.1007/JHEP02(2019)044}{\emph{JHEP} {\bfseries 02}
+  (2019) 044} [\href{https://arxiv.org/abs/1810.11053}{{\ttfamily
+  1810.11053}}].
+
+\bibitem{Zhao2026qKdV}
+H.~Zhao, \emph{An explicit construction of commuting quantum {KdV} hamiltonians
+  in the universal {Virasoro} vertex algebra},
+  \href{https://arxiv.org/abs/2611.06767v1}{{\ttfamily 2611.06767v1}}.
+
+\bibitem{AdamovicPerse2010}
+D.~Adamovi{\'c} and O.~Per{\v s}e, \emph{On coset vertex algebras with central
+  charge 1}, {\emph{Mathematical Communications} {\bfseries 15} (2010) 143}.
+
+\bibitem{DongGriess1998}
+C.~Dong and R.L.~Griess, Jr., \emph{Rank one lattice type vertex operator
+  algebras and their automorphism groups}, {\emph{J. Algebra} {\bfseries 208}
+  (1998) 262} [\href{https://arxiv.org/abs/q-alg/9710017}{{\ttfamily
+  q-alg/9710017}}].
+
+\bibitem{DLY2008}
+C.~Dong, C.H.~Lam and H.~Yamada, \emph{{W}-algebras related to parafermion
+  algebras}, \href{https://doi.org/10.1016/j.jalgebra.2009.03.034}{\emph{J.
+  Algebra} {\bfseries 322} (2009) 2366}
+  [\href{https://arxiv.org/abs/0809.3630}{{\ttfamily 0809.3630}}].
+
+\bibitem{MPS2021}
+A.~Milas, M.~Penn and C.~Sadowski, \emph{Permutation orbifolds of {Virasoro}
+  vertex algebras and {$W$}-algebras},
+  \href{https://doi.org/10.1016/j.jalgebra.2020.12.002}{\emph{J. Algebra}
+  {\bfseries 570} (2021) 267}
+  [\href{https://arxiv.org/abs/2005.08398}{{\ttfamily 2005.08398}}].
+
+\bibitem{DongMasonQuantumGalois}
+C.~Dong and G.~Mason, \emph{On quantum {Galois} theory},
+  \href{https://doi.org/10.1215/S0012-7094-97-08609-9}{\emph{Duke Math. J.}
+  {\bfseries 86} (1997) 305}
+  [\href{https://arxiv.org/abs/hep-th/9412037}{{\ttfamily hep-th/9412037}}].
+
+\bibitem{KrauelMiyamoto2015}
+M.~Krauel and M.~Miyamoto, \emph{A modular invariance property of multivariable
+  trace functions for regular vertex operator algebras},
+  \href{https://doi.org/10.1016/j.jalgebra.2015.07.013}{\emph{J. Algebra}
+  {\bfseries 444} (2015) 124}
+  [\href{https://arxiv.org/abs/1501.00124}{{\ttfamily 1501.00124}}].
+
+\bibitem{Li1995}
+H.~Li, \emph{The theory of physical superselection sectors in terms of vertex
+  operator algebra language},
+  \href{https://arxiv.org/abs/q-alg/9504026}{{\ttfamily q-alg/9504026}}.
+
+\bibitem{FSS1995Dynkin}
+J.~Fuchs, A.N.~Schellekens and C.~Schweigert, \emph{From dynkin diagram
+  symmetries to fixed point structures},
+  \href{https://doi.org/10.1007/BF02101182}{\emph{Commun. Math. Phys.}
+  {\bfseries 180} (1996) 39}
+  [\href{https://arxiv.org/abs/hep-th/9506135}{{\ttfamily hep-th/9506135}}].
+
+\bibitem{DongJiaoXu2013}
+C.~Dong, X.~Jiao and F.~Xu, \emph{Quantum dimensions and quantum {Galois}
+  theory}, \href{https://doi.org/10.1090/S0002-9947-2013-05863-1}{\emph{Trans.
+  Amer. Math. Soc.} {\bfseries 365} (2013) 6441}
+  [\href{https://arxiv.org/abs/1201.2738}{{\ttfamily 1201.2738}}].
+
+\bibitem{Zhu1996}
+Y.~Zhu, \emph{Modular invariance of characters of vertex operator algebras},
+  \href{https://doi.org/10.1090/S0894-0347-96-00182-8}{\emph{Journal of the
+  American Mathematical Society} {\bfseries 9} (1996) 237}.
+
+\end{thebibliography}\endgroup
+
+\end{document}

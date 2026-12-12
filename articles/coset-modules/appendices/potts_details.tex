@@ -1,0 +1,461 @@
+% Standalone structural proof for the centralizer-obstruction theorem.
+\section{The residual Potts orbifold and persistent qKdV multiplicities}
+\label{sec:AE}
+
+Write $\mathcal C_2=B^G$, where
+$B=L_3(\mathfrak{sl}_2)\otimes L_3(\mathfrak{sl}_2)$ and $G$ is the
+order-eight column-sign group established in the fermion realization.
+Fix the nested channel $13\mid24$ and abbreviate
+$X_1=X_{13}$, $X_2=X_{24}$, $Y=T_{\mathcal C_2}-X_1-X_2$.
+Let $\mathcal P=K(\mathfrak{sl}_2,3)$ be the parafermion VOA.
+Its known identification with the three-state Potts algebra is
+\begin{equation}\label{AE.1}
+ \mathcal P=L(\tfrac45,0)\oplus L(\tfrac45,3).
+\end{equation}
+The affine Weyl involution $\theta$ restricts to $+1$ on the first
+summand and $-1$ on the second: it fixes the stress tensor and changes
+the sign of the generating weight-three primary $W$.
+Both assertions are proved in \cite{DLY2008}.
+The residual diagonal coset below is a known algebra: its rationality is
+covered by \cite{Lin2021}. The generic diagonal coset has
+strong generating type $\mathcal W(2,4,6,6,8,8,9,10,10,12)$ by
+\cite{CFL2019}. We do not assert that this generic type
+specializes unchanged at levels $(4,4)$, or that the residual algebra is
+new. The purpose of its realization here is to identify multiplicity
+spaces on which the original selected quantum integrals coincide.
+
+\begin{theorem}
+\label{thm:AE.1}
+There are natural conformal isomorphisms
+\begin{align}
+ \mathcal Y
+ &:=\operatorname{Com}\bigl(\operatorname{Vir}(X_1)\otimes
+                \operatorname{Vir}(X_2),\mathcal C_2\bigr)\nonumber\\
+ &\cong\operatorname{Com}\bigl(L_8(\mathfrak{sl}_2),
+                    L_4(\mathfrak{sl}_2)^{\otimes2}\bigr)\label{AE.2}\\
+ &\cong(\mathcal P\otimes\mathcal P)
+                ^{\langle\theta\otimes\theta,s\rangle},\nonumber
+\end{align}
+where $s$ interchanges the factors. Its conformal vector is $Y$ and its
+central charge is $8/5$. Moreover there is a conformal embedding
+\begin{equation}\label{AE.3}
+ V_{\sqrt{12}\mathbb Z}^{+}\otimes
+ V_{\sqrt{12}\mathbb Z}^{+}\otimes\mathcal Y
+ \lhook\joinrel\longrightarrow\mathcal C_2,
+\end{equation}
+with the two lattice orbifolds identified with the complete pair cosets
+$\mathcal D_{13}$ and $\mathcal D_{24}$.
+\end{theorem}
+\begin{proof}
+The free-fermion pair construction identifies the pair stress exactly as
+\[
+ X_1=\frac16:K^{13}K^{13}:,\qquad
+ X_2=\frac16:K^{24}K^{24}:.
+\]
+The currents $K^{13}$ and $K^{24}$ commute and have central coefficient
+three. Their span is a Cartan subalgebra of $\mathfrak{so}_4$; orthogonal
+linear combinations give the Cartans in the two level-three
+$\mathfrak{sl}_2$ factors. For a normalized Hermitian Heisenberg current,
+\[
+ L_0^{\rm H}=\tfrac12H_0^2+\sum_{n>0}H_{-n}H_n.
+\]
+Its zero-energy subspace in a unitary module is exactly the space with
+zero Cartan charge and no positive Heisenberg modes. Also, a zero-weight
+unitary Virasoro vector is killed by all modes required for the
+commutant, including $L_{-1}$, since
+$\|L_{-1}v\|^2=2\langle v,L_0v\rangle=0$.
+Consequently taking the commutant of the two Heisenberg stress tensors
+is equivalent to taking the rank-two Heisenberg commutant in $B$ and
+then the $G$ invariants. That Heisenberg commutant is
+$\mathcal P\otimes\mathcal P$ by definition.
+
+The action of $G$ can be checked before relabelling the channel as
+$12\mid34$. Put
+\[
+ A_i=\tfrac12(M_i+N_i),\qquad
+ B_i=\tfrac12(M_i-N_i),\quad
+ (M_1,M_2,M_3)=(K^{23},K^{31},K^{12}),\quad N_i=K^{i4}.
+\]
+Column signs $(-,-,+,+)$ give a simultaneous Cartan-axis rotation
+$(A_1,A_2,A_3)\mapsto(-A_1,-A_2,A_3)$ and the same transformation on
+$B$. This acts trivially on both zero-charge parafermion algebras.
+Column signs $(-,+,-,+)$ give simultaneous Weyl conjugation; signs
+$(+,+,+,-)$ exchange $A$ and $B$. These three signs generate $G$.
+Hence the effective action on $\mathcal P^{\otimes2}$ is exactly
+$\langle\theta\otimes\theta,s\rangle\cong\mathbb Z_2^2$.
+Relabelling $2\leftrightarrow3$ proves the claimed realization in the
+$13\mid24$ channel. The sum of the two parafermion stresses is $Y$.
+
+For the middle equality in~\eqref{AE.2}, restrict a pair
+$L_2(0)\otimes L_2(0)$ to its diagonal $L_4$.
+Only finite Dynkin labels $d=0,2,4$ can occur. The lowest pair-coset
+energies for these three branches are respectively
+\[
+ 0,\qquad 1-\frac{2(2+2)}{4(4+2)}=\frac23,\qquad
+ 2-\frac{4(4+2)}{4(4+2)}=1.
+\]
+The numerator grades one and two follow directly from its finite
+$\mathfrak{sl}_2$ content: grade one has only adjoint representations,
+and spin two first occurs at grade two. Thus the kernel of the pair
+stress zero mode is precisely the embedded diagonal $L_4$ vacuum VOA.
+Imposing both pair zero energies inside the four-factor numerator gives
+$L_4(0)\otimes L_4(0)$. Its intersection with the total $L_8$ commutant
+is the middle algebra in~\eqref{AE.2}.
+
+Each complete pair coset commutes with its diagonal $L_4$, and thus with
+$\mathcal Y$. Their product gives~\eqref{AE.3}.
+The tensor product is simple, so the nonzero vacuum-preserving map is
+injective. The conformal vectors add to $X_1+X_2+Y=T_{\mathcal C_2}$.
+\end{proof}
+
+\subsection{An exact character and the first repeated primary}
+
+All characters in this subsection are unshifted, $\operatorname{tr}q^{L_0}$.
+Put $A(q)=\operatorname{ch}L(4/5,0)$ and
+$B(q)=\operatorname{ch}L(4/5,3)$. Equation~\eqref{AE.2} gives,
+as graded vector spaces,
+$\mathcal Y=\operatorname{Sym}^2 L(4/5,0)
+\oplus\operatorname{Sym}^2 L(4/5,3)$, and therefore
+\begin{equation}\label{AE.4}
+ \boxed{\displaystyle
+ D(q):=\operatorname{ch}\mathcal Y
+ =\frac{A(q)^2+B(q)^2+A(q^2)+B(q^2)}2.}
+\end{equation}
+This identity is an all-weight character formula, not a finite expansion.
+In particular,
+\[
+ D(q)=1+q^2+q^3+3q^4+3q^5+8q^6+O(q^7).
+\]
+The $Y$-Virasoro vacuum has four grade-six descendants. There is one
+new primary at weight four, with two independent level-two descendants.
+Thus the space of $Y$-primary vectors at weight six is exactly
+two dimensional. One of its vectors lies in the symmetric product of
+the two Virasoro vacuum sectors and is denoted $R$; the other is
+\[
+ G=W_AW_B.
+\]
+The two are orthogonal, nonzero and invariant under the displayed group.
+In particular they are actual states of the simple four-factor coset,
+not only states of an auxiliary tensor product. The explicit $R$ and
+the matrices of the local zero modes may therefore be used without a
+remaining conditional embedding hypothesis.
+
+\subsection{All-weight multiplicity spaces in the integral centralizer}
+
+For $c_Y=8/5$ every unitary positive-weight Virasoro Verma module is
+irreducible. For completeness, write
+$c=1+6(b+b^{-1})^2$ with $b=e^{i\vartheta}$ and
+$\cos^2\vartheta=1/40$. In the Kac determinant, a potentially real
+degenerate weight has
+\[
+ h_{r,s}=\frac{(b+b^{-1})^2-(rb+sb^{-1})^2}{4},
+ \qquad r,s\in\mathbb Z_{>0}.
+\]
+Since $\sin\vartheta\cos\vartheta\ne0$, the imaginary part vanishes only
+for $r=s$, giving $h_{r,r}=(1-r^2)/40\leq0$. There are no positive-weight
+zeros. At weight zero the usual $L_{-1}$ null is the only primitive
+vacuum null. Unitarity and finite energy multiplicities therefore give
+\begin{equation}\label{AE.5}
+ \mathcal Y=L(\tfrac85,0)
+       \oplus\bigoplus_{h\geq1}\mathbb C^{m_h}\otimes L(\tfrac85,h),
+\end{equation}
+with finite nonnegative integers $m_h$. If
+$\phi(q)=\prod_{n\geq1}(1-q^n)$, their exact generating function is
+\begin{equation}\label{AE.6}
+ \boxed{\displaystyle
+ \phi(q)D(q)=1-q+\sum_{h\geq1}m_hq^h.}
+\end{equation}
+In particular $m_4=1$, $m_6=2$.
+
+\begin{proposition}
+\label{thm:AE.2}
+In the unitary vacuum physical sector, for every $h$ with $m_h>0$ the
+bounded commutant of all selected qKdV integrals contains a matrix block
+$M_{m_h}(\mathbb C)$. In particular it contains an $M_2(\mathbb C)$ block
+which acts nontrivially at every descendant grade of the two weight-six
+primary modules. The multiplicities $m_h$ are unbounded.
+\end{proposition}
+\begin{proof}
+Set
+$U=\operatorname{Vir}(X_1)\otimes\operatorname{Vir}(X_2)
+       \otimes\operatorname{Vir}(Y)$.
+An orthonormal basis of the $m_h$ primary vectors in~\eqref{AE.5}
+generates $m_h$ mutually orthogonal isomorphic $U$-modules, each
+\[
+ L(1,0)\otimes L(1,0)\otimes L(\tfrac85,h).
+\]
+Their completed sum is a reducing subspace for all three Virasoro
+actions. Sending one normalized primary to another and transporting all
+negative Virasoro modes defines a unitary module intertwiner. Thus the
+matrix units on the multiplicity factor, tensored with the identity on
+the common highest-weight module, are bounded operators. Extend them
+by zero on the orthogonal complement. They commute on the finite-energy
+core with all Virasoro enveloping-algebra integrals, and with their
+self-adjoint closures by the common energy-block realization.
+Tensoring with the opposite-chirality vacuum module makes the same
+operators commute with all six towers. No assertion that these bounded
+intertwiners are individual local-field zero modes is required.
+Since the subspaces for distinct $h$ are mutually orthogonal, bounded
+families of these matrix blocks also act: there is a (possibly nonunital
+on the full physical space) embedding
+\[
+ \prod_{h:m_h>0}^{\ell^\infty}M_{m_h}(\mathbb C)
+ \lhook\joinrel\longrightarrow
+ \{\overline I_{f,2r-1}: f=1,\ldots,6,\ r\geq1\}' .
+\]
+Here the commutant means bounded operators commuting with every spectral
+projection of the self-adjoint integrals.
+
+To prove unboundedness, specialize the Rocha--Caridi minimal-model
+character formula \cite{RochaCaridi1985}; the same normalization is
+displayed explicitly in \cite{BMS1998}. It gives
+\begin{align*}
+ A(q)&=\phi(q)^{-1}\sum_{n\in\mathbb Z}
+       \bigl(q^{30n^2+n}-q^{30n^2+11n+1}\bigr),\\
+ B(q)&=\phi(q)^{-1}\sum_{n\in\mathbb Z}
+       \bigl(q^{30n^2-19n+3}-q^{30n^2+31n+8}\bigr).
+\end{align*}
+For $q=e^{-t}$, Poisson summation of the completed squares shows that
+both characters have the same leading cusp
+\[
+ A(e^{-t}),\ B(e^{-t})\sim
+ s_0\exp\!\left(\frac{2\pi^2}{15t}\right),\qquad
+ s_0=\frac{\sin(\pi/5)}{\sqrt{15}}>0.
+\]
+For example the leading numerator coefficient for $A$ is
+\[
+ 2\sqrt{\pi/(30t)}[\cos(\pi/30)-\cos(11\pi/30)]
+ e^{-\pi^2/(30t)}.
+\]
+Division by the Euler product gives the stated result.
+The same expression for $B$ uses
+$\cos(19\pi/30)-\cos(31\pi/30)=\sin(\pi/5)$.
+The terms $A(q^2),B(q^2)$ in~\eqref{AE.4} are exponentially
+smaller than the squared-character terms. Since
+\[
+ \phi(e^{-t})\sim\sqrt{\frac{2\pi}{t}}
+              e^{-\pi^2/(6t)},
+\]
+we obtain the checked cusp
+\begin{equation}\label{AE.7}
+ \phi(e^{-t})D(e^{-t})\sim
+ s_0^2\sqrt{\frac{2\pi}{t}}
+             \exp\!\left(\frac{\pi^2}{10t}\right).
+\end{equation}
+If all $m_h$ were bounded by $M$, their generating series would be at
+most $M/(1-e^{-t})=O(t^{-1})$, contradicting~\eqref{AE.7}.
+Thus the multiplicities, and the guaranteed matrix-block sizes in the
+integral commutant, are unbounded.
+\end{proof}
+
+The program \path{check_y_character.py} verifies all coefficients
+through weight eighty in two independent ways: these minimal-model
+characters and the affine Weyl--Kac vacuum branching of
+$L_4^{\otimes2}$ with respect to $L_8$. It also reconstructs the full
+Virasoro character from the primary multiplicities. For example
+$m_{30}=166$ and $m_{80}=95051$.
+
+This is a lower bound on the full centralizer. It uses multiplicity of
+the selected Virasoro representation, without assuming simplicity or
+completeness of the qKdV spectrum inside any one irreducible Virasoro
+module. It also leaves distinct the finite-grade local zero-mode corner
+and the bounded all-weight module-intertwiner commutant.
+
+% Generated by check_y_character.py.
+\begin{center}
+\begin{tabular}{c|rrrrrrrrrr}
+$h$ & 1&2&3&4&5&6&7&8&9&10\\\hline
+$m_h$ & 0 & 0 & 0 & 1 & 0 & 2 & 0 & 3 & 1 & 4\\\hline
+$h$ & 11&12&13&14&15&16&17&18&19&20\\\hline
+$m_h$ & 2 & 7 & 3 & 9 & 7 & 14 & 12 & 21 & 18 & 30\\\hline
+$h$ & 21&22&23&24&25&26&27&28&29&30\\\hline
+$m_h$ & 28 & 42 & 42 & 62 & 60 & 85 & 89 & 120 & 126 & 166\\
+\end{tabular}
+\end{center}
+
+\section{A noncommutative centralizer corner at weight six}
+\label{sec:AF}
+
+The structural identification needed here is Theorem~\ref{thm:AE.1}:
+\begin{equation}\label{AF.1}
+ \mathcal Y=\operatorname{Com}(L_8,L_4\otimes L_4)
+ \cong(\mathcal P\otimes\mathcal P)^{\langle\theta\otimes\theta,s\rangle}.
+\end{equation}
+Thus the two explicit states below are physical simple-coset states.
+Their exact matrices use only the two commuting Virasoro algebras,
+the primarity of the Potts field, and its positive norm.
+
+Write $L_n^{(i)}$ for the two Virasoro modes and
+$L_n^Y=L_n^{(1)}+L_n^{(2)}$, so $c_Y=8/5$. The symmetric product of the
+two Virasoro vacuum modules has dimension seven at weight six. Four
+states are descendants of the diagonal Virasoro vacuum; two descend
+from the unique symmetric weight-four primary $Q$; one additional
+weight-six primary remains. Neither factor vacuum module has a nontrivial
+minimal-model null vector at these weights.
+
+For a partition $\lambda$ define
+\begin{equation}
+ S_\lambda=
+ L_{-\lambda_1}^{(1)}\cdots L_{-\lambda_r}^{(1)}
+ +L_{-\lambda_1}^{(2)}\cdots L_{-\lambda_r}^{(2)}.
+\end{equation}
+The following explicit normalization of that primary gives particularly
+simple zero-mode matrices:
+\begin{align}\label{AF.3}
+ |R\rangle=\frac1{99}\bigg[&1355S_{222}-5599S_{42}+1975S_{33}-2290S_6\notag\\
+ &-1380\big((L_{-2}^{(1)})^2L_{-2}^{(2)}
+             +L_{-2}^{(1)}(L_{-2}^{(2)})^2\big)
+ -1495L_{-3}^{(1)}L_{-3}^{(2)}\notag\\
+ &+2024\big(L_{-4}^{(1)}L_{-2}^{(2)}
+              +L_{-2}^{(1)}L_{-4}^{(2)}\big)\bigg]|0\rangle.
+\end{align}
+Exact Virasoro commutation gives
+\begin{equation}
+ L_n^Y|R\rangle=0\quad(n>0),\qquad
+ L_0^Y|R\rangle=6|R\rangle,\qquad
+ \langle R,R\rangle=\frac{76544}{15}>0.
+\end{equation}
+The second primary is
+\begin{equation}
+ G=W^{(1)}W^{(2)},\qquad
+ |G\rangle=|W\rangle\otimes|W\rangle,
+ \qquad\langle G,G\rangle=\frac{16}{225}.
+\end{equation}
+It is invariant under both automorphisms in~\eqref{AF.1}.
+The states $R,G$ are orthogonal: $R$ belongs to the vacuum Virasoro
+sector of each Potts factor and $G$ to its weight-three sector.
+The weight-six orbifold dimension is therefore $7+1=8$, while the
+descendant contribution is $4+2=6$. Consequently
+\begin{equation}
+ E=\mathbb C|R\rangle\oplus\mathbb C|G\rangle
+\end{equation}
+is the full weight-six diagonal-Virasoro primary space of $\mathcal Y$.
+
+\subsection{Two exact compressed local zero modes}
+
+Let $\Pi$ be the orthogonal projection onto $E$. Direct state--field
+calculation gives, in the ordered nonorthonormal basis $(R,G)$,
+\begin{equation}\label{AF.7}
+ \boxed{
+ \Pi o(R)\Pi=\begin{pmatrix}311&0\\0&-92\end{pmatrix},\qquad
+ \Pi o(G)\Pi=\begin{pmatrix}0&-1/780\\-92&0\end{pmatrix}.}
+\end{equation}
+The Gram matrix is $\operatorname{diag}(76544/15,16/225)$; both displayed
+matrices are self-adjoint for it. In an orthonormal basis the second
+matrix becomes
+\begin{equation}
+ \Pi o(G)\Pi=-\sqrt{\frac{23}{195}}
+ \begin{pmatrix}0&1\\1&0\end{pmatrix}.
+\end{equation}
+Thus these are noncommuting physical zero-mode compressions.
+
+For reproducibility, the normal-product calculation uses the recursion
+\begin{equation}
+ Y(L_{-r}u,z)=\frac1{(r-2)!}:
+ \partial^{r-2}T(z)Y(u,z):\qquad(r\geq2),
+\end{equation}
+with sums bounded exactly by the source and target conformal weights.
+It gives
+\begin{equation}
+ o(R)|G\rangle=-92|G\rangle,\qquad
+ \frac{\langle R,o(R)R\rangle}{\langle R,R\rangle}=311.
+\end{equation}
+The first off-diagonal coefficient is checked by a different calculation:
+\begin{equation}
+ [L_m,W_n]=(2m-n)W_{m+n},\qquad
+ W_n|0\rangle=
+ \begin{cases}
+ \dfrac{L_{-1}^{-n-3}}{(-n-3)!}|W\rangle,&n\leq-3,\\
+ 0,&n\geq-2.
+ \end{cases}
+\end{equation}
+Applying this identity to~\eqref{AF.3} yields
+\begin{equation}
+ o(G)|R\rangle=-92|G\rangle.
+\end{equation}
+No $W$--$W$ OPE coefficient is needed for this check. Self-adjointness
+then fixes the remaining projected coefficient:
+\begin{equation}
+ \frac{\langle R,o(G)G\rangle}{\langle R,R\rangle}
+ =-92\frac{16/225}{76544/15}=-\frac1{780}.
+\end{equation}
+The zero diagonal entries of $o(G)$ follow from the separate Potts
+$W$-parities, while $o(R)$ preserves those sectors. The program
+\path{potts_degeneracy.py} also computes the full seven-dimensional
+symmetric Virasoro grade-six matrix of $o(R)$ and verifies its Gram
+self-adjointness, independently of the displayed compression.
+
+\subsection{Why the compressed matrices centralize every selected qKdV tower}
+
+Both states have $Y$-Virasoro highest weight six and are in the vacuum
+sectors of $X_{13}$ and $X_{24}$. All quantum KdV integrals constructed
+from the selected triple therefore act identically on $R$ and $G$.
+For the $Y$ tower the first three common eigenvalues are
+\begin{equation}\label{AF.14}
+ (I_1^Y,I_3^Y,I_5^Y)
+ =\left(\frac{89}{15},\frac{2053}{60},
+ \frac{12078473}{63000}\right).
+\end{equation}
+Equality for the higher tower does not rest on a finite test: every
+Virasoro enveloping-algebra integral acts on highest vectors of the same
+central charge and highest weight by the same scalar. In a physical
+sector with the opposite chirality in its vacuum, its three further
+towers also have identical vacuum eigenvalues on these two states.
+
+There is a precise way to keep the projection inside the algebra generated
+by known local zero modes at fixed full-coset grade six. On that finite
+space, put
+\begin{equation}
+ E=\ker L_0^{13}\cap\ker L_0^{24}\cap
+ \ker\left(I_3^Y-\frac{2053}{60}\right).
+\end{equation}
+Once the first two kernels are imposed, $L_0^Y=6$. Unitarity and the
+operator identity
+\begin{equation}
+ I_3^Y-p_{c_Y}(6)=2\sum_{n>0}L_{-n}^YL_n^Y,
+ \qquad p_c(h)=h^2-\frac{c+2}{12}h+\frac{c(5c+22)}{2880},
+\end{equation}
+show that the last kernel is exactly the Virasoro primary space.
+The finite-dimensional joint spectral projection $\Pi$ is a polynomial
+in the commuting operators $L_0^{13},L_0^{24},I_3^Y$, by ordinary Lagrange
+interpolation on their finite joint spectrum. Moreover,
+\begin{equation}
+ I_3^Y=o(:T_YT_Y:)-\frac{c_Y+26}{12}L_0^Y
+       +\frac{c_Y(5c_Y+22)}{2880}\mathbf1,
+\end{equation}
+so these are elements of the associative algebra generated by local
+coset zero modes. This identifies the projection algebraically without
+asserting that it is itself the zero mode of a single local field.
+
+\begin{proposition}
+Use Theorem~\ref{thm:AE.1} and the specified positive-energy physical
+BRST realization. On the full-coset grade-six sector, the centralizer of
+all selected chiral qKdV towers, inside the associative algebra generated
+by local zero modes, contains a corner isomorphic to $M_2(\mathbb C)$,
+acting on $E$ and vanishing on its orthogonal complement.
+\end{proposition}
+\begin{proof}
+Every tower preserves $E$ and its orthogonal complement, and acts as a
+scalar on $E$. Thus $\Pi o(R)\Pi$ and $\Pi o(G)\Pi$ centralize all these
+integrals. Write $A=\Pi o(R)\Pi$ and $B=\Pi o(G)\Pi$. Their two spectral
+projectors are
+\begin{equation}
+ e_R=\frac{A+92\Pi}{403},\qquad
+ e_G=\frac{311\Pi-A}{403}.
+\end{equation}
+The off-diagonal matrix units are explicitly
+\begin{equation}
+ E_{RG}=-780\,e_RBe_G,\qquad
+ E_{GR}=-\frac1{92}\,e_GBe_R.
+\end{equation}
+Equation~\eqref{AF.7} gives
+$E_{RG}E_{GR}=e_R$ and $E_{GR}E_{RG}=e_G$, proving the claimed
+$M_2$ corner.
+\end{proof}
+
+This theorem supplies an explicit failure of the selected commuting
+charges to distinguish all physical states. It is compatible with their
+exact mutual commutativity. It is a statement about a specified finite
+energy sector and its zero-mode algebra; it does not classify the
+centralizer in all grades or prove the existence of an additional global
+commuting hierarchy of local fields.

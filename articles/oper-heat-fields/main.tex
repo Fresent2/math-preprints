@@ -48,16 +48,11 @@
 \setlist{topsep=4pt,itemsep=3pt,parsep=0pt}
 \setcounter{tocdepth}{2}
 \allowdisplaybreaks[2]
-\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,
-urlcolor=blue!55!black}
-\makeatletter
-\gdef\@fpheader{}
-\makeatother
+
 \let\MissionOriginalContents\tableofcontents
 \renewcommand{\tableofcontents}{\begingroup\small\MissionOriginalContents\endgroup}
 \renewcommand{\afterTocRuleSpace}{\clearpage}
 
-\hypersetup{pdftitle={Nonlinear Oper Heat Fields at Four-Dimensional Chern–Simons Boundaries — Ultraviolet Limits and Spectral Jets},pdfsubject={Controlled ultraviolet limits, spatial resolution, and quantum source freedom},pdfauthor={Wentao Zeng}}
 \abstract{We determine nonlinear ultraviolet limits of rank-one oper
 heat sources in a specified Nahm-boundary Gaussian and a separately
 defined exact abelian four-dimensional model. At fixed spatial
@@ -83,11 +78,17 @@ Hilbert admission test, and the natural flow loses heat-source
 admission at second order. These are controlled Gaussian-model and
 completion theorems; the original interacting nonabelian quantum
 boundary remains to be constructed.}
+\keywords{Opers, heat kernels, ultraviolet limits, vertex algebras}
 \title{Nonlinear Oper Heat Fields at Four-Dimensional Chern--Simons Boundaries --- Ultraviolet Limits and Spectral Jets}
 \author{Wentao Zeng}
-\makeatletter\gdef\@fpheader{}\makeatother
 \preprint{24 November 2026}
-\hypersetup{pdftitle={Nonlinear Oper Heat Fields at Four-Dimensional Chern–Simons Boundaries — Ultraviolet Limits and Spectral Jets},pdfauthor={Wentao Zeng}}
+\makeatletter
+\renewcommand{\@fpheader}{}
+\makeatother
+\renewcommand{\afterLogoSpace}{}
+\hypersetup{colorlinks=true, linkcolor=blue, citecolor=blue, urlcolor=blue,
+  pdfborder={0 0 0}, pdfauthor={Wentao Zeng},
+  pdftitle={Nonlinear Oper Heat Fields at Four-Dimensional Chern–Simons Boundaries — Ultraviolet Limits and Spectral Jets}}
 \begin{document}
 \maketitle
 \flushbottom
@@ -221,7 +222,7 @@ We also evaluate the quartic physical central kernel exactly:
  =\frac{5\hbar_{\rm can}^4}{1024\pi^{3/2}\kappa^4}
    \frac{\tau\sigma[21\tau\sigma-4(\tau+\sigma)^2]}
         {(\tau+\sigma)^{9/2}}.
- \label{eq:intro-quartic-kernel}
+ \label{1.1}
 \end{equation}
 Its heat-label pairing has both signs. A Mellin transform determines
 the exact change of signature, and an eight-label rational certificate
@@ -271,7 +272,7 @@ fixed. The basic physical OPE and the independent auxiliary norm are
  \frac{i\hbar_{\rm can}}{16\pi^2\kappa n}
  \frac{\delta_{n+m,0}}{z-w},
  \qquad \|\phi_n\|^2=\frac{c_0}{|n|},\quad c_0>0.
- \label{eq:intro-physical-pairing}
+ \label{1.2}
 \end{equation}
 The coefficient is $\kappa=b$ in the principal rank-one orbit
 Gaussian and $\kappa=2b$ in the exact abelian collar, where $b$ is
@@ -284,7 +285,7 @@ quantum repair expansion.
 Taylor coefficients are ordered symmetric tensors and include the
 factor $1/p!$. An auxiliary $p$-particle state therefore has squared
 norm $p!$ times the weighted tensor sum. Wick contractions use
-the signed physical pairing in \eqref{eq:intro-physical-pairing},
+the signed physical pairing in \eqref{1.2},
 not the auxiliary norm. All spectral points in multipoint limits
 are separated.
 
@@ -332,7 +333,7 @@ three-dimensional Nahm boundary considered here. Our ultraviolet
 algebra is obtained from explicit limits, not from assigning a
 preselected algebraic name to the original boundary.
 \section{All-degree nonlinear ultraviolet limits}
-\label{sec:global-uv-proof}
+\label{sec:2}
 
 This section concerns the specified boundary Gaussian, or the exact
 abelian collar realizing that Gaussian. It does not assume a quantum
@@ -384,13 +385,13 @@ $S_j=\sum_{a=1}^j x_{\pi(a)}$, $1\le j<p$. Then
  \prod_{j=0}^{p-1}(u+S_j)
  e^{-\sum_j s_j(u+S_j)^2}\,du\,d^{p-1}s
  \right].
- \label{eq:all-degree-profile}
+ \label{2.1}
 \end{align}
 Here $\operatorname{Sym}$ is the average over the $p!$ permutations,
 and the simplex measure eliminates the last $s_j$ without an extra
 Euclidean surface-measure factor.
 
-\begin{lemma}[Compact profile convergence]
+\begin{lemma}
 For fixed $p$ and heat parameters in a compact subset of $(0,\infty)$,
 $A^\delta_{\tau,p}(\delta\boldsymbol n)$ converges uniformly to
 $A_{\tau,p}(\delta\boldsymbol n)$ when the rescaled frequencies belong
@@ -403,7 +404,7 @@ $e^\phi L_he^{-\phi}=R^2-2\phi'R$ reduces the perturbation to a linear
 one. In Fourier components its vertex is $2n k\phi_n$, for a line of
 incoming momentum $k$ and external momentum $n$. The cyclic Duhamel
 formula for the trace has coefficient $t/p$. Thus the exact formula
-is \eqref{eq:all-degree-profile} with $\int du$ replaced by
+is \eqref{2.1} with $\int du$ replaced by
 $\delta\sum_{m\in\mathbb Z}$ and $u=\delta m$.
 For rescaled external frequencies in a compact set, complete the
 square in the exponential. The integrand and its first $u$ derivative
@@ -419,7 +420,7 @@ denominators in this construction.
 Let $P(\boldsymbol x)=\prod_i|x_i|$ and
 $M(\boldsymbol x)=\max_i|x_i|$.
 
-\begin{lemma}[Uniform and soft-frequency bounds]
+\begin{lemma}
 For each fixed $p$ and compact interval of positive heat parameters,
 there is a constant $C_p$ such that, both for the continuum profile
 and for every lattice profile with sufficiently small $0<\delta\le1$,
@@ -427,7 +428,7 @@ and for every lattice profile with sufficiently small $0<\delta\le1$,
  |A^\delta_{\tau,p}(\boldsymbol x)|&\le C_p,\\
  |A^\delta_{\tau,p}(\boldsymbol x)|
  &\le C_pP(\boldsymbol x)(1+M(\boldsymbol x))^p .
- \label{eq:uv-two-bounds}
+ \label{2.3}
 \end{align}
 \end{lemma}
 \begin{proof}
@@ -469,7 +470,7 @@ bounded, independently of $\overline S$ and $0<\delta\le1$.
 The simplex has bounded volume. This proves the second estimate.
 \end{proof}
 
-\begin{lemma}[Weighted norm tightness]
+\begin{lemma}
 For fixed $p\ge2$ the measures
 \[
  \delta^{p-1}
@@ -484,7 +485,7 @@ mass near the coordinate hyperplanes in any fixed compact set.
 The analogous continuum density is integrable.
 \end{lemma}
 \begin{proof}
-The bounds \eqref{eq:uv-two-bounds} give
+The bounds \eqref{2.3} give
 \[
  \frac{|A^\delta|^2}{P}
  \le C_p\min\{P(1+M)^{2p},P^{-1}\}.
@@ -520,14 +521,14 @@ $\sum_{k\ge K}2^{-k}(1+k)^{p-2}$ tends to zero. This establishes
 the full large-frequency bound, including arbitrary nested
 soft-frequency regions.
 
-On bounded sets the second estimate in \eqref{eq:uv-two-bounds} gives
+On bounded sets the second estimate in \eqref{2.3} gives
 $|A^\delta|^2/P\le C_MP$. It both removes coordinate-hyperplane
 singularities and makes their shrinking neighborhoods uniformly
 negligible. At the total origin one may in particular use the bound
 $O(a^{2p-1})$ for the ball $M\le a\le1$.
 \end{proof}
 
-\begin{theorem}[Every fixed Taylor degree has a full ultraviolet norm limit]
+\begin{theorem}
 For every fixed even $p\ge2$,
 \begin{align}
  \lim_{\varepsilon\downarrow0}
@@ -537,7 +538,7 @@ For every fixed even $p\ge2$,
  \frac{|A_{\tau,p}(\boldsymbol x)|^2}{P(\boldsymbol x)}
  \,d x_1\cdots d x_{p-1}
  \in(0,\infty).
- \label{eq:all-degree-norm-limit}
+ \label{2.4}
 \end{align}
 The convergence is uniform on compact positive heat-time intervals.
 Every odd Taylor tensor vanishes identically.
@@ -581,12 +582,12 @@ For even $p$ put
  \frac{A_{\tau,p}(\boldsymbol x)
        A_{\sigma,p}(-\boldsymbol x)}
       {x_1\cdots x_p}\,d x_1\cdots d x_{p-1}.
- \label{eq:signed-uv-central}
+ \label{2.5}
 \end{equation}
 This is an absolutely convergent bilinear pairing, which need not
 coincide with the positive auxiliary norm.
 
-\begin{theorem}[Fixed-degree vacuum central limit]
+\begin{theorem}
 For every finite list of even degrees, positive heat parameters,
 and separated spectral points, all vacuum correlators of the $X$
 fields converge. Their two-point functions are
@@ -655,7 +656,7 @@ the limit of the repaired quantum spectral observables
 $F_t+\eta(B_{t,2}+B_{t,4})+\cdots$. Their derivative corrections are
 separate inputs and may survive the same scaling.
 \section{Uniform degree bounds and a convergent Borel germ}
-\label{app:gevrey-borel}
+\label{sec:3}
 
 The coefficientwise nonlinear limit can be strengthened without asserting
 convergence of the original unrestricted Wick heat field. There is a
@@ -664,12 +665,12 @@ a compact positive heat-time interval, the auxiliary one-particle norm,
 and sufficiently small $\varepsilon$. Write
 $X_{\varepsilon,\tau,p}=\varepsilon^{1/4}\mathcal Q_{\varepsilon\tau,p}$.
 
-\begin{proposition}[Uniform Gevrey-one estimate]
+\begin{proposition}
 There are constants $M,A>0$, independent of $p,\varepsilon,\tau$, such that
 \begin{equation}
  \|X_{\varepsilon,\tau,p}|0\rangle\|
                       \le M A^p p!,\qquad p\ge2.
- \label{eq:uniform-gevrey-one}
+ \label{3.1}
 \end{equation}
 The same estimate holds for the limiting auxiliary norm in every degree.
 \end{proposition}
@@ -742,21 +743,21 @@ integral. Therefore
 \]
 The factorial Fock norm adds precisely one further factor $p!$:
 $\|X_p|0\rangle\|^2=(2\pi)^2p!c_0^p I_p$.
-Taking the square root proves \eqref{eq:uniform-gevrey-one}.
+Taking the square root proves \eqref{3.1}.
 \end{proof}
 
 Define the amplitude Borel transform of the formal Wick heat field by
 \begin{equation}
  \mathfrak B X_{\varepsilon,\tau}(u)
     =\sum_{p\ge2}\frac{u^p}{p!}X_{\varepsilon,\tau,p}.
- \label{eq:amplitude-borel-field}
+ \label{3.2}
 \end{equation}
 This is the ordinary Borel transform with respect to an artificial
 amplitude which multiplies every primitive field. It is not the
 unmodified physical heat observable.
 
-\begin{corollary}[Analytic Hilbert-state germ]
-For $|u|<A^{-1}$, \eqref{eq:amplitude-borel-field} converges absolutely
+\begin{corollary}
+For $|u|<A^{-1}$, \eqref{3.2} converges absolutely
 in the auxiliary Hilbert state space, locally uniformly in $u$ and
 uniformly in the small-time parameter and heat labels under
 consideration. Its squared norm has the limit
@@ -772,7 +773,7 @@ statement does not give a strong limit in the original representation.
 \end{corollary}
 
 \begin{proof}
-Absolute convergence follows from \eqref{eq:uniform-gevrey-one}.
+Absolute convergence follows from \eqref{3.1}.
 Different Taylor degrees are orthogonal in the auxiliary Fock norm;
 uniform geometric domination justifies the norm limit. At each fixed
 degree, every fixed finite Fourier coefficient tends to zero by the
@@ -794,7 +795,7 @@ correlator:
  \left|\left\langle\prod_{i=1}^v X_{p_i}(z_i)\right\rangle\right|
  \le [(v-1)L]^{\frac12\sum_i p_i}
                        \prod_{i=1}^v\|X_{p_i}|0\rangle\|.
- \label{eq:wick-moment-degree-bound}
+ \label{3.3}
 \end{equation}
 One proof counts the Wick pairings. If $e_{ij}$ is the number of lines
 between distinct vertices $i,j$, their number is
@@ -806,10 +807,10 @@ Generalized Cauchy--Schwarz, with each edge count appearing in exactly
 two functions, bounds it by the product of their $\ell^2$ norms.
 The multinomial theorem makes this product $(v-1)^{\sum_i p_i/2}$.
 Each physical propagator has norm at most $L$ in the auxiliary
-one-particle metric, proving \eqref{eq:wick-moment-degree-bound}.
+one-particle metric, proving \eqref{3.3}.
 
 It follows that, for every fixed $v$, the vacuum correlators of
-\eqref{eq:amplitude-borel-field} converge absolutely and uniformly
+\eqref{3.2} converge absolutely and uniformly
 when
 \[
  A|u_i|\sqrt{(v-1)L}<1\quad\hbox{for all }i.
@@ -823,7 +824,7 @@ vacuum germ is Gaussian and its two-point kernel is
  =\sum_{\substack{p\ge2\\p\ {\rm even}}}
      \frac{(uv)^p}{(p!)^2}
         \frac{\mathcal K_p(\tau,\sigma)}{(z-w)^p}.
- \label{eq:borel-central-series}
+ \label{3.4}
 \end{equation}
 Every connected correlator with at least three insertions vanishes
 as an analytic germ at zero amplitudes. The allowed radius is stated
@@ -840,14 +841,14 @@ the central series viewed directly as a formal series in
 $\hbar_{\rm can}$ has the corresponding factorial-square upper bound.
 It must not be called a Gevrey-one bound in $\hbar_{\rm can}$.
 
-The word ``field'' in \eqref{eq:amplitude-borel-field} denotes this
+The word ``field'' in \eqref{3.2} denotes this
 analytic state/vacuum germ. At a fixed nonzero amplitude the central
 series can have arbitrarily high pole order, so the argument does not
 supply the finite locality bound required of a single ordinary vertex
 algebra field. The formal-amplitude interpretation is coefficientwise
 local; the analytic interpretation is made only at separated points.
 \section{Restoring the real coordinate: a local ultraviolet vacuum algebra}
-\label{sec:weighted-heat-uv}
+\label{sec:4}
 
 The integrated heat trace is the zero Fourier component of a more
 informative source. For a smooth test function $f$ on the circle set
@@ -871,7 +872,7 @@ $A^{\delta,q}_{\tau,p}(\delta\mathbf n)
 =\delta T^{(q)}_{\delta^2\tau,p}(\mathbf n)$.
 The constant primitive mode remains fixed and is omitted.
 
-\begin{lemma}[Uniform affine-momentum tightness]
+\begin{lemma}
 For every fixed $p\ge1$, the weighted lattice norms of
 $A^{\delta,q}_{\tau,p}$ are bounded uniformly in $q\in\mathbb Z$
 and sufficiently small $\delta$. Their mass outside
@@ -879,7 +880,7 @@ $\max|\delta n_i|\le R$ tends to zero uniformly in $q,\delta$
 as $R\to\infty$. On a fixed compact frequency set, the mass within
 distance $a$ of any coordinate hyperplane tends to zero uniformly
 as $a\to0$. For each fixed $q$, the limit is the zero-total-momentum
-profile $A_{\tau,p}$ of \eqref{eq:all-degree-profile}.
+profile $A_{\tau,p}$ of \eqref{2.1}.
 \end{lemma}
 \begin{proof}
 The trace-class form-pencil estimate with insertion
@@ -930,7 +931,7 @@ argument applies directly to the noncyclic Duhamel formula. Its
 limit is the formula with total external momentum zero. Cyclicity
 at zero total momentum combines the end heat segments and recovers
 exactly the factor $\tau/p$ in
-\eqref{eq:all-degree-profile}. Equivalently, this is the identity
+\eqref{2.1}. Equivalently, this is the identity
 between the noncyclic and cyclic trace Duhamel formulas at $q=0$.
 The uniform tightness just proved upgrades this compact convergence
 to the complete weighted norm convergence. In particular all odd
@@ -938,14 +939,14 @@ leading profiles vanish, although an odd weighted Taylor coefficient
 need not vanish at positive time.
 \end{proof}
 
-\begin{theorem}[Spatially local central limit]
+\begin{theorem}
 For every fixed Taylor degree, the smeared states extend continuously
 to $f\in L^2(S^1)$. Their limiting norm is
 \begin{equation}
  \lim_{\varepsilon\downarrow0}
    \|X_{\varepsilon,\tau,p}[f]|0\rangle\|^2
  =\frac1{2\pi}\int_{S^1}|f(r)|^2\,dr\; C_{\tau,p},
- \label{eq:spatial-uv-norm}
+ \label{4.1}
 \end{equation}
 where $C_{\tau,p}$ is the integrated-source limit, positive for even
 $p\ge2$ and zero for odd $p$. At separated holomorphic points,
@@ -955,7 +956,7 @@ the complete fixed-degree limiting vacuum system is Gaussian, with
  =\delta_{pq}\,
  \frac{\mathcal K_p(\tau,\sigma)}{(z-w)^p}
  \frac1{2\pi}\int_{S^1}f(r)g(r)\,dr.
- \label{eq:spatial-uv-central}
+ \label{4.2}
 \end{equation}
 Every connected limiting correlator with three or more insertions
 vanishes. These are statements about vacuum moments and auxiliary
@@ -967,9 +968,9 @@ Distinct total Fourier momenta are orthogonal in the auxiliary
 Fock norm. Parseval therefore expresses the squared norm as a sum
 of $|f_{-q}|^2$ times the corresponding single-momentum squared
 norms. Their uniform bound permits dominated convergence and gives
-\eqref{eq:spatial-uv-norm}. Physical two-point contractions require
+\eqref{4.1}. Physical two-point contractions require
 opposite total momenta; polarization gives
-\eqref{eq:spatial-uv-central}.
+\eqref{4.2}.
 
 First take every test function to be a trigonometric polynomial and
 cut every external edge frequency to a fixed annulus after rescaling.
@@ -987,7 +988,7 @@ fixed number of insertions throughout this approximation.
 \end{proof}
 
 The degree constants in the affine tail proof have the same Gevrey
-growth as in section~\ref{app:gevrey-borel}. In the one-large-coordinate
+growth as in section~\ref{sec:3}. In the one-large-coordinate
 region the logarithmic integral has $m=p-1$ instead of $p-2$;
 retaining its $1/j!$ and summing the dyadic shells still gives
 $I_p\le C^p p!$. Consequently
@@ -1014,7 +1015,7 @@ $X_{p,\tau}[f]$. Their central Lie conformal brackets are
  =\delta_{pq}\,
  \frac{\mathcal K_p(\tau,\sigma)}{(p-1)!}
  \lambda^{p-1}\frac1{2\pi}\int fg\;\mathbf1.
- \label{eq:spatial-central-lca}
+ \label{4.3}
 \end{equation}
 The symbol $\lambda$ in this equation is the formal Lie-conformal
 bracket variable; it is not the oper resolvent parameter used in the
@@ -1043,7 +1044,7 @@ particular it does not turn the actual real translation into a
 BRST homotopy or establish a raviolo structure for the original
 physical modes.
 \section{A different spatial scaling retains nonlinear cumulants}
-\label{sec:microscopic-uv}
+\label{sec:5}
 
 The fixed-test-function hypothesis in the previous section has a
 physical consequence. Averaging over many ultraviolet cells produces
@@ -1059,7 +1060,7 @@ the cell at $r=0$. Use its periodized microscopic smear
        \sum_{k\in\mathbb Z}f((r+2\pi k)/\delta),
  \qquad
  \widehat f(Q)=\int_{\mathbb R}f(y)e^{iQy}\,dy.
- \label{eq:micro-smear}
+ \label{5.1}
 \end{equation}
 The circle Fourier coefficient is exactly
 $(f_\delta)_{-q}=\delta^{1/2}\widehat f(\delta q)/(2\pi)$.
@@ -1072,7 +1073,7 @@ the ultraviolet state scaling cancel as follows:
    \widehat f\bigl(\delta\textstyle\sum_i n_i\bigr)
                    :\phi_{n_1}\cdots\phi_{n_p}:,
  \qquad\delta=\sqrt\varepsilon.
- \label{eq:micro-exact-lattice}
+ \label{5.2}
 \end{equation}
 There is no zero-total-momentum constraint on this tensor.
 
@@ -1089,7 +1090,7 @@ Define
    \int_{\mathbb R}\prod_{j=0}^{p-1}(u+S_j)
       e^{-\sum_{j=0}^{p}s_j(u+S_j)^2}
                     \,du\,d^p s\Bigg].
- \label{eq:affine-micro-profile}
+ \label{5.3}
 \end{align}
 On $\sum x_i=0$ this is the cyclic profile $A_{\tau,p}$.
 The additional heat segment is essential away from that hyperplane.
@@ -1109,20 +1110,20 @@ are distributions. The candidate limiting source has symmetric kernel
  t_{\tau,p;f}(\mathbf x)
        =\mathscr A_{\tau,p}(\mathbf x)
                     \widehat f\bigl(\textstyle\sum_i x_i\bigr).
- \label{eq:micro-continuum-kernel}
+ \label{5.4}
 \end{equation}
 
-\begin{theorem}[Microscopic continuum Wick limit]
+\begin{theorem}
 For each fixed $p\ge1$, the tensor in
-\eqref{eq:micro-continuum-kernel} is in the symmetric continuum
+\eqref{5.4} is in the symmetric continuum
 Hilbert tensor space. Under the explicit isometries below,
-\eqref{eq:micro-exact-lattice} converges strongly as a vacuum state
+\eqref{5.2} converges strongly as a vacuum state
 to its Wick tensor. Its limiting squared norm is
 \begin{equation}
  p!c_0^p\int_{\mathbb R^p}
   \frac{|\mathscr A_{\tau,p}(\mathbf x)|^2
         |\widehat f(\sum_i x_i)|^2}{\prod_i|x_i|}\,d^p x.
- \label{eq:micro-norm}
+ \label{5.5}
 \end{equation}
 All fixed-degree vacuum correlators converge to the ordinary Wick
 contractions of these continuum tensors. The degree bound
@@ -1143,9 +1144,9 @@ integral is $\log(1+1/|n|)$. Reflection of cells also preserves
 the physical bilinear pairing exactly:
 $a_n^2\int_{I_{\delta,n}}dx/x=1/n$.
 On compact sets away from zero, $a_n\to1$, and the Duhamel Riemann
-sum converges uniformly to \eqref{eq:affine-micro-profile} with
+sum converges uniformly to \eqref{5.3} with
 arbitrary bounded total momentum. Thus the embedded step tensors
-converge to \eqref{eq:micro-continuum-kernel} locally in norm.
+converge to \eqref{5.4} locally in norm.
 
 The affine tightness lemma controls large individual momenta and
 coordinate-hyperplane neighborhoods uniformly in the total
@@ -1157,7 +1158,7 @@ $\delta\sum_q|\widehat f(\delta q)|^2$ multiplying a uniformly
 bounded conditional norm. The Schwartz bound controls the tail in
 $Q$ uniformly in $\delta$; the cell correction $a_n$ is uniformly
 bounded and changes none of the tail estimates. This proves strong
-state convergence and \eqref{eq:micro-norm}.
+state convergence and \eqref{5.5}.
 
 Each fixed Wick network is a continuous multilinear contraction
 of its Hilbert tensors, so strong convergence gives the vacuum
@@ -1177,14 +1178,14 @@ odd degrees. Put $Q=\sum_i x_i$. Its small-frequency expansions are
  \mathscr A_{\tau,2m}(\mathbf x)
  &=\frac{\sqrt\pi\,\tau^{m-1/2}}{m!}\prod_i x_i
                   +O(|\mathbf x|^{2m+2}),\qquad m\ge1,
- \label{eq:micro-even-leading}\\
+ \label{5.6}\\
  \mathscr A_{\tau,2m+1}(\mathbf x)
  &=-\frac{\sqrt\pi\,\tau^{m+1/2}}{(2m+1)m!}
        Q\prod_i x_i+O(|\mathbf x|^{2m+4}),\qquad m\ge0.
- \label{eq:micro-odd-leading}
+ \label{5.7}
 \end{align}
 For the even formula retain the zeroth Gaussian moment in
-\eqref{eq:affine-micro-profile}. For the odd formula set $p=2m+1$
+\eqref{5.3}. For the odd formula set $p=2m+1$
 and $M_{p-1}=\int u^{p-1}e^{-\tau u^2}du$. The first correction
 to the loop integral is
 \[
@@ -1195,7 +1196,7 @@ because $M_{p+1}=pM_{p-1}/(2\tau)$. Each segment has simplex mean
 $\tau/(p+1)$, and permutation averaging gives
 $\operatorname{Sym}\sum_{j<p}S_j=(p-1)Q/2$. The bracket therefore
 has mean $-Q/2$. The factor $2^p\tau^p/p!$ and the external product
-give \eqref{eq:micro-odd-leading}. Simultaneous inversion of $u$
+give \eqref{5.7}. Simultaneous inversion of $u$
 and all external frequencies leaves the full profile invariant,
 so the intervening odd homogeneous order vanishes in both remainders.
 
@@ -1206,7 +1207,7 @@ none is identically zero. For any nonzero Schwartz function $f$,
 $\widehat f$ is nonzero on an open interval. The region where $Q$
 lies in that interval and every coordinate is nonzero is open; a
 nontrivial real-analytic profile cannot vanish on all of it. Thus
-\eqref{eq:micro-norm} is strictly positive for every $p\ge1$ and
+\eqref{5.5} is strictly positive for every $p\ge1$ and
 every nonzero such $f$. This concerns the auxiliary norm and does
 not impose positivity on the physical bilinear covariance.
 
@@ -1217,14 +1218,14 @@ odd degrees. Its first tensor is
 \begin{equation}
  \mathscr A_{\tau,1}(a)
       =-2\sqrt\pi\,aD(\sqrt\tau a/2).
- \label{eq:micro-linear-dawson}
+ \label{5.8}
 \end{equation}
 There is an equally simple repeated-frequency quadratic value:
 \begin{equation}
  \mathscr A_{\tau,2}(a,a)
        =2\sqrt\pi\,aD(\sqrt\tau a/2)
        =-\mathscr A_{\tau,1}(a).
- \label{eq:micro-quadratic-dawson}
+ \label{5.9}
 \end{equation}
 The first formula follows by completing the Gaussian square in
 the one-vertex Duhamel integral. The second also has a direct
@@ -1239,7 +1240,7 @@ The remaining integral is
 Since $(1+2bw^2)e^{bw^2}=\partial_w(we^{bw^2})$, integrate in $w$
 and then use $r\mapsto1-r$. The result is
 $\sqrt{\pi\tau}a^2\int_0^1e^{-br(1-r)}dr$, which is exactly
-\eqref{eq:micro-quadratic-dawson}.
+\eqref{5.9}.
 
 As a separate resolvent check, Laplace transforming the same
 two-vertex integral gives
@@ -1266,7 +1267,7 @@ The connected $(1,1,2)$ correlator has kernel
   \widehat f_1(x)\widehat f_2(y)\widehat f_3(-x-y)
   \mathscr A_{\tau_1,1}(x)\mathscr A_{\tau_2,1}(y)
   \mathscr A_{\tau_3,2}(-x,-y).
- \label{eq:micro-112-cumulant}
+ \label{5.10}
 \end{align}
 This is a continuous, absolutely convergent Wick contraction for
 the admitted tensors. At equal heat time $\tau$, the integrand
@@ -1274,7 +1275,7 @@ coefficient at $x=y=a\ne0$, before the three test factors, is
 \begin{equation}
  \boxed{-\frac{16\pi^{3/2}\gamma^2\,a
                    D(\sqrt\tau a/2)^3}{z_{13}z_{23}}\ne0.}
- \label{eq:micro-exact-112}
+ \label{5.11}
 \end{equation}
 Choose nonnegative smooth Fourier bumps near $a,a,-2a$ to obtain
 a rigorously nonzero smeared correlator by continuity and a fixed
@@ -1295,7 +1296,7 @@ vacuum forms converge pointwise to zero on fixed $L^2(S^1)$ test
 functions, but they do not converge to zero in operator norm on
 bounded $L^2$ test sets. Indeed the periodized $f_{i,\delta}$ above
 have uniformly bounded $L^2$ norms, while their connected $(1,1,2)$
-value has the nonzero limit \eqref{eq:micro-112-cumulant}. This is
+value has the nonzero limit \eqref{5.10}. This is
 a failure of uniformity under spatial concentration inside the
 specified Gaussian boundary model.
 
@@ -1313,24 +1314,24 @@ scaled radius. The distinction between the two limits is the
 physical conclusion: a Gaussian circle-averaged ultraviolet limit
 does not erase the nonlinear structure resolved inside one heat cell.
 \section{A concrete vertex algebra for the microscopic limit}
-\label{sec:micro-weyl}
+\label{sec:6}
 
 The strong state limit has an algebraic upgrade.  It is possible to
 retain every fixed operator-product coefficient, including its
 noncentral part.  The resulting algebra is a degreewise Hilbert
 completion of the ordinary Weyl, or symplectic-boson, vertex algebra.
 The conventional finite-rank algebra is already familiar: for example,
-Allen--Wood~\cite[Definition~2.4 and equations (2.4)--(2.7)]{AllenWoodGhost}
+Allen--Wood~\cite{AllenWoodGhost}
 use the same simple-pole bosonic algebra, with a conformal-weight
 dependent mode convention.  Here no conformal vector is assumed.  The
 content of the result is the precise completion, its continuity, and
 its comparison with the microscopic heat tensors.
 
 Analytic completions themselves have a substantial prior theory.
-Huang~\cite[Theorems 1.8 and 2.5]{HuangAnalytic1998} constructs locally
+Huang~\cite{HuangAnalytic1998} constructs locally
 convex completions and continuous disk operations for finitely
 generated, grading-restricted vertex algebras.  More recently,
-Moriwaki~\cite[Lemma 3.5 and Theorems 2.11 and 3.7]{MoriwakiBergman2026}
+Moriwaki~\cite{MoriwakiBergman2026}
 identifies the symmetric Bergman-space algebra with an ind-Hilbert
 completion of the affine Heisenberg VOA and constructs bounded
 operations for a Hilbert--Schmidt disk suboperad.  That construction
@@ -1346,14 +1347,14 @@ Write
 \begin{equation}
  H=L^2(\mathbb R,dx/|x|),\qquad
  b(f,g)=i\gamma\int_{\mathbb R}f(x)g(-x)\frac{dx}{x}.
- \label{eq:micro-weyl-pairing}
+ \label{6.1}
 \end{equation}
 This is a complex bilinear, antisymmetric form, not a Hermitian
 inner product.  Reflection and Cauchy--Schwarz give
 \begin{equation}
  b(g,f)=-b(f,g),\qquad
  |b(f,g)|\leq |\gamma|\,\|f\|_H\|g\|_H.
- \label{eq:micro-weyl-b-bound}
+ \label{6.2}
 \end{equation}
 For $\gamma\ne0$ it is nondegenerate.  Restoring the positive auxiliary
 factor $c_0$ replaces the Hilbert measure by $c_0dx/|x|$ and the bound
@@ -1375,7 +1376,7 @@ the usual bosonic norm, $p!$ times the squared symmetric tensor norm.
 Set $V_{0,0}=\mathbb C\mathbf1$, $V_{0,d}=0$ for $d>0$, and
 \begin{equation}
  V_{\rm fin}=\bigoplus_{p,d\geq0}^{\rm alg}V_{p,d}.
- \label{eq:micro-weyl-state-space}
+ \label{6.3}
 \end{equation}
 Thus every state has finite particle and jet support, although its
 frequency kernel can have infinite Hilbert rank.  Any positive choice
@@ -1390,7 +1391,7 @@ $0\leq r\leq\min(p,q)$, define, first on finite-rank tensors,
   =(i\gamma)^r\int_{\mathbb R^r}
       t(\mathbf u,\mathbf x)s(-\mathbf x,\mathbf v)
                               \prod_{a=1}^r\frac{dx_a}{x_a}.
- \label{eq:micro-cross-contraction}
+ \label{6.4}
 \end{equation}
 The remaining legs may subsequently be symmetrized, including their
 jet labels.  Pointwise Cauchy--Schwarz in $\mathbf x$ followed by
@@ -1398,7 +1399,7 @@ Fubini gives
 \begin{equation}
  \|C_r(t,s)\|_{H^{\otimes(p+q-2r)}}
        \leq |\gamma|^r\|t\|_{H^{\otimes p}}\|s\|_{H^{\otimes q}}.
- \label{eq:micro-cross-bound}
+ \label{6.5}
 \end{equation}
 Indeed, the squared pointwise bound is the product of the two squared
 section norms, and its integral factors into $\|t\|^2\|s\|^2$.
@@ -1414,7 +1415,7 @@ $N^{-1/2}\sum_{k=1}^N e_k\otimes f_k$ has Hilbert tensor norm one,
 whereas applying the single-pair trace $b$ gives $i\gamma\sqrt N$.
 Thus the bounded bilinear form on $H\times H$ is not a bounded linear
 functional on $H\widehat\otimes_2 H$.  Estimate
-\eqref{eq:micro-cross-bound} does not use such a trace: the two inputs
+\eqref{6.5} does not use such a trace: the two inputs
 are separately Wick ordered and every contraction goes between them.
 Accordingly our mode maps are bounded \emph{bilinear} maps on fixed
 blocks.  Their linearizations need not be bounded on the Hilbert
@@ -1425,27 +1426,27 @@ statement.
 
 \subsection{All fixed vertex products extend continuously}
 
-\begin{theorem}[Degreewise completed Weyl vertex algebra]
-\label{thm:micro-weyl-completion}
+\begin{theorem}
+\label{thm:6.1}
 There is a unique vertex-algebra structure on $V_{\rm fin}$ extending
 the finite-rank Weyl algebra and continuous on each fixed input and
 output block.  Its primitive fields satisfy
 \begin{equation}
  a(f,z)a(g,w)\sim\frac{b(f,g)}{z-w},\qquad
  [a(f)_{(k)},a(g)_{(l)}]=b(f,g)\delta_{k+l,-1}.
- \label{eq:micro-weyl-primitive-ope}
+ \label{6.6}
 \end{equation}
 For $u\in V_{p,d}$, $v\in V_{q,e}$ and a fixed integer $n$, the
 $n$th product $u_{(n)}v$ is a bounded bilinear map into the finite sum
 \begin{equation}
  \bigoplus_{0\leq r\leq\min(p,q)}
              V_{p+q-2r,\,d+e+r-n-1},
- \label{eq:micro-mode-target}
+ \label{6.7}
 \end{equation}
 where blocks with negative indices are omitted.  Moreover
 \begin{equation}
  u_{(n)}v=0\qquad\hbox{if}\qquad n\geq d+e+\min(p,q).
- \label{eq:micro-uniform-truncation}
+ \label{6.8}
 \end{equation}
 Translation acts by
 $T(f\otimes e_j)=(j+1)f\otimes e_{j+1}$ and by the sum of these
@@ -1457,19 +1458,19 @@ On finite-rank states this is the usual bosonic Fock construction:
 $a(f)_{(-j-1)}$ adds the creation leg $f\otimes e_j$, while
 $a(f)_{(j)}$, $j\geq0$, contracts such a leg by $b$.
 Creation modes commute.  Their central commutator is
-\eqref{eq:micro-weyl-primitive-ope}; Wick's formula defines the
+\eqref{6.6}; Wick's formula defines the
 state--field map.  In particular, the divided-jet contraction is
 \begin{equation}
  a^{[j]}(f,z)a^{[k]}(g,w)
    \sim(-1)^j\binom{j+k}{j}
              \frac{b(f,g)}{(z-w)^{j+k+1}},
- \label{eq:micro-jet-contraction}
+ \label{6.9}
 \end{equation}
 and the Taylor coefficient of an uncontracted left jet is
 \begin{equation}
  a^{[j]}(f,w+\xi)
    =\sum_{a\geq0}\binom{j+a}{a}\xi^a a^{[j+a]}(f,w).
- \label{eq:micro-jet-taylor}
+ \label{6.10}
 \end{equation}
 
 Choose a Wick matching with $r$ cross-contractions.  If the total jet
@@ -1479,9 +1480,9 @@ Taylor degree $J+r-n-1$.  There are only finitely many such Taylor
 compositions for fixed input blocks and $n$.  The surviving particle
 number is $p+q-2r$, and its total jet degree is
 $d+e-J+(J+r-n-1)=d+e+r-n-1$.  Each coefficient is a finite sum of
-\eqref{eq:micro-cross-contraction}, permutations, symmetrizations, and
+\eqref{6.4}, permutations, symmetrizations, and
 jet-label shifts.  All are bounded between the specified blocks by
-\eqref{eq:micro-cross-bound}.  This proves the target and continuity
+\eqref{6.5}.  This proves the target and continuity
 claims.  Since $J\leq d+e$, it also proves the uniform truncation.
 
 Finite-rank tensors are dense in every block, so all mode maps extend
@@ -1490,11 +1491,11 @@ vacuum and translation identities pass to these extensions.  The same
 argument applies to the Borcherds identity.  For fixed input blocks
 and mode indices, every normally infinite sum in that identity has
 only finitely many nonzero terms, uniformly in the finite-rank
-approximations, by \eqref{eq:micro-uniform-truncation}.  Every surviving
+approximations, by \eqref{6.8}.  Every surviving
 term is a composition of the bounded bilinear maps just constructed.
 Hence its finite-rank equality passes to the limits.  This proves the
 vertex-algebra axioms, including locality, on
-\eqref{eq:micro-weyl-state-space}.
+\eqref{6.3}.
 \end{proof}
 
 The $(-1)$th product of two composite states is not in general just
@@ -1504,7 +1505,7 @@ $b(a,b)=1$ and $A=a(a)$, $B=a(b)$, then
 \begin{equation}
 (:A^2:)_{(-1)}(:B^2:)
        =:A^2B^2:+4:(\partial A)B:.
- \label{eq:micro-normal-product-correction}
+ \label{6.11}
 \end{equation}
 These finite corrections are included in the theorem.  The products
 of a \emph{primitive} creation mode with a state add one leg without
@@ -1522,32 +1523,32 @@ and multipliers of the microscopic state theorem:
  E_\delta\phi_n=
  \frac{\mathbf1_{I_{\delta,n}}}
       {\sqrt{|n|\log(1+1/|n|)}}.
- \label{eq:micro-exact-weyl-embedding}
+ \label{6.12}
 \end{equation}
 Both the auxiliary metric and $b$ are preserved exactly.  In
 particular the reflection condition makes
 $b(E_\delta\phi_n,E_\delta\phi_m)=i\gamma\delta_{n+m,0}/n$,
 including the sign for $n<0$.  Extend $E_\delta$ to jets and symmetric
-tensors.  Theorem~\ref{thm:micro-weyl-completion} and the Wick formula
+tensors.  Theorem~\ref{thm:6.1} and the Wick formula
 give an exact isometric vertex-algebra embedding on every block:
 \begin{equation}
  E_\delta(u_{(n)}v)=(E_\delta u)_{(n)}(E_\delta v),
  \qquad E_\delta T=TE_\delta.
- \label{eq:micro-exact-mode-embedding}
+ \label{6.13}
 \end{equation}
 
-\begin{theorem}[Strong convergence of every fixed OPE coefficient]
-\label{thm:micro-strong-ope}
+\begin{theorem}
+\label{thm:6.2}
 Suppose $E_\delta u_\delta\to u$ and $E_\delta v_\delta\to v$
 strongly in fixed finite sums of particle and jet blocks.  Then for
 every fixed $n\in\mathbb Z$,
 \begin{equation}
  E_\delta\bigl((u_\delta)_{(n)}v_\delta\bigr)
           \longrightarrow u_{(n)}v
- \label{eq:micro-all-modes-converge}
+ \label{6.14}
 \end{equation}
 strongly in the finite target sum prescribed by
-\eqref{eq:micro-mode-target}.  The statement also holds for any fixed
+\eqref{6.7}.  The statement also holds for any fixed
 finite iterated sequence of such products and translations.
 Consequently the microscopic heat theorem gives all fixed OPE
 coefficients of its fixed Taylor degrees, including regular
@@ -1560,7 +1561,7 @@ For a bounded bilinear mode map $M$, the difference is bounded by
            +\|u\|\,\|E_\delta v_\delta-v\|\bigr).
 \]
 The two convergent sequences are bounded.  Apply
-\eqref{eq:micro-exact-mode-embedding} and induction for iterated
+\eqref{6.13} and induction for iterated
 products.  Fixed translations are bounded between the required
 blocks.  The strong state theorem supplies the stated hypothesis
 for the microscopic heat kernels, with no additional tail estimate.
@@ -1574,13 +1575,13 @@ $B_t=W_2(t)$.  Wick matching gives
 \begin{align}
  A_f(z)B_t(w)
    &\sim\frac{2A_{C_1(f,t)}(w)}{z-w},
- \label{eq:micro-linear-quadratic-ope}\\
+ \label{6.15}\\
  B_t(z)B_s(w)
    &\sim\frac{2C_2(t,s)}{(z-w)^2}
        +\frac{4W_2(\operatorname{Sym}C_1(t,s))(w)}{z-w}.
- \label{eq:micro-quadratic-ope}
+ \label{6.16}
 \end{align}
-The simple-pole kernel in \eqref{eq:micro-linear-quadratic-ope}
+The simple-pole kernel in \eqref{6.15}
 changes sign when the two fields are reversed.  Similarly,
 $C_2(s,t)=C_2(t,s)$ and
 $\operatorname{Sym}C_1(s,t)=-\operatorname{Sym}C_1(t,s)$.
@@ -1590,7 +1591,7 @@ $2(T\Omega S-S\Omega T)$ and the central coefficient is
 $-2\operatorname{tr}(T\Omega S\Omega)$.  This provides a direct
 matrix check of the signs, Jacobi identity, and invariant central
 pairing.  The corresponding operator products extend by
-\eqref{eq:micro-cross-bound}; no finite-dimensional closure assumption
+\eqref{6.5}; no finite-dimensional closure assumption
 is imposed on the heat profiles.
 
 This has a precise continuous-current interpretation.  Factor the
@@ -1609,13 +1610,13 @@ bilinear real-basis pairing, not for the Hermitian metric.  Define
 \]
 The kernel in $J_A$ is symmetric and Hilbert--Schmidt, and conversely
 every symmetric Hilbert--Schmidt quadratic kernel has this form.
-Equations \eqref{eq:micro-quadratic-ope} give
+Equations \eqref{6.16} give
 \begin{equation}
  J_A(z)J_B(w)\sim
        -\frac{\gamma^2\operatorname{Tr}(AB)}{2(z-w)^2}
        +\frac{\gamma J_{[A,B]}(w)}{z-w},\qquad
  J_A(z)A_f(w)\sim\frac{\gamma A_{Af}(w)}{z-w}.
- \label{eq:micro-hs-current-algebra}
+ \label{6.17}
 \end{equation}
 Indeed, with $A=2T\Omega_0$ and $B=2S\Omega_0$, the simple-pole
 kernel $R=2(T\Omega_0S-S\Omega_0T)$ satisfies
@@ -1627,8 +1628,7 @@ continuous affine current algebra of these symplectic operators.
 The definition of $J_A$ does not divide by $\gamma$, so it is also
 valid formally in $\hbar_{\rm can}$.  At $\gamma=1$ the finite-rank
 restriction is the standard trace-normalized level $-1/2$
-symplectic-boson construction; see Weiner~\cite[Chapter II,
-Theorem 2.1 and equations (2.31)--(2.36)]{WeinerSymplectic1994}.
+symplectic-boson construction; see Weiner~\cite{WeinerSymplectic1994}.
 This identifies a current sector in the admitted completion, rather
 than a new finite-rank affine construction or an assertion that the
 particular heat-quadratic family is itself closed.
@@ -1644,27 +1644,27 @@ Their simple-pole coefficient is the primitive field with kernel
    =2i\gamma\int_{\mathbb R}\frac{dx}{x}
        \mathscr A_{\tau,1}(x)\mathscr A_{\sigma,2}(-x,y)
                        \widehat f(x)\widehat g(y-x).
- \label{eq:micro-heat-noncentral-kernel}
+ \label{6.18}
 \end{equation}
-It belongs to $H$ by \eqref{eq:micro-cross-bound}.  At $x=a>0$,
+It belongs to $H$ by \eqref{6.5}.  At $x=a>0$,
 $y=-a$, the coefficient before the test factors is exactly
 \begin{equation}
  -8i\pi\gamma\,a
        D(\sqrt\tau a/2)D(\sqrt\sigma a/2)\ne0,
- \label{eq:micro-heat-noncentral-value}
+ \label{6.19}
 \end{equation}
 using the two Dawson formulas in the microscopic theorem.  Choose
 nonnegative smooth Fourier bumps near $a$ and $-2a$.  On a
 sufficiently small output interval near $-a$, continuity and a fixed
-sign of the real factor in \eqref{eq:micro-heat-noncentral-kernel}
+sign of the real factor in \eqref{6.18}
 show that the resulting $h$ is nonzero.  This exhibits a noncentral
 OPE coefficient at first order in $\hbar_{\rm can}$, rather than
 inferring nonlinearity only from a vacuum cumulant.
 
 \subsection{The heat sources generate the entire completed algebra}
 
-\begin{theorem}[Identification of the generated microscopic algebra]
-\label{thm:micro-heat-generates-weyl}
+\begin{theorem}
+\label{thm:6.3}
 Fix one $\tau>0$.  The smallest vertex subalgebra of $V_{\rm fin}$
 that contains the first Taylor heat sources
 $\mathscr X_{\tau,1}[f]$, $f\in\mathcal S(\mathbb R)$, and is closed
@@ -1682,7 +1682,7 @@ $g\in C_c^\infty(\mathbb R\setminus\{0\})$, choose
 \begin{equation}
  \widehat f(x)=\frac{g(x)}{\mathscr A_{\tau,1}(x)},\qquad
  f(y)=\frac1{2\pi}\int_{\mathbb R}\widehat f(x)e^{-ixy}dx.
- \label{eq:micro-source-inversion}
+ \label{6.20}
 \end{equation}
 The quotient, extended by zero near the origin, is smooth and compactly
 supported, so $f$ is Schwartz in the prescribed Fourier convention.
@@ -1695,7 +1695,7 @@ Their modes $a(g)_{(-j-1)}$ add arbitrary finite jet legs.
 Iterated primitive creation modes thus give every finite-rank
 symmetric jet tensor.  Such tensors are dense in each $V_{p,d}$,
 which proves the result.  In particular, the larger kernel space
-needed for closure of \eqref{eq:micro-heat-noncentral-kernel} is
+needed for closure of \eqref{6.18} is
 explicitly identified by this theorem.
 \end{proof}
 
@@ -1714,16 +1714,16 @@ Two further completions have deliberately not been asserted.
 First, the Hilbert restriction gives a precise obstruction to an
 inner implementation of translation.
 
-\begin{theorem}[No conformal vector in the specified completion]
-\label{thm:micro-no-conformal-vector}
+\begin{theorem}
+\label{thm:6.4}
 There is no $\omega\in V_{\rm fin}$ such that $\omega_{(0)}=T$.
 Consequently $V_{\rm fin}$ has no conformal vector.  This statement
-concerns \eqref{eq:micro-weyl-state-space}; it does not preclude a
+concerns \eqref{6.3}; it does not preclude a
 stress tensor in a larger distributional completion.
 \end{theorem}
 \begin{proof}
 Project the action of $\omega_{(0)}$ on a primitive state to $V_{1,1}$.
-By \eqref{eq:micro-mode-target}, its only possible contribution is
+By \eqref{6.7}, its only possible contribution is
 from $\omega_{2,1}$.  The case $p=0$ would require $V_{0,2}=0$;
 for $p>0$ the primitive input allows at most one contraction, forcing
 $p=2$ and $d=1$.  Represent this block by a Hilbert tensor $K$ with
@@ -1735,14 +1735,14 @@ The contribution to $V_{1,1}$ is the jet-one primitive with kernel
 \begin{equation}
  M_K f=\sum_{a,b}K_{ab}
        \bigl[b(e_b,f)e_a-b(e_a,f)e_b\bigr].
- \label{eq:micro-stress-hs-action}
+ \label{6.21}
 \end{equation}
 The second term comes from Taylor expanding the remaining field
 after the derivative leg has contracted to a double pole.  In a
 real orthonormal basis for $L^2(dx/|x|)$, let the bounded linear
 operator $B$ be defined by
 $Bf(x)=i\gamma\operatorname{sgn}(x)f(-x)$.  Then
-\eqref{eq:micro-stress-hs-action} is $(K-K^{\mathsf T})Bf$.
+\eqref{6.21} is $(K-K^{\mathsf T})Bf$.
 It extends to a Hilbert--Schmidt operator on $H$, with norm at most
 $2|\gamma|\|K\|_{H\otimes_2H}$.  Translation on the same primitive
 subspace is $f\mapsto f\otimes e_1$, the identity between two copies
@@ -1760,7 +1760,7 @@ stress tensors that implement translation on these pairs are
  \left(:a(e_k)\partial a(f_k):
                    -:(\partial a(e_k))a(f_k):\right),\qquad
  \|\omega_N\|^2=\frac{N}{2|\gamma|^2}.
- \label{eq:micro-stress-cutoff-divergence}
+ \label{6.22}
 \end{equation}
 This displays the missing identity kernel directly.  The preceding
 proof also excludes attempts to implement $T$ with higher particle
@@ -1800,7 +1800,7 @@ $b(f,g)\ne0$, the Fock-convergent vectors
 have the formal Wick contraction factor
 \begin{equation}
  \exp\!\left(\frac{ab\,b(f,g)}{z-w}\right)
- \label{eq:micro-exponential-unbounded-poles}
+ \label{6.23}
 \end{equation}
 in $\mathcal E_f(a,z)\mathcal E_g(b,w)$.  At nonzero $ab$ this has
 arbitrarily high poles.  Even the vacuum scalar coefficient fails
@@ -1812,7 +1812,7 @@ supply the missing locality theorem.  The fixed-particle,
 finite-jet assertion above avoids that gap and already determines
 every fixed OPE coefficient of the microscopic heat expansion.
 \section{An interval-local current subalgebra inside the microscopic completion}
-\label{sec:micro-real-local-current}
+\label{sec:7}
 
 The microscopic Weyl algebra also contains an explicitly real-local
 family.  This construction uses the continuous real coordinate and
@@ -1828,18 +1828,18 @@ For $f\in C_c^\infty(\mathbb R)$ put
 \begin{equation}
  g_f(x)=x\widehat f(x),\qquad
  \mathsf j[f]=a(g_f).
- \label{eq:micro-local-current-definition}
+ \label{7.1}
 \end{equation}
 The origin is harmless because $g_f(x)=O(x)$, and rapid Fourier decay
 gives $g_f\in H$.
 
-\begin{proposition}[A genuine interval prefactorization subalgebra]
-\label{prop:micro-real-local-prefactorization}
+\begin{proposition}
+\label{thm:7.1}
 For each bounded open interval $U$, let $H_U$ be the closure in $H$ of
 $\{g_f:f\in C_c^\infty(U)\}$.  Let $V(U)$ be the algebraic direct sum
 of the fixed-particle, fixed-total-jet Hilbert blocks with every
 primitive leg in $H_U$, using the divided jets and Wick norm of
-Theorem~\ref{thm:micro-weyl-completion}.  Then $V(U)$ is a vertex
+Theorem~\ref{thm:6.1}.  Then $V(U)$ is a vertex
 subalgebra of $V_{\rm fin}$.  Interval inclusion induces inclusion of
 these subalgebras.  For pairwise disjoint intervals
 $U_1,\ldots,U_k\subset V$, Wick concatenation gives compatible
@@ -1857,10 +1857,10 @@ The primitive local operator product is
  \mathsf j[f](z)\mathsf j[g](w)
  &\sim-\frac{2\pi\gamma}{z-w}
                       \int_{\mathbb R}f(y)g'(y)\,dy,
- \label{eq:micro-local-current-ope}\\
+ \label{7.2}\\
  \mathsf j(y,z)\mathsf j(y',w)
  &\sim-\frac{2\pi\gamma\,\partial_y\delta(y-y')}{z-w},
- \label{eq:micro-local-current-distribution}
+ \label{7.3}
 \end{align}
 where the second formula is a distributional restatement of the
 first, not a Hilbert state at a sharp real point.
@@ -1871,12 +1871,12 @@ also give the strong fixed-degree-one comparison
  =iE_\delta\left(\sum_{n\ne0}(\delta n)
                   \widehat f(\delta n)\phi_n\right)
  \longrightarrow i\mathsf j[f],
- \label{eq:micro-local-current-physical-comparison}
+ \label{7.4}
 \end{equation}
 for every Schwartz $f$.  Thus $\mathsf j[f]$ is $-i$ times the
 microscopic limit of the smeared physical current.  The latter has
 the kernel $+2\pi\gamma\,\partial_y\delta(y-y')/(z-w)$, with the
-opposite sign to \eqref{eq:micro-local-current-distribution} precisely
+opposite sign to \eqref{7.3} precisely
 because of this phase.
 \end{proposition}
 \begin{proof}
@@ -1899,7 +1899,7 @@ identity and its contribution with one variable outside $U$ give
  &\ge 2\int_U |f(y)|^2
              \left(\frac1{y-a}+\frac1{b-y}\right)dy
  \ge\frac8{|U|}\|f\|_{L^2}^2.
- \label{eq:micro-supported-source-poincare}
+ \label{7.5}
 \end{align}
 The seminorm identity follows directly by Fourier transformation and
 $\int_{\mathbb R}(1-\cos xt)t^{-2}\,dt=\pi|x|$.
@@ -1925,7 +1925,7 @@ prefactorization structure maps.  Symplectic orthogonality of disjoint
 intervals is enough; Hilbert orthogonality is not being asserted.
 
 For the last comparison, $h(r)=\sum_{n\ne0}in\phi_ne^{inr}$ gives
-the exact series in \eqref{eq:micro-local-current-physical-comparison}.
+the exact series in \eqref{7.4}.
 Write $g(x)=x\widehat f(x)$.  Its embedded coefficient function is
 constant on $I_{\delta,n}$ with value
 $g(\delta n)/\sqrt{|n|\log(1+1/|n|)}$.  On every compact annulus
@@ -1951,7 +1951,7 @@ where $D$ is Dawson's integral.  Direct Fourier inversion gives
 \begin{equation}
  h=k_\tau*f,\qquad
  k_\tau(y)=i\sqrt{\pi/\tau}\,\operatorname{sgn}(y)e^{-y^2/\tau}.
- \label{eq:micro-heat-current-spreading}
+ \label{7.6}
 \end{equation}
 For example, if $f$ is nonzero, nonnegative, and supported in a bounded
 interval $U$, then $h(y)$ is nonzero for every $y>\sup U$ and every
@@ -1964,14 +1964,14 @@ a nonlocal current multiplier already in particle degree one.
 This section asserts interval prefactorization only.  It proves no
 factorization descent or local constancy, and supplies no new raviolo
 vertex-algebra identification.  The derivative-of-delta kernel in
-\eqref{eq:micro-local-current-distribution} belongs to the specified
+\eqref{7.3} belongs to the specified
 current subalgebra; it is not a replacement for the noncentral
 microscopic operator products of the nonlinear heat observables.
 % Extension proved from the affine compact-convergence/tightness bounds.
 % No full-frequency quantitative cumulant rate is asserted.
 
 \section{Mesoscopic interpolation between the two spatial limits}
-\label{sec:mesoscopic-uv}
+\label{sec:8}
 
 The two spatial scalings admit a common extension.  A test region may
 shrink in the original circle while still containing a diverging number
@@ -1986,19 +1986,19 @@ $f\in\mathcal S(\mathbb R)$, define
  f_\ell(r)=\ell^{-1/2}\sum_{k\in\mathbb Z}
                      f((r+2\pi k)/\ell),\qquad
  (f_\ell)_{-q}=\frac{\ell^{1/2}}{2\pi}\widehat f(\ell q).
- \label{eq:mesoscopic-smear}
+ \label{8.1}
 \end{equation}
 All test functions below use the same circle center; a common translation
 changes none of the statements.  The heat labels are fixed and positive.
 Write $C_{\tau,p}$ and $\mathcal K_p(\tau,\sigma)$ for the integrated
 source norm and physical central kernel already defined above.
 
-\begin{theorem}[Mesoscopic Gaussian limit]
-\label{thm:mesoscopic-gaussian}
+\begin{theorem}
+\label{thm:8.1}
 Suppose
 \begin{equation}
  \ell\longrightarrow0,\qquad h:=\delta/\ell\longrightarrow0.
- \label{eq:mesoscopic-regime}
+ \label{8.2}
 \end{equation}
 For each fixed Taylor degree,
 \begin{equation}
@@ -2006,7 +2006,7 @@ For each fixed Taylor degree,
  \|X_{\delta^2,\tau,p}[f_\ell]|0\rangle\|^2
  =\frac{C_{\tau,p}}{2\pi}
                          \int_{\mathbb R}|f(y)|^2\,dy.
- \label{eq:mesoscopic-norm}
+ \label{8.3}
 \end{equation}
 In particular every odd-degree state tends to zero in norm.  At
 separated holomorphic points, the limiting two-point function is
@@ -2016,12 +2016,12 @@ separated holomorphic points, the limiting two-point function is
          X_{\delta^2,\sigma,q}[g_\ell](w)\rangle
  =\delta_{pq}\frac{\mathcal K_p(\tau,\sigma)}{(z-w)^p}
                        \frac1{2\pi}\int_{\mathbb R}f(y)g(y)\,dy.
- \label{eq:mesoscopic-covariance}
+ \label{8.4}
 \end{equation}
 Every fixed-degree connected vacuum correlator with at least three
 insertions tends to zero.  Hence the full fixed-degree vacuum limit
 is the Gaussian system determined by
-\eqref{eq:mesoscopic-covariance}.
+\eqref{8.4}.
 
 For source Fourier transforms restricted to a fixed compact set in
 $\ell q$ and primitive edge momenta restricted to a fixed annulus in
@@ -2043,7 +2043,7 @@ Then
  \sup_{q,\delta}N_{\delta,\tau,p}(q)<\infty,\qquad
  N_{\delta,\tau,p}(q)\longrightarrow C_{\tau,p}
  \quad\text{whenever }\delta\to0\text{ and }\delta q\to0.
- \label{eq:mesoscopic-diagonal-regime}
+ \label{8.5}
 \end{equation}
 The second assertion is uniform for $|\delta q|\le a_\delta$ whenever
 $a_\delta\to0$.  To prove it, first insert smooth annular cutoffs in
@@ -2067,11 +2067,11 @@ Consequently
  \|X_{\delta^2,\tau,p}[f_\ell]|0\rangle\|^2
  =\frac{\ell}{4\pi^2}\sum_{q\in\mathbb Z}
        |\widehat f(\ell q)|^2N_{\delta,\tau,p}(q).
- \label{eq:mesoscopic-norm-sum}
+ \label{8.6}
 \end{equation}
 On $|\ell q|\le M$ the total rescaled momentum obeys
 $|\delta q|\le hM\to0$, so
-\eqref{eq:mesoscopic-diagonal-regime} replaces the last factor by
+\eqref{8.5} replaces the last factor by
 $C_{\tau,p}$ uniformly.  Schwartz decay controls the complementary
 sum uniformly: for any large $N$ its absolute value is bounded by a
 constant times
@@ -2085,7 +2085,7 @@ First taking the limit at fixed $M$, and then $M\to\infty$, gives
 This proves the norm formula.  The physical two-point sum pairs $q$
 with $-q$ and has factors
 $\widehat f(\ell q)\widehat g(-\ell q)$, so the same proof and
-Fourier inversion give \eqref{eq:mesoscopic-covariance}.
+Fourier inversion give \eqref{8.4}.
 Unequal Wick degrees have zero two-point contraction exactly.
 
 Consider now one connected Wick graph with $v\ge3$ vertices and
@@ -2114,7 +2114,7 @@ factor.  Compact boundedness of the affine tensors therefore gives
  \le C_{a,R,\mathbf p,\mathbf z}\,
  \delta^{-v/2}\delta^e\delta^{-(e-v+1)}
  =C_{a,R,\mathbf p,\mathbf z}\delta^{v/2-1}.
- \label{eq:mesoscopic-fixed-external-count}
+ \label{8.7}
 \end{equation}
 A bridge would carry a sum of external momenta.  Its rescaled
 absolute value is at most $vhM$, so bridges in fact disappear from
@@ -2124,13 +2124,13 @@ consistent with, and stronger than needed for, the uniform bound.
 There are at most $C_M\ell^{-(v-1)}$ external tuples satisfying
 the source support and their single total-momentum constraint.
 Their Fourier coefficients have product bounded by $C\ell^{v/2}$.
-Combining this with \eqref{eq:mesoscopic-fixed-external-count} yields
+Combining this with \eqref{8.7} yields
 \begin{equation}
  |\mathrm{Graph}_\delta[f_{1,\ell},\ldots,f_{v,\ell}]|
  \le C_{a,R,M,\mathbf p,\mathbf z}
  \delta^{v/2-1}\ell^{1-v/2}
  =C_{a,R,M,\mathbf p,\mathbf z}h^{v/2-1}.
- \label{eq:mesoscopic-window-rate}
+ \label{8.8}
 \end{equation}
 
 Both cutoffs can now be removed using estimates already proved,
@@ -2150,7 +2150,7 @@ is a continuous multilinear contraction of its Hilbert tensors.
 Replacing one input at a time therefore bounds the total graph error
 by these small state errors times the uniformly bounded remaining
 state norms.  Choose the cutoffs first, then send $h\to0$ in
-\eqref{eq:mesoscopic-window-rate}, and finally remove the cutoffs.
+\eqref{8.8}, and finally remove the cutoffs.
 Every connected graph tends to zero.  There are only finitely many
 graphs at the fixed degrees in question.  Disconnected graphs then
 give precisely the pair partitions of the limiting covariance,
@@ -2159,22 +2159,22 @@ proving the Gaussian assertion.
 
 The number $\ell/\delta$ is, up to a fixed heat-label factor, the
 number of heat lengths resolved by the test region.  Formula
-\eqref{eq:mesoscopic-window-rate} is the corresponding graph-level
+\eqref{8.8} is the corresponding graph-level
 central-limit scaling.  Only its vanishing consequence has been
 proved without frequency windows; a full-frequency asymptotic
 coefficient or rate would require additional quantitative bounds.
 
 \subsection{The finite-ratio endpoint and the representation change}
 
-\begin{proposition}[Microscopic endpoint]
-\label{prop:mesoscopic-finite-ratio}
+\begin{proposition}
+\label{thm:8.2}
 If $\ell/\delta\to c\in(0,\infty)$, then under the weighted cell
 isometries of the microscopic theorem the same source converges
 strongly at each fixed degree to the continuum Wick tensor
 \begin{equation}
  \sqrt c\,\mathscr A_{\tau,p}(\mathbf x)
                 \widehat f\left(c\textstyle\sum_i x_i\right).
- \label{eq:mesoscopic-finite-c-tensor}
+ \label{8.9}
 \end{equation}
 All its fixed-degree vacuum correlators have the corresponding Wick
 limits.  In particular the previously established nonzero microscopic
@@ -2195,7 +2195,7 @@ correlator assertion.
 \end{proof}
 
 In contrast, in the mesoscopic regime of
-Theorem~\ref{thm:mesoscopic-gaussian} the states are weakly zero under
+Theorem~\ref{thm:8.1} the states are weakly zero under
 that same continuum embedding.  Here is a direct proof which does not
 assume strong convergence.  Truncate the source Fourier transform to
 $|\ell q|\le M$.  The embedded step tensor is supported in
@@ -2211,7 +2211,7 @@ tends to zero.  Uniform state norms and Cauchy--Schwarz imply weak
 convergence to zero for the truncated tensors.  The uniform source
 Fourier tail estimate removes the truncation.  For every nonzero
 $f$ and even degree with $C_{\tau,p}>0$, the norm limit in
-\eqref{eq:mesoscopic-norm} is positive, hence there is no strong
+\eqref{8.3} is positive, hence there is no strong
 limit in this continuum Hilbert space.  The Gaussian vacuum system
 is a new limiting representation, rather than a nonzero strong
 limit of those old states.  Odd degrees, whose norms vanish, do
@@ -2227,7 +2227,7 @@ assert strong convergence of the mesoscopic Borel states in the
 continuum Hilbert space or convergence of the unmodified infinite
 Wick field.
 \section{Point sources and smears narrower than a heat cell}
-\label{app:local-source-diagnostics}
+\label{sec:9}
 
 These statements concern admission of the specified sources as vacuum
 states in the given Hilbert representation. They do not rule out
@@ -2241,7 +2241,7 @@ source $f=e^{-iqr}$, the first Taylor coefficient is
  T^{(q)}_{t,1}(q)
  =-q^2\sum_{m\in\mathbb Z}\int_0^t
        e^{-s m^2-(t-s)(m+q)^2}\,ds.
- \label{eq:point-source-linear-Duhamel}
+ \label{9.1}
 \end{equation}
 This follows from the linear Miura perturbation $\phi''$, whose
 $q$th Fourier coefficient is $-q^2\phi_q$. The coefficient at $q=0$
@@ -2254,7 +2254,7 @@ even-$q$ resonance, is
             \frac{e^{-tm^2}}{k^2-4m^2}
   -\mathbf1_{2\mid k}(1+tk^2)e^{-tk^2/4}.
  \quad}
- \label{eq:point-source-linear-exact}
+ \label{9.2}
 \end{equation}
 The series is absolutely convergent; it is not a principal-value
 prescription.
@@ -2271,7 +2271,7 @@ and using $m\mapsto-m$ gives
  -\mathbf1_{2\mid k}tk^2e^{-tk^2/4}.
 \]
 Pairing positive and negative $m$ yields
-\eqref{eq:point-source-linear-exact}; when $k$ is even, the unpaired
+\eqref{9.2}; when $k$ is even, the unpaired
 positive term $m=k/2$ supplies the additional
 $-e^{-tk^2/4}$.
 
@@ -2279,7 +2279,7 @@ Uniformly for $t$ in any compact subinterval of $(0,\infty)$,
 \begin{equation}
  T^{(q)}_{t,1}(q)=-2\Theta(t)+O(|q|^{-2}),
        \qquad |q|\to\infty.
- \label{eq:point-source-linear-asymptotic}
+ \label{9.3}
 \end{equation}
 To see the uniformity, split the symmetric sum at $m=k/4$. Below
 that point, $k^2-4m^2\ge3k^2/4$ and subtracting the limiting term
@@ -2303,7 +2303,7 @@ $\|\phi_q\|^2=c_0/|q|$, its cutoff squared norm is therefore
 \begin{equation}
  c_0\sum_{0<|q|\le M}\frac{|T^{(q)}_{t,1}(q)|^2}{|q|}
        =8c_0\Theta(t)^2\log M+O_t(1).
- \label{eq:point-source-log-divergence}
+ \label{9.4}
 \end{equation}
 It diverges for every positive heat time. Consequently the sharp
 pointwise heat-density source is not an admitted Hilbert vacuum state
@@ -2336,7 +2336,7 @@ $0<\delta\le1$,
 \begin{equation}
  I_{p,Q},\ I^\delta_{p,q}
  \le C_p\frac{[\log(2+|Q|)]^{p-1}}{1+|Q|}.
- \label{eq:conditional-affine-decay}
+ \label{9.5}
 \end{equation}
 
 This is a direct strengthening of the affine tail proof. On a dyadic
@@ -2352,7 +2352,7 @@ unchanged because it is performed after replacing the eliminated
 large coordinates by their shell bounds. For $p=1$ the uniform and
 soft bounds give $C\min\{|Q|(1+|Q|)^2,|Q|^{-1}\}$, which is bounded
 by $C/(1+|Q|)$ after adjustment of the constant. This proves
-\eqref{eq:conditional-affine-decay} in both settings.
+\eqref{9.5} in both settings.
 
 \subsection{A source narrower than the heat cell}
 
@@ -2368,16 +2368,16 @@ Exact Fourier normalization and grouping by total momentum give
  \|X_{\varepsilon,\tau,p}[f_\ell]|0\rangle\|^2
  =p!c_0^p\,b\delta\sum_{q\in\mathbb Z}
        |\widehat f(b\delta q)|^2 I^\delta_{p,q}.
- \label{eq:subheat-exact-norm}
+ \label{9.6}
 \end{equation}
-Equation \eqref{eq:conditional-affine-decay} implies
+Equation \eqref{9.5} implies
 \begin{equation}
  \boxed{\quad
  \|X_{\varepsilon,\tau,p}[f_\ell]|0\rangle\|^2
  \le C_{p,f}\,\frac\ell\delta
        \left[\log\left(2+\frac\delta\ell\right)\right]^p.
  \quad}
- \label{eq:subheat-state-bound}
+ \label{9.7}
 \end{equation}
 In particular this norm tends to zero for each fixed Taylor degree
 when $\ell/\delta\to0$.
@@ -2393,7 +2393,7 @@ reduces the sum to a constant plus
 The interval $x\le b^{-1}$ contributes at most
 $C_p[\log(2+b^{-1})]^p$. On the remaining interval set $y=bx$;
 Schwartz decay bounds it by a constant times the same expression.
-Multiplication by $b$ proves \eqref{eq:subheat-state-bound}.
+Multiplication by $b$ proves \eqref{9.7}.
 
 The smears in this last result have amplitude $\ell^{-1/2}$ and
 uniformly bounded $L^2$ norm. An approximation to the delta source has
@@ -2402,7 +2402,7 @@ point-source logarithmic divergence concern different source strengths.
 Both are Hilbert-state statements about the specified observable and
 representation, with no prohibition on distribution-valued fields.
 \section{Source spaces and the three Borel spatial limits}
-\label{app:source-spaces-borel-regimes}
+\label{sec:10}
 
 \subsection{The fixed-time linear source space is exactly \texorpdfstring{$H^{-1/2}$}{H(-1/2)}}
 
@@ -2415,7 +2415,7 @@ momenta are orthogonal in the auxiliary state norm. In degree one,
        \frac{|f_{-q}|^2|T^{(q)}_{t,1}(q)|^2}{|q|}.
 \]
 The positive Duhamel integrand in
-\eqref{eq:point-source-linear-Duhamel} shows that
+\eqref{9.1} shows that
 $T^{(q)}_{t,1}(q)<0$ for every $q\ne0$. Its limit
 $-2\Theta(t)$ is nonzero. Therefore there are constants
 $0<a_t\le b_t<\infty$ such that
@@ -2425,20 +2425,20 @@ $0<a_t\le b_t<\infty$ such that
 The linear state is consequently admitted if and only if
 \begin{equation}
  \sum_{q\ne0}\frac{|f_q|^2}{|q|}<\infty.
- \label{eq:linear-source-sharp-Sobolev}
+ \label{10.1}
 \end{equation}
 This is exactly the mean-zero $H^{-1/2}(S^1)$ Fourier condition.
 The constant source mode does not enter degree one. The equivalence
 is at fixed $t$; a lower constant uniform as $t\downarrow0$ is not
 asserted. A periodic delta source fails this condition logarithmically,
-with the exact coefficient in \eqref{eq:point-source-log-divergence}.
+with the exact coefficient in \eqref{9.4}.
 
 For higher fixed degree, conditional affine decay gives the sufficient
 condition
 \begin{equation}
  \sum_{q\in\mathbb Z}|f_q|^2
        \frac{[\log(2+|q|)]^{p-1}}{1+|q|}<\infty.
- \label{eq:higher-source-sufficient}
+ \label{10.2}
 \end{equation}
 To apply the estimate at a fixed heat time one may set $\delta=1$,
 $\tau=t$ in the exact affine tensor formulas. Constants may depend
@@ -2453,12 +2453,12 @@ is involved in this fixed-time source statement.
 Since every fixed logarithmic power is bounded by a constant times
 $(1+|q|)^{2\epsilon}$, every source in
 $H^{-1/2+\epsilon}(S^1)$, $\epsilon>0$, satisfies
-\eqref{eq:higher-source-sufficient} for every fixed $p$.
+\eqref{10.2} for every fixed $p$.
 For rough sources these formulas define continuous extensions of the
 Wick Taylor states from smooth Fourier cutoffs. They do not claim
 that multiplication by a distribution is a bounded operator in the
 classical heat trace. The estimate here first proves sufficiency;
-section~\ref{sec:sharp-all-degree-source} supplies the complementary
+section~\ref{sec:11} supplies the complementary
 lower bound and proves necessity at every fixed degree. That sharp
 domain statement still does not prove convergence of an unrestricted
 degree sum or a degree-uniform Borel bound for every such rough source.
@@ -2481,7 +2481,7 @@ has a common disk $|u|<A^{-1}$ throughout the following regimes.
 The heat labels are restricted to a fixed compact subset of $(0,\infty)$.
 
 If $c_\delta\to0$, each fixed degree tends to zero in norm by
-\eqref{eq:subheat-state-bound}. The uniform geometric Borel tail
+\eqref{9.7}. The uniform geometric Borel tail
 then proves strong convergence of the entire Borel state to zero.
 This is true in the original representation and after any isometric
 cell embedding.
@@ -2526,7 +2526,7 @@ and $\delta\to0$, with fixed positive $\tau$. Then
  \sim \frac{8\pi c_0}{\tau}|\widehat f(0)|^2
                          c\log(1/c),
  \quad}
- \label{eq:sharp-subheat-linear}
+ \label{10.3}
 \end{equation}
 provided $\widehat f(0)\ne0$. If $\widehat f(0)=0$, the same argument
 gives the stronger upper bound $O(c)$.
@@ -2551,7 +2551,7 @@ Since its scalar integral has a fixed sign,
  \le r_\delta|\mathscr A_{\tau,1}(Q)|,
  \qquad
  r_\delta=2\sum_{k\ge1}e^{-\pi^2k^2/(\tau\delta^2)}.
- \label{eq:linear-affine-relative-Poisson}
+ \label{10.4}
 \end{equation}
 This estimate is uniform in every external integer $q$.
 It remains useful even if $c$ tends to zero faster than exponentially.
@@ -2564,7 +2564,7 @@ The endpoint Gaussian integral, or the Dawson expansion, gives
 \]
 Subtracting $(4\pi/\tau)\mathbf1_{|Q|\ge1}$ therefore leaves,
 after division by $|Q|$, an integrable function with uniformly
-bounded lattice sums. By \eqref{eq:subheat-exact-norm}, the main
+bounded lattice sums. By \eqref{9.6}, the main
 remaining sum is
 \[
  \frac{4\pi c_0c}{\tau}
@@ -2580,21 +2580,21 @@ Comparison with its one-dimensional integral gives
 uniformly for $0<\delta\le1$. One can verify the uniform error by
 integrating the derivative of the summand: the symmetric numerator
 has zero first derivative at the origin and has Schwartz decay.
-Together with \eqref{eq:linear-affine-relative-Poisson}, this gives
+Together with \eqref{10.4}, this gives
 \[
  \|X_{\delta^2,\tau,1}[f_\ell]|0\rangle\|^2
  =\frac{8\pi c_0}{\tau}|\widehat f(0)|^2c\log(1/c)
        +O_{f,\tau}(c)
        +O_{f,\tau}(r_\delta|\widehat f(0)|^2c\log(1/c)).
 \]
-Since $r_\delta\to0$, this proves \eqref{eq:sharp-subheat-linear}.
+Since $r_\delta\to0$, this proves \eqref{10.3}.
 When $\widehat f(0)=0$, the weighted source integral is finite at
 the origin, and its relative Poisson error is absorbed into $O(c)$.
 All assertions in this section concern positive auxiliary state norms
 or the previously specified vacuum germs; they impose no positivity
 condition on the physical bilinear pairing.
 \section{The sharp source domain at every fixed Taylor degree}
-\label{sec:sharp-all-degree-source}
+\label{sec:11}
 
 The sufficient higher-degree logarithmic source condition can be
 sharpened to a necessary and sufficient condition. The key is a
@@ -2607,15 +2607,15 @@ ordered symmetric tensor of the weighted heat-kernel diagonal, with
 the same $1/p!$ convention as before. Put
 $\Theta(t)=\sum_{r\in\mathbb Z}e^{-tr^2}$.
 
-\begin{lemma}[Uniform one-sided high-frequency limit]
-\label{lem:one-sided-affine-limit}
+\begin{lemma}
+\label{thm:11.1}
 Fix $p\ge1$ and a compact positive heat-time interval. Uniformly over
 all positive integer labels $n_1,\ldots,n_p$ with
 $K=\min_i n_i\to\infty$,
 \begin{equation}
  T^{(q)}_{t,p}(\mathbf n)
    =\frac{(-2)^p}{p!}\Theta(t)+O_p(K^{-1}).
- \label{eq:one-sided-affine-limit}
+ \label{11.1}
 \end{equation}
 The constant is independent of all ratios between the external
 frequencies. The same assertion holds after reversing all labels.
@@ -2631,7 +2631,7 @@ coefficient is
                  e^{-\sum_{j=0}^p s_ja_j}\,d^ps,
  \qquad
  P_k=2^p\prod_{i=1}^p n_i\prod_{i=0}^{p-1}(k+S_i).
- \label{eq:positive-path-duhamel}
+ \label{11.2}
 \end{equation}
 The full tensor is the average of this expression over the $p!$
 orders. All $S_j$ are strictly increasing. For distinct energies
@@ -2648,7 +2648,7 @@ The positive increments give the useful bound
 \begin{equation}
  \left|\frac{\prod_{i=1}^p n_i}
                   {\prod_{i\ne j}d_i}\right|\le1.
- \label{eq:positive-prefix-bound}
+ \label{11.3}
 \end{equation}
 Indeed, the denominators to the left are the successive reverse
 partial sums ending at $n_j$, and those to the right are the
@@ -2660,12 +2660,12 @@ For $j=p$ put $T_i=n_i+\cdots+n_p$. The residue coefficient is
  R_p(r)=(-2)^p\prod_{i=1}^p\frac{n_i}{T_i}
                   \prod_{i=1}^p
                   \frac{1-r/T_i}{1-2r/T_i}.
- \label{eq:positive-final-plateau}
+ \label{11.4}
 \end{equation}
 For $|r|\le K/4$ it differs from
 $(-2)^p\prod_i n_i/T_i$ by at most $C_p|r|/K$.
 For $j<p$ the incoming momentum at the $j$th vertex is $r$;
-using \eqref{eq:positive-prefix-bound} gives
+using \eqref{11.3} gives
 \[
  |R_j(r)|\le C_p|r|/K,\qquad |r|\le K/4.
 \]
@@ -2679,11 +2679,11 @@ absolute value at least one, and
 \[
  \left|\frac{r+d_i}{d_i+2r}\right|\le1+|r|.
 \]
-Equation~\eqref{eq:positive-prefix-bound}, with the unpaired factor
+Equation~\eqref{11.3}, with the unpaired factor
 $r/(d_p+2r)$ for $j<p$, therefore gives
 \begin{equation}
  |R_j(r)|\le 2^p(1+|r|)^p
- \label{eq:positive-residue-global-bound}
+ \label{11.5}
 \end{equation}
 for every nondegenerate integer $r$, uniformly in all external labels.
 
@@ -2695,13 +2695,13 @@ energy as $a=r^2$, its full confluent contribution is
  P_k e^{-ta}
  \frac{t-\sum_{m\ne j,l}(a_m-a)^{-1}}
       {\prod_{m\ne j,l}(a_m-a)}.
- \label{eq:positive-confluent-term}
+ \label{11.6}
 \end{equation}
 All remaining energy differences are nonzero integers. Removing
 the colliding factor from the proof of
-\eqref{eq:positive-residue-global-bound} introduces only
+\eqref{11.5} introduces only
 $|d_l|=2|r|$ and one additional factor at most $1+|r|$.
-Thus the absolute value of \eqref{eq:positive-confluent-term} is
+Thus the absolute value of \eqref{11.6} is
 bounded by
 \[
  C_p(1+t)(1+|r|)^{p+2}e^{-tr^2}.
@@ -2721,7 +2721,7 @@ The elementary size-biased permutation identity is
 \]
 It follows by conditioning on the first chosen label and induction.
 Its permutation average is $1/p!$, proving
-\eqref{eq:one-sided-affine-limit}. Simultaneous reversal of all
+\eqref{11.1}. Simultaneous reversal of all
 external labels and $k$ preserves each drift vertex and energy,
 so the negative-frequency assertion follows.
 \end{proof}
@@ -2733,8 +2733,8 @@ Define the nonnegative conditional tensor norm
  \frac{|T^{(q)}_{t,p}(\mathbf n)|^2}{\prod_i|n_i|}.
 \]
 
-\begin{theorem}[Exact logarithmic source criterion]
-\label{thm:sharp-all-degree-source}
+\begin{theorem}
+\label{thm:11.2}
 For every fixed $t>0$ and integer $p\ge1$, there are positive
 constants $a_{t,p},b_{t,p}$ and $Q_{t,p}$ such that
 \begin{equation}
@@ -2742,14 +2742,14 @@ constants $a_{t,p},b_{t,p}$ and $Q_{t,p}$ such that
  \le I_{t,p}(q)\le
  b_{t,p}\frac{[\log(2+|q|)]^{p-1}}{1+|q|},
  \qquad |q|\ge Q_{t,p}.
- \label{eq:sharp-conditional-source-norm}
+ \label{11.7}
 \end{equation}
 Consequently the fixed-degree Wick state defined by Fourier cutoff
 is admitted if and only if
 \begin{equation}
  \sum_{q\ne0}|f_q|^2
    \frac{[\log(2+|q|)]^{p-1}}{1+|q|}<\infty.
- \label{eq:sharp-all-degree-source-condition}
+ \label{11.8}
 \end{equation}
 The constant source coefficient is finite and does not affect
 membership; for odd $p$ its contribution is identically zero.
@@ -2760,7 +2760,7 @@ every exceptional small Fourier mode.
 \begin{proof}
 The upper bound is the already proved conditional affine norm
 estimate at fixed heat time. By
-Lemma~\ref{lem:one-sided-affine-limit}, choose $K$ so large that
+Lemma~\ref{thm:11.1}, choose $K$ so large that
 $|T^{(q)}_{t,p}|$ is uniformly bounded below by half the nonzero
 limit whenever every $n_i\ge K$.
 For $q$ large, restrict $n_1,\ldots,n_{p-1}$ independently to
@@ -2796,7 +2796,7 @@ $H^{-1/2+\epsilon}$ with $\epsilon>0$. These statements follow by
 the integral test after $s=\log q$.
 
 Thus the simultaneous fixed-degree source domain is the intersection
-of the spaces \eqref{eq:sharp-all-degree-source-condition} over all
+of the spaces \eqref{11.8} over all
 $p$, which lies strictly inside $H^{-1/2}$ and strictly contains the
 union of the stronger Sobolev spaces $H^{-1/2+\epsilon}$.
 This intersection does not by itself provide a degree-uniform Borel
@@ -2805,13 +2805,13 @@ disk uses its stated $L^2$ control and remains a separate theorem.
 
 \subsection{The exact conditional norm coefficient}
 
-\begin{theorem}[Exact conditional norm asymptotic]
+\begin{theorem}
 For every fixed $p\ge1$ and $t>0$, as $q\to\pm\infty$,
 \begin{equation}
  I_{t,p}(q)\sim
  \frac{p\,2^{3p-1}}{(p!)^2}\Theta(t)^2
                   \frac{(\log|q|)^{p-1}}{|q|}.
- \label{eq:exact-conditional-source-asymptotic}
+ \label{11.9}
 \end{equation}
 \end{theorem}
 \begin{proof}
@@ -2836,12 +2836,12 @@ has the exact expression
  c_q(s)=
  \frac{\Gamma(1-2s)\Gamma(q+s)}
  {\Gamma(s)\Gamma(1-s)\Gamma(q+1-s)}.
- \label{eq:harmonic-convolution-gamma}
+ \label{11.10}
 \end{equation}
 For $0<s<1/2$, expand
 $(1-re^{i\theta})^{-s}(1-re^{-i\theta})^{-s}$ and sum the
 resulting hypergeometric coefficient at $r=1$ by its Euler beta
-integral. This gives \eqref{eq:harmonic-convolution-gamma};
+integral. This gives \eqref{11.10};
 analytic continuation gives the stated neighborhood of zero.
 All differentiations there are dominated by an integrable small
 power of $|\theta|$ times a fixed logarithm.
@@ -2854,7 +2854,7 @@ Cauchy differentiation in $s$ yields
 \begin{equation}
  S_p(q)=\left.\partial_s^p c_q(s)\right|_{s=0}
  \sim\frac{p\,2^{p-1}(\log q)^{p-1}}q.
- \label{eq:harmonic-convolution-asymptotic}
+ \label{11.11}
 \end{equation}
 On a fixed circle $|s|=\rho<1/2$, the differentiated gamma-ratio
 remainder is $O_{p,\rho}(q^{2\rho-2})=o(q^{-1})$.
@@ -2882,15 +2882,15 @@ minimum magnitude tending uniformly to infinity. On this set the
 heat tensor tends to $(-2)^p\Theta(t)/p!$.
 
 The global fixed-time tensor bound controls the excluded mass.
-By \eqref{eq:harmonic-convolution-asymptotic}, the fraction outside
+By \eqref{11.11}, the fraction outside
 the one-hard-frequency region has upper limit $1-a^{p-1}$; the
 additional logarithmic exclusions can be arbitrarily small.
 Taking $q\to\infty$, then removing those exclusions, and finally
 $a\uparrow1$ shows that the squared heat tensor converges in mean,
 under the full conditional harmonic measure, to
 $4^p\Theta(t)^2/(p!)^2$. Multiplying by
-\eqref{eq:harmonic-convolution-asymptotic} proves
-\eqref{eq:exact-conditional-source-asymptotic}. For $p=1$ the
+\eqref{11.11} proves
+\eqref{11.9}. For $p=1$ the
 statement is directly the linear high-frequency limit, with no
 soft legs.
 \end{proof}
@@ -2901,7 +2901,7 @@ frequencies are retained, its degree-$p$ squared norm is
 \begin{equation}
  \left\|\mathcal Q_{t,p}[(\delta_0)_{|q|\le M}]|0\rangle\right\|^2
  \sim\frac{(8c_0)^p}{p!}\Theta(t)^2(\log M)^p.
- \label{eq:source-momentum-point-asymptotic}
+ \label{11.12}
 \end{equation}
 Here summing both signs and
 $\sum_{q\le M}(\log q)^{p-1}/q\sim(\log M)^p/p$
@@ -2917,13 +2917,13 @@ coefficients $1/(2\pi)$, and cut off every primitive frequency by
 $0<|n_i|\le M$. The physical $2\pi$ source factor then cancels the
 Fourier coefficient of $\delta_0$.
 
-\begin{proposition}[All-degree point-source norm asymptotic]
-\label{prop:all-degree-point-source-divergence}
+\begin{proposition}
+\label{thm:11.4}
 For every fixed $t>0$ and $p\ge1$,
 \begin{equation}
  \left\|\mathcal Q_{t,p}[\delta_0]_{|n_i|\le M}|0\rangle\right\|^2
  \sim \frac{(8c_0)^p}{p!}\Theta(t)^2(\log M)^p.
- \label{eq:all-degree-point-source-divergence}
+ \label{11.13}
 \end{equation}
 This uses a rectangular cutoff on the primitive frequencies, not a
 cutoff only on the total source momentum. It is an auxiliary positive
@@ -2931,13 +2931,13 @@ norm statement and is not a physical central-pairing formula.
 \end{proposition}
 
 \begin{proof}
-First extend Lemma~\ref{lem:one-sided-affine-limit} to signed labels
+First extend Lemma~\ref{thm:11.1} to signed labels
 satisfying, for a fixed $a>0$,
 \begin{equation}
  \left|\sum_{i\in I}n_i\right|
       \ge a\max_{i\in I}|n_i|
  \quad\hbox{for every nonempty subset }I\subset\{1,\ldots,p\}.
- \label{eq:subset-noncancellation}
+ \label{11.14}
 \end{equation}
 Every ordered partial sum is then distinct and every nonzero
 difference has magnitude at least $aK$, $K=\min|n_i|$.
@@ -2952,7 +2952,7 @@ only $\sum n_i/q=1$. Thus
  T^{(q)}_{t,p}(\mathbf n)
        \longrightarrow\frac{(-2)^p}{p!}\Theta(t)
 \]
-uniformly as $K\to\infty$ on \eqref{eq:subset-noncancellation}.
+uniformly as $K\to\infty$ on \eqref{11.14}.
 
 Let $H_M=\sum_{n=1}^M1/n$ and give each signed frequency probability
 $1/(2H_M|n|)$. The random variables
@@ -2964,7 +2964,7 @@ $O_p(\epsilon)$. On the remaining set the smallest magnitude is
 at least $M^\epsilon$, and consecutive ordered magnitudes differ
 by a factor at least $M^\epsilon$. Every subset sum is consequently
 dominated by its largest term and satisfies
-\eqref{eq:subset-noncancellation} with $a=1/2$ for large $M$,
+\eqref{11.14} with $a=1/2$ for large $M$,
 regardless of the signs.
 
 The fixed-time uniform tensor bound controls the discarded set.
@@ -2977,7 +2977,7 @@ $4^p\Theta(t)^2/(p!)^2$. Finally,
        \mathbb E_M|T^{(\sum n_i)}_{t,p}(\mathbf n)|^2.
 \]
 Since $H_M\sim\log M$, this is precisely
-\eqref{eq:all-degree-point-source-divergence}.
+\eqref{11.13}.
 \end{proof}
 
 The degree-one coefficient agrees with the independently derived
@@ -2989,7 +2989,7 @@ $\Theta(t)e^{-2\phi}$, but no operator identity with that formal
 exponential, simultaneous infinite-degree asymptotic, or new
 interacting field is inferred.
 \section{The complete Wick source in a weaker generalized-state space}
-\label{sec:generalized-state-completion}
+\label{sec:12}
 
 The Hilbert obstruction does not prohibit every completion of the
 unmodified Taylor coefficients.  This section constructs a concrete
@@ -3007,7 +3007,7 @@ $\overline{\phi_n}=\phi_{-n}$.  On its complex span define
  \left\|\sum_{n\ne0}u_n\phi_n\right\|_{E_s}^2
    =\sum_{n\ne0}\frac{c_0}{|n|}(1+n^2)^s|u_n|^2,
  \qquad s\in\mathbb R.
- \label{eq:negative-one-particle-scale}
+ \label{12.1}
 \end{equation}
 The underlying real Hilbert space $E_0$ has covariance bilinear form
 $C_0(\phi_n,\phi_m)=c_0\delta_{n+m,0}/|n|$.  The real part of
@@ -3027,7 +3027,7 @@ of symmetric kernel sequences with
    :=\sum_{p=0}^{\infty}2^{-qp}
       \|t_p\|_{E_{-s}^{\widehat\otimes p}}^2,
  \qquad \Psi=\sum_{p\ge0}I_p(t_p).
- \label{eq:negative-chaos-norm}
+ \label{12.2}
 \end{equation}
 There is no $p!$ in this norm.  Under the Gaussian dual pairing
 $\langle\!\langle\Psi,G\rangle\!\rangle
@@ -3040,9 +3040,9 @@ $\langle\!\langle\Psi,G\rangle\!\rangle
 Thus the union over $s,q$ is the Gaussian Kondratiev distribution
 space of order $-1$ for this nuclear triple.  These factorial
 conventions agree with the $\beta=1$ norms of
-\cite[Section~2.2]{KondratievStreitWesterkamp1995}; the Gaussian
+\cite{KondratievStreitWesterkamp1995}; the Gaussian
 specialization of the generalized Wick calculus is also described
-in \cite[Sections~8--9]{KondratievEtAlGeneralized1998}.
+in \cite{KondratievEtAlGeneralized1998}.
 The following arguments prove the needed estimates directly in the
 displayed Hilbert steps.
 
@@ -3057,14 +3057,14 @@ ordered symmetric tensors,
  t_{t,p}[f](\boldsymbol n)
    &:=2\pi f_{-\sum_i n_i}
        T^{(\sum_i n_i)}_{t,p}(\boldsymbol n).
- \label{eq:complete-negative-source}
+ \label{12.3}
 \end{align}
 No additional factorial or Borel factor has been inserted.  The
 constant chaos is zero because the free heat trace was subtracted.
 
-\begin{theorem}[Unmodified generalized state]
+\begin{theorem}
 For every fixed $t>0$, every periodic distribution $f$, and every
-$s>m$, there is $q$ for which \eqref{eq:complete-negative-source}
+$s>m$, there is $q$ for which \eqref{12.3}
 converges in $\mathfrak D_{s,q}$.  Cutting the primitive Fourier
 frequencies to $|n_i|\le N$ and the Taylor degree to $p\le P$
 converges to this state as $N,P\to\infty$, independently of the
@@ -3101,14 +3101,14 @@ random variable obtained by evaluating the heat functional on a
 sample of the Gaussian primitive.
 \end{proof}
 
-\begin{proposition}[Wick multiplication with a loss of chaos weight]
+\begin{proposition}
 For $q'>q$ the concatenation of symmetric kernels defines the
 commutative Wick product, with
 \begin{equation}
  \|\Psi\diamond\Xi\|_{-s,-q'}
  \le \bigl(1-2^{-(q'-q)}\bigr)^{-1/2}
                   \|\Psi\|_{-s,-q}\|\Xi\|_{-s,-q}.
- \label{eq:negative-wick-product-bound}
+ \label{12.4}
 \end{equation}
 This is a product of generalized states, not the physical OPE.
 \end{proposition}
@@ -3132,7 +3132,7 @@ shift is
 \begin{equation}
  \xi_n(u)=C_0(\phi_n,u)=\frac{c_0}{|n|}u_{-n},
  \qquad \phi_u(r)=\sum_{n\ne0}\xi_n(u)e^{inr}.
- \label{eq:negative-covariance-shift}
+ \label{12.5}
 \end{equation}
 The Wick exponential has kernels $u^{\otimes p}/p!$ and belongs
 to the Hilbert test step dual to $\mathfrak D_{s,q}$ if
@@ -3157,14 +3157,14 @@ The weaker completion gives a particularly decisive test of what it
 preserves.  Fix $f\in L^1(S^1)$ independently of $\delta$, and let
 $\tau$ vary in a compact subset of $(0,\infty)$.
 
-\begin{theorem}[Strong zero limit of the entire scaled Wick series]
+\begin{theorem}
 For every $s>2$ there is $q$, independent of $\delta$ and $\tau$,
 such that
 \begin{equation}
  \left\|\delta^{1/2}\Psi_{\delta^2\tau}[f]\right\|_{-s,-q}
              \le C\|f\|_{L^1}\delta^{3/2},
  \qquad 0<\delta\le\delta_0.
- \label{eq:full-negative-uv-zero}
+ \label{12.6}
 \end{equation}
 In particular the unmodified sum over all Taylor degrees has a
 strong zero limit in one fixed Hilbert step.  This theorem concerns
@@ -3187,7 +3187,7 @@ the ball and for $0<t\le1$,
  &\le \bigl(e^{t\|V_\phi\|_\infty}-1\bigr)K_t^0(0)
  \le C\sqrt t,\notag\\
  |F_t[f;\phi]|&\le C\sqrt t\,\|f\|_{L^1}.
- \label{eq:negative-smooth-heat-diagonal}
+ \label{12.7}
 \end{align}
 The second line defines the $L^1$ source by integration of the
 diagonal kernel and agrees with the trace formula for bounded
@@ -3203,7 +3203,7 @@ and using $p^p/p!\le e^p$ gives
  |\delta^{1/2}t_{\delta^2\tau,p}[f](\boldsymbol n)|
  \le C\delta^{3/2}\|f\|_{L^1}B_1^p
                    \prod_i(1+n_i^2).
- \label{eq:negative-uv-cauchy-kernel}
+ \label{12.8}
 \end{equation}
 All constants are uniform in the stated heat-label interval.
 For $s>2$ the number
@@ -3211,7 +3211,7 @@ For $s>2$ the number
  Z_s:=\sum_{n\ne0}\frac{c_0}{|n|}(1+n^2)^{2-s}
 \]
 is finite.  Choose $q$ with $r_1=2^{-q}B_1^2Z_s<1$.
-Squaring \eqref{eq:negative-uv-cauchy-kernel}, summing the
+Squaring \eqref{12.8}, summing the
 frequencies and degrees, gives
 \[
  \|\delta^{1/2}\Psi_{\delta^2\tau}[f]\|_{-s,-q}^2
@@ -3221,7 +3221,7 @@ This proves the all-degree assertion without interchanging an
 uncontrolled degree sum and an ultraviolet limit.
 \end{proof}
 
-\begin{corollary}[The local heat coefficient retained by the weak topology]
+\begin{corollary}
 For fixed $f\in L^1(S^1)$, every $s>4$ admits a sufficiently
 large $q$ such that
 \begin{equation}
@@ -3231,7 +3231,7 @@ large $q$ such that
        \mathopen{:}\bigl(\phi''(r)-(\phi'(r))^2\bigr)
        \mathclose{:}\,dr
  \quad\hbox{in }\mathfrak D_{s,q},
- \label{eq:negative-first-heat-coefficient}
+ \label{12.9}
 \end{equation}
 with norm error $O(t)$.  The right-hand side denotes its two
 explicit Wick tensors, not an ordinary product of random
@@ -3253,7 +3253,7 @@ second moment
 \begin{equation}
  \int_{-\pi}^{\pi}x^2K_s^0(x)K_{t-s}^0(x)\,dx
                      \le CtK_t^0(0),\qquad 0<s<t\le1.
- \label{eq:periodic-bridge-second-moment}
+ \label{12.10}
 \end{equation}
 Here is a direct bound including all circle windings.  Unfold the
 two periodic Gaussian sums and group terms by the total winding
@@ -3271,7 +3271,7 @@ moment is consequently at most
 \]
 The last inequality follows from the exponentially convergent
 winding sum, uniformly for $0<t\le1$.  This proves
-\eqref{eq:periodic-bridge-second-moment} and hence
+\eqref{12.10} and hence
 $D_1(t;r)=tK_t^0(0)V_\phi(r)+O(t^2K_t^0(0))$.
 The sum of the Dyson terms with at least two insertions is bounded
 by $K_t^0(0)(e^{t\|V\|_\infty}-1-t\|V\|_\infty)$ and has
@@ -3292,7 +3292,7 @@ $s>4$.  Choosing $q$ to make the degree majorant geometric proves
 the asserted all-degree norm estimate and the rescaled formulation.
 \end{proof}
 
-\begin{proposition}[Failure of physical OPE continuity]
+\begin{proposition}
 For nonzero $\gamma$, the original physical contraction cannot
 extend continuously to any $\mathfrak D_{s,q}$ with $s>0$.
 Consequently the preceding generalized-state Wick algebra does not
@@ -3314,7 +3314,7 @@ this failure.
 
 The same discontinuity is visible in the heat source itself.
 For $f=1$ the degree-two part of
-\eqref{eq:full-negative-uv-zero} converges to zero, whereas its
+\eqref{12.6} converges to zero, whereas its
 separated-point physical two-point function tends to
 \[
  \frac{3\sqrt\pi\,\hbar_{\rm can}^2}{16\kappa^2}
@@ -3343,7 +3343,7 @@ therefore
 It diverges while both cutoff states converge in the generalized
 space.  This failure concerns the prescribed physical contraction;
 their Wick product remains defined by
-\eqref{eq:negative-wick-product-bound}.
+\eqref{12.4}.
 \end{proof}
 
 The construction answers a narrower existence question positively:
@@ -3359,15 +3359,15 @@ heat-specific content is the explicit convergence estimate and
 the incompatible physical contraction displayed above.
 
 \section{The exact physical central pairing}
-\label{sec:central-overview}
+\label{sec:13}
 The quadratic coefficient, inherited from the earlier calculation, is
 \[
  \mathcal K_2(\tau,\sigma)=
  \frac{3\sqrt\pi\hbar_{\rm can}^2}{16\kappa^2}
  \frac{\tau\sigma}{(\tau+\sigma)^{5/2}}.
 \]
-The quartic coefficient is \eqref{eq:intro-quartic-kernel}; its complete
-regulated Fourier derivation is in appendix~\ref{app:quartic-central-exact}.
+The quartic coefficient is \eqref{1.1}; its complete
+regulated Fourier derivation is in appendix~\ref{sec:B}.
 At equal heat labels it is nonzero:
 \[
  \mathcal K_4(1,1)=
@@ -3385,10 +3385,10 @@ curve includes the known $B_2$ jet contribution and is only a truncation.
 Right: the quartic Mellin spectral weight changes sign at
 $|\xi|=\sqrt{5/48}$. Its negative part, not the negative off-diagonal
 values alone, proves indefiniteness.}
-\label{fig:quartic-signature}
+\label{fig:1}
 \end{figure}
 \subsection{The signature of the quartic heat-label pairing}
-\label{sec:quartic-mellin-signature}
+\label{sec:13.1}
 
 The quartic central coefficient provides a sharp check that the physical
 bilinear pairing must not be identified with the auxiliary positive
@@ -3412,7 +3412,7 @@ Its Fourier transform is
  \frac{|\Gamma(5/4+i\xi)|^2}{4\Gamma(5/2)}
  \left(\frac{48}{5}\xi^2-1\right).
  \quad}
- \label{eq:quartic-mellin-transform}
+ \label{13.3}
 \end{equation}
 Indeed, setting $y=e^d$ in the defining integral gives the beta identity
 \begin{equation}
@@ -3422,7 +3422,7 @@ Indeed, setting $y=e^d$ in the defining integral gives the beta identity
 \end{equation}
 The ratio of the transforms at $a=9/2$ and $a=5/2$ is
 $(25+16\xi^2)/35$. Substitution yields
-\eqref{eq:quartic-mellin-transform}.
+\eqref{13.3}.
 
 Consequently the real symmetric heat-label pairing is indefinite:
 its spectral weight is negative for $|\xi|<\sqrt{5/48}$ and positive
@@ -3441,7 +3441,7 @@ the relation between leading OPE coefficients and Hermitian state
 norms requires additional structure, particularly for derivative
 fields.
 \section{The quartic physical central pairing is indefinite}
-\label{app:indefinite-quartic}
+\label{sec:14}
 
 The positive auxiliary Fock norm and the actual physical bilinear pairing
 lead to different conclusions even in this explicit ultraviolet limit.
@@ -3522,7 +3522,7 @@ This is a statement about that specified truncation; unknown
 second-order quadratic spectral-jet corrections may contribute to the
 same $\hbar_{\rm can}^4$ two-point coefficient.
 \section{The first spectral-jet repair survives the ultraviolet limit}
-\label{sec:uv-jet-response}
+\label{sec:15}
 
 The Wick scaling limit and the scaling limit of a corrected spectral
 field are different questions. The already constructed quadratic
@@ -3542,10 +3542,10 @@ has the leading profile
 \begin{equation}
  D_{\delta^2\tau}(a)\longrightarrow d_\tau(\delta a),\qquad
  d_\tau(x)=\frac{\pi^2}{24}\tau x^2(\tau x^2-4)e^{-\tau x^2/4}.
- \label{eq:jet-D-profile}
+ \label{15.1}
 \end{equation}
 The full $\delta\ell^2$ convergence is proved by the real-frequency
-divided-difference argument in Appendix~\ref{app:B2-full-profile-proof}.
+divided-difference argument in Appendix~\ref{sec:C.4}.
 There is an independent spectral check. The algebraic term in the
 exact resolvent diagonal has inverse Laplace transform
 \[
@@ -3584,7 +3584,7 @@ Here $A=\eta c/a$ with $c=i/(8\pi\kappa)$. Hence
  \langle B_{t,2}^{\mathcal Q}(z)B_{s,2}^{\mathcal Q}(w)\rangle
  =-\frac{9\eta^2}{32\pi^2\kappa^4}
        \frac{\sum_{a>0}D_t(a)D_s(a)}{(z-w)^4}.
- \label{eq:B2-two-point-finite}
+ \label{15.2}
 \end{equation}
 The sign is a bilinear chiral-correlator sign, not an auxiliary
 Hilbert-norm sign. The profile integral is
@@ -3602,7 +3602,7 @@ is
  =-\frac{3\hbar_{\mathrm{can}}^4}{2048\pi^{3/2}\kappa^4}
  \frac{\tau\sigma[35\tau\sigma-6(\tau+\sigma)^2]}
       {(\tau+\sigma)^{9/2}(z-w)^4}.
- \label{eq:B2-two-point-UV}
+ \label{15.3}
 \end{equation}
 The mixed vacuum pairing with the quadratic Wick heat field is zero;
 pairing with any different Wick degree is also zero. The correction
@@ -3610,7 +3610,7 @@ therefore changes the fourth-order pole at the same quantum order as
 the quartic Wick heat sector. However an unknown order-$\eta^2$
 quadratic two-jet source can also change the full two-point coefficient
 at order $\hbar_{\mathrm{can}}^4$. Equation
-\eqref{eq:B2-two-point-UV} is the contribution of the displayed known
+\eqref{15.3} is the contribution of the displayed known
 repair, not the complete corrected spectral covariance.
 
 \subsection{A fixed and nonzero change of the first connected three-point term}
@@ -3640,7 +3640,7 @@ the strong profile bounds give
  \frac{\int_0^\infty x^2c_\tau(x)c_\sigma(x)d_\upsilon(x)dx}
  {(z_1-z_3)^2(z_2-z_3)^2}
  +o(\delta^{1/2}).
- \label{eq:B2-three-point-general}
+ \label{15.4}
 \end{align}
 At equal heat parameters $\tau=\sigma=\upsilon=1$, the integral is
 \[
@@ -3653,7 +3653,7 @@ Thus the contribution of the quadratic jet at $z_3$ is
   {124416\pi^{3/2}\kappa^4
         (z_1-z_3)^2(z_2-z_3)^2}
  +o(\delta^{1/2}).
- \label{eq:B2-three-point-equal}
+ \label{15.5}
 \end{equation}
 The independently computed Wick $(2,2,4)$ coefficient, with the
 common position denominator removed, is
@@ -3668,7 +3668,7 @@ Adding it for the same position of the third insertion gives
  {41472\sqrt\pi\kappa^4
        (z_1-z_3)^2(z_2-z_3)^2}
        +o(\delta^{1/2}).}
- \label{eq:first-repaired-three-point}
+ \label{15.6}
 \end{equation}
 For the full equal-time three-field coefficient, add the cyclic choices
 of the distinguished insertion. The coefficient changes sign relative
@@ -3683,7 +3683,7 @@ Scalar source corrections have zero connected cumulant, and linear
 ones have odd Gaussian field degree in this test. This counting
 assumes the same circle-translation-invariant source and fixed residual
 sector, with an ordinary nonnegative-power quantum expansion.
-Accordingly \eqref{eq:first-repaired-three-point} is a well-defined test
+Accordingly \eqref{15.6} is a well-defined test
 of the specified first-jet repair at order four, even though the full
 corrected two-point covariance is not yet fixed at that order. This
 statement keeps the displayed source representative; it does not
@@ -3702,7 +3702,7 @@ Differentiating these convergent integrals at $\alpha=1$ supplies the
 required moments. The reproducible program checks these derivatives,
 the one-mode Wick signs, and all displayed constants independently.
 \section{A total-derivative improvement changes the local pole-four density}
-\label{sec:total-derivative-density-improvement}
+\label{sec:16}
 
 The displayed first-order repair determines contour commutators but
 leaves a further density freedom. Here that freedom can be quantified
@@ -3717,7 +3717,7 @@ Let $E_t=t\partial_t$ and define the quadratic two-jet density
        \left[\frac{E_t^2}{96\kappa^2}
                    +\frac5{2304\kappa^2}\right]
                                   \mathcal Q_{t,2}\right\}.
- \label{eq:descendant-density-improvement}
+ \label{16.1}
 \end{equation}
 Add $\eta^2C_{t,2}^{\mathcal Q}$ to the displayed repaired density.
 Its contour residue is exactly zero. Thus this addition changes no
@@ -3743,7 +3743,7 @@ $C_t(r)=\sum_k C_t(k)e^{ikr}$, its exact expression on $0<r<2\pi$ is
  \sum_{j=0}^{\infty}(j+1)
  \Big[&(r+\pi j)e^{-(r+\pi j)^2/t}\nonumber\\
        &+(2\pi-r+\pi j)e^{-(2\pi-r+\pi j)^2/t}\Big].
- \label{eq:descendant-quadratic-image-kernel}
+ \label{16.2}
 \end{align}
 The continuous periodic extension has only the already included cusp
 jumps in its first derivative. Applying $E_t^a$, for $a=0,1,2$, inserts
@@ -3761,7 +3761,7 @@ The same estimate with one further heat derivative justifies
 Hilbert-valued differentiation. It follows that $E_t^a\mathcal Q_{t,2}$
 is admitted. The fixed translation operator $\partial_z^2$ is a bounded
 map between the relevant degree-two, finite-jet blocks. This proves
-fixed-time admission of \eqref{eq:descendant-density-improvement}.
+fixed-time admission of \eqref{16.1}.
 
 There is also complete differentiated ultraviolet convergence. Put
 \[
@@ -3782,13 +3782,13 @@ Uniformly on compact positive intervals of $\tau$,
  \left|kE_t^aC_t(k)\big|_{t=\delta^2\tau}
                      -q_{\tau,a}(\delta k)\right|^2
                  \longrightarrow0.
- \label{eq:descendant-global-derivative-profile}
+ \label{16.3}
 \end{equation}
 
 To verify this globally, periodize the leading real-line cusp
 $G_t(r)=-2\pi^{3/2}|r|e^{-r^2/t}/\sqrt t$. Its Fourier coefficient is
 $\sqrt{\pi t}\,f(k\sqrt t)$. In a fundamental interval every remaining
-image in \eqref{eq:descendant-quadratic-image-kernel}, and every nonzero
+image in \eqref{16.2}, and every nonzero
 image of $G_t$, has distance at least $\pi$. Thus, for each of the
 finitely many $a$ needed here,
 \[
@@ -3798,7 +3798,7 @@ finitely many $a$ needed here,
 The Gaussian image series proves this estimate directly after each
 heat derivative; no smoothness across a cusp beyond $H^1$ is assumed.
 Parseval gives the weighted square-sum estimate
-\eqref{eq:descendant-global-derivative-profile}.
+\eqref{16.3}.
 Moreover $q_{\tau,a}$ and its first $x$ derivative are in $L^2(\mathbb R_+)$:
 they are respectively $O(x)$ and $O(1)$ at zero, and $O(x^{-1})$ and
 $O(x^{-2})$ at infinity. The ordinary step-function sampling error
@@ -3813,7 +3813,7 @@ $\delta^{1/2}\mathcal Q_{\delta^2\tau,2}$, then
  E_\tau^aE_\sigma^bK_\delta(\tau,\sigma)
  \longrightarrow E_\tau^aE_\sigma^b\mathcal K_2(\tau,\sigma),
  \qquad 0\le a,b\le2,
- \label{eq:descendant-covariance-derivatives}
+ \label{16.4}
 \end{equation}
 uniformly on compact positive heat-label sets. This follows by
 Cauchy--Schwarz from the admitted derivative profiles. Here
@@ -3834,12 +3834,12 @@ pole-four coefficient combine to
  K_{\rm known}^{(4)}(\tau,\sigma)
  =\frac{\hbar_{\rm can}^4}{2048\pi^{3/2}\kappa^4}
                   \frac{P[105P-22S^2]}{S^{9/2}}.
- \label{eq:descendant-known-pole-four}
+ \label{16.5}
 \end{equation}
 The proposed addition gives two cross-pairings with the quadratic
 heat current. Both derivative signs are positive:
 $\partial_z^2(z-w)^{-2}=\partial_w^2(z-w)^{-2}=6(z-w)^{-4}$.
-By \eqref{eq:descendant-covariance-derivatives}, its limiting pole-four
+By \eqref{16.4}, its limiting pole-four
 coefficient is exactly
 \begin{equation}
  \Delta K^{(4)}
@@ -3847,7 +3847,7 @@ coefficient is exactly
    \frac{E_\tau^2+E_\sigma^2}{96\kappa^2}
                       +\frac{10}{2304\kappa^2}\right]
                                   \mathcal K_2(\tau,\sigma).
- \label{eq:descendant-cross-response}
+ \label{16.6}
 \end{equation}
 Direct differentiation gives
 \[
@@ -3862,7 +3862,7 @@ Substitution, with $\eta=\hbar_{\rm can}/(2\pi)$, yields
        \frac{P[22S^2-105P]}{S^{9/2}}
  =-K_{\rm known}^{(4)}(\tau,\sigma).
  \quad}
- \label{eq:descendant-all-label-cancellation}
+ \label{16.7}
 \end{equation}
 This is an exact identity for all $\tau,\sigma>0$, not only a
 cancellation at one equal-time pairing. The program
@@ -3902,7 +3902,7 @@ derivatives. The admitted derivative states and the bounded
 fixed-degree Wick contraction maps pass this identity to the infinite
 kernels. Thus the previously computed nonzero order-four repaired
 three-point coefficient, including its $\delta^{1/2}$ suppression,
-remains unchanged by \eqref{eq:descendant-density-improvement}.
+remains unchanged by \eqref{16.1}.
 Later three-point coefficients may change.
 
 \subsection{Density freedom is different from a source-preserving equivalence}
@@ -3913,7 +3913,7 @@ contour charges are exactly the same before and after this improvement,
 whenever the chosen densities and contours are defined. Their
 commutator equations cannot distinguish these representatives.
 The local separated-point density covariance does distinguish them,
-as \eqref{eq:descendant-all-label-cancellation} explicitly shows.
+as \eqref{16.7} explicitly shows.
 
 The correction retains the nonlocal heat kernel in the real circle
 coordinate. Being a total derivative in the holomorphic coordinate
@@ -3928,7 +3928,7 @@ that the displayed pole-four density coefficient is not determined
 by the contour charges and their first-order integrability equations
 alone.
 \section{A nonzero continuum profile for the quartic jet repair}
-\label{sec:B4-compact-profile}
+\label{sec:17}
 
 The specified first-order quartic correction also has a nonzero
 ultraviolet component. We prove a compact-frequency statement and a
@@ -4003,7 +4003,7 @@ Then
  \frac{\rho N}
  {(a^2+4\rho)^2(b^2+4\rho)^2(l^2+4\rho)(m^2+4\rho)}
  \right].
- \label{eq:B4-rational-profile}
+ \label{17.1}
 \end{equation}
 This is antisymmetric in $a,b$ and symmetric in $l,m$.
 
@@ -4035,7 +4035,7 @@ For an elementary check, write $e_3=S(B-A)$ and observe
  &\qquad=(A-B)[A^2B-AS^2s-2As^2-Bs^2+2s^3].
 \end{align*}
 Together with $a^2-b^2=(a-b)S$, this cancels $e_3$ and gives
-\eqref{eq:B4-rational-profile}. The disappearance of these poles uses
+\eqref{17.1}. The disappearance of these poles uses
 the actual leading quadratic-jet correction; discarding it would give
 a different expression.
 
@@ -4043,7 +4043,7 @@ The Laplace calculation is legitimate for the continuum profile:
 the current-tail bound above, compact derivative bounds at removable
 poles, and the heat scaling bound $O(\tau^{-1/2})$ at small time
 supply absolute integrability after multiplication by $e^{-\rho\tau}$.
-Equivalently, \eqref{eq:B4-rational-profile} can be inverted term by
+Equivalently, \eqref{17.1} can be inverted term by
 term as a proper rational function with poles only at
 $-a^2/4,-b^2/4,-l^2/4,-m^2/4$.
 
@@ -4062,7 +4062,7 @@ The Euler projection on polarized coefficients is
  2k(a,b;l,m)+k(l,b;a,m)+k(m,b;a,l)
              -k(l,a;b,m)-k(m,a;b,l)\big].
 \]
-Apply it to \eqref{eq:B4-rational-profile}, and form the polarized
+Apply it to \eqref{17.1}, and form the polarized
 coefficient $\mathfrak b_\tau=\lim\delta\beta_{t,a;b l m}/c$.
 For $(a;b,l,m)=(1;2,3,-6)$ at $\tau=1$, ordinary rational partial
 fractions give
@@ -4070,7 +4070,7 @@ fractions give
  \frac{\mathfrak b_1(1;2,3,-6)}{\pi^2}
  =-\frac{716}{25}e^{-1}-\frac{214}{175}e^{-1/4}
    -\frac{147276}{175}e^{-9}+\frac{936}{25}e^{-9/4}<0.
- \label{eq:B4-explicit-nonzero}
+ \label{17.2}
 \end{equation}
 For example, $e^{-1}>1/3$ and $e^{-9/4}<1/7$ already bound the
 right-hand side above by $-2204/525<0$ after dropping its two other
@@ -4091,7 +4091,7 @@ the norm to this compact neighborhood proves
 \begin{equation}
  \liminf_{\delta\downarrow0}
  \big\|\delta^{1/2}B_{\delta^2,4}|0\rangle\big\|^2>0.
- \label{eq:B4-UV-lower-bound}
+ \label{17.3}
 \end{equation}
 This is an auxiliary-state statement for the specified correction.
 It neither proves a non-Gaussian limiting field nor supplies the full
@@ -4101,7 +4101,7 @@ near paired configurations. The pole cancellation above narrows that
 problem substantially but does not alone finish it.
 % Requires amsmath, amssymb, amsthm.  Stand-alone proof of the new B4 layer.
 \section{A repeated-frequency layer in the specified quartic jet repair}
-\label{sec:B4-repeated-layer}
+\label{sec:18}
 
 The compact continuum profile does not determine the ultraviolet norm
 of the specified admitted quartic correction. We prove that this
@@ -4141,7 +4141,7 @@ and define the coincident continuum fourth tensor by
        =\frac{x^3}{6}\bigl(2c_\tau'(x)+x c_\tau''(x)\bigr),\nonumber\\
  c_\tau(x)&=\sqrt{\pi\tau}
     \left[-1+\sqrt\tau x\,D(\sqrt\tau x/2)\right],
- \label{eq:B4-layer-profile-P}
+ \label{18.1}
 \end{align}
 where $D$ is Dawson's function. This is the actual confluent heat
 profile, including repeated external labels.
@@ -4155,7 +4155,7 @@ $u$, there is $C_J$ such that
        +\frac{12}{d^2}P_\tau(1)\right|
        \le\frac{C_J}{N},
  \qquad 1\le d\le N/2.
- \label{eq:B4-layer-uniform-heat}
+ \label{18.2}
 \end{equation}
 For each fixed $d>0$, the left coefficient converges to
 $-12P_\tau(1)/d^2$. The polarized coefficients with derivative label
@@ -4168,7 +4168,7 @@ At unit time this is explicitly nonzero:
  \lim_{N\to\infty}
  \frac{\beta_{1/N^2,N;N,-N+d,-N-d}}{cN^2}
  =-\frac{\sqrt\pi}{2d^2}[7-D(1/2)].
- \label{eq:B4-layer-nonzero}
+ \label{18.3}
 \end{equation}
 For the sign, the integral definition gives $0<D(1/2)<1/2$.
 No numerical nonvanishing test is needed.
@@ -4185,7 +4185,7 @@ part. Introduce
                     {3\sqrt\rho(4\rho+a^2)^3},\nonumber\\
  T^0_\rho(a,b)&=a^2b^2
        \frac{g^0_\rho(a)-g^0_\rho(b)}{a^2-b^2},
- \label{eq:B4-layer-scaled-pair}
+ \label{18.4}
 \end{align}
 where the divided difference takes its analytic derivative value when
 $a=b>0$. Put
@@ -4228,7 +4228,7 @@ $4\partial_\lambda[V R_i]$, where, with $s=-4\lambda$,
 \begin{equation}
  R_i=\frac{P\{\ell(d_0+Bz)+(A-s)d_0(z-B-2s)\}}
               {9S H_P H_Q H_i}.
- \label{eq:B4-layer-removed-value}
+ \label{18.5}
 \end{equation}
 The four paired exclusions are the set $\{-x,-y,u,v\}$, not a
 multiset. Possible extra zero-current exclusions are $i=0,-S$.
@@ -4236,7 +4236,7 @@ The restored paired part is exactly
 \begin{equation}
  U\left[|\{x,y\}|\frac{T_\lambda(x,-x,y,-y)}{xy}
        -|\{u,v\}|\frac{T_\lambda(u,-u,v,-v)}{uv}\right].
- \label{eq:B4-layer-distinct-count}
+ \label{18.6}
 \end{equation}
 
 We split the exact correction into four terms. This also supplies
@@ -4254,7 +4254,7 @@ gives the pair-pole-free rational kernel
  k^0_\rho(a,b;l,m)=\frac{16\pi^2}{9}ablm(a-b)\partial_\rho
  \frac{\rho\{A^2B+A(A-S^2)s+(S^2-4A-B)s^2+3s^3\}}
  {(a^2+s)^2(b^2+s)^2(l^2+s)(m^2+s)},
- \label{eq:B4-layer-rational-k}
+ \label{18.7}
 \end{equation}
 where $A=ab$, $B=lm$, $S=a+b$, and $s=4\rho$.
 The cancellation is an exact rational identity before taking any
@@ -4269,10 +4269,10 @@ lie in $[1/2,3/2]$, and
 $|4\rho+a^2|\ge c(1+|\rho|)$ on the chosen vertical line.
 
 \paragraph{2. Removed current values and the $g$ part of $D$.}
-In \eqref{eq:B4-layer-removed-value}, rescale all frequencies by $N$.
+In \eqref{18.5}, rescale all frequencies by $N$.
 Each removed $i/N$ and $(i+S)/N$ remains bounded. The only small
 external denominator is $S/N$, whose absolute value is at least
-$d/N$. Formula \eqref{eq:B4-layer-removed-value}, including its one
+$d/N$. Formula \eqref{18.5}, including its one
 $\rho$ derivative, gives
 \[
  |4\partial_\lambda(\pi\sqrt\lambda R_i)|
@@ -4310,7 +4310,7 @@ The finite Euler formula gives the exact identities
  \frac{\beta_p}{c}=-36(A_K+B_K),\qquad
  \frac{\beta_q}{c}=72A_K-36C_K,\qquad
  \frac{\beta_r}{c}=72B_K+36C_K.
- \label{eq:B4-layer-Euler-components}
+ \label{18.8}
 \end{equation}
 In particular the first coefficient is independent of $C_K$.
 For its paired-restoration part the cross channels cancel exactly,
@@ -4320,12 +4320,12 @@ to $\beta_p/c$ is exactly
 \begin{equation}
  \frac{12}{d^2}
        \big[(1-y^2)T^0_\rho-2T^0_\rho(1-y,1+y)\big].
- \label{eq:B4-layer-exact-paired-contribution}
+ \label{18.9}
 \end{equation}
 The second divided difference in this expression is a smooth even
 function of $y$. Its second $y$ derivative is bounded by
 $C(1+|\rho|)^{-5/2}$ for $|y|\le1/2$. Consequently
-\eqref{eq:B4-layer-exact-paired-contribution} equals
+\eqref{18.9} equals
 \[
  -\frac{12}{d^2}T^0_\rho
        +O\bigl(N^{-2}(1+|\rho|)^{-5/2}\bigr),
@@ -4368,7 +4368,7 @@ Combining the four estimates proves the uniform, integrable bound
  \le\frac{C}{N}(1+|\rho|)^{-5/2},
  \quad \operatorname{Re}\rho=1,
  \quad 1\le d\le N/2.
- \label{eq:B4-layer-Bromwich-bound}
+ \label{18.10}
 \end{equation}
 Here the subscript $N^2\rho$ denotes the resolvent transform of the
 coefficient, not a heat time.
@@ -4388,13 +4388,13 @@ For a direct check,
        =4\partial_\rho\frac{\pi\sqrt\rho}{x^2+4\rho};
 \]
 applying the differential expression in
-\eqref{eq:B4-layer-profile-P} gives
+\eqref{18.1} gives
 $\pi\rho^{-5/2}G'(1/\rho)$ at $x=1$.
 Since $dt=N^{-2}d\tau$, the transform of
 $N^{-2}\beta_{\tau/N^2}$ is $\beta_{N^2\rho}$.
-Bromwich inversion of \eqref{eq:B4-layer-Bromwich-bound} is therefore
+Bromwich inversion of \eqref{18.10} is therefore
 absolutely convergent and uniform for $\tau$ in a positive compact
-interval. It proves \eqref{eq:B4-layer-uniform-heat} with an $O(N^{-1})$
+interval. It proves \eqref{18.2} with an $O(N^{-1})$
 remainder. In particular the leading transform is
 \[
  -\frac{12T^0_\rho}{d^2}
@@ -4412,7 +4412,7 @@ $a\le x=\delta N\le b$ and $1\le d\le N/2$,
 \begin{equation}
  \frac{\beta_{\delta^2\tau,N;N,-N+d,-N-d}}c
    =-\frac{12x}{\delta^2d^2}P_\tau(x)+O(\delta^{-1}).
- \label{eq:B4-layer-physical-scaling}
+ \label{18.11}
 \end{equation}
 Fix $0<a<b<\infty$. In the derivative-$N$ monomial the undifferentiated
 labels $N,-N+d,-N-d$ are distinct. Consequently its coefficient is
@@ -4434,7 +4434,7 @@ For each fixed $d$, the resulting squared-norm limit is
                  {N^2(N^2-d^2)}
  =\frac{144|c|^2c_0^3c_1}{d^4}
       \int_a^b\frac{|P_\tau(x)|^2}{x^2}\,dx.
- \label{eq:B4-layer-fixed-offset-norm}
+ \label{18.12}
 \end{equation}
 
 This is not only a fixed-offset power count. The uniform estimate gives
@@ -4456,7 +4456,7 @@ restricted repeated-sector norm formula
                                       |0\rangle\|^2
  =144|c|^2c_0^3c_1\zeta(4)
        \int_a^b\frac{|P_\tau(x)|^2}{x^2}\,dx.
- \label{eq:B4-layer-summed-norm}
+ \label{18.13}
 \end{equation}
 It is strictly positive whenever $[a,b]$ contains a nonzero-profile
 point, for example a sufficiently small interval about $x=1$ at
@@ -4472,7 +4472,7 @@ $O(\delta)$ neighborhood of
 \]
 This set has codimension two. The cells have total volume $O(\delta^2)$,
 the coefficient $\delta\beta$ has size $\delta^{-1}$, and
-\eqref{eq:B4-layer-fixed-offset-norm} gives a positive mass there.
+\eqref{18.12} gives a positive mass there.
 Since the weights are uniformly comparable to Lebesgue weights on
 this compact region, absolute continuity of an $L^2$ integral implies
 that these interpolated tensors cannot converge strongly to any
@@ -4491,7 +4491,7 @@ $(R,R,-R+d,-R-d)$, where $R\ne0$ and $1\le d\le |R|/2$, set
 \begin{equation}
  H(a,b;l,m)=\frac{U(\mathbf n)^2}{R^2}
        (\mathbf1_{b=R}-\mathbf1_{a=R}),
- \label{eq:B4-layer-homogeneous-H}
+ \label{18.14}
 \end{equation}
 and set $H=0$ on every other multiset. The repeated label $R$ is unique
 on this support. This is a time-independent antisymmetric two-form,
@@ -4504,7 +4504,7 @@ $T_t(\mathbf n)=U(\mathbf n)\mathcal E_t(\mathbf n)$.
 Replace
 \begin{equation}
  K_t^{\rm new}=K_t-\mathcal E_tH.
- \label{eq:B4-layer-new-representative}
+ \label{18.15}
 \end{equation}
 Then
 $\mathcal E_sK_t^{\rm new}-\mathcal E_tK_s^{\rm new}
@@ -4534,7 +4534,7 @@ counterterm local in all three boundary coordinates.
 For fixed $d$, the confluent heat-profile theorem gives the same leading
 limit for $T_t(R,R,-R+d,-R-d)$ and $T_t(R,-R,R,-R)$.
 The subtraction therefore cancels precisely the layer in
-\eqref{eq:B4-layer-uniform-heat}. It removes its entire restricted
+\eqref{18.2}. It removes its entire restricted
 norm mass as well: the global short-time tensor estimate
 $\sup_{\mathbf n}|T_{\delta^2\tau,4}(\mathbf n)|\le C_\tau\delta^{-1}$
 gives its coefficients the same $N^2/d^2$ bound on the compact
@@ -4557,7 +4557,7 @@ global norm theorem remains open for both representatives outside the
 controlled frequency regions, as do the remaining higher-field and
 higher-quantum corrections.
 \section{A physical pole-six signal from the admitted homogeneous layer}
-\label{app:B4-homogeneous-central}
+\label{sec:19}
 
 The repeated-frequency concentration can be detected by a physical
 vacuum correlator, not only by a positive auxiliary norm. The following
@@ -4608,7 +4608,7 @@ reversed. The polarized-to-monomial factorials give exactly
 \begin{equation}
  J_t=36c\sum_{N\ge2d\ge2}e_t(N,d)
                     \bigl(W_{N,d}-W^-_{N,d}\bigr).
- \label{eq:homogeneous-J-polynomial}
+ \label{19.1}
 \end{equation}
 The minus sign is necessary: $U$ is odd under simultaneous frequency
 inversion, while the fourth heat tensor is even.
@@ -4632,7 +4632,7 @@ There are exactly two matchings of the repeated $N$ slots. Consequently
  \langle W_{N,d}(z)W^-_{N',d'}(w)\rangle
  =-\delta_{NN'}\delta_{dd'}
        \frac{8\gamma^4}{N^2(N^2-d^2)s^6}.
- \label{eq:homogeneous-W-contraction}
+ \label{19.2}
 \end{equation}
 The reflected orientation gives the same value. Equal orientations
 have zero contraction. Distinct $(N,d)$ do not mix because the
@@ -4649,10 +4649,10 @@ It follows exactly, before taking any limit, that
  &\qquad\times
   T_{\delta^2\tau,4}(N,N,L,M)
   T_{\delta^2\sigma,4}(N,N,L,M).
- \label{eq:homogeneous-central-exact-lattice}
+ \label{19.3}
 \end{align}
 The factor two for the two reflected orientations has already been
-included. Equation \eqref{eq:homogeneous-W-contraction} contains every
+included. Equation \eqref{19.2} contains every
 derivative-placement cross term.
 
 \subsection{Complete convergence of the homogeneous-layer covariance}
@@ -4664,7 +4664,7 @@ Put
 \]
 For each fixed $d$, the full confluent heat-profile theorem gives the
 Riemann limit of the inner sum in
-\eqref{eq:homogeneous-central-exact-lattice} as $I(\tau,\sigma)$.
+\eqref{19.3} as $I(\tau,\sigma)$.
 This passage is global. If $x=\delta N$ and $N\ge2d$, all four rescaled
 frequencies are comparable to $x$. The uniform and soft-frequency
 bounds imply
@@ -4683,7 +4683,7 @@ sum. The result is
  \langle Y_{\delta,\tau}(z)Y_{\delta,\sigma}(w)\rangle
  =-\frac{\hbar_{\rm can}^6}{655360\pi^6\kappa^6}
         \frac{I(\tau,\sigma)}{(z-w)^6}.
- \label{eq:homogeneous-pole-six}
+ \label{19.4}
 \end{equation}
 Here $576\hbar^2c^2\gamma^4\zeta(4)
 =-\hbar^6/(655360\pi^6\kappa^6)$.
@@ -4723,7 +4723,7 @@ Gaussian moments now yield the exact symmetric expression
  \left[8(\tau+\sigma)^4
        -280\tau\sigma(\tau+\sigma)^2+1155(\tau\sigma)^2\right].
  \quad}
- \label{eq:homogeneous-heat-kernel}
+ \label{19.5}
 \end{equation}
 In particular $I(1,1)=163\pi^{5/2}/(256\sqrt2)>0$, and
 \begin{equation}
@@ -4732,7 +4732,7 @@ In particular $I(1,1)=163\pi^{5/2}/(256\sqrt2)>0$, and
  =-\frac{163\hbar_{\rm can}^6}
  {167772160\sqrt2\pi^{7/2}\kappa^6(z-w)^6}\ne0.
  \quad}
- \label{eq:homogeneous-self-pole-six}
+ \label{19.6}
 \end{equation}
 The companion program \texttt{verify\_b4\_layer\_physical\_covariance.py}
 independently enumerates the Wick matchings, verifies the Gaussian
@@ -4762,7 +4762,7 @@ vanish uniformly in $\delta$. The bounded physical jet-contraction
 matrix at separated points and the Wick-network Cauchy--Schwarz
 inequality remove these restrictions. All connected limits with
 at least three insertions vanish; the two-point function is
-\eqref{eq:homogeneous-pole-six}. This is a Gaussian vacuum limit of
+\eqref{19.4}. This is a Gaussian vacuum limit of
 this homogeneous family, with no positivity assertion for its
 physical bilinear covariance. It makes no assertion about mixed
 higher cumulants with the unresolved remainder of the original
@@ -4786,7 +4786,7 @@ that different representatives are equivalent observables. It shows
 why choosing the actual corrected observable requires information
 beyond the first-order contour-commutator cancellation equation.
 \section{The homogeneous quartic jet is a nontrivial abelian source}
-\label{app:homogeneous-source-nontriviality}
+\label{sec:20}
 
 The homogeneous correction has a test stronger than its nonzero
 vacuum pole: its holomorphic contour action is nonzero.  This section
@@ -4823,9 +4823,7 @@ continuously to that admitted sum.
 This assertion does not require a generic-time qualification.  Define
 $S_{2j}(t)=\sum_{k\in\mathbb Z}k^{2j}e^{-tk^2}$, so $S_2(t)>0$.
 The exact reindexed quadratic heat symbol from the preceding research
-package~\cite[appendices ``The quadratic jet repair leaves a certified
-nonpaired defect'' and ``The quartic homological equation and the
-limitation of a direct divisor argument'']{PreviousPackage} is
+package~\cite{PreviousPackage} is
 \[
  C_t(n)=8t\sum_{\substack{k>0\\2k\ne n}}
        \frac{k^2e^{-tk^2}}{n^2-4k^2}
@@ -4837,7 +4835,7 @@ and expanding the denominator in the lower part gives
 \begin{equation}
  C_t(n)=\frac{4tS_2(t)}{n^2}
        +\frac{16tS_4(t)}{n^4}+O_t(n^{-6}).
- \label{eq:hom-source-symbol-expansion}
+ \label{20.1}
 \end{equation}
 Indeed, the geometric-series remainder there is bounded by
 $C_t n^{-6}\sum k^6e^{-tk^2}$.  In the upper part every nonzero
@@ -4852,13 +4850,13 @@ On the repeated quartet the exact cancellation is
  U_{N,d}\left(\frac2N-\frac1{N-d}-\frac1{N+d}\right)=\frac13.
 \]
 For any fixed $d\ge1$, the second inverse-power term in
-\eqref{eq:hom-source-symbol-expansion} and its remainder consequently
+\eqref{20.1} and its remainder consequently
 give
 \begin{equation}
  T_{t,4}(N,N,-N+d,-N-d)=\frac{4tS_2(t)}3+O_{t,d}(N^{-2}),
  \qquad
  e_t(N,d)=-\frac{2tS_2(t)}{9d^2}N+O_{t,d}(N^{-1}).
- \label{eq:hom-source-fixed-time-nonzero}
+ \label{20.2}
 \end{equation}
 Thus, at every $t>0$, every fixed defect $d$ supplies infinitely many
 nonzero coefficients.  The already established uniform relative
@@ -4877,7 +4875,7 @@ Equivalently its Euler derivatives are
  \mathcal E_u(W)=-4u(w\partial v+v\partial w),\qquad
  \mathcal E_v(W)=4uw\partial u,\qquad
  \mathcal E_w(W)=4uv\partial u.
- \label{eq:hom-source-Euler-test}
+ \label{20.3}
 \end{equation}
 They are nonzero, whereas every total holomorphic derivative has
 zero Euler derivatives in the differential-polynomial algebra.
@@ -4889,7 +4887,7 @@ one contraction gives
  \mathop{\rm Res}_{z=z_0}W_{N,d}(z)\phi_{-N}(z_0)
  =-\frac{4i\gamma}{N}
        :u(w\partial v+v\partial w):(z_0).
- \label{eq:hom-source-contour-action}
+ \label{20.4}
 \end{equation}
 The differentiated $u$ produces a double pole whose first Taylor
 coefficient must be retained.  Together with the two undifferentiated
@@ -4900,9 +4898,9 @@ In $\operatorname{Res}J_t\phi_{-N}$, the coefficient of each displayed
 cubic jet monomial is therefore
 \begin{equation}
  -\frac{144c\,i\gamma}{N}e_t(N,d)\ne0
- \label{eq:hom-source-isolated-coefficient}
+ \label{20.5}
 \end{equation}
-for the labels in \eqref{eq:hom-source-fixed-time-nonzero}.
+for the labels in \eqref{20.2}.
 No other summand can cancel it.  To leave the multiset
 $\{N,L,M\}$ after contracting a label $N$, a quartet must have been
 $\{N,N,L,M\}$.  Its unique repeated positive label determines $N$,
@@ -4939,7 +4937,7 @@ actual solution satisfying these separately specified abelian polarizations:
  A_\sigma=-p/\ell_\sigma,\qquad
  B=(1-\sigma/\ell_\sigma)Rp,\qquad A_D=0,
  \qquad Dp=0.
- \label{eq:hom-source-abelian-solution}
+ \label{20.6}
 \end{equation}
 Here $A_D$ denotes the bulk $D$-component, called $c$ in the abelian
 split, and is distinct from the nonzero normalization constant
@@ -4951,7 +4949,7 @@ of the nonzero primitive modes.  No five-dimensional real integration
 cycle is being specified.
 
 Choose one nonzero coefficient from
-\eqref{eq:hom-source-fixed-time-nonzero}, retain only its three modes,
+\eqref{20.2}, retain only its three modes,
 and on a holomorphic annulus put
 \[
  u(z)=z,\qquad v(z)=z^{-2},\qquad w(z)=1.
@@ -4961,15 +4959,15 @@ on this three-mode restriction.  Direct substitution gives
 \begin{equation}
  W_{N,d}(z)=\frac4z,\qquad
  \oint\frac{dz}{2\pi i}\,J_t(z)=144c\,e_t(N,d)\ne0.
- \label{eq:hom-source-on-shell-residue}
+ \label{20.7}
 \end{equation}
 If $J_t=Q_{\rm cl}K+\partial F$ in this classical source complex,
 set ghosts and antifields to zero on the solution.  The BRST part
 vanishes and the Koszul--Tate part is an equation of motion, hence
 also vanishes.  The remaining single-valued total derivative has
 zero annular integral, contrary to
-\eqref{eq:hom-source-on-shell-residue}.  Equivalently,
-\eqref{eq:hom-source-Euler-test} tests the unrestricted holomorphic
+\eqref{20.7}.  Equivalently,
+\eqref{20.3} tests the unrestricted holomorphic
 residual jet algebra.  Thus $J_t$ is nonzero in this classical
 ghost-number-zero source cohomology modulo $\partial$, with the
 stated evaluation domain.  The nonabelian Nahm boundary problem is not
@@ -4993,7 +4991,7 @@ a holomorphic total derivative nor a classical proper-BRST
 redundancy.  All-order source completion, canonical equivalence,
 and a lift to the full Nahm theory require additional constructions.
 \section{A formal canonical generator and its admission obstruction}
-\label{sec:homogeneous-canonical-generator}
+\label{sec:21}
 
 Nontriviality of a contour source does not by itself rule out a
 canonical change of variables.  The homogeneous layer makes this
@@ -5023,12 +5021,12 @@ quadratic sources are
 \begin{equation}
  F_{t,2}=\sum_{n\ne0}n^2C_t(n):\phi_n\phi_{-n}:,
  \qquad \mathcal Q_{t,2}=2\pi F_{t,2}.
- \label{eq:canonical-quadratic-normalization}
+ \label{21.1}
 \end{equation}
 One contraction gives, exactly in the Weyl algebra,
 \begin{equation}
  (F_{t,2})_{(0)}\phi_n=-2\eta c\,nC_t(n)\phi_n.
- \label{eq:canonical-exact-linear-flow}
+ \label{21.2}
 \end{equation}
 The zero mode is a derivation and commutes with $\partial_z$.
 It therefore acts on any fixed-frequency Wick monomial by multiplying
@@ -5046,7 +5044,7 @@ Let $N\ge2d\ge2$, $L=-N+d$, $M=-N-d$, and write
                   =\frac{(N^2-d^2)^2}{36d^4},\nonumber\\
  e_t(N,d)&=\frac{U_{N,d}}{N^2}T_{t,4}(N,N,L,M)
                       =a_{N,d}E_t(N,d).
- \label{eq:canonical-layer-coefficients}
+ \label{21.3}
 \end{align}
 The last equality uses the exact nonpaired identity
 $T_{t,4}=U_{N,d}E_t$.  It applies here because $d>0$ and $d\le N/2$.
@@ -5058,24 +5056,24 @@ Reflection gives $W^-_{N,d}$ and changes $E_t$ to $-E_t$.
 The homogeneous correction is
 \begin{equation}
  J_t=36c\sum_{N\ge2d\ge2}e_t(N,d)(W_{N,d}-W^-_{N,d}).
- \label{eq:canonical-J-definition}
+ \label{21.4}
 \end{equation}
 
 \subsection{Formal solvability and failure of Hilbert admission}
 
-\begin{proposition}[Common formal generator, but no admitted generator]
-\label{prop:canonical-generator-no-admission}
+\begin{proposition}
+\label{thm:21.1}
 Coefficientwise in Fourier multisets, the time-independent expression
 \begin{equation}
  G_{\rm form}=18\sum_{N\ge2d\ge2}a_{N,d}
                              (W_{N,d}+W^-_{N,d})
- \label{eq:canonical-formal-generator}
+ \label{21.5}
 \end{equation}
 satisfies
 \begin{equation}
  \{[G_{\rm form}],[F_{t,2}]\}_0=[J_t],\qquad
  \{[G_{\rm form}],[\mathcal Q_{t,2}]\}_0=2\pi[J_t]
- \label{eq:canonical-formal-equation}
+ \label{21.6}
 \end{equation}
 for every $t>0$.  However, no admitted finite-particle, finite-jet
 Hamiltonian density $G$ satisfies the first equation even for one
@@ -5084,14 +5082,14 @@ generator for all heat times.  The obstruction persists after adding
 arbitrary total holomorphic derivatives to $G$.
 \end{proposition}
 \begin{proof}
-By \eqref{eq:canonical-exact-linear-flow} and skew symmetry modulo
+By \eqref{21.2} and skew symmetry modulo
 $\partial_z$,
 \[
  \{[W_{N,d}],[F_{t,2}]\}_0=2cE_t[W_{N,d}],\qquad
  \{[W^-_{N,d}],[F_{t,2}]\}_0=-2cE_t[W^-_{N,d}].
 \]
 Multiplying by $18a_{N,d}$ proves
-\eqref{eq:canonical-formal-equation}, including its sign and factor.
+\eqref{21.6}, including its sign and factor.
 
 For necessity, project a hypothetical admitted generator to particle
 number four, jet degree one, and Fourier multiset $\{N,N,L,M\}$.
@@ -5107,7 +5105,7 @@ Their auxiliary Gram matrix is
 \begin{equation}
  B_{N,d}\operatorname{diag}(1,2,2),\qquad
  B_{N,d}=\frac{c_0^3c_1}{N^2(N^2-d^2)}.
- \label{eq:canonical-quartic-jet-metric}
+ \label{21.7}
 \end{equation}
 The factors two in the last two entries are the repeated
 undifferentiated $u$ Wick multiplicities.  In this basis,
@@ -5129,7 +5127,7 @@ large-frequency expansion of the quadratic heat symbol gives
 \begin{equation}
  E_t(N,d)=-\frac{8tS_2(t)d^2}{N^3}+O_{t,d}(N^{-5}),\qquad
  S_2(t)=\sum_{k\in\mathbb Z}k^2e^{-tk^2}>0.
- \label{eq:canonical-nonresonant-tail}
+ \label{21.8}
 \end{equation}
 Hence all sufficiently large $N$ in this fixed-$d$ tail are
 nonresonant.  On one orientation alone the required squared norm is
@@ -5138,7 +5136,7 @@ at least
  |18a_{N,d}|^2\|W\|^2
  =\frac{2c_0^3c_1(N^2-d^2)^3}{d^8N^2}
  \sim\frac{2c_0^3c_1}{d^8}N^4.
- \label{eq:canonical-generator-norm-divergence}
+ \label{21.9}
 \end{equation}
 Different multisets are orthogonal.  The sum over $N$ diverges for
 any fixed $d$, contradicting admission.  The reflected sector adds
@@ -5149,7 +5147,7 @@ a classification of the remaining resonant freedom.
 \paragraph{The generator in a weaker state space.}
 The obstruction just proved is specific to the stipulated Hilbert
 domain.  Extend the negative Sobolev scale of
-section~\ref{sec:generalized-state-completion} to each fixed jet letter
+section~\ref{sec:12} to each fixed jet letter
 by
 \[
  \|\partial_z^j\phi_n\|_{-s}^2
@@ -5159,18 +5157,18 @@ The formal generator $G_{\rm form}$ is an actual state in the
 four-particle, one-jet generalized-state block if and only if
 \begin{equation}
  s>\frac58.
- \label{eq:canonical-negative-generator-threshold}
+ \label{21.10}
 \end{equation}
 Indeed, the extra squared-norm weight on its layer is
 $(1+N^2)^{-2s}(1+(N-d)^2)^{-s}(1+(N+d)^2)^{-s}$.
 For $1\le d\le N/2$ all four frequency magnitudes are comparable
 to $N$, so this factor is comparable to $N^{-8s}$ uniformly in
-$d$.  Equation~\eqref{eq:canonical-generator-norm-divergence}
+$d$.  Equation~\eqref{21.9}
 then makes the squared layer norm comparable to
 $N^{4-8s}/d^8$.  The sum of $d^{-8}$ over this range is bounded
 above and below by positive constants.  The remaining series
 $\sum_N N^{4-8s}$ converges exactly under
-\eqref{eq:canonical-negative-generator-threshold}; its critical
+\eqref{21.10}; its critical
 cutoff divergence at $s=5/8$ is logarithmic.  Passing from the
 Fock norm to the factorial-free negative chaos norm changes only
 a fixed degree-four constant and cannot change the threshold.
@@ -5199,7 +5197,7 @@ $\mathcal T_t[G]=\{[G],[F_{t,2}]\}_0$ is diagonal between them, with
 \begin{equation}
  \lambda_N=2cE_t(N,d)
            \sim-16c\,tS_2(t)d^2N^{-3}.
- \label{eq:canonical-diagonal-inverse-cost}
+ \label{21.11}
 \end{equation}
 It is a compact injective operator with dense, nonclosed range.
 In particular its quotient by the exact image and its quotient by
@@ -5217,13 +5215,13 @@ For truncation at $N\le K$ this gives the sharp asymptotics
     \sim\frac{2\sqrt A}{\sqrt5\,d^4}K^{5/2},\qquad
  \|J_{t,d}-\mathcal T_tG_{\le K,d}\|
     \sim\frac{32|c|tS_2(t)\sqrt A}{d^2}K^{-1/2}.
- \label{eq:canonical-truncation-cost}
+ \label{21.12}
 \end{equation}
 More generally the smallest admitted-generator norm needed to
 approximate this target with error at most $\epsilon$ has order
 $\epsilon^{-5}$ as $\epsilon\downarrow0$, with positive constants
 depending on $t,d$ and the auxiliary metric.  The upper bound follows
-from \eqref{eq:canonical-truncation-cost}.  For the lower bound,
+from \eqref{21.12}.  For the lower bound,
 project onto the band $K\le N\le2K$.  The target norm there is at
 least $aK^{-1/2}$ and the operator norm is at most $bK^{-3}$ for
 fixed positive $a,b$.  Choose $K$ of order $\epsilon^{-2}$ so that
@@ -5252,7 +5250,7 @@ take its quantum formal completion
 $\widehat V_{\rm alg}=V_{\rm alg}^0[[\eta]]$.
 Every coefficient has finite support; a common support bound for
 the entire formal series is not required.
-Although \eqref{eq:canonical-formal-generator} is not a state in its
+Although \eqref{21.5} is not a state in its
 Hilbert completion, the zero-mode sum
 $\mathcal D=(G_{\rm form})_{(0)}$ is well defined on $V_{\rm alg}^0$
 with polynomial quantum coefficients, and extends $\eta$-adically
@@ -5273,7 +5271,7 @@ derivation orbits.  Each finite iterate again has finite Fourier
 support.  Furthermore $\mathcal D=O(\eta)$, so
 \begin{equation}
  \exp(\mathcal D)=\sum_{k\ge0}\frac{\mathcal D^k}{k!}
- \label{eq:canonical-algebraic-exponential}
+ \label{21.13}
 \end{equation}
 is a well-defined $\eta$-adic vertex-algebra automorphism of
 $\widehat V_{\rm alg}$, with inverse $\exp(-\mathcal D)$ and identity
@@ -5286,7 +5284,7 @@ extension of this automorphism to them follows from this argument.
 
 \subsection{The second heat-source variation is not admitted}
 
-The natural generator in \eqref{eq:canonical-formal-generator}, with
+The natural generator in \eqref{21.5}, with
 no additional resonant terms, already supplies an explicit obstruction
 to that extension.  For a fixed layer abbreviate
 \[
@@ -5297,7 +5295,7 @@ and consider the sextic one-frequency-multiset component
 \begin{equation}
  K_{N,d}=:u\bar u w\bar w(\partial u)(\partial\bar u):,
  \qquad \{N,N,-N,-N,M,-M\}.
- \label{eq:canonical-sextic-witness}
+ \label{21.14}
 \end{equation}
 For the leading contour bracket, the variational derivative in
 $v=\phi_L$ is $\mathcal E_v(W)=4uw\partial u$.  Its reflected
@@ -5314,7 +5312,7 @@ $\{[G_{\rm form}],[J_t]\}_0$ has the coefficient
  b_t(N,d)=-\frac{32c\,g_{N,d}j_t(N,d)}{L}
        =-\frac{20736c^2a_{N,d}e_t(N,d)}{L}
        \sim-\frac{128c^2tS_2(t)}{d^6}N^4.
- \label{eq:canonical-second-variation-coefficient}
+ \label{21.15}
 \end{equation}
 
 This sector receives no contribution from any different pair of
@@ -5322,7 +5320,7 @@ layers.  After one contraction, a parent quartet with signed repeated
 label $R$ leaves either a triple $(R,R,-R\pm d)$ or a triple
 $(R,-R+d,-R-d)$.  The latter has three distinct frequencies and no
 opposite pair.  It cannot occur inside the target multiset in
-\eqref{eq:canonical-sextic-witness}, because any three distinct labels
+\eqref{21.14}, because any three distinct labels
 from its two opposite pairs contain an opposite pair.  Both parents
 must therefore retain their repeated labels.  Those labels must be
 $N$ and $-N$, and the remaining single labels $M$ and $-M$ determine
@@ -5355,12 +5353,12 @@ $(5,5,-1,-1)/56$, and hence
 \begin{equation}
  \operatorname{dist}(K_{N,d},\partial V_{6,1})^2
           =\frac{9}{14N^4(N+d)^2}.
- \label{eq:canonical-sextic-quotient-norm}
+ \label{21.16}
 \end{equation}
 In particular it is a nonzero contour class.  Higher-jet primitives
 cannot change this jet-two projection.  Combining
-\eqref{eq:canonical-second-variation-coefficient} with
-\eqref{eq:canonical-sextic-quotient-norm}, the squared norm required
+\eqref{21.15} with
+\eqref{21.16}, the squared norm required
 by this sector grows as a positive constant times $N^2$ for fixed
 $d$ and $t>0$.  The sectors for different $N$ are orthogonal, so
 the second variation has no admitted representative even modulo
@@ -5368,11 +5366,11 @@ total derivatives.  Equivalently, the corresponding finite-cutoff
 second variations have divergent quotient norm.
 
 This is the sextic leading-contour contribution to the order-$\eta^2$
-term of \eqref{eq:canonical-algebraic-exponential} acting on $F_{t,2}$;
+term of \eqref{21.13} acting on $F_{t,2}$;
 the exponential contributes its additional factor $1/2$.
 Higher-contraction terms cannot remove this coefficient at that
 quantum and particle order.  The physical source has the additional
-factor $2\pi$ from \eqref{eq:canonical-quadratic-normalization}.
+factor $2\pi$ from \eqref{21.1}.
 Thus the natural algebraic formal flow does not supply an admitted
 all-order heat-source equivalence.
 This failure of its second Taylor coefficient in the stipulated
@@ -5390,7 +5388,7 @@ all boundary coordinates.  It establishes exactly where a formal
 quadratic-flow canonical explanation succeeds and where the stipulated
 Hilbert admission excludes it.
 
-\section{Conclusions and remaining quantum data}
+\section{Conclusion}
 At fixed macroscopic spatial smears, every even nonlinear input degree
 survives and reorganizes into central Gaussian families. The real
 coordinate is restored as a delta-local variable. At a microscopic
@@ -5424,7 +5422,7 @@ are additional physical requirements, not consequences of the present
 Gaussian estimates.
 \appendix
 \section{Analytic foundations of the ultraviolet and Borel estimates}
-\label{app:analytic-foundations}
+\label{sec:A}
 
 The all-degree argument needs a heat trace bound uniform in arbitrarily
 oscillatory complex primitives. Bounds depending on derivatives of the
@@ -5509,7 +5507,7 @@ exactly, including its domain assertion, that
 \begin{equation}
  (B_w-z)^{-1}
        =j_\rho T_{w,z}^{-1}j_\rho^*M_w.
- \label{eq:audited-mass-pencil-resolvent}
+ \label{A.1}
 \end{equation}
 Indeed the weak solution satisfies
 $a_w(u,v)=(M_w(f+zu),v)$ for all $v$, so it belongs to the operator
@@ -5530,11 +5528,11 @@ In dimension one the inclusion is Hilbert--Schmidt, with
  =\frac\pi{\sqrt\rho}\coth(\pi\sqrt\rho).
 \]
 The trace-ideal product inequality applied to
-\eqref{eq:audited-mass-pencil-resolvent} therefore gives
+\eqref{A.1} therefore gives
 \begin{equation}
  \|(B_w-z)^{-1}\|_{\mathcal S_1}
                \le C\rho^{-1/2},\qquad\rho\ge1.
- \label{eq:audited-trace-resolvent}
+ \label{A.2}
 \end{equation}
 Every constant depends only on $r_0,\alpha$, and the circle length.
 None depends on a derivative or Fourier frequency of $\phi$.
@@ -5549,14 +5547,14 @@ contour lies in the established resolvent region. The Dunford integral
 for $e^{-tB_w}$ converges in trace norm. On the arc,
 $|e^{-tz}|\le e$ and its length is $O(t^{-1})$. On the rays use
 $|e^{-tz}|=e^{-t\rho\cos\alpha}$. Equation
-\eqref{eq:audited-trace-resolvent} consequently gives
+\eqref{A.2} consequently gives
 \begin{equation}
  \|e^{-tB_w}\|_{\mathcal S_1}
  \le C\left[t^{-1}t^{1/2}
           +\int_{1/t}^\infty e^{-t\rho\cos\alpha}
                                 \rho^{-1/2}d\rho\right]
  \le Ct^{-1/2}.
- \label{eq:audited-heat-trace-bound}
+ \label{A.3}
 \end{equation}
 No inverse of the zero mode is taken. The large connecting arc is
 important: a proof which only gives a bounded-operator resolvent
@@ -5568,7 +5566,7 @@ a bounded affine-linear function of $w$, and its inverse is holomorphic
 on the above ball. Multiplication by the two fixed Hilbert--Schmidt
 inclusions and by $M_w$ makes the resolvent holomorphic with values in
 $\mathcal S_1$. The contour majorant in
-\eqref{eq:audited-heat-trace-bound} is locally uniform in the full
+\eqref{A.3} is locally uniform in the full
 Banach ball, so the Bochner contour integral is Frechet holomorphic
 with values in $\mathcal S_1$.
 
@@ -5578,7 +5576,7 @@ explain the fixed-form-domain resolvent mechanism; their Theorem 3.1
 addresses semigroup holomorphy. The variable mass $M_w$ and the
 trace-ideal improvement are not obtained by merely quoting those
 statements. They have been verified explicitly in
-\eqref{eq:audited-mass-pencil-resolvent}--\eqref{eq:audited-heat-trace-bound}.
+\eqref{A.1}--\eqref{A.3}.
 
 For smooth complex periodic $\phi$ the multiplication similarities
 preserve the usual $H^2$ domains and give
@@ -5611,7 +5609,7 @@ Choose a smaller radius $r<r_0$ and directions $v_1,\ldots,v_p$ of
 $L^\infty$ norm at most one. The polydisc $|z_i|\le r/p$ maps into the
 admissible Banach ball under $\phi=\sum_i z_iv_i$. Its mixed Taylor
 coefficient is $D^pF_t(0)[v_1,\ldots,v_p]$. Cauchy's formula and
-\eqref{eq:audited-heat-trace-bound} give
+\eqref{A.3} give
 \[
  \frac1{p!}|D^pF_t(0)[v_1,\ldots,v_p]|
  \le Ct^{-1/2}\frac{(p/r)^p}{p!}
@@ -5669,13 +5667,13 @@ excluded:
 \end{itemize}
 The appropriate proven objects are the individual admitted Wick
 states, coefficientwise formal vacuum correlators, and their convergent
-amplitude-Borel state/vacuum germs.  Section~\ref{sec:generalized-state-completion}
+amplitude-Borel state/vacuum germs.  Section~\ref{sec:12}
 separately constructs the full unmodified series in a weaker
 generalized-state completion and proves that the physical contraction
 does not extend continuously there.  No downgrade of the preceding
 Hilbert and vacuum-germ assertions is required by this distinction.
 \section{The exact quartic central kernel}
-\label{app:quartic-central-exact}
+\label{sec:B}
 
 The auxiliary norm limit does not determine a physical central term,
 because the physical primitive pairing is symplectic. We now evaluate
@@ -5709,7 +5707,7 @@ For $\tau,\sigma>0$,
  \frac{10\pi^{9/2}}3
  \frac{\tau\sigma\bigl(21\tau\sigma-4(\tau+\sigma)^2\bigr)}
       {(\tau+\sigma)^{9/2}}.
- \label{eq:quartic-signed-exact}
+ \label{B.1}
 \end{equation}
 Consequently the fourth-degree ultraviolet field has the physical
 central kernel
@@ -5719,7 +5717,7 @@ central kernel
  \frac{5\hbar_{\rm can}^4}{1024\pi^{3/2}\kappa^4}
  \frac{\tau\sigma\bigl(21\tau\sigma-4(\tau+\sigma)^2\bigr)}
       {(\tau+\sigma)^{9/2}} .\;}
- \label{eq:quartic-central-exact}
+ \label{B.2}
 \end{equation}
 In particular,
 $\mathcal K_4(1,1)=
@@ -5773,7 +5771,7 @@ The polynomial $P$ then gives exactly
  u_\tau(r)u_\sigma(s)
  \left(B_2^\rho(B_0^\rho)^2
               -2(B_1^\rho)^2B_0^\rho\right)\,dr\,ds .
- \label{eq:quartic-regulated}
+ \label{B.3}
 \end{equation}
 The terms in parentheses must remain combined. Separately setting
 $\rho=0$ would multiply delta distributions and is invalid.
@@ -5788,7 +5786,7 @@ For smooth rapidly decreasing functions $u,v$ on the half-line,
  &\qquad=\pi^3\int_0^\infty
  \left[\frac{q^2}{2}
      \bigl(2u'v'-u''v-uv''\bigr)-\frac{uv}{3}\right]dq .
- \label{eq:triple-sine-cancellation}
+ \label{B.4}
 \end{align}
 We give the details because two individually divergent contributions
 cancel in this calculation.
@@ -5839,13 +5837,13 @@ $b''=2\sqrt\pi e^{-y^2}$ imply
  =-\frac{\pi^3}{3}.
 \]
 These are the two finite terms in
-\eqref{eq:triple-sine-cancellation}. Taylor remainders are dominated
+\eqref{B.4}. Taylor remainders are dominated
 by a Gaussian polynomial in $y$ times Schwartz seminorms in $q$,
 and integrate to $O(\sqrt\rho)$ or better. This proves the identity.
 
 \subsection{Evaluation of the remaining Gaussian moments}
 
-Integrating by parts in \eqref{eq:triple-sine-cancellation}, with
+Integrating by parts in \eqref{B.4}, with
 vanishing $q=0$ terms because of the factor $q$ or $q^2$, yields
 \[
  I_{44}(\tau,\sigma)=
@@ -5864,13 +5862,13 @@ integration gives
    &=\sqrt\pi\left(-\frac{9ab}{s^{5/2}}
                   +\frac{105a^2b^2}{2s^{9/2}}\right).
 \end{align*}
-Substitution proves \eqref{eq:quartic-signed-exact}. The physical
+Substitution proves \eqref{B.1}. The physical
 coefficient is $(2\pi)^2\,4!\,(i\gamma)^4I_{44}$, which proves
-\eqref{eq:quartic-central-exact} with the stated normalization.
+\eqref{B.2} with the stated normalization.
 The signed kernel can change sign at unequal heat times; it is not
 being advertised as a positive Hermitian covariance.
 \section{A nonzero three-point coefficient that disappears in the ultraviolet limit}
-\label{app:uv-threepoint}
+\label{sec:C}
 
 This appendix concerns the Wick heat fields in the specified boundary Gaussian.
 It applies exactly to the free abelian collar and to the Gaussian sector of the
@@ -5898,7 +5896,7 @@ cyclic drift Duhamel formula. We will use the stronger estimate
  \sup_{\mathbf n}\left|
  \delta T_{\delta^2,p}(\mathbf n)-\mathscr A_p(\delta\mathbf n)
                          \right|\le C_p e^{-c_p/\delta^2}.
- \label{eq:uniform-winding-taylor}
+ \label{C.1}
 \end{equation}
 The constants may depend on the fixed degree $p$ but not on the external
 integer frequencies. This estimate is not needed for the qualitative central
@@ -5957,10 +5955,10 @@ Decomposing a complex Fourier direction into its sine and cosine parts
 extends the estimate to all Fourier labels. Finally, the Floquet average
 replaces the internal loop sum $\sum_{n\in\mathbb Z}$ by
 $\int_{\mathbb R}du$ exactly. Its rescaling is the continuum tensor.
-This proves \eqref{eq:uniform-winding-taylor}.
+This proves \eqref{C.1}.
 
 Since $\sum_{\sum n_i=0}\prod_i|n_i|^{-1}<\infty$ at each fixed $p\ge2$,
-\eqref{eq:uniform-winding-taylor} implies that replacing each normalized
+\eqref{C.1} implies that replacing each normalized
 Wick tensor by its sampled continuum tensor changes its Hilbert norm by
 at most $C_p\delta^{-1/2}e^{-c_p/\delta^2}$. Every fixed Wick contraction is
 continuous in these tensor norms. The replacement error consequently
@@ -5980,7 +5978,7 @@ The explicit continuum tensors are
  \mathscr A_4(\mathbf x)&=
  \sqrt\pi\,\frac{\prod_i x_i}{\sum_i x_i^3}\sum_i g(x_i),
              \qquad \sum_i x_i=0.
- \label{eq:continuum-quartic-profile}
+ \label{C.3}
 \end{align}
 The second expression is continued smoothly across every apparent
 resonance by the drift simplex formula. In particular,
@@ -5988,7 +5986,7 @@ resonance by the drift simplex formula. In particular,
  \mathscr A_4(k,-k,l,-l)
  =\frac{\sqrt\pi\,k^2l^2}{3}
           \frac{g'(k)-g'(l)}{k^2-l^2}.
- \label{eq:continuum-paired-quartic}
+ \label{C.4}
 \end{equation}
 At $k=l$ the quotient is $g''(k)/(2k)$, with its continuous value at zero.
 
@@ -5996,7 +5994,7 @@ We record the global estimate
 \begin{equation}
  |\mathscr A_p(\mathbf x)|
      \le C_p\prod_i\frac{|x_i|}{\sqrt{1+x_i^2}},\qquad p=2,4.
- \label{eq:strong-two-four-bound}
+ \label{C.5}
 \end{equation}
 For $p=2$ it follows from $f(x)=O(\langle x\rangle^{-2})$.
 For completeness, the quartic estimate can be checked without numerical
@@ -6036,7 +6034,7 @@ $|Q|\le C/(R^2\langle x_{\rm small,1}\rangle
                     \langle x_{\rm small,2}\rangle)$.
 This covers all cases and proves
 $|Q|\le C/\prod_i\langle x_i\rangle$, hence
-\eqref{eq:strong-two-four-bound}.
+\eqref{C.5}.
 
 For the graph below this yields the integrable product majorant
 \[
@@ -6064,7 +6062,7 @@ Define
 We will prove
 \begin{equation}
  I_{224}=\frac{4\pi^{7/2}}{729}(5\sqrt3\pi-81)<0.
- \label{eq:I224-exact}
+ \label{C.6}
 \end{equation}
 Let $w(x)=x^2f(x)$ and use the Hilbert transform convention
 $Hq(x)=\pi^{-1}\operatorname{PV}\int q(y)/(x-y)\,dy$.
@@ -6110,7 +6108,7 @@ Taking the indicated parameter derivatives gives
  \left[-G'''-6G''+2D_1'''+12D_1''+D_2''''+6D_2'''\right]_{a=1/4}
        =\frac{16\sqrt\pi}{243}(81-5\sqrt3\pi).
 \]
-This proves \eqref{eq:I224-exact}. The numerical value
+This proves \eqref{C.6}. The numerical value
 $-16.2211955449388299\ldots$ is only a check of this exact formula.
 
 Combining the graph multiplicity, the physical covariance, and the
@@ -6124,19 +6122,19 @@ Riemann sum gives the unwindowed asymptotic
         {62208\pi^{3/2}\kappa^4}
    \frac1{(z_1-z_3)^2(z_2-z_3)^2}
    +o(\delta^{1/2}).}
- \label{eq:physical-224-asymptotic}
+ \label{C.7}
 \end{equation}
 Since $\delta^{1/2}=\varepsilon^{1/4}$, a genuine nonlinear connected
 three-point function is present before the limit and disappears with a
 controlled nonzero coefficient. The $(2,2,2)$ three-point function
 vanishes identically for the commuting quadratic currents. Thus
-\eqref{eq:physical-224-asymptotic} is the first nonlinear quantum order
+\eqref{C.7} is the first nonlinear quantum order
 of this three-point test. It is a coefficient of the uncorrected Wick
 heat field; the already constructed spectral-jet corrections must be
 included separately before making a statement about a corrected
 quantum-integrable field.
 \subsection{A direct proof of the full quadratic-jet ultraviolet profile}
-\label{app:B2-full-profile-proof}
+\label{sec:C.4}
 
 This argument proves full scaled $\ell^2$ convergence, not only convergence
 on a bounded frequency window. Keep the auxiliary Robin parameter $u$
@@ -6157,7 +6155,7 @@ Then
  \left|D_{\delta^2\tau}(a)-d_\tau(\delta a)\right|^2\longrightarrow0,
  \qquad
  d_\tau(x)=\frac{\pi^2}{24}\tau x^2(\tau x^2-4)e^{-\tau x^2/4}.
- \label{eq:B2-full-profile}
+ \label{C.8}
 \end{equation}
 All estimates are uniform on compact positive intervals of $\tau$.
 
@@ -6249,9 +6247,9 @@ $(\sqrt\pi/2)H[(2x^3-x^5/2)e^{-x^2/4}]$ and using $H^2=-1$ in
 $L^2$. Evenness then evaluates the half-line principal value, giving
 $d_1(x)=\pi^2x^2(x^2-4)e^{-x^2/4}/24$.
 Rescaling $y$ proves $d_\tau(x)=d_1(\sqrt\tau x)$ and completes
-\eqref{eq:B2-full-profile}.
+\eqref{C.8}.
 \section{What multiplicative chaos can, and cannot, supply for the heat source}
-\label{sec:gmc-heat-comparison-gate}
+\label{sec:D}
 
 The fixed-degree high-frequency coefficients suggest a comparison with
 a Wick exponential.  They do not identify the heat observable with
@@ -6284,7 +6282,7 @@ positive measures are
 \begin{equation}
  d\mu_N^\pm(r)=
        \exp\{\pm2a\Phi_N(r)-2a^2V_N\}\,dr.
- \label{eq:gmc-two-measures}
+ \label{D.1}
 \end{equation}
 Berestycki's construction assumes a nonnegative-definite covariance
 $\log|r-s|^{-1}+g(r,s)$ with continuous remainder, a reference
@@ -6296,7 +6294,7 @@ with that limit \cite{BerestyckiGMC2017}.  Applied in local circle
 charts, the parameter condition here is
 \begin{equation}
  \beta^2=8a^2c_0<2.
- \label{eq:gmc-subcritical-domain}
+ \label{D.2}
 \end{equation}
 This statement concerns measures, not their values at a sharp point.
 The elementary second-moment test is stricter: for a nonzero smooth
@@ -6319,15 +6317,15 @@ $-d/dm\,d/ds$, are respectively
 \begin{equation}
  dm_N=w_Ndr,\qquad ds_N=w_N^{-1}dr,
  \qquad B_N=-\frac{d}{dm_N}\frac{d}{ds_N}.
- \label{eq:gmc-original-speed-scale}
+ \label{D.3}
 \end{equation}
-The GMC normalization in \eqref{eq:gmc-two-measures} multiplies
+The GMC normalization in \eqref{D.1} multiplies
 \emph{both} these measures by the same scalar
 $c_N=e^{-2a^2V_N}$.  Direct differentiation therefore gives
 \begin{equation}
  -\frac{d}{d\mu_N^-}\frac{d}{d\mu_N^+}
        =c_N^{-2}B_N=e^{4a^2V_N}B_N.
- \label{eq:gmc-clock-change}
+ \label{D.4}
 \end{equation}
 This is an identity at every cutoff, independent of the existence of
 any limiting diffusion.  Since $V_N=2c_0H_N$, the factor is of order
@@ -6337,12 +6335,12 @@ cutoff operator.  It does not preserve the original fixed heat label.
 
 Normalizing the one coefficient $w_N$ by a spatially constant scalar
 leaves $-w_N^{-1}\partial_r(w_N\partial_r)$ unchanged.  That
-observation does not evade \eqref{eq:gmc-clock-change}: the ordinary
+observation does not evade \eqref{D.4}: the ordinary
 reciprocal of the normalized density is
 \begin{equation}
  \left(e^{-2a\Phi_N-2a^2V_N}\right)^{-1}
        =e^{4a^2V_N}e^{2a\Phi_N-2a^2V_N},
- \label{eq:gmc-reciprocal-mismatch}
+ \label{D.5}
 \end{equation}
 not the opposite-sign GMC density without the prefactor.  The
 normalized positive- and negative-sign densities have ordinary product
@@ -6377,13 +6375,13 @@ serve its asymptotic results.  Sections~2.2--4 develop the time
 change and Krein spectral representation
 \cite{JinOneDimensionalLBM2024}.  This one-random-measure operator
 does not have the two random measures in
-\eqref{eq:gmc-original-speed-scale}.  Similarly, the planar
+\eqref{D.3}.  Similarly, the planar
 Liouville form keeps the energy $\int|\nabla u|^2dr$ and places GMC
 in its Hilbert-space measure, rather than weighting both energy and
-mass as $B_N$ does \cite[Theorem~1.7]{GarbanRhodesVargasForm2014}.
+mass as $B_N$ does \cite{GarbanRhodesVargasForm2014}.
 
 The two-measure framework of Kesseb\"ohmer--Niemann--Samuel--Weyer
-is closer to \eqref{eq:gmc-clock-change}.  Its standing hypotheses
+is closer to \eqref{D.4}.  Its standing hypotheses
 are compact Borel measures, an atomless scale measure, and the stated
 support/embedding condition on the speed measure.  Theorem~9
 transfers the operator isometrically to a classical Krein--Feller
@@ -6394,12 +6392,12 @@ realization, joint convergence of the two chaos measures, and
 convergence of the weighted heat traces would all need verification
 for the proposed application.  Even a successful verification would
 construct the clock-renormalized candidate in
-\eqref{eq:gmc-clock-change}, not identify it with the prescribed
+\eqref{D.4}, not identify it with the prescribed
 Wick Taylor heat sum.
 
 \subsection{A completed Wick-functional route with a different product}
 
-Section~\ref{sec:generalized-state-completion} gives a concrete
+Section~\ref{sec:12} gives a concrete
 alternative to random-measure normalization.  It specifies the
 Gaussian nuclear triple, the covariance shift
 $\xi_n(u)=c_0u_{-n}/|n|$, and the negative chaos norms with no
@@ -6430,7 +6428,7 @@ normalization diagnostic
 These are coefficientwise the terms of
 $\Theta(t)^2e^{4a^2V_N}$, the squared norm of the corresponding
 cutoff Wick exponential.  The same scalar occurs in
-\eqref{eq:gmc-clock-change}.  The statement is for each fixed $p$:
+\eqref{D.4}.  The statement is for each fixed $p$:
 it permits neither an exchange of the infinite degree sum with
 $N\to\infty$ nor an operator identity
 $F_t[\delta_0]=\Theta(t)e^{-2\Phi}$.  In fact the exact finite-mode
@@ -6443,6 +6441,6 @@ continuity of the original physical source map are separate claims.
 None of the cited results by itself supplies their conjunction, a
 quantum transfer operator, or a source-preserving boundary equivalence.
 
-\bibliographystyle{unsrt}
+\bibliographystyle{JHEP}
 \bibliography{references}
 \end{document}
