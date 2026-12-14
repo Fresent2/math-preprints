@@ -1,0 +1,641 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{jheppub}
+\usepackage{amsthm}
+\usepackage{mathtools}
+\usepackage{microtype}
+\usepackage{mathrsfs}
+\makeatletter
+\renewcommand{\@fpheader}{}
+\makeatother
+\renewcommand{\afterLogoSpace}{}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,pdfborder={0 0 0}}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{1.6em}
+\newtheoremstyle{numbered}{9pt}{7pt}{\itshape}{}{\bfseries}{.}{.55em}{}
+\theoremstyle{numbered}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Dom}{Dom}
+\DeclareMathOperator{\ad}{ad}
+\DeclareMathOperator{\sech}{sech}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doiurl}[1]{\href{https://doi.org/#1}{doi:#1}}
+
+\title{Twist Moments at Large Spin}
+\author{Wentao Zeng}
+\preprint{13 December 2026}
+
+\abstract{We study the positive measure of scalar OPE coefficients in a fixed half-twist window around $\Delta+n$ at one even spin $\ell$. Here $d\ge3$, $\Delta>(d-2)/2$ and $n$ is any fixed nonnegative integer. If the least nonidentity half-twist $m<\Delta$ is isolated and carried by finitely many spins, we compute the leading departure of the mass from the generalized free value and the first centered moment at order $\ell^{2(\Delta-m)-1}$. The second moment has a power saving relative to this order. We assume no individual large-spin trajectory. The argument inverts a collinear block on an arc, bounds the positive second moment and removes the descendant shifts by sampling on even spins. Without the isolation assumption we bound the limiting infimum of the half-twists at large spin by twice the infimum in the same OPE.}
+\keywords{Conformal bootstrap, conformal blocks, operator product expansion}
+\hypersetup{pdfauthor={Wentao Zeng},
+  pdftitle={Twist Moments at Large Spin}}
+\input{mathchars.tex}
+\begin{document}
+\maketitle
+
+\section{Introduction}
+
+What does the first exchanged twist tell us about one large even spin? In an identical scalar four-point function the crossed identity produces a family of nearly double-twist states. If several primaries mix in this region, fitting one dimension to the coefficient of a logarithm need not determine any one of their dimensions. The invariant data in a window are instead the mass of the OPE measure and its successive moments. Our problem is to obtain these at a given spin with errors smaller than the first correction.
+
+The lightcone bootstrap \cite{Fitz,KZ} predicts both the leading spectrum and its corrections. Large-spin analyticity and the Lorentzian inversion formula \cite{CH} provide a framework for studying trajectories. Tauberian arguments \cite{QR} and rigorous results on accumulation \cite{PQR} have clarified what follows from positivity of the Euclidean expansion. The large-spin measure and all subleading double-twist levels were studied in \cite{VR}. A cumulative asymptotic for the measure in the large variable alone has insufficient resolution for a signed correction at an individual spin. We therefore keep angular information in the transform of this variable throughout the argument.
+
+Theorem~\ref{1} assumes a lowest exchange separated by a positive gap and with only finitely many contributing spins. It gives a mass difference relative to the exact generalized free measure, a first moment of the same order and a strictly smaller second moment. The leading coefficients follow from three finite triangular recursions at each specified level. When a single dimension contributes, the first moment yields the usual anomalous twist. More generally a sign of the first moment gives existence on a specified side of the double-twist value. Theorem~\ref{8} gives bounds without isolation of the lightest exchange.
+
+Two aspects of the proof are useful for resolving a single spin. We use an Abel inverse for the collinear blocks on a complex arc long enough to interpolate a lattice of step two. Positivity first controls leakage from outside the windows and the remainder in a linear Taylor expansion within each window. Then integer shifts of both collinear weights in the same conformal family can be removed, keeping the derivative of the transformation matrix in the mass formula. This last derivative contributes at precisely the order at which the first moment is visible.
+
+\section{Statement and conventions}\label{sec:2}
+
+Consider the four-point function of a real scalar primary of dimension $\Delta$ in dimension $d\ge3$. Set $\nu=(d-2)/2$ and assume $\Delta>\nu$. Write
+\[
+ h=\frac{E-\ell}{2},\qquad b=\frac{E+\ell}{2}=h+\ell
+\]
+for an exchanged traceless symmetric primary of dimension $E$ and spin $\ell$. Thus $2h$ is its twist. We include only terms with nonzero couplings. Our convention is
+\begin{equation}\label{2.1}
+ k_b(x)=x^b\,{}_2F_1(b,b;2b;x),\qquad
+ a(b)=\frac{4^b}{\mathrm B(b,1/2)},\qquad b>0 .
+\end{equation}
+The scalar blocks $g_{h,b}(z,x)$ have leading term $z^h k_b(x)$ as $z\downarrow0$ at fixed $0<x<1$. The variables $z,x$ are the two independent cross ratios usually denoted $z,\bar z$.
+
+The hypotheses are at the level of a single crossing equation. We require
+\begin{align}
+ G(z,x)&=(zx)^{-\Delta}
+ \left(1+\sum_{h,\ell} c_{h,\ell}\,g_{h,h+\ell}(z,x)\right),
+      \qquad c_{h,\ell}\ge0,\label{2.2}\\
+ G(z,x)&=G(1-z,1-x),\qquad 0<z,x<1 .\label{2.3}
+\end{align}
+The blocks are those of unitary global conformal representations, the spins are even and the sum converges in the open square. There are finitely many entries below every energy cutoff. A degenerate entry may combine all couplings there. The generalized free solution, denoted by the superscript $\mathrm f$, is
+\begin{equation}\label{2.4}
+ G^{\rm f}(z,x)=(zx)^{-\Delta}+((1-z)(1-x))^{-\Delta}+1 .
+\end{equation}
+
+Suppose the least nonidentity half-twist $m$ satisfies
+\begin{equation}\label{2.5}
+ 0<m<\Delta,\qquad
+ \#\{(m,\ell)\}<\infty,\qquad h>m\ \Longrightarrow\ h\ge m+\delta_0
+\end{equation}
+for some $\delta_0>0$. In particular the fields at the first twist may be degenerate. Write $p=\Delta-m$. We require no isolation of any of the bands near $\Delta+n$, $n=0,1,\ldots$.
+
+Define analytic functions $L,K$ near zero by
+\begin{equation}\label{2.6}
+ (1-z)^{-\Delta}\sum_{\ell}c_{m,\ell}\,k_{m+\ell}(1-z)
+                    =-L(z)\log z+K(z) .
+\end{equation}
+These are the ordinary zero-balanced hypergeometric expansions \cite{DLMF}. In particular, writing $b=m+\ell$,
+\begin{align}
+ L(z)&=\sum_\ell c_{m,\ell}\,\frac{\Gamma(2b)}{\Gamma(b)^2}
+       (1-z)^{b-\Delta}{}_2F_1(b,b;1;z),\label{2.7}\\
+ K(0)&=\sum_\ell c_{m,\ell}\,\frac{2\Gamma(2b)}{\Gamma(b)^2}
+                  \big(\psi(1)-\psi(b)\big),\qquad L(0)>0 .\nonumber
+\end{align}
+Here $\psi$ denotes the logarithmic derivative of $\Gamma$. For $h>\nu$ put
+\begin{equation}\label{2.8}
+ C(h,z)=(1-z)^{-\nu}{}_2F_1(h-\nu,h-\nu;2h-2\nu;z).
+\end{equation}
+The numbers $D_n,U_n,V_n$ below are specified by triangular equations in formal Taylor series. Use $h_n=\Delta+n$ and $\partial_h$ on the first argument of $C$. Then
+\begin{align}
+ (1-z)^{-\Delta}&=\sum_{n\ge0} D_n z^n C(h_n,z),\notag\\
+ L(z)&=\sum_{n\ge0} U_n z^n C(h_n,z),\label{2.9}\\
+ K(z)&=\sum_{n\ge0} z^n
+ \big(V_n C(h_n,z)-U_n\partial_h C(h_n,z)\big).\notag
+\end{align}
+All sums for individual coefficients are finite. In particular $D_0=1$, $U_0=L(0)$ and $V_0=K(0)$.
+
+For a fixed spin $\ell$ define the positive measure
+\begin{equation}\label{2.10}
+ d\mu_\ell(h)=\sum_{h'}c_{h',\ell}\,a(h'+\ell)\,\delta_{h'}(dh).
+\end{equation}
+Denote its mass in $|h-h_n|<\epsilon$ by $M_{n,\ell}$ and its first and second moments about $h_n$ in the same interval by $J_{n,\ell}$ and $R_{n,\ell}$. Use the same interval for $M^{\rm f}_{n,\ell}$. Our first result holds separately at each sufficiently large even spin.
+
+\begin{theorem}\label{1}
+Assume \eqref{2.2}--\eqref{2.3} and \eqref{2.5}. For each fixed $n\ge0$ and $0<\epsilon<1/3$ there is $\kappa>0$ such that as $\ell$ tends to infinity through even integers,
+\begin{align}
+ M^{\rm f}_{n,\ell}&=\frac{8D_n}{\Gamma(\Delta)^2}\,
+                       \ell^{2\Delta-1}+O(\ell^{2\Delta-1-\kappa}),
+                       \label{2.11}\\
+ M_{n,\ell}-M^{\rm f}_{n,\ell}
+   &=\frac{8V_n}{\Gamma(p)^2}\,\ell^{2p-1}
+                       +O(\ell^{2p-1-\kappa}),\label{2.12}\\
+ J_{n,\ell}
+   &=-\frac{8U_n}{\Gamma(p)^2}\,\ell^{2p-1}
+                       +O(\ell^{2p-1-\kappa}),\label{2.13}\\
+ 0\le R_{n,\ell}&=O(\ell^{2p-1-\kappa}).\label{2.14}
+\end{align}
+Here $D_n>0$. For $n=0$ the leading moment coefficient $U_0$ is strictly positive. If $\Delta-\nu>1/2$, then $U_n>0$ for every $n$.
+\end{theorem}
+
+In \eqref{2.12} the subtraction uses the exact free mass at that spin. Replacing it only by the leading power in \eqref{2.11} could obscure the correction. Equations \eqref{2.13} and \eqref{2.14} involve no subtraction.
+
+\begin{corollary}\label{2}
+For every $n$ with $U_n>0$, every sufficiently large even spin carries a primary with
+\[
+ c\,\ell^{-2m}\le \Delta+n-h\le C\,\ell^{-\kappa}
+\]
+for some $c,C,\kappa>0$. In particular infinitely many distinct primary twists approach $2\Delta$ from below. If the window contains a single value of $h$ at all large even spins, its anomalous twist there satisfies
+\begin{equation}\label{2.15}
+ 2h-2\Delta-2n=
+ -\frac{2U_n}{D_n}\frac{\Gamma(\Delta)^2}{\Gamma(\Delta-m)^2}
+           \ell^{-2m}+O(\ell^{-2m-\kappa'})
+\end{equation}
+for some $\kappa'>0$.
+\end{corollary}
+\begin{proof}
+By \eqref{2.11}--\eqref{2.13} the mean of $h_n-h$ is bounded below by $c_0\ell^{-2m}$. Terms with $h_n-h<c_0\ell^{-2m}/4$ contribute at most one quarter of this lower bound. Terms above $C\ell^{-\kappa}$ contribute at most $\ell^\kappa R_{n,\ell}/(C M_{n,\ell})$, which is smaller than half the lower bound for large $C$. One can decrease $\kappa$ if necessary. This proves existence, and division of the first moment by the mass gives \eqref{2.15}.
+\end{proof}
+
+The proof has three analytic steps. We invert the hypergeometric kernel on a fixed arc in its radial variable. We then use a positive polynomial in a finite number of changes of $z$ to bound second moments in the other variable. Finally we undo the integer shifts of the two weights inside a conformal family and use the even spins to pass from smooth tests to individual spins. The inversion will use arcs slightly longer than half the circle.
+
+\section{Inverting the lightcone expansion on an arc}\label{sec:3}
+
+\subsection{Positive coefficients}
+
+Decompose each block into powers in the first variable and collinear blocks in the second. Write
+\begin{equation}\label{3.1}
+ x^\Delta G(z,x)=z^{-\Delta}
+                  +\sum_{\alpha,B} d_{\alpha,B}\,z^\alpha k_B(x),
+ \qquad d_{\alpha,B}\ge0 .
+\end{equation}
+A primary $(h,b)$ contributes at
+\begin{equation}\label{3.2}
+ \alpha=h-\Delta+r,\qquad B=b+j,\qquad
+ r=0,1,\ldots,\qquad -r\le j\le r,\qquad B\ge h .
+\end{equation}
+The integers $j$ can be negative. At $r=0$ the coefficient is $c_{h,\ell}$. We keep the indexing by contributing primaries when splitting a sum.
+
+We recall the reasons for these expansion rules \cite{Hog,VR,PQR}. Restrict to a conformal two-plane. The two commuting positive-energy Möbius algebras have weights $(E\mp J)/2$, where $J$ is angular momentum in that plane. At the primary level the two weights sum to $h+b$ and the smaller is at least $h$. The components coupling to the identical scalars have $J=\ell,\ell-2,\ldots,-\ell$, as follows from the harmonic polynomial of degree $\ell$ on the plane. Translations in the plane raise one of the two weights by one. A transverse translation adds $1/2$ to both. Transverse indices in the invariant coupling must pair, including those on the primary. Equivalently the projection onto the plane of a descendant of level $s$ that couples to the two scalars has angular frequencies of parity $\ell+s$. This also follows by expanding the scalar-scalar-spin three-point tensor in powers of the displacement. Thus the two shifts in \eqref{3.2} are integers and $r+j\ge0$.
+
+At each fixed first weight separate the second Möbius representation orthogonally into lowest-weight strings. Their coefficients in the paired scalar four-point expansion are nonnegative by reflection. A lowest weight $B$ gives $k_B$ by the one-variable Ward identities, since the ratios of the successive coefficients are $(B+i)^2/((i+1)(2B+i))$ for $i\ge0$. For the bound $j\le r$, one can take the quotient by images of the second translation at that first weight. It is spanned by the remaining translations applied to the primary multiplet, which cannot increase the second weight by more than the first. Taking the orthogonal complement of the images gives exactly the lowest vectors, also in shortened representations. This proves \eqref{3.2}. The leading coefficient convention gives the assertion at $r=0$. Nonnegativity and convergence justify the reordering. The same description is available with the variables interchanged.
+
+On the radial coordinate $\rho$ with $x=4\rho/(1+\rho)^2$, the quadratic transformation gives
+\begin{equation}\label{3.3}
+ k_B(x)=(4\rho)^B\,{}_2F_1(1/2,B;B+1/2;\rho^2).
+\end{equation}
+Its power series after the initial power has positive coefficients. Thus at fixed $0<z<1$ the expansion continues normally for $0<|\rho|<1$ on the logarithmic cover. This argument applies on either side of \eqref{2.3}. Throughout the proof we take the branch reached from positive real arguments, continuing along the specified arcs.
+
+\subsection{The Abel integral}
+
+Put
+\[
+ x=\sech^2(t/2),\qquad Y=2(\cosh t-1),\qquad
+ H_z(Y)=x^\Delta G(z,x),\qquad x=\frac4{4+Y}.
+\]
+First let $t>0$. The collinear kernel has the representation
+\begin{equation}\label{3.4}
+ k_B(\sech^2(t/2))=
+ a(B)\int_t^\infty
+           \frac{e^{-(B-1/2)u}}{\sqrt{2\cosh u-2\cosh t}}\,du .
+\end{equation}
+In fact the substitution $v=e^{t-u}$ gives
+\[
+ e^{-Bt}\int_0^1 v^{B-1}(1-v)^{-1/2}(1-ve^{-2t})^{-1/2}\,dv
+\]
+before multiplication by $a(B)$. This proves \eqref{3.4} by \eqref{3.3}. Write
+\[
+ T_z(t)=\sum_{\alpha,B}d_{\alpha,B}a(B)z^\alpha e^{-(B-1/2)t}.
+\]
+This series is normally convergent in $\Re t>0$ at fixed $z\in(0,1)$. For example, $a(B)/4^B=O(1+\sqrt B)$ on the allowed spectrum and a slightly smaller positive real time absorbs the polynomial by \eqref{3.3}. Setting $v=2(\cosh u-1)$ in \eqref{3.4} gives
+\begin{equation}\label{3.5}
+ H_z(Y)-z^{-\Delta}=
+ \int_Y^\infty\frac{T_z(u(v))}{\sqrt{v(4+v)}}\,\frac{dv}{\sqrt{v-Y}} .
+\end{equation}
+The inverse is
+\begin{equation}\label{3.6}
+ T_z(t)=-\frac{2\sinh t}{\pi}
+                 \int_Y^\infty H_z'(v)\,\frac{dv}{\sqrt{v-Y}} .
+\end{equation}
+For each $B>0$ the function $e^{-(B-1/2)u(v)}/\sqrt{v(4+v)}$ is decreasing to zero. Indeed its logarithmic derivative in $u$ is $1/2-B-\coth u<0$. Differentiate the integral in \eqref{3.5} in the translated variable $v-Y$. Apply the half-integral once more to the negative derivative and use $\mathrm B(1/2,1/2)=\pi$. This gives the inverse for one term, and positivity permits passage to the sum. In particular no integrability at infinity of the undifferentiated double integral is needed.
+
+Let the inverse of the function $(4/Y)^s$, $s>0$, be $F_s(t)$. Substituting into \eqref{3.6} gives exactly
+\begin{equation}\label{3.7}
+ F_s(t)=A_s\cosh(t/2)(2\sinh(t/2))^{-2s},\qquad
+ A_s=\frac{2\cdot 4^s\Gamma(s+1/2)}{\sqrt\pi\,\Gamma(s)} .
+\end{equation}
+In particular $F_s(t)=A_s t^{-2s}(1+O(t^2))$ near zero.
+
+\begin{lemma}\label{3}
+Fix $T<\pi$. Choose $0<\delta<\min(\delta_0,1,p)$ and put $s=p-\delta>0$. There is $t_0>0$ such that on $0<\Re t\le t_0$, $|\Im t|\le T$, $0<z\le1/2$,
+\begin{align}
+ T_z(t)&=(1-z)^{-\Delta} F_\Delta(t)
+     +(-L(z)\log z+K(z)) F_p(t)+E_z(t),\label{3.8}\\
+ |E_z^{(j)}(t)|&\le C_j z^{-\Delta}|t|^{-2s-j},\qquad j=0,1,\ldots .
+ \label{3.9}
+\end{align}
+It suffices here and below to take $z$ smaller than a fixed positive constant where \eqref{2.6} is used. For the generalized free solution one has the same formula with the $F_p$ term omitted.
+\end{lemma}
+
+\begin{proof}
+For small positive $Y$ apply crossing with second variable $w=1-x=Y/(4+Y)$. We obtain
+\begin{equation}\label{3.10}
+ H_z(Y)=(4/Y)^\Delta (1-z)^{-\Delta}
+                 \left(1+\sum_{h,\ell}c_{h,\ell} g_{h,h+\ell}(w,1-z)\right).
+\end{equation}
+The terms of first weight $m$ in the parentheses are $w^m\sum_\ell c_{m,\ell} k_{m+\ell}(1-z)$. All remaining nonconstant powers have exponent at least $m+\min(\delta_0,1)$. At any fixed $w_0\in(0,1)$ the parentheses in \eqref{3.10} are bounded by $C z^{-\Delta}$, using crossing back to the positive expansion at $(z,1-w_0)$. Thus the remainder is bounded at small $|w|$ by $C |w|^{m+\min(\delta_0,1)}z^{-\Delta}$ by positivity of the powers. This bound holds on every fixed continuation about zero since the powers are real. Replacing $w^m$ by $(Y/4)^m$ costs one further power of $Y$. Consequently
+\[
+ \mathcal R_z(Y)=H_z(Y)-(1-z)^{-\Delta}(4/Y)^\Delta
+                  -(-L(z)\log z+K(z))(4/Y)^p
+\]
+is bounded by $C z^{-\Delta}|Y|^{-s}$ near zero. For the free comparison omit the third term. The two remaining terms in $H_z^{\rm f}$ after the subtraction are $z^{-\Delta}$ and $x^\Delta$.
+
+We specify the analytic domain needed to invert this estimate. Choose
+\[
+ 4\sin^2(T/2)<R_0<R_1<R<4 .
+\]
+For $0<|Y|\le R$ the crossed variable $w=Y/(4+Y)$ stays away from the cut $[1,\infty)$. Its radial variable $\rho(w)=w/(1+\sqrt{1-w})^2$ has modulus bounded by a number strictly below one. Using \eqref{3.3} in that variable and comparison at a fixed larger positive radial argument gives the same $C z^{-\Delta}$ bound for the parentheses in \eqref{3.10} on this disk with a choice of argument. The phase of an initial radial power has modulus one. On compact annuli this bounds $\mathcal R_z$ by $C z^{-\Delta}$, including on small open continuations through the negative real axis. Cauchy's bounds therefore give
+\begin{equation}\label{3.11}
+ |\mathcal R_z'(Y)|\le C z^{-\Delta}|Y|^{-s-1},\qquad
+ 0<|Y|\le R_1,\quad |\arg Y|\le\pi+c
+\end{equation}
+for a fixed small $c>0$. Along the positive tail $v\ge R_1$ we have $\int_{R_1}^\infty |H_z'(v)|\,dv\le C z^{-\Delta}$ by positivity and monotonicity. Both subtracted powers obey the same integrated bound.
+
+In \eqref{3.6} continue the path from $Y$ radially to $R_1 e^{i\arg Y}$, around the circle of radius $R_1$ to $R_1$, and then to infinity on the positive axis. Continue the square root from the original positive path. This deforms the integral analytically for $0<|Y|<R_0$ with $|\arg Y|<\pi+c$. Locally at the moving endpoint one can parametrize the first part by $v=Y(1+u)$ with $u$ real and positive up to a fixed small value, and deform the rest away from the endpoint. On the circle and tail $|v-Y|\ge R_1-R_0$. On the first part \eqref{3.11} bounds the integral of the remainder derivative by
+\[
+ C z^{-\Delta}\int_{|Y|}^{R_1} r^{-s-1}(r-|Y|)^{-1/2}\,dr
+ \le C' z^{-\Delta}|Y|^{-s-1/2}.
+\]
+The factor $2\sinh t$ in \eqref{3.6} costs $O(|Y|^{1/2})$ here. For the strip in the lemma and sufficiently small $t_0$, the image has $|Y|<R_0$ and $|\arg Y|\le\pi$, with $|Y|\asymp |t|^2$. By analytic uniqueness the continued expression on $\Re t>0$ equals the original convergent series there. The extra angle and radius allow disks in the $t$ variable of radius $c'|t|$ about every point of the strip, decreasing $c'$ if necessary. Cauchy estimates on those disks give \eqref{3.9}. This argument avoids taking absolute values in an integral crossing a singularity of the continued four-point function.
+\end{proof}
+
+
+\subsection{Tests of fixed width}
+
+Use Schwartz functions $\chi$ with $\widehat\chi\in C_c^\infty(-\pi,\pi)$ and the conventions
+\[
+ \widehat\chi(\theta)=\int_{\mathbb R}\chi(u)e^{i\theta u}du,\qquad
+ \chi(u)=\frac1{2\pi}\int_{\mathbb R}\widehat\chi(\theta)e^{-i\theta u}d\theta .
+\]
+For $X\ge2$ put
+\begin{align}
+ W_X(B)&=e^{(X-B)/X}\chi(B-X),\label{3.12}\\
+ \mathcal Z_X(z;\chi)&=\sum_{\alpha,B}
+          d_{\alpha,B}a(B)W_X(B)\,z^\alpha,\label{3.13}\\
+ I_s(X;\chi)&=\frac{e^{(X-1/2)/X}}{2\pi}\int
+      \widehat\chi(\theta)e^{i(X-1/2)\theta} F_s(X^{-1}+i\theta)\,d\theta .
+ \label{3.14}
+\end{align}
+We allow the dependence of $W_X$ on $\chi$ to be implicit.
+
+\begin{proposition}\label{4}
+Uniformly for $0<z\le z_0$ with $z_0>0$ fixed sufficiently small,
+\begin{align}
+ \mathcal Z_X(z;\chi)&=I_\Delta(X;\chi)(1-z)^{-\Delta}
+      +I_p(X;\chi)\big(-L(z)\log z+K(z)\big)
+      +O_\chi(z^{-\Delta} X^{2p-1-2\delta}),\label{3.15}\\
+ I_s(X;\chi)&=\frac{4X^{2s-1}}{\Gamma(s)^2}
+                     \int_{\mathbb R}\chi(v)\,dv+O_{s,\chi}(X^{2s-2})
+                         \qquad(s>0).\label{3.16}
+\end{align}
+The formula for $\mathcal Z_X^{\rm f}$ omits the $I_p$ term and has the same error bound.
+\end{proposition}
+\begin{proof}
+Fourier inversion of the series at $\Re t=X^{-1}$ gives \eqref{3.13} by substituting $T_z$ for $F_s$ in \eqref{3.14}. Insert lemma~\ref{3}. To estimate the remainder, integrate on $|\theta|\le 2/X$ directly. On $|\theta|\asymp r\ge1/X$ use smooth cutoffs at successive doubled scales and integrate by parts $j$ times. The bound on one such part is
+\[
+ C_{j,\chi} z^{-\Delta} r^{1-2(p-\delta)}(Xr)^{-j}.
+\]
+Summing with $j>2+2p$ gives the last term of \eqref{3.15}, including the case $2(p-\delta)\le1$. The same argument replaces $F_s(t)$ in \eqref{3.14} by $A_s t^{-2s}$ with error $O(X^{2s-3})$ by \eqref{3.7}. The integral for the leading power is
+\[
+ \frac{A_s}{\Gamma(2s)}
+    \int_0^\infty u^{2s-1}e^{(X-1/2-u)/X}
+                         \chi(u-X+1/2)\,du .
+\]
+Its asymptotic follows by Taylor expansion on $X/2<u<3X/2$ and rapid decay on the complement. The duplication formula gives $A_s/\Gamma(2s)=4/\Gamma(s)^2$, proving \eqref{3.16}.
+\end{proof}
+
+It is important that \eqref{3.15} retains the full first factor $I_\Delta(X;\chi)$, common to both correlators. All powers of $X$ hidden in its asymptotic expansion will cancel in the comparison. The use of the open arc $|\theta|<\pi$ has left the opposite endpoint outside the contour argument.
+
+\section{Moments in a collinear window}\label{sec:4}
+
+Write $\mathcal I_n=[z^n](1-z)^{-\Delta}$, $L_n=[z^n]L$ and $K_n=[z^n]K$. For a test as in section~\ref{sec:3}, use the measure
+\begin{equation}\label{4.1}
+ \lambda_X^\chi=\sum_{\alpha,B}d_{\alpha,B}a(B)W_X(B)\,\delta_\alpha .
+\end{equation}
+Its restrictions to bounded $\alpha$ intervals have finite variation. It is positive for nonnegative $\chi$. Every allowed test is bounded in modulus by a nonnegative allowed test. To see this take a nonnegative Schwartz function $\psi\ge1$ on $[-2,2]$ with smooth Fourier transform supported in a small subinterval about zero. One can square the modulus of the inverse transform of a smooth nonnegative bump of sufficiently small support and rescale. Sum the translates $\psi(u-k)$, $k\in\mathbb Z$, weighted by $\sup_{k\le v\le k+1}|\chi(v)|$. The sum converges in the Schwartz topology and preserves the Fourier support of $\psi$.
+
+\begin{proposition}\label{5}
+Fix $n\ge0$, $0<\epsilon<1/3$, and let $I_n=(n-\epsilon,n+\epsilon)$. For some $\eta>0$ and every allowed $\chi$,
+\begin{align}
+ \int_{I_n}d\lambda_X^\chi
+  &= I_\Delta(X;\chi)\mathcal I_n+I_p(X;\chi) K_n
+                                    +O_\chi(X^{2p-1-\eta}),\label{4.2}\\
+ \int_{I_n}(\alpha-n)\,d\lambda_X^\chi
+  &=- I_p(X;\chi)L_n+O_\chi(X^{2p-1-\eta}),\label{4.3}\\
+ \int_{I_n}(\alpha-n)^2\,d|\lambda_X^\chi|
+  &=O_\chi(X^{2p-1-\eta}).\label{4.4}
+\end{align}
+The same estimates hold for the free solution with $K_n=L_n=0$. On every fixed compact set of $\alpha$ at positive distance from $\mathbb Z_{\ge0}$ the total variation is $O_\chi(X^{2p-1-\eta})$ with some $\eta>0$. Each estimate with a positive right hand bound applies also to the unsigned sum over $|B-X|\le 1$, with $W_X$ omitted, in \eqref{4.4} and off the windows. The mass of such an unsigned sum in a fixed bounded $\alpha$ interval is $O(X^{2\Delta-1})$.
+\end{proposition}
+
+\begin{proof}
+Put $q=1/2$ and let $\mathsf T$ act by $z\mapsto q z$. A polynomial $P(\mathsf T)$ multiplies the contribution of $\alpha$ by $P(q^\alpha)$. Fix a large integer $J>n$ and set
+\[
+ P_2(u)=\prod_{j=0}^J (u-q^j)^2 .
+\]
+Then $P_2(\mathsf T)$ kills $z^j$ and $z^j\log z$ for $0\le j\le J$. For a nonnegative test $\psi$, \eqref{3.15} gives
+\begin{align}
+ 0\le\int z^\alpha P_2(q^\alpha)\,d\lambda_X^\psi
+ \le C_{\psi,J}\left(
+    X^{2\Delta-1}z^{J+1}(1+|\log z|)
+             +z^{-\Delta}X^{2p-1-2\delta}\right).\label{4.5}
+\end{align}
+Indeed the Taylor series and logarithm in \eqref{3.15} are used only in a fixed small disk about zero. The error is estimated at finitely many values $q^i z$. The assertion holds for the free solution as well.
+
+For clarity, prescribe an upper bound $B_0>n+3$ on the bounded intervals of interest. Take $z=X^{-\gamma}$ with $\gamma>0$ so small that
+$\gamma(\Delta+B_0+2)<\delta/2$. Next choose $J>B_0+1$ with $\gamma(J+1-B_0)>2m+2\delta$. Then even after multiplying the right hand side of \eqref{4.5} by $z^{-B_0}(1+|\log z|)^3$ the result is $O(X^{2p-1-\delta})$. On $I_n$, $P_2(q^\alpha)$ is bounded below by a positive constant times $(\alpha-n)^2$. Away from the nonnegative integers on a compact interval it has a positive minimum. This proves the second moment and the off-window claims by positive domination. For a unit window in $B$ take $\psi\ge1$ there after translating the argument and use $e^{(X-B)/X}\ge e^{-1}$.
+
+Two more polynomials specify the first derivative and the value at the desired node. For $i=0,1$ take $P_{i,n}$ so that for $j=0,\ldots,J$ the function $u_i(\alpha)=P_{i,n}(q^\alpha)$ satisfies
+\begin{equation}\label{4.6}
+ u_i(j)=\delta_{i0}\delta_{jn},\qquad
+ u_i'(j)=\delta_{i1}\delta_{jn}.
+\end{equation}
+They exist by polynomial Hermite interpolation since the nodes are distinct and the map $\alpha\mapsto q^\alpha$ has nonzero derivative. On $\alpha\ge-\Delta$ outside $I_n$ one has $|u_i(\alpha)|\le C P_2(q^\alpha)$, by the double zeros and compactness of $[0,q^{-\Delta}]$ in the polynomial variable. Inside $I_n$ put $y=\alpha-n$. Then
+\begin{align*}
+ z^y u_1(n+y)&=y+O\big(y^2(1+|\log z|)^2 z^{-\epsilon}\big),\\
+ z^y u_0(n+y)&=1+y\log z
+                +O\big(y^2(1+|\log z|)^2 z^{-\epsilon}\big).
+\end{align*}
+After division by $z^n$, the sum of all errors, including that outside the window, is controlled by \eqref{4.5} times $C z^{-n-2\epsilon}(1+|\log z|)^2$. This uses $y^2\le C P_2(q^\alpha)$ and $z^{-y}\le z^{-\epsilon}$ in the window.
+
+Apply $z^{-n}P_{1,n}(\mathsf T)$ to \eqref{3.15}. Its main term is exactly $-I_p L_n$ because $P(\mathsf T)z^j\log z=z^j(u(j)\log z+u'(j))$. This proves \eqref{4.3}. Applying the value polynomial gives $I_\Delta\mathcal I_n+I_p(K_n-L_n\log z)$. The previously computed first moment times $\log z$ cancels the logarithm, proving \eqref{4.2}. The choice of $\gamma,J$ allows all these errors with a positive power to spare. Finally, cover each bounded interval by finitely many node windows and a compact remainder and use a nonnegative majorant. This gives the stated mass bound.
+\end{proof}
+
+The estimate \eqref{4.5} used the square of a polynomial regardless of the degeneracy inside a window. Keeping only the first-order expansion of $z^\alpha$ at $n$ without this positive estimate would leave a remainder of unknown size. The choice of the scale $z=X^{-\gamma}$ places the cost of the crossed-channel remainder and the error from Taylor truncation below the first nontrivial power simultaneously.
+
+\section{Integer shifts inside one conformal family}\label{sec:5}
+
+Define $A_{rj}(h,b)$ by
+\begin{equation}\label{5.1}
+ g_{h,b}(z,x)=z^h\sum_{r\ge0}z^r\sum_{j=-r}^r
+                                 A_{rj}(h,b) k_{b+j}(x).
+\end{equation}
+All coefficients are nonnegative by the plane decomposition in section~\ref{sec:3}. We omit unavailable terms and put $A_{00}=1$. The following finite-order limit gives the exact triangular matrix needed for the signed first moment. We include a derivation to justify differentiating in $h$ and keeping the shift of $b$.
+
+\begin{lemma}\label{6}
+For fixed $r$ the coefficients $A_{rj}(h,b)$ are bounded as $b\to\infty$ for $h$ in bounded subsets of $[\nu,\infty)$ on the unitary spectrum. On a compact subinterval of $h>\nu$ and for sufficiently large spin they are restrictions of rational functions of $h,b$. In these intervals
+\begin{equation}\label{5.2}
+ W_{rj}(h,b)=A_{rj}(h,b)\frac{a(b+j)}{a(b)}
+           =W_{rj}^{\infty}(h)+O(b^{-1}),\qquad
+ \sum_{j=-r}^r W_{rj}^{\infty}(h)=[z^r]C(h,z).
+\end{equation}
+The expansion holds with any fixed number of derivatives in $h$ on those compact intervals and with a convergent series in $b^{-1}$ near zero.
+\end{lemma}
+
+\begin{proof}
+For the first bound use the uniform factorization estimate for scalar blocks of nonzero spin in \cite{PQR}. In our normalization, for two fixed numbers $0<z_0<x_0<1$ it gives
+\[
+ g_{h,b}(z_0,x_0)\le C z_0^h k_b(x_0)
+\]
+for bounded $h$ and all such spins. In translating that estimate the factor multiplying the leading collinear block divides out, and the ratio of the radial power to $z_0^h$ stays bounded. By \eqref{3.3}, for fixed $j$, $k_{b+j}(x_0)/k_b(x_0)$ is bounded below for large $b$. Indeed at the same radial argument the hypergeometric factors are between one and $(1-\rho^2)^{-1/2}$. Positivity in \eqref{5.1} proves the bound even at shortening. Only nonzero spins are needed in this large-$b$ limit.
+
+We give a direct argument on $h>\nu$. Use the variables
+\[
+ u=\frac1z-\frac12,\qquad v=\frac1x-\frac12,\qquad
+ Q(v)=v^2-\frac14,\qquad \mathcal L_v=Q(v)\partial_v^2+2v\partial_v .
+\]
+Thus $\mathcal L_v k_b=b(b-1)k_b$, where $k_b$ has argument $x$. The quadratic scalar block equation \cite{DO} is
+\[
+ \left[\mathcal L_u+\mathcal L_v+
+        2\nu\frac{Q(u)\partial_u-Q(v)\partial_v}{u-v}\right]g
+             =\big[h(h-2\nu-1)+b(b-1)\big]g .
+\]
+Conjugate by writing $g=(u-v)^{-\nu}F$. Differentiation gives
+\begin{equation}\label{5.3}
+ \left[\mathcal L_u+\mathcal L_v+
+       2\nu(1-\nu)\frac{uv-1/4}{(u-v)^2}\right]F
+     =\big[s(s-1)+b(b-1)\big]F,\qquad s=h-\nu .
+\end{equation}
+In particular the remaining interaction is multiplication by a power series starting at $z^1$ with coefficient of degree at most $k$ in $v$ at order $z^k$. This follows by using $u-v=z^{-1}(1-z(v+1/2))$.
+
+The multiplication law at large $b$ is
+\begin{equation}\label{5.4}
+ v k_b=k_{b-1}+\beta_b k_{b+1},\qquad
+ \beta_b=\frac{b^2}{4(2b-1)(2b+1)} .
+\end{equation}
+It follows by equating the power series at $x=0$ using \eqref{2.1}, or from the Legendre recurrence in \eqref{3.4}. For any prescribed order take $b$ so large that every index in this finite calculation is greater than one. Thus $F$ has at order $z^{s+r}$ a linear combination of $k_{b+j}$ with $|j|\le r$. Its initial coefficient is $k_b$. Since
+$\mathcal L_u z^a=a(a-1)z^a-a^2 z^{a+1}$, the coefficient of $k_{b+j}$ at order $r>0$ is solved in \eqref{5.3} with denominator
+\[
+ r(2s+r-1)+j(2b+j-1).
+\]
+For $j\ne0$ the denominator is of order $b$ at fixed $r$. For $j=0$ it is bounded away from zero uniformly on the indicated compact intervals. The right hand side involves only earlier coefficients and bounded rational operations by \eqref{5.4}. Induction proves the rationality and regularity in $1/b$, with all off-centre coefficients of $F$ vanishing in the limit.
+
+To compute the coefficient at $j=0$ in the limit, multiplication by $v$ on the index lattice tends to the sum of the down shift and $1/16$ times the up shift. The central coefficient of any fixed polynomial in this multiplication operator is its mean at $v=\cos\theta/2$, $0\le\theta\le2\pi$. This follows by expanding monomials, since a return path has equal numbers of the two shifts. The mean of the interaction in \eqref{5.3} vanishes at every order, because
+\[
+ \left.\frac{uv-1/4}{(u-v)^2}\right|_{v=\cos\theta/2}
+            =\frac12\frac{d}{d\theta}
+                       \frac{\sin\theta}{u-\cos\theta/2}.
+\]
+The limiting central coefficient of $F$ is therefore the series of $k_s(z)$ by the one-variable equation with initial power $z^s$. Undo the conjugation by multiplication by $z^\nu(1-z(v+1/2))^{-\nu}$. To sum the resulting coefficients with weights $4^j$, the limiting multiplication \eqref{5.4} acts by $1/4+4/16=1/2$. This gives the series $z^\nu(1-z)^{-\nu}k_s(z)=z^h C(h,z)$. The factor $a(b+j)/a(b)$ is $4^j$ times a rational function tending to one by the beta recurrence. This proves \eqref{5.2} including its differentiability.
+\end{proof}
+
+The use of the auxiliary function $F$ removes the first derivatives coupling the two variables. In particular the terms with nonzero shifts in $g$ need not tend to zero. Their weighted sum and its derivative will both enter the removal of descendants.
+
+\section{Recovery of the measure at one spin}\label{sec:6}
+
+\subsection{Sampling and absolute bounds}
+
+We choose one real even test $\chi$ with smooth Fourier transform supported in $(-\pi,\pi)$ such that
+\begin{equation}\label{6.1}
+ \chi(2j)=\delta_{j0},\qquad
+ \sum_{j\in\mathbb Z}\chi(2j+y)=1,\qquad
+ \sum_{j\in\mathbb Z}\chi'(2j+y)=0 .
+\end{equation}
+Indeed take a real even nonnegative smooth bump supported in $(-\pi,\pi)$ strictly positive on $[-\pi/2,\pi/2]$. Multiply by two and divide by the sum of its translates through $\pi\mathbb Z$. Use the result as $\widehat\chi$. The periodization of $\widehat\chi$ is the constant two, so Fourier inversion gives the first identity. At zero $\widehat\chi(0)=2$. Its other values on $\pi\mathbb Z$ are zero, giving the sum identities by Poisson summation. In particular $\int\chi=2$. We used an arc strictly inside $(-\pi,\pi)$, as allowed by the preceding estimates.
+
+For any fixed finite number of primary windows the positive bounds of proposition~\ref{5} imply, at each sufficiently large spin,
+\begin{align}
+ M_{n,\ell}+M^{\rm f}_{n,\ell}&=O(\ell^{2\Delta-1}),&
+ R_{n,\ell}&=O(\ell^{2p-1-\eta}) .\label{6.2}
+\end{align}
+Indeed use $X=\ell+h_n$ in the unsigned estimates and retain just the $r=0$ terms of the primary decomposition. For a compact set of $h-\Delta$ away from the nonnegative integers the corresponding mass is $O(\ell^{2p-1-\eta})$ by covering the set by intervals of length at most one. The small positive exponents $\eta$ in these estimates may be decreased to a common one for the given finite list. They allow us to shrink $\epsilon$ by a fixed amount at a cost of this order for every moment. We henceforth take $\epsilon<(\Delta-\nu)/2$ as well. The free spectrum in these windows has $h=h_n$ exactly by the generalized free decomposition \cite{Fitz,KZ}.
+
+To see how the estimates control any shifted sum below, use a bound $C_A(1+|\ell'-\ell|)^{-A}$ from a Schwartz test and its derivatives, where $\ell'$ is a primary spin being summed. All other shifts are bounded since the first weight is restricted to a fixed window. On $\ell/2\le\ell'\le2\ell$ a per-spin bound of order $\ell^a$ is preserved after summation with this decay. Outside that range the contribution is smaller than any prescribed inverse power by increasing $A$, using polynomial bounds at large $\ell'$ and local finiteness at small $\ell'$. The factor $e^{(X-B)/X}$ for $B>0$ and its derivatives do not change these estimates. In applications of \eqref{5.2} at bounded $h$ the number of shifts is fixed. Contributions at bounded spin where the rational formula is unavailable are included in the rapidly decreasing error.
+
+\subsection{Triangular subtraction}
+
+Fix $n$ and take $X=\ell+h_n$ for a large even $\ell$. A term contributing to $I_n$ in \eqref{4.1} comes from a primary in a window
+\[
+ h=h_i+y,\qquad |y|<\epsilon,\qquad r=n-i\ge0 .
+\]
+Only finitely many $i$ occur, by $h>0$. Negative $i$ contribute $O(\ell^{2p-1-\eta})$ to all three moments by the absolute bounds away from the nodes, the first part of lemma~\ref{6} and the preceding summation argument. For $0\le i\le n$ define
+\begin{equation}\label{6.3}
+ B_{ij}(\ell',y)=
+ W_{n-i,j}(h_i+y,\ell'+h_i+y)
+ W_X(\ell'+h_i+j+y),
+ \qquad |j|\le n-i .
+\end{equation}
+Here $W_{rj}$ is from \eqref{5.2} and $W_X$ from \eqref{3.12}, with the chosen $\chi$. These functions and their first two $y$ derivatives satisfy the stated Schwartz bounds in $\ell'-\ell$, uniformly at large $\ell'$. The factors $a(b)$ have already been included in the primary measures. Taylor expansion to linear order and \eqref{6.2} give
+\begin{align}
+ \int_{I_n}(\alpha-n)\,d\lambda_X^\chi
+   &=\sum_{i,j,\ell'} B_{ij}(\ell',0)\,J_{i,\ell'}
+                         +O(\ell^{2p-1-\eta}),\label{6.4}\\
+ \int_{I_n}d(\lambda_X^\chi-\lambda_X^{\chi,\rm f})
+   &=\sum_{i,j,\ell'}\big[
+          B_{ij}(\ell',0)(M_{i,\ell'}-M^{\rm f}_{i,\ell'})
+       +\partial_y B_{ij}(\ell',0)\,J_{i,\ell'}\big]
+                         +O(\ell^{2p-1-\eta}).\label{6.5}
+\end{align}
+Here $0\le i\le n$ and the spin sum is over even spins. The derivative in the second line includes the shift of the test as well as that of the conformal family. For the free mass alone the corresponding relation uses just $B_{ij}(\ell',0)M^{\rm f}_{i,\ell'}$ with a rapidly decreasing error. One may discard all bounded spins in these equalities as described above.
+
+At $i=n$ the only $j$ is zero and $B_{n0}(\ell',0)=\delta_{\ell'\ell}$ exactly. To evaluate the lower terms, write $C_r(h)=[z^r]C(h,z)$. For any fixed real $a$ the shifted sums satisfy
+\begin{align}
+ \sum_{j,\ell'} B_{ij}(\ell',0)(\ell')^a
+       &=\ell^a C_{n-i}(h_i)+O(\ell^{a-1}),\label{6.6}\\
+ \sum_{j,\ell'}\partial_y B_{ij}(\ell',0)(\ell')^a
+       &=\ell^a C_{n-i}'(h_i)+O(\ell^{a-1}).\label{6.7}
+\end{align}
+The sums can start at any sufficiently large fixed spin. For \eqref{6.6} replace the power by $\ell^a$, the exponential in $W_X$ by one and $W_{rj}$ by its limit. On the comparable range the errors are bounded by $C\ell^{a-1}(1+|\ell'-\ell|)$ times a rapidly decreasing majorant. The other range has already been treated. The remaining sum in the test is
+$\sum_{k\in\mathbb Z}\chi(2k+j-r)=1$.
+For \eqref{6.7}, differentiation of the exponential costs $X^{-1}$. The contribution of $\chi'$ vanishes to leading order by \eqref{6.1}. The limit of the derivative of the shift coefficient is $(W_{rj}^\infty)'(h_i)$ by the convergent expansion in \eqref{5.2}. This proves both formulas. In particular the leading derivative term with $i=n$ is zero.
+
+First apply the free mass relation and \eqref{4.2} inductively in $n$. The term $i=n$ is the unknown free mass at one spin. All lower terms are given by \eqref{6.6} and the earlier induction hypotheses. Since $\int\chi=2$, equation \eqref{3.16} gives the factor $8/\Gamma(\Delta)^2$. The remaining triangular system is exactly the first equation in \eqref{2.9}, proving \eqref{2.11}. The same induction on \eqref{6.4} with \eqref{4.3} gives \eqref{2.13}. In particular every $J_{n,\ell}$ in the second line is now known to the required order. Subtract the free version of \eqref{4.2} at the same $X$, so the whole $I_\Delta$ term cancels. Apply \eqref{6.6} and \eqref{6.7} to \eqref{6.5}. The factors of $8/\Gamma(p)^2$ leave the equations
+\[
+ K_n=\sum_{i=0}^n
+       \big(C_{n-i}(h_i)V_i-C_{n-i}'(h_i)U_i\big).
+\]
+They give \eqref{2.12}. The common power saving remains positive since only finitely many inductions are needed for fixed $n$. This proves all the asymptotic estimates in theorem~\ref{1}.
+
+The order of operations matters here. Replacing the exact shift coefficients by their large-spin limits directly on the uncentred mass would give errors of order $\ell^{2\Delta-2}$. We used the exact coefficients in \eqref{6.4}--\eqref{6.5}. Only after obtaining a signed first moment or a mass difference do we use the approximation with an inverse power of spin.
+
+\section{The sign of the shift}\label{sec:7}
+
+Set $a=\Delta-\nu>0$. The first equation of \eqref{2.9} becomes the collinear expansion of $(z/(1-z))^a$ in $k_{a+n}(z)$. It has coefficients
+\begin{equation}\label{7.1}
+ D_n=\frac{(a)_n^2}{n!\,(2a+n-1)_n}>0 ,
+\end{equation}
+with the usual empty product. One can check this at order $n\ge1$ by the identity
+\[
+ \sum_{j=0}^n\binom nj\frac{2a+2j-1}{(2a+j-1)_{n+1}}
+                     =\frac1{(a)_n}.
+\]
+For $a>1/2$ the sum is the integral of
+$t^{2a-2}(1-t^2)^n(2a-1+2nt/(1+t))/n!$ from zero to one by the beta integral. Integrating the first term by parts gives the result by another beta integral. Rational continuation proves the identity for all $a>0$ with removable factors cancelled.
+
+For one of the exchanged second weights $b=m+\ell$ in \eqref{2.7} let $P_n$ be defined by
+\begin{equation}\label{7.2}
+ \left(\frac{z}{1-z}\right)^a (1-z)^b{}_2F_1(b,b;1;z)
+                         =\sum_{n\ge0}P_n k_{a+n}(z).
+\end{equation}
+Then $U_n$ is the sum of $P_n$ times the positive coefficients $c_{m,\ell}\Gamma(2b)/\Gamma(b)^2$. This follows by multiplying the middle equation in \eqref{2.9} by $z^a(1-z)^\nu$. In particular $P_0=1$.
+
+\begin{proposition}\label{7}
+If $a>1/2$ and $b$ is real then $P_n>0$ for all $n$.
+\end{proposition}
+\begin{proof}
+Let $\lambda=b(b-1)\ge-1/4$. In $t=z/(1-z)$ the left side of \eqref{7.2} is $f=t^a R(t)$ where $R(t)={}_2F_1(b,1-b;1;-t)$. Thus
+\[
+ t(1+t)R''+(1+2t)R'=\lambda R .
+\]
+In the variable $v=1/z-1/2$ this is
+\[
+ \big[(v-1/2)(\mathcal L_v+a^2)
+       +(2a-1)Q(v)\partial_v+a(a-1)-\lambda\big]f=0,
+\]
+using the notation in section~\ref{sec:5}. Along with \eqref{5.4} use
+\[
+ Q(v)\partial_v k_u=-u k_{u-1}+(u-1)\beta_u k_{u+1},
+\]
+obtained from the commutator of $\mathcal L_v$ with $v$. These identities hold by continuation in the indices, with the constant block at zero. The coefficient lowering the index at $u=a$ is zero in the displayed equation. Equating the other coefficients gives
+\begin{align}
+ P_1&=a/2+\lambda,\notag\\
+ (n+1)^2P_{n+1}
+ &=\left[\lambda+\frac{a+(2a-1)n+n^2}{2}\right]P_n
+       -\beta_{a+n-1}(2a+n-2)^2P_{n-1},\quad n\ge1 .\label{7.3}
+\end{align}
+For comparison put
+\[
+ r_n=\frac{(a+n-1)(2a+n-2)^2}
+              {2n(2a+2n-3)(2a+n-1)},\qquad n\ge1 .
+\]
+They are positive and $r_1=(2a-1)/4\le P_1$. Direct reduction gives
+\begin{align*}
+ &-\frac14+\frac{a+(2a-1)n+n^2}{2}
+   -\frac{\beta_{a+n-1}(2a+n-2)^2}{r_n}
+   -(n+1)^2r_{n+1}\\
+ &\hspace{30mm}=\frac{n(2a-1)}{4(2a+n)(2a+2n-1)}\ge0 .
+\end{align*}
+Since $\beta_{a+n-1}>0$, the recurrence for the next ratio is increasing in the previous positive ratio. Induction gives $P_n/P_{n-1}\ge r_n$ and proves the proposition.
+\end{proof}
+
+This completes the proof of theorem~\ref{1}. The restriction on $a$ in the all-level sign statement has content. In the scalar expansion \eqref{7.2} the coefficient $P_1=a/2+b(b-1)$ can have either sign below that range. This observation by itself does not produce a crossing solution realizing the negative case.
+
+\section{An accumulation bound from the same correlator}\label{sec:8}
+
+We no longer assume \eqref{2.5}. Set
+\begin{equation}\label{8.1}
+ m_0=\inf_{c_{h,\ell}>0} h,\qquad
+ h_\infty=\lim_{J\to\infty}\inf\{h:\ c_{h,\ell}>0,\ \ell\ge J\},
+\end{equation}
+with the infimum of the empty set equal to infinity. The identity is excluded. Unitarity gives $m_0>0$. The limit $h_\infty$ counts arbitrarily large spins at a single half-twist, as well as accumulation through distinct values.
+
+\begin{theorem}\label{8}
+Under \eqref{2.2}--\eqref{2.3}, for any $0<a<\min(m_0,\Delta)$ and each fixed window as in theorem~\ref{1},
+\begin{equation}\label{8.2}
+ |M_{n,\ell}-M^{\rm f}_{n,\ell}|+|J_{n,\ell}|+R_{n,\ell}
+                  =O(\ell^{2\Delta-1-2a})
+\end{equation}
+on the even spins. For every $0<a<h_\infty$ with $a<\Delta$ the same bound on $R_{n,\ell}$ alone holds. Moreover
+\begin{equation}\label{8.3}
+ h_\infty\le\min(\Delta,2m_0).
+\end{equation}
+If the set of distinct half-twists is locally finite then there are infinitely many spins at its minimum.
+\end{theorem}
+
+\begin{proof}
+First take $a<a'<\min(m_0,\Delta)$. In \eqref{3.10} keep just the identity. The error after multiplying by the prefactors is at most $C z^{-\Delta}|Y|^{-\Delta+a'}$. The proof of lemma~\ref{3} and proposition~\ref{4} gives
+\[
+ \mathcal Z_X(z;\chi)=I_\Delta(X;\chi)(1-z)^{-\Delta}
+                       +O_\chi(z^{-\Delta} X^{2\Delta-1-2a'}).
+\]
+Use the polynomials of section~\ref{sec:4} with $\gamma$ so small that the power losses are less than $2(a'-a)$, and $J$ so large that the Taylor remainder is smaller as well. This gives the three estimates there with $L_n=K_n=0$ and errors $O(X^{2\Delta-1-2a})$. A strictly intermediate exponent may be used first to allow for logarithms. The same sampling and triangular subtraction prove \eqref{8.2}. In particular the leading free term \eqref{2.11} holds without any first-twist assumption on the given correlator. Positivity of $D_0$ shows that every sufficiently large even spin contributes to every fixed neighborhood of $\Delta$. Thus $h_\infty\le\Delta$ and $m_0\le\Delta$.
+
+Next take $a<a'<\min(h_\infty,\Delta)$. There are only finitely many primaries with $h<a'$, since their spins are bounded and the energy spectrum is locally finite. For each take all powers below $a'$ in its crossed collinear expansion \eqref{5.1}, including the expansion of $w=Y/(4+Y)$ in $Y$. This gives finitely many terms of the form
+\begin{equation}\label{8.4}
+ (4/Y)^{\Delta-v}\big(F_v(z)\log z+G_v(z)\big),\qquad
+              0<v<a'
+\end{equation}
+with analytic coefficients at zero. Indeed at fixed order there are only finitely many $k_B(1-z)$, each with a single logarithm and analytic coefficients. The omitted terms cost at most $C z^{-\Delta}|Y|^{a'-\Delta}$ by positivity before the change to $Y$ and the ordinary Taylor remainder for the finitely many factors. The arc argument gives the corresponding terms with $F_{\Delta-v}(t)$ of \eqref{3.7} in place of the powers in \eqref{8.4}, and the estimates on the error are unchanged with $p-\delta$ replaced by $\Delta-a'$. The double zeros of $P_2$ kill every displayed contribution through order $J$ in $z$. Thus the second moment and the off-window estimates alone have error $O(X^{2\Delta-1-2a})$. Keeping only the primary contributions in that positive bound proves the assertion for $R_{n,\ell}$.
+
+Suppose $h_\infty>2m_0$. Then $2m_0<\Delta$, and the first half-twist is attained, isolated and of finite multiplicity, since only finitely many primaries have $h$ below any fixed number strictly between $m_0$ and $h_\infty$. Apply theorem~\ref{1} to $n=0$. Cauchy--Schwarz gives
+\[
+ R_{0,\ell}\ge\frac{J_{0,\ell}^2}{M_{0,\ell}}
+                      \ge c\,\ell^{2\Delta-1-4m_0}
+\]
+at all large even spins. The previous bound with $2m_0<a<h_\infty$ contradicts this inequality. This proves \eqref{8.3}.
+
+Finally suppose the distinct half-twists are locally finite. If the minimum is $\Delta$, then $h_\infty\le\Delta$ forces infinitely many spins there. If it is smaller, a finite number of spins at the minimum would give \eqref{2.5}. Corollary~\ref{2} would contradict local finiteness of the distinct half-twists. This proves the last claim.
+\end{proof}
+
+For example, if the scalar couples to a conserved stress tensor then $m_0\le\nu$. If half-twists are locally finite as a set, the infinite sequence at the minimum forces $m_0=\nu$ by the unitarity bound for nonzero spin. The operator product consequently contains conserved tensors of arbitrarily high even spin. This implication uses only the couplings in the scalar four-point function. To identify the theory with a free field theory by a higher-spin theorem one would have to check the separate assumptions of such a theorem \cite{MZ,AD}. We use no such identification here.
+
+\section{Conclusion}
+
+The first isolated exchange determines two corrections to the measure at each sufficiently large even spin. The leading logarithm governs a weighted displacement of half-twist, while its accompanying regular term and the derivative of the descendant matrix determine the change in mass. The second-moment estimate permits these quantities to be read without resolving the separate operators in a possibly degenerate band.
+
+The estimates concern a fixed band and a fixed external scalar. They give no uniformity as the band number tends to infinity. The positivity bound on the limiting infimum still applies in the absence of an isolated first exchange. Determining the first signed correction for an accumulating or infinitely degenerate lowest twist would require control of the corresponding crossed sum on the inversion arc.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{6pt plus .2ex minus .05ex}
+\bibitem{Fitz}
+A.L.~Fitzpatrick, J.~Kaplan, D.~Poland and D.~Simmons-Duffin, \emph{The analytic bootstrap and AdS superhorizon locality}, JHEP \textbf{12} (2013) 004, \arxiv{1212.3616}.
+\bibitem{KZ}
+Z.~Komargodski and A.~Zhiboedov, \emph{Convexity and liberation at large spin}, JHEP \textbf{11} (2013) 140, \arxiv{1212.4103}.
+\bibitem{CH}
+S.~Caron-Huot, \emph{Analyticity in spin in conformal theories}, JHEP \textbf{09} (2017) 078, \arxiv{1703.00278}.
+\bibitem{QR}
+J.~Qiao and S.~Rychkov, \emph{A Tauberian theorem for the conformal bootstrap}, JHEP \textbf{12} (2017) 119, \arxiv{1709.00008}.
+\bibitem{PQR}
+S.~Pal, J.~Qiao and S.~Rychkov, \emph{Twist accumulation in conformal field theory. A rigorous approach to the lightcone bootstrap}, \arxiv{2212.04893}.
+\bibitem{VR}
+B.C.~van Rees, \emph{Theorems for the lightcone bootstrap}, SciPost Phys.\ \textbf{18} (2025) 207, \arxiv{2412.06907}.
+\bibitem{DLMF}
+NIST, \emph{Digital Library of Mathematical Functions}, \href{https://dlmf.nist.gov/}{National Institute of Standards and Technology}.
+\bibitem{Hog}
+M.~Hogervorst, \emph{Dimensional reduction for conformal blocks}, JHEP \textbf{09} (2016) 017, \arxiv{1604.08913}.
+\bibitem{DO}
+F.A.~Dolan and H.~Osborn, \emph{Conformal partial waves. Further mathematical results}, \arxiv{1108.6194}.
+\bibitem{MZ}
+J.~Maldacena and A.~Zhiboedov, \emph{Constraining conformal field theories with a higher spin symmetry}, J.\ Phys.\ A \textbf{46} (2013) 214011, \arxiv{1112.1016}.
+\bibitem{AD}
+V.~Alba and K.~Diab, \emph{Constraining conformal field theories with a higher spin symmetry in $d>3$ dimensions}, \arxiv{1510.02535}.
+\end{thebibliography}
+\end{document}

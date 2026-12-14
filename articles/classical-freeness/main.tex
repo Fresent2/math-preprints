@@ -1,0 +1,1064 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{jheppub}
+\usepackage{amsthm,mathtools,booktabs,microtype}
+\usepackage{hyperref}
+\makeatletter
+\renewcommand{\@fpheader}{}
+\makeatother
+\renewcommand{\afterLogoSpace}{}
+\toccontinuoustrue
+\renewcommand{\beforetochook}{\vspace{2em}\thispagestyle{empty}}
+\renewcommand{\afterTocRuleSpace}{\clearpage}
+\setcounter{tocdepth}{1}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,
+ pdfborder={0 0 0}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\La}{\Lambda}
+\newcommand{\T}{^{\mathsf t}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\slh}{\widehat{\mathfrak{sl}}_2}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\bmC}{\boldsymbol{\nu}}
+\newcommand{\xx}{\mathbf x}
+\newcommand{\yy}{\mathbf y}
+\newcommand{\ZZ}{\mathbf Z}
+\newcommand{\YY}{\mathbf Y}
+\newcommand{\vv}{\mathbf v}
+\newcommand{\ct}{\operatorname{ct}}
+\newcommand{\ep}{\varepsilon}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1.1em}
+\raggedbottom
+\title{Reflection equations and classical freeness}
+\author{Wentao Zeng}
+\preprint{13 December 2026}
+
+\newcommand{\Hilb}{\operatorname{Hilb}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\sll}{\mathfrak{sl}}
+\newcommand{\spp}{\mathfrak{sp}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\binq}[2]{\genfrac{[}{]}{0pt}{}{#1}{#2}_q}
+\newcommand{\len}{\operatorname{len}}
+\newcommand{\Li}{\mathrm{Li}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\abstract{We compute the bigraded Hilbert series of the original
+coefficient ring of $S(x)S(-x)=0$ in size three. Up to a single
+exterior character it agrees with the arc character of the
+traceless matrix scheme $Y^2$ scalar. The same arc character
+occurs for an eight-generator algebra of Li and Milas.
+A quadratic function killed by all the generators gives a
+filtration in both arc problems. Two orders on the entries of a
+square array with one corner removed give the same upper bound.
+A reduction modulo two transfers the bound to the reflection
+equation. We obtain explicit bases, freeness in all scalar
+parameters of the product, the mode PBW comparison after any
+zero specialization of the centre coefficients, and classical
+freeness at level $-3/2$ for $\sll_3$ and for the principal
+subspace at level $-1/2$ for $\spp_6$.}
+\keywords{Reflection algebras, arc spaces, affine vertex algebras, Hilbert series}
+\hypersetup{pdfauthor={Wentao Zeng},
+  pdftitle={Reflection equations and classical freeness}}
+\input{mathchars.tex}
+\begin{document}
+\maketitle
+
+\section{Introduction}
+
+There are two ways a nilpotent trace enters the coefficient
+ring of a reflection equation. At a constant square-zero
+matrix it measures a thickening of a nilpotent orbit closure.
+In a full matrix series its products with the positive
+coefficients can affect a Poincar\'e--Birkhoff--Witt
+comparison. We relate the latter problem in size three to
+two arc algebras associated with affine vertex algebras.
+The common calculation gives bases retaining a quadratic
+function supported at the vertex.
+
+For a field $k$ and an affine $k$-algebra $B$ given by
+generators and equations write $J_\infty B$ for the ring
+obtained by replacing the generators by series in $x$ and
+imposing all coefficients of the equations. In particular
+this convention uses ordinary coefficients even over
+$\F_2$. We use three rings. The first is
+\begin{equation}\label{1.1}
+ \cZ(k)=k[S_{ij,l}:1\le i,j\le3,\ l\ge0]/
+                (S(x)S(-x)),\qquad S(x)=\sum_{l\ge0} S_l x^l .
+\end{equation}
+A series in an ideal denotes all its coefficients, entrywise
+for a matrix. The second ring is $J_\infty B(k)$ for
+\begin{equation}\label{1.2}
+ B(k)=k[Y_{ij}:1\le i,j\le3]/
+       \big(\tr Y,\ Y^2\text{ scalar}\big).
+\end{equation}
+A matrix being scalar means that its off-diagonal entries
+and the differences of its diagonal entries vanish. We
+use \eqref{1.2} in characteristic zero and characteristic
+two. For the third ring use the following presentation
+over $\C$, with $v$ denoting the variable called $q$ in
+\cite{LM}. Define
+\begin{align}
+ h&=p b-v a,\notag\\
+ I_2&=(xy-z^2,xr-p^2,yr-v^2,xv-zp,zv-yp,zr-pv,xb-za,zb-ya),
+       \notag\\
+ \widetilde T&=\C[x,y,z,p,v,r,a,b]/(I_2,ah,bh,rh).
+                  \label{1.3}
+\end{align}
+The symbol $x$ in this presentation is a generator. We use
+independent arguments when evaluating its series. The ring
+$J_\infty\widetilde T$ enters the coefficientwise criterion
+for classical freeness in \cite{LM}.
+
+Give a coefficient at index $i$ length one and mode $i+1$.
+Let $u$ mark length and $q$ mark mode. Set
+\begin{align}
+ (t;q)_d&=\prod_{i=0}^{d-1}(1-tq^i),\qquad
+ P_d=(q;q)_d,\qquad \binq{d}{i}=\frac{P_d}{P_iP_{d-i}},
+                      \notag\\
+ G_d(t)&=\sum_{i=0}^d\binq{d}{i}t^i,\qquad G_d=G_d(1).
+                      \label{1.4}
+\end{align}
+Infinite products are taken in the formal power series sense.
+Define
+\begin{align}
+ M(u,q)&=\sum_{a,b,c\ge0}
+     \frac{(uq)^{a+b+c}q^{ab}G_{a+c}G_{b+c}}{P_aP_bP_c},
+                  \label{1.5}\\
+ H(u,q)&=\sum_{j\ge0}
+       \frac{u^{2j}q^{j(j+1)}}{P_j}\,M(uq^j,q).
+                  \label{1.6}
+\end{align}
+
+\begin{theorem}\label{1}
+For $k=\C$ or $\F_2$ the bigraded series satisfy
+\begin{align}
+ \Hilb J_\infty B(k)&=\Hilb J_\infty\widetilde T=H(u,q),
+                 \label{1.7}\\
+ \Hilb\cZ(k)&=(-uq;q)_\infty H(u,q),\qquad
+                 H(1,q)=(-q;q)_\infty^8 .\label{1.8}
+\end{align}
+The equality involving $\widetilde T$ uses its complex
+presentation in both cases. The explicit bases are given in
+theorem~\ref{7} and the annihilators of the constant
+coefficients in theorem~\ref{10}.
+\end{theorem}
+
+The factor in \eqref{1.8} is a vector space character.
+In characteristic two it comes from a tensor decomposition
+with an algebra of square-zero scalar variables.
+In characteristic zero the constant trace in \eqref{1.1}
+has nilpotence index four. Indeed the determinant identity
+$\det(\id+t S_0)=\exp(t\tr S_0)$ gives the upper bound,
+and the diagonal matrix of three independent square-zero
+variables detects the cube. Thus the factorization of
+characters should not be interpreted as the same algebra
+decomposition in both characteristics.
+
+There are two applications. For the singular rational
+reflection algebra the residual product can have arbitrary
+even scalar coefficients. We prove freeness over the full
+polynomial algebra of these coefficients and compatibility
+of mode symbols with setting any subset of them to zero.
+The comparison with all coefficients free and with just
+the first one set to zero was already obtained in
+\cite{PBW}. For vertex algebras we prove classical freeness
+for $L_{-3/2}(\sll_3)$ and the principal subspace of
+$L_{-1/2}(\spp_6)$ in \cite{LM}, as well as its
+eight-generator subalgebra. The former has a direct proof
+from the quadratic singular vector and the boundary
+character of Kac and Wakimoto \cite{KW}. For the latter
+we use the character theorem of Li and Milas \cite{LM}.
+We distinguish the Li filtration of vertex algebras from
+the mode filtration of the reflection algebra.
+
+\section{A filtration by a quadratic function}
+
+We give an upper bound which works over a field of any
+characteristic. Let $D$ be an algebra generated in degree
+one by $X_1,\ldots,X_b$ with homogeneous relations, and
+let $h$ be quadratic with
+\begin{equation}\label{2.1}
+                         h X_i=0\quad(1\le i\le b).
+\end{equation}
+Use $h(y)$ for the series obtained by substitution, so
+that $[y^i]h(y)$ has length two and mode $i+2$.
+
+\begin{lemma}\label{2}
+If $M_0(u,q)=\Hilb J_\infty(D/(h))$, then coefficientwise
+\begin{equation}\label{2.2}
+  \Hilb J_\infty D\ \le\
+          \sum_{j\ge0}\frac{u^{2j} q^{j(j+1)}}{P_j}
+                          M_0(uq^j,q).
+\end{equation}
+\end{lemma}
+\begin{proof}
+In a fixed length and mode take the linear dual and evaluate
+a functional on the coefficients of
+\begin{equation}\label{2.3}
+          h(y_1)\cdots h(y_j)
+                 X_{i_1}(z_1)\cdots X_{i_d}(z_d),
+             \qquad 2j+d=\text{length}.
+\end{equation}
+Use all choices of the remaining labels. Work in decreasing
+order of $j$, each time on the common kernel of the preceding
+evaluations. At $j=0$ the evaluations separate the remaining
+dual, so the dimensions of the successive images add up to
+the dimension in question. This uses no averaging by factorials.
+
+By \eqref{2.1} the resulting polynomial vanishes at
+$y_i=z_a$. Moreover $h(y_i)h(y_k)$ is divisible by
+$(y_i-y_k)^2$ before applying the functional. Indeed, in each
+quadratic term of the second factor replace both generators
+by their differences from their values at $y_i$. Each discarded
+term vanishes by \eqref{2.1}. Therefore the polynomial is
+divisible by
+\begin{equation}\label{2.4}
+       \prod_{i<k}(y_i-y_k)^2\prod_{i,a}(y_i-z_a).
+\end{equation}
+The quotient is symmetric in $y$ and polynomial. Its
+coefficients in $y$ still satisfy the dual equations of
+$J_\infty(D/(h))$ in the remaining slots. To see this
+explicitly, a homogeneous generator of the defining ideal
+is tested by taking the indicated linear combination of
+labels at a common argument in its slots. These equations
+hold before division, including $h=0$ by the preceding
+evaluations. After identifying any such $z$ arguments
+the factor \eqref{2.4} is still a nonzero polynomial and
+is common to the linear combination. It cancels over $k$.
+Multiples by arbitrary remaining slots give the full
+coefficient ideal. Counting the $2j$ initial modes, the
+degree $j(j-1)+jd$ of \eqref{2.4} and the symmetric
+polynomials in $j$ variables gives \eqref{2.2}.
+\end{proof}
+
+For \eqref{1.2} put $\alpha$ equal to one third of the trace
+of $\adj Y$. Since $\tr Y=0$,
+\[
+           \adj Y=Y^2+e_2(Y)\id ,
+\]
+where $e_2$ is the sum of the principal two-minors. Hence
+$\adj Y=\alpha\id$ and multiplication by $Y$ gives
+$\alpha Y=(\det Y)\id$. Taking the trace shows $\det Y=0$,
+as three is invertible. Thus $\alpha Y=0$ and $B(k)/(\alpha)$
+is exactly the traceless rank-at-most-one scheme.
+In characteristic two, $\alpha=e_2(Y)$ in the ring.
+
+For \eqref{1.3} the eight generators kill $h$. In addition
+to the three imposed equations, one has modulo $I_2$
+\begin{align*}
+  xh&=pza-xva=0,& zh&=pya-zva=0,&
+  yh&=vzb-yva=0,\\
+  ph&=xrb-zra=0,& vh&=zrb-yra=0.
+\end{align*}
+These identities use the relations of \eqref{1.3}.
+The quotient by $h$ imposes the ninth quadratic $pb=va$.
+We denote that quotient by $T$.
+
+
+\section{The two orders on an array}
+
+\begin{proposition}\label{3}
+The two arc rings of $B(k)/(\alpha)$ and $T$ have
+bigraded Hilbert series bounded coefficientwise by
+$M(u,q)$ in \eqref{1.5}.
+\end{proposition}
+\begin{proof}
+For the first ring give the coefficients of $Y_{ij}$
+weight $\delta_{i1}+\delta_{j1}$. The highest weight term of
+the trace is $Y_{11}$, and every two-minor coefficient is
+homogeneous in this weight. Thus the Hilbert series is
+bounded by that of the two-minor arc ring with the
+$(1,1)$ entry set to zero. Among the surviving entries,
+give $Y_{ij}$ weight $-ij$. In a two-minor with rows $i<k$
+and columns $j<l$ the higher weight term is $Y_{il}Y_{kj}$.
+This also covers the case where $Y_{ij}$ has been set to
+zero. The two successive bounds use ordinary finite
+weight filtrations in each bidegree, so keeping only the
+displayed leading relations gives valid upper bounds.
+
+For the second ring give $(x,y,z,p,v,r,a,b)$ weights
+$(4,3,2,1,0,0,0,0)$ respectively on each coefficient.
+The leading products of the nine quadratic series are
+\begin{equation}\label{3.1}
+         xy,\ xr,\ yr,\ xv,\ yp,\ zr,\ xb,\ ya,\ pb .
+\end{equation}
+Place the labels in the following arrays, using $\ast$
+for the missing entry.
+\begin{equation}\label{3.2}
+ \begin{pmatrix}\ast&Y_{12}&Y_{13}\\Y_{21}&Y_{22}&Y_{23}\\
+                          Y_{31}&Y_{32}&Y_{33}\end{pmatrix},
+ \qquad
+ \begin{pmatrix}\ast&x&p\\ y&z&v\\ b&a&r\end{pmatrix}.
+\end{equation}
+Every selected pair of entries is an edge. In the first
+array the edges are all inversions of row and column order.
+In the second they are given by \eqref{3.1}. In both, each
+of the two top entries is connected to each of the two
+entries in the first column. Within the bottom right square,
+and between this square and each of the two outer strips,
+the first array uses opposite row and column orders and the
+second uses equal orders. In particular all edges join
+distinct entries.
+
+For any such graph with multiplicities $n_i$ of the labels,
+the dual of the ring with relations $X_i(t)X_j(t)=0$
+on its edges consists of polynomials symmetric in the
+$n_i$ arguments of each label and divisible by
+\begin{equation}\label{3.3}
+                  \prod_{\{i,j\}\text{ edge}}
+                    \prod_{a=1}^{n_i}\prod_{b=1}^{n_j}
+                          (z_{i,a}-z_{j,b}).
+\end{equation}
+Fix an orientation in each factor. Indeed each edge
+condition is evaluation at equality, the linear factors
+are pairwise coprime, and the label symmetries account
+exactly for the commuting generators. Conversely such a
+polynomial gives a functional by its coefficients on each
+monomial. This argument applies in positive characteristic.
+Thus a table contributes
+\begin{equation}\label{3.4}
+ \frac{(uq)^{\sum_i n_i}\,q^{\sum_{\{i,j\}\text{ edge}}n_i n_j}}
+                    {\prod_i P_{n_i}} .
+\end{equation}
+
+For clarity we evaluate both table sums. Denote the
+totals on the top strip, left strip and bottom right
+square by $a,b,c$ respectively. Let $R_1,R_2$ and $C_1,C_2$
+be row and column counts in the square. For these counts
+the internal sum of $q^{\text{edge exponent}}/\prod P_{n_i}$
+is
+\begin{equation}\label{3.5}
+                   \frac{P_c}{P_{R_1}P_{R_2}P_{C_1}P_{C_2}} .
+\end{equation}
+For opposite order this is the $q$-Vandermonde formula,
+obtained by counting binary words with $C_1$ occurrences
+of the first letter and cutting after $R_1$ places.
+The two portions contribute their own inversion counts.
+The inversions between portions are precisely the selected
+product of cell sizes. Reversing the column ordering gives
+the other case. In particular this proves \eqref{3.5}
+for either diagonal of a two by two table.
+
+The top strip and the column counts of the square constitute
+two rows of respective sizes $a,c$. Sum their weights
+using \eqref{3.5} and then sum over the unrestricted total
+for the first column. This gives $G_{a+c}/(P_aP_c)$.
+The left strip and the row counts similarly give
+$G_{b+c}/(P_bP_c)$. The two calculations are independent
+after \eqref{3.5}, whose numerator supplies one factor $P_c$.
+Finally the edges between strips contribute $q^{ab}$.
+This gives precisely \eqref{1.5}.
+\end{proof}
+
+It follows from lemma~\ref{2} that both series in
+\eqref{1.7} are bounded by $H(u,q)$. At this stage all
+the degenerations used for those bounds are one-sided.
+The proofs of equality will also prove that no further
+relations are needed in the indicated successive images.
+
+\section{The character identity}
+
+We evaluate \eqref{1.6} using a second application of the
+binary word calculation. This will reduce the sum to the
+Rogers--Szeg\H{o} identity used in \cite{LM}.
+We include the reduction and an evaluation by recurrence.
+
+\begin{lemma}\label{4}
+One has
+\begin{equation}\label{4.1}
+ H(1,q)=\sum_{n\ge0}\frac{q^n}{P_n}
+       \sum_{i,j=0}^n \binq{n}{i}\binq{n}{j}G_{i+j}
+       =(-q;q)_\infty^8 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+In \eqref{1.6} call the number of quadratic factors $r$.
+In the sum over $a,b,c,r$ put $i=a+c$, $j=b+c$,
+$n=a+b+c+r$. Then
+\[
+ ab+(r+1)(a+b+c)+r(r+1)=n+(n-i)(n-j)+cr .
+\]
+For fixed $i,j,n$ regard the four entries as a two by two
+table with diagonal $c,r$ and off-diagonal $a,b$. Summing
+$q^{cr}/(P_aP_bP_cP_r)$ by \eqref{3.5} gives
+$\binq{n}{i}\binq{n}{j}/P_n$. Thus the inner sum first
+obtained is
+\[
+   \sum_{i,j=0}^n\binq{n}{i}\binq{n}{j}
+                   q^{(n-i)(n-j)} G_i G_j .
+\]
+To obtain it from the inner sum in \eqref{4.1}, expand
+$G_{u+v}$ there for indices $u,v$ using
+\[
+       G_{u+v}=\sum_{b=0}^u\sum_{c=0}^v
+                       q^{bc}\binq{u}{b}\binq{v}{c}.
+\]
+This counts all binary words with $b$ large letters in
+the first part and $c$ small letters in the second.
+Sum over $u,v$ using
+$\sum_{u=b}^n\binq{n}{u}\binq{u}{b}=\binq{n}{b}G_{n-b}$
+and replace $b,c$ by $n-i,n-j$.
+
+To evaluate the resulting expression use
+\begin{equation}\label{4.2}
+ \sum_{n\ge0}\frac{t^n G_n(x)G_n(y)}{P_n}
+    =\frac{(t^2xy;q)_\infty}
+     {(t;q)_\infty(tx;q)_\infty(ty;q)_\infty(txy;q)_\infty}.
+\end{equation}
+One proof is to use \eqref{3.5} to write the left side
+as a sum over four cells with weights $t,tx,ty,txy$ and
+the crossing factor $q^{bc}$ on the middle two. The
+two uncoupled sums are Euler series. Summing the two
+coupled ones gives
+\[
+ \sum_{b,c\ge0}\frac{(tx)^b(ty)^c q^{bc}}{P_bP_c}
+ =\frac1{(ty;q)_\infty}\sum_{b\ge0}
+                   \frac{(tx)^b(ty;q)_b}{P_b}
+ =\frac{(t^2xy;q)_\infty}{(tx;q)_\infty(ty;q)_\infty}
+\]
+by the $q$-binomial theorem \cite{Andrews}.
+
+Take $t=q$, $x=y=s$ in \eqref{4.2}. The answer is
+\begin{equation}\label{4.3}
+ \frac{1}{P_\infty(1-qs^2)(qs;q)_\infty^2}
+   =\frac1{P_\infty}\sum_{r,p\ge0}
+                   \frac{q^{r+p}s^{r+2p}G_r}{P_r}.
+\end{equation}
+Replacing each $s^a$ linearly by $G_a$ converts the left
+series of \eqref{4.2} to the middle expression of
+\eqref{4.1}. The right side of \eqref{4.3} now gives
+exactly the sum of \cite{LM}, divided by
+$P_\infty$.
+
+For an explicit evaluation put $T_k=\sum_{r\ge0}
+q^rG_rG_{r+k}/P_r$. The recurrence
+$G_{r+1}=2G_r-(1-q^r)G_{r-1}$ follows from the generating
+series $\sum G_rt^r/P_r=(t;q)_\infty^{-2}$.
+Thus
+\[
+ \sum_{r\ge0}q^rG_{r+1}G_{r+k}/P_r=2T_k-q T_{k+1}.
+\]
+Applying the same recurrence on the second index in
+$T_{k+1}$ and using this formula yields
+\begin{equation}\label{4.4}
+ (1-q^{k+2})T_{k+1}=2(1-q^{k+1})T_k-(1-q^k)T_{k-1}.
+\end{equation}
+Terms with negative index at $k=0$ are taken to be zero.
+By \eqref{4.2}, $T_0=1/((1-q)P_\infty^3)$. Hence
+$(1-q^{k+1})T_k=(k+1)/P_\infty^3$.
+Finally
+\[
+ H(1,q)=\frac1{P_\infty}\sum_{p\ge0}q^p T_{2p}
+       =\frac1{P_\infty^4}
+          \sum_{p\ge0}\frac{(2p+1)q^p}{1-q^{2p+1}}
+       =\frac1{P_\infty^4}
+             \left(\sum_{i\ge0}q^{i(i+1)/2}\right)^4 .
+\]
+The last equality is Legendre's four triangular numbers
+identity \cite{ORW}, since the coefficient of $q^d$ in the
+Lambert series is the divisor sum at $2d+1$. Gauss's
+product $\sum_{i\ge0}q^{i(i+1)/2}=(q^2;q^2)_\infty^2/P_\infty$
+now gives \eqref{4.1}.
+\end{proof}
+
+\section{Two fibres of the product equation}
+
+\begin{proposition}\label{5}
+For $k=\F_2$ one has a bigraded tensor decomposition
+\begin{equation}\label{5.1}
+ \cZ(k)\simeq
+ \left(k[\lambda_i:i\ge0]/(\lambda_i^2:i\ge0)\right)
+                   \otimes_k J_\infty B(k).
+\end{equation}
+For $k=\C$ and for $k=\F_2$ equality holds in \eqref{1.8},
+and $\Hilb J_\infty B(\F_2)=H(u,q)$.
+\end{proposition}
+\begin{proof}
+In characteristic two write $S=\lambda\id+Y$,
+$\lambda=\tr S$. We have $\tr Y=0$ and
+$\tr(Y^2)=(\tr Y)^2=0$. Reflection of the argument is
+the identity and
+\[
+                  S^2=\lambda^2\id+Y^2 .
+\]
+The trace equation gives $\lambda_i^2=0$ separately for
+every $i$. The remaining equation $Y^2=0$ is equivalent
+to $Y^2$ scalar by its trace. This proves \eqref{5.1}.
+By the preceding sections
+\begin{equation}\label{5.2}
+  \Hilb\cZ(\C)\ \le\ \Hilb\cZ(\F_2)\
+           \le\ (-uq;q)_\infty H(u,q).
+\end{equation}
+For the first inequality the finite rows of the coefficient
+equations multiplied by all monomials in any bidegree
+are integral. Reduction modulo two can only lower their
+rank. In particular the change of sign in the argument
+is accounted for in the comparison.
+
+For the other bound work over $\C$. Introduce a parameter
+$\epsilon$ of mode zero and length one, and use the relation
+\begin{equation}\label{5.3}
+ S(x)S(-x)-\epsilon\,(S(x)-S(-x))/x=0.
+\end{equation}
+Write $S=A(t)+xB_1(t)$, $t=x^2$. This gives
+$[A,B_1]=0$ and $2\epsilon B_1=A^2-t B_1^2$.
+With $\epsilon$ invertible the last equation determines
+$B_1$ uniquely by recursion in $t$. It commutes with $A$
+as a series since iteration starts with $A^2/(2\epsilon)$
+and uses only $A$ and scalars. The localized ring is
+polynomial over $\C[\epsilon,\epsilon^{-1}]$ in the nine
+entries of every coefficient of $A$. Every mode of the
+ring before localization is a finite $\C[\epsilon]$-module.
+Its dimension at $\epsilon=0$ is at least the generic
+rank. This gives
+\begin{equation}\label{5.4}
+ \left.\Hilb\cZ(\C)\right|_{u=1}\ \ge\
+     \prod_{i\ge0}(1-q^{2i+1})^{-9}
+                     =(-q;q)_\infty^9 .
+\end{equation}
+By lemma~\ref{4} this is the upper bound in \eqref{5.2}
+at $u=1$. Since every difference there is coefficientwise
+nonnegative and each mode has finitely many lengths,
+there is equality in every bidegree. Cancellation of
+the first tensor factor in \eqref{5.1} proves the last
+assertion.
+\end{proof}
+
+The argument uses the integral presentation only for a rank
+bound. The parameter deformation in \eqref{5.3} was used
+over $\C$, where two is invertible.
+
+\section{The arc algebras of the vertex algebras}
+
+We recall our conventions. For a complex vertex algebra $V$
+write $R_V=V/C_2(V)$ where $C_2(V)$ is spanned by
+$a_{(-2)}b$. Li's decreasing filtration $F^pV$ is spanned
+by iterated products with modes $-1-n_i$, $n_i\ge0$ and
+$\sum n_i\ge p$. The canonical map
+\begin{equation}\label{6.1}
+                 J_\infty R_V\twoheadrightarrow\gr_{\Li} V
+\end{equation}
+is a surjection of differential algebras \cite{AL}.
+We use the coefficient at index $i$ for the divided
+derivative of order $i$. A vertex algebra is classically
+free when \eqref{6.1} is an isomorphism. For the positively
+graded current algebras below this filtration is finite in
+each degree and the unshifted vacuum character is the
+mode Hilbert series of the target.
+
+\begin{proposition}\label{6}
+One has $R_{L_{-3/2}(\sll_3)}=B(\C)$ and
+$\Hilb J_\infty B(\C)=H(u,q)$. In the notation of
+\cite{LM}, the eight-generator vertex subalgebra
+$\mathcal A$ has $R_{\mathcal A}=\widetilde T$ and
+$\Hilb J_\infty\widetilde T=H(u,q)$. The vertex algebras
+$L_{-3/2}(\sll_3)$, $\mathcal A$, and the principal
+subspace $W(-\frac12\Lambda_0)$ of the simple affine
+$\spp_6$ vacuum module are classically free.
+\end{proposition}
+\begin{proof}
+We first give the argument for the full affine algebra.
+Let $\mathfrak g=\sll_3$ with form $(X,Y)=\tr(XY)$ and
+use the current convention
+\[
+ [X(r),Y(s)]=[X,Y](r+s)+r\delta_{r+s,0}\,k(X,Y).
+\]
+There is an adjoint submodule of $\Sym^2\mathfrak g$ given,
+as functions, by
+\begin{equation}\label{6.2}
+                   Y\longmapsto\tr(ZY^2),
+                    \qquad Z\in\mathfrak g .
+\end{equation}
+The map is equivariant and nonzero, hence injective.
+Lift a symmetric tensor $X\odot Y$ by
+$\tfrac12(X(-1)Y(-1)+Y(-1)X(-1))\mathbf1$ in the
+universal vacuum module. Modes at least two kill every
+such lift. In mode two the two invariant-form contractions
+cancel. The action of $D(1)$ is the degree-one state
+corresponding to
+\[
+ k\big((D,X)Y+(D,Y)X\big)
+    +\tfrac12\big([[D,X],Y]+[[D,Y],X]\big).
+\]
+Equivalently this contracts the first tensor factor of
+$(2k-\Omega)(X\odot Y)$ with $D$, where
+$\Omega=\sum_a\ad e_a\otimes\ad e^a$ for trace-dual
+bases. On \eqref{6.2} the operator $\Omega$ acts by $-3$.
+Indeed the Casimir acts by six on the adjoint representation,
+as follows from
+$\sum_{ij}[E_{ij},[E_{ji},X]]=6X$ for $\tr X=0$,
+and its diagonal action is the sum of both Casimirs
+plus $2\Omega$. This proves that all positive modes kill
+the lifted submodule at $k=-3/2$. It generates a proper
+submodule since degree cannot drop below two after moving
+the positive modes to the right. Its image in the simple
+vacuum module is zero.
+
+Thus for $L=L_{-3/2}(\sll_3)$ one has surjections
+\begin{equation}\label{6.3}
+          J_\infty B(\C)\longrightarrow J_\infty R_L
+                              \longrightarrow\gr_{\Li} L .
+\end{equation}
+Here \eqref{6.2} imposes precisely the scalar-square
+relations on the traceless matrix in the commutative
+quotient. The boundary admissible character formula of
+\cite{KW} at denominator two gives
+\begin{equation}\label{6.4}
+                 \operatorname{ch}_q L=(-q;q)_\infty^8.
+\end{equation}
+Indeed in rank two and dimension eight the eta quotient
+has exponent $-1$ and the three positive roots contribute
+three powers each after specialization at the identity.
+Removing the common leading vacuum power gives the
+eighth power of $\prod_{i\ge1}(1+q^i)$.
+By the upper bound and lemma~\ref{4}, both maps of
+\eqref{6.3} are isomorphisms. The index-zero part of the
+first map gives $B(\C)=R_L$. Alternatively the constant
+arc section detects any additional equation. Equality
+in the bigraded upper bound follows as in proposition~\ref{5}.
+
+For the principal subspace we specify the input from
+\cite{LM}. With their notation
+$(X,Y,Z,P,Q,R,A,B,D)=(E_{11},E_{22},E_{12},E_{13},
+ E_{23},E_{33},D_{13},D_{23},D_{12})$,
+$\mathcal A$ is generated by the first eight currents
+and $W$ by all nine. Their quadratic and cubic null states
+give surjections
+\[
+       \widetilde T\longrightarrow R_{\mathcal A},\qquad
+       \widetilde T[d]\longrightarrow R_W ,
+\]
+where $d$ is the class of $D$. The cubic relations in
+\eqref{1.3} come from the cubic states after passing to
+$C_2$. By \cite{LM}, the respective
+unshifted characters are $(-q;q)_\infty^8$ and
+$(-q;q)_\infty^8/P_\infty$. In fact their coefficientwise
+lower bounds suffice here. Applying $J_\infty$ and
+then \eqref{6.1} gives upper bounds by the series in
+lemma~\ref{4} and the same series divided by $P_\infty$,
+respectively. The additional polynomial generator has
+one independent coefficient in every positive mode.
+Again both bounds are attained. This proves the assertions
+and verifies the hypothesis of \cite{LM}.
+The proof for $L$ above uses only the affine vacuum
+character and its quadratic submodule.
+\end{proof}
+
+Propositions~\ref{5} and \ref{6} prove theorem~\ref{1}.
+In particular $\alpha$ and $h$ were retained throughout.
+Replacing either by zero would remove a term already
+in mode two.
+
+
+\section{Bases for the coefficient rings}
+
+Order the eight occupied cells in either array of
+\eqref{3.2} by rows, reading from left to right. One may
+also choose any other fixed ordering. Write $X_i$ for the
+label at the $i$th occupied cell and take the edges specified
+in section~3. Write $X_i[l]$ for its coefficient at index
+$l$. Use the quadratic series $H_*(t)=\alpha(t)$ in the
+first array and $H_*(t)=h(t)$ in the second, with the
+coefficients denoted by $H_*[l]$. In the first array
+$Y_{11}=-Y_{22}-Y_{33}$ whenever the omitted entry is
+needed in a formula.
+
+\begin{theorem}\label{7}
+For $J_\infty B(k)$ and $J_\infty\widetilde T$ in
+theorem~\ref{1} a basis is given by
+\begin{equation}\label{7.1}
+        \prod_{\rho=1}^j H_*[b_\rho]\,
+        \prod_{i=1}^{8}\prod_{\rho=1}^{n_i} X_i[l_{i,\rho}] .
+\end{equation}
+The multiplicities $j,n_i$ are arbitrary nonnegative
+integers. Put $d=\sum_i n_i$. Use the following inequalities,
+omitting conditions on empty lists.
+\begin{align}
+ b_\rho-b_{\rho+1}&\ge2,\qquad b_j\ge d,\notag\\
+ l_{i,1}\ge\cdots\ge l_{i,n_i}
+       &\ge\sum_{\substack{k>i\\ \{i,k\}\text{ edge}}} n_k .
+                          \label{7.2}
+\end{align}
+For $\cZ(k)$ use the first array on
+$Y=S-\lambda\id$, $\lambda=\tr(S)/3$. Multiply the same
+expressions by arbitrary square-free monomials in the
+coefficients of $\lambda$. Here $\alpha$ is evaluated by
+its polynomial formula $(\tr\adj Y)/3$.
+\end{theorem}
+\begin{proof}
+We explain why equality of the bounds gives these particular
+coefficient bases. In lemma~\ref{2}, after division by
+\eqref{2.4} the successive image lies in the tensor product
+of the symmetric polynomial space in the $y$ variables and
+the dual of the residual arc quotient. There is equality
+in every finite bidegree by theorem~\ref{1}, since the
+upper bounds on all the successive dimensions add up
+to the answer. This also proves that both residual arc
+quotients have Hilbert series $M(u,q)$, using $j=0$.
+Consequently the successive leading-relation quotients in
+section~3 attain equality. Their last quotient is the
+edge ring described by \eqref{3.3}. All these steps are
+finite in a fixed bidegree.
+
+For the edge ring take a product of monomial symmetric
+polynomials in the separate labels, one for each partition
+with at most $n_i$ parts. Multiply by \eqref{3.3}, orienting
+each difference with the earlier label first. In lexicographic
+order on the arguments by label, its leading monomial has
+the exponents of each partition increased by the sum on the
+right in \eqref{7.2}. Its coefficient is one. These distinct
+leading monomials give a triangular coefficient pairing
+with the corresponding products of $X_i[l]$. Lifting
+those products through the leading-weight filtrations
+gives a basis of each residual quotient.
+
+Now give the $y$ arguments precedence. The leading monomial
+of \eqref{2.4} has $y$ exponents
+$d+2(j-1),d+2(j-2),\ldots,d$ and no $z$ exponent.
+Multiplying by arbitrary monomial symmetric polynomials
+in $y$ gives exactly the first line of \eqref{7.2}.
+With the lifted residual basis the pairing is block
+triangular, each leading block the nonsingular residual
+pairing. Taking the stages in $j$ proves \eqref{7.1}.
+This argument uses orbit sums of distinct monomials, so
+their leading coefficients stay one in characteristic two.
+
+The tensor decomposition \eqref{5.1} gives the last basis
+over $\F_2$. Over the localization of $\mathbb Z$ at two
+use the same expressions, including the indicated divisions
+by three. Adjoin these rows to the original relation rows
+of a bidegree. Modulo two they span the full monomial
+space, so they span it over $\mathbb Q$ as well.
+By \eqref{5.2} and its equality the quotient dimensions
+are equal. The proposed list therefore gives a basis over
+$\C$.
+\end{proof}
+
+For example there is one quadratic label with no other
+factor in mode two. With one ordinary label its first
+allowed index is one. Two quadratic labels without ordinary
+labels first occur at indices $2,0$. These shifts are the
+two vanishing orders in \eqref{2.4}. On $\cZ(\C)$ at the
+constant matrix, $\alpha[0]$ is a nonzero scalar multiple
+of $(\tr S_0)^2$, and adjoining $\lambda_0$ gives a
+nonzero multiple of the top trace power.
+
+\section{Scalar products and the mode comparison}
+
+Allow the product to be a free even scalar series. Set
+$\cP=\C[w_i:i\ge0]$, $w(t)=\sum_{i\ge0}w_i t^i$ and
+\begin{equation}\label{8.1}
+ \cU=\cP[S_0,S_1,\ldots]/(S(x)S(-x)-w(x^2)\id).
+\end{equation}
+Use $(2,2i+2)$ for the length and mode of $w_i$. A
+matrix in a list of variables denotes all its entries.
+
+\begin{proposition}\label{8}
+The lifts of theorem~\ref{7} in \eqref{8.1} are a
+$\cP$-basis. Any homogeneous section of the vector space
+quotient by all scalar coefficients gives the same
+freeness assertion. In particular the assertion is
+preserved by arbitrary scalar base change.
+\end{proposition}
+\begin{proof}
+Introduce $\epsilon$ as in \eqref{5.3}, with the right
+side replaced by $w(x^2)\id$. Let $\cE$ denote the resulting
+ring. A bihomogeneous vector space section of
+$\cE\to\cZ(\C)$ gives a surjection
+\begin{equation}\label{8.2}
+   \C[\epsilon]\otimes\cP\otimes\cZ(\C)\longrightarrow\cE
+\end{equation}
+by induction on length, since the scalar parameters all
+have positive length. In each mode the source is free of
+finite rank over $\C[\epsilon]$. After inverting $\epsilon$
+the recursion now reads
+$2\epsilon B_1=A^2-t B_1^2-w\id$. Hence the rank is
+the character of the odd-mode matrices times that of
+$\cP$. By \eqref{5.4} with equality this is precisely
+the rank on the left. The kernel in each mode has rank
+zero in a free module over a domain and therefore vanishes.
+Setting $\epsilon=0$ proves the statement. In \eqref{8.1}
+alone one may also use a section homogeneous just in mode,
+by the same spanning argument and equality of dimensions.
+\end{proof}
+
+For the noncommutative application let $p\ge1$, $n=2p+3$.
+Use the ordered block sizes $p,3,p$ and let $G_{13}=\id_p$
+be the sole nonzero block of the constant matrix $G$.
+Let $\cA_G$ be generated by the entries of
+$T^{(j)}$, $j\ge1$, with $T(u)=G+\sum_{j>0}T^{(j)}u^{-j}$
+satisfying the coefficient relations
+\begin{equation}\label{8.3}
+ r(u-v)T_1(u)r(u+v)T_2(v)=T_2(v)r(u+v)T_1(u)r(u-v),
+                 \qquad r(u)=u\id+P ,
+\end{equation}
+where $P$ is the flip. In this section $u$ is the spectral
+parameter. There is no scalar normalization. The product
+$T(u)T(-u)=z(u^{-1})\id$ has central even coefficients
+$z_{2i}$ and zero constant. Use mode degree $j$ on
+$T^{(j)}$, and write $R_G$ for the commutative product
+ring with this constant and free even scalars.
+
+\begin{theorem}\label{9}
+For any subset $\Sigma$ of the positive integers the
+natural maps
+\begin{equation}\label{8.4}
+ R_G/(z_{2i}:i\in\Sigma)\longrightarrow
+ (\gr\cA_G)/(\sigma_{2i}z_{2i}:i\in\Sigma)\longrightarrow
+ \gr\big(\cA_G/(z_{2i}:i\in\Sigma)\big)
+\end{equation}
+are isomorphisms. The original mode Rees algebra is free
+over the polynomial algebra on its parameter $\hbar$
+and all $\hbar^{2i}z_{2i}$.
+\end{theorem}
+\begin{proof}
+We recall the product and localization inputs of \cite{PBW}. Write $x=u^{-1}$. The commutative product
+ring is polynomial in the free frame coefficients over
+\eqref{8.1}, with
+\begin{equation}\label{8.5}
+    xS=T_{22}-T_{23}T_{13}^{-1}T_{12},\qquad
+                   w(x^2)=-z(x)/x^2 .
+\end{equation}
+Here subscripts are block labels. The first map for the
+empty subset is surjective with kernel killed elementwise
+by powers of $z_2$. The last statement uses the symbol
+of an oscillator representation with the original mode
+degrees. Equivalently one can use the established mode
+comparison in size three in \cite{PBW}.
+We use no filtration in which $S_0$ has degree zero.
+
+Proposition~\ref{8} and \eqref{8.5} exclude this kernel.
+In the resulting graded ring every finite list of distinct
+scalar coefficients is regular in any order. For a
+central element with regular symbol, multiplying a nonzero
+filtered class raises degree by exactly the degree of that
+symbol. The associated graded of the central ideal is thus
+generated by the symbol. Iteration proves \eqref{8.4}
+for every finite subset. The general case follows by
+directed union, because a relation in the quotient uses
+only finitely many ideal generators.
+
+For the Rees statement, take the basis in theorem~\ref{7}
+and multiply by frame monomials, ordering the entries of
+every lift in a fixed way. Homogenize in the original
+mode degree. The resulting elements reduce modulo
+$\hbar$ to a basis over the scalar symbols by
+proposition~\ref{8}. They span by induction on degree.
+For independence reduce a finite proposed relation
+modulo $\hbar$ after removing its common power of
+$\hbar$ in the Rees algebra. This is possible because
+the Rees algebra embeds in $\cA_G[\hbar]$. The graded
+independence proves the assertion.
+\end{proof}
+
+The comparison in \eqref{8.4} concerns individual central
+coefficients set to zero. Proposition~\ref{8} is a
+commutative statement over an arbitrary scalar base.
+The proof supplies no identification of the two vertex
+algebras, or of their Li filtrations with the mode
+filtration. The common data are the graded dimensions
+and the basis conditions arising from \eqref{2.4} and
+\eqref{3.2}.
+
+\section{Annihilators of the constant coefficients}
+
+The equality of the bounds has a further consequence supported
+at the constant matrix zero. Write $D=B(k)$ or $D=\widetilde T$,
+and $L=J_\infty D$. Use $H_*=\alpha$ or $h$ respectively,
+$H_0=H_*[0]$, and let $\mathfrak n$ be the ideal in $L$
+of the constant coefficients of all the degree-one generators.
+
+\begin{theorem}\label{10}
+For $B(k)$ set $v_0=Y_{33}[0]$, and for $\widetilde T$ set
+$v_0=a[0]$. Then
+\begin{equation}\label{9.1}
+ (0:_L H_0)=\mathfrak n,\qquad
+ (0:_L v_0)=(0:_L\mathfrak n)=(H_0).
+\end{equation}
+In $\cZ(k)$ let $K=S_0$ and $\delta=\det K$. Then
+\begin{equation}\label{9.2}
+ (0:\delta)=(K),\qquad
+ (0:\tr K,K_{33})=(0:K)=(\delta).
+\end{equation}
+The two formulas for $\cZ(\C)$ persist in \eqref{8.1}
+after setting $w_0=0$ and any further subset of the $w_i$
+to zero.
+\end{theorem}
+\begin{proof}
+In the first graph of section~3 the cell $(3,3)$ has
+no neighbours. For the second ring we need a graph with
+the same property at $a$. In the order $(x,y,z,p,v,r,a,b)$
+use weights $(10,0,4,1,-1,0,0,0)$. The leading products
+are now
+\[
+                   xy,\ xr,\ yr,\ xv,\ zv,\ zr,\ xb,\ zb,\ pb .
+\]
+Their graph sum is unchanged. Indeed starting with
+\eqref{3.1}, replace $ya$ by $zb$, then $yp$ by $zv$.
+For either replacement there is no other edge within
+the four labels involved. Fix the counts at the remaining
+labels. In the first change the sum of the two exterior
+neighbour counts is $n_x+n_r+n_p$ for either edge, and
+in the second it is $n_x+n_r+n_b$. For two labels with
+respective activities $s,t$ including their exterior
+neighbour powers of $q$, adding an edge multiplies
+their independent generating series by $(st;q)_\infty$,
+as in the proof of \eqref{4.2}. Thus both changes preserve
+the sum. Equality of the upper bound again gives precisely
+the stated leading-relation ring.
+
+In either case multiplication by $v_0$ on the residual
+ring $J_\infty(D/(H_*))$ is injective. In its final
+leading-relation ring the indicated coefficient is a
+free variable since the label is isolated. Regularity
+of the symbol lifts through the finite filtrations.
+Dually the evaluation at zero in one more slot of
+this label maps the residual dual onto the entire
+residual dual with that slot removed.
+
+Consider the powers of the ideal of all coefficients of
+$H_*$. Their successive duals are exactly the images in
+lemma~\ref{2}. Multiplication by $v_0$ preserves these
+powers. In the $j$th successive dual, remove the factor
+\eqref{2.4} from the evaluation. The transpose of
+multiplication is evaluation at zero in the extra
+ordinary slot, times $\prod_{i=1}^j y_i$ from that
+factor. Hence its image is the whole residual dual times
+the ideal of this product in the symmetric polynomials
+in $y$. It follows that the kernel on the original space
+has Hilbert series bounded by
+\begin{equation}\label{9.3}
+ \sum_{j\ge1}
+   \frac{u^{2j} q^{j(j+1)}(1-q^j)}{P_j}\,M(uq^j,q)
+                   = u^2q^2 H(uq,q).
+\end{equation}
+Here rank can only decrease on passage to the associated
+graded, and the factor $1-q^j$ counts the cokernel in
+the symmetric variables.
+
+For multiplication by $H_0$ the source stage $j-1$
+maps to stage $j$. On the divided dual polynomials its
+transpose sets one $y$ argument to zero and multiplies
+by
+\[
+                 \pm\prod_{i=1}^{j-1} y_i^2\prod_{a=1}^d z_a .
+\]
+Evaluation is onto the symmetric polynomials in $j-1$
+variables, and multiplication by this factor is injective
+in the ambient polynomial space. The residual slot
+polynomials are taken to the same dual space with
+indices increased by one. Thus at stage $j$ the rank
+series of this multiplication, counted in its target,
+is precisely the corresponding summand of \eqref{9.3}.
+In detail, the factor $1-q^j$ removes the elementary
+symmetric generator of degree $j$ whose ideal is the
+kernel of evaluation. Consequently multiplication in
+$L$ has rank at least \eqref{9.3}. Its image is contained
+in $(0:\mathfrak n)$ by \eqref{2.1}. Moreover $L/\mathfrak n$
+is the original arc ring with all coefficient indices
+increased by one. Indeed all original relations are
+homogeneous and we substitute $X_i(x)=xX_i^*(x)$.
+Therefore \eqref{9.3} counts its entire shifted dimension
+after multiplication by $H_0$. All bounds are equalities,
+which proves \eqref{9.1}.
+
+In \eqref{5.1} one has
+$\delta=\lambda_0\alpha[0]$ by the determinant expansion,
+since $\lambda_0^2=0$, $\tr Y=0$ and $\det Y=0$.
+The pair $(\tr K,K_{33})$ generates $(\lambda_0,Y_{33}[0])$.
+The scalar factor has $(0:\lambda_0)=(\lambda_0)$.
+Using \eqref{9.1} on the second tensor factor proves
+\eqref{9.2} in characteristic two.
+
+Over the integers $K\delta=0$ in \eqref{1.1}, by the
+adjugate and $K^2=0$. The ranks of multiplication by
+$\delta$ and of the map with components multiplication by
+$\tr K,K_{33}$ can only increase from $\F_2$ to $\C$.
+Indeed in each bidegree append the multiplication rows
+to the target relation rows, using a direct sum for the
+two outputs. The original relation ranks are the same
+by proposition~\ref{5}. In both fields the dimension of
+the source modulo $(K)$ agrees since removing $K$ shifts
+all indices. The assertion now follows by the same
+two-sided dimension bounds as in \eqref{9.3}.
+
+Finally use the ideal of the remaining scalar parameters
+after the prescribed zeros. In both rings, before and
+after quotienting by $K$, its associated graded is the
+all-zero ring tensored with the remaining polynomial
+parameters by proposition~\ref{8}. In the quotient by
+$K$ this uses $S=xS_*$ and the new product scalars
+$-w_{i+1}$. The filtrations terminate in each mode.
+The injection by $\delta$ lifts by regularity on
+the quotient in the associated graded. For the reverse
+annihilator subtract the product by $\delta$ producing
+a given initial symbol and repeat in the next step.
+This proves the last assertion.
+\end{proof}
+
+In characteristic zero one has $6\delta=(\tr K)^3$.
+Thus the top trace class multiplies the entire shifted
+ring into the original ring and has image the common
+annihilator of just two linear functions. The successive
+quantum version for residual matrices is discussed in
+\cite{Ann}.
+
+\section{Conclusion}
+In size three the same quadratic filtration controls the two arc characters. The resulting bases prove freeness over the scalar parameters, including the mode comparison after the indicated central specializations. They also give the stated classical freeness results at the two fractional levels. The cubic trace class describes how the quotient by the constant matrix reappears inside the full ring.
+
+\begin{thebibliography}{99}
+\bibitem{Ann}
+W.~Zeng,
+\href{https://fresent2.github.io/papers/star-annihilators/}{\emph{Star slices and annihilator ideals}}, preprint (2026).
+
+\bibitem{LM}
+H.~Li and A.~Milas, \emph{Principal subspaces of affine
+vertex algebras at admissible levels}, \arx{2611.29412}.
+\bibitem{PBW}
+W.~Zeng,
+\href{https://fresent2.github.io/papers/singular-pbw-comparison/}{\emph{A PBW comparison for singular reflection algebras}}, preprint (2026).
+
+\bibitem{KW}
+V.G.~Kac and M.~Wakimoto, \emph{A remark on boundary level
+admissible representations}, C. R. Math. Acad. Sci. Paris
+\textbf{355} (2017) 128--132, \arx{1612.07423}.
+\bibitem{Andrews}
+G.E.~Andrews, \emph{The Theory of Partitions},
+Cambridge University Press, Cambridge (1998).
+\bibitem{ORW}
+K.~Ono, S.~Robins and P.T.~Wahl,
+\emph{On the representation of integers as sums of triangular
+numbers}, Aequationes Math. \textbf{50} (1995) 73--94.
+\bibitem{AL}
+T.~Arakawa and A.R.~Linshaw,
+\emph{Singular support of a vertex algebra and the arc space
+of its associated scheme}, Progr. Math. \textbf{330}
+(2019) 1--17, \arx{1804.01287}.
+\end{thebibliography}
+\end{document}

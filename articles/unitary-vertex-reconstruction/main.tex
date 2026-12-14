@@ -1,0 +1,1596 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{jheppub}
+\usepackage{amsthm}
+\usepackage{mathtools}
+\usepackage{microtype}
+\usepackage{mathrsfs}
+\makeatletter
+\renewcommand{\@fpheader}{}
+\makeatother
+\renewcommand{\afterLogoSpace}{}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,pdfborder={0 0 0}}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{1.6em}
+\newtheoremstyle{numbered}{9pt}{7pt}{\itshape}{}{\bfseries}{.}{.55em}{}
+\theoremstyle{numbered}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Dom}{Dom}
+\DeclareMathOperator{\ad}{ad}
+\DeclareMathOperator{\sech}{sech}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doiurl}[1]{\href{https://doi.org/#1}{doi:#1}}
+
+\title{Energy Bounds and Unitary Vertex Reconstruction}
+\author{Wentao Zeng}
+\preprint{13 December 2026}
+
+\abstract{We study the passage from binary radial products to local fields for bosonic conformal $d$-vertex algebras with $d\ge3$. A positive inner product and a compatible reflection are assumed. An exponential bound on a three-point norm at comparable energies, restricted in all three slots by $\sum P_\mu K_\mu\le1$, gives polynomial bounds for each fixed field on the full space. A subquadratic bound on its logarithm suffices for Euclidean products of all orders. Bounded bilinear operations on two strictly separated balls approaching contact give the exponent $h+\epsilon$ at weight $h$, improved to $h$ by a summability condition. For generalized free scalars this two-ball bound holds up to contact exactly when all scalar weights are at least one. We also derive bounds from a self product on one line and prove a tensor factorization criterion. Polynomial bounds give a common invariant domain and a Wightman theory. A generator bound of order $N\log N$ suffices for a local net, as does a vacuum moment test on one profile per scalar generator. Tridiagonal examples show how smooth-domain invariance fails at slightly larger orders. In the chiral case we characterize strong locality by strictly separated disk operations, at one explicit radius for bounded generating weights.}
+\keywords{Conformal field theory, vertex algebras, operator product expansion, algebraic quantum field theory}
+\hypersetup{pdfauthor={Wentao Zeng},
+  pdftitle={Energy Bounds and Unitary Vertex Reconstruction}}
+\input{mathchars.tex}
+\begin{document}
+\maketitle
+
+\section{Introduction}
+
+How much of the three-point data of a conformal vertex algebra must be controlled to construct its local fields? For a fixed label $a$, binary associativity gives a convergent expansion of a pair of insertions between two fixed finite-energy states. To smear a single insertion on smooth vectors, one has to vary both of these states through arbitrarily high energies. The distinction is especially important in a real grading. A bound on each matrix element with a prescribed pair of homogeneous endpoints can lose an uncontrolled factor when one sums over a narrow energy interval.
+
+The construction of higher-dimensional vertex algebras from globally conformal theories has a rational version \cite{Nik,BN}. For general real dimensions Moriwaki's binary analytic axiom and the corresponding systems of conformally covariant correlation functions \cite{Mori} give the setting for the present question. We use the binary axiom alone at the analytic starting point. We supply our own passage to higher arity with control of the norm on either side of an annulus. This control has an interpretation in terms of the disk operations of \cite{Disk}. Throughout, the bound for a bilinear map on the product of two Hilbert unit balls is distinguished from its norm on the Hilbert tensor product.
+
+Our first result changes which energies need to be compared. At a large scale $X$ consider three vectors in one window $(X/b,\lambda X]$, where $b>1$ and $\lambda>2$. In each slot keep only the spectral subspace of $\sum_\mu P_\mu K_\mu$ for $[0,1]$. The norm of the three-point form on these three unit balls is the only moving input in theorem~\ref{1}. For a fixed field, all these tests eventually exclude its label. To recover it we use positivity to change channel, increase the cutoff and adjust the separation in the iterate at each step. The cost is a sum of normalized logarithms over scales. Neither a thermodynamic partition function nor a uniform lower bound on distinct energy differences enters.
+
+Two variants answer different questions. Theorem~\ref{6} uses the freedom to change the centre of the output ball. The resulting exponent approaches the scaling weight when a sequence of strictly separated configurations tends to contact, with arbitrary constants along the sequence. Bisecting the energy interval of the input at every step gives the exact weight under the summability test \eqref{4.4}. Theorem~\ref{8} instead uses the powers and polar coefficients in the self product on one line. In a scalar case, absence of nonvacuum poles with a Taylor remainder forces a generalized free tensor factor inside the ambient algebra, by theorem~\ref{13}. The complementary factor need satisfy no growth hypothesis.
+
+The Euclidean and real-time issues require separate arguments. Reflection positivity and growth estimates were studied for full vertex operator algebras in two dimensions in \cite{AMT}. Analytic continuation and distributional estimates for scalar four-point functions in general dimension are treated in \cite{KQR}. Here we construct arbitrary mixed products from estimates on one field at a time. We obtain the Euclidean continuation across ties of radii by moving the centre. For the Wightman result we first construct cylinder distributions and prove locality on the spacelike orbit. Temperateness and the spectrum condition are then verified on a Minkowski chart. Theorems~\ref{18} and \ref{19} record the respective conclusions.
+
+One must still control the graphs of closed operators. In the operational approach to conformal symmetry \cite{OAIscale,Nakayama} local algebras are already available when the localization of a field is addressed. A vacuum vector produced by a formal insertion here gives no such algebra. Theorem~\ref{14} treats a symmetric generator and all its time derivatives with a cutoff bound of order $N\log N$. It allows a loss of differentiability in a group estimate, which we control on the intersection of all graph domains. Proposition~\ref{15} exhibits the loss of smooth-domain invariance already at a further factor $(\log\log N)^\alpha$ with $0<\alpha\le1$. Theorem~\ref{20} applies the positive argument before invoking conformal modular theory. It gives affiliation of the other field closures and uniqueness for realizations sharing the indicated core. Theorem~\ref{21} gives another route, using a vacuum polynomial approximation on one test per scalar generator. Conformal transport can supply a nonzero integral even if the original test has mean zero.
+
+The chiral application returns to an ordinary simple unitary vertex operator algebra. The passage between chiral vertex algebras and nets has been developed in \cite{CKLW,CTW,CTWcorr,HTnet,OAIvoa,HTpair,HT}. In particular the regularity of disk operations coming from a net is available in this setting. We use it in one direction. In the other we show why a sequence of strict configurations suffices, and give a zero-mode criterion allowing a logarithmic loss. When the generating weights are bounded, corollary~\ref{24} reduces the disk test to one explicit radius. The argument uses localized circle diffeomorphisms. The corresponding step for $d\ge3$ in this paper uses a separate condition on the generating fields.
+
+Finally, theorem~\ref{25} computes the two-ball threshold in a higher-dimensional family. For independent generalized free scalars the near-contact test succeeds precisely when every scalar weight is at least one. In that range the bilinear norm is one even at contact, irrespective of the species multiplicities. A Gaussian inequality reduces the question to three one-particle spaces. A change of coordinates at each leg then gives a comparison on a real diameter.
+
+The passage from energy bounds to fields and local algebras shares arguments with~\cite{WZ43}. Here the central question is how to test the required estimates on a restricted set of three-point matrix elements.
+
+\section{Binary data and the three-point norm}\label{sec:2}
+
+We use the bosonic conformal $d$-vertex algebra of \cite{Mori}, $d\ge3$. The following conventions specify the hypotheses used in the estimates. Write
+\[
+ V=\bigoplus_E V_E,\qquad Dv=Ev\quad(v\in V_E),\qquad
+ Q_X=\mathbf{1}_{(-\infty,X]}(D),\qquad \dim Q_X V<\infty .
+\]
+The weights are real. Put $P_x=\sum_\mu x^\mu P_\mu$, and use the same convention for $K$. The orthogonal group of rotations $\mathrm{SO}(d)$ acts on the levels. The brackets include $[D,P_\mu]=P_\mu$, $[D,K_\mu]=-K_\mu$ and $[K_\mu,P_\nu]=2\delta_{\mu\nu}D+2M_{\nu\mu}$. We use the field equations
+\begin{equation}\label{2.1}
+ Y(P_\mu a,x)=\partial_\mu Y(a,x),\qquad
+ [X,Y(a,x)]=Y((e^{-\ad P_x}X)a,x)
+\end{equation}
+for the conformal Lie algebra. The invariant vacuum is denoted by $\Omega$, with $Y(\Omega,x)=1$ and $Y(a,x)\Omega=e^{P_x}a$ in the graded completion. For a unit vector $e$ set $A_a(e)=Y(a,e)$. Thus
+\begin{equation}\label{2.2}
+ Y(a,r e)= r^D A_{r^{-D}a}(e) r^{-D},\qquad r>0 .
+\end{equation}
+Unless convergence is specified, a field is a form on finite vectors, which are the elements of $V$.
+
+We use the binary analytic axiom V2 of \cite{Mori}. With finite endpoints the product $Y(a,x)Y(b,y)$, the reverse product and the iterate $Y(Y(a,x-y)b,y)$ are expansions of the same real analytic function away from zero and coincidences. They converge absolutely and locally uniformly in the respective regions $|x|>|y|$, $|y|>|x|$ and $|x-y|<|y|$. We use the resulting skew symmetry
+\begin{equation}\label{2.3}
+ A_a(e)v=e^{P_e}A_v(-e)a .
+\end{equation}
+There is a single sum over intermediate weights in V2. No analyticity requirement on words of arbitrary length is imposed here.
+
+We add a positive inner product, linear in the second entry, and a compatible radial reflection. Explicitly,
+\begin{equation}\label{2.4}
+ V_0=\mathbb C\Omega,\quad \|\Omega\|=1,\quad
+ D^*=D,\quad P_\mu^*=K_\mu,\quad M_{\mu\nu}^*=-M_{\mu\nu}.
+\end{equation}
+The extension of the rotations to $\mathrm O(d)$ acts antiunitarily on the orientation reversing component. The reflection $j_e$ in $e^\perp$ preserves weights and transforms the indices of $P,K$ by that reflection. On primary labels, annihilated by all $K_\mu$, we assume $A_a(e)^*=A_{j_ea}(e)$ on finite blocks. On all labels this gives
+\begin{equation}\label{2.5}
+ A_a(e)^*=A_{a^\sharp}(e),\qquad a^\sharp=e^{K_e}j_ea .
+\end{equation}
+In fact conjugating $j_eP_\mu j_e$ by $e^{K_e}$ gives $-e^{-\ad P_e}K_\mu$ by the brackets. Take adjoints of $[P_\mu,A_a(e)]$ and use \eqref{2.1} to pass to the next descendant. Each exponential of $K_e$ terminates on $V$. These assumptions specify a real form of the operator product, including its three-point coefficients.
+
+The completion $\mathcal H$ is the orthogonal Hilbert sum of the levels and $D$ has its spectral self-adjoint domain there. The bottom energy is nonnegative since $\|P_\mu v\|^2=2E\|v\|^2$ at the bottom. Orthogonal splitting at each energy into primaries and the span of translation images decomposes $V$ into descendant families of irreducible rotation spaces of primaries. Lowering with $K_\mu$ shows orthogonality of different families. A vector in the family of weight $h$ at energy $E$ has depth $j=E-h$. On $Q_X$, $X\ge1$, the generators have norms $O(X)$. Indeed, writing $\Pi_E$ for the projection onto one level, one has
+\[
+ \|P_\mu\Pi_E\|^2\le 2E+\|P_\mu\Pi_{E-1}\|^2
+\]
+with missing levels set to zero. On a primary the positivity of the squared norms for $P_\mu\pm iP_\nu$ bounds $\|M_{\mu\nu}\|$ by $h$. Each translation adds at most one to that bound. In particular
+\begin{equation}\label{2.6}
+ \|e^{\pm K_e}Q_X\|\le e^{C X},\qquad X\ge1 .
+\end{equation}
+The corresponding projected raising exponential has the same bound by adjunction. All the estimates are uniform in the direction, by rotation covariance.
+
+We will test only three-point coefficients. Define
+\begin{equation}\label{2.7}
+ R=\sum_{\mu=1}^d P_\mu K_\mu,\qquad B=\mathbf1_{[0,1]}(R).
+\end{equation}
+Spectral projections in \eqref{2.7} are taken within the levels. The primary projection is $\mathbf1_{\{0\}}(R)$. Proposition~\ref{2} below will explain when one can use this smaller projection. Fix $b>1$ and $\lambda>2$. For $X\ge1$ set
+\begin{align}
+ L_X&= B\mathbf1_{(X/b,\lambda X]}(D)V,\label{2.8}\\
+ C_X&=\max\left\{1,\
+ \sup_{\substack{u,a,v\in L_X\\ \|u\|,\|a\|,\|v\|\le1}}
+       |\langle u,A_a(e)v\rangle|\right\} .\label{2.9}
+\end{align}
+The choice of half-open intervals avoids any convention at common endpoints. This is an ordinary norm on three independent vectors. There is no summation over a basis of the threefold Hilbert tensor product. In particular the supremum permits simultaneous superpositions of weights and multiplicities in each slot.
+
+\begin{theorem}\label{1}
+Put $X_j=b^j$ and $S_n=\sum_{j=0}^n(1+X_j^{-1}\log C_{X_j})$. Under the preceding hypotheses there is a finite constant $C$ such that, for all $n\ge0$,
+\begin{equation}\label{2.10}
+ \|Q_{X_n} A_{\exp(-C S_n D)a}(e) Q_{X_n}\|\le C\|a\|,\qquad a\in V .
+\end{equation}
+Consequently $S_n=O(n+1)$ suffices for polynomial bounds for every fixed field, and $\log C_X=o(X^2)$ along the sequence suffices for subexponential bounds for every fixed field. In particular a single exponential bound $C_X\le e^{cX}$ implies polynomial bounds. All conclusions are independent of the number of energy levels per unit interval.
+\end{theorem}
+
+The hypotheses on $b,\lambda$ allow the ratio of the largest to the smallest tested energy to be any prescribed number greater than two. For a fixed field the three external energies in \eqref{2.9} eventually exclude its entire rotation span. Thus the test does not insert the target field in any of the large windows. The conclusion for that field will come from a change of channel. We give the proof in three steps.
+
+\section{Crossing at variable separation}\label{sec:3}
+
+\subsection{Removing translation descendants}
+
+For an interval $J$ write $V(J)=\mathbf1_J(D)V$. If $U_1,U_2,U_3$ are finite spectral subspaces, let $\mathcal T(U_1,U_2,U_3)$ be the norm of $\langle u,A_a(e)v\rangle$ on their respective unit balls, in that order. The following estimate uses subspaces with upper cutoffs. It allows a downward shift of the lower cutoffs in \eqref{2.8} only in the intermediate argument.
+
+\begin{proposition}\label{2}
+The range of $B$ is supported at depths $j<2d$. Let $1\le X_i\le X$ and $U_i=Q_{X_i}V$. Then
+\begin{equation}\label{3.1}
+ \mathcal T(U_1,U_2,U_3)
+ \le e^{C X}\mathcal T(BU_1,BU_2,BU_3).
+\end{equation}
+One may use the smaller projection $\mathbf1_{[0,\exp(-c(1+D))]}(R)$ for any fixed $c>0$, interpreted level by level. In particular the primary projection suffices throughout theorem~\ref{1} if every nonzero eigenvalue of $R$ at depths $j<2d$ and energy $E$ is at least $\exp(-c(1+E))$ for a common $c$. This holds for weights in a fixed rational lattice.
+\end{proposition}
+
+\begin{proof}
+Consider a family of weight $h$ whose primary rotation space has Casimir $c_\alpha$. Put $C_{\rm rot}=-\sum_{\mu<\nu}M_{\mu\nu}^2$. At depth $j$,
+\begin{equation}\label{3.2}
+ R=j(j+2h-d)+C_{\rm rot}-c_\alpha .
+\end{equation}
+Indeed $R$ and $D(D-d)+C_{\rm rot}$ have the same commutator $2P_\mu D+2\sum_i P_i M_{\mu i}$ with $P_\mu$. Evaluate the difference on the primaries. For highest weights $\alpha,\beta$ in orthonormal coordinates, with $2\rho_i=d-2i$, the compact Casimir is $c_\alpha=|\alpha|^2+2\rho\cdot\alpha$ \cite{GW}. If type $\beta$ occurs at depth $j$, type $\alpha$ occurs in the tensor product of $\beta$ with $j$ copies of the vector representation, by duality. Thus $\alpha=\gamma+\zeta$ for a weight $\gamma$ of $\beta$ and $|\zeta|_1\le j$. Convexity of the Weyl orbit hull gives $|\gamma|\le|\beta|$ and $\rho\cdot\gamma\le\rho\cdot\beta$. Since $|\alpha|_\infty\le h$,
+\[
+ c_\alpha-c_\beta
+ \le 2\alpha\cdot\zeta-|\zeta|^2+2\rho\cdot\zeta\le(2h+d-2)j .
+\]
+Every eigenvalue at depth $j$ therefore satisfies
+\begin{equation}\label{3.3}
+ r\ge j(j-2d+2).
+\end{equation}
+This proves the depth assertion. It also gives $r\ge j^2/2$ for $j\ge4d$. The lattice assertion follows from \eqref{3.2}, since the rotation Casimirs here are integers. The positive-depth kernel is zero by orthogonality to all translation images.
+
+For the estimate, first restrict each argument to a fixed depth, allowing all families. Split each slot orthogonally into the retained and discarded parts of \eqref{2.7}. If the three parts are retained, use the norm on the right of \eqref{3.1}. On a discarded part at depth $j>0$ use the exact decomposition
+\begin{equation}\label{3.4}
+ \xi=\sum_\mu P_\mu \xi_\mu,\qquad
+ \xi_\mu=K_\mu R^{-1}\xi,\qquad
+ \sum_\mu\|\xi_\mu\|^2=\langle\xi,R^{-1}\xi\rangle .
+\end{equation}
+The new vectors have depth $j-1$ and energy lowered by one. The last expression is at most $C j^{-2}\|\xi\|^2$ by \eqref{3.3} and $r>1$ on the discarded part. For the smaller projection allow an extra $e^{C X}$ in the norm at $j<2d$.
+
+We spell out why this removes a translation in any of the three positions. At $e$, the infinitesimal translations of the label are linear combinations of the dilation and rotation commutators and of insertions with $D$ or $M_{\mu\nu}$ on that label. This follows from \eqref{2.1} since the radial direction is generated by dilation and the orthogonal directions by rotations. For example $A_{P_e a}=[D,A_a]-A_{Da}$, and for a skew rotation matrix $L$ one has $A_{P_{Le}a}=[M_L,A_a]-A_{M_L a}$ in the convention $[M_L,P_x]=P_{Lx}$. These actions preserve depth and cost at most $C X$. For a translation on the ket use
+\[
+ \langle u,A_a P_\mu v\rangle
+ =\langle K_\mu u,A_a v\rangle-\langle u,A_{P_\mu a}v\rangle .
+\]
+For a translation on the bra move $K_\mu$ onto the other two slots. The commutator with the insertion uses $e^{-\ad P_e}K_\mu$, a linear combination of $K,D,M,P$ with bounded coefficients. Eliminate the last translation on the label by the same radial and rotation formulas. All other actions preserve or lower depth and preserve the upper cutoffs. Thus the sum of depths strictly decreases, with no upward step in an individual depth.
+
+After accounting for the bounded number of terms and splittings, each step in the selected slot costs at most $C X/j$. The extra exponential in the variant can occur fewer than $2d$ times per slot. Along any branch with $k_i$ steps selected in slot $i$, its selected positive depths are distinct. Hence the product of the costs, including branching by taking maxima at each step, is at most
+\[
+ e^{C X}\prod_{i=1}^3 \frac{(C X)^{k_i}}{k_i!}\le e^{C'X}.
+\]
+There are at most $(1+\lfloor X\rfloor)^3$ choices of initial depths. This polynomial is absorbed in the exponential. No decomposition into individual primary families is used in this norm estimate.
+\end{proof}
+
+
+\subsection{The large intermediate weights}
+
+Fix $0<\tau<1$ sufficiently close to one, to be chosen in lemma~\ref{3}. Define
+\begin{equation}\label{3.5}
+ H_X=\sup_{\substack{a,v\in Q_XV\\\|a\|,\|v\|\le1}}
+        \|\tau^D A_a(e)v\|,\qquad X\ge1 .
+\end{equation}
+For each finite pair the vector exists by V2 and \eqref{2.5}, since its squared norm is the product with radii $1$ and $\tau^2$. Finite dimensionality gives $1\le H_X<\infty$. Its value is unchanged at $-e$. The letter $H_X$ denotes a number, not a count of states.
+
+We need two exact identities. Skew symmetry followed by adjunction gives
+\begin{equation}\label{3.6}
+ \langle u,A_w(e)v\rangle
+  = \langle A_{e^{-K_e}j_e v}(-e)e^{K_e}u,w\rangle .
+\end{equation}
+For $1/2<q<1$ write $y=1-q$. The product and iterate in V2 yield
+\begin{align}
+ \|q^{D/2} A_a(e)v\|^2
+ &=\langle v,A_{a^\sharp}(e)Y(q^Da,qe)q^D v\rangle \notag\\
+ &=\langle q^D v,A_{w}(e)v\rangle,\qquad
+ w=(y/q)^D A_{y^{-D}a^\sharp}(e)(q/y)^D a .\label{3.7}
+\end{align}
+The last expression means the convergent sum over the projections of $w$. Indeed the inner label of the iterate before rescaling is $Y(a^\sharp,ye)q^D a$ and \eqref{2.2} acts on it by $q^{-D}$. In particular \eqref{3.7} holds for nonhomogeneous superpositions. The use of $q^D v$ on the left of the final matrix element is essential.
+
+\begin{lemma}\label{3}
+Given $b>1,\lambda>2$ there is a fixed $\tau$ such that, for $X\ge b$,
+\begin{equation}\label{3.8}
+ H_X\le e^{C X}\big(C_X+H_{X/b}\big).
+\end{equation}
+The same estimate holds for each of the projections allowed in proposition~\ref{2}.
+\end{lemma}
+
+\begin{proof}
+Take $q=\tau^2$ in \eqref{3.7}. Use \eqref{3.6} and insert $\tau^D$ on both vectors paired in the iterate. The remaining diagonal factor is $(y/q^2)^D$. For unit $a,v\in Q_XV$ each damped vector has norm at most $e^{C X}H_X$, allowing an additional $y^{-2X}$ on the vector made from $a$. The constants here can be fixed for $3/4<q<1$, by \eqref{2.6}. In particular the part with intermediate weight $>\lambda X$ is bounded in absolute value by
+\begin{equation}\label{3.9}
+ e^{C X} y^{-2X}(y/q^2)^{\lambda X} H_X^2.
+\end{equation}
+The exponent $\lambda-2$ is positive. Choose $q$ close enough to one that \eqref{3.9} is at most $H_X^2/4$ for every $X\ge1$. Keep it fixed in \eqref{3.5}. Throughout the rest of the proof constants may depend on this choice.
+
+For the part with weight $\le\lambda X$ keep the damped estimate on the vector made from $v$. On the other use
+\[
+ T_X=\mathcal T(Q_{\lambda X}V,Q_XV,Q_XV).
+\]
+Cauchy--Schwarz gives an upper bound $e^{C X}H_X T_X$. Taking the supremum and absorbing \eqref{3.9} yields $H_X\le e^{C X} T_X$.
+
+For later use the same full pairing without a split gives
+\begin{equation}\label{3.10}
+ \|\tau^D A_a(e)v\|^2
+ \le e^{C X}H_X H_{X/b}
+\end{equation}
+whenever $a,v$ are in the unit ball of $Q_X V$ and either one is in $Q_{X/b}V$. The factors $e^{\pm K_e}$ and $j_e$ preserve each upper cutoff, and $y/q^2<1$. This proves \eqref{3.10} for either small input. If the bra in $T_X$ is in $Q_{X/b}V$ instead, move the insertion by \eqref{2.5} and apply \eqref{3.10} with that bra as ket. Undoing $\tau^D$ on outputs through $\lambda X$ costs at most $e^{C X}$.
+
+Apply proposition~\ref{2} to $T_X$. Split the three retained subspaces at $X/b$. The term in which all three energies are above $X/b$ is bounded by $C_X$. In every other term \eqref{3.10} and the preceding adjunction apply. We have proved
+\[
+ H_X\le e^{C X}\big(C_X+\sqrt{H_X H_{X/b}}\big).
+\]
+The elementary inequality $2rs\le r^2+s^2$ gives \eqref{3.8} after changing $C$.
+\end{proof}
+
+
+\subsection{Damping the label}
+
+For $t\ge t_*=-\log\tau$ set
+\begin{equation}\label{3.11}
+ R_N(t)=\sup_{\substack{a\in V\\\|a\|\le1}}
+ \|Q_N A_{e^{-tD}a}(e)Q_N\|,\qquad r_N(t)=\log R_N(t).
+\end{equation}
+This new scalar should be distinguished from the Casimir expression $R$ in \eqref{2.7}. By \eqref{3.6} and \eqref{3.5},
+\begin{equation}\label{3.12}
+ 0\le r_N(t)\le C N+\log H_N,\qquad N\ge1.
+\end{equation}
+The vacuum supplies the lower bound. These functions are nonincreasing. In particular the label map in \eqref{3.11} extends by continuity to $\mathcal H$ for fixed $N,t$.
+
+\begin{lemma}\label{4}
+There is a constant $C_0$ such that for $1\le M\le N$, $t\ge t_*+\log(N/M)$,
+\begin{equation}\label{3.13}
+ R_N(t+2)\le
+ \big(e^{C_0 M} H_M R_N(t)\big)^{1/2}+ e^{-2M} R_N(t).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Split the unit label $u$ at $M$. For the part above $M$ the second term in \eqref{3.13} follows by extracting $e^{-2D}$. Suppose $u\in Q_M V$ and take
+\[
+ a=e^{-(t+2)D}u,\qquad
+ q=(1+\tau e^{-t})^{-1},\qquad y=1-q .
+\]
+In \eqref{3.7} we have $w=e^{-tD}z$ with
+\[
+ z=\tau^D A_x(e)z',\qquad x=y^{-D} e^{K_e}j_e a,\qquad z'=(q/y)^D a.
+\]
+Both $x,z'$ are in $Q_M V$ and have norms at most $e^{C M}$. Indeed $y^{-D}e^{K_e}=e^{yK_e}y^{-D}$ and $e^{-t}/y$ is bounded uniformly. Thus $\|z\|\le e^{C M}H_M$. The pairing in \eqref{3.7} agrees with the continuous label map in \eqref{3.11}, by truncation of $z$. For any unit $v\in Q_NV$ we obtain
+\[
+ q^N \|Q_N A_a(e)v\|^2
+ \le \|q^{D/2} A_a(e)v\|^2
+ \le e^{C M}H_M R_N(t).
+\]
+Finally $q^{-N}\le\exp(\tau N e^{-t})\le e^M$. This proves the estimate.
+\end{proof}
+
+We give a quantitative version of theorem~\ref{1}. There exists $C$ independent of $0\le l\le n$ such that for $N=X_n$, $m=X_l$ one has
+\begin{equation}\label{3.14}
+ r_N\left(C\sum_{j=l}^n \left(1+\frac{\log H_{X_j}}{X_j}\right)\right)
+ \le C m+\log H_m .
+\end{equation}
+To prove it put $B_M=C_1 M+\log H_M$ with $C_1$ large enough for \eqref{3.12} and $C_1\ge C_0+4$. Begin at $t=t_*+\log(N/m)$. For each step with $M\ge m$, lemma~\ref{4} applies from this time on. If $r_N(t)\ge B_M$, then both terms in \eqref{3.13} are at most $e^{-2M}R_N(t)$. Hence
+\[
+ r_N(t+2)\le r_N(t)-M .
+\]
+Beginning with $r_N(t)\le B_N$, take successively $M=X_{n-1},\ldots,X_l$. At most $1+B_{bM}/M$ steps are needed to pass from $B_{bM}$ to $B_M$, and monotonicity preserves every achieved bound. Summing gives \eqref{3.14}, including the initial time since $\log(N/m)=(n-l)\log b$.
+
+It remains to eliminate $H$ in the estimate with $l=0$. By \eqref{3.8} and $H_1<\infty$,
+\[
+ \log H_{X_j}\le C X_j+\sum_{i=1}^j\log C_{X_i}.
+\]
+After division by $X_j$ and summation over $j$, the total coefficient of $\log C_{X_i}$ is at most $(1-1/b)^{-1}/X_i$. This proves \eqref{2.10}. For a homogeneous label of weight $h$ the removal of damping costs $e^{C h S_n}$. If $\log C_{X_j}=o(X_j^2)$ then $S_n=o(X_n)$ by a geometric tail estimate. For cutoffs between consecutive $X_j$ use the larger cutoff, at most $b$ times the original one. This finishes the proof of theorem~\ref{1}. \hfill$\square$
+
+\begin{corollary}\label{5}
+The following conditions are equivalent, allowing the constants to change.
+\begin{enumerate}
+ \item $C_{X_j}\le e^{c X_j}$ for all $j$.
+ \item For some $\sigma>0$ and $C<\infty$ one has
+ \begin{equation}\label{3.15}
+ \|e^{-\sigma D} A_{e^{-\sigma D}u}(e)e^{-\sigma D} v\|
+ \le C\|u\|\,\|v\|,\qquad u,v\in V .
+ \end{equation}
+ \item There are $p,C<\infty$ such that for all $N\ge1$, $m\ge1$ and all $a\in Q_m V$,
+ \begin{equation}\label{3.16}
+ \|Q_N A_a(e) Q_N\|\le
+ C \left[C(1+N/m)^p\right]^m \|a\| .
+ \end{equation}
+\end{enumerate}
+For homogeneous labels one may take $m=h>0$ also below one, changing the constants.
+\end{corollary}
+\begin{proof}
+The first hypothesis implies $\log H_X\le C X$ by \eqref{3.8}. Apply \eqref{3.14} with the rounded upper cutoffs for $m$ and $\max(N,m)$. Undo the label damping on $Q_m$ to obtain \eqref{3.16}. The smallest positive energy is bounded away from zero, so the estimate extends to the indicated weights below one. If there is no positive energy the claim is vacuous there. Taking $m=N$ in \eqref{3.16} gives an exponential bound on the norm of the three-point form with all arguments in $Q_N$. Split the three arguments into unit energy intervals. Their damped contributions at indices $j,k,l\ge0$ are bounded by $C\exp(C'(1+\max(j,k,l))-\sigma(j+k+l))$ times the product of the original norms. Choosing $\sigma>C'$ proves \eqref{3.15}. The latter gives the first bound by undoing the three dampings on $Q_{\lambda X_j}$.
+\end{proof}
+
+Condition \eqref{3.15} is the boundedness of one bilinear operation on two ordinary Hilbert balls at a fixed separation. After increasing $\sigma$ it has the geometry of two strictly disjoint small balls in an outer ball. The label estimate \eqref{3.16} provides bounds with the cutoff taken arbitrarily far above the label energy. No such change of scale follows by merely undoing the fixed dampings.
+
+\section{Moving the output centre}\label{sec:4}
+
+The previous bounds used a single damping scale. Here we keep track of the geometry more closely. The finite projections of the two-ball operation at centres $\pm e/2$ and common radius $r$ are
+\begin{equation}\label{4.1}
+ \mathcal M_r(u,v)=e^{-P_e/2} A_{r^D u}(e)r^D v .
+\end{equation}
+The outer ball has radius one. For $0<r<1/2$ the two closed input balls are strictly disjoint and lie in its interior. By boundedness we mean
+$\|\mathcal M_r(u,v)\|\le K_r\|u\|\|v\|$ on finite labels. This condition concerns only the indicated configuration, and we place no restriction on the rate of growth of $K_r$ at the boundary.
+
+\begin{theorem}\label{6}
+Suppose $\mathcal M_r$ is bounded for some $0<r<1/2$. Put $p=-\log_2 r$. There is a constant $C$ such that
+\begin{equation}\label{4.2}
+ \|Q_N A_a(e)Q_N\|
+ \le C \left[C(1+N/m)^p\right]^m\|a\|,
+ \qquad a\in Q_m V,\quad m\ge1,\quad N\ge1 .
+\end{equation}
+In particular if these operations are bounded for a sequence $r\uparrow1/2$, then for every fixed homogeneous $a$ of weight $h>0$ and every $\epsilon>0$,
+\begin{equation}\label{4.3}
+ \|Q_N A_a(e)Q_N\|\le C_{a,\epsilon}(1+N)^{h+\epsilon}.
+\end{equation}
+A sufficient condition for the exact exponent $h$ in \eqref{4.3}, and for $p=1$ in \eqref{4.2}, is the existence of radii $0<r_i<1/2$ with
+\begin{equation}\label{4.4}
+ \sum_{i\ge1}(1-2r_i)<\infty,\qquad
+ \sum_{i\ge1}2^{-i}\log K_{r_i}<\infty .
+\end{equation}
+In particular $\log K_r=O((1-2r)^{-B})$ near contact suffices for any finite $B\ge0$.
+\end{theorem}
+
+\begin{proof}
+First, boundedness for a single $r$ gives an exponential estimate with all three energies through $X$. To see this, project $e^{P_e/2}\mathcal M_r(r^{-D}u,r^{-D}v)$ through $X$. Only the projection of $\mathcal M_r$ through $X$ is needed, and \eqref{2.6} applies to the adjoint exponential. Thus corollary~\ref{5} is available. Conversely, \eqref{3.15} gives boundedness of \eqref{4.1} for some sufficiently small $r$. One convenient proof of this converse is given below in proposition~\ref{7}. The converse is not needed for the present estimate.
+
+Use a small parameter $t>0$ and set
+\begin{equation}\label{4.5}
+ q=\frac{2-t}{2+t},\qquad y=1-q,\qquad
+ c=\frac{1+q}{2}=\frac{2}{2+t},\qquad y=ct .
+\end{equation}
+The points $e$ and $qe$ have midpoint $ce$. In \eqref{3.7} expand the pair at this midpoint. The exact identity is
+\begin{align}
+ \|q^{D/2}A_a(e)v\|^2
+  &= \left\langle c^D v,
+       A_{t^D\mathcal M_r(x,z)}(e)(q/c)^D v\right\rangle ,
+       \label{4.6}\\
+ x&=(ctr)^{-D} e^{K_e}j_e a,\qquad z=(q/(ctr))^D a .\notag
+\end{align}
+Indeed the label at $ce$ before removing the dilation is
+$e^{-yP_e/2}Y(a^\sharp,ye)q^D a$. The outer $c^{-D}$ turns it into $t^D\mathcal M_r(x,z)$ by \eqref{2.2}.
+
+For precision, the translation just used can be performed before assuming a sewing law for several balls. Write $w=Y(a^\sharp,ye)q^Da$ and separate its components $w_E$. In finite matrix elements at $ce$ the translation of one component is its ordinary radial Taylor series evaluated at $qe$. For input energy $E_1$ and output energy $E_2$ the scalar radial factor is $s^{E_2-E_1-E}$. At $c$ the absolute Taylor sum for a displacement $-y/2$ is bounded by $C_{E_1,E_2} c^{-E}(1-y/(2c))^{-E}$, using the product of the series for the fixed exponent and for $-E$. To exchange the sums it suffices to have geometric decay after this extra factor. By \eqref{3.15}, the norm of the $E$ component of $w$ is controlled by $y^E$ times an exponentially bounded column in the square-sum sense. The external row applied to a label of energy $E$ is also exponentially bounded in that sense by \eqref{3.15}. Cauchy--Schwarz therefore gives absolute convergence for small $t$, with no count of levels. In regrouping by output label energy after the translation, the only shifts are the nonnegative integers from the Taylor series. The same absolute estimate justifies the regrouping. This proves \eqref{4.6} for finite data.
+
+The crucial estimate uses the width of an interval of energies. For $I\subset[0,N]$ an interval let $E_I=\mathbf1_I(D)$ and
+\[
+ Z(I,t)=\max\left(1,\sup_{\substack{u\in V\\\|u\|\le1}}
+                 \|E_I A_{t^D u}(e)E_I\|\right).
+\]
+For all sufficiently small fixed $t_*>0$, \eqref{3.12} and the exponential estimate give $Z(I,t_*)\le e^{C N}$ simultaneously for all such intervals. These norms are nondecreasing in $t$. For $0<t\le t_*$ put
+\begin{equation}\label{4.7}
+ \delta(t,r)=\frac{c r}{1+c t r}=\frac{r}{1+(1/2+r)t}.
+\end{equation}
+If $a=(t\delta(t,r))^D u$ then $x,z$ in \eqref{4.6} have norm at most $\|u\|$. For $z$ this follows from $q\delta/(cr)\le1$. For $x$ we have
+\[
+ x=e^{ctr K_e}(1+ctr)^{-D}j_e u .
+\]
+For $v\in V$ one has $|\langle v,K_e v\rangle|\le\langle v,Dv\rangle$. Indeed on a lowest string of weight $\lambda>0$ the successive coefficients of $P_e$ in an orthonormal basis are $\sqrt{(l+1)(2\lambda+l)}$ by the brackets. Bound the product of adjacent coordinates with this factor by $((l+1)|v_{l+1}|^2+(2\lambda+l)|v_l|^2)/2$ and sum. The strings span by orthogonal splitting off the images of $P_e$ at each level. The zero string is trivial. The derivative of $e^{sK_e}(1+s)^{-D}v$ equals $(K_e-D)/(1+s)$ applied to that vector. Its norm is therefore nonincreasing for $s\ge0$.
+
+Bisect $I$ into two disjoint intervals $I_1,I_2$ of equal width, assigning a shared endpoint only once. Let $L=\inf I$, $U=\sup I$. Apply \eqref{4.6} to a unit $v$ supported in $I_j$. The left side is at least $q^U\|E_I A_a(e)v\|^2$. Both vectors in the pairing on the right have energies in $I_j$, and the product of their norms is at most $c^L(q/c)^L=q^L$. Continuity in the damped label and the pair bound give an upper bound $q^L K_r Z(I_j,t)$ for $\|u\|\le1$. The squared norm of an operator on a direct sum of two input spaces is at most the sum of its two squared norms. Thus
+\begin{equation}\label{4.8}
+ Z(I,t\delta(t,r))^2
+ \le 2 K_r e^{C (U-L)t}\max_{j=1,2} Z(I_j,t).
+\end{equation}
+An empty spectral subspace costs nothing. Also $K_r\ge1$ by the vacuum. The next interval is shorter on \emph{both} ends of the matrix element. Without this restriction the estimate at the limiting exponent would incur a logarithm.
+
+Choose an integer $l\ge0$ and radii $r_1,\ldots,r_l$ admitting the bilinear bounds. Starting from $t_l=t_*$, define $t_{i-1}=t_i\delta(t_i,r_i)$ for $1\le i\le l$. Then $t_i\le t_*2^{i-l}$, and
+\[
+ t_0\ge t_* e^{-2t_*}\prod_{i=1}^l r_i
+\]
+because the product of the denominators in \eqref{4.7} is at most $\exp(\sum_{i=1}^l t_i)$. Iterate \eqref{4.8} from $[0,N]$ down the bisections. The widths at step $i$ are $2^{1-i}N$. Consequently
+\begin{align}
+ \log Z([0,N],t_0)
+ &\le C N2^{-l}
+       +\sum_{i=1}^l2^{-i}\big(\log(2K_{r_i})+C2^{1-i}Nt_i\big)\notag\\
+ &\le C' N2^{-l}+\sum_{i=1}^l 2^{-i}\log(2K_{r_i}).\label{4.9}
+\end{align}
+For constant $r_i=r$ take $l=\max(0,\lceil\log_2(N/m)\rceil)$. Removing $t_0^D$ on $Q_m$ costs at most $(C r^{-l})^m$, which gives \eqref{4.2} at the asserted $p$. For a homogeneous label of weight $h<1$ take $m=1$ and remove only the actual power $h$. Passing to a sequence of fixed radii tending to $1/2$ proves \eqref{4.3}.
+
+Under \eqref{4.4}, $\prod_{i=1}^l r_i\ge c_0 2^{-l}$ with $c_0>0$ independent of $l$ and the second term of \eqref{4.9} is bounded. This gives $p=1$. For the final assertion take $2r_i=1-(i+i_0)^{-2}$ with $i_0$ large. The logarithmic bound gives a convergent weighted series.
+\end{proof}
+
+
+\begin{proposition}\label{7}
+Condition \eqref{3.15} is equivalent to boundedness of \eqref{4.1} for at least one $r>0$. Under this condition the following stronger conclusion holds. For any two distinct centres $x,y$ in the open unit ball, the two-point vector with labels $u,v\in Q_m V$ satisfies
+\begin{equation}\label{4.10}
+ \|e^{P_y}Y(u,x-y)v\|\le C_{x,y}^{1+m}\|u\|\|v\|.
+\end{equation}
+The estimate is uniform on compact configurations. Consequently shrinking both input radii sufficiently gives a bounded bilinear operation for any such pair of centres.
+\end{proposition}
+
+\begin{proof}
+We have proved the implication from one bounded pair. Assume now \eqref{3.15}. When $y=0$ and $|x|$ stays between two positive constants less than one, \eqref{4.10} follows from \eqref{3.16} and \eqref{2.2}. In detail, on output bands $[j,j+1)$ one gains $|x|^j$, the inverse dilations on the two inputs cost $|x|^{-2m}$, and the growth from \eqref{3.16} is at most $C^{1+m}(2+j/m)^{pm}$ for $m\ge1$. Half the exponential decay absorbs this factor at cost $e^{C m}$ by maximizing in $j/m$. The remaining decay sums. The case $m<1$ follows by enlarging $m$ to one.
+
+For the transport, write $M_{x,y}(u,v)=e^{P_y}Y(u,x-y)v$ initially in finite projections. Ball automorphisms are generated by rotations and $K_i-P_i$, represented unitarily on $\mathcal H$ by \eqref{2.4} and the analytic vector estimates. An automorphism $g$ connected to the identity acts at an input point $z$ by the jet of $\tau_{-gz}g\tau_z$, where $\tau_z$ is translation. This fixes zero, so the jet $J_g(z)$ consists of a rotation, a positive dilation and an exponential of a linear combination of the $K_i$. It preserves $Q_m$ with norm at most $e^{C(1+m)}$ on compact parameter sets, also for its inverse. The covariance equation is
+\begin{equation}\label{4.11}
+ M_{gx,gy}(J_g(x)u,J_g(y)v)=U(g)M_{x,y}(u,v).
+\end{equation}
+One may start at a pair with $y=0$ where the vector is already in $\mathcal H$. Test both sides against a finite bra. On the right its inverse orbit is real analytic. On the left the projections are real analytic by the finite exponential against the bra and the radial and angular formulas for $Y$. At the identity the derivatives agree by \eqref{2.1} on both inputs, using the derivative of the translated output $e^{P_y}$. Successive derivatives agree as well, since the transposed Lie generators on the output take a finite bra to a finite bra. Analytic uniqueness along the connected group proves \eqref{4.11}. No form on two infinite endpoints enters this argument. A ball automorphism taking $y$ to zero can be chosen locally with bounded parameters on compact configurations. Its image of $x$ stays away from zero and the outer sphere on those sets. Thus \eqref{4.10} follows. Summation over unit bands with two small input dilations proves boundedness, including at the centres of \eqref{4.1}.
+\end{proof}
+
+There is an additional cost for the Hilbert tensor product. Let $\{v_i\}$ be an orthonormal energy basis, with energies $E_i$. Then the following statements are equivalent.
+\begin{enumerate}
+ \item Some sufficiently damped trilinear form has finite squared sum
+ \begin{equation}\label{4.12}
+ \sum_{i,j,k} e^{-2\sigma(E_i+E_j+E_k)}
+       |\langle v_i,A_{v_j}(e)v_k\rangle|^2<\infty .
+ \end{equation}
+ \item Equation \eqref{3.15} holds and $\Tr e^{-\beta D}<\infty$ for at least one $\beta>0$.
+ \item The bilinear operation in \eqref{3.15} extends to a bounded linear map on $\mathcal H\otimes_2\mathcal H$ for some $\sigma>0$.
+\end{enumerate}
+Indeed the first gives the third by the Hilbert--Schmidt criterion. The third gives \eqref{3.15} and boundedness of its vacuum row as a Hilbert tensor functional. In particular that row is Hilbert--Schmidt as a bilinear form. By \eqref{3.6} and creation its representing antilinear operator on finite blocks is
+\[
+ s^D e^{P_e} e^{K_e}s^D j_e,\qquad s=e^{-\sigma}.
+\]
+For an energy basis vector its norm is at least $s^{2E_i}$, by pairing with $j_e v_i$ and using $\|e^{K_e}j_ev_i\|^2\ge1$. Thus $\Tr e^{-4\sigma D}<\infty$. Finally under the second condition increase $\sigma$ in \eqref{3.15} by $\beta/2$ and sum the squares of the individual entries. This proves the first statement. In particular one positive-temperature trace suffices for this equivalence. No assertion about a trace at every temperature is needed.
+
+\section{An energy estimate from a single line}\label{sec:5}
+
+We now drop every uniform three-point bound. There is a different way to obtain estimates on the entire ambient Hilbert space, by examining the self OPE of a field along a single ray. We allow nonintegral weights and do not assume mode identities on the ambient space. Fix $e$ and write $P=P_e$, $K=K_e$. A line primary here is a vector $a$ with
+\[
+ Da=h a,\qquad Ka=0,\qquad j_ea=a .
+\]
+It is Hermitian in the sense $A_a(e)^*=A_a(e)$ on finite blocks. Write $\Phi_a(t)=e^{itD} A_a(e)e^{-itD}$ for the cylinder form at that angle. The time variable of $\Phi_a$ is allowed to range over the real line.
+
+Consider a finite ordered list of such line primaries of weights $h\ge1/2$. We impose the following conditions separately on each entry $a$.
+\begin{enumerate}
+ \item On the line its self product has the expansion
+ \begin{equation}\label{5.1}
+ Y(a,t e)a=\|a\|^2 |t|^{-2h}\Omega+
+                    \sum_{j=-k}^{\infty} t^j w_j,\qquad t\in\mathbb R\setminus\{0\},
+ \qquad w_j\in V_{2h+j}\ominus\mathbb C\Omega .
+ \end{equation}
+ The equality is in the graded completion. The same coefficients are used at positive and negative $t$. The integer $k\ge0$ may depend on $a$.
+ \item Each coefficient $w_j$ with $j<0$ lies in the span of $P^l b$, $l\ge0$, for earlier entries $b$ of weight strictly larger than $1/2$.
+\end{enumerate}
+When there are no nonvacuum poles only the first condition matters, and a single entry suffices. In particular \eqref{5.1} allows the vacuum contraction to have an arbitrary real exponent. There is no hypothesis on self products of the regular OPE coefficients, on products of different entries, or on matrix elements against high-energy states.
+
+For each entry let $\mathcal B_a$ be the finite set of earlier fields used to express its polar part. Define recursively
+\begin{equation}\label{5.2}
+ p_a=\tfrac12\left(1+\max\big(\{0\}\cup\{p_b:b\in\mathcal B_a\}\big)\right).
+\end{equation}
+We use line descendants of weight $h_b+l=2h+j$ in the expression of $w_j$. Thus if there is a nonzero polar part, $2h\ge1+h_b>3/2$. In fact the most singular nonzero power has even order by \eqref{2.3}: after omitting the vacuum its lowest term is unchanged by the translation exponential. Hence in that case $2h\ge2+h_b$. It follows that $p_a<1$ for the finite list, and $p_a<h$ unless $h=1/2$.
+
+\begin{theorem}\label{8}
+Under the radial assumptions of section~\ref{sec:2} and the line conditions above, time smears satisfy
+\begin{equation}\label{5.3}
+ \|\Phi_a(f)Q_N\|\le C_{a,f}(1+N)^{p_a},
+                         \qquad f\in C_c^\infty(\mathbb R),
+\end{equation}
+where $C_{a,f}$ is bounded by a continuous test seminorm. Moreover
+\begin{equation}\label{5.4}
+ \|Q_N A_a(e)Q_N\|\le C_a
+ \begin{cases}
+  (1+N)^h,& h>1/2,\\
+  \sqrt{(1+N)\log(2+N)},& h=1/2 .
+ \end{cases}
+\end{equation}
+The bounds hold on the entire Hilbert space including states outside the algebra generated by the list. They transport under simultaneous rotation of the direction and labels.
+\end{theorem}
+
+There are two difficulties with proving this by an ordinary commutator of modes. The vacuum contraction in \eqref{5.1} can have a branch, and the external states need not share a lattice of energy differences. We pass instead to the positive parabolic generator of the line Möbius group. First we need to justify that operation without using \eqref{5.3}.
+
+\subsection{Smooth vectors in individual strings}
+
+The triple $P,D,K$ obeys $[K,P]=2D$. Split at each level into the range of $P$ and $\ker K$. A normalized bottom vector $v$ of weight $\lambda>0$ gives an orthonormal string
+\begin{equation}\label{5.5}
+ v_j=\frac{P^jv}{\sqrt{j!(2\lambda)_j}},\qquad
+ Dv_j=(\lambda+j)v_j,\qquad
+ Pv_j=\sqrt{(j+1)(2\lambda+j)}v_{j+1}.
+\end{equation}
+The vacuum alone gives the zero-weight string. We call the smooth vectors in finite sums of strings $\mathcal D_0$, with continuity always taken on each such sum separately. Here and below smoothness is for $H=1+D$. The integrated line group is unitary on the covering space and preserves these smooth spaces. Indeed the estimates of section~\ref{sec:2} bound any product of $k$ fixed-basis Lie generators on $Q_E$ by $C^k\prod_{i=1}^k(1+E+i)$. Finite vectors are analytic also in each fixed graph norm. The analytic-vector integration theorem applies \cite{Nelson,FS}. Conjugating $D$ by a group element gives a linear combination of the generators. It follows that $\|H^lU(g)H^{-l}\|$ on a fixed graph space is bounded by a polynomial in the norm of the adjoint matrix of $g$ and of its inverse. These arguments also apply to the full conformal action.
+
+\begin{lemma}\label{9}
+For every line primary, before \eqref{5.1} is assumed, $\Phi_a(f)$ maps $\mathcal D_0$ continuously on each finite sum into $\mathcal H^\infty$. On this domain it transforms as a line primary of weight $h$ under the covering Möbius group. The product between two such endpoints, defined by pairing the two separate one-field vectors, is covariant as a distribution in its two variables.
+\end{lemma}
+
+\begin{proof}
+For each finite $v$, V2 at a reflected pair and \eqref{3.7} give
+\[
+ \|q^{D/2} A_a(e)v\|^2=O_v((1-q)^{-2h})\qquad(q\uparrow1).
+\]
+In fact after extracting $(1-q)^{-2h}q^h$ the label is $((1-q)/q)^D A_a(e)a$. The expansion at finite endpoints is bounded near zero by convergence at a fixed larger ratio. Thus $\|Q_N A_a(e)v\|\le C_v(1+N)^h$ by taking $q=e^{-1/N}$. The corresponding row bound follows by adjunction. In particular the form with one finite endpoint is continuous on the opposite endpoint in a fixed graph norm of order $l>h$, by dyadic summation.
+
+Let $g$ be a lifted line Möbius transformation. On real cylinder time write $g(t)$ for its lifted action and $g'(t)>0$ for the derivative. For finite $u,v$ we have
+\begin{equation}\label{5.6}
+ \langle u,\Phi_a(t)U(g)^*v\rangle
+          =g'(t)^h\langle U(g)u,\Phi_a(g(t))v\rangle .
+\end{equation}
+Both sides are real analytic in $g$ by the preceding graph bounds and analyticity of finite orbits. On the right move the time dependence onto the two endpoints, using that time translations preserve the finite energy spaces. The infinitesimal covariance has vector fields $1,-2\sin t,2\cos t$ for $iD,P-K,i(P+K)$ and multiplication by $h$ times the derivative of the vector field. It follows by \eqref{2.1} and $Ka=0$. These identities give equality of all Taylor coefficients at the identity in \eqref{5.6} by repeated differentiation with finite endpoints. Analytic continuation proves the formula. In particular no covariance of a form on two arbitrary infinite endpoints was assumed.
+
+On a string choose group elements so that
+\begin{equation}\label{5.7}
+ U(g_z)^*v=(1-|z|^2)^\lambda
+          \sum_{j\ge0}\sqrt{\frac{(2\lambda)_j}{j!}}\,z^j v_j,
+               \qquad |z|<1.
+\end{equation}
+For $z=\tanh s$ the formula follows by differentiating in $s$ using \eqref{5.5} and the generator $P-K$. For other arguments conjugate by a time rotation. These transformations and inverses have adjoint matrices bounded by a power of $(1-|z|)^{-1}$ since $s=O(1+|\log(1-|z|)|)$. Their circle derivatives and inverse derivatives have the same bound, by the fractional linear formula. The right side of \eqref{5.6} is therefore bounded by $C_v\|H^l u\|(1-|z|)^{-c}$ uniformly in $t$, for some $c$ depending on $a,l$. Take the $j$th Fourier coefficient in the argument of $z$ in \eqref{5.7}, at radius $1-1/(j+2)$. The coefficient of $v_j$ has reciprocal bounded by a power of $1+j$, by the gamma ratio estimate. This proves that $\|H^{-l}\Phi_a(t)v_j\|$ grows at most polynomially along the entire string.
+
+Consequently the point matrix on an output unit band at $k$ and a chosen finite sum of input strings on a unit band at $j$ has norm at most $C(1+j+k)^c$. There is at most one input per string in a half-open unit band. Integration by parts in time gains arbitrarily many powers of $(1+|j-k|)^{-1}$, since the remainders of $D$ after subtracting the two band indices have norm at most one. The block Schur test proves the continuous map to every output graph space. The infinitesimal covariance extends and integrates by differentiating on each invariant sum of strings. Pairing the two one-field vectors now gives the last assertion. In particular the product is continuous also for joint tests by the test-function kernel theorem \cite{Treves}.
+\end{proof}
+
+
+\subsection{Flat time and the commutator}
+
+Put $x=\tan(t/2)$ on $-\pi<t<\pi$ and use
+\[
+ C_a(x)=\left(\frac{dt}{dx}\right)^h\Phi_a(t),\qquad
+ H_0=D+\tfrac12(P+K),\qquad E_L=\mathbf1_{[0,L]}(H_0).
+\]
+The generator $H_0$ acts by flat time translation, since $(1+\cos t)\partial_t=\partial_x$. Write $H_0$ for its self-adjoint realization. It is nonnegative: with $X=(P-K)/2$, the nonnegative forms $2e^{-s}e^{-sX}De^{sX}$ tend to $H_0$ on the common smooth core as $s\to\infty$ by the brackets. A Schwartz test on the real line transports to a smooth test vanishing to all orders at the ends of the indicated cylinder interval. Thus $C_a$ is a tempered distribution with the mapping property of lemma~\ref{9}. We use $\widehat f(u)=\int e^{iux} f(x)\,dx$.
+
+For two fields on $\mathcal D_0$ all unsmeared products for now mean pairings. For example for a Hermitian line primary,
+\[
+ \langle \xi,[C_a(\overline f),C_a(f)]\xi\rangle
+   =\|C_a(f)\xi\|^2-\|C_a(\overline f)\xi\|^2.
+\]
+Nothing at this step requires that a one-field vector belong to $\mathcal D_0$.
+
+\begin{lemma}\label{10}
+Under \eqref{5.1} and the condition on its polar coefficients the commutator on flat time between endpoints in $\mathcal D_0$ is the sum of its scalar vacuum commutator and finitely many terms of the form
+\begin{equation}\label{5.8}
+ c\,\delta^{(i)}(x-y)\,\partial_y^j C_b(y),
+       \qquad i,j\ge0,\qquad b\in\mathcal B_a .
+\end{equation}
+The vacuum norm is
+\begin{equation}\label{5.9}
+ \|C_a(f)\Omega\|^2=
+   \frac{\|a\|^2}{\Gamma(2h)}
+          \int_0^\infty u^{2h-1}|\widehat f(u)|^2\,du .
+\end{equation}
+\end{lemma}
+\begin{proof}
+With finite endpoints the product for ordered imaginary times is the continuation of the radial product: at $r_i=e^{it_i}$ the cylinder factors are $r_i^h$. Normal convergence in $\Im(t_1-t_2)<0$ and the distributional boundary on the real axis follow from the polynomial column estimates for each of the two finite endpoints. On the flat chart the complex radius is $r(x)=(1+ix)/(1-ix)$. The primary prefactor is $(r'(x)/i)^h$ on either insertion, with the branch at zero fixed by the positive value there. The vacuum two-point function becomes the boundary of $\|a\|^2(i(x-y))^{-2h}$ from $\Im(x-y)<0$. This can be checked first at nearby imaginary times by cancellation of the two factors $1-ix,1-iy$ and then by the real line translations and dilations. Its Laplace representation gives \eqref{5.9}.
+
+Near $x=y=0$ use the V2 iterate at $r(y)e$ with real positive radii first. The nonvacuum part before the primary prefactors is the Laurent sum
+\[
+ \sum_{j=-k}^\infty (r(x)-r(y))^j Y(w_j,r(y)e).
+\]
+The same series continues the two orders, because \eqref{5.1} uses the same $w_j$ for the two signs. At fixed homogeneous endpoints absolute convergence near the diagonal in the complex variables follows from the ordinary series in the ratio $(r(x)-r(y))/r(y)$, using \eqref{2.2} and V2 at a fixed larger ratio. The ordered analytic functions agree with these continuations by uniqueness from the Euclidean open sets. The regular powers have the same boundary on both sides. Each negative power has a difference of boundaries given by a derivative of a delta function times a numerical constant, since $r(x)-r(y)$ is $x-y$ times a nonvanishing analytic function there. Replacing the multiplier by its Taylor polynomial of the required finite order shows that the coefficients in the representation with $\delta^{(i)}(x-y)$ are linear combinations of the fields at $y$ for the polar labels with smooth factors. Derivatives $P^l$ are ordinary radial derivatives by \eqref{2.1}, hence correspond by the chain rule to derivatives of $C_b(y)$ with smooth factors. This proves the local identity with smooth coefficients. It extends to $\mathcal D_0$ by lemma~\ref{9}.
+
+For precision, the local coefficients can be taken constant in flat time. The representation of a distribution on the diagonal by transverse delta derivatives with distributional coefficients in $y$ is unique, by testing successive transverse jets. These coefficient forms are smooth in $y$ on smooth endpoints in fixed strings. Time translation covariance shows that each coefficient near zero is the translate of its value at zero. Translate the expression as a linear combination of field derivatives evaluated at zero, keeping the scalars fixed. This gives \eqref{5.8}. Real translations and simultaneous positive dilations take a neighborhood of $(0,0)$ onto sets covering the plane. The scalar-subtracted commutator vanishes off the diagonal there by covariance. On the diagonal only translations are needed for the coefficients. This proves the assertion first on compact tests and hence on Schwartz tests by continuity.
+\end{proof}
+
+This derivation separates the ordinary poles from the nonintegral vacuum power. Replacing the latter by finitely many delta derivatives would generally give the wrong distribution.
+
+\subsection{Descent on the translation spectrum}
+
+For a Schwartz $f$ with $\widehat f$ of compact support in an interval $J$, we use the spectral transfer
+\begin{equation}\label{5.10}
+ C_a(f)\big(\mathcal D_0\cap\mathbf1_I(H_0)\mathcal H\big)
+                \subset\mathbf1_{\overline{I+J}}(H_0)\mathcal H
+\end{equation}
+for bounded intervals $I$. Indeed a wave of compact $H_0$ spectrum in $\mathcal D_0$ has a time-translation orbit with that Fourier support, with the sign appropriate to $e^{itH_0}$. The support statement holds also in the smooth topology on its finite sum of strings. Its orbit has at most polynomial growth in each graph norm, since the adjoint matrices of a parabolic translation are polynomial. Integrals against Schwartz functions therefore converge in the smooth topology, and the vanishing there of a frequency projection follows from the Hilbert space spectral theorem. The point form at zero is continuous on pairs of these smooth spaces by lemma~\ref{9} and its proof. Apply it to the two translated endpoints to get the difference of their frequencies. More explicitly, for compact spectral supports $I,I'$ the two-orbit distribution in independent times has support after Fourier transformation in the product of the two signed spectra. Restriction to equal times adds the frequencies, since those spectra are compact. Testing with $f$ yields zero for $I'$ disjoint from $I+J$. Smooth vectors of this kind supported in open spectral intervals are dense in the corresponding subspaces by applying smooth spectral cutoffs to finite vectors. This proves \eqref{5.10}. When a closed endpoint is encountered we may enlarge the interval by any positive amount before using density.
+
+We will prove for each entry $a$ with $h>1/2$ that
+\begin{equation}\label{5.11}
+ \|C_a(f)\xi\|\le C_a(f)(1+L)^{p_a}\|\xi\|,\qquad
+ \xi\in\mathcal D_0\cap E_L\mathcal H ,
+\end{equation}
+with a Schwartz seminorm in $f$, uniformly in the choice of finite sums of strings. In using this estimate on closed spectral intervals the same argument with arbitrarily small enlargement applies. We first assume $\widehat f$ is supported in $[1/2,2]$. By induction the earlier entries of the polar part have \eqref{5.11}. The commutator identity gives
+\begin{equation}\label{5.12}
+ \|C_a(f)\xi\|^2\le \|C_a(\overline f)\xi\|^2
+                +C(f)^2(1+L)^{2p_a-1}\|\xi\|^2.
+\end{equation}
+Indeed smearing \eqref{5.8} involves only products of derivatives of the two tests, with derivatives moved off the field by integration by parts. Each resulting test has the required Schwartz bounds, and the identity contribution is bounded by \eqref{5.9}.
+
+The second field in \eqref{5.12} lowers energy by at least $1/2$. For $L<1/2$ its output is zero. Otherwise its norm is tested against unit vectors from $\mathcal D_0$ of spectrum through $L-1/4$, by \eqref{5.10} and density. On those test vectors adjunction brings back $C_a(f)$. Induction in steps of $1/4$ now proves \eqref{5.11} for this frequency band by summing at most $4L+2$ copies of the last term of \eqref{5.12}. The same bound holds for the lowering smear. Importantly this is an induction starting from the empty negative spectrum. It does not take for granted a finite supremum on any positive-energy band of the full representation.
+
+Choose a smooth dyadic partition on each of the positive and negative frequency half-lines, with pieces $\psi(u/\lambda)$, $\lambda=2^j$, $j\in\mathbb Z$, supported in $[1/2,2]$ after rescaling and choice of sign. On the positive half-line the corresponding smear is $f_\lambda(x)=\lambda g_\lambda(\lambda x)$ where
+$\widehat g_\lambda(u)=\psi(u)\widehat f(\lambda u)$.
+Dilation covariance gives on $\mathcal D_0\cap E_L\mathcal H$ the bound
+\begin{equation}\label{5.13}
+ \|C_a(f_\lambda)\xi\|\le
+ C_k(f)(1+\lambda)^{-k}\lambda^h(1+L/\lambda)^{p_a}\|\xi\| .
+\end{equation}
+For the scaling, if $U_s C_a(x)U_s^*=s^h C_a(sx)$ then $U_s H_0 U_s^*=sH_0$. Take $s=1/\lambda$. The seminorms of $g_\lambda$ are bounded by $C_k(f)(1+\lambda)^{-k}$ at every fixed order. The negative half-line obeys the same estimate. Since $h>p_a$, summation gives \eqref{5.11} provided that the omitted frequency zero contributes nothing.
+
+To check this last point, the matrix element of $C_a(x)$ on any pair in $\mathcal D_0$ is a smooth function bounded by $C_{\xi,\eta}(1+x^2)^{-h}$. In fact the cylinder form is smooth on the endpoints by the polynomial estimates on strings, and $dt/dx=2/(1+x^2)$. The low-frequency cutoff of $f$ through $\epsilon$ is bounded by $C_l\epsilon(1+\epsilon |x|)^{-l}$ using the smooth cutoff from the partition. Its pairing with the matrix element tends to zero by rescaling and dominated convergence. The high-frequency truncations converge in the Schwartz topology at the upper end. This identifies the convergent sum with the original vector, proving \eqref{5.11}.
+
+We next record how to use \eqref{5.11} on $Q_N$. Smooth dyadic functions of $H_0$ preserve $\mathcal D_0$ by the polynomial translation bound. On a finite energy input their partition of unity converges in the smooth topology. For example a cutoff $\chi(H_0/L)$ with $\chi\in C_c^\infty$ equal to one near zero is a Fourier average of translations with parameters divided by $L$. Dominated convergence applies in each graph norm. On $Q_N$ each dyadic piece at scale $L\ge1$ has norm at most $C_k\min(1,((1+N)/L)^k)$ by $\|H_0^k Q_N\|\le C_k(1+N)^k$. First grouping all pieces through $1+N$ into one smooth cutoff and then summing the tail gives
+\begin{align}
+ \|C_a(f) Q_N\|&\le C_a(f)(1+N)^{p_a},\label{5.14}\\
+ \|C_a(\lambda f(\lambda\,\cdot))Q_N\|
+         &\le C_a(f)\lambda^h(1+(1+N)/\lambda)^{p_a},
+                  \qquad\lambda\ge1 .\label{5.15}
+\end{align}
+For the second use the dilated estimate before summing. A partition of unity and time rotations give \eqref{5.3} in any cylinder chart. The case $h=1/2$ is treated next.
+
+\subsection{The endpoint and the point norm}
+
+If $h=1/2$ the commutator is scalar. On a single band the preceding argument applies with $p_a=1/2$. We prove the stronger summation estimate needed at this endpoint. Use positive-frequency tests $f_i$ on finitely many pairwise disjoint bands $[\lambda_i/2,2\lambda_i]$ and put
+\[
+ L_i=C_a(\overline{f_i}),\qquad
+ \kappa_i=\|C_a(f_i)\Omega\|^2,\qquad s_i=\lambda_i/2.
+\]
+Omit zero tests. Then as forms on $\mathcal D_0$,
+$[L_i,L_j^*]=\delta_{ij}\kappa_i1$, where the star indicates the opposite test. This follows from lemma~\ref{10}, polarization and the disjoint supports. Let $B_i=L_i/\sqrt{\kappa_i}$. We claim
+\begin{equation}\label{5.16}
+ \sum_i s_i\|B_i\xi\|^2\le L\|\xi\|^2,\qquad
+                   \xi\in\mathcal D_0\cap E_L\mathcal H .
+\end{equation}
+Below $\min_i s_i$ all terms vanish. Test the column against a tuple of vectors $\eta_i$ of spectral support through $L-s_i+\epsilon$ in $\mathcal D_0$, omitting $i$ for which $L<s_i$. The norm squared of its formal adjoint on this tuple is at most
+\[
+ \sum_i s_i\|\eta_i\|^2
+  +\sum_{i,j}\sqrt{s_i s_j}\,
+               |\langle B_j\eta_i,B_i\eta_j\rangle|
+ \le\sum_i s_i\|\eta_i\|^2+\sum_{i,j}s_j\|B_j\eta_i\|^2 .
+\]
+By induction the right hand side is at most $(L+\epsilon)\sum_i\|\eta_i\|^2$. One may induct in steps of $\min_i s_i/2$, taking $0<\epsilon<\min_i s_i/2$. Density, \eqref{5.10} and $\epsilon\downarrow0$ give \eqref{5.16}. All rearrangements used only pairings of one-field vectors.
+
+Cauchy--Schwarz bounds the sum of the lowering fields by
+$\sqrt{L\sum_i\kappa_i/s_i}$ on this unit ball. For the sum of their adjoints use the scalar commutator once more, at the additional squared cost $\sum_i\kappa_i$. The dyadic partition can be split into three disjoint-band classes. For a Schwartz $f$ with $\widehat f(0)=0$ these sums are finite since \eqref{5.9} has constant density here. At low frequencies use $|\widehat f(u)|\le C_f|u|$ and at high frequencies use rapid decay. The same omission-of-zero argument proves \eqref{5.11} for this class of tests. In particular \eqref{5.14} holds on this class.
+
+Every smooth cylinder test supported in a small arc is a sum of two tests with zero integral in their respective flat frames. Indeed the flat mean in the chart $x=\tan((t-t_0)/2)$ is the functional
+\[
+ f\longmapsto\int f(t)\,(1+\cos(t-t_0))^{-h}\,dt .
+\]
+Choose two such charts containing the arc with nonproportional densities there. If the two functionals are $l_1,l_2$, take a fixed test $b$ with $l_1(b)=0$ and $l_2(b)=1$. Split $f=l_2(f)b+(f-l_2(f)b)$. This decomposition is continuous in the test topology, and time rotations preserve $Q_N$. A partition of unity proves \eqref{5.3} for $h=1/2$.
+
+For the point bound take a fixed nonnegative $g\in C_c^\infty(-1,1)$ with integral one. In the flat chart at zero use $g_\lambda(x)=\lambda g(\lambda x)$, $\lambda\ge2$. For $h=1/2$ first use $g_\lambda-g$ of zero mean. The dyadic sums satisfy
+\[
+ \sum_i\kappa_i\le C\lambda,\qquad
+ \sum_i\kappa_i/s_i\le C\log(2+\lambda).
+\]
+Indeed $\widehat g(u/\lambda)-\widehat g(u)$ is $O(|u|)$ below one, bounded through $\lambda$ and rapidly decreasing in $|u|/\lambda$ thereafter. Passing from flat to compact energy as in \eqref{5.14} and adding the fixed test $g$ gives
+\[
+ \|C_a(g_\lambda)Q_N\|\le
+ C\big(\sqrt{\lambda}+\sqrt{(1+N)\log(2+\lambda)}\big).
+\]
+For $h>1/2$ use \eqref{5.15}. Finally $C_a(0)=2^h A_a(e)$ as a form. On the small chart the norm of the derivative of $Q_N C_a(x)Q_N$ is bounded by $C_h(1+N)\|Q_N A_a(e)Q_N\|$, by the time commutator and the chart factor. At $\lambda=C'_h(1+N)$ with $C'_h$ large, the average differs from the central value in norm by at most half the central norm. This proves \eqref{5.4} and finishes theorem~\ref{8}. \hfill$\square$
+
+\section{A scalar rigidity consequence}\label{sec:6}
+
+There is a restriction on the interaction content of the line test. We explain it for a Hermitian scalar primary $a$ of weight $\Delta>0$ with $\|a\|=1$. No hypothesis on the number of generators is needed for the four-point conclusion.
+
+\begin{proposition}\label{11}
+Suppose \eqref{5.1} holds, allowing arbitrary nonvacuum polar coefficients. Then either the scalar four-point function is the generalized free one, or $\Delta$ is an integer and some nonvacuum coefficient in \eqref{5.1} has strictly negative power. More precisely let $E_{\min}$ be the least nonzero energy in $Y(a,e)a$ and let $m$ be the smallest $(E-l)/2$ over its nonvacuum components of angular type of degree $l$. In the second case
+\begin{equation}\label{6.1}
+                    E_{\min}\le 2\Delta-m,\qquad m>0 .
+\end{equation}
+In particular an arbitrary real weight with no nonvacuum poles in \eqref{5.1} gives the generalized free four-point function.
+\end{proposition}
+
+\begin{proof}
+Fix the plane of the unit vector $e$ and a perpendicular unit vector, and use $z=r e^{i\theta}$ in that plane. Set $x=\bar z$ at first. Let $G(z,x)$ be the four-point function with endpoints $a$ at infinity and zero and two insertions of $a$ at $e$ and the indicated plane point. At $r<1$ it is given by the product in that order. With $v_E=\Pi_E A_a(e)a$ the angular coefficient at power $r^{E-2\Delta}$ is
+$\langle v_E,U(R_\theta)v_E\rangle$, where $R_\theta$ rotates in the plane. Its Fourier coefficients are nonnegative and sum to $\|v_E\|^2$. Only angular frequencies $|j|\le E$ occur by the rotation bound. They come from traceless symmetric harmonics of degrees $l$ with $|j|\le l$, and the frequencies $j=\pm l$ have positive coefficients for every degree occurring. Indeed $v_E$ is fixed by the stabilizer of $e$, and a normalized zonal harmonic of degree $l$ on the sphere has the angular dependence of the Gegenbauer polynomial $C_l^{(d-2)/2}(\cos\theta)$ divided by its value at one. Expanding its generating function $(1-t e^{i\theta})^{-(d-2)/2}(1-t e^{-i\theta})^{-(d-2)/2}$ proves the assertions \cite{DLMF}. For a nonvacuum component $E-l>0$. Here is a direct strictness argument for the rotation bound. On a primary $v$ of positive weight $s$ with $M_{12}v=isv$ the norm of $(P_1-iP_2)v$ would be zero by the brackets. Applying $K_3$ would give $(M_{13}-iM_{23})v=0$. But with $R_\pm=M_{13}\pm iM_{23}$ one has $R_-^*=-R_+$ and $[R_+,R_-]=2iM_{12}$. Hence $\|R_-v\|^2=\|R_+v\|^2+2s\|v\|^2$, a contradiction. The other sign follows by a rotation. Each translation raises the energy by one and can raise the absolute angular frequency by at most one. This proves strictness on all nonvacuum components.
+
+Now let $z,x$ be independent complex variables. The expansion has nonnegative coefficients in $z^{(E+j)/2-\Delta}x^{(E-j)/2-\Delta}$ and converges absolutely for $0<|z|,|x|<1$ by comparison on the positive diagonal. For the nonvacuum terms the exponents are integers. Indeed $E-2\Delta$ is an integer by \eqref{5.1}, and rotation by $\pi$ acts on $v_E$ by the corresponding parity. Thus the nonvacuum exponents in either variable are bounded below integers. In particular their minimum $m-\Delta$ is attained when there are such terms.
+
+The crossing and reciprocal identities are
+\begin{equation}\label{6.2}
+ G(z,x)=G(1-z,1-x),\qquad
+ G(z,x)=(zx)^{-\Delta}G(1/z,1/x)
+\end{equation}
+on the Euclidean section. In the first identity use the iterate at $e$. By \eqref{3.6} its label is paired with $A_a(-e)a$ since both endpoints are the scalar primary. Rotating gives the expansion at $1-z$ for $|1-z|<1$. For the second identity use the opposite product for $r>1$ and scale the outer point to radius one. The relative angle is reversed by interchanging the points, and a scalar pair is invariant under reversal of that angle. These arguments use only V2. The first identity continues in the independent variables by uniqueness from the Euclidean section.
+
+Subtract the three pairings
+\[
+ H(z,x)=G(z,x)-(zx)^{-\Delta}-((1-z)(1-x))^{-\Delta}-1 .
+\]
+For fixed $0<x<1$ this is holomorphic in $|z|<1$ except for a possible pole at zero of order at most $k=\max(0,\Delta-m)$. The same holds at one. If there are no nonvacuum terms, the first identity in \eqref{6.2} would already be impossible for $\Delta>0$. We show that the two possible poles account for the whole singularity structure in the finite plane.
+
+For this purpose use the usual radial coordinate $\rho(z)=z/(1+\sqrt{1-z})^2$, holomorphic on the plane cut from one to positive infinity. In this coordinate $(zx)^\Delta G(z,x)$ has a power expansion in $\rho(z),\rho(x)$ with nonnegative coefficients and convergent for both moduli below one \cite{HR,PQR}. We recall why this four-point fact needs no higher product assumption here. In the two-plane restrict to the two commuting positive-energy Möbius actions, with weights $(E\pm j)/2$. Split at each weight into orthogonal lowest-weight strings for the two actions. The coefficients in the paired scalar expansion are squares of the lowest couplings. On a string of positive weight $B$ the factors are $z^B{}_2F_1(B,B;2B;z)$ by the line Ward identities, with coefficients $(B)_n^2/(n!(2B)_n)$, and likewise in $x$. The vacuum factor is one. This calculation is the positive collinear decomposition, obtained by summing the two one-variable descendant series \cite{VR}. The quadratic transformation gives
+\[
+ z^B{}_2F_1(B,B;2B;z)=(4\rho)^B
+                {}_2F_1(1/2,B;B+1/2;\rho^2).
+\]
+The open positive square in $\rho$ maps into the open positive square in the original variables, proving convergence by positivity. For $H$ there is no monodromy about zero by the integral powers already established. Crossing now gives a single meromorphic function of $z$ on the entire plane: the continuations from $0$ and $1$ agree on the connected overlap of the two slit planes by their equality near the real interval.
+
+For $|z|$ large, either $|\rho(z)|$ or $|\rho(1-z)|$ is at most $1-c|z|^{-1/2}$. Indeed choose the argument for which the square root in the denominator has real part at least $c'\sqrt{|z|}$, and use $\rho=(1-\sqrt{1-z})/(1+\sqrt{1-z})$. In that channel compare the positive expansion with the value at $z_* = 4|\rho|/(1+|\rho|)^2$ and the same positive second variable in that channel. Then $1-z_*\ge c''/|z|$. By crossing and positivity in the original variables the reduced correlator at these real arguments is $O_x((1-z_*)^{-\Delta})$. Restoring the factor of order $|z|^{-\Delta}$ shows that $H(z,x)$ is bounded at infinity. The same argument works in the second variable. Thus $H$ is a rational function of each argument, with poles of order at most $k$ at zero and one and bounded at infinity. It is jointly rational: interpolate in the finite-dimensional space spanned by $1,z^{-j},(1-z)^{-j}$ for $1\le j\le k$ at fixed positive distinct arguments. The resulting coefficients are rational in $x$. The identities agree with the original function on the Euclidean section by real analytic continuation.
+
+If $\Delta$ is nonintegral, the reciprocal identity in \eqref{6.2} for $H$ forces $H=0$. Indeed both sides agree on a complex neighborhood of the Euclidean section with local branches. Continue one variable once about zero. The rational functions are unchanged and the power acquires a nontrivial phase. If $k=0$, then $H$ is constant and the same reciprocal identity forces the constant to vanish at every $\Delta>0$.
+
+It remains to consider an integral $\Delta$ with $k>0$. The function
+\[
+ P(x)=\lim_{z\to0}z^k H(z,x)
+\]
+is nonzero, by the existence of the smallest nonvacuum exponent and positivity. At $x=0$ it has order at least $E_{\min}-2\Delta+k$, since before removing $z^{-k}$ the total degree of every contributing term is at least $E_{\min}-2\Delta$. At one it has at most a pole of order $k$. Applying both identities of \eqref{6.2} to the transformation fixing zero gives
+\[
+ P(x)=(-1)^k (1-x)^{-\Delta} P\big(x/(x-1)\big).
+\]
+Consequently $P(x)=O(x^{k-\Delta})$ at infinity. For a nonzero rational function the sum of its orders is zero. The lower bounds at $0,1,\infty$ therefore give
+\[
+ (E_{\min}-2\Delta+k)-k+(\Delta-k)\le0 .
+\]
+Since $k=\Delta-m$, this is \eqref{6.1}.
+\end{proof}
+
+The argument uses the full angular information of a scalar four-point function. Merely comparing its value at collinear points with three Gaussian pairings would not justify the conclusion on the independent cross ratios.
+
+
+\subsection{A mixed product with an arbitrary endpoint}
+
+We next assume that the four-point function of the Hermitian scalar $a$ is the generalized free one. For clarity we now write $h>0$ for its weight. The radial decomposition of the three pairings gives
+\begin{equation}\label{6.3}
+ Y(a,r\omega)a=r^{-2h}\Omega+\sum_{n\ge0}r^n v_n(\omega),
+ \qquad r>0 ,
+\end{equation}
+where $v_n$ is the restriction of a homogeneous polynomial of degree $n$ in the direction. Indeed, in the paired expansion used in proposition~\ref{11} the part after the vacuum is $1+((1-z)(1-x))^{-h}$, with only nonnegative integral powers in each variable. Positivity and uniqueness of the radial powers force precisely the indicated support and angular parity, with angular degree at most $n$. Distinct radial powers are extracted successively at zero using convergence at a fixed larger radius. In particular \eqref{5.1} holds with no poles besides the vacuum. We have $h\ge(d-2)/2$, since the squared norm of $\sum P_\mu^2 a$ is $8dh(h+1-d/2)$ by the brackets. Theorem~\ref{8} is therefore available. We will need a more detailed conclusion about transitions involving arbitrary other states.
+
+\begin{theorem}\label{12}
+If the normalized scalar four-point function is generalized free, then $A_a(\omega)$ has only the energy transfers
+\begin{equation}\label{6.4}
+                       \pm(h+n),\qquad n=0,1,\ldots
+\end{equation}
+on the whole of $V$. Each block of transfer $h+n$ has angular dependence given by a homogeneous polynomial of degree $n$. These conclusions require no estimate on the other fields of the algebra.
+\end{theorem}
+
+\begin{proof}
+Choose an oriented Euclidean two-plane, first spanned by the unit vectors in directions 1 and 2. In this plane use $z=r e^{i\theta}$ and $x=r e^{-i\theta}$, continuing them independently as needed. Take $e$ along the real axis. The two commuting line triples in the complexified plane algebra are
+\[
+ P_\pm=(P_1\mp iP_2)/2,\qquad K_\pm=P_\pm^*,\qquad
+ D_\pm=(D\pm iM_{12})/2 .
+\]
+They satisfy $[D_\pm,P_\pm]=P_\pm$ and $[K_\pm,P_\pm]=2D_\pm$. The translation $P_{\vec z}$ is $zP_++xP_-$. Both energies are nonnegative by the rotation bound and strictly positive off the vacuum by the strictness argument in proposition~\ref{11}. Orthogonal splitting into lowest strings can be done first in one triple and then in the other on its lowest spaces, since the triples commute. Thus the finite space is spanned by their joint descendants of simultaneous lowest vectors. All statements below about angular frequencies use the above coordinate convention.
+
+First take $u$ a unit joint lowest vector with weights $(A_1,A_2)$. It need not be a primary for the full conformal group. Put
+\[
+ s_i=A_i+h/2,\qquad \delta_i=h/2-A_i .
+\]
+Consider $F(z,x)=\langle u,A_a(e)Y(a,\vec z)u\rangle$ in its direct expansion. It has the positive decomposition
+\begin{align}
+ F(z,x)&=\sum_{L_1,L_2} c_{L_1,L_2}
+          z^{-s_1}k_{L_1}^{\delta_1}(z)
+          x^{-s_2}k_{L_2}^{\delta_2}(x),\qquad c_{L_1,L_2}\ge0,\label{6.5}\\
+ k_L^{\delta}(z)&=z^L\,
+       {}_2F_1(L+\delta,L+\delta;2L;z),\qquad L>0.\notag
+\end{align}
+Here $L_1,L_2$ are the lowest weights in the intermediate strings. For the possible vacuum string omit the two hypergeometric factors. We recall the derivation since the parameters in \eqref{6.5} can have either sign. Against a unit lowest bra the dependence of the matrix element is $z^{L_1-s_1}x^{L_2-s_2}$ times its value at $e$ by dilation and rotation. The $K_+$ Ward operator on the scalar insertion is $z^2\partial_z+h z$, and the other is $x^2\partial_x+h x$. Applying them repeatedly since the ket is lowest gives $(L_i+\delta_i)_j$ at level $j$ in the respective string. The squared normalization at that level is $j!(2L_i)_j$ by \eqref{5.5}. Pairing with the reflected insertion at $e$ gives \eqref{6.5}, with $c$ the sum of squared lowest couplings. If the intermediate state is the vacuum the lowest coupling vanishes unless $A_1=A_2=h/2$, by creation and the two lowest conditions on $u$. Nonnegative coefficients and the diagonal comparison as before justify all reorderings in $0<z,x<1$.
+
+The iterate at $e$ has a crucial estimate in the other variable. For every integer $k\ge0$,
+\begin{equation}\label{6.6}
+ \left|(x\partial_x)^k
+  \left[F(z,x)-((1-z)(1-x))^{-h}\right]\right|
+       \le C_{u,k}z^{-B_u},
+       \qquad 0<z<1/2,\quad 3/4<x<1 .
+\end{equation}
+Here $B_u$ is finite and \emph{independent of $k$}. In fact apply \eqref{6.3} to the difference from the unit point. The nonvacuum part is a series of polynomials in $1-z$ and $1-x$, homogeneous of degrees $n$. On the real plane the coefficients on the unit circle are the angular weight projections of $v_n(e)$ up to phases. Their norms are polynomially bounded in $n$ by \eqref{6.3} paired with itself, or by the column estimate in lemma~\ref{9}. In the iterate the linear functional applied to each vector of energy $2h+n$ is $\langle u,A_{(\cdot)}(e)u\rangle$. By \eqref{3.6} it is represented there by the projection of $A_{e^{-K_e}j_eu}(-e)e^{K_e}u$. This projection also has polynomial growth in $n$. To see it, decompose the finite label for direction $-e$ into finitely many line descendants. For a lowest label split it into Hermitian parts and use the column estimate in lemma~\ref{9}. For a descendant the radial derivative multiplies finite blocks by a fixed polynomial in their energies. It follows that the scalar polynomials have at most polynomial coefficient growth and at most $n+1$ terms. The series converges on the independent bidisk $|1-z|,|1-x|<1$ and agrees with the direct expression on the overlap by V2 and analytic uniqueness. On $|1-x|\le 1/2$ it is bounded by a fixed power of $z^{-1}$ for $0<z<1/2$. Cauchy's estimate in $x$ gives \eqref{6.6}. We also have the same estimate with $z,x$ interchanged.
+
+We show that for any contributing nonvacuum string in \eqref{6.5},
+\begin{equation}\label{6.7}
+ L_1-s_1\notin\mathbb Z_{\ge0}
+             \quad\Longrightarrow\quad L_2+\delta_2\in-\mathbb Z_{\ge0}.
+\end{equation}
+Suppose the first condition holds with $\lambda=L_1-s_1$ and that the second hypergeometric series does not terminate. For $q=1/2$ let $\mathsf T$ scale $z$ to $qz$, and define
+\[
+ P_J(u)=\prod_{j=0}^J (u-q^j)^2,\qquad J\ge0 .
+\]
+Apply $P_J(\mathsf T)(x\partial_x)^{2k}$ to $F(z,x)$ and then set $z=\epsilon$, $x=1-\epsilon$ with $\epsilon$ positive and small. Every individual power in \eqref{6.5} contributes a nonnegative number. In the specified string keep the first power of $z$ and the terms of the other series with indices between $1/\epsilon$ and $2/\epsilon$. For large $l$ their unweighted hypergeometric coefficients are asymptotic to
+\[
+ \frac{\Gamma(2L_2)}{\Gamma(L_2+\delta_2)^2}\,l^{2\delta_2-1}
+\]
+by the gamma ratio formula. Moreover $x^{L_2-s_2+l}$ is bounded below there and the even derivative supplies a factor comparable to $\epsilon^{-2k}$. Since $P_J(q^\lambda)>0$, the result is at least
+$c\,\epsilon^{\lambda-2\delta_2-2k}$. On the other hand \eqref{6.6} bounds the same quantity by
+\[
+ C_{J,k}\big(\epsilon^{-B_u}
+                   +\epsilon^{J+1-h-2k}\big).
+\]
+Indeed the polynomial kills the first $J+1$ Taylor powers of $(1-z)^{-h}$. Choose $2k>B_u+\lambda-2\delta_2$ and $J+1>h+\lambda-2\delta_2$. This is a contradiction. The orders are fixed before $\epsilon\downarrow0$.
+
+By symmetry the implication \eqref{6.7} holds with the variables interchanged. Since $L_i+\delta_i=L_i-s_i+h$, there are exactly two possibilities for a contributing string. Both initial exponents are nonnegative integers, or both are $-h-n_i$ with $n_i\ge0$ integral and the corresponding series terminate at $n_i$. The latter alternative includes the vacuum when it occurs. Every projection of $Y(a,\vec z)u$ therefore has powers of the two forms
+\begin{equation}\label{6.8}
+ z^i x^j,\qquad z^{-h-i}x^{-h-j},\qquad i,j\in\mathbb Z_{\ge0}.
+\end{equation}
+We used positivity of squared overlaps to pass from the absence of powers in the four-point function to the support of the vector.
+
+This support persists on applying $P_+$ or $P_-$ to the input. Move the translation past the insertion and use the derivative in $z$ or $x$, respectively. Differentiating a monomial of the first type either kills it or gives another of that type, and the second type is preserved as well. This establishes \eqref{6.8} on the spanning set of all joint descendants. The total power is the energy transfer minus $h$, proving \eqref{6.4}. In the positive case $i+j=n$ on every plane. In particular the transfer $h$ block is constant on the unit sphere, since it is constant on every great circle. For the higher positive blocks one may use the angular harmonic expansion, or directly differentiate the constant block by the translation identities as done below. This proves the theorem.
+\end{proof}
+
+
+\subsection{The oscillator algebra and the complementary factor}
+
+Write $B_n(\omega)$ for the block of $A_a(\omega)$ with transfer $h+n$. This is an endomorphism of the finite vectors, as is its block adjoint. The negative transfer is $B_n(\omega)^*$ by Hermiticity. Put $B_0=B_0(\omega)$, independent of direction by theorem~\ref{12}. The positive part of $Y(a,r\omega)$ has powers $r^n$. Taking a radial derivative gives
+\begin{equation}\label{6.9}
+ B_n(\omega)=\frac1{n!}(\ad P_\omega)^n B_0,\qquad
+ B_n(\omega)\Omega=\frac{1}{n!}P_\omega^n a .
+\end{equation}
+This also proves the homogeneous polynomial assertion at the end of theorem~\ref{12}.
+
+We use the algebraic Fock space $\mathcal F_{\rm alg}(a)$ on the one-particle conformal family of $a$. Its conformal vertex algebra is the ordinary bosonic generalized free one of dimension $h$, with any null descendants quotiented out. The construction uses the two-point function $|x-y|^{-2h}$ and Wick ordering \cite{Mori,DR}. The term tensor product below means the algebraic graded tensor product with its product inner product and product vertex operators. On completion it gives the Hilbert tensor product.
+
+\begin{theorem}\label{13}
+Under the radial assumptions of section~\ref{sec:2}, for a normalized Hermitian scalar primary $a$ of positive weight the following are equivalent.
+\begin{enumerate}
+ \item On one ray \eqref{5.1} holds with no nonvacuum negative powers.
+ \item The scalar four-point function is the sum of the three pairings of the two-point function.
+ \item There is an orthogonal factorization as conformal vertex algebras
+ \begin{equation}\label{6.10}
+ V\simeq\mathcal F_{\rm alg}(a)\otimes W,\qquad
+ W=\bigcap_{n,\omega}\ker B_n(\omega)^* ,
+ \end{equation}
+ carrying $a$ to the one-particle primary in the first factor. The global conformal generators act by sums, and the vacuum and radial inner product factorize.
+\end{enumerate}
+The complementary algebra requires no prior energy bounds. In particular a single scalar generator satisfying the first condition gives the full generalized free theory.
+\end{theorem}
+
+\begin{proof}
+The first two statements are equivalent by proposition~\ref{11} and \eqref{6.3}. The third gives the second by Wick's rule. Assume the second.
+
+We first explain a Fourier support argument used twice. At a fixed angle $\omega$ pair products of $\Phi_a(t,\omega)$ and a line primary $\Phi_c(s,\omega)$ between homogeneous endpoints of $V$. The second label may be complex by taking linear combinations of Hermitian line primaries. Lemma~\ref{9} makes this pairing a distribution. Simultaneous translation of $s,t$ contributes just the endpoint energy phase. After factoring it out the distribution is in $t-s$ alone. Its frequencies in that difference, taking $t$ as the time of $a$, lie in \eqref{6.4}, in either product order. For instance the coefficient with first field on the left uses its output at the fixed bra energy, so fixing its frequency fixes the entire intermediate energy. The coefficients have at most polynomial growth by the fixed-endpoint bounds. The same Fourier support holds for the scalar vacuum commutator of $a$.
+
+A distribution of this form vanishing on $(-2\pi,2\pi)$ vanishes everywhere. If $2h\in\mathbb Z$, it is periodic up to a common phase under translation by $2\pi$. Otherwise separate the positive and negative frequencies. Translation by $2\pi$ multiplies these parts by $e^{2\pi ih}$ and $e^{-2\pi ih}$ respectively. On $(-2\pi,0)$ the original vanishing and the translated vanishing separate the two parts. Each is a one-sided Fourier series times a smooth phase, hence is zero by analytic boundary uniqueness \cite{SW,VZS}. The frequencies in the two parts are disjoint in both cases, so all coefficients vanish individually.
+
+For $c=a$ the commutator minus its scalar vacuum value vanishes at differences of modulus less than $2\pi$. Indeed lemma~\ref{10} gives this on a flat chart, and time rotations cover all pairs with such a difference. The Fourier argument therefore gives, as identities on $V$, scalar commutators of every pair of modes at the same angle. In particular $[B_0,A_a(\omega)]$ is scalar as a form for every $\omega$. We can differentiate this identity in $\omega$ on finite blocks. If $B$ has definite energy transfer and $[B,A_a(\omega)]$ is scalar for every $\omega$, so is
+\[
+ [[P_\mu,B],A_a(\omega)]
+     =[P_\mu,[B,A_a(\omega)]]-[B,[P_\mu,A_a(\omega)]] .
+\]
+The first term is zero. In the second, by the derivative Ward identity,
+\[
+ [P_\mu,A_a(\omega)]=
+      \omega_\mu\big([D,A_a(\omega)]-h A_a(\omega)\big)
+                           +\nabla_\mu A_a(\omega),
+\]
+where $\nabla_\mu$ is the derivative along the tangential projection of the coordinate vector. Commuting $B$ through this expression gives only scalars, using $[D,B]$ equal to its transfer times $B$. By \eqref{6.9} every $B_n(\eta)$ thus has scalar commutator with $A_a(\omega)$ for all directions. Splitting into energy transfers and taking adjoints proves the assertion for every pair of modes. Since positive transfers add, the positive modes commute with each other. The mixed commutator is
+\begin{equation}\label{6.11}
+ [B_n(\eta)^*,B_j(\omega)]
+   =\langle B_n(\eta)\Omega,B_j(\omega)\Omega\rangle\,1 ,
+\end{equation}
+by evaluation on the vacuum. A negative mode annihilates $\Omega$ by the spectrum.
+
+For each $n$ the operators are labelled linearly by the vectors $B_n(\omega)\Omega$ in the one-particle family. To check that a linear dependence of the vectors is also a dependence of the operators, let $B$ be the corresponding positive combination. Then $[B^*,B]=0$ by \eqref{6.11}. At the bottom $B^*$ vanishes and hence so does $B$ by equality of their squared norms. At each subsequent energy $B^*$ vanishes because the action of $B$ on the lower input is already zero. This proves the claim. The vectors in \eqref{6.9} span the one-particle family by polarization. For a vector $u$ in that family denote the resulting creation operator by $B(u)$.
+
+Map the algebraic Fock space tensored with $W$ into $V$ by applying the indicated creation operators to the vector in $W$. Equation \eqref{6.11} gives the symmetric tensor inner product multiplied by the inner product on $W$, by commuting the annihilators successively. This is an isometry in the usual Fock normalization. At each energy the orthogonal complement to the span of the creation images from lower levels is exactly the kernel of all annihilators at that energy. Induction on the locally finite spectrum proves surjectivity onto $V$.
+
+We record the conformal action in this identification. The translation law for positive modes follows from \eqref{6.9} and its polarization, and the rotation and energy laws are immediate. Translation commutators with negative modes stay in their span: compare the terms of degrees $-2h-n$ in the derivative Ward identity using \eqref{6.8}. The term with $n=0$ has zero commutator with translations, since the derivative of the constant positive block vanishes. For $n\ge1$ only derivatives of the angular and radial coefficients at $n-1$ occur, which are in the finite span of those modes. Taking adjoints gives the corresponding $K_\mu$ identities. In particular the creation and annihilation spaces are separately stable under the adjoint Lie action. On creation operators the action is determined by evaluation at $\Omega$ since that map is injective. It follows that $W$ is conformally invariant and the action on the tensor product is the sum of the two actions.
+
+For $c\in W$ the product $Y(a,r\omega)c$ has only the powers $r^n$ with polynomial coefficients \eqref{6.9}. In particular its expansion on a line has identical Taylor coefficients from the two signs. If $c$ is a lowest vector for the line at $\omega$, the same V2 and covariance argument as in lemma~\ref{10} gives zero commutator of the two line fields at differences less than $2\pi$: there is no negative power at all. For complex $c$ the point mapping and covariance used in that argument hold by linearity. The Fourier argument gives
+\begin{equation}\label{6.12}
+ [B_n(\omega),A_c(\omega)]=[B_n(\omega)^*,A_c(\omega)]=0
+\end{equation}
+on finite blocks. For a line descendant in $W$ use the time derivatives of the second field, with the radial factors in \eqref{2.2}. These derivatives preserve the vanishing of the commutator and the mode conclusion. The line decomposition takes place within $W$ by conformal invariance, proving \eqref{6.12} for every $c\in W$.
+
+In particular $B_0$ and its adjoint commute with every such insertion at every angle. For fixed $c,\omega$, commute translations successively across this relation. The commutator $[P_\mu,A_c(\omega)]$ is $A_{P_\mu c}(\omega)$ and $P_\mu c\in W$. Thus all positive modes in all directions commute with $A_c(\omega)$. Starting from $B_0^*$ and using $K_\mu$ gives the same assertion for the negative modes since $e^{-\ad P_\omega}K_\mu$ preserves $W$. Therefore $Y(c,x)$ acts identically on the Fock factor and has all its blocks on the other factor in $W$. In detail, every annihilator kills its output components on $W$, and one can then move every creation operator on a general input through the insertion. Taking adjoints shows that $A_{c^\sharp}(\omega)$ also commutes with every mode. Apply it to the vacuum and take the lowest creation coefficient for each homogeneous component, or use the inverse of the raising translation in finite projections. This gives $c^\sharp\in W$ and hence $j_\omega c\in W$ by $K$ invariance. Thus the restricted data on $W$ have the full radial assumptions and V2.
+
+
+Finally the field of $a$ is exactly the sum of the creation and annihilation series of the generalized free scalar, by \eqref{6.9} and the adjoint relation. We have therefore identified the fields of $a$ and of every label in $W$ with those of the proposed tensor product. The product of two conformal vertex algebras with locally finite nonnegative spectra has V2: multiply the absolutely convergent expansions and group by the sum of the two intermediate energies. For two labels whose fields have been identified, compare their products at distinct radii in the two algebras on finite endpoints. Analytic uniqueness and V2 identify the iterates. Extracting successive powers of the positive separation at fixed direction identifies the fields of each homogeneous coefficient of the inner product of the two labels. Extraction is valid by absolute convergence at a larger separation and discreteness of the exponents. Applying this with $a$ on the left produces every successive creation image by \eqref{6.4}. Those images span the tensor product. Hence all fields agree. On primaries the radial reflection is fixed by the adjoint and the state-field correspondence, and on descendants by its action on translations. This proves the asserted factorization.
+\end{proof}
+
+The result has a direct consequence for several scalars. Suppose $V$ is generated by Hermitian scalar primaries, each separately satisfying the first condition of theorem~\ref{13}. Order them by increasing weight. After splitting off the first scalar, every other such primary of weight no larger than the one already split and orthogonal to it lies in $W$ by \eqref{6.4}. For a larger scalar $c$ one can instead apply its own theorem~\ref{13} first. Then the lighter scalar lies in its complementary factor. Consequently the modes of the two fields commute in every direction, and $c$ lies in the complement of the lighter scalar as well. At equal weights a nonzero inner product is real by reflection. In the splitting with respect to one of them the other is the sum of a real multiple of it and a vector in $W$. The latter summand has a Gaussian four-point function after normalization if nonzero: the fourth truncated function of the sum is the sum of the fourth truncated functions in the two factors. Thus one can orthogonalize the equal-weight labels in succession. Local finiteness permits this procedure through every finite energy. The span of the generators and their products meets only finitely many factors in each word. Under generation this identifies $V$ with the restricted tensor product of the corresponding generalized free algebras.
+
+In that case the Hilbert completion is the symmetric Fock space over the sum of the one-particle families. The two-point function of a scalar of dimension $h>(d-2)/2$ is represented in flat momentum space by the positive measure proportional to $\mathbf1_{p^0>|\mathbf p|}(p^2)^{h-d/2}\,d^dp$. Its Laplace transform on the time axis is proportional to $t^{-2h}$, which fixes the normalization and Lorentz covariance fixes the continuation. At the endpoint use the massless measure. The imaginary part of each smeared inner product vanishes at spacelike separation by the two-point boundary value, so the Weyl operators of all species give a local net. The span of the one-particle test waves is dense by positive-frequency uniqueness. Wick's formula gives the correlators and OPE, with the latter fixed also by the algebraic identification above. No trace-class hypothesis enters this reconstruction. A scalar that splits off in an algebra with other generators need not exhaust the theory. In particular the factor theorem imposes no realization statement on an arbitrary complementary algebra.
+
+\section{A logarithmic loss in the generator estimate}\label{sec:7}
+
+The energy bounds above control fields on a common domain. We now give a criterion for passing from commutation there to commuting spectral projections. This section works on a positive-energy Hilbert space with self-adjoint $D$ and finite-dimensional $Q_N$. Let $H=1+D$ and $\mathcal D=\bigcap_{k\ge0}\Dom H^k$. Continuity on this domain means continuity for its family of graph norms.
+
+\begin{theorem}\label{14}
+Let $A$ be a symmetric continuous endomorphism of $\mathcal D$. Assume for every integer $k\ge0$
+\begin{equation}\label{7.1}
+ \|(\ad D)^k(A)Q_N\|\le C_k(1+N)\log(2+N),\qquad N\ge1 .
+\end{equation}
+Then $A$ is essentially self-adjoint on $\mathcal D$. Its group acts continuously on $\mathcal D$, with smooth time orbits there. If $B$ is any continuous endomorphism of $\mathcal D$ commuting there with $A$, the group commutes with $B$ on $\mathcal D$. For closable $B$ its closed graph reduces all diagonal spectral projections of $\overline A$.
+\end{theorem}
+
+\begin{proof}
+Use bands $P_j=\mathbf1_{[j,j+1)}(D)$, $j\ge0$. Commuting $D$ across the matrix block, the two remainders $D-j$ and $D-k$ on the bands have norm at most one. Expanding powers of this relation gives, for every $m$,
+\begin{equation}\label{7.2}
+ \|P_j A P_k\|
+ \le C_m(1+|j-k|)^{-m}(2+k)\log(2+k).
+\end{equation}
+For example the scalar $j-k$ on a block is the commutator with $D$ minus left multiplication by $D-j$ plus right multiplication by $D-k$. These three maps commute on the block.
+
+First let $\theta$ be a real smooth function of compact support equal to one near zero, and let $F_R$ multiply the $j$th band by $\theta(R^{-1}\log\log(e^2+j))$ for $R>1$. Then $F_R$ has finite rank and tends strongly to the identity. For $|j-k|\le (2+k)/2$ the difference of the two multipliers is bounded by
+\[
+ \frac{C|j-k|}{R(2+k)\log(2+k)}.
+\]
+For the other pairs use $C|j-k|/R$. By \eqref{7.2} and the Schur test, $\|[A,F_R]\|\le C/R$ on finite vectors and hence by continuous extension. If $\xi\in\ker(A^*\mp i)$, testing the adjoint equation gives
+$A F_R\xi= F_R A^*\xi+[A,F_R]\xi$. The imaginary part paired with $F_R\xi$ yields $\|F_R\xi\|\le C\|\xi\|/R$. This proves essential self-adjointness.
+
+We prove domain invariance explicitly because a fixed-order energy estimate would lose a logarithm. Write $A_M=Q_M A Q_M$, and consider $\xi(t)=e^{it A_M}\xi$ on $0\le t\le T$. With $n_j=2+j$ take the weight $w_j(t)=n_j^{s(t)}$ where $s(t)=s_0 e^{-Ct}>0$. Set $\zeta_j=w_j P_j\xi(t)$ and $J(t)=\sum_j\|\zeta_j\|^2$. The derivative of the weights contributes $2s'(t)\sum_j\log n_j\,\|\zeta_j\|^2$. By symmetry, the remaining derivative is bounded in modulus by
+\begin{equation}\label{7.3}
+ \sum_{j,k}\left|\frac{w_j}{w_k}-\frac{w_k}{w_j}\right|
+ \|P_j A_M P_k\|\,\|\zeta_j\|\|\zeta_k\|.
+\end{equation}
+For $|j-k|\le n_k/(2+2s_0)$ the absolute weight difference here is at most $C_1 s(t)|j-k|/n_k$, with $C_1$ independent of $s_0$. This follows from the mean value bound on $\log(n_j/n_k)$ and the bounded argument of the hyperbolic sine. By \eqref{7.2}, summation on these pairs costs at most $C_2 s(t)\sum_j\log n_j\,\|\zeta_j\|^2$ with $C_2$ independent of $s_0$, since the two logarithms are comparable. For all remaining pairs $n_k\le(2+2s_0)|j-k|$, and the ratios of weights are bounded by $(1+|j-k|)^{s_0}$. Use \eqref{7.2} at an order larger than $s_0+4$ to bound this part by $C_{s_0}J(t)$. These estimates are uniform in $M$. Choose $C>C_2$, independently of $s_0$. We get $J'(t)\le C_{s_0}J(t)$.
+
+Given a target graph order $s$ and $T$, start with $s_0\ge e^{CT}(s+1)$. The result, also with $-A_M$, is
+\begin{equation}\label{7.4}
+ \sup_{|t|\le T}\|H^{s+1} e^{itA_M}\xi\|
+                  \le C_{s,T}\|H^{s_0}\xi\|.
+\end{equation}
+On the core $\mathcal D$, $A_M\xi\to A\xi$ by continuity. Strong resolvent convergence and strong convergence of the groups follow \cite{RS1}. The bound passes by lower semicontinuity. Graph norm interpolation with Hilbert norm continuity proves continuity of each orbit in every graph norm. Integrating the group derivative first in Hilbert space and then in each graph space proves differentiability there, since $A$ is continuous on $\mathcal D$. Iteration gives smoothness.
+
+If $[A,B]=0$ on $\mathcal D$, differentiate $e^{-it\overline A}B e^{it\overline A}\xi$ in that topology. The derivative vanishes. Graph closure and the inverse group give reduction for $\overline B$ whenever $B$ is closable. This proves the spectral assertion.
+\end{proof}
+
+In particular, a Hermitian generator satisfying the single cutoff bound in \eqref{7.1} can be averaged against a real compactly supported smooth function of the time translation parameter. Its averaged operator then satisfies all of \eqref{7.1} by integration by parts. Such averaging will be used only within a prescribed open localization region. The linear-bound arguments of \cite{DF,CKLW} provide a comparison for this result. The time-dependent order in \eqref{7.3} is what permits the extra logarithm.
+
+\subsection{Two limits of the logarithmic estimate}
+
+There are two different ways in which the conclusion of theorem~\ref{14} can fail at a slightly larger order. The following examples concern the operator theorem alone. No conformal vertex algebra is assigned to them.
+
+\begin{proposition}\label{15}
+For each $\alpha>0$ there is a symmetric tridiagonal operator $A$ on $\mathcal D$ with simple integer energy spectrum such that for every fixed $k\ge0$,
+\begin{equation}\label{7.5}
+ \|(\ad D)^k(A) Q_N\|\le C_k N\log N\,(\log\log N)^\alpha
+                         \qquad(N\ge16).
+\end{equation}
+For $0<\alpha\le1$ it is essentially self-adjoint, but $e^{-i\overline A}\mathcal D$ is not contained in $\mathcal D$. For $\alpha>1$ it has deficiency indices $(1,1)$.
+\end{proposition}
+
+\begin{proof}
+Take $\ell^2$ on the integers $n\ge16$, with $(Du)_n=nu_n$. Put
+\[
+ a(x)=x\log x\,(\log\log x)^\alpha,\qquad
+ c_n=a(n+1/2),\qquad
+ (Lu)_n=c_{n-1}u_{n-1}-c_nu_{n+1},
+\]
+omitting the first backward term. Use $A=iL$. Each shift changes energy by one. This gives \eqref{7.5} and continuity on $\mathcal D$. Finite vectors are a core for the closure by truncation in this topology.
+
+For $0<\alpha\le1$ the series $\sum_n1/c_n$ diverges. One can use the deficiency argument of theorem~\ref{14}, with cutoff multiplier
+$\theta(R^{-1}\sum_{16\le j<n}1/c_j)$. The two adjacent differences multiplied by their edge weights are $O(R^{-1})$. This proves essential self-adjointness. For $\alpha>1$ take a formal solution of $Au=zu$ for $z=\pm i$, determined by its first entry. In $v_n=\sqrt{c_n}u_n$ the recursion is
+\[
+ v_{n+1}=\frac{\sqrt{c_{n+1}c_{n-1}}}{c_n}v_{n-1}
+                  +iz\,\frac{\sqrt{c_{n+1}}}{c_n^{3/2}}v_n .
+\]
+The first coefficient is $1+O(n^{-2})$ by the second derivative of $\log a$, the second is $O(c_n^{-1})$. The update of $(v_{n-1},v_n)$ is a unitary interchange plus a summable perturbation. The sequence $v_n$ is bounded, so $u$ is square summable. This gives one deficiency vector for each sign, and the recursion gives at most one.
+
+It remains to see the loss of smoothness for $0<\alpha\le1$. Define a coordinate and a width by
+\[
+ s(x)=\int_{16}^x\frac{dy}{2a(y)}
+     =\frac12\int_{\log\log 16}^{\log\log x}\frac{dv}{v^\alpha},
+ \qquad w=\tfrac18(\log\log N)^{-\alpha}.
+\]
+Fix $g\in C_c^\infty(0,1)$ of $L^2$ norm one. For $0\le t\le1$ set
+\begin{equation}\label{7.6}
+ f(t,x)=\frac{1}{\sqrt{2w a(x)}}\,
+       g\left(\frac{s(x)-s(N)-t}{w}\right),\qquad
+ u(t)_n=f(t,n).
+\end{equation}
+The supports are compact at each $N$, uniformly in this time interval. At $t=0$ the support lies in $[N,N^2]$ for large $N$ because $s(N^2)-s(N)\sim(\log 2)(\log\log N)^{-\alpha}/2$. At $t=1$ it lies above $N^q$ for each fixed $q>1$ once $N$ is large enough, since $s(N^q)-s(N)\to0$.
+
+The continuous profile has norm one and satisfies $\partial_t f=-2a\partial_x f-a'f$. For $0\le j\le2$ and $x\ge N-1$,
+\[
+ |\partial_x^j f(t,x)|\le C_j w^{-j-1/2}a(x)^{-1/2}x^{-j}.
+\]
+Indeed $|a^{(j)}|\le C_j a(x)x^{-j}$ and $s'=1/(2a)$. The difference between the sum and integral of $|f|^2$ is bounded by its total variation, $O(w^{-2}/N)$. Taylor expansion of $a(n\pm1/2) f(t,n\pm1)$ through first order, with the displayed derivative estimates, gives
+\[
+ |(\partial_t u-Lu)_n|\le C w^{-5/2} a(n)^{1/2}n^{-2}
+                         \mathbf1_{\{n\ge N-1\}} .
+\]
+The right side is $o(1)$ in $\ell^2$, uniformly in $t$, even using $a(n)\le C n^2$. The integrated evolution equation therefore yields
+$\|e^{-i\overline A}u(0)-u(1)\|=o(1)$.
+
+If the unitary mapped $\mathcal D$ into itself it would be continuous there by the closed graph theorem. In particular $\|D e^{-i\overline A}\xi\|\le C\|H^b\xi\|$ for some $b$. On $u(0)$ the right side is $O(N^{2b})$ while the left side is at least $(1-o(1))N^q$ for every fixed $q>1$. Taking $q>2b+1$ proves the assertion.
+\end{proof}
+
+The first range of examples tests the step of conjugating another field on the original smooth domain. Essential self-adjointness alone does not justify that differentiation. The second range already fails at the preceding step. Neither example asserts failure of strong commutation for a given pair of local fields.
+
+\section{Fields and all orders of the radial expansion}\label{sec:8}
+
+Return to the hypotheses of section~\ref{sec:2}. We use $\mathcal H^\infty=\mathcal D$ as in section~\ref{sec:7}, and write $B_a(s,t;\omega)=e^{-sD}A_a(\omega)e^{-tD}$. We first assume the following estimate on a basis of each primary space,
+\begin{equation}\label{8.1}
+ \sup_{\omega\in S^{d-1}}\|Q_N A_a(\omega)Q_N\|
+            \le C_a N^{b_a},\qquad N\ge2 .
+\end{equation}
+Theorem~\ref{1} supplies this bound under $S_n=O(n+1)$. Its weaker subquadratic condition on the logarithms will suffice for the Euclidean conclusion below. The estimate extends to every fixed state. In fact $A_{P_\mu a}(\omega)=[P_\mu,A_a(\omega)]$ costs at most one power and an enlargement $N\mapsto N+1$. Angular differentiation uses the rotation commutator and the rotation bound in section~\ref{sec:2}. A finite rotation span suffices for all directions.
+
+For clarity we specify the integrated action. Every real skew generator $X$ (a real linear combination of $iD,M_{\mu\nu},P_\mu-K_\mu,i(P_\mu+K_\mu)$) has norm at most $C_X(E+1)$ on $Q_E$ and raises the cutoff by at most one. A product of $n$ basis generators on $Q_E$ costs at most $C^n(E+1)_n$. The analytic vector integrability theorem \cite{Nelson,FS} gives a unitary representation of the simply connected group with this Lie algebra. Its space of smooth vectors equals $\mathcal H^\infty$. Indeed finite vectors are smooth, the same product estimates for fixed $n$ extend continuously from $\mathcal H^\infty$ to $\mathcal H$ by finite energy shifts, and the joint domains of all generator monomials characterize smooth vectors. The reverse inclusion follows using $iD$. In particular the smooth topology is the graph topology used here.
+
+We first construct Lorentzian fields on the covering Einstein cylinder $\mathcal E=\mathbb R\times S^{d-1}$ with metric $-dt^2+d\omega^2$. We then show that their continuation reconstructs the desired Euclidean operations. In this order of proof the locality of a pair is established before gluing products of arbitrary length.
+
+\subsection{The common domain}
+
+\begin{proposition}\label{16}
+The prescribed blocks
+\begin{equation}\label{8.2}
+ \Pi_F\Phi_a(t,\omega)\Pi_E=e^{i(F-E)t}\Pi_F A_a(\omega)\Pi_E
+\end{equation}
+define closable smeared fields on $\mathcal H^\infty$. Every finite ordered product, with arbitrary choices of fields and their reflected adjoints, defines a continuous distribution on joint tests with values in continuous maps of $\mathcal H^\infty$ into itself. The fields are covariant under the covering conformal group.
+
+Conversely, fix a primary multiplet. For \eqref{8.1} on this multiplet it is necessary and sufficient that, on a single nonempty cylinder box, each test of each component admit a closable realization on a domain containing $\mathcal H^\infty$ with the prescribed finite matrix elements. It is enough that for every such test $f$ and every $\xi,\eta\in\mathcal H^\infty$ the scalar sequence
+\[
+ \langle Q_N\eta,\Phi_a(f)Q_N\xi\rangle,\qquad N=2,3,\ldots
+\]
+be bounded. Here only the finite matrices are used, and no uniform order of the tests or graph norms is postulated.
+\end{proposition}
+
+\begin{proof}
+Let $I_j=[j,j+1)$ and $Q^j=\Pi_{I_j}$ for integers $j\ge0$. On $I_j$ write $D=j+D_j$ with $\|D_j\|\le1$. In the $j,k$ block the nonintegral parts occur as $e^{itD_j}$ and $e^{-itD_k}$. All their real-time derivatives have norm at most one. Integrating by parts against $e^{i(j-k)t}$ gives, for a smooth compact test $f$ and every $l$,
+\begin{equation}\label{8.3}
+ \|Q^j\Phi_a(f)Q^k\|
+ \le C_{a,l}(1+j+k)^{b_a}(1+|j-k|)^{-l}
+   \sum_{u=0}^l\|\partial_t^u f\|_{L^1}.
+\end{equation}
+This argument works at a single angle for a time test as well. Put $H=1+D$. The estimates $1+j\le(1+k)(1+|j-k|)$ and $1+j+k\le2(1+k)(1+|j-k|)$ and the block Schur test give
+\begin{equation}\label{8.4}
+ \|H^m\Phi_a(f)\xi\|\le C_{m,a}\,p_{m,a}(f)\|H^{m+b_a}\xi\|,
+ \qquad l>m+b_a+1 ,
+\end{equation}
+where $p_{m,a}$ is the sum in \eqref{8.3}. No count of levels within a block has been used. Finite truncations converge on $\mathcal H^\infty$ in each graph norm, by the same estimates at the next order. The adjoint contains the test-conjugated field given by \eqref{2.5}, with the smooth angle-dependent label understood componentwise. Thus each smear is closable, and its closures from $V$ and from $\mathcal H^\infty$ coincide. Composing \eqref{8.4} proves joint continuity for factor tests. The nuclear tensor product theorem for test functions \cite{Treves} gives the extension to joint kernels. In particular the vacuum-word space with joint tests, including the empty word, is invariant under appending smeared insertions. No bound uniform in the length of the word is needed for this step.
+
+This construction also gives a real-time spectral expansion. Insert $Q_N$ in any subset of the gaps of a fixed word. On compact joint tests the error in any fixed output graph norm is $O(N^{-r})$ for each fixed $r>0$, at the expense of higher test and input seminorms. Indeed telescope the cutoffs and use $\|H^s(1-Q_N)\eta\|\le(1+N)^{-r}\|H^{s+r}\eta\|$ in \eqref{8.4}. For joint tests one can either use the projective tensor seminorms or integrate by parts in each block difference. In the latter argument the additional power at the discarded block is moved to the input by $1+j\le(1+k)(1+|j-k|)$ at each step. On the vacuum this includes the expansion of a two-field vector in its conformal energy projections as a strong distributional identity. It gives no estimate on the sum of norms over every individual level in a multiple expansion.
+
+We describe the covariance explicitly. On primary labels \eqref{8.2} is the boundary form of $r^hY(a,r\omega)$ at $r=e^{it}$. Substitution in \eqref{2.1} gives the following two commutators, where $\nabla_\mu$ is tangential differentiation along $e_\mu-\omega_\mu\omega$,
+\begin{align}
+ [P_\mu,\Phi_a]&=e^{-it}
+   \big\{\omega_\mu(-i\partial_t-h)+\nabla_\mu\big\}\Phi_a,\nonumber\\
+ [K_\mu,\Phi_a]&=e^{it}\big\{\omega_\mu(-i\partial_t+h)-\nabla_\mu\big\}\Phi_a
+        +2e^{it}\sum_\nu\omega_\nu\Phi_{M_{\nu\mu}a} .\label{8.5}
+\end{align}
+Also $[iD,\Phi_a]=\partial_t\Phi_a$. These identities hold first on finite endpoints and then by \eqref{8.4} on smooth vectors. The vector parts for $P_\mu-K_\mu$ and $i(P_\mu+K_\mu)$ are respectively
+\[
+ -2\sin t\,\omega_\mu\partial_t+2\cos t\,\nabla_\mu,\qquad
+  2\cos t\,\omega_\mu\partial_t+2\sin t\,\nabla_\mu .
+\]
+Together with rotations and time translation these are the real conformal vector fields. The zero-order matrices in \eqref{8.5} are the weight and spin action in the radial frame. In the frame $(i\omega,T_\omega S^{d-1})$ the normal direction is Lorentzian. Infinitesimally this is the complex orthogonal change of frame from the Euclidean radial coframe with the time leg multiplied by $i$. Equivalently one obtains the matrices by differentiating the conformal derivative on the Euclidean section and substituting $\log r=it$.
+
+For each flow transport the test by the dual first-order equation including its Jacobian and these matrices. It stays smooth with compact support for bounded flow parameters. Differentiating its inverse unitary conjugation on $\mathcal H^\infty$ gives zero, by \eqref{8.5} and smoothness of the integrated action. This integrates the covariance with no assumption of an invariant finite-energy domain for finite group elements. Descendants are obtained by the corresponding differential operators, for instance $\Phi_{P_\mu a}=\{\omega_\mu(-i\partial_t-h)+\nabla_\mu\}\Phi_a$ for $a$ primary. Repeated differentiation gives the finite jet action. All these equations are compatible with the adjoint since the transport is implemented by unitaries.
+
+To prove the converse, any closable realization defined on all smooth vectors restricts to a continuous map $\mathcal H^\infty\to\mathcal H$ by the closed graph theorem. Hence the stated sequences even converge. Suppose just that they are bounded. Fix a compact subbox $K$ with nonempty interior. On the product of the Fr\'echet spaces of tests supported in $K$ and two copies of $\mathcal H^\infty$, the closed sets where all the absolute values are at most $j$, $j\in\mathbb N$, cover the product. By Baire one such set contains a product of open neighborhoods. Taking differences in each of the three arguments gives uniform boundedness on a neighborhood of zero in each factor. Homogeneity, followed by restriction to $Q_N$, gives
+\[
+ \|Q_N\Phi_a(f)Q_N\|\le C(1+N)^p\|f\|_{C^l(K)}
+\]
+for some $p,l$, uniformly on the unit sphere of the finite multiplet by taking a basis.
+
+Write $M_N$ for the maximum compressed point norm over unit labels at a fixed interior point. Time translation and rotation make the maximum independent of the point. First derivatives of the matrix at any unit label have norm $\le C_K(1+N)M_N$ there and throughout $K$, by the time commutator and the rotation bound in section~\ref{sec:2}. Choose a maximizing label at that point and a nonnegative test of integral one supported within $\epsilon/(1+N)$ of it, with $C^l$ norm $\le C_\epsilon(1+N)^{d+l}$. For sufficiently small fixed $\epsilon$ the averaged matrix differs from the central one by at most $M_N/2$. Thus $M_N\le C'(1+N)^{p+d+l}$, as required. This inverse argument uses only rotations and the time spectrum. It does not assert that the polynomial domain of an arbitrary Wightman theory contains $\mathcal H^\infty$.
+\end{proof}
+
+\subsection{From equal radii to the spacelike orbit}
+
+\begin{proposition}\label{17}
+For spacelike separated test supports on $\mathcal E$ the smeared fields commute on $\mathcal H^\infty$.
+\end{proposition}
+
+\begin{proof}
+It suffices to use primaries. The spacelike condition on a pair is
+$|t-t'|<\operatorname{dist}_{S^{d-1}}(\omega,\eta)$. The group acts transitively on this open set of ordered pairs. For example choose a Minkowski patch containing the pair. On shifting the time midpoint to zero a spatial pole can be chosen at the midpoint of a shortest spherical arc, since half the sum of time and angular separations is less than $\pi$. Within the patch a Lorentz transformation makes the pair simultaneous, and translation, rotation and dilation give a fixed reference pair. Conversely a simultaneous pair in the chart at Minkowski time zero is simultaneous on the cylinder.
+
+On this orbit the product and the commutator between smooth endpoint vectors are smooth functions of the pair, continuously in the endpoints. Here are details of the distributional assertion. On a relatively compact coordinate neighborhood the matrix elements are bounded by fixed graph norms at the endpoints times a fixed finite test seminorm by \eqref{8.4}. Commuting a Lie generator through a product expresses differentiation along the diagonal vector field as matrix elements with differentiated endpoints plus smooth matrix coefficients times the original components. Iterating does not increase the order of the test seminorm, since derivatives of the endpoints are absorbed in higher graph norms. The diagonal vector fields span the tangent space on the orbit. Use a smooth local right inverse to express coordinate derivatives in them. After a cutoff, all derivatives of any specified order are bounded in the same negative Sobolev space, with higher endpoint norms. The Fourier characterization of Sobolev spaces and embedding give the asserted smoothness, including continuity of evaluation in the endpoints.
+
+For finite endpoints at distinct angles, consider complex time with $t_1=-iu$, $t_2=0$, $u>0$. The product has a holomorphic expansion for $\Re u>0$ by the middle factor $e^{-uD}$ and \eqref{8.1}. On the positive real axis it is the V2 product at $x=e^u\omega$, $y=\eta$ times $e^{hu}$ for the first field. Its germ at $u=0$ is analytic by V2. The opposite ordering has the same germ from $\Re u<0$. Analytic uniqueness identifies the time boundary values there. To see the identification distributionally one may smear on a small angular neighborhood, use the common real analytic germ of V2 and take the boundary in the block expansion \eqref{8.3}, using contractivity of the extra middle damping. Thus the commutator vanishes at equal time between finite endpoints. Density in $\mathcal H^\infty$ and the continuity just proved extend the equality to smooth endpoints. Covariance and transitivity then give vanishing on the entire spacelike orbit. This argument requires no lower bound on the radii of the V2 germs as external energies increase.
+\end{proof}
+\subsection{Analytic gluing and the cluster expansion}
+
+There is a weaker scale of bounds useful for the Euclidean question. On each primary multiplet put
+\begin{equation}\label{8.6}
+ \sup_\omega\|Q_N A_a(\omega)Q_N\|
+       \le C_{a,\delta}e^{\delta N}\qquad\text{for every }\delta>0.
+\end{equation}
+This is equivalent to boundedness of each $B_a(s,t;\omega)$ for all $s,t>0$, and then each is compact. Indeed, undoing the damping on a finite compression gives the necessity, using rotations on the finite label space. Conversely sum the unit blocks, taking $\delta<\min(s,t)$ in \eqref{8.6}. Splitting off part of the damping gives compactness. The condition passes to fixed descendants as did \eqref{8.1}. It entails no polynomial rate as a condition on numerical sequences.
+
+\begin{theorem}\label{18}
+Under \eqref{8.6} the binary operation extends uniquely to a $d$-CC system $\mathcal M$. For every annulus $0<r<|x_i|<R$ the ordered products, sandwiched between $R^{-D}$ and $r^D$, continue to one locally operator-norm real analytic compact-operator function at distinct points, with simultaneous permutation of points and labels. If $|x_i|<R$ for all $i$, then $R^{-D}\mathcal M_{\mathbf x}(\mathbf a)$ is a Hilbert vector, locally bounded and continuous at distinct points. Vacuum functions satisfy ball and plane reflection positivity on separated configurations.
+
+Under \eqref{8.1} the vacuum functions in addition satisfy an Osterwalder--Schrader linear growth estimate on tests flat on the diagonals, with a fixed finite set of labels. The analytic functions are obtained also by continuation of the Lorentzian fields.
+\end{theorem}
+
+\begin{proof}
+We first give a Euclidean argument under \eqref{8.6}. Denote the strict radial product by $\mathcal Y(\mathbf x)$. With the annular end factors it converges normally in operator norm near any strictly ordered configuration, including in small complex neighborhoods. Indeed, use \eqref{2.2} and unit blocks. Every intermediate block and both end blocks carry a positive logarithmic gap. Small complex rotations in analytic sphere charts cost at most $\exp(C(1+k)|\Im v|)$ on $I_k$ by the rotation bound in section~\ref{sec:2}, for angle coordinates $v$. This follows by bounding the Hermitian part of the exponent of a rotation. All costs can be absorbed into the gaps by shrinking the complex neighborhood and choosing $\delta$ sufficiently small. Cutting off the end blocks proves compactness. Polynomial factors from any fixed number of Lie generators are harmless.
+
+For a small real displacement $y$ giving a strict order, consider
+\begin{equation}\label{8.7}
+ R^{-D}e^{P_y}\mathcal Y(\mathbf x-y)e^{-P_y}r^D .
+\end{equation}
+Keep intermediate radii $r<r'<\min|x_i-y|\le\max|x_i-y|<R'<R$ fixed locally. The outer factors $R^{-D}e^{P_y}(R')^D$ and $(r')^{-D}e^{-P_y}r^D$ are norm analytic for small $y$. For the first, the series on $I_k$ is bounded by
+\[
+ (R'/R)^k(1-|y|_1/R)^{-k-2},\qquad |y|_1=\sum_\mu|y_\mu|,
+\]
+by the bound $\|P_\mu\Pi_E\|\le E+1$ from the squared norm recurrence in section~\ref{sec:2}. The second follows by replacing $R,R'$ by $r',r$. The displacement may be chosen independently of all internal gaps. In a chamber of strict order the derivative in $y$ vanishes by the translation commutator in \eqref{2.1}. The preceding estimates with slightly smaller margins justify differentiating and cancelling adjacent terms.
+
+For two tied radii choose one small displacement giving each order. Keeping that displacement fixed defines an analytic germ in the original points across the tie. It continues the corresponding strict product, since the strict inequality between two distances is a linear half-space condition on the centre, and one can join the displaced centre to zero on that side. V2 makes the two continuations agree on every finite matrix element. Uniqueness for bounded operators identifies the germs.
+
+For more points the walls in centre space are the finitely many perpendicular bisectors. A generic polygonal path between two allowed centres inside a sufficiently small ball crosses only one distinct wall at a time and avoids intersections of different walls. Coincident walls can give several tied pairs at the crossing. These pairs are disjoint, since reflection in the wall fixes the partner of each point uniquely. The different pairs and the remaining singletons have distinct radii there, since a further equality would require a different wall. Place intermediate spherical cuts between these radii. On each factor between two cuts the preceding two-point argument or strict one-point convergence applies, so the product with all cuts inserted has the same limit from either chamber. The two additional end factors in \eqref{8.7} are continuous as well. Since the expression is constant inside chambers, it is independent of the allowed centre. Fixing one such centre in a neighborhood gives the claimed analytic compact-operator function, for all ties at once. This argument uses no Lorentzian boundary values.
+
+For comparison, under \eqref{8.1} we can identify the continuation directly from the Lorentzian fields. Use nonzero radii and finite endpoints. For strict radial order evaluate the product at cylinder times $z_j=-i\log|x_j|$ and multiply by $\prod_j|x_j|^{-h_j}$, with $h_j$ the label weights. Between insertions the time difference gives exponential damping. To justify the continuation in all variables, use local real analytic rotation charts $\omega=\exp(\sum v_i J_i)\omega_0$ and complexify $v$. On the block $I_k$ the cost of the imaginary part in a rotation is at most $\exp(C(k+1)|\Im v|)$ by the rotation bound in section~\ref{sec:2}, using the norm of the Hermitian part of the exponent. The rotation identity for each block extends analytically. The labels lie in fixed finite rotation spaces. Hence the product of blocks converges normally if
+\begin{equation}\label{8.8}
+ \Im(z_{j+1}-z_j)>C\big(|\Im v_j|+|\Im v_{j+1}|\big)
+\end{equation}
+with small imaginary angles and times near the radial configuration. Indeed the sums over the intermediate integer bands are bounded by products of sums $\sum_{k\ge0}(1+k)^b e^{-\delta k}$ with $\delta$ the unused gap. In proper subcones the growth towards a vanishing gap is polynomial.
+
+At a radial tie fix the base imaginary times and allow small real times at all points. The points within each tied group have distinct angles and can be kept pairwise spacelike. Each strict ordering inside the groups gives a wedge \eqref{8.8} in the deviations from the base configuration. Its distribution boundary is the real-time product in each tied group with the fixed positive damping between different groups. For the boundary along purely imaginary time deviations this follows by \eqref{8.3} or integration by parts in all time variables with the contractions inserted. Equivalently, on factor tests the endpoint factors are bounded on finite endpoints and all interior heat operators converge strongly in each graph norm. The same block bounds are uniform on joint tests, by integrating by parts for each block difference. The polynomial wedge estimates give the distributional boundary theorem in the full wedge \cite{VZS,SW}. Proposition~\ref{17} identifies these boundaries for all orderings. Reversing the order inside every tied group gives an opposite open cone, after shrinking the charts. The distributional edge-of-the-wedge theorem therefore gives a holomorphic germ at the edge \cite{VZS}. All such germs coincide by their common value on the real open set. Restriction to the Euclidean section gives real analyticity and permutation symmetry. Only finitely many insertions occur in this argument.
+
+Returning to the weaker condition \eqref{8.6}, take the ket to be $\Omega$ and define $\mathcal M$ by the finite projections of these products. The algebraic Ward identities telescope in the strict regions. The extra generator costs at most one power per adjacent block, so the positive gaps justify the calculation. Analyticity extends the identities through ties. In particular
+\begin{equation}\label{8.9}
+ \mathcal M_{\mathbf x+y}(\mathbf a)=e^{P_y}\mathcal M_{\mathbf x}(\mathbf a)
+\end{equation}
+on finite projections. The translation parameter can be joined to zero avoiding the finitely many excluded points. Against a finite bra the translated expression is polynomial in $y$ with coefficients at the initial configuration. This extends $\mathcal M$ through a single insertion at the origin by first translating the tuple off zero. The extension there agrees with using that label as the ket by creation and the strict gap to the other radii. The empty operation is $\Omega$. The unit, vacuum, translation and infinitesimal conformal identities now hold everywhere on the configuration space.
+
+To obtain the Hilbert norm bound, rescale the entire tuple by the radius of the enclosing sphere. The dilation identity reads
+\[
+ r^{-D}\mathcal M_{\mathbf x}(\mathbf a)=r^{-\sum h_i}\mathcal M_{\mathbf x/r}(\mathbf a).
+\]
+At strictly ordered nonzero radii less than one, the squared norm is the vacuum function of the reflected reversed tuple followed by the original tuple, by \eqref{2.5} and the positive gap across the sphere. Reflection includes the powers from \eqref{2.2}. The scalar function just constructed is locally bounded even at ties. Passing first to each finite projection proves the local norm bound for the entire vector. Using a slightly smaller sphere gives uniform exponential tails and hence continuity. To include a point at the origin, translate a small fixed distance $y$ off zero, keeping all radii below $r_0<r$ and $|y|$ small compared with $r-r_0$. Then $r^{-D}e^{-P_y}r_0^D$ is bounded. For example on $I_k$ the series is bounded by
+$(r_0/r)^k(1-|y|/r)^{-k-2}$, by the raising norm in section~\ref{sec:2} and the binomial series. The sum over $k$ converges for $r_0+|y|<r$. This proves the assertion also near zero.
+
+For a cluster at zero with inner radius less than $r_-<r_+$ less than every outer radius, its vector after applying $r_-^{-D}$ is bounded on compact subconfigurations. The outer functional on the inserted state, composed with $r_+^D$, is bounded there as well. To see this, rescale the outer points by $r_+$ and take the reflected adjoints in reverse order. These are insertions strictly inside the unit sphere with the original finite bra now a ket at zero, to which the preceding assertion applies. The case of no exterior insertions is immediate. Inserting $\sum_E\Pi_E$ between the two products, Cauchy--Schwarz gives absolute convergence and the tail starting at $L$ is bounded by
+\begin{equation}\label{8.10}
+ C_K(r_-/r_+)^L .
+\end{equation}
+It is the desired expansion in strict order and extends by continuity through ties. Translate by \eqref{8.9} to an arbitrary cluster centre. Only finitely many bra levels are involved under any such translation. A finite cover handles arbitrary compact subsets of the strict cluster domain. This is the strong cluster axiom of \cite{Mori}. Conversely nesting clusters in strict radial order recovers each finite projection from $Y$, which proves uniqueness.
+
+The reflected Gram identity polarizes between any two configurations inside the ball. Its matrices are positive. Translations, rotations, dilations and inversion give the corresponding plane reflection identity by a Cayley transformation of the ball to a half-space. In detail, on primary labels the conformal factor is the scale of the differential to the power $h$, and its orthogonal part acts on the label. Inversion contributes $|x|^{-2h}j_{\widehat x}$. The chain rule identifies the transformed reflection with the plane reflection since the two involutions are conjugate. The connected transformations here follow by integrating \eqref{2.1} along nonsingular paths, or by moving the pole away from the finite tuple. Derivatives give the jet version. This gives positivity for separated points and for compact tests supported away from diagonals.
+
+Finally assume \eqref{8.1}. Fix a finite set of homogeneous labels, an integer $b\ge1$ bounding all exponents in \eqref{8.1}, and a tuple of $k\ge2$ points. Put $R=1+\max_i |x_i|$ and $\delta=\min(1,\min_{i<j}|x_i-x_j|)$. There is a centre $y$ with $2R<|y|<3R$ at distance at least $c_d R/k^2$ from every perpendicular bisector of a pair. Indeed each excluded slab occupies at most $C_dc_d/k^2$ of the annulus by volume. The radii relative to $y$ are between $R$ and $4R$, and their pairwise differences are at least $c'_d\delta/k^2$ by subtraction of squared distances. Thus each logarithmic gap is at least $c''_d\delta/(Rk^2)$. Translate the vacuum function, split each heat operator equally between adjacent insertions, and add freely chosen outer heat factors on the vacuum. For $0<\eta<1$, \eqref{8.1} gives $\|B_a(\eta,\eta;\omega)\|\le C\eta^{-b}$. Indeed cut off both endpoint energies at $1/\eta$, then add the differences of the successive compressions at $2^j/\eta$. Each difference consists of at most two blocks with one energy above $2^{j-1}/\eta$, at cost $C(2^j/\eta)^b e^{-2^{j-1}}$. It follows that
+\begin{equation}\label{8.11}
+ |S_k(\mathbf x)|=|\langle\Omega,\mathcal M_{\mathbf x}(\mathbf a)\rangle|
+       \le C^k(k^2 R/\delta)^{bk}.
+\end{equation}
+This choice of centre is related to the separation estimates in \cite{AMT}.
+
+Let $p_j(f)=\sup_{|\alpha|\le j,\mathbf x}(1+|\mathbf x|^2)^{j/2}|\partial^\alpha f(\mathbf x)|$. If $f$ and all its derivatives vanish on all partial diagonals, Taylor expansion of one nearest point about the other through order $bk-1$ gives
+\[
+ |f(\mathbf x)|\le C_d^{(m+b)k}\delta^{bk}
+         (1+|\mathbf x|^2)^{-mk/2}\,p_{mk}(f),\qquad m\ge b.
+\]
+When $\delta=1$ the estimate is direct. Otherwise the Taylor segment has length at most one and the weights along it are comparable up to a constant to the power $mk$. For $m>b+d+1$ the remaining integral is at most $C^k$, for example by bounding the weight by a product of integrable weights on $\mathbb R^d$. Hence
+\begin{equation}\label{8.12}
+ |S_k(f)|\le C_1(k!)^{C_2}p_{mk}(f) .
+\end{equation}
+This also justifies the positive-time test limit by cutoff and flatness. The estimate concerns the diagonal-flat test space of \cite{OS1,OS2,AMT}. It does not prescribe contact terms on the diagonals.
+\end{proof}
+
+\section{Minkowski space and local operator algebras}\label{sec:9}
+
+\subsection{The physical fields}
+
+\begin{theorem}\label{19}
+The radial input with V2 and \eqref{8.1} gives a positive-energy Wightman theory on $\mathbb R^{1,d-1}$ with the covering conformal action on $\mathcal E$. The original $V$ embeds isometrically with dense image. The mixed Wightman distributions continue to the vacuum functions of theorem~\ref{18}. In particular the radially ordered Euclidean OPE is the original $Y$ with the convergence \eqref{8.10}. The vacuum is unique and cyclic, and the cyclic field theory is unique up to unitary equivalence on the vacuum-word domain.
+\end{theorem}
+
+\begin{proof}
+Use the Minkowski chart
+\begin{equation}\label{9.1}
+ x^0=\frac{\sin t}{c},\qquad
+ \mathbf x=\frac{\omega'}{c},\qquad
+ c=\cos t+\omega_d,\quad |t|+\arccos\omega_d<\pi ,
+\end{equation}
+where $\omega'$ denotes the first $d-1$ components. The flat metric is $c^{-2}$ times the cylinder metric. For a scalar of weight $h$ use $c^h\Phi_a$ in the chart. For tensors use also the frame isomorphism given by $c\,dx$ on a cylinder orthonormal frame, with the time direction continued as in \eqref{8.5}. More invariantly, the label of a flat insertion is pushed to the cylinder by the differential of the inverse chart, with its positive scale acting by the weight and its Lorentz part by the continued finite spin representation. These prescriptions are dual under change of frame. Differentiating the flat primaries defines the descendants, with the null relations inherited from \eqref{2.1}. The integrated transformations of proposition~\ref{16} give the flat conformal covariance on chart overlaps and Poincar\'e covariance throughout the chart.
+
+These are tempered fields. Indeed
+\[
+ c^{-1}=\tfrac12\sqrt{(1+(x^0+|\mathbf x|)^2)(1+(x^0-|\mathbf x|)^2)}
+             \le C(1+|x|_{\rm E})^2 ,
+\]
+where $|x|_{\rm E}$ is the Euclidean norm of the coordinates. The density factor is $c^{-d}$. All chart derivatives of it, of the spin changes of frame and of the coordinate functions are bounded by powers of $c^{-1}$ near the boundary. This follows from \eqref{9.1} in smooth local sphere frames, since the tensor representations are finite-dimensional and integral. A flat Schwartz test thus extends after transport by zero to a smooth test supported on the compact closure of the chart. Each fixed seminorm is controlled by finitely many Schwartz seminorms. Proposition~\ref{16} gives the common domain and continuity for all joint tests, and proposition~\ref{17} gives locality.
+
+In the conventions of \eqref{9.1} time translation has positive generator
+\begin{equation}\label{9.2}
+ H_0=D+(P_d+K_d)/2 .
+\end{equation}
+Indeed its vector field is $(1+\omega_d\cos t)\partial_t+\sin t\,\nabla_d$. For $L=(P_d-K_d)/2$ the forms $2e^{-u}e^{-uL}De^{uL}$ tend to $H_0$ on smooth vectors by the brackets. Positivity passes to the self-adjoint generator, of which these vectors form a core. Lorentz covariance of the commuting translation group places its joint spectrum in the closed forward cone.
+
+For uniqueness at energy zero, decompose into orthogonal strings of the line triple $P_d,D,K_d$ by taking $\ker K_d$ at each energy. A normalized bottom of weight $\lambda>0$ gives an orthonormal basis $v_j$ with
+\begin{equation}\label{9.3}
+ Dv_j=(\lambda+j)v_j,\qquad
+ P_d v_j=\sqrt{(j+1)(2\lambda+j)}\,v_{j+1}.
+\end{equation}
+This follows by commuting $K_d$ through powers of $P_d$. Equation \eqref{9.2} at eigenvalue zero forces the coordinates of a possible eigenvector to be $c_j=(-1)^j\sqrt{(2\lambda)_j/j!}\,c_0$, with $(a)_j$ the rising factorial. Their squares do not sum unless $c_0=0$, by the binomial series. The weight-zero string is exactly the vacuum.
+
+Even single insertions with all labels in any open cylinder patch span a dense space. If a continuous functional on $\mathcal H^\infty$ annihilates them, pair it with
+\begin{equation}\label{9.4}
+ \Phi_a(t,\omega)\Omega=e^{iht}\sum_{j\ge0}
+             \frac{e^{ijt}}{j!}P_\omega^j a .
+\end{equation}
+After angular smearing on a smaller product patch the distribution is a boundary value from the upper half-plane. Vanishing on a time interval implies vanishing everywhere by analytic uniqueness across the zero boundary. Fourier coefficients and polynomial dependence on $\omega$ show that the functional annihilates every $P_\omega^j a$. Polarization and the primary decomposition in section~\ref{sec:2} prove density, in fact in the smooth topology. The chart transformation is invertible on such a patch. The Wightman positivity inequalities are the Gram inequalities of these Hilbert vectors and their products.
+
+We give details identifying the continuation, since real-time locality alone does not identify an OPE. Translation invariance, temperateness and the spectral projections between successive smeared operators imply that the Fourier transforms in the successive differences have forward spectral support, in the convention $e^{-ip^0(x^0_j-x^0_{j+1})}$. One can see this by independently translating the tests and inserting the translation unitaries in the gaps. Projection orthogonality kills transfer tests supported off the spectrum. Localization of the original tests to an approximate identity gives the distributional support statement. The Fourier--Laplace theorem then supplies the unique holomorphic Wightman functions for differences with imaginary parts in the open past cone, with these tempered boundaries \cite{SW,KQR}.
+
+Near the north pole of the cylinder, the complexified chart is a biholomorphism. For times $t_j=-i\tau_j$ the Euclidean section in \eqref{9.1} is the Cayley map
+\begin{equation}\label{9.5}
+ z_j=e^{\tau_j}\omega_j,\qquad
+ y_j^0=\frac{|z_j|^2-1}{|z_j+e_d|^2},\qquad
+ \mathbf y_j=\frac{2z'_j}{|z_j+e_d|^2},\qquad x_j^0=-iy_j^0 .
+\end{equation}
+The order of coordinates for orientation is spatial followed by Euclidean time. To compare germs choose strictly decreasing small imaginary-time parameters $\tau_j$ with gaps comparable to their maximum modulus, and sufficiently small imaginary spatial directions. The differential of \eqref{9.1} at the pole is a positive scalar times the identity in local frames. Thus an open cone of deviations satisfies both the tube inequalities and \eqref{8.8}, uniformly on a smaller real neighborhood. The two functions with the frame factors have the same boundary distribution there by construction. Boundary uniqueness identifies their germs. On \eqref{9.5} the differential has scale $2/|z_j+e_d|^2$ and the frame changes are precisely the Euclidean spin changes. The Euclidean Ward identities integrate to this map locally. Indeed in coordinates $w=z-e_d$ it is a dilation by $1/2$ after the special conformal map
+\[
+ w\longmapsto \frac{w+e_d |w|^2/2}{1+w_d+|w|^2/4} .
+\]
+The parameters can be turned on inside a small neighborhood avoiding the pole. This identifies the flat Schwinger functions on a nonempty open set. Real analytic uniqueness on each connected strictly Euclidean-time-ordered domain and permutation symmetry give the assertion for all orders. In particular a single system of mixed products was constructed. The argument makes no assertion of pointwise Lorentzian OPE convergence at arbitrary timelike configurations.
+
+For completeness the weak spacelike cluster limit follows directly from the spectrum. A finite scalar spectral measure of translations is absolutely continuous in its angular variable away from $\mathbf p=0$ in the sense needed here. Average its total variation over spatial rotations. Every set null for the average is null for the original measure, since the variation on a rotated set is continuous in the rotation by strong continuity on the two endpoint vectors. The averaged measure has uniform conditional angular measure. Fourier decay on the sphere for integrable densities, by approximation with smooth functions, and dominated convergence give decay in any fixed spatial direction for $d\ge3$. The open positive time ray has zero spectral projection, since otherwise its distinct boosts would give uncountably many orthogonal nonzero subspaces of a separable Hilbert space. The remaining projection is the vacuum. Finally form the algebraic direct sum of the joint test spaces over all finite ordered lists of fields. Multiplication concatenates lists and tensors their kernels. The involution conjugates and reverses the kernels and takes the formal field adjoints. Let $W$ be the vacuum functional, including the empty word. Its positive form is the Gram form of the corresponding vectors. A null polynomial $A$ satisfies, for every test polynomial $B$,
+\[
+ 0\le W(A^*B^*BA)^2
+ \le W(A^*A)\,W((B^*BA)^*(B^*BA))=0 .
+\]
+All lengths in this inequality are available. Thus the null space is a left ideal even for cancellations between different lists and scaling components. Quotient and completion give the same cyclic theory \cite{SW}. The identification sends each vacuum word to its Hilbert vector and intertwines the insertions on this invariant domain. Equality of all Euclidean germs fixes the Wightman functional by the uniqueness just proved.
+\end{proof}
+\subsection{Strong commutation and affiliation}
+
+For a conformally stable family of primary multiplets $\mathcal G$, impose two tests. First the vectors
+\begin{equation}\label{9.6}
+ \Pi_{E_1} A_{a_1}(\omega_1)\Pi_{E_2}\cdots
+             \Pi_{E_k}A_{a_k}(\omega_k)\Omega,\qquad a_i\in\mathcal G,
+\end{equation}
+together with $\Omega$ span $V$. Include the reflected components. Second, for every Hermitian smooth compact smear $A$ of this family require
+\begin{equation}\label{9.7}
+ \|A Q_N\|\le C_A(1+N)\log(2+N),\qquad N\ge1 .
+\end{equation}
+We use real smooth sections of the fixed-point bundle of $j_\omega$ and finite sums. Time differentiation stays in this family. In particular \eqref{8.4} with $b_a\le1$ suffices for the generator test.
+
+\begin{theorem}\label{20}
+Under the hypotheses of theorem~\ref{19} and \eqref{9.6}--\eqref{9.7}, the Hermitian generator smears are essentially self-adjoint. Their spectral projections generate an additive, local, positive-energy conformal net on the covering cylinder. The closures from $\mathcal H^\infty$ of all field smears supported in a double cone are affiliated with its algebra. This net is unique among local nets on the same cover with the same generator fields acting on this core and affiliated there.
+\end{theorem}
+
+\begin{proof}
+By theorem~\ref{14}, the generators are essentially self-adjoint and their groups preserve the smooth domain with differentiable orbits there. Indeed all the time derivatives are again generator smears.
+
+Let $B$ be any field smear with spacelike separated support. On $\mathcal H^\infty$ differentiate $e^{iu\overline A}B e^{-iu\overline A}$ using proposition~\ref{17}. The derivative vanishes. Taking the closure, using both signs of $u$, proves commutation of the generator unitary with $\overline B$ as a graph, including invariance of its domain. For two Hermitian generators this is strong commutation of their spectral measures. Define
+\begin{equation}\label{9.8}
+ \mathcal A(O)=\{e^{iu\overline A}: u\in\mathbb R,\
+        A\text{ a Hermitian generator smear in } O\}^{\prime\prime}.
+\end{equation}
+Isotony, locality and covariance follow. Additivity follows by a real partition of unity and the product formula for essentially self-adjoint sums on the common core \cite{RS1}. Equivalently every unitary in the common commutant preserves the graph of the closed sum by applying the product formula to the summands.
+
+The vacuum is cyclic even for the generator algebra of a small patch. To check this first suppose a vector is orthogonal to its vacuum orbit. Successive strong derivatives of products of generator unitaries at zero, taking the derivatives from the right, show orthogonality to all corresponding smeared words. In the vacuum-to-vector matrix element the time variables have a tube
+$0<\Im z_1<\cdots<\Im z_k$. The proof of \eqref{8.8} applies, with the additional left damping and the vacuum at the right. Boundary uniqueness on a product of small patches implies vanishing throughout the time tube. At positive gaps analytic angular dependence extends this to all directions. Inserting the spectral resolutions then shows orthogonality to \eqref{9.6}. More explicitly, hold the other positive gaps fixed, vary one real time difference and take its Fourier transform. The damped coefficient is a finite complex measure of the intermediate spectral projection between two Hilbert vectors. Taking the mass at one energy inserts its projection. Repeat for the other gaps, including the leftmost absolute time. This avoids an absolute sum over a possibly very dense spectrum. The generating condition proves cyclicity. The spacelike complement gives separation for double cones.
+
+We may now apply the conformal modular theorem of Brunetti, Guido and Longo \cite{BGL}. Its hypotheses of an additive causal system, a vacuum cyclic for the global algebra, and locally implemented conformal covariance with positive translation spectrum have just been verified. Its lifted net agrees with \eqref{9.8} by covariance and additivity. It gives geometric modular flow and
+\begin{equation}\label{9.9}
+ \mathcal A(O)=\mathcal A(O')'
+\end{equation}
+for double cones on the cover, with the complement taken there. This distinction matters for anomalous dimensions. The graph projection of $\overline B$ for any field supported in $O$ commutes with the diagonal action of the generator unitaries in $O'$ by the preceding domain argument. It therefore commutes with the diagonal action of $\mathcal A(O')$, proving affiliation by \eqref{9.9}. If another local net realizes the same generators, essential self-adjointness with the compatible adjoints forces it to contain \eqref{9.8}. Locality in the complementary region and \eqref{9.9} give the reverse inclusion.
+\end{proof}
+
+The restriction to compatible adjoints means that a candidate closed realization and its adjoint both extend the indicated smear and its formal adjoint on the specified core. The argument fixes the net even if the essential self-adjointness of other Hermitian fields is unknown. For a spacelike pair of general closed fields, strong commutation means commutation of their generated von Neumann algebras, equivalently of the bounded data in their polar decompositions. Theorem~\ref{19} alone gives commutation on a domain. Theorem~\ref{20} is the additional operator-algebraic step.
+
+\subsection{One test per scalar generator}
+
+For a family of scalar generators one can replace the cutoff estimate for their smears by a condition on the vacuum moments of only one test per generator. Even a test of zero integral can be used. All the other smears required for this criterion are obtained by symmetry.
+
+\begin{theorem}\label{21}
+Assume theorem~\ref{19} and \eqref{9.6} with Hermitian scalar primaries of positive weights. For each such primary choose one real smooth compact Minkowski test $f$ with $A\Omega\ne0$ for $A=\Phi^{\rm flat}_a(f)$. Suppose for each of these choices
+\begin{equation}\label{9.10}
+ \inf_{p\in\mathbb C[x]}
+ \left\langle\Omega,\big(\overline r_p r_p\big)^2(A)\Omega\right\rangle=0,
+ \qquad r_p(x)=1-(x+i)p(x),
+\end{equation}
+where the bar conjugates coefficients. The conformal transports of the chosen smears are essentially self-adjoint on $\mathcal H^\infty$. Their spectral projections generate a local additive conformal net with the affiliation and uniqueness conclusions of theorem~\ref{20} for these selected generators.
+\end{theorem}
+
+\begin{proof}
+We first explain why one test suffices for density. Write $h$ for its scalar weight. At a sufficiently small special conformal transformation with real parameter $b$ the integral of the transformed test in a flat chart is
+\begin{equation}\label{9.11}
+             \int f(x)(1-2b\cdot x+b^2x^2)^{-h}\,d^d x .
+\end{equation}
+Here $x^2=(x^0)^2-|\mathbf x|^2$. The Jacobian cancels on integrating the transported test and the remaining factor is the primary conformal multiplier. For small $b$ the support and its transport lie in the chart. If \eqref{9.11} vanished identically near zero, set $b=y/y^2$ for $y$ in an open set of sufficiently large spacelike directions separated from the whole support. The integral would equal a nonzero normalization times
+\[
+    (-y^2)^h\langle\Omega,\Phi^{\rm flat}_a(y) A\Omega\rangle .
+\]
+This is the scalar two-point law on the spacelike set, following also from \eqref{2.5} and primary covariance. By positive energy this vacuum matrix element is a tube boundary value in $y$. Uniqueness against the zero boundary on the open set makes the distribution zero everywhere. Smearing again by $f$ would give $\|A\Omega\|^2=0$. Hence some conformal transport has nonzero integral.
+
+The translates and small positive dilates of that transport, with scalar normalization, give an approximate identity. For each real test in an open patch first convolve with it, then approximate the convolution by finite real Riemann sums. All the small supports can stay in the patch and convergence holds in the smooth compact test topology. Transport between charts and a partition of unity give local density on the cover.
+
+Now let $A$ denote any selected transport. Equation~\eqref{9.10} holds by unitary covariance and vacuum invariance. For a word $W$ of smears spacelike to its support, let $W^\dagger$ be its formal adjoint on $\mathcal H^\infty$. For any residual $r=r_p$, locality on this domain gives
+\begin{align*}
+ \|r(A)W\Omega\|^2
+ &=\langle W^\dagger W\Omega,(\overline r r)(A)\Omega\rangle\\
+ &\le\|W^\dagger W\Omega\|\,
+            \langle\Omega,(\overline r r)^2(A)\Omega\rangle^{1/2}.
+\end{align*}
+A single polynomial sequence therefore gives an approximation to the range of $A+i$ on every such word vector. Coefficient conjugation gives $A-i$ as well. Single insertions of all fields from a remote patch are dense even in the smooth topology by \eqref{9.4}. This proves essential self-adjointness. The use of fourth powers in \eqref{9.10} allows the same approximation after a remote insertion. The one-variable Hamburger problem alone tests only the vacuum approximation \cite{Simon}.
+
+For a remote field $B$ and such a single insertion $\xi$, approximate simultaneously on $\xi$ and $B\xi$. Weak commutation gives
+\[
+ p_j(A)\xi\longrightarrow(\overline A+i)^{-1}\xi,\qquad
+ Bp_j(A)\xi=p_j(A)B\xi\longrightarrow(\overline A+i)^{-1}B\xi.
+\]
+The span of these $\xi$ is a core for the canonical closure of $B$ by smooth density and \eqref{8.4}. The closed graph is therefore invariant under the diagonal resolvent and, using the other sign, its adjoint. It reduces every spectral projection of $\overline A$. In particular the selected spectral algebras commute at spacelike separation.
+
+Define the net from the selected spectral projections with supports inside the regions. The generator word argument of theorem~\ref{20} gives vacuum cyclicity by local test density. For additivity let $U$ be a unitary commuting with the algebras of a cover of a region. For a selected smear $A$ in that region, approximate its test by real linear combinations of selected tests subordinate to the cover. Commuting $U$ past the individual summands on smooth endpoints and taking the weak matrix-element limit gives
+\[
+          \langle U\xi,A\eta\rangle=\langle U A\xi,\eta\rangle
+                    \qquad(\xi,\eta\in\mathcal H^\infty).
+\]
+Thus $\overline A U\xi=U A\xi$ by essential self-adjointness. Pass to the graph closure and apply the result also to $U^*$. This proves additivity. The modular-duality argument of theorem~\ref{20} gives affiliation of every field closure and uniqueness on the cover.
+\end{proof}
+
+Every quantity in \eqref{9.10} is a finite linear combination of the smeared vacuum functions constructed from the radial data. There is no hypothesis on the choice of a representing measure or on self-adjoint extensions in a larger Hilbert space.
+
+\section{Strict two-disk bounds and chiral locality}\label{sec:10}
+
+This section treats an ordinary simple unitary vertex operator algebra $V$ of CFT type, in its vacuum representation. Take $D=L_0$, $P=L_{-1}$ and $K=L_1$. With $a$ of weight $h$ write $a[m]=a_{(m+h-1)}$ so that $[D,a[m]]=-m a[m]$. For a Hermitian primary, $a[m]^*=a[-m]$. Write $\phi(f)$ for the circle smear with $\phi(1)=a[0]$, and $T(g)$ for the Virasoro field, with $T(1)=D$. The common domain is $\mathcal D=\mathcal H^\infty$. Strong locality refers to commutation of the von Neumann algebras of the closed smeared fields on disjoint intervals, together with polynomial energy bounds \cite{CKLW}.
+
+On the positive ray all identities needed for theorem~\ref{6} apply. Skew symmetry uses $-1$ in the second field, and the radial adjoint uses the PCT conjugation with the grading sign on a homogeneous vector. In particular $e^K j$ in the adjoint formula means $e^{L_1}(-1)^{L_0}\theta$ for the antiunitary PCT operator $\theta$. The product and iterate identities hold in the ordinary convergence regions by rationality \cite{Kac,LL}. To clarify the scope of that theorem in this setting, its proof needs only the exponential norm of the ordinary three-point coefficients at a common cutoff, the two radial identities and the bound on $K$. The exponential norm follows from the bounded pair by projecting $e^{P/2}$ as in the first paragraph of its proof. This gives \eqref{3.15} directly by summing unit bands. The initial bound for $Z(I,t_*)$ also follows directly from \eqref{3.15}. No higher-dimensional rotation group or primary reduction is required.
+
+\subsection{A zero-mode criterion}
+
+\begin{theorem}\label{22}
+Suppose the simple unitary VOA is polynomially energy bounded and is generated by the Virasoro vector, currents and Hermitian primary fields of integral weights $h>1$ satisfying
+\begin{equation}\label{10.1}
+ \|a[0]Q_N\|\le C_a(1+N)^h\log(2+N).
+\end{equation}
+Then it is strongly local.
+\end{theorem}
+
+The optimal global bound of \cite{CTW,CTWcorr} has exponent $h-1$. We use their diffeomorphism estimate before taking the limit at a vanishing test. The loss in \eqref{10.1} will be carried by an auxiliary field on which theorem~\ref{14} applies. The locality argument only invokes the strong locality of the stress tensor, whose smeared operators satisfy linear energy bounds.
+
+\begin{proof}
+Fix a nonnegative smooth $g$ supported inside a proper open interval, write $L=T(g)$ for its self-adjoint stress tensor, and put $A=\phi(g^{h-1})$ on $\mathcal D$. We use the standard integrated action of circle diffeomorphisms and the primary transformation law on smooth vectors \cite{CKLW,CTW}. The group $e^{itL}$ preserves $\mathcal D$, with locally uniform estimates on each graph norm, and commutes there with $A$ since the infinitesimal action on $g^{h-1}$ is zero. It also commutes there with every remote smear by the support of its flow. These facts use no strong locality of the primary fields.
+
+Let
+\begin{equation}\label{10.2}
+ F(L)=\int \chi(t)e^{itL}\,dt,\qquad
+          \chi\in C_c^\infty(\mathbb R)\text{ real and even}.
+\end{equation}
+This bounded self-adjoint operator preserves the smooth domain. For all nonnegative integers $j,k$,
+\begin{equation}\label{10.3}
+ \|H^j L^k F(L)\xi\|\le C_{j,k}\|H^j\xi\|\qquad(\xi\in\mathcal D).
+\end{equation}
+Indeed transfer the powers of $L$ to derivatives of $\chi$ and use the graph estimates for its group on a compact time interval. For those estimates one can also commute $H^j$ through the linear field $L$ on finite spectral truncations. The commutator is bounded by $C_j H^j$ in graph norm, since all successive $D$ commutators of $L$ have linear bounds. Gronwall's estimate and the strong limit give \eqref{10.3}.
+
+For $N\ge2$, let $g_\lambda=g+\lambda$, with $\lambda=l/N$, $1\le l\le h$ an integer. Write
+\[
+ m_\lambda=\frac1{2\pi}\int\frac{d\theta}{g_\lambda(e^{i\theta})},
+ \qquad L_\lambda=T(g_\lambda)=L+\lambda D .
+\]
+Here $m_\lambda\asymp N$ since $g$ vanishes on an open arc. The circle diffeomorphism with logarithmic angle derivative in the circle convention satisfying
+$\gamma'\circ\gamma^{-1}=m_\lambda g_\lambda$ is obtained by inverting the integral of $(m_\lambda g_\lambda)^{-1}$. The primary and stress transformation laws give
+\begin{equation}\label{10.4}
+ U_\lambda a[0] U_\lambda^*
+     =m_\lambda^{h-1}\phi(g_\lambda^{h-1}),\qquad
+ U_\lambda D U_\lambda^*=m_\lambda(L_\lambda+c_\lambda)
+\end{equation}
+on $\mathcal D$, where $c_\lambda=-\min\operatorname{sp} L_\lambda$ is bounded independently of $N$. In fact $L$ is bounded below by the stress tensor energy inequality \cite{FH}, $D\ge0$ and the vacuum expectation of $L_\lambda$ is zero. The scalar in \eqref{10.4} follows by comparing spectral minima. We record the uniform estimate
+\begin{equation}\label{10.5}
+ \|(1+L_\lambda+c_\lambda)^k F(L)Q_N\|\le C_k .
+\end{equation}
+To verify it expand the integer power on $\mathcal D$. In a word with $j$ factors $\lambda D$, commute each $L$ to the right. Each commutator with $D$ or a stress tensor is a stress tensor with a fixed smooth test plus a scalar by the Virasoro relations. This leaves at most $j$ stress tensors, including any $D$, followed by a power of $L$ and $F(L)$. The product of at most $j$ such tensors is bounded by the graph norm of order $j$, by commuting $D$ to the right and using linear energy estimates. Equation \eqref{10.3} now gives a cost at most $C_k\lambda^j(1+N)^j$, which is bounded. This proves \eqref{10.5} without assuming $L$ and $D$ commute.
+
+Since $a[0]$ preserves the energy levels, \eqref{10.1} gives a graph estimate with multiplier $(1+D)^h\log(2+D)$ by orthogonality. For $x\ge0$ and $m_\lambda\asymp N$ one has
+\[
+ m_\lambda^{1-h}(1+m_\lambda x)^h\log(2+m_\lambda x)
+       \le C N\log(2+N)(1+x)^{h+1}.
+\]
+Apply \eqref{10.4} and \eqref{10.5} to conclude
+\begin{equation}\label{10.6}
+ \|\phi(g_{l/N}^{h-1}) F(L)Q_N\|\le C N\log(2+N).
+\end{equation}
+For fixed $g$ the test $(g+z)^{h-1}$ is a polynomial in $z$ of degree $h-1$. Its value at zero is a fixed linear combination of its values at $1/N,\ldots,h/N$, by interpolation after rescaling. The coefficients depend only on $h$. It follows that
+\begin{equation}\label{10.7}
+ \|A F(L)Q_N\|\le C N\log(2+N)
+\end{equation}
+with no error from an approximation of the test.
+
+The auxiliary operator $AF(L)$ is symmetric and continuous on $\mathcal D$. Average it against any real smooth rotation kernel supported in a sufficiently small arc, keeping all translated supports in the chosen interval. Differentiating the kernel gives \eqref{7.1} by \eqref{10.7}. Thus its closure is self-adjoint and its group preserves $\mathcal D$ by theorem~\ref{14}. Two such averages in disjoint intervals commute on $\mathcal D$. Indeed the original primary smears commute there by algebraic locality and the energy bounds. Each stress group commutes with the other primary smear on $\mathcal D$ by its flow, and the two stress groups commute by their disjoint supports. Hence the products of averages commute there by smooth continuity. Theorem~\ref{14} now gives strong commutation. Include the real smeared currents and stress tensors themselves, which satisfy linear energy estimates and the same commutations at disjoint supports. For instance commutation of a remote current with the stress group follows by the flow or by differentiating on $\mathcal D$.
+
+
+Let $\mathcal B(I)$ be the von Neumann algebra generated by the spectral projections just constructed in $I$. These algebras are local and rotation covariant by construction. We show that the original primary smears in $I$ are affiliated with $\mathcal B(I)$. Let $U\in\mathcal B(I)'$ be unitary and take a smaller interval $I_0$ with closure inside $I$. For a smooth rotation approximate identity with small support put
+\[
+ U_\epsilon=\int \rho_\epsilon(t)e^{itD}U e^{-itD}\,dt .
+\]
+It commutes with $\mathcal B(I_0)$, and all its rotation derivatives are bounded by transferring them to $\rho_\epsilon$. In particular $U_\epsilon$ and its adjoint preserve $\mathcal D$. They commute on that domain with every averaged operator supported in $I_0$. For fixed $g$ supported in $I_0$ remove the rotation average, then take $\chi$ in \eqref{10.2} to an even approximate identity. Both limits hold on $\mathcal D$ in the smooth topology. We get $U_\epsilon A\xi=A U_\epsilon\xi$ on $\mathcal D$ and likewise for the adjoint of $U_\epsilon$.
+
+The tests $g^{h-1}$ span all smooth tests supported in $I_0$ over the complex numbers. For a real test $f$ take a nonnegative smooth bump $b$ equal to one near its support and supported in $I_0$. The coefficient of $z$ in $(b+zf)^{h-1}$ is $(h-1)f$, and interpolation uses only small real $z$ for which $b+zf\ge0$. Hence the commutation with $U_\epsilon$ holds for any such primary smear. Now take $U_\epsilon\to U$ strongly, using closedness on both graph components and the smooth core. The same holds for $U^*$. Every compactly supported test in $I$ is covered by such a smaller interval. This proves the desired affiliation. The generating quasi-primary criterion of \cite{CKLW} applies to the original generators, proving strong locality of $V$.
+\end{proof}
+
+\subsection{A criterion with strict separation only}
+
+\begin{theorem}\label{23}
+For a simple unitary vertex operator algebra of CFT type the following are equivalent.
+\begin{enumerate}
+ \item The algebra is strongly local.
+ \item For some sequence $r\uparrow1/2$ the bilinear operations
+ \[
+ (u,v)\longmapsto e^{-L_{-1}/2}Y(r^{L_0}u,1)r^{L_0}v
+ \]
+ are bounded on pairs of Hilbert unit balls, with an arbitrary finite bound at each radius.
+ \item For every homogeneous state $a$ of weight $h>0$ and every $\epsilon>0$ one has
+ $\|Q_N Y(a,1)Q_N\|\le C_{a,\epsilon}(1+N)^{h+\epsilon}$.
+ \item The algebra is polynomially energy bounded and every Hermitian primary of weight $h>1$ satisfies \eqref{10.1}.
+ \item Every homogeneous state of positive weight satisfies the third condition with $\epsilon=0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The first condition gives the second by the bilinear disk regularity of conformal nets and the VOA correspondence \cite{HTpair,HT}. In that implication one can even allow touching disks. Boundedness at $r=1/2$ implies uniformly bounded $K_r$ for $r<1/2$ by further input contractions $(2r)^D$. Thus the first condition also implies the fifth by \eqref{4.4}. The fifth implies the third. The second gives the third by theorem~\ref{6} and the chiral observations at the start of this section. We give the one-mode argument for the third implication to keep track of the exponent.
+
+Every individual mode block between energies $E$ and $E-m$ is bounded by the point compression with $N=2+E+|m|$. Distinct input energies have orthogonal outputs for a fixed mode. Thus all states satisfy polynomial mode bounds, including the polynomial dependence on the mode index. Fix a Hermitian primary $a$ of weight $h>1$. The ordinary commutator formula gives
+\[
+ [a[1],a[-1]]=\sum_{j\ge0}\binom{h}{j}(a_{(j)}a)[0].
+\]
+The $j=0$ term is replaced by the zero modes of derivatives of the terms with $j\ge1$, since skew symmetry implies
+\[
+ 2a_{(0)}a=\sum_{j=1}^{2h-1}\frac{(-1)^{j+1}}{j!}
+                         L_{-1}^j(a_{(j)}a).
+\]
+For a weight $r$ state $w$, $(L_{-1}w)[0]=-r w[0]$. Thus all needed undifferentiated states have weights at most $2h-2$. The third condition gives
+\[
+ \|[a[1],a[-1]]Q_N\|\le C_\epsilon(1+N)^{2h-2+\epsilon}.
+\]
+By adjunction the squared norm of $a[-1]$ on energy $E$ is at most its squared norm on energy $E-1$ plus the norm of this commutator on $V_E$. Iteration from the bottom shows that $a[1]$ satisfies a global energy bound of order $h-1/2+\epsilon/2$. The one-mode transfer for primary fields \cite{CTW,CTWcorr} gives the same order for $a[0]$. Taking $0<\epsilon<1$ proves the fourth condition.
+
+Finally the Virasoro vector and primary fields generate the unitary algebra. At each energy take the orthogonal complement of the spans of $L_{-k}$ applied to lower levels, $k\ge1$. This complement consists of Virasoro primaries and its Hermitian real form spans it over $\mathbb C$. Include the weight-one directions as currents. Theorem~\ref{22} proves the first condition.
+\end{proof}
+
+The implication from strict separation to strong locality uses neither a bound uniform in $r$ nor boundedness in the Hilbert tensor norm. It therefore also applies if the stronger tensor norm estimate is known for every strictly separated pair. The reverse implication above uses the bilinear statement of \cite{HTpair,HT}. We make no claim that strong locality forces a tensor norm estimate without further hypotheses. In dimensions $d\ge3$, theorem~\ref{6} still gives \eqref{4.3}. The use of a local stress tensor and arbitrary circle diffeomorphisms in theorem~\ref{22} is specific to the chiral application.
+
+
+For generators of bounded weight the test can be made at just one radius. The endpoint in the following statement uses the exact exponent at fixed radius in theorem~\ref{6}.
+
+\begin{corollary}\label{24}
+Suppose the simple unitary VOA of CFT type is generated by its stress tensor, currents and Hermitian primaries of weights $2\le h\le H_0$, with $H_0\ge2$. Then strong locality is equivalent to boundedness of the bilinear operation in theorem~\ref{23} at the one strictly separated radius
+\begin{equation}\label{10.8}
+                   r=2^{-1-1/(2H_0-2)} .
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Strong locality gives the bound as in theorem~\ref{23}. Conversely take $p=-\log_2 r$. Theorem~\ref{6} gives polynomial bounds for all states and exponent $p k$ for a state of weight $k\ge1$. In the commutator $[a[1],a[-1]]$ use the same skew-symmetry substitution as above. The remaining zero modes have energy order at most $p(2h-2)$. Iteration of the squared norm and the one-mode transfer give order
+\[
+       \frac{p(2h-2)+1}{2}=h-\tfrac12+\frac{h-1}{2H_0-2}\le h
+\]
+for $a[0]$. This implies \eqref{10.1} for each prescribed generator. Theorem~\ref{22} applies.
+\end{proof}
+
+For instance, when $H_0=2$ the radius in \eqref{10.8} is $1/(2\sqrt2)$. The criterion concerns the full Hilbert unit balls at that one geometry, including high-energy superpositions. No finite verification of the bilinear bound is implied.
+
+\section{The two-ball threshold for generalized free scalars}\label{sec:11}
+
+The disk test has a different status in higher dimensions. We can evaluate it on the entire Hilbert space of a family of generalized free fields. The distinction between a bilinear bound and a Hilbert tensor bound is essential even for this example.
+
+\begin{theorem}\label{25}
+Take independent real generalized free scalars of weights $h_i\ge(d-2)/2$ with only finitely many species below each cutoff. In their bosonic Wick algebra the following conditions are equivalent.
+\begin{enumerate}
+\item Every $h_i$ is at least one.
+\item The bilinear maps \eqref{4.1} are bounded along some sequence $r\uparrow1/2$.
+\item For every $0<r\le1/2$ the map \eqref{4.1} has bilinear norm one.
+\end{enumerate}
+At contact the assertion concerns the extension from finite matrix elements. Consequently in $d\ge4$ the estimate \eqref{4.2} holds with $p=1$ for this entire class, with no heat trace hypothesis. In $d=3$ a single species with $1/2\le h<1$ makes the map unbounded at every sufficiently large strict radius.
+\end{theorem}
+
+\begin{proof}
+We use the Wick realization of the examples in \cite{Mori,Disk}. On the real one-particle space let $U_\pm=e^{\pm P_e/2}r^D$. Define $C$ by the vacuum contraction of the two inputs, with the positive centre first. Thus $\langle x,Cy\rangle$ is the vacuum coefficient of \eqref{4.1} on real one-particle vectors. On the direct sum of the output and the two inputs form the symmetric matrix
+\begin{equation}\label{11.1}
+ M_r=\begin{pmatrix}
+ 0&U_+&U_-\\ U_+^*&0&C\\ U_-^*&C^*&0
+ \end{pmatrix}.
+\end{equation}
+We first work with finite compressions. For real vectors $z=(z_0,z_+,z_-)$ the generating series of the three-slot form on unnormalized exponential vectors is
+$\exp(\langle z,M_r z\rangle/2)$. Indeed there are no contractions within a slot. The two surviving one-particle legs give the first row and the input contraction gives the remaining edge. We use the trilinear extension of the real pairing, conjugating the bra when returning to the complex Hilbert pairing.
+
+A finite bilinear bound forces $-1\le M_r\le1$. Evaluate the series on $t z$ and $it z$ for $t$ real and let $t$ tend to infinity. The product of the three input norms is $\exp(t^2\|z\|^2/2)$ in both cases. The evaluations follow from continuity by summing the entire exponential-vector series in each finite mode space.
+
+Conversely suppose $-1\le M_r\le1$. On a finite compression take jointly Gaussian coordinates with covariance $I+M_r$. Each slot has standard Gaussian law. The isometry from symmetric Fock space to Gaussian polynomials takes a real exponential vector with parameter $v$ to $\exp(v\cdot X-\|v\|^2/2)$, as follows by computing inner products. Taking expectations of the three polynomials therefore gives the indicated form by equality of generating series. Since $I+M_r\le 2I$, Gaussian H\"older with exponents $(2,2,2)$ \cite{CDP} bounds this expectation by the product of the three norms. Degenerate covariance follows also by scaling $M_r$ up to the endpoint. Increasing the finite spaces gives the same estimate on the algebraic Fock space and then on its completion. The vacuum gives equality. No determinant over the species occurs.
+
+It remains to evaluate a one-particle norm. Write $M=M_{1/2}$. For $r<1/2$ the matrix $M_r$ is $M$ sandwiched by the direct sum of $1,(2r)^D,(2r)^D$. Hence a contracting sequence at strict radii gives a contraction at contact by passage to finite matrix elements, and a contraction at contact gives all the strict bounds.
+
+Split one species into line strings as in the proof of theorem~\ref{6}. A lowest weight $\lambda$ is $h_i+n$ with $n$ a nonnegative integer. Choose real orthonormal lowest vectors diagonalizing the spatial reflection in $j_e$ with signs $\sigma=\pm1$. This is possible since the reflection sends $K_e$ to $-K_e$. Its sign on level $k$ is $\sigma(-1)^k$. The primary scalar string has $\sigma=1$. Use the reproducing kernel model
+\[
+ k_x(z)=(1-xz)^{-2\lambda},\qquad
+ e_k(z)=\sqrt{(2\lambda)_k/k!}\,z^k,\quad -1<x<1.
+\]
+Here the $e_k$ are orthonormal and the real kernels span densely. On each string denote by $T_g$ the weighted composition $F(z)\mapsto |g'(z)|^\lambda F(g(z))$ on the real diameter, with the positive multiplier continued holomorphically. At contact the three blocks are
+\begin{equation}\label{11.2}
+ U_\pm^*=T_{(\pm1+z)/2},\qquad
+ U_\pm=T_{z/(2\mp z)},\qquad
+ C=\sigma T_{1/(2+z)} .
+\end{equation}
+The first two follow from $K_e=\partial_z$ and $P_e=z^2\partial_z+2\lambda z$. For the third, \eqref{3.6} and creation give $Cy=r^D e^{-P_e}e^{-K_e}j_e r^D y$ on real vectors. Its value is $\sigma(r/(1+rz))^{2\lambda}y(r/(1+rz))$. This also shows that the different strings do not mix.
+
+Each block is bounded. For an affine disk map with strict image, real automorphisms of the unit disk on both sides reduce it to a concentric dilation. Indeed one may first centre the real diameter endpoints of the image at opposite points by a real disk automorphism. The automorphisms act unitarily by the kernel identity and a dilation of ratio $s$ acts by $s^{\lambda+k}$ on $e_k$. Approximation by strict images gives the contraction bound for the tangent affine maps on kernel pairings. The remaining blocks follow by adjunction and the changes of coordinates below, which may first be made on real kernel pairings.
+
+Set $L_a(z)=(z+a)/(1+az)$. Conjugate $M$ by the unitary with entries $1,T_{L_{-1/3}},T_{L_{1/3}}$ in that order, multiplying by its inverse on the right. Write
+\[
+ g_+(z)=\frac{1+z}{3-z},\qquad
+ g_-(z)=-\frac{1-z}{3+z}.
+\]
+The output row now has $T_{g_+},T_{g_-}$, the reverse edges have the same respective maps, and the edge from the negative input to the positive row has $\sigma T_{-g_-}$. Its reverse is $\sigma T_{-g_+}$. For example $L_{1/3}(z/(2-z))=g_+(z)$ and $L_{-1/3}(1/(2+L_{-1/3}(z)))=-g_-(z)$. These identities identify the last two blocks with bounded maps up to reflection of the argument. Call the conjugated matrix $B$.
+
+For real $-1<z<1$ put $p_\pm=(1\pm z)/2$ and $b_\gamma(z)=(1-z^2)^{-\gamma}$. Direct substitution yields
+\begin{equation}\label{11.3}
+ \frac{T_{\pm g_\pm} b_\gamma(z)}{b_\gamma(z)}
+       =p_\pm^\gamma(2-p_\pm)^{-2(\lambda-\gamma)} .
+\end{equation}
+Either sign of the argument gives the same formula. Every row uses one of each of the two $p$'s. If $\lambda\ge1$, the sum at $\gamma=\lambda$ is at most one. Thus whenever the three entries of a vector are bounded in absolute value on the diameter by $c b_\lambda$, the same is true of all its iterates under $B$. Apply this to one kernel $k_x$ in a single slot. Evaluation at $x$ in that slot gives a uniform bound on its pairing with every even power of $B$. By the spectral theorem this vector has no spectral mass outside $[-1,1]$. Density proves $\|B\|\le1$. This argument does not require $b_\lambda$ itself to belong to the Hilbert space.
+
+Suppose now $h_i=\lambda<1$ and take its primary string. Choose $\max(0,2\lambda-1)<\gamma<\lambda$. The function $b_\gamma$ belongs to the Hilbert space since its squared norm is
+\[
+ \sum_{n\ge0}\left(\frac{(\gamma)_n}{n!}\right)^2
+                   \frac{(2n)!}{(2\lambda)_{2n}},
+\]
+whose terms at infinity are $O(n^{2\gamma-2\lambda-1})$. For $0<p<1$ we have $2-p<1/p$ and $2\lambda-\gamma<1$. Thus $p^\gamma(2-p)^{-2(\lambda-\gamma)}>p$. On the vector $F$ with all three entries $b_\gamma$ we have $BF>F$ pointwise on the real diameter.
+
+To transfer this strict inequality to the Hilbert pairing, take $(s,t,1-s-t)$ with Dirichlet parameters $(\gamma,\gamma,2\lambda-2\gamma)$. Then
+\[
+ b_\gamma(z)=\mathbb E\, k_{s-t}(z).
+\]
+Indeed expanding in $s z$ and $-t z$, the Dirichlet moments cancel the factor $(2\lambda)_{m+n}$ and give $(1-z)^{-\gamma}(1+z)^{-\gamma}$. For $0<\rho<1$ the expectation of $k_{\rho(s-t)}$ is a Hilbert integral equal to $b_\gamma(\rho z)$ and converges in norm as $\rho\uparrow1$ by the series above. Pair with $BF-F$ and use Fatou's lemma on the positive evaluations to obtain $\langle F,BF-F\rangle>0$. Thus $M$ is not a contraction. A strict violating vector may be approximated by finite modes, so the violation persists for all strict radii sufficiently close to contact. This proves the theorem.
+\end{proof}
+
+For example, let the weight $j+d$ have multiplicity $\lceil e^{j^2}\rceil$ for $j\ge1$. The bilinear norm at contact is one, while the single-particle states alone make every positive-temperature trace infinite. In the vacuum row of a strict pair, matching scalar primary states of weight $h_i$ contribute $r^{2h_i}$. The sum of their squared contributions diverges at every $r>0$, excluding a bounded functional on the Hilbert tensor product. At the other extreme, the ordinary three-dimensional massless scalar has a local Weyl net even though the bilinear bound fails near contact. Thus the strict sequence in theorem~\ref{6} is a genuine restriction in higher dimensions.
+
+\section{Conclusion}
+
+The three-point test of theorem~\ref{1} can be made with all energies large and comparable. The projection in each variable and the change of separation in the proof are both important for this reduction. A single bounded pair operation gives estimates uniform also in the label, and bisection of the input window recovers the dimensional exponent under a summable approach to contact. For independent scalar Wick theories the two-ball criterion has a sharp weight threshold, even when there is no finite heat trace. The single-line test is useful when only selected self products are known. It also detects a tensor factor without an analytic hypothesis on its complement.
+
+The resulting reconstruction has three levels. Subexponential compressed norms give analytic Euclidean operations. Polynomial norms give closable fields with arbitrary mixed products on a common smooth domain. Control of the evolution generated by a smaller family then gives local von Neumann algebras. For scalar generators a fourth-power polynomial approximation on one profile per generator suffices by reduction of the closed graphs. The chiral argument identifies a regime where the disk test supplies all the needed information. In higher dimensions it remains to derive a sufficient bound for local generators from less restrictive binary data, or to exhibit a positive conformal algebra where that passage fails. The presence of a local stress tensor is a separate question.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{6pt plus .2ex minus .05ex}
+\bibitem{Nik}
+N.M.~Nikolov, \emph{Vertex Algebras in Higher Dimensions and Globally Conformal Invariant Quantum Field Theory}, Commun.\ Math.\ Phys.\ \textbf{253} (2004) 283, \arxiv{hep-th/0307235}.
+\bibitem{BN}
+B.N.~Bakalov and N.M.~Nikolov, \emph{Reconstruction of vertex algebras in even higher dimensions}, Ann.\ Henri Poincar\'e \textbf{25} (2024) 3927, \arxiv{2209.02421}.
+\bibitem{Mori}
+Y.~Moriwaki, \emph{Higher-dimensional full vertex algebras and systems of conformally covariant correlation functions}, \arxiv{2609.37949v2}.
+\bibitem{Disk}
+Y.~Moriwaki, \emph{Conformally flat factorization homology in Ind-Hilbert spaces and Conformal field theory}, \arxiv{2602.08729v3}.
+\bibitem{AMT}
+M.S.~Adamo, Y.~Moriwaki and Y.~Tanimoto, \emph{Osterwalder-Schrader axioms for unitary full vertex operator algebras}, \arxiv{2407.18222}.
+\bibitem{KQR}
+P.~Kravchuk, J.~Qiao and S.~Rychkov, \emph{Distributions in CFT II. Minkowski Space}, JHEP \textbf{08} (2021) 094, \arxiv{2104.02090}.
+\bibitem{OAIscale}
+OpenAI, \emph{Scale and conformal symmetry in four-dimensional operational quantum field theory}, \href{https://github.com/openai/math/blob/main/preprints/Scale-and-conformal-symmetry-in-four-dimensional-operational-quantum-field-theory-September-26-2026/main.pdf}{OpenAI Math, 26 September 2026}.
+\bibitem{Nakayama}
+Y.~Nakayama, \emph{Lecture Notes on OpenAI paper \textquotedblleft Scale and conformal symmetry in four-dimensional operational quantum field theory\textquotedblright}, \arxiv{2611.39283}.
+\bibitem{CKLW}
+S.~Carpi, Y.~Kawahigashi, R.~Longo and M.~Weiner, \emph{From vertex operator algebras to conformal nets and back}, Mem.\ Amer.\ Math.\ Soc.\ \textbf{254} (2018) no.~1213, \arxiv{1503.01260}.
+\bibitem{CTW}
+S.~Carpi, Y.~Tanimoto and M.~Weiner, \emph{Local energy bounds and strong locality in chiral CFT}, Commun.\ Math.\ Phys.\ \textbf{390} (2022) 169, \arxiv{2103.16475}.
+\bibitem{CTWcorr}
+S.~Carpi, Y.~Tanimoto and M.~Weiner, \emph{Correction to: Local energy bounds and strong locality in chiral CFT}, Commun.\ Math.\ Phys.\ \textbf{402} (2023) 2129, \doiurl{10.1007/s00220-023-04791-w}.
+\bibitem{HTnet}
+A.G.~Henriques and J.E.~Tener, \emph{Every conformal net has an associated unitary VOA}, \arxiv{2507.20735}.
+\bibitem{OAIvoa}
+OpenAI, \emph{Strongly rational unitary vertex operator algebras and conformal nets}, \href{https://github.com/openai/math/blob/main/preprints/Strongly-rational-unitary-vertex-operator-algebras-and-conformal-nets-September-25-2026/paper.pdf}{OpenAI Math, 25 September 2026}.
+\bibitem{HTpair}
+A.G.~Henriques and J.E.~Tener, \emph{A genus zero functorial CFT associated to the vacuum sector of a conformal net}, \arxiv{2608.24437}.
+\bibitem{HT}
+A.G.~Henriques and J.E.~Tener, \emph{Integrable VOAs}, \arxiv{2612.14770}.
+\bibitem{GW}
+R.~Goodman and N.R.~Wallach, \emph{Symmetry, Representations, and Invariants}, Grad.\ Texts in Math.\ \textbf{255}, Springer (2009).
+\bibitem{Nelson}
+E.~Nelson, \emph{Analytic vectors}, Ann.\ Math.\ \textbf{70} (1959) 572.
+\bibitem{FS}
+M.~Flato, J.~Simon, H.~Snellman and D.~Sternheimer, \emph{Simple facts about analytic vectors and integrability}, Ann.\ Sci.\ \'Ec.\ Norm.\ Sup\'er.\ \textbf{5} (1972) 423.
+\bibitem{Treves}
+F.~Trèves, \emph{Topological Vector Spaces, Distributions and Kernels}, Academic Press (1967).
+\bibitem{DLMF}
+NIST, \emph{Digital Library of Mathematical Functions}, \href{https://dlmf.nist.gov/}{National Institute of Standards and Technology}.
+\bibitem{HR}
+M.~Hogervorst and S.~Rychkov, \emph{Radial coordinates for conformal blocks}, Phys.\ Rev.\ D \textbf{87} (2013) 106004, \arxiv{1303.1111}.
+\bibitem{PQR}
+S.~Pal, J.~Qiao and S.~Rychkov, \emph{Twist accumulation in conformal field theory. A rigorous approach to the lightcone bootstrap}, \arxiv{2212.04893}.
+\bibitem{VR}
+B.C.~van Rees, \emph{Theorems for the lightcone bootstrap}, SciPost Phys.\ \textbf{18} (2025) 207, \arxiv{2412.06907}.
+\bibitem{DR}
+M.~D\"utsch and K.-H.~Rehren, \emph{Generalized free fields and the AdS-CFT correspondence}, Ann.\ Henri Poincar\'e \textbf{4} (2003) 613, \arxiv{math-ph/0209035}.
+\bibitem{SW}
+R.F.~Streater and A.S.~Wightman, \emph{PCT, Spin and Statistics, and All That}, Princeton University Press (2000).
+\bibitem{VZS}
+V.S.~Vladimirov, V.V.~Zharinov and A.G.~Sergeev, \emph{Bogolyubov's \textquotedblleft edge of the wedge\textquotedblright\ theorem, its development and applications}, Russ.\ Math.\ Surv.\ \textbf{49} (1994) no.~5, 51.
+\bibitem{RS1}
+M.~Reed and B.~Simon, \emph{Methods of Modern Mathematical Physics I. Functional Analysis}, revised ed., Academic Press (1980).
+\bibitem{DF}
+W.~Driessler and J.~Fr\"ohlich, \emph{The reconstruction of local observable algebras from the Euclidean Green's functions of relativistic quantum field theory}, Ann.\ Inst.\ H.\ Poincar\'e A \textbf{27} (1977) 221.
+\bibitem{OS1}
+K.~Osterwalder and R.~Schrader, \emph{Axioms for Euclidean Green's functions}, Commun.\ Math.\ Phys.\ \textbf{31} (1973) 83.
+\bibitem{OS2}
+K.~Osterwalder and R.~Schrader, \emph{Axioms for Euclidean Green's functions II}, Commun.\ Math.\ Phys.\ \textbf{42} (1975) 281.
+\bibitem{BGL}
+R.~Brunetti, D.~Guido and R.~Longo, \emph{Modular Structure and Duality in Conformal Quantum Field Theory}, Commun.\ Math.\ Phys.\ \textbf{156} (1993) 201, \arxiv{funct-an/9302008}.
+\bibitem{Simon}
+B.~Simon, \emph{The classical moment problem as a self-adjoint finite difference operator}, Adv.\ Math.\ \textbf{137} (1998) 82, \arxiv{math-ph/9906008}.
+\bibitem{Kac}
+V.G.~Kac, \emph{Vertex Algebras for Beginners}, 2nd ed., Univ.\ Lecture Ser.\ \textbf{10}, AMS (1998).
+\bibitem{LL}
+J.~Lepowsky and H.~Li, \emph{Introduction to Vertex Operator Algebras and Their Representations}, Birkh\"auser (2004).
+\bibitem{FH}
+C.J.~Fewster and S.~Hollands, \emph{Quantum energy inequalities in two-dimensional conformal field theory}, Rev.\ Math.\ Phys.\ \textbf{17} (2005) 577, \arxiv{math-ph/0412028}.
+\bibitem{CDP}
+W.-K.~Chen, N.~Dafnis and G.~Paouris, \emph{Improved H\"older and reverse H\"older inequalities for correlated Gaussian random vectors}, \arxiv{1306.2410}.
+
+\bibitem{WZ43}
+W.~Zeng,
+\href{https://fresent2.github.io/papers/higher-dimensional-vertex-algebras/}{\emph{Unitary Reconstruction of Higher-Dimensional Vertex Algebras: Energy Bounds, Locality and Obstructions}}, preprint (2026).
+
+\end{thebibliography}
+\end{document}

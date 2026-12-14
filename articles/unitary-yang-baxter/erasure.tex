@@ -1,0 +1,82 @@
+\section{When different enhancements give the same trace}\label{sec:8}
+
+Let
+\[
+ \mathcal H=\{g\in GL(V):[R,g\otimes g]=0\},\qquad
+ \mathcal A=\operatorname{span}_{\C}(\mathcal H^\circ).
+\]
+The identity component is taken in the usual topology. Its linear span is an algebra. The group is closed under adjoints because $R$ is unitary. In particular its Lie algebra is the complexification of the Lie algebra of the unitary stabilizer. The invertible elements of $\mathcal T(R)$ belong to $\mathcal H^\circ$, by varying the nonzero scalar on each simultaneous eigenspace. In the notation of theorem~\ref{11}, this includes $\mu_0$.
+
+\begin{theorem}\label{19}
+Suppose $(\mu,\alpha,\beta)$ is an invertible enhancement of a unitary braid operator and $\mu\in\mathcal A$. For every $n$ and every $x$ in the braid-image algebra,
+\begin{equation}\label{8.1}
+ \Tr(x\mu^{\otimes n})=\Tr(x\mu_0^{\otimes n}).
+\end{equation}
+In particular, if $\mathcal H$ is connected, the normalized invariant is independent of the enhancing matrix at fixed $\alpha,\beta$. No diagonalizability hypothesis is required.
+\end{theorem}
+
+The proof uses only the crossing of a block of strands with one additional strand. Write $S_i=R_i^{-1}$ and put $U_k=S_1\cdots S_k$ on $k+1$ sites. For $k\ge1$ define
+\begin{equation}\label{8.2}
+ \mathcal C_k=\{x\in\End(V^{\otimes k}):
+ U_k(x\otimes I)U_k^*=I\otimes x\}.
+\end{equation}
+This is a unital $*$-algebra. It contains the braid-image algebra, since the indicated conjugation sends $R_i$ to $R_{i+1}$ for $i<k$. The sets $\mathcal C_k$ need not be identified with the braid-image algebras.
+
+\begin{lemma}\label{20}
+For $k\ge2$, either end of an operator in $\mathcal C_k$ may be traced against any $h\in\mathcal A$. The resulting operator belongs to $\mathcal C_{k-1}$.
+\end{lemma}
+\begin{proof}
+First take a positive definite $h\in\mathcal H$ and set $\phi(y)=\Tr(hy)/\Tr h$. Use the inner product $\phi^{\otimes j}(x^*y)$ on $j$ sites. Conjugation by a braid is isometric, and applying $\phi$ to a single site and reinserting $I$ there is an orthogonal projection. Both assertions follow directly from the product form of the state and the commutation with $h\otimes h$.
+
+For $x\in\mathcal C_k$ set $c=(\phi\otimes{\rm id}^{\otimes(k-1)})(x)$. With $W=S_2\cdots S_k$, we have
+\[
+ W(x\otimes I)W^*=S_1^*(I\otimes x)S_1.
+\]
+Apply $\phi$ to the first two sites. On the right this gives $c$. On the left the first contraction gives $W(c\otimes I)W^*$ on the remaining sites, and the second contraction gives $c$. Thus the orthogonal projection of $W(c\otimes I)W^*$ onto operators trivial on the first remaining site is $I\otimes c$. The norm is unchanged. It follows that $W(c\otimes I)W^*=I\otimes c$, the condition for $c\in\mathcal C_{k-1}$.
+
+For the other end write $U_k=U_{k-1}S_k$. Then
+\[
+ S_k(x\otimes I)S_k^*=U_{k-1}^*(I\otimes x)U_{k-1}.
+\]
+Apply $\phi$ to the last two sites. The same norm argument gives $U_{k-1}^*(I\otimes c')U_{k-1}=c'\otimes I$ with $c'$ the last-site contraction.
+
+For the extension, membership of either unnormalized contraction in $\mathcal C_{k-1}$ is a system of complex linear equations in $h$. Each equation holds on all positive definite elements of $\mathcal H$. Its Lie algebra is
+\[
+ \{X:[R,X\otimes I+I\otimes X]=0\},
+\]
+a complex vector space closed under adjoints, with a real form consisting of the Hermitian elements. Evaluating a linear equation on $\exp X$ gives a holomorphic function vanishing on this real form. Successive continuation in real basis coordinates gives vanishing on the complex Lie algebra, hence near the identity of $\mathcal H$. By holomorphic continuation on the connected complex matrix group $\mathcal H^\circ$ it vanishes on that component. Linearity proves the assertion for the span.
+\end{proof}
+
+\begin{proof}
+We now establish \eqref{8.1}.
+For $a\in\mathcal C_1$ the choice of the inverse crossing in \eqref{8.2} gives $(a\otimes I)R=R(I\otimes a)$. Put $K=\mu-\mu_0$. The equation $L_+(K)=0$ implies
+\[
+ 0=\Tr\big((a\otimes I)R(I\otimes K)\big)
+  =\Tr\big(R(I\otimes aK)\big)=\Tr(TaK).
+\]
+The last equality uses $\Tr_1 R=T$ from theorem~\ref{8}. Since $T^{-1}\in\mathcal C_1$, replace $a$ by $T^{-1}a$ to obtain $\Tr(aK)=0$ for all $a\in\mathcal C_1$.
+
+Telescope the difference in \eqref{8.1}. In a term with $K$ in slot $j$, contract the $j-1$ sites to its left successively from the left and the $n-j$ sites to its right successively from the right. All their weights are $\mu$ or $\mu_0$, both in $\mathcal A$. By lemma~\ref{20} the last contraction is $\Tr(aK)$ for $a\in\mathcal C_1$, so every term vanishes.
+\end{proof}
+
+One useful sufficient condition is that the diagonalizable part $\mu_s$ of $\mu$ have eigenvalues with no torsion in the multiplicative group they generate. Indeed the Zariski closure of its powers is then a connected torus. More elementarily, write its eigenvalues as Laurent monomials in generators of this free abelian group. Replacing the generators by arbitrary nonzero complex parameters preserves every product equality, hence the commutation relation with $R$. This connects $\mu_s$ to the identity. The commuting unipotent part $\mu_u$ always lies in $\mathcal H^\circ$, since the polynomial powers $\exp(t\log\mu_u)$ satisfy compatibility at all integer $t$ and hence for all $t$.
+
+For clarity, $\mu_s,\mu_u$ both belong to $\mathcal H$. The multiplicative Jordan decomposition of $\mu\otimes\mu$ has factors $\mu_s\otimes\mu_s$ and $\mu_u\otimes\mu_u$, and these are polynomials in $\mu\otimes\mu$. Even without the span hypothesis,
+\begin{equation}\label{8.3}
+ \Tr(x\mu^{\otimes n})=\Tr(x\mu_s^{\otimes n}).
+\end{equation}
+Indeed $x\mu_s^{\otimes n}$ commutes with the nilpotent $\mu_u^{\otimes n}-I$, so their product is nilpotent. This trace identity alone does not assert either weighted partial trace equation for $\mu_s$.
+
+The matrix selection rule also has a form covering all resonances. In a basis diagonalizing $\mu_s$ write $V=\bigoplus_\lambda V_\lambda$ and $N=\log\mu_u$. Compatibility is equivalent to invariance of every space
+\[
+ H_z=\bigoplus_{\lambda\kappa=z} V_\lambda\otimes V_\kappa
+ \quad\text{and}\quad
+ [R,N\otimes I+I\otimes N]=0 .
+\]
+The first condition refers to blocks of the semisimple factor. The second follows by taking the finite logarithm of the unipotent factor, and conversely exponentiation recovers it. In these coordinates, for each $\lambda$ the remaining two equations are
+\begin{equation}\label{8.4}
+ \sum_\kappa\kappa\,\Tr_{V_\kappa}
+ \left((R^{\pm1})_{\lambda\kappa,\lambda\kappa}
+ (I\otimes e^{N|_{V_\kappa}})\right)=\alpha^{\pm1}\beta I_{V_\lambda}.
+\end{equation}
+A nonzero partial trace term keeps its second label, so it must keep its first label as well. These are necessary and sufficient block tests for a fixed $R$, including coincident products, repeated eigenvalues and Jordan blocks. For a nonorthogonal change of basis the original Hilbert form must be transported too. This is not a local unitary conjugation.

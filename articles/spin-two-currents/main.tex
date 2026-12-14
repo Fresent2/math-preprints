@@ -1,0 +1,883 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{jheppub}
+\usepackage{amsthm}
+\usepackage{mathtools}
+\usepackage{microtype}
+\usepackage{hyperref}
+\makeatletter
+\renewcommand{\@fpheader}{}
+\makeatother
+\renewcommand{\afterLogoSpace}{}
+\renewcommand{\afterProceedingsSpace}{\vspace*{1.1cm}}
+\renewcommand{\afterRuleSpace}{\vspace{24pt}}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,
+ pdfborder={0 0 0},pdfsubject={Conformal field theory and mathematical physics}}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Spin-two current algebras in three dimensions}
+\author{Wentao Zeng}
+\preprint{13 December 2026}
+
+\abstract{We classify the real algebra carried by the conserved
+spin-two primaries of a three-dimensional unitary conformal theory
+with a locally finite radial spectrum and the usual surface Ward
+identities. Multiplication is the spin-two primary projection of
+a dilation charge, divided by three. The algebra is a direct sum
+of Hermitian matrix algebras over the real numbers, the complex
+numbers and the quaternions with their Jordan products. All these
+algebra types occur. Idempotents give commuting conformal actions.
+Between two primitive components the mixed conserved tensors, if
+present, belong to products of singleton representations and force
+conserved currents at every even spin in each component. For a
+simple scalar of dimension below one, saturation of the spin-two
+weight by the Ward coefficient of the physical stress tensor is
+equivalent to uniqueness of the stress tensor. This criterion does
+not require the scalar to generate the theory.}
+\keywords{Conformal Field Theory, Space-Time Symmetries, Global Symmetries}
+\hypersetup{pdfauthor={Wentao Zeng},
+  pdftitle={Spin-two current algebras in three dimensions}}
+\input{mathchars.tex}
+\begin{document}
+\maketitle
+
+\section{Introduction}\label{sec:1}
+
+How many independent conformal actions can be extracted from the
+conserved spin-two primaries of a local conformal theory? When
+there are exactly two such primaries, Maldacena and Zhiboedov
+\cite{MZ} found a basis of two mutually decoupled stress
+tensors. They also pointed out a difficulty with simply iterating
+the two-current argument. Two free real scalars have three
+conserved spin-two currents. The third mixes the two scalars.
+In higher dimensions the question of several currents also
+arises in the discussion of higher-spin symmetry in
+\cite{Alba}. We consider three dimensions, with an arbitrary
+finite number of currents and with no spacetime parity assumption.
+
+Let $\mathcal J$ denote the real vector space of conserved
+symmetric traceless spin-two primaries of dimension three.
+The physical stress tensor is $T$, normalized to generate
+translations. Let $D_A$ be the dilation flux of $A\in\mathcal J$
+and $\Pi$ the orthogonal projection onto the spin-two primary
+states of dimension three. Identify fields with their states at
+the origin. Define a bilinear product by
+\begin{equation}\label{1.1}
+                     A\circ B=\tfrac13\Pi D_A B.
+\end{equation}
+This definition is componentwise in the spin indices. Since $D_A$
+commutes with ordinary rotations the result is a single current.
+Use the positive inner product on $\mathcal J$ from two-point
+coefficients.
+
+\begin{theorem}\label{1}
+Under the assumptions in section~\ref{sec:2}, the product
+\eqref{1.1} is a Euclidean Jordan product with unit $T$.
+As a real unital algebra it is a finite direct sum of
+\begin{equation}\label{1.2}
+ \operatorname{Herm}_r(\mathbb F),\qquad
+ \mathbb F=\mathbb R,\mathbb C,\mathbb H,\qquad
+ A\circ B=(AB+BA)/2 .
+\end{equation}
+The metric on each simple summand is a positive multiple
+of $\operatorname{Re}\operatorname{tr}(AB)$. All the unital
+algebra types in \eqref{1.2} and their finite direct sums
+occur.
+\end{theorem}
+
+The theorem concerns the algebra type. It leaves open the possible
+normalizations of the metric in a given class of theories. We will
+also prove the following representation-theoretic statement.
+
+\begin{theorem}\label{2}
+Choose a decomposition of $T$ into primitive orthogonal
+idempotents $e_i$. Their conformal charges commute between
+different $i$ and add to the full conformal generators. The
+states trivial under every action except the $i$-th form a
+local vacuum subtheory with unique stress tensor $e_i$.
+The vacuum correlators of these subtheories factorize.
+Their product can admit additional fields in the full theory.
+
+If a conserved spin-two current mixes two primitive components,
+the two actions on its joint module are both scalar singletons
+or both spinor singletons. For the given pair the type is common
+to all such currents. Each of the two subtheories then has a
+conserved current of every even spin $s\geq2$.
+\end{theorem}
+
+Here a singleton means a positive-energy irreducible representation
+with lowest dimension and spin $(1/2,0)$ or $(1,1/2)$. A product
+of singletons can occur in the full state space without either
+singleton occurring separately. The tensor product mechanism
+is the one in the Flato--Fronsdal decomposition \cite{FF}.
+We will derive the part needed here directly. Mixed currents in
+theorem~\ref{2} are the off-diagonal spaces of
+\eqref{1.2} in the frame of the chosen idempotents.
+
+The basic step is a local Ward identity for one spin-two
+current acting on itself. It produces the charge of a
+conformal component whenever the current is idempotent.
+Spin-one charges rotate these components. This provides a
+diagonalization argument before a Jordan identity has been
+established. A further constraint from the spin-one charges
+eliminates the exceptional Jordan algebra and all spin factors
+other than those already in \eqref{1.2}. Our proof uses
+the classification of Euclidean Jordan algebras
+\cite{JvNW,FK}. It does not use a classification of theories
+with higher-spin symmetry.
+
+For the scalar bootstrap the question is which currents one
+sees in a given OPE. Ward identities enter both the scalar
+and external-stress problems \cite{Review,DY,Chang}. A count
+for theories generated by low scalars was obtained in
+\cite{Mixed}. In section~\ref{sec:8} we remove the generation
+condition for a criterion involving a simple scalar and a
+separately normalized stress tensor. We also give a reduction
+of a possible obstruction to stress uniqueness in the Ising-type
+spectrum.
+
+\section{Radial and Ward assumptions}\label{sec:2}
+
+We work in the vacuum representation of a unitary
+three-dimensional local CFT. We assume a unique vacuum, finite
+stress tensor norm, the state--field correspondence, clustering
+of finitely many groups at large mutual separation and a
+discrete dilation spectrum of finite multiplicities with only
+finitely many states below each energy. We use convergent
+Euclidean OPEs on separated balls, including descendants,
+and the ordinary adjoints of reflection-positive radial
+quantization. The conformal group may be covered. Only the
+identity component is needed. We allow all local fields of the
+vacuum theory. In particular no completeness assumption on
+specified scalar generators is made.
+
+We state the charge conventions explicitly. For a conformal
+Killing vector $v$ and a conserved tensor $A$ the action
+$Q_A(v)$ at an insertion is defined by the small-sphere flux
+\begin{equation}\label{2.1}
+             \int_\Sigma dS^\mu A_{\mu\nu}(x)v^\nu(x) .
+\end{equation}
+Likewise $q_R$ is the constant flux of a conserved vector
+primary $R$ of dimension two. Signs are chosen by the ordinary
+stress Ward identity. A common convention for the real form of
+the vector currents is used so that the $q_R$ act by real
+infinitesimal internal rotations. We assume the separated-point
+surface Ward calculus. The flux can be moved across empty
+regions, annihilates the vacuum, acts as a derivation on
+separated products and commutes with convergent radial
+projections in the graded sense. In particular, the difference
+of two nested orders of integration is the action of the first
+charge on the current of the second, integrated with the same
+test vector. These properties follow in the usual contour
+argument by moving the outer sphere through the inner one,
+retaining the small sphere around its integrand. No coincident
+extension of a current correlator is used. All bracket identities
+are identities of actions on local fields or finite-energy states.
+
+Write $P_{A,\mu},D_A,M_{A,\mu\nu},K_{A,\mu}$ for the
+translation, dilation, rotation and special conformal charges
+of $A$. An omitted current index means $T$. The ordinary
+conformal action on $Q_A(v)$ is the adjoint action on conformal
+Killing vectors. This follows by covariance of the flux of a
+primary of dimension three. We use, in particular,
+\begin{align}
+ [P_\mu,P_{A,\nu}]&=0,&
+ [D,P_{A,\mu}]&=P_{A,\mu},&
+ [K_\mu,P_{A,\nu}]&=2(\delta_{\mu\nu}D_A-M_{A,\mu\nu}).
+ \label{2.2}
+\end{align}
+Vector charges $q_R$ commute with the full conformal algebra.
+Reflection of the sphere gives $P_A^\dagger=K_A$,
+$D_A^\dagger=D_A$, $M_A^\dagger=-M_A$ and
+$q_R^\dagger=-q_R$. In particular $q_R$ preserves every
+finite-dimensional space of primary fields and its two-point
+metric. By nested integration
+\begin{equation}\label{2.3}
+ [q_R,Q_A(v)]=Q_{q_R A}(v),\qquad
+ [q_R,q_S]=q_{q_R S}.
+\end{equation}
+The $q_R$ thus act by skew derivations of \eqref{1.1}.
+Their exponentials on finite energy spaces preserve the
+correlators by the Ward identities. Vanishing charges of
+some vector currents are allowed.
+
+We use the positive-energy bounds for the three-dimensional
+conformal algebra \cite{Review,SDS}. A nontrivial scalar
+primary has dimension at least $1/2$, a spinor has dimension
+at least one, and a spin $s\geq1$ primary has dimension at
+least $s+1$. At the first two bounds the singleton has a
+null Laplacian or Dirac descendant. At the third bound the
+divergence vanishes. We also use the elementary fact that
+a long conformal family has no polynomial relations in its
+translation descendants. These are statements about unitary
+conformal representations and will apply separately to
+commuting conformal actions.
+
+\section{The self-action of a current}\label{sec:3}
+
+\begin{lemma}\label{3}
+At separated points the tensor structures for three ordered
+conserved spin-two primaries are symmetric under both generating
+transpositions. Two copies of one spin-two primary have zero
+three-point function with each conserved spin-one or spin-three
+primary.
+\end{lemma}
+\begin{proof}
+These selection rules are consistent with the analysis of
+three-dimensional conserved structures in \cite{GPY,Stone}.
+For the short list at issue we give a finite calculation
+including the action on distinct labels. Place the three fields
+of spins $2,2,s$ at $0,e_0,\infty$, with inversion of the
+indices at infinity. Let $W_j$ be the space of rank $j$
+symmetric traceless tensors. A structure is determined by
+$U\in W_2\otimes W_2\otimes W_s$. Use Cartesian coordinates
+$0,1,2$ and let $L_{ij}$ apply
+$e_i e_j^{\rm T}-e_j e_i^{\rm T}$ summed over all individual
+indices. Impose $L_{21}U=0$. At $0,x,\infty$ the tensor scales
+as $|x|^{s-5}$ and rotates simultaneously in all slots. Thus its
+derivatives at $x=e_0$ are
+\[
+             D_0 U=(s-5)U,\qquad
+             D_1 U=L_{10}U,\qquad D_2 U=L_{20}U .
+\]
+The first point derivatives have the opposite signs. Contract
+the derivative index with one index of the first and then the
+second slot and set the results to zero.
+
+The map $x\mapsto e_0+Bx$ with $B=\operatorname{diag}(-1,-1,1)$
+exchanges the first and second points. Its action on $U$ is the
+slot swap and $B$ on all three tensors. The successive ranks are
+\begin{center}
+\begin{tabular}{c|r|rrr}
+$s$ & unknowns & stabilizer & also conserved & also swap invariant\\ \hline
+$1$&75&62&72&75\\
+$2$&125&106&122&122\\
+$3$&175&152&172&175
+\end{tabular}
+\end{center}
+For $s=2$ the exchange of points one and three is realized by
+$x\mapsto Ox/|x|^2$ with $O=\operatorname{diag}(1,-1,1)$.
+After swapping it acts by $(O,B,O)$. This adds no rank either.
+Thus both swaps act trivially in the middle case, and the
+statement for field labels follows from locality. All maps used
+preserve orientation. The ranks can be computed by taking
+symmetric tensor components with fewer than two indices equal
+to 2, using tracelessness to eliminate the others. The accompanying
+\texttt{verify\_sectors.py} and \texttt{verify\_currents.py}
+perform the rational reductions.
+\end{proof}
+
+\begin{lemma}\label{4}
+The product \eqref{1.1} is commutative, has unit $T$ and has
+invariant metric. For all $A\in\mathcal J$,
+\begin{align}
+ P_{A,\mu} A_{\nu\rho}&=P_\mu(A\circ A)_{\nu\rho},&
+ P_{A,\mu}T_{\nu\rho}&=P_\mu A_{\nu\rho}.
+ \label{3.1}
+\end{align}
+In particular $A\mapsto P_A$ is injective.
+\end{lemma}
+\begin{proof}
+Lemma~\ref{3} gives symmetry of the three-label tensor
+$\langle C,D_A B\rangle$ by the surface integral at separated
+points. Equivalently use the transposition of the finite fields
+and self-adjointness for the remaining exchange. The stress Ward
+identity gives $T\circ B=B$.
+
+The state $U_{\mu,\nu\rho}=P_{A,\mu} A_{\nu\rho}$ has energy
+four, is symmetric traceless in $\nu,\rho$, and obeys
+$P^\nu U_{\mu,\nu\rho}=0$ by \eqref{2.2}. We enumerate all
+families that could occur in this state.
+\begin{enumerate}
+\item A level-zero term from a long primary is excluded by the
+divergence equation, since its first derivatives are independent.
+The short spin-three contribution vanishes by
+lemma~\ref{3}.
+\item At level one a long family contributes nothing. Replacing
+$P$ by a polynomial variable $p$, the coefficient of $p_\lambda$
+would be antisymmetric in $\nu,\lambda$ and symmetric in
+$\nu,\rho$, hence zero. In a conserved spin-two family $J$
+the possible tensors modulo $p^\nu J_{\nu\rho}=0$ are
+\[
+ p_\mu J_{\nu\rho},\qquad p_\nu J_{\mu\rho}+p_\rho J_{\mu\nu}.
+\]
+These exhaust the rotation intertwiners by index contraction.
+The latter has divergence $p^2 J_{\mu\rho}\ne0$.
+\item At level two the conserved vector family is absent by
+lemma~\ref{3}. A scalar of dimension two gives only the
+spin-two projection of two derivatives, coupled by the
+alternating tensor. Explicitly this is proportional to
+$\varepsilon_{\mu\nu\lambda}p_\lambda p_\rho+
+\varepsilon_{\mu\rho\lambda}p_\lambda p_\nu$, which fails
+conservation.
+\item At level three a dimension-one scalar would give a
+combination of $p_\mu p_\nu p_\rho$, $p^2p_\mu\delta_{\nu\rho}$
+and $p^2(\delta_{\mu\nu}p_\rho+\delta_{\mu\rho}p_\nu)$.
+Divergence and trace set all three coefficients to zero.
+Derivatives of the vacuum vanish.
+\end{enumerate}
+In the short spin-two case the nonzero Laplacian can also be
+seen by taking the component trace across its separated two-point
+function. The result is proportional to $|x|^{-6}$ since the
+trace of the spin-two inversion matrix is one. It is not
+harmonic.
+
+Thus $P_{A,\mu}A=P_\mu C$ for some $C\in\mathcal J$.
+Contract with $K_\mu$ and use \eqref{2.2} to obtain $D_A A=3C$,
+so $C=A\circ A$. Polarization with $T$ gives the second identity
+of \eqref{3.1}. The norm of a first derivative summed over
+the derivative index is positive for a nonzero primary of
+dimension three. This proves injectivity.
+\end{proof}
+
+\section{Complementary conformal actions}\label{sec:4}
+
+An idempotent is a nonzero $e$ with $e\circ e=e$. Two idempotents
+are orthogonal here if their product vanishes. In that case
+their two-point inner product is zero by invariance.
+
+\begin{lemma}\label{5}
+If $\dim\mathcal J>1$ there exists an idempotent different from
+$T$. For any such $e$ the complement $f=T-e$ is an orthogonal
+idempotent. The charges of $e$ and $f$ form two commuting
+conformal algebras whose sum is the physical action.
+\end{lemma}
+\begin{proof}
+Extremize $\langle x\circ x,x\rangle$ on the unit sphere
+orthogonal to $T$. At a critical point
+$x\circ x=\lambda x+\|T\|^{-2}T$. In the span of $T,x$ the
+two distinct real roots of $t^2-\lambda t-\|T\|^{-2}=0$
+give complementary idempotents by linear interpolation.
+
+For any such pair, lemma~\ref{4} gives
+$P_e e=P e$ and $P_e f=0$, and likewise with the roles reversed.
+Equation \eqref{2.2} and ordinary primarity give all the other
+conformal actions on these two states. For example $D_e$ and
+$M_e$ on $e$ agree with $D,M$, and $K_e e=0$ follows by commuting
+$D_e$ with $K$. Conjugation by ordinary translations gives the
+corresponding identities at every point. Now use nested surfaces.
+The commutator of two $e$ charges is obtained by acting on the
+current $e$, on which the first charge has the same action as
+the ordinary conformal generator. This gives the ordinary Lie
+bracket with current $e$. The cross action on $f$ vanishes,
+proving commutation.
+\end{proof}
+
+The two commuting actions decompose the Hilbert space into
+orthogonal tensor products of irreducible lowest-weight modules,
+with multiplicity. To see this, take the lowest remaining ordinary
+energy, diagonalize $D_e,D_f$ and the two compact rotation
+actions there, and generate modules by the two sets of
+translations. Both sets of special conformal generators kill
+these lowest states. The descendant Gram form factors by
+commutation and adjointness. Removing null states gives the
+unitary tensor product. Its orthogonal complement is invariant
+and iteration exhausts the finite energy spaces. In particular
+$D_e,D_f$ are nonnegative, and a zero for either means the
+trivial representation of that action.
+
+The pure $e$ states, those in $\ker D_f$, form a vacuum subtheory.
+Indeed all the $f$ charges kill such a field at the origin and,
+by the ordinary translation law, at every point. The Ward
+identities and radial expansion show closure under OPE and
+reflection. Equivalently their products on the vacuum are killed
+by $D_f$ and one can take energy projections. The subtheory
+inherits the assumptions of section~\ref{sec:2}, with
+stress tensor $e$. Similarly the other pure subtheory has
+stress tensor $f$. To compute a correlator of pure fields from
+the two subtheories, use the $e$ translation Ward identity to
+move just the first group along a generic direction. Clustering
+at infinity proves factorization. Thus their product occurs
+isometrically in the vacuum theory. The joint representation
+can have other summands.
+
+\subsection{The mixed modules at twist one}
+
+Let $\mathcal J_e,\mathcal J_f$ be the spin-two spaces of the
+two pure subtheories. Call a tensor product with both modules
+nontrivial mixed, and let $W_{ef}$ be the part of $\mathcal J$
+in such products. For this paragraph the two idempotents need
+not be primitive. Then
+\begin{equation}\label{4.1}
+ \mathcal J=\mathcal J_e\oplus W_{ef}\oplus\mathcal J_f,\qquad
+ L_e=\left(1,\tfrac12,0\right),\qquad L_e x=e\circ x ,
+\end{equation}
+where the three entries are the eigenvalues on these spaces.
+The pure entries follow from the conformal action. To see the
+middle one, recall that a descendant cannot decrease the twist,
+defined as energy minus spin. The twist for the diagonal action
+is bounded below by the sum of the constituent twists. Each
+nontrivial representation has twist at least $1/2$, with
+equality only for a singleton. Thus any mixed integer-spin
+current of twist one occurs in a tensor product of two scalar
+or two spinor singletons. Pairing a scalar with a spinor gives
+half-integer spins.
+
+For either pair let $s_0=0$ or $1/2$ be the ground spin of one
+factor. At integer spin $s\geq1$ the twist-one highest components
+are the highest ground product with $n=s-2s_0$ aligned derivatives
+distributed between the two factors. With $p,q$ the two highest
+components of the translations these are the degree $n$ binary
+polynomials. The $n+1$ vectors are independent with positive
+norms by the one-dimensional collinear algebra. The descendants
+from lower energies in this space are precisely the multiples of
+$p+q$. Indeed the maximal spin must be retained at every step.
+There is therefore one primary of this spin per copy. Interchange
+of the two abstract factors acts on the primary line as $(-1)^n$,
+as seen modulo $p+q$. In particular the two dilation expectations
+are equal. The actions preserve each copy, so at spin two the
+compression of $D_e$ is $3/2$ on the mixed primary space. This
+proves \eqref{4.1}. The interchange used here requires no
+symmetry of the field theory. A spinor pair also has a scalar
+joint ground component of dimension two, while the scalar pair
+has one of dimension one.
+
+The same argument gives an isomorphism from the mixed vector
+current space $\mathcal R_{ef}$ to $W_{ef}$ by mapping $R$ to
+the spin-two primary projection of $P_{e,\mu}R_\nu$, denoted by
+$C(R)_{\mu\nu}$. Multiplication by $p$ maps a nonzero class
+modulo $p+q$ at spin one to a nonzero class at spin two.
+This accounts for every copy. It also gives the assertion on
+real forms since the map respects reality.
+
+\section{Internal rotations and mixed currents}\label{sec:5}
+
+\begin{lemma}\label{6}
+For a mixed vector current $R$,
+\begin{equation}\label{5.1}
+              q_R e=-C(R),\qquad q_R f=C(R).
+\end{equation}
+Consequently the tangent vectors of the internal symmetry orbit
+of $e$ span $W_{ef}$.
+\end{lemma}
+\begin{proof}
+Integrate $P_{e,\mu}R_\nu$ against the vector-current surface
+element. This field has dimension three and is conserved in $\nu$.
+The primary contribution is exactly $C(R)_{\mu\nu}$, by the
+absence of a conserved scalar or vector primary at this dimension
+with the required divergence. We spell out the descendants since
+the distinction between a current and its integrated charge
+matters here.
+
+In a dimension-two conserved vector family $S$ the only possibility
+is $\partial_\mu S_\nu$, since $\partial_\nu S_\mu$ fails
+conservation. In fact the Laplacian of the vector two-point
+tensor is nonzero. The flux of $\partial_\mu S_\nu$ is zero by
+moving the integration sphere without crossing other insertions.
+In dimension-two and dimension-one scalar families the possible
+terms are, respectively,
+\[
+ \varepsilon_{\mu\nu\rho}\partial^\rho B,\qquad
+ (\partial_\mu\partial_\nu-\delta_{\mu\nu}\partial^2)H .
+\]
+Both are divergences of tensors antisymmetric in the integration
+index and the differentiation index. Their closed surface
+integrals vanish. The list follows by using $\delta$ and
+$\varepsilon$ for the rotation intertwiners and imposing
+$\partial^\nu=0$ on the second index.
+
+The integrated field gives $[P_{e,\mu},q_R]=P_{C(R),\mu}$.
+By \eqref{2.3} this equals $-P_{q_R e,\mu}$.
+Injectivity in lemma~\ref{4} proves the first equality,
+and $q_R T=0$ gives the other. Every internal tangent to an
+idempotent satisfies $2L_e x=x$. The preceding isomorphism and
+\eqref{4.1} prove surjectivity.
+\end{proof}
+
+\begin{lemma}\label{7}
+Every separated three-point function of fields in three mixed
+singleton-pair modules for the same split vanishes. In particular
+$q_R$ for $R\in\mathcal R_{ef}$ has zero compression between mixed
+conserved primary spaces at each integer spin.
+\end{lemma}
+\begin{proof}
+First place joint ground states at zero and infinity. For the
+middle joint ground field $X$ at $x\ne0$ use the formal series
+\begin{equation}\label{5.2}
+ F(y)=\langle Z|(\exp(y\cdot P_e)X)(x)|Y\rangle.
+\end{equation}
+This only records matrix elements of descendants. No locality
+at independently displaced points is assumed. By the $D_e$ Ward
+identity and $[D_e,P_e]=P_e$, with $u=x+y$,
+\begin{equation}\label{5.3}
+ u\cdot\partial_y F=(h_Z-h_Y-h_X)F,
+\end{equation}
+where the dimensions are for the $e$ factor. Its rotation Ward
+identities equate the orbital rotations of $u$ to the opposite
+action on the finite spin slots, with duals as appropriate.
+These identities also follow by conjugating the action at zero
+by the ordinary translation through $x$ and expanding in $y$.
+
+An odd number of spinor ground slots gives zero by the rotation
+stabilizer. For detail, at any nonzero real $u=x$ the sum of their
+rotation weights about the axis is half-integral, so $F(0)=0$.
+The same argument on derivatives, which carry additional integer
+spin, kills every Taylor coefficient. Otherwise choose a scalar
+ground field in the middle, so that the two outside $e$ dimensions
+are equal. This choice of ordering is allowed by locality.
+Now \eqref{5.3} has degree $-1/2$ and the null condition
+gives $\partial_y^2 F=0$. The sum of squares of the three orbital
+rotation generators is
+\[
+ u^2\partial_y^2-(u\cdot\partial_y)(u\cdot\partial_y+1).
+\]
+It acts as $+1/4$ on $F$, whereas the sum of squares on the spin
+slots is nonpositive. Thus $F=0$.
+
+One can insert both kinds of translation descendants in the
+middle. An $f$ translation is an ordinary derivative minus an
+$e$ translation. For the outside states, first move the lowering
+charges of a descendant bra to the right, using the conformal
+commutators on the middle insertion and the ket. Then move the
+raising charges of a descendant ket to the left, where the
+ground bra kills them. This reduces every matrix element to
+those just shown to vanish. The conclusion applies after
+returning to arbitrary separated points. The statement about
+charges follows by integration.
+\end{proof}
+
+\section{Diagonalization and the Jordan identity}\label{sec:6}
+
+We prove the spectral property of the product without assuming
+power associativity. First consider one split as in
+lemma~\ref{5}. Further splits can be made in the
+pure subtheories. They remain valid in the ambient theory.
+Indeed a product of two currents of one pure theory stays in
+that theory by OPE closure. A current there has zero charge
+action on currents of the other pure theory by factorization,
+or by applying the charge to states of zero energy under the
+first action. To justify the latter statement for translations,
+one may use the factorized reflection norm of the corresponding
+surface insertion. It is zero because the flux on the vacuum
+vanishes. Hence further splits yield commuting conformal
+actions also in the full theory. By \eqref{4.1} the space
+of eigenvalue one for $L_e$ is exactly the current space of
+the pure $e$ subtheory.
+
+Call a current idempotent primitive if it is not a sum of two
+orthogonal nonzero idempotents. If $e=e'+e''$ is such a sum then
+$e\circ e'=e'$ and $e\circ e''=e''$. Thus $e$ is primitive
+precisely when its pure current space is one dimensional, by
+lemma~\ref{5} applied to that space. Also every
+orthogonal decomposition into idempotents can be obtained by
+successive splittings. Indeed after splitting off its first
+member the rest are in the zero eigenspace for the first
+multiplication and hence in the complementary pure subtheory.
+
+\begin{proposition}\label{8}
+For every $X\in\mathcal J$ there is a decomposition
+$T=\sum_i e_i$ into primitive orthogonal idempotents such that
+$X=\sum_i\lambda_i e_i$ with real $\lambda_i$.
+\end{proposition}
+\begin{proof}
+Induct on the dimension, the case of dimension one being
+immediate. Choose a nontrivial idempotent. On its orbit under
+the closure in $\mathrm O(\mathcal J)$ of the group generated
+by the $\exp(q_R)$, maximize $\langle X,e\rangle$. The closure
+consists of product automorphisms fixing $T$. Hence the maximizer
+is a nontrivial idempotent. Test the derivative at this point
+along all actual vector charges. By lemma~\ref{6}
+$X$ is orthogonal to the entire mixed space. Thus
+$X=X_e+X_f$ with $X_e\in\mathcal J_e$ and
+$X_f\in\mathcal J_f$. Both pure subtheories have smaller current
+dimension and the induction applies.
+\end{proof}
+
+For any primitive frame the tensor product decomposition of
+representations extends to all its commuting actions. The twist
+argument used in \eqref{4.1} permits at most two nontrivial
+factors in a spin-two primary of dimension three. Therefore
+\begin{equation}\label{6.1}
+ \mathcal J=\bigoplus_i\mathbb R e_i
+            \ \oplus\ \bigoplus_{i<j}W_{ij}.
+\end{equation}
+On $W_{ij}$ each of $L_{e_i},L_{e_j}$ acts by $1/2$ and all
+other multiplications in the frame vanish. In particular the
+$L_{e_i}$ commute. Taking the frame of proposition~\ref{8}
+gives
+\[
+ X\circ X=\sum_i\lambda_i^2 e_i,\qquad [L_{X\circ X},L_X]=0 .
+\]
+This is the Jordan identity. Together with the unit and positive
+invariant metric it gives a Euclidean Jordan algebra. Alternatively
+formal reality follows by pairing a sum of squares with $T$.
+The factorization and unique stress statements in
+theorem~\ref{2} also follow from this construction.
+
+\section{Restrictions on off-diagonal spaces}\label{sec:7}
+
+\subsection{The stabilizer of a pair}
+
+Fix two members $e,f$ of a primitive frame. Work in the pure
+subtheory of $e+f$, writing $W=W_{ef}$. Its current space is
+$\mathbb R e\oplus W\oplus\mathbb R f$. Suppose $W\ne0$.
+For each $x\in W$ let $q_x$ be the vector charge in
+lemma~\ref{6} chosen so that $q_x e=x$.
+By skew-adjointness and lemma~\ref{7},
+\begin{equation}\label{7.1}
+ q_x e=x,\qquad q_x f=-x,\qquad
+ q_x y=\langle x,y\rangle
+       \left(-\frac{e}{\|e\|^2}+\frac{f}{\|f\|^2}\right)
+           \quad(y\in W).
+\end{equation}
+The two norms coincide. In fact $q_x^2 e$ is the displayed
+expression at $y=x$. Applying the derivation $q_x$ twice to
+$e\circ e=e$ gives $2x\circ x=q_x^2 e-2e\circ(q_x^2 e)$.
+Thus $x\circ x$ is a positive multiple of $e/\|e\|^2+f/\|f\|^2$.
+Applying the Jordan identity $[L_{x\circ x},L_x]=0$ to $e$
+gives equality of the two coefficients. It follows that $\exp(tq_x)$
+at a half-turn in the plane of $e-f$ and $x$ exchanges $e,f$,
+sends $x$ to $-x$ and fixes $W\cap x^\perp$.
+
+Let $\mathfrak h_e,\mathfrak h_f$ be the images on $W$ of the
+vector charges pure in the respective theories. They preserve
+$W$ since they fix $e,f$. They commute by factorization and
+\eqref{2.3}, and are interchanged by the half-turn. The
+commutators $[q_x,q_y]$ fix both idempotents. These are themselves
+vector charges by \eqref{2.3}. The corresponding current
+has zero mixed projection by the isomorphism of
+lemma~\ref{6}. Therefore the sum of the two pure images
+contains all the operators
+\[
+ z\longmapsto \frac{2}{\|e\|^2}
+           \big(\langle x,z\rangle y-\langle y,z\rangle x\big)
+ \quad (x,y,z\in W).
+\]
+It follows that
+\begin{equation}\label{7.2}
+ \mathfrak h_e+\mathfrak h_f=\mathfrak{so}(W),\qquad
+ [\mathfrak h_e,\mathfrak h_f]=0 .
+\end{equation}
+The two images are commuting ideals of equal dimension.
+For $\dim W\geq3$ other than four this is impossible by
+simplicity of the compact rotation algebra. We have proved
+\begin{equation}\label{7.3}
+                        \dim W\in\{1,2,4\}.
+\end{equation}
+Each pure charge commutes with both conformal actions. Hence it
+preserves the two possible singleton types. The defining real
+rotation representation in \eqref{7.2} is irreducible for
+$\dim W\geq2$, and the one-dimensional case is immediate. This
+gives a single type for each pair. The exchanges of the
+idempotents also identify the types on pairs related by such
+exchanges.
+
+By the Jordan--von Neumann--Wigner classification
+\cite{JvNW,FK}, the simple Euclidean Jordan algebras are the
+real line, the matrix types \eqref{1.2}, the spin factors
+and the exceptional Albert algebra. In the Albert algebra the
+off-diagonal spaces have dimension eight. In the spin factor
+$\mathbb R\oplus\mathbb R^k$ the two primitive idempotents
+$(1,\pm u)/2$, $\|u\|=1$, have off-diagonal space $u^\perp$
+of dimension $k-1$. The allowed simple cases $k=2,3,5$ are
+precisely the two-by-two instances of \eqref{1.2}. This
+proves the algebra restriction. The statement about the metric
+follows from invariance and simplicity, since the eigenspaces
+of a positive change of invariant metric are ideals.
+
+\subsection{Realizations}
+
+Take free real massless scalars on the underlying real space of
+$\mathbb F^r$, and retain the vacuum theory of fields invariant
+under common right multiplication by unit elements of $\mathbb F$.
+For $\mathbb R$ this includes the simultaneous sign reversal.
+In the ungauged theory the conserved spin-two currents are
+labeled by real symmetric species matrices. Indeed the twist
+bound leaves just bilinears with two derivatives. Modulo total
+derivatives the highest spin-two component of a bilinear is
+symmetric in the species, with one primary per symmetric matrix.
+Normalize $J_A$ for a rank-one orthogonal projector $A$ as the
+stress tensor of that real scalar direction. Polarization
+gives $J_A$ for all symmetric matrices. Orthogonal diagonalization
+and translation on independent free fields give
+$J_A\circ J_A=J_{A^2}$. The invariant symmetric matrices form
+the self-adjoint part of the commutant of the right action,
+namely $\operatorname{Herm}_r(\mathbb F)$. Projection to a compact
+group invariant vacuum space commutes with the ordinary conformal
+action and the OPE there closes. For a direct sum use independent
+groups in the separate factors. The individual sign symmetries
+exclude all unwanted cross bilinears. This proves realizability
+in theorem~\ref{1}.
+
+\subsection{Higher even spins}
+
+Fix $x\ne0$ and the corresponding half-turn $g$ in
+\eqref{7.1}. On the mixed singleton summands $g$ intertwines
+the two actions by exchange. By irreducibility on each tensor
+product it acts as the abstract interchange followed by a
+single matrix on the multiplicity space. In the mixed spin-$s$
+primary space the interchange has sign $(-1)^{s-2s_0}$.
+Thus the vector with the multiplicity label of $x$ in every
+even spin $s\geq2$ has eigenvalue $-1$ under $g$. Its image
+under the generator $q_x$ cannot vanish. Since $q_x$ commutes
+with the full conformal action, this image is a spin-$s$
+conserved primary. By lemma~\ref{7} it has zero mixed
+projection. At least one pure subtheory therefore contains such
+a current, and $g$ identifies the two pure subtheories. This
+completes theorem~\ref{2}.
+
+\section{What a scalar pair detects}\label{sec:8}
+
+Normalize a scalar $\sigma$ to have unit two-point coefficient.
+Let $w$ be the entire coefficient of the dimension-three spin-two
+block in $\langle\sigma\sigma\sigma\sigma\rangle$, in the
+normalization $g_{\Delta,\ell}(z,z)\sim z^\Delta$. Write
+$c=C_T/C_{T,\rm real\ scalar}$ for the physical stress tensor,
+where the free real scalar has $C_{T,\rm real\ scalar}
+=3/(2|S^2|^2)$ in the convention of the orthogonal traceless
+symmetric projector. In particular $c$ refers to the independently
+normalized translation current.
+
+\begin{theorem}\label{9}
+Suppose $\sigma$ has dimension $1/2\leq a<1$ and its scalar primary
+space at that dimension is one dimensional in the full theory.
+Then it belongs to a single pure subtheory in any primitive
+decomposition. Its stress tensor $S$ spans a one-dimensional
+simple summand of $\mathcal J$. In free scalar units let its norm
+be $c_S$. Then
+\begin{align}
+ w&=a^2/c_S,\qquad
+ c-c_S=\frac{\|T-S\|^2}{C_{T,\rm real\ scalar}}\geq0,
+ \label{8.1}\\
+ w=a^2/c&\quad\Longleftrightarrow\quad
+                     \dim\mathcal J=1 .
+ \label{8.2}
+\end{align}
+\end{theorem}
+\begin{proof}
+A mixed module has energy at least one. In a primitive
+decomposition $\sigma$ is therefore in the sum of the pure
+subspaces. Its projections are scalar primaries of the same
+ordinary dimension, so exactly one survives. Denote that factor
+by $S$. If $W_{Sj}$ were nonzero for some other factor, an
+internal exchange from \eqref{7.1} would send $\sigma$ to
+an orthogonal scalar primary of the same dimension. Thus $S$
+has no off-diagonal space. It spans a simple ideal.
+
+The OPE of $\sigma$ with itself remains in the $S$ subtheory,
+with just $S$ as a conserved spin-two primary. Its Ward coefficient
+for the unnormalized stress tensor has magnitude $3a/(2|S^2|)$
+in the tensor structure $n_\mu n_\nu-\delta_{\mu\nu}/3$.
+This follows by integrating the dilation flux. The contraction
+of two such tensors is $(2/3)P_2(\cos\theta)$, giving
+$w=a^2/c_S$ in the stated block convention. Orthogonality gives
+\eqref{8.1}. If $c=c_S$ the full stress tensor is primitive and
+has no other conserved spin-two primary. The converse follows
+by the same Ward identity.
+\end{proof}
+
+There is a shorter argument for \eqref{8.2} alone.
+Equality of weights says that the projection of the scalar
+pair onto the full conserved spin-two space is along $T$.
+For any orthogonal $J$, $P_J\sigma$ would be a vector of energy
+$a+1<2$. The only such vector available at that energy is
+$\partial\sigma$ by simplicity and unitarity. Its coefficient
+vanishes by the zero three-point coupling. The Ward identity
+then makes $P_J$ annihilate the product of two $\sigma$ fields.
+Projection of its OPE onto the primary $T$ gives $P_J T=0$.
+Indeed $P_J$ has grade one and commutes with translations.
+For the primary projection one can first subtract lower
+conformal families. At energy three and spin two the possible
+nonprimary terms are a derivative of a vector of dimension two
+or two derivatives of a scalar of dimension one. The former
+has no primary coefficient in an identical scalar pair. For
+the latter, the action on the scalar primary is already zero
+by projection at energy one, where no nonzero descendant is
+available. This justifies the subtraction even in the presence
+of degeneracies. Equation \eqref{3.1} gives $J=0$.
+
+\begin{corollary}\label{10}
+Assume that the only relevant nonidentity scalar primaries are
+a simple odd $\sigma$ as above and a simple even $\epsilon$,
+with $\lambda_{\sigma\sigma\epsilon}\ne0$. Here relevant means
+dimension strictly less than three, and odd and even refer to
+an internal $\mathbb Z_2$. Both fields belong to the $S$
+subtheory. If the stress tensor is not unique, there exists
+a nontrivial three-dimensional vacuum subtheory with unique
+stress tensor and no relevant nonidentity scalar of either
+spacetime parity.
+\end{corollary}
+\begin{proof}
+The nonzero coupling and simplicity put $\epsilon$ in the pure
+$S$ space by OPE projection. Every other primitive component
+then gives the claimed subtheory. Its stress tensor has
+positive norm and cannot lie in the $S$ subtheory.
+\end{proof}
+
+In the bosonic class this obstruction is also necessary for a
+universal implication of the scalar assumptions in the following
+sense. Suppose the scalar class is nonempty and only integer
+spins occur. If a nontrivial bosonic theory without relevant
+nonidentity scalars exists, its product with a member of the
+class still has precisely the two specified relevant scalars.
+Indeed any nonidentity in the added theory has energy at least
+two and a nonscalar of that energy can make a scalar with a
+field from the first theory only by raising the energy to at
+least three. Give the internal symmetry trivial action on the
+added factor. This observation concerns the implication from
+the scalar conditions alone. The product has multiple stress
+tensors and is outside a class requiring stress uniqueness.
+It provides no counterexample to uniqueness in that class.
+
+The existence of theories without relevant scalar deformations
+is a separate question \cite{Nak,DY}. Numerical bounds involving
+external stress tensors and currents \cite{Cart,PV} do not enter
+the proof. In particular, the saturation test requires both the
+total coefficient $w$ and the physical normalization $c$.
+Defining $c$ from $w$ and then checking \eqref{8.2}
+would be circular. No spin-two gap above dimension three is
+required for the theorem in a fixed theory with locally finite
+spectrum. No uniform gap for a sequence of theories is asserted.
+
+There is a quantitative consequence for the parameter box of
+\cite{Mixed}. Fix the scalar and Ward inputs there, including the
+stated enlargement by $1.14$. Suppose a local theory satisfies the
+hypotheses of theorem~\ref{9}, has no additional scalar
+below dimension three in the $\sigma$ pair, and has the prescribed
+physical stress normalization. The order-fifteen bound of
+\cite{Mixed}, applied before imposing any gap above spin-two
+conservation, gives
+\[
+      0\leq\frac{\|T-S\|^2}{C_{T,\rm real\ scalar}}
+           = c-\frac{a^2}{w}<0.000355 .
+\]
+Thus under the hypotheses of corollary~\ref{10} a failure of
+uniqueness would require a theory without relevant scalars with
+stress normalization below this number. A universal strict lower
+bound of this magnitude for the complementary theory would suffice
+to close this implication. The scalar calculation itself supplies
+no such lower bound.
+
+\section{Conclusion}\label{sec:9}
+
+A conserved spin-two primary acts on itself by differentiating
+another such primary. The resulting product has enough
+idempotents to split the conformal action, and the vector
+charges provide the rotations needed for diagonalization.
+The two pure vector-charge algebras available at a pair of
+primitive components restrict the multiplicity of mixing to
+one, two or four. In particular, in the absence of both
+dimension-one and dimension-two scalar primaries the algebra
+is a direct sum of real lines.
+
+The argument does not reconstruct the full theory from its
+currents. It allows additional joint modules, as expected for
+a local extension of a product. It also leaves a distinction
+between the stress tensor of a subtheory and the stress tensor
+of an ambient theory. The scalar saturation condition measures
+that distinction exactly for a simple scalar below dimension
+one. Establishing it for a particular critical model requires
+independent information about that model.
+
+The supporting calculation uses exact rational arithmetic.
+In addition to the frame systems it checks the collinear
+projection for degrees zero through 32 in both singleton
+types, and the stabilizer commutator in \eqref{7.1} on
+3289 basis inputs. The dimension-independent arguments for
+the polynomial quotient and for \eqref{7.2} are given in
+the text.
+\input{references.tex}
+\end{document}

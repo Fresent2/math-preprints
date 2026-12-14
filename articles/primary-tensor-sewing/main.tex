@@ -1,0 +1,705 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{jheppub}
+\usepackage{amsthm,mathtools,mathrsfs,booktabs,microtype,tikz}
+\usepackage{hyperref}
+\makeatletter
+\renewcommand{\@fpheader}{}
+\makeatother
+\renewcommand{\afterLogoSpace}{}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,
+  pdfborder={0 0 0}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\fin}{\mathcal V}
+\newcommand{\Sch}{\mathcal S}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\ve}{\varepsilon}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\e}{\mathrm e}
+\newcommand{\sph}{\mathbb S}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\tens}{\otimes}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\cyc}{\operatorname{cyc}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\suppc}{C^\infty_c}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\hmin}{\mathcal H^\infty}
+\newcommand{\bb}{\mathbb B}
+\newcommand{\bstar}{\mathbin{\star}}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cL}{\mathcal L}
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\Sym}{Sym}
+\newcommand{\cB}{\mathcal B}
+\allowdisplaybreaks[2]
+\setcounter{tocdepth}{2}
+\let\papercontents\tableofcontents
+\renewcommand{\tableofcontents}{\begingroup\linespread{.91}\small\setlength{\parskip}{0pt}\papercontents\endgroup}
+\renewcommand{\afterTocRuleSpace}{\clearpage}
+\title{Conformal sewing from primary three-point tensors}
+\author{Wentao Zeng}
+\preprint{13 December 2026}
+
+\abstract{We study the boundedness of a conformally covariant three-point tensor on the product of three radial Hilbert spaces associated with strictly separated balls in \(d\geq3\). We prove an integral estimate which recovers any energy cutoff from normalized complex translates of the lowest three levels of each module with a polynomial loss, uniformly up to shortening. As a consequence, boundedness at all strict triples is equivalent to a test on low-level tensors. For scalar primary families this reduces to an explicit condition on the norm of their primary coefficients. Its dimension factor is \(\prod_i(2h_i/\sum_jh_j)^{h_i}\). We prove the same test for sublinear primary spin and find the sharp replacement for a symmetric traceless spinning field and two scalars. For the latter case we give the additional coefficient test near a conservation bound, allowing arbitrarily small positive divergence norms. These estimates apply to arbitrary multiplicities without a trace hypothesis. At any fixed finite system of trivalent vertices passing the test, multiple OPE projections converge independently with exponential error.}
+\keywords{Conformal Field Theory, Conformal Bootstrap, Space-Time Symmetries}
+
+\hypersetup{pdfauthor={Wentao Zeng},
+  pdftitle={Conformal sewing from primary three-point tensors}}
+\input{mathchars.tex}
+\begin{document}
+\maketitle
+
+\section{Introduction}\label{sec:1}
+
+Which part of a conformal three-point tensor controls the simultaneous sum over three intermediate families in a six-point function? The three exterior pairs each give a Hilbert vector with an exponential tail in a strict ball~\cite{PRER,KQR2}. The contraction of three such vectors through a central vertex involves infinitely many matrix elements with three varying inputs. A norm estimate uniform over the three unit balls is sufficient at the vertex. The unrestricted estimate can fail even for a free field, and one should allow restrictions to the subspaces generated at a given step~\cite{Ind}.
+
+We fix the invariant subspace on each leg and ask for boundedness of the trilinear form for every strictly separated triple of spherical charts. No crossing identity is needed to pose this question. The finite tensor is specified by the primary trilinear coefficients, the Ward identities and the quotient by nulls. A direct estimate by repeated differentiation has a potential exponential loss when the primary dimension and the descendant depth are both large. Such a loss can consume the entire separation between nearly touching balls.
+
+Our first step is a uniform estimate on unitary lowest-weight modules. Theorem~\ref{1} recovers a vector from projections to translates of the first three levels at a cost polynomial in its energy. We use the Lie ball of complex displacements and compare a weighted holomorphic norm to the physical radial metric by lowering one level at a time. The shift of the auxiliary weight makes the integral convergent even for short modules. Theorem~\ref{2} turns the result into a necessary and sufficient test. It involves complex positions and normalized vectors from only the first three levels, with all polarization indices and superpositions retained.
+
+For scalars the dependence on complex positions can be eliminated. A variation by the complex conformal group shows that any maximizing triple of positions is real and lies on the common orthogonal circle of the three spheres. One then has a problem about three intervals with a simple sharp sum constraint on the radii. Theorems~\ref{4} and~\ref{5} give its coefficient test. In particular for three equal primary weights \(h\) the allowed exponential scale is \((3/2)^{3h}\), up to subexponential factors.
+
+For a symmetric traceless tensor and two scalars an additional term in the stationarity equations describes the polarization. Theorem~\ref{6} reduces the maximum to two independent problems on the real projective line and gives an explicit factor depending on the spin. Theorem~\ref{8} gives a necessary and sufficient criterion without a lower bound on the distance to shortening. The additional coefficient is proportional to the difference of the two scalar weights divided by the square root of the distance to the conservation bound. It can be important even when a primary coefficient by itself is small. The results concern bounded sewing on specified spaces. Their use in reconstruction also requires identifying the subspaces populated by successive products and establishing that different channels compute the same functions.
+
+\section{Low levels and the Lie ball}\label{sec:2}
+
+Fix \(d\geq3\) and a complex positive-energy Hilbert space
+\[
+     \HH=\widehat{\bigoplus}_{h,\ell}
+           V(h,\ell)\otimes\mathcal M_{h,\ell}
+\]
+of unitary lowest-weight representations of the covering group of \(\SO_0(2,d)\). We allow tensor spins with all polarizations. The primary energy is \(h\), the compact highest weight is \(\ell\), and \(\mathcal M_{h,\ell}\) is a multiplicity space. The energy \(D\) has finite-rank projections \(P_E=\id_{[0,E]}(D)\), and \(\fin\) denotes their algebraic union. The trivial representation is allowed. On the depth \(n\) subspace, \(D v=(h+n)v\). Write \(Q_p\) for the projection to depth \(p\) in each module, and set
+\begin{equation}\label{2.1}
+       S=\bigoplus_{p=0}^2 Q_p\HH .
+\end{equation}
+We use \(P_\mu,K_\mu=P_\mu^*\) for the translation and lowering generators. The convention for rotations is \(M_{\mu\nu}e_j=\delta_{\nu j}e_\mu-\delta_{\mu j}e_\nu\) in the vector representation. Thus
+\[
+     [K_\mu,P_\nu]=2\delta_{\mu\nu}D-2M_{\mu\nu},\quad
+     [D,P_\mu]=P_\mu,\qquad [D,K_\mu]=-K_\mu.
+\]
+For \(z\in\CC^d\), put \(q(z)=z\cdot z\), with complex bilinear dot product, and
+\begin{equation}\label{2.2}
+    L(z)^2=|z|^2+\sqrt{|z|^4-|q(z)|^2},\qquad
+    \mathcal B=\{L(z)<1\},\qquad
+    B(z)=1-2|z|^2+|q(z)|^2.
+\end{equation}
+This is the Lie ball. It is the connected component of \(B>0\) containing zero. For \(z=x+\ii y\), \(L(z)\) is the sum of the singular values of the real matrix \([x\ y]\). In particular it is a norm, also given by \(\max|(a+\ii b)\cdot z|\) over orthonormal real pairs \(a,b\). After a real rotation and a phase change \(z=(s,\ii t,0,\ldots)\), with \(s\ge t\ge0\), \(L(z)=s+t\) and \(B(z)=d_+d_-\), \(d_\pm=1-(s\pm t)^2\).
+
+For \(z\in\mathcal B\) denote by \(\mathcal P_z\) the orthogonal projection to the closed span of
+\begin{equation}\label{2.3}
+               \exp(\bar z\cdot P)a,\qquad a\in S\cap\fin .
+\end{equation}
+Only finitely many modules occur for each \(a\) in~\eqref{2.3}. On their sum the range is finite dimensional for each \(z\). The power series in~\eqref{2.3} converges in the Hilbert norm, as will also follow from the computation below.
+
+\begin{theorem}\label{1}
+There exist constants \(c>0\) and \(A<\infty\), depending only on \(d\), such that the positive operator
+\begin{equation}\label{2.4}
+          \mathcal S=\int_{\mathcal B}\mathcal P_z\,\dd^{2d}z
+           \quad\text{satisfies}\quad
+          c(1+D)^{-A}\ \leq\ \mathcal S\ \leq\ |\mathcal B|I .
+\end{equation}
+It preserves the module and multiplicity decomposition, commutes with energy and compact rotations, and commutes with projections to invariant summands. The constants are uniform up to shortening and on the irreducible quotients at shortening.
+\end{theorem}
+
+The integral uses ordinary Lebesgue measure. It provides exact synthesis on any bounded energy interval by the formula
+\begin{equation}\label{2.5}
+    u=\int_{\mathcal B}\mathcal P_z\mathcal S^{-1}u\,\dd^{2d}z,\qquad
+    \|\mathcal S^{-1}u\|\leq c^{-1}(1+E)^A\|u\|,
+                      \qquad u\in P_E\HH .
+\end{equation}
+The low levels are important for uniformity. For a primary alone, normalized derivatives in a direction about to become null can have a very small overlap with translates at a fixed distance from the boundary.
+
+\subsection{A lower bound on the total lowering norm}
+
+Write \(\mathscr C=\sum_\mu P_\mu K_\mu\). For a compact type \(\nu\) at depth \(n\) the quadratic Casimir identity gives
+\begin{equation}\label{2.6}
+     \mathscr C v=L_h(n,\nu)v,\qquad
+     L_h(n,\nu)=n(2h+n-d)+c(\nu)-c(\ell),\qquad
+     c(\ell)=\sum_j\ell_j(\ell_j+d-2j).
+\end{equation}
+The last component can be replaced by its absolute value in even dimension. We record the uniform bound
+\begin{equation}\label{2.7}
+             L_h(n,\nu)\geq n^2/3,\qquad n\geq3 .
+\end{equation}
+For a nonvacuum scalar the unitarity bound \(h\geq(d-2)/2\) gives \(L_h(n,\nu)\geq n(n-2)\). For a tensor with first row length \(l>0\) repeated \(k\) times, \(h\geq l+d-k-1\) by the level-one bound~\cite{FK}. The type \(\nu\) occurs in the product of \(\ell\) with the \(n\)-th symmetric power of the vector. Hence \(\nu\) and \(\ell\) have a common restriction type under \(\SO(d-1)\), by evaluation of the corresponding polynomial intertwiner at a unit vector where it is nonzero. Interlacing~\cite{KravSpin} shows that none of the first \(k-1\) rows could have decreased. At most \(n\) boxes can be removed from the other rows, since each successive vector factor changes at most one row by one. Each removal from the original diagram costs at most \(2l+d-2k-1\) in \(c(\ell)\). This yields \(L_h(n,\nu)\geq n(n-1)\). The same reasoning gives \(\nu_1\leq h+n\) at every depth.
+
+\subsection{The matrix norm of a displaced field}
+
+For \(z\in\mathcal B\) set
+\begin{equation}\label{2.8}
+    w=\frac{\bar z-z\,\overline{q(z)}}{B(z)},\qquad
+    R=I-2z\bar z^t+
+        2\frac{(\bar z-z\,\overline{q(z)})(z-\bar z\, q(z))^t}{B(z)} .
+\end{equation}
+The matrix \(R\) is complex orthogonal, Hermitian and positive. Its two possibly nontrivial eigenvalues are \(d_-/d_+\) and its reciprocal, as can be checked in the two-plane of~\eqref{2.2}. Positivity follows by continuity from \(z=0\). If \(\rho_\tau\) is the complexified rotation action on a type \(\tau\), the positive matrix
+\[
+       G_{a,\tau}=B^{-a}\rho_\tau(R)
+\]
+satisfies \(\|G_{a,\tau}^{-1}\|\leq B^{a-\tau_1}\), since plane weights have absolute value at most \(\tau_1\) and \(d_-\le1\). Let \(G\) be the direct sum with \(a=D\) on each energy and rotation type. On finite states, as a form,
+\begin{equation}\label{2.9}
+         \e^{z\cdot K}\e^{\bar z\cdot P}
+             =\e^{w\cdot P} G\,\e^{\bar w\cdot K}.
+\end{equation}
+For example, in homogeneous coordinates \((1,x,q(x))\) the matrices for translation by \(b\) and special conformal transformation with parameter \(z\) are
+\[
+     T(b)=\begin{pmatrix}1&0&0\\ b&I&0\\q(b)&2b^t&1\end{pmatrix},
+      \qquad
+     U(z)=\begin{pmatrix}1&-2z^t&q(z)\\ 0&I&-z\\0&0&1\end{pmatrix}.
+\]
+Multiplication gives
+\(
+ U(z)T(\bar z)=T(w)\diag(B,R,B^{-1})U(\bar w).
+\)
+The middle factor acts on an insertion at zero by \(G\). This verifies~\eqref{2.9} as a local identity, or coefficientwise by the Lie algebra. For a fixed homogeneous state, scale \(z\) by a real parameter \(r\). The left diagonal form has as coefficients in \(r^{2n}\) the squared norms of the order \(n\) terms in the translated state. The right side is analytic up to \(|r|<1/L(z)\), using the two factors of \(B(rz)\), finite lowerings and tensor rotation matrices. This proves norm convergence in~\eqref{2.3} and the form identity throughout the ball, also for sums of levels.
+
+The following consequence of~\eqref{2.9} will be useful on a module of primary energy \(h\). For \(a\) in its lowest three levels,
+\begin{equation}\label{2.10}
+  \|\e^{\bar z\cdot P}a\|\leq
+        C_d(1+h)^2 B^{-2}\|G^{1/2} a\|.
+\end{equation}
+Indeed the left side equals \(\|G^{1/2}\e^{\bar w\cdot K}a\|\). Commuting \(G^{1/2}\) to the right replaces the lowering parameter by \(B^{1/2}R^{1/2}\bar w\), whose length is at most \(|w|\leq 2/B\). The operator norm of \(B^{1/2}R^{1/2}\) equals \(d_-\leq1\). There are at most two lowerings. Each has norm at most \(C_d(1+h)\) per unit parameter by~\eqref{2.6}. This gives~\eqref{2.10} including cancellations between different levels.
+
+\section{An integral estimate for the low levels}\label{sec:3}
+
+We use a weighted holomorphic norm. Such norms on bounded symmetric domains are standard in the holomorphic discrete series~\cite{JV,Brg}. We give the integration argument because our bound will include modules outside the range of convergence of their unshifted norm integral. For a compact type \(\tau\) and \(a-\tau_1\geq d+4\), define on vector-valued holomorphic polynomials
+\begin{equation}\label{3.1}
+     \|f\|_{a,\tau}^2=
+          \int_{\mathcal B} f(z)^* W(z) f(z)\,\dd^{2d}z,
+                    \qquad W=B^{a-d}\rho_\tau(R^{-1}).
+\end{equation}
+The matrices on a multiplicity space are the identity. The formal adjoint of \(\partial_\mu=\partial/\partial z_\mu\) on polynomials for this norm is
+\begin{equation}\label{3.2}
+       \mathscr P_\mu=2az_\mu+2z_\mu z\cdot\partial
+                         -q(z)\partial_\mu+2\sum_j z_j M^\tau_{\mu j}.
+\end{equation}
+In fact, write \(V_\mu=2z_\mu z\cdot\partial-q(z)\partial_\mu\) and
+\(\mathcal D_\mu=V_\mu-\partial/\partial\bar z_\mu\). Direct differentiation of~\eqref{2.8} gives
+\[
+     \mathcal D_\mu B=2z_\mu B,\quad
+     \mathcal D_\mu R=-2\left(\sum_j z_j M^{\rm vec}_{\mu j}\right) R,
+\quad
+     \mathcal D_\mu W=2(a-d)z_\mu W+2\sum_j z_j W M^\tau_{\mu j}.
+\]
+As the holomorphic divergence of \(V_\mu\) is \(2dz_\mu\), integration by parts gives~\eqref{3.2}. One can first insert a cutoff in \(B\) equal to zero below \(\epsilon\) and to one above \(2\epsilon\), of derivative \(O(\epsilon^{-1})\). The error tends to zero since \(\|W\|\leq B^{a-d-\tau_1}\leq B^4\). This avoids any boundary regularity requirement.
+
+On homogeneous degree \(j\) of total compact type \(\nu\), the total rotations are \(z_\mu\partial_k-z_k\partial_\mu+M^\tau_{\mu k}\). Expanding their Casimir gives
+\begin{equation}\label{3.3}
+       \sum_\mu\|\partial_\mu f\|_{a,\tau}^2
+         =[j(2a+j-d)+c(\nu)-c(\tau)]\|f\|_{a,\tau}^2.
+\end{equation}
+Equivalently compute \(\sum\mathscr P_\mu\partial_\mu\) using~\eqref{3.2}. For example, the orbital part of the compact Casimir is \(j(j+d-2)-q(z)\sum\partial_\mu^2\).
+
+\begin{proof}[Proof of theorem~\ref{1}]
+Work in one module of primary weight \((h,\ell)\). If \(v\) is at depth \(n\), let
+\[
+       f_p(z)=Q_p\e^{z\cdot K}v,\qquad p=0,1,2.
+\]
+Each nonzero polynomial is homogeneous of degree \(n-p\). Split its values into the compact types \(\tau\) at depth \(p\) and write \(f_{p,\tau}\) for the components. With the same fixed shift \(b=d+4\) on every module set
+\begin{equation}\label{3.4}
+         I(v)=\sum_{p,\tau}\|f_{p,\tau}\|^2_{h+p+b,\tau}.
+\end{equation}
+The norms are defined since \(\tau_1\leq h+p\). For \(n\le2\), the summand with \(p=n\) is a constant vector before decomposition. On the Euclidean ball of radius \(c_d(1+h)^{-1/2}\) each weight \(W\) there is bounded below by a fixed positive multiple of the identity. Indeed \(B=1+O(|z|^2)\) and \(d_-/d_+=1+O(|z|^2)\). Consequently
+\[
+                  I(v)\geq c'_d(1+h)^{-d}\|v\|^2,\qquad n\leq2 .
+\]
+
+For \(n\geq3\), first restrict \(v\) to compact type \(\nu\). The maps to the polynomials intertwine rotations. As \(K_\mu\) commute, the polynomials of \(K_\mu v\) are the derivatives of those of \(v\). With \(j=n-p\) and \(a=h+p+b\), the coefficient in~\eqref{3.3} equals
+\[
+       L_h(n,\nu)-L_h(p,\tau)+2b(n-p)
+           \ \leq\ L_h(n,\nu)+2bn .
+\]
+Thus
+\begin{equation}\label{3.5}
+            \sum_\mu I(K_\mu v)\leq (L_h(n,\nu)+2bn) I(v).
+\end{equation}
+If the lower bound on \(I\) at depth \(n-1\) is \(a_{n-1}\) times the squared norm, the left side is at least \(a_{n-1}L_h(n,\nu)\|v\|^2\). By~\eqref{2.7} the new constant can be taken to be \(a_{n-1}(1+6b/n)^{-1}\). Inequivalent compact types are orthogonal by rotational invariance of~\eqref{3.1}. Multiplication gives
+\begin{equation}\label{3.6}
+           I(v)\geq c_d(1+h)^{-d}(1+n)^{-6b}\|v\|^2.
+\end{equation}
+The estimate is independent of any first or second level eigenvalue that tends to zero.
+
+On the other hand, with \(f=\oplus_p f_p\), duality in~\eqref{2.10} gives
+\[
+     \|G^{-1/2} f(z)\|
+       =\sup_{a\in S,\ \|G^{1/2}a\|=1}|\langle\e^{\bar z\cdot P}a,v\rangle|
+       \leq C_d(1+h)^2 B^{-2}\|\mathcal P_z v\|,
+\]
+where the supremum is in the module under consideration. The integrand of~\eqref{3.4} is \(B^{b-d}\|G^{-1/2} f(z)\|^2\). Since \(b-d=4\), integration and~\eqref{3.6} prove the lower estimate of~\eqref{2.4}, for instance with \(A=6b+d+4\). Rotation of the ball and multiplication of \(z\) by a phase preserve the measure and conjugate the projections by rotations and \(\exp(\ii tD)\), respectively, with the phase chosen with the matching sign. The projections are continuous on finite module lists and strongly measurable on the full sum. They split across every invariant summand, since the low levels split and translation preserves each module. The integral is therefore block diagonal in the required sense. The upper estimate is immediate from contractivity. This proves the theorem.
+\end{proof}
+
+The shift \(b\) is used only in~\eqref{3.1}. In particular this argument introduces no assumption on analytic continuation of the physical representation in its lowest weight.
+
+\section{A criterion using low-level fields}\label{sec:4}
+
+Take three closed round balls in the conformal sphere, pairwise disjoint. The charts can initially be similarities \(g_i(x)=a_i+r_i x\) after choosing infinity in the complement. Write \(g\) for the list. On the finite states take a covariant trilinear form
+\begin{equation}\label{4.1}
+         T_g(u_1,u_2,u_3)=
+      \big\langle Y(r_1^D u_1,a_1)Y(r_2^D u_2,a_2)Y(r_3^D u_3,a_3)\big\rangle .
+\end{equation}
+Only the common three-point tensor, its conformal covariance, the derivative law and the decoupling of null vectors are needed here. Descendants are obtained by differentiating the primary functions in the corresponding charts. A conjugate outgoing label can be turned into an incoming one by reflection, which is antilinear and isometric. One may restrict the three legs independently to any given sums of irreducible modules, including multiplicity subspaces. All norms below use these restrictions.
+
+The three-point function on displaced low-level labels has a canonical holomorphic continuation to \(z_i\in\mathcal B\) in each displacement. To see this note that \(q(c-z)=0\) with \(c\) real implies \(L(z)\geq|c|\), by the characterization in~\eqref{2.2}. Thus \(q(g_i z_i-g_j z_j)\ne0\) even on the product of the closed Lie balls. The three projective null vectors have nondegenerate three by three Gram matrix. Local complex conformal changes of frame can therefore send them to the fixed triple \(0,e,\infty\), with \(e\) a unit vector. One may normalize the three pairings by local square roots and extend an isometry of the resulting nondegenerate three-space to a complex orthogonal frame. The remaining action on each label is a scale, a rotation and the exponential of lowerings. Invariance under the stabilizer follows by complexifying the infinitesimal covariance, with the connected stabilizer on oriented, normalized frames isomorphic to \(\SO(d-1,\CC)\). The local continuations agree along paths and the product of Lie balls is simply connected. This also follows by writing the three-point tensor structures in embedding coordinates~\cite{CPPR}.
+
+For \(v_i=\e^{\bar z_i\cdot P}a_i'\), \(a_i'\in S\cap\fin\), use the notation \(T_g(v_1,v_2,v_3)\) for the value of this continuation at displacements \(\bar z_i\), including the chart scales in~\eqref{4.1}. Its Taylor coefficients at zero are the finite-state values by the derivative law. For fixed \(z_i\) the parametrization is injective since projecting a translate to \(S\) gives an invertible triangular map. The norms of these inputs are known from~\eqref{2.9}.
+
+Write \(\Pi_j\) for the projection to all primary families with \(h\in[j,j+1)\), including every descendant. Let
+\begin{equation}\label{4.2}
+  B_g(j_1,j_2,j_3)=
+         \sup_{\substack{z_i\in\mathcal B,\ a_i'\in S\cap\Pi_{j_i}\HH\\
+                           \|\e^{\bar z_i\cdot P}a_i'\|\leq1}}
+            |T_g(\e^{\bar z_1\cdot P}a_1',\e^{\bar z_2\cdot P}a_2',
+                                      \e^{\bar z_3\cdot P}a_3')| .
+\end{equation}
+The supremum is zero for an empty shell. Each number is finite. The displaced functions are regular on a neighbourhood of the closed product, and the inverse of the triangular projection is bounded there on the finite low levels in each shell. This is a finite-dimensional optimization for each triple of shells. It takes account of arbitrary superpositions in each shell.
+
+\begin{theorem}\label{2}
+The following properties are equivalent, with local uniformity on compact sets of strict configurations.
+\begin{enumerate}
+\item \(T_g\) extends to a bounded trilinear form for the three Hilbert norms for every strict \(g\).
+\item For every \(\epsilon>0\),
+\begin{equation}\label{4.3}
+       B_g(j_1,j_2,j_3)\leq C_{\epsilon,K}\e^{\epsilon(j_1+j_2+j_3)}
+                                      \quad(g\in K).
+\end{equation}
+\item There are positive \(c_K,C_K\) such that for \(u_i\in R_{k_i}\HH\), \(R_k=\id_{[k,k+1)}(D)\),
+\begin{equation}\label{4.4}
+        |T_g(u_1,u_2,u_3)|\leq C_K\e^{-c_K\sum_i k_i}\prod_i\|u_i\|
+                                        \quad(g\in K).
+\end{equation}
+\end{enumerate}
+For any one fixed strict \(g\) and fixed finite primary cutoffs on all three legs,~\eqref{4.4} holds with constants depending on these cutoffs, without~\eqref{4.3}.
+\end{theorem}
+\begin{proof}
+A locally uniformly bounded family of forms agrees with the displaced values by norm convergence of the translates and the Taylor identity. This proves the second statement, even with exponent zero, from the first. The last statement in the list implies the first by summation. It remains to pass from~\eqref{4.3} to~\eqref{4.4}.
+
+For a vector \(u_i\) of depth \(n_i\) in primary shell \(j_i\), apply~\eqref{2.5} and project to depth \(n_i\) in each integral. The projection of a translated vector \(v=\e^{\bar z\cdot P}a'\) to depth \(n\) is its Fourier coefficient under \(U(\theta)=\sum_{p\geq0}\e^{\ii p\theta}Q_p\). The orbit is
+\[
+        U(\theta)v=\exp(\e^{\ii\theta}\bar z\cdot P)U(\theta)a',
+\]
+with unchanged norm. The corresponding Fourier coefficient of the analytic trilinear function is exactly \(T_g(Q_{n_1}v_1,Q_{n_2}v_2,Q_{n_3}v_3)\), by the convergent Taylor expansion on each of these circles. Thus the projected integrands are bounded by~\eqref{4.2} times the three original integrand norms. For the projected integral all spaces involved are finite dimensional. By~\eqref{2.5},
+\begin{equation}\label{4.5}
+ |T_g(u_1,u_2,u_3)|
+   \le C B_g(j_1,j_2,j_3)
+          \prod_i (2+j_i+n_i)^A\|u_i\| .
+\end{equation}
+This argument avoids applying an unbounded trilinear form to a norm integral.
+
+For \(u_i\in R_{k_i}\HH\) the split \(k_i=j_i+n_i\) costs only a polynomial when summing~\eqref{4.5}. Enlarge all three radii by \(\e^\eta\) with \(\eta>0\) small enough for the compact set, retaining strictness. The original value is the enlarged one on \(\e^{-\eta D}u_i\). Apply~\eqref{4.3} with \(\epsilon<\eta\) to absorb the polynomials and prove~\eqref{4.4}. With fixed primary cutoffs there are only finitely many \(B_g\)'s on the enlarged configuration, so the same proof gives the final assertion.
+\end{proof}
+
+There is a useful further observation. A change of chart by a real conformal automorphism of the unit ball sends each low-level translated subspace at a real position to the corresponding one at the transformed position, because the local label action lowers energy within the same module. It acts isometrically by the two-point law. Its rational map on \(\mathcal B\) extends biholomorphically. For instance inversion in a sphere orthogonal to the unit sphere with centre \(c\) multiplies \(B(z)\) by \((|c|^2-1)^2/|q(z-c)|^2\), and the pole divisor is disjoint from the closed Lie ball. Rotations and these inversions generate the real ball automorphisms. Complexification of the translated-state identity gives the same change of chart on the normalized tests. Under the boundedness conclusion one also obtains the action directly on Hilbert inputs by density.
+
+For any finite list of trivalent vertices satisfying the criterion, all shell contractions on a strict binary tree are absolutely summable after each shell is contracted. Indeed orient the tree, use the Riesz dual to view each bounded trilinear form as a bounded bilinear map to the outgoing Hilbert space, and reserve a small concentric empty annulus on every internal edge. It supplies a factor \(\e^{-\eta D}\), giving a majorant \(C\exp(-\sum_i\eta_i k_i)\) for the shell contributions. Changes of frame are isometries preserving the stated invariant subspaces. A partially retained shell obeys the same estimate. Thus independent energy cutoffs have error at most \(C'\sum_i\e^{-\eta_i E_i}\) on compact sets, after reducing the collar widths if necessary. If only projected families are used, the conclusion concerns that projected series. Identifying unrestricted tree sums for different trees additionally uses OPE consistency.
+
+\subsection{Removing the lowerings from the test}
+
+The auxiliary space \(S\) may be made smaller if constants are allowed to depend on the spectrum. A useful choice is
+\begin{equation}\label{4.6}
+       S_* = Q_0\HH\oplus
+          \id_{(0,1)}(\mathscr C)Q_1\HH .
+\end{equation}
+Indeed repeat the proof of theorem~\ref{1} with just these seed types. For the included types at depths zero and one the small-ball bound holds directly. On the other types at depth one the recursion~\eqref{3.5} costs at most \(1+2b\). At depth two the eigenvalue is at least two on nonscalar families. Among scalar families all positive eigenvalues there are bounded below uniformly on the given space, since they grow with \(h\), and bounded primary energy has finite rank. No positive-depth vector lies in the common kernel of the \(K_\mu\) in an irreducible module. This proves the frame and sewing criteria with \(S_*\). Both \(S\) and \(S_*\) are invariant under rotations, energy and lowerings.
+
+At \(0,e,\infty\) form the three-point tensor on these seeds in the prescribed local coordinates, including the inverted coordinate at infinity. Use an orientation adjustment if needed. For each choice of depth and compact type on each leg regard its value as the coefficient of an auxiliary primary tensor with the \emph{actual} energy and compact type of that seed. This means transporting the tensor by the scale and rotation of the first derivative only. It is well defined because the stabilizer of the three marked points consists of rotations fixing \(e\). No assertion about the unitarity of a new conformal module is needed. Denote the resulting normalized displaced test by \(B_g^0\), using \(G^{1/2}\) as the norm on the seed before transport. Use the original primary shell indices.
+
+\begin{proposition}\label{3}
+On compact sets of strict triples, \(B_g\) and \(B_g^0\) on the same seed list bound each other up to \(C_K(2+\sum j_i)^6\). In particular one can apply~\eqref{4.3} to these auxiliary primary tensors separately for each choice of depths and compact types, with constants uniform in the types.
+\end{proposition}
+\begin{proof}
+A cancellation in the displacement norm is useful. With the notation of~\eqref{2.8},
+\begin{equation}\label{4.7}
+   B^{1/2} R^{1/2}\bar w=z,\qquad
+   \|\exp(\bar z\cdot P)a\|=\|\exp(z\cdot K)G^{1/2}a\|.
+\end{equation}
+For \(z=(s,\ii t,0,\ldots)\) the first matrix \(B^{1/2}R^{1/2}\) acts on \(e_1\pm\ii e_2\) by \(d_\pm\). The two coefficients of \(\bar w\) are \((s\pm t)/(2d_\pm)\). Rotations and a phase give the general case. The second identity then follows from~\eqref{2.9}. In particular the factor \(B^{-2}\) in~\eqref{2.10} could be dropped.
+
+Use finitely many local holomorphic changes of frame on the closed product. The transformation on each seed is the scale and rotation times \(\exp(c\cdot K)\) on its right, where \(c\) is bounded on the compact pieces. The chart derivative is included in the scale and rotation. On the leg with argument \(\bar z\), set \(b=\exp(z\cdot K)G^{1/2}a\). The seed just before the scale and rotation is
+\[
+   \exp(c\cdot K)a
+        =G^{-1/2}\exp\big((B^{1/2}R^{1/2}c-z)\cdot K\big)b .
+\]
+The last exponential and its inverse have norm at most \(C_K(2+j)^2\), because their arguments are bounded and at most two lowerings act. This change of variables is invertible within the shell on each leg, even if an eigenvalue of \(\mathscr C\) is very small. Taking trilinear norms gives the comparison. Restriction to one type decreases a norm and summing over the types costs only a polynomial, since highest weights are integral with first row at most \(j+3\) and \(d\) is fixed. Multiplicity spaces remain intact.
+\end{proof}
+
+\section{A maximum principle for three scalar insertions}\label{sec:5}
+
+For a strict triple of similarities define
+\begin{equation}\label{5.1}
+    d_{ij}=|q(g_i z_i-g_j z_j)|^{1/2},\qquad
+    R_i=r_i B(z_i)^{1/2}\frac{d_{jk}}{d_{ij}d_{ik}},
+                              \qquad \{i,j,k\}=\{1,2,3\}.
+\end{equation}
+For scalar primary labels of weights \(h_i\) the absolute value of the displaced trilinear tensor on the three normalized translates is
+\begin{equation}\label{5.2}
+         |C_{123}|\,\prod_i R_i^{h_i},
+\end{equation}
+with \(C_{123}\) the coefficient at \(0,e,\infty\). This follows from the scalar three-point law and~\eqref{2.9}. At real positions the \(R_i\) are the conformal radii of the three balls at the chosen points after sending those points to \(0,e,\infty\), using the inverted chart at infinity. We will need the bound for the full complex balls.
+
+\begin{theorem}\label{4}
+For positive real weights \(h_i\) the maximum of \(\prod R_i^{h_i}\) is attained only at real positions on the common orthogonal circle of the three spheres, allowing a line through infinity. For all \(z_i\in\mathcal B\) one has
+\begin{equation}\label{5.3}
+                      R_1+R_2+R_3<2 .
+\end{equation}
+The supremum over all strict triples is
+\begin{equation}\label{5.4}
+        \mathcal R(h)=\prod_{i=1}^3\left(\frac{2h_i}{H}\right)^{h_i},
+            \qquad H=h_1+h_2+h_3 .
+\end{equation}
+For nonnegative weights the same supremum holds by continuity, with each zero power interpreted as one and \(\mathcal R(0)=1\).
+\end{theorem}
+
+\begin{proof}
+The \(d_{ij}\) stay bounded away from zero on the closed product. When all weights are positive the function therefore has an interior maximum. We first locate any critical point. Work in the complexification of the Lorentz space with scalar product of signature \((-,+,\ldots,+)\). Use the null lift
+\[
+      X(x)=\tfrac12(1+q(x),2x,1-q(x)),\qquad
+      -2X(x)\cdot X(y)=q(x-y).
+\]
+Choose the outward unit spacelike normal \(n_i\) of each ball by
+\(
+     X(x)\cdot n_i=(r_i^2-q(x-a_i))/(2r_i).
+\)
+It is positive on the interior real points. Write \(\sigma_i=I-2 n_i n_i^\flat\) for the Lorentz reflection, where \(\flat\) uses the Lorentz form. For \(X_i=X(g_i z_i)\) one has
+\[
+       -2 X_i\cdot\sigma_i\bar X_i=r_i^2 B(z_i).
+\]
+Consequently \(\prod R_i^{h_i}\) can be expressed as
+\begin{equation}\label{5.5}
+       \prod_i(-2 X_i\cdot\sigma_i\bar X_i)^{h_i/2}
+       \prod_{i<j}|-2X_i\cdot X_j|^{-(h_i+h_j-h_k)/2},
+\end{equation}
+and is invariant under independent nonzero complex rescalings of the lifts.
+
+Vary the three lifts simultaneously by an infinitesimal complex orthogonal transformation, keeping the sphere normals fixed. The variation is allowed near the point in question since the domains are open and the lifts may be rescaled. The second product in~\eqref{5.5} is constant. Taking both real and imaginary variations of the generator yields the bivector identity
+\begin{equation}\label{5.6}
+     \sum_i h_i\frac{X_i\wedge\sigma_i\bar X_i}
+                          {X_i\cdot\sigma_i\bar X_i}=0 .
+\end{equation}
+For instance the derivative of each first factor in the logarithm is \(h_i\) times the real part of \((A X_i)\cdot\sigma_i\bar X_i/(X_i\cdot\sigma_i\bar X_i)\). The Lorentz pairing on bivectors is nondegenerate.
+
+Rescale \(X_i\) so \(X_i\cdot n_i=1\), possible since \(q(z_i)\ne1\). Write \(X_i=n_i+u_i+\ii v_i\) with \(u_i,v_i\) real and perpendicular to \(n_i\). Nullness and the negative reflected pairing give
+\[
+    u_i\cdot v_i=0,\qquad
+    u_i^2=v_i^2-1=-a_i'^2<0,\qquad
+    X_i\cdot\sigma_i\bar X_i=-2a_i'^2.
+\]
+Thus \(u_i\) is timelike and future directed by continuity from the real slice. Equation~\eqref{5.6} splits into
+\begin{equation}\label{5.7}
+       \sum_i h_i (a_i')^{-2}n_i\wedge u_i=0,\qquad
+       \sum_i h_i (a_i')^{-2}v_i\wedge u_i=0 .
+\end{equation}
+The normals span a Lorentzian three-space \(W\). In fact their Gram matrix has diagonal one and off-diagonal entries \(-b_{ij}<-1\), where \(b_{ij}=(|a_i-a_j|^2-r_i^2-r_j^2)/(2r_i r_j)\). Its determinant is \(1-\sum_{i<j} b_{ij}^2-2 b_{12}b_{13}b_{23}<0\). The \(W\wedge W^\perp\) part of the first equation implies \(u_i\in W\), since the \(n_i\)'s are independent.
+
+The \(u_i\)'s are also independent. On the future unit hyperboloid of \(W\), each \(u_i/a_i'\) lies on the geodesic perpendicular to \(n_i\) in the Lorentz description. These are the three disjoint boundary lines of the corresponding disjoint hyperbolic half-planes. Disjointness can also be seen using the original upper half-space picture, where the half-spaces are hemispheres with the given disjoint bases. Dependence would place the three points on one geodesic. A geodesic meeting the three boundary lines would cut out three disjoint rays on itself, which is impossible. In the case of coincidence with a boundary it would miss the other two altogether.
+
+Now the mixed component of the second equation in~\eqref{5.7} gives \(v_i\in W\). Within \(W\) the Hodge dual of \(v_i\wedge u_i\) is proportional to \(n_i\). The three normals are independent, so each such bivector vanishes. Orthogonality to \(u_i\) then forces \(v_i=0\). This proves that all critical points are real. They lie on the projective null cone of \(W\), which is the circle orthogonal to the three spheres since their normals belong to \(W\).
+
+Send the three real marked points on this circle to \(0,1,\infty\) on an oriented line. The transformed spheres have centres on the line, or bound half-spaces perpendicular to it. Enlarge the three disjoint intervals slightly until their endpoints partition the line, at \(-b,a,1+c\) with \(0<a<1\), \(b,c>0\). The conformal radius of an interval \((l,r)\) at \(x\) equals \(2(x-l)(r-x)/(r-l)\), increasing strictly with enlargement. At infinity use the inverted coordinate. The resulting three larger radii are
+\[
+       \frac{2ab}{a+b},\qquad
+       \frac{2(1-a)c}{1-a+c},\qquad \frac2{1+b+c}.
+\]
+Their sum is at most two since
+\[
+       \frac{a^2}{a+b}+\frac{(1-a)^2}{1-a+c}\geq\frac1{1+b+c}.
+\]
+Weighted optimization with this sum constraint gives~\eqref{5.4} as an upper bound at all complex positions. The partition with \(a=h_1/(h_1+h_2)\), \(b=h_1/h_3\), \(c=h_2/h_3\) realizes the three radii \(2h_i/H\). Shrinking from it proves sharpness with strict balls, using a common conformal change of chart back to bounded balls. For zero weights take limits of positive weight vectors. On any fixed strict triple the upper bound follows pointwise by continuity in the weights, and the approximating partitions give the lower supremum.
+
+Finally, for given complex points in the open balls take the positive weights \(h_i=R_i\) at these points. The value of the product is strictly less than~\eqref{5.4}, since the maximum for that strict triple is achieved at real points with a strictly smaller sum. Dividing by the common product gives \((\sum_i R_i/2)^{\sum_i R_i}<1\), proving~\eqref{5.3}.
+\end{proof}
+
+\section{A scalar coefficient test and the role of spin}\label{sec:6}
+
+Fix as before the invariant subspace on each leg. Let \(C(j_1,j_2,j_3)\) denote the norm of the \emph{primary} trilinear coefficient at \(0,e,\infty\) on the respective primary energy intervals \([j_i,j_i+1)\). The norm is taken on arbitrary unit vectors in the three primary subspaces, with multiplicities and polarizations. Empty triples give zero. Write \(J=j_1+j_2+j_3\).
+
+\begin{theorem}\label{5}
+For the boundedness in theorem~\ref{2} it is necessary that for every \(\epsilon>0\),
+\begin{equation}\label{6.1}
+           C(j_1,j_2,j_3)\,\mathcal R(j_1,j_2,j_3)
+                       \leq C_\epsilon\exp(\epsilon J).
+\end{equation}
+For scalar primary families it is also sufficient. The sufficiency continues to hold if the primary spins on each leg obey
+\begin{equation}\label{6.2}
+    \max_{h\in[j,j+1)}\ell_1=o(j)\qquad (j\to\infty),
+\end{equation}
+where the maximum is over primary types on that leg and is zero for an empty shell. All descendant spins are allowed.
+\end{theorem}
+
+For example, at three equal primary energies the exponential scale in the test is \((3/2)^{3j}\). At a vanishing third weight with the other two equal it is one. The distinction results from optimizing the radii \emph{simultaneously}.
+
+\begin{proof}
+For necessity use real positions only. At a real point, a normalized translate of a primary differs from the primary at the new centre by the scalar factor \(B(z_i)^{h_i/2}\) in local coordinates. Conformal transport to \(0,e,\infty\) then gives \(R_i^{h_i}\) times unitary maps on the polarizations. Thus the norm of the displaced form bounds \(C(j_1,j_2,j_3)\prod R_i^{j_i}\) up to the fixed factor \(\prod_i\max(1,R_i^{-1})\). Indeed the leg maps can be inverted separately on the three primary shells. No choice of a basis for the multiplicities is needed.
+
+For every \(\xi_i\ge0\) with \(\sum_i\xi_i=1\), choose real strict balls and points with \(\sum_i\xi_i\log R_i>\log\mathcal R(\xi)-\epsilon\), using theorem~\ref{4}. By continuity the inequality persists in a neighbourhood. A finite subcover supplies finitely many tests, each of finite norm by assumption. Using \(\xi_i=j_i/J\) proves~\eqref{6.1} for \(J>0\), and the zero case requires a single finite tensor.
+
+For sufficiency note first that the frame theorem can use just \(S=Q_0\HH\) on the specified legs under~\eqref{6.2}. In its proof use only \(p=0\). For \(n\geq3\) the recursion is unchanged. At \(n=1,2\) all positive \(L_h(n,\nu)\) are uniformly bounded away from zero. Indeed \(c(\nu)-c(\ell)\geq-C_d n(1+\ell_1+n)\) by the vector product rule, so~\eqref{6.2} gives this property for large \(h\). At bounded \(h\) there are only finitely many levels here and an irreducible quotient has no further positive-depth vector killed by all lowerings. The lower constant in~\eqref{2.4} can now depend on the chosen spectrum. This proves the primary-only version of theorem~\ref{2} under~\eqref{6.2}.
+
+For scalar primary families the displaced norm on any product of shells is bounded by \(C(j_1,j_2,j_3)\prod_i R_i^{j_i}\) times a uniform constant on the given compact set of strict geometries. This follows by factoring the three scalar multipliers on their own legs. For nonintegral dimensions use the holomorphic branches of the powers, whose extra phases are unitary. The \(R_i\)'s are bounded above by two by~\eqref{5.3}. Theorems~\ref{4} and~\ref{2} now give sufficiency for the scalar case.
+
+More generally put \(\sigma_i=\max\ell_1\) on the \(i\)-th primary shell, \(k_i=\max(0,j_i-\sigma_i)\), and \(S_0=\sum\sigma_i\). Use local complex conformal frames for the triple as in section~\ref{sec:4}. On compact sets of strict configurations these frames can be chosen from finitely many bounded families, uniformly on the closed Lie balls. A complex rotation there costs at most \(\exp(C_K\ell_1)\) on the compact type \(\ell\). For instance realize the representation in tensor powers of at most \(C_d\ell_1\) copies of the vector and restrict the tensor norm. The complex scale factors have the same moduli as in the scalar case, by the three pairings of the null lifts. The inverse normalization of a primary translate costs at most \(B(z_i)^{(h_i-\ell_1)/2}\) by~\eqref{2.8}. Since \(0<B(z_i)\leq1\) and \(h_i-\ell_1\ge k_i\), the product bound for the normalized trilinear form is
+\[
+      C(j_1,j_2,j_3)\,\exp[C_K(1+S_0)]\prod_i R_i^{k_i}.
+\]
+Here the remaining unnormalized scale on a leg is raised to an exponent between zero and \(1+\sigma_i\) and these scales stay bounded by strict separation. Taking norms of the block diagonal leg maps establishes the bound also for superpositions. Finally \(S_0=o(J)\), and
+\[
+             \log\mathcal R(k)-\log\mathcal R(j)=o(J)
+\]
+by homogeneity and uniform continuity of \(\log\mathcal R\) on the closed simplex, or on its cone truncated by unit total weight. Using~\eqref{6.1} with a smaller exponent proves~\eqref{4.3} for the primary-only tests. This proves the theorem.
+\end{proof}
+
+The unrestricted spin test remains~\eqref{4.2}. Neither the spin cost of a complex frame nor inverse norms of nearly null descendants on the first level can be suppressed in its derivation by appealing to finite multiplicity.
+
+\section{An exact bound with one spinning leg}\label{sec:7}
+
+Let the first primary be a symmetric traceless tensor of integer spin \(l\geq1\) and let the other two be scalars. All three primary energies are positive. The only kinematic inequality needed for the following optimization is \(h_1>l\), which follows from unitarity for \(d\geq3\). There is a unique tensor structure~\cite{CPPR}. Normalize its coefficient \(C_{\rm null}\) by the value on the unit tensor
+\[
+          \left((e+\ii f)/\sqrt2\right)^{\otimes l}
+            \quad\text{at }0,e,\infty,\qquad
+                  |e|=|f|=1,\quad f\perp e .
+\]
+The tensor is traceless by isotropy. Its norm and the norms of the scalar states are one. A null polarization in this section means the tensor power of a complex vector with bilinear square zero. This does not mean a state of zero Hilbert norm. The coefficient on the opposite circular polarization is the same in absolute value.
+
+Define
+\begin{align}
+       h^\pm &=\left((h_1\pm l)/2,\ h_2/2,\ h_3/2\right),\qquad
+       \mathcal R_l(h)=\mathcal R(h^+)\mathcal R(h^-).
+        \label{7.1}
+\end{align}
+
+\begin{theorem}\label{6}
+The supremum over strict triples, complex positions in their Lie balls and unit normalized translates of primary states with a null polarization on the first leg is
+\begin{equation}\label{7.2}
+                      |C_{\rm null}|\,\mathcal R_l(h) .
+\end{equation}
+Allowing arbitrary polarizations increases this upper bound by at most \(\sqrt{\dim\operatorname{STF}_l(\RR^d)}\), a polynomially bounded factor. Here \(\operatorname{STF}_l\) is the space of symmetric traceless tensors of rank \(l\).
+\end{theorem}
+
+The proof requires a constraint on the plane of the maximizing polarization. We supply the details because the scalar real-position principle alone gives an incorrect exponent for this problem.
+
+\subsection{Stationarity in the presence of spin}
+
+Use the null lifts and real normals of section~\ref{sec:5}. A polarization is represented by a complex vector \(Z\) with \(Z^2=Z\cdot X_1=0\), modulo adding multiples of \(X_1\). Choose the representative and normalization
+\begin{equation}\label{7.3}
+        Z\cdot\sigma_1\bar X_1=0,\qquad Z\cdot\sigma_1\bar Z=1 .
+\end{equation}
+To verify the norm convention, in the unit chart write \(Z_0=\dd X_z(p)\) for a null vector \(p\). Before normalization the squared norm after imposing the first gauge condition is
+\begin{equation}\label{7.4}
+    Z_0\cdot\sigma\bar Z_0
+      -\frac{|Z_0\cdot\sigma\bar X|^2}{X\cdot\sigma\bar X}
+         = p^*R(\bar z)p .
+\end{equation}
+This follows by differentiating the lift or substituting~\eqref{2.8}. The physical displacement here is \(z\), so the argument of \(R\) in the norm is \(\bar z\). For a similarity use the unit tangent vector in the ambient coordinates, with the scalar factor of the chart carried by the lift. The same formula follows by covariance. This is precisely the polarization norm in~\eqref{2.9} after separating \(B^{-h_1}\). The quotient in~\eqref{7.4} is positive on nonzero polarization classes.
+
+Let \(\mathscr T(X_1,X_2,X_3,Z)\) be the embedding-space trilinear function homogeneous of degrees \(-h_i\) in the \(X_i\), of degree \(l\) in \(Z\), invariant under the simultaneous orthogonal action and gauge changes. Its value on the section \(X(x_i)\) and tangent lifts is the usual three-point tensor. The absolute normalized test is
+\begin{equation}\label{7.5}
+       |\mathscr T|\,
+       \frac{\prod_i(-2 X_i\cdot\sigma_i\bar X_i)^{h_i/2}}
+                    {(Z\cdot\sigma_1\bar Z)^{l/2}}
+\end{equation}
+in the gauge~\eqref{7.3}. In a fixed strict geometry this function attains a maximum in the open position domain. Indeed the unnormalized tensor is regular on the closed Lie balls. The inverse normalization on the first leg costs at most \(B(z_1)^{(h_1-l)/2}\), and the other two factors vanish at their respective boundaries. The normalized polarization directions in an orthonormal basis form a compact set. We can assume \(C_{\rm null}\ne0\), so the maximum is positive.
+
+Repeat the variations in~\eqref{5.6}, now also transforming \(Z\). In restoring the first gauge condition the correction to the squared norm in~\eqref{7.4} is of second order. Stationarity therefore gives
+\begin{equation}\label{7.6}
+       \sum_i h_i \frac{X_i\wedge\sigma_i\bar X_i}{X_i\cdot\sigma_i\bar X_i}
+                       -l Z\wedge\sigma_1\bar Z=0 .
+\end{equation}
+After rescaling the lifts as in section~\ref{sec:5}, write
+\begin{equation}\label{7.7}
+      X_i=a_i'(t_i+N_i),\qquad
+      N_i=c_i n_i+\ii s_i m_i,\qquad c_i^2-s_i^2=1,
+                \quad c_i>0,\quad s_i\geq0.
+\end{equation}
+Here \(t_i=u_i/a_i'\) is future unit timelike, \(c_i=1/a_i'\), \(s_i m_i=v_i/a_i'\), and \(n_i,m_i,t_i\) are mutually perpendicular, with the first two unit spacelike. If \(s_i=0\), choose any such \(m_i\). The quotient bivector in the sum in~\eqref{7.6} is \(t_i\wedge N_i\).
+
+Omit the index on \(c,s,n,m,t\) for the first leg. In the positive real form fixed by \(Z\mapsto\sigma_1\bar Z\) orthogonal to both \(t,N_1\), the direction \(m'=c m-\ii s n\) together with the real orthogonal complement of \(n,m,t\) forms a Euclidean space. The unit isotropic vector \(Z\) equals \((e'+\ii f')/\sqrt2\) for an orthonormal pair there. Decompose
+\[
+     e'\wedge f'=m'\wedge j+E,
+\]
+where \(j\) and the bivector \(E\) are real in that complement, \(|j|\leq1\), \(E\wedge E=0\), and \(j\wedge E=0\), by simplicity. Since \(Z\wedge\sigma_1\bar Z=-\ii e'\wedge f'\), the real part of~\eqref{7.6} is \(\sum_i p_i\wedge n_i=0\), with
+\[
+           p_1=h_1 c\,t-l s\, j,\qquad
+           p_i=h_i c_i t_i\quad(i=2,3).
+\]
+They are future timelike and perpendicular to the respective normals. As before \(p_i\in W=\Span(n_1,n_2,n_3)\) and they are independent. In particular \(t_2,t_3\in W\). The imaginary equation is \(\sum_i B_i'=0\), with
+\begin{align}
+        B_1'&=(h_1 s\, t-l c\, j)\wedge m+l E,\qquad
+        B_i'=h_i s_i\,t_i\wedge m_i\quad(i=2,3).
+                            \label{7.8}
+\end{align}
+All three bivectors annihilate their own normals under contraction. The component of each in \(\bigwedge^2 W\) is thus dual to a multiple of \(n_i\). Their sum is zero, so each of these components vanishes.
+
+It follows that \(s_2m_2,s_3m_3\in W^\perp\). Thus \(B_1'\) belongs to \(\Span(t_2,t_3)\wedge W^\perp\), and contraction with \(n_1\) gives zero. As \(n_1\cdot t_2,n_1\cdot t_3\ne0\) by disjointness of the boundary geodesics, the first factor is confined to a line. In particular \(B_1'\) is simple or zero.
+
+Suppose \(s>0\). The square \(B_1'\wedge B_1'=0\) forces \(E=0\), since its term containing \(t\) is \(2 h_1 l s\, t\wedge m\wedge E\), with \(E\) in the perpendicular space. Then \(|j|=1\). Contraction with \(p_1\) gives a multiple of \(m\) whose coefficient, up to sign, is \((h_1^2-l^2)sc>0\). Thus \(m\in W^\perp\). It follows that \(h_1 s t-l c j\) lies in \(W\). Together with \(p_1\in W\) this implies \(t,j\in W\), by \(c^2-s^2=1\). The two other imaginary displacements are multiples of \(m\) by independence of \(t_2,t_3\).
+
+If \(s=0\), \(t\) is already in \(W\). Now \(B_1'=l\,e'\wedge f'\) is a nonzero real spacelike bivector. The mixed decomposition just proved exhibits its plane as one real direction in \(W\), perpendicular to \(t,n\), and one real direction in \(W^\perp\). Again the imaginary displacements on the two other legs use that same perpendicular direction. We have proved in both cases that the positions and the polarization at a maximum lie in the complexification of a common Lorentz four-space \(W\oplus\RR m\), with the imaginary part of each position lift normal to \(W\).
+
+\subsection{The two real coordinates}
+
+Choose infinity on the common orthogonal circle in a gap, and identify that circle with the real axis of a Euclidean two-plane. All three ball centres are on the axis and \(m\) is transverse in this plane. At a maximizing triple the coordinates in the plane are \((x,\ii y)\) with \(x,y\) real. Indeed the coordinate denominator in passing from the lifts to this affine chart belongs to \(W\), hence is real, and cannot vanish since the pole lies outside the three closed balls. Real conformal changes of chart preserve the normalized coherent tests, either by~\eqref{7.5} or the ball-automorphism argument of section~\ref{sec:4}. The null polarization is one of the two circular tangent directions of the plane, up to gauge and scale.
+
+The variables \(x^\pm=x\pm y\) lie independently in the directed real interval of each ball. For local coordinates this is the equivalence \(L((x,\ii y))=|x|+|y|<1\). The pair quadratic form splits as \((x_i^+-x_j^+)(x_i^--x_j^-)\). Write \(R_i^\pm\) for the real normalized radii~\eqref{5.1} of the two triples of interval points. For one circular polarization the absolute normalized value is
+\begin{equation}\label{7.9}
+        |C_{\rm null}|\prod_i (R_i^+)^{h_i^+}(R_i^-)^{h_i^-},
+\end{equation}
+and for the other it interchanges the plus and minus exponents. To see this, the complexified conformal group of the plane sends the two triples independently to \(0,1,\infty\) by two fractional linear maps. Use the local coordinate \(-1/x^\pm\) at infinity. The derivative scales on the two null directions are the two real absolute derivatives, with common geometric mean the conformal scale. Their ratio to this mean on a circular polarization is the square root of the ratio of derivatives, or its inverse. At the input the factors \(d_\pm=1-(x_{\rm loc}^\pm)^2\) multiply the scalar scales by \(\sqrt{d_+ d_-}\) and the two circular polarizations by opposite square roots of their ratio, by~\eqref{2.8}. This gives~\eqref{7.9}, with the choice of circular direction fixing the signs. Equivalently, the normalized derivative moduli on the two null directions are \(R_i^+,R_i^-\), so a field with plane rotation weight \(l\) has exponents \((h_i+l)/2,(h_i-l)/2\). The convention of the opposite orientation merely interchanges the two coordinate lists.
+
+Theorem~\ref{4} applied to each list now proves the upper bound in~\eqref{7.2}. For sharpness the two optimal partitions of the real projective line can be taken to the same partition by separate real fractional linear maps of its three endpoints in cyclic order. The marked points remain interior and their normalized radii are unchanged. One may work with three fixed tangent hemispherical charts on the projective line, prescribing the two lists of interior interval points in these charts. Their inverse images in the real unit intervals give the two independent numbers \(x_{\rm loc}^\pm\) on each leg, hence a point of the open Lie ball. Shrink the three balls slightly in their own charts and take the limit with the chosen local points. Both lists tend to their prescribed radii. This proves equality of the supremum.
+
+Finally, the orbit of a unit circular tensor under \(\SO(d)\) gives the identity resolution on \(\operatorname{STF}_l\) after multiplying Haar probability by the dimension, by irreducibility. At any fixed displacement the positive square root of the polarization normalization is a scalar times a complex orthogonal transformation in this representation, by~\eqref{2.8}. It carries null tensor powers onto null tensor powers. The same resolution in the normalized basis bounds an arbitrary functional by the supremum on the unit null tensors times the square root of the dimension. This finishes the proof of theorem~\ref{6}.
+
+\subsection{The energy intervals}
+
+On the first leg take a sum of symmetric traceless primary modules and on the other legs scalar primary modules. Write \(C_l(j)\) for the norm of the primary trilinear tensor in the three shells \(j=(j_1,j_2,j_3)\) at spin \(l\) on the first, evaluated on the fixed circular tensor there and arbitrary unit vectors in the primary multiplicity spaces. The scalar formula includes \(l=0\). The theorem leads to the condition
+\begin{equation}\label{7.10}
+      C_l(j)\mathcal R_l(j)\leq C_\epsilon\e^{\epsilon J},
+         \qquad J=\sum_i j_i,\qquad\epsilon>0 .
+\end{equation}
+For nonempty intervals unitarity gives \(j_1\geq l\) and the formula is defined even at a zero exponent. Legs involving a vacuum reduce to the two-point isometry or a vanishing form, and may be omitted in the test.
+
+\begin{corollary}\label{7}
+Boundedness in theorem~\ref{2} implies~\eqref{7.10}. Conversely~\eqref{7.10} suffices if the smallest positive eigenvalue of \(\mathscr C\) at depth one among the first-leg modules of primary energy at most \(E\) has reciprocal at most \(\exp[o(E)]\). An empty minimum imposes no condition. Exact null states are removed.
+\end{corollary}
+\begin{proof}
+For necessity repeat the finite-cover argument for theorem~\ref{5}, now on \((j_1,j_2,j_3,l)/J\), with \(0\leq l\leq j_1\). Use the construction after~\eqref{7.9}, with both lists approaching their optimum, and continuity up to zero exponents. At a fixed test the inverse scalar leg factors for changing \(h_i\) within the chosen unit intervals have a bounded cost. In particular the two circular directions can always be kept fixed after the orthogonal normalizations on the first leg. This gives~\eqref{7.10}.
+
+For sufficiency first consider only primary translates at fixed spin in each interval. The normalized map on the first polarization in a fixed geometry is independent of \(h_1\) up to a scalar factor, since \(G=B^{-h_1}\rho_l(R)\). In the single tensor structure the dependence on \(h_i\) away from the canonical frame is a product of scalar leg factors. Evaluate the kinematic part first with weights \(j_i\), then multiply by factors of moduli \(R_i^{h_i-j_i}\leq2\). For bounds with limiting weights one may use continuity at fixed interior positions from \(h_1>l,\ h_2,h_3>0\). By~\eqref{7.2} and the polarization estimate this gives the primary test bound \(8\sqrt{\dim\operatorname{STF}_l}\ C_l(j)\mathcal R_l(j)\). This applies to multiplicity superpositions as well, by contraction with the same unit polarization functional on each copy. Summing over \(l\leq j_1\) costs only a polynomial.
+
+The primary-only proof of~\eqref{3.6} at depth one now loses at most \(\exp[o(E)]\) in primary energies up to \(E\), by the stated hypothesis. At depth two for a nonscalar \(L_h(2,\nu)\geq2\), and for scalars the positive lower minimum at small energies is uniform as already observed. The remaining recursion contributes the same polynomial as before. In~\eqref{4.5} these extra factors are absorbed by the collar, proving sufficiency.
+\end{proof}
+
+For comparison take \(h_i=l+d\) on all three legs with \(l\to\infty\). Then
+\[
+    \lim_{l\to\infty}\mathcal R(h)^{1/l}=\frac8{27},\qquad
+    \lim_{l\to\infty}\mathcal R_l(h)^{1/l}=\frac12 .
+\]
+The scale difference is exponential. It is already detectable on a covariant tensor with only the indicated primary couplings. For each \(l\ge1\) use one such spinning primary and two distinct scalar species with this dimension, in a locally finite direct sum of long unitary modules. Assign \(C_{\rm null}=(27/8)^{l+d}\), extending by covariance, permutations and conjugation. Give the vacuum the prescribed two-point entries. The identity resolution above shows that the full real primary norm passes~\eqref{6.1}, up to a polynomial. Condition~\eqref{7.10} fails exponentially. This example separates kinematic tests on three-point data. Mixed four-point crossing has not been imposed.
+
+\subsection{A second coefficient at the conservation bound}
+
+There is an exact alternative to the distance hypothesis of corollary~\ref{7}. On a copy of spin \(l\) set \(\sigma=h_1-l-d+2\). The only type that can contribute to the second summand of~\eqref{4.6} is the divergence of spin \(l-1\) on \(0<2\sigma<1\). Indeed the eigenvalue there is \(2\sigma\) by~\eqref{2.6}, and the other types in the vector product have Casimir at least \(c(l)\), with \(2h_1+1-d\ge1\) for \(l\ge1\). On scalar families the first eigenvalue is \(2h\ge1\). At \(\sigma=0\) the divergence is zero in the quotient.
+
+Write \(C_l^{\rm div}(j)\) for the norm defined as for \(C_l(j)\), after multiplying the canonical circular coefficient entrywise by
+\begin{equation}\label{7.11}
+        \id_{\{0<2\sigma<1\}}\frac{h_2-h_3}{\sqrt{\sigma}},
+\end{equation}
+understood to be zero outside the indicated set. In particular this is the norm of a single trilinear form on multiplicity spaces. It is not obtained by taking an entrywise supremum. Put \(C_0^{\rm div}=0\).
+
+\begin{theorem}\label{8}
+For one leg of symmetric traceless primary modules and two scalar legs, boundedness at every strict triple is equivalent to
+\begin{equation}\label{7.12}
+       \big(C_l(j)+C_l^{\rm div}(j)\big)\mathcal R_l(j)
+                        \ \leq\ C_\epsilon\exp(\epsilon J),
+                   \qquad\epsilon>0 .
+\end{equation}
+There is no lower bound on positive \(\sigma\) in this criterion. In particular on coefficients supported on \(h_2=h_3\) the primary test~\eqref{7.10} is exact.
+\end{theorem}
+\begin{proof}
+To fix the normalization let \(D_l=\dim\operatorname{STF}_l(\RR^d)\), and denote orthogonal projection to this space by brackets with subscript zero. On rank \(l-1\) traceless tensors use the intertwiner
+\[
+      (Iu)_\mu=[e_\mu\otimes u]_0 .
+\]
+It has \(I^* I=(D_l/D_{l-1})\id\). Indeed its adjoint contracts the first two indices, and tracing \(I^*I\) in an orthonormal basis gives \(D_l\), since any slice of a traceless symmetric tensor is traceless symmetric. The unit divergence associated to a unit \(u\) is
+\[
+     \frac{\sum_\mu P_\mu (Iu)_\mu}{\sqrt{2\sigma D_l/D_{l-1}}}.
+\]
+For this normalization use the map from the vector product to level one given by \((a_\mu)\mapsto\sum_\mu P_\mu a_\mu\). Its product with its adjoint is \(\mathscr C\) on level one, and the divergence copy has multiplicity one in the vector product. Equivalently the norm follows directly from \([K_\mu,P_\nu]\).
+
+Set \(H_l(y)=[y^{\otimes l}]_0\). We use
+\[
+   y\cdot H_l(y)=\beta_l q(y)H_{l-1}(y),\qquad
+   \partial_y\cdot H_l(y)=\beta_l(2l+d-2)H_{l-1}(y),
+       \qquad \beta_l=\frac{l+d-3}{2l+d-4}.
+\]
+For the first identity contract the free indices with \(p^{\otimes(l-1)}\), \(q(p)=0\). The harmonic projection in \(p\) of \((p\cdot y)^l\) has first correction
+\(-l(l-1)q(p)q(y)(p\cdot y)^{l-2}/[2(2l+d-4)]\) for \(l\ge2\). Apply \(l^{-1}y\cdot\partial_p\) and restrict to \(q(p)=0\). The formula for \(l=1\) is immediate. The second identity follows by applying the \(y\)-Laplacian to the first and using harmonicity.
+
+At \(x,e,\infty\), set \(y=e-x\). The primary tensor in its first argument is
+\[
+         2^{l/2}C_{\rm null}\,H_l(y)
+                       |y|^{-h_1-h_2+h_3-l}
+\]
+in the convention using \(+e\) at \(x=0\). Differentiate with respect to \(x\), contract, and evaluate at zero. On the circular tensor of rank \(l-1\) the canonical coefficient of the normalized divergence is
+\begin{equation}\label{7.13}
+        C_{\rm null}\,\beta_l\sqrt{D_{l-1}/D_l}\,
+                    \frac{\sigma+h_2-h_3}{\sqrt{\sigma}} .
+\end{equation}
+Changing the orientation convention can give an overall sign. For an exactly conserved field the unnormalized equation instead forces \((h_2-h_3)C_{\rm null}=0\).
+
+Apply proposition~\ref{3} to \(S_*\). For the primary types use the proof of corollary~\ref{7} up to the bound on primary translates, in both directions. For the divergence type the identical argument uses \((j_1+1,j_2,j_3)\) and spin \(l-1\), with coefficient~\eqref{7.13}. Its plus weights are unchanged and the first minus weight increases by one. Hence the ratio of the two \(\mathcal R\)-factors and its reciprocal are polynomially bounded in \(2+J\). This follows by differencing \(x\log x\) at \(x\) and \(x+1\), also at \(x=0\). The prefactor \(\beta_l\sqrt{D_{l-1}/D_l}\) and its inverse have the same property. The term \(\sqrt{\sigma}\,C_{\rm null}\) on the small interval is bounded by the original tensor norm, since its multiplier acts on the first leg only. The triangle inequality in both directions now gives precisely~\eqref{7.12}. The recovery estimate with \(S_*\) finishes the proof.
+\end{proof}
+
+The second test can be independent for covariant three-point data. For example take \(l\to\infty\), \(h_1=l+d-2+\exp(-l^2)\), \(h_2=l+d\), \(h_3=l+d+1\). Use distinct species at each index, all long, with \(C_{\rm null}=1\) on the indicated triples and zero on other nonvacuum triples, extending by permutations and conjugation. Include the two-point entries prescribed by the vacuum. The first test holds since \(\mathcal R_l(j)^{1/l}\to1/2\), whereas~\eqref{7.11} has modulus \(\exp(l^2/2)\). This example concerns only the implication between tests before imposing crossing.
+
+\section{Conclusion}\label{sec:8}
+
+A uniform polynomial comparison of Hilbert norms with a weighted displacement integral makes the lowest three levels enough to decide bounded sewing at strict triples. For scalar primary families the entire exponential cost is fixed by the real conformal radii, despite complex displacements in the intermediate test. For a symmetric traceless field and two scalars the extremum uses two sets of real interval points. The split of the spinning weight accounts for the difference between the two exponential scales. A second coefficient in the divergence channel takes care of possible small denominators without any uniform assumption on the gap to conservation.
+
+The more general test~\eqref{4.3} includes any choice of spins and remains meaningful when a first descendant approaches zero norm. Finding an explicit optimization for several growing spins is open. Another question is which of these estimates follow from mixed four-point data for the subspaces that arise from fixed products of fields. Boundedness of an unrestricted trilinear form is more than what is needed for many such products.
+
+\begin{thebibliography}{99}
+\bibitem{PRER}
+D.~Pappadopulo, S.~Rychkov, J.~Espin and R.~Rattazzi,
+OPE convergence in conformal field theory,
+Phys. Rev. D \textbf{86} (2012) 105043.
+\href{https://arxiv.org/abs/1208.6449}{arXiv:1208.6449}
+
+\bibitem{KQR2}
+P.~Kravchuk, J.~Qiao and S.~Rychkov,
+Distributions in CFT. Part II. Minkowski space,
+JHEP \textbf{08} (2021) 094.
+\href{https://arxiv.org/abs/2104.02090}{arXiv:2104.02090}
+
+\bibitem{Ind}
+Y.~Moriwaki, Conformally flat factorization homology in Ind-Hilbert spaces and conformal field theory.
+\href{https://arxiv.org/abs/2602.08729}{arXiv:2602.08729}
+
+\bibitem{FK}
+D.~Friedan and C.A.~Keller, Cauchy conformal fields in dimensions \(d>2\),
+Commun. Math. Phys. \textbf{348} (2016) 655.
+\href{https://arxiv.org/abs/1509.07475}{arXiv:1509.07475}
+
+\bibitem{KravSpin}
+P.~Kravchuk, Casimir recursion relations for general conformal blocks,
+JHEP \textbf{02} (2018) 011.
+\href{https://arxiv.org/abs/1709.05347}{arXiv:1709.05347}
+
+\bibitem{JV}
+M.~Vergne and H.~Rossi, Analytic continuation of the holomorphic discrete series of a semi-simple Lie group,
+Acta Math. \textbf{136} (1976) 1.
+\href{https://doi.org/10.1007/BF02392042}{doi:10.1007/BF02392042}
+
+\bibitem{Brg}
+R.~Nakahama, Computation of weighted Bergman inner products on bounded symmetric domains and restriction to subgroups,
+SIGMA \textbf{18} (2022) 033.
+\href{https://arxiv.org/abs/2105.13976}{arXiv:2105.13976}
+
+\bibitem{CPPR}
+M.S.~Costa, J.~Penedones, D.~Poland and S.~Rychkov,
+Spinning conformal correlators, JHEP \textbf{11} (2011) 071.
+\href{https://arxiv.org/abs/1107.3554}{arXiv:1107.3554}
+\end{thebibliography}
+\end{document}

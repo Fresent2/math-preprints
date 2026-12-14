@@ -1,0 +1,1307 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{jheppub}
+\usepackage{amsthm,mathtools,booktabs,microtype}
+\usepackage{hyperref}
+\makeatletter
+\renewcommand{\@fpheader}{}
+\makeatother
+\renewcommand{\afterLogoSpace}{}
+\toccontinuoustrue
+\renewcommand{\beforetochook}{\vspace{2em}\thispagestyle{empty}}
+\renewcommand{\afterTocRuleSpace}{\clearpage}
+\setcounter{tocdepth}{1}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,
+ pdfborder={0 0 0}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\La}{\Lambda}
+\newcommand{\T}{^{\mathsf t}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\slh}{\widehat{\mathfrak{sl}}_2}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\bmC}{\boldsymbol{\nu}}
+\newcommand{\xx}{\mathbf x}
+\newcommand{\yy}{\mathbf y}
+\newcommand{\ZZ}{\mathbf Z}
+\newcommand{\YY}{\mathbf Y}
+\newcommand{\vv}{\mathbf v}
+\newcommand{\ct}{\operatorname{ct}}
+\newcommand{\ep}{\varepsilon}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1.1em}
+\raggedbottom
+\title{Collision orders in twisted matrix products}
+\author{Wentao Zeng}
+\preprint{13 December 2026}
+
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\sll}{\mathfrak{sl}}
+\newcommand{\zz}{\mathbf z}
+\newcommand{\ttt}{\mathbf t}
+\newcommand{\kk}{\mathbf k}
+\newcommand{\ii}{\mathbf i}
+\newcommand{\ord}{\operatorname{ord}}
+
+\abstract{We study products of exterior powers of a matrix
+series with $S(z)S(-z)=0$. For the filtration by highest
+weights we bound every current coefficient by a space of
+scalar polynomials with conditions on at most two exterior
+arguments at a time. At the simultaneous origin a weighted
+order follows from a Cauchy determinant extracting the
+socle of a local Weyl module. Its logarithm separates the
+constant and derivative traces. Two polynomial valuations
+then give the orders at both ends of a range of exterior
+powers. Combined with two-dimensional block tests, the
+bounds give a scalar criterion for the full mode comparison
+in singular reflection algebras.}
+
+\keywords{Reflection equations, local Weyl modules, determinant identities, nilpotent schemes}
+\hypersetup{pdfauthor={Wentao Zeng},
+  pdftitle={Collision orders in twisted matrix products}}
+\input{mathchars.tex}
+\begin{document}
+\maketitle
+
+\section{Introduction}
+
+How can one control the coefficients of several exterior
+powers when the arguments become opposite and also tend
+to zero? We work in the ring
+\begin{equation}\label{1.1}
+ \cZ_m=\C[S_i:i\ge0]/(S(z)S(-z)),\qquad
+ S(z)=\sum_{i\ge0}S_i z^i,\qquad K=S_0,
+\end{equation}
+for matrices of size $m\ge2$. Each entry of $S_i$ has
+length one and mode $i+1$. We retain every coefficient
+equation and use the scalar series
+\begin{equation}\label{1.2}
+       \theta=\tr K,\qquad
+       \eta(y^2)=\tr(S'(y)S(-y)),\qquad
+       D(t)=\det S(t).
+\end{equation}
+The two expressions $S'(y)S(-y)$ and $S(y)S'(-y)$
+agree by differentiation. Cyclicity makes their trace
+even. These scalar functions can be lost on taking
+the radical. Already $K^2=0$ has $\theta^m=m!\det K$
+nonzero in \eqref{1.1}, as one sees using a diagonal
+constant matrix of independent square-zero entries.
+
+The matrix equation is the residual coefficient problem
+for an unnormalized singular reflection algebra
+\cite{PBW,Range}. Its reduced quotient and a closely
+related determinant-one family have a description by
+current modules \cite{Range,Det}. In the original ring,
+the algebra of \eqref{1.2} and its products with a single
+moving exterior power admit diagonal tests
+\cite{TD,Ext}. Two-dimensional block tests provide
+a lower bound for arbitrary products \cite{Pair}.
+The problem for upper bounds is to control powers of
+the scalar parameters after division by the zeros of
+the current basis. Two different contractions can be
+singular on the same divisor. At the simultaneous origin
+the current basis itself degenerates in more than one
+direction.
+
+We give necessary conditions on the scalar coefficients
+in a basis of current words. The main new condition is
+an order at $z=w=Y=0$ with weights $1,2,2$ on
+$z,z+w,Y$. It concerns two exterior arguments $z,w$
+and an arbitrary group of derivative traces at $Y$.
+To test all the coefficients it suffices to extract a
+single socle coordinate. We realize it by the mixed
+coefficients of
+\begin{equation}\label{1.3}
+ \det\left(1+u S(z)+v S(w)+
+       \frac{(z-w)^2}{(z+w)^2}\,uv S(z)S(w)\right).
+\end{equation}
+The fraction in this expression cancels the two
+contraction orders at $z=-w$. At $z=w$ it gives
+the degree of the socle. A second use of the determinant,
+now through its logarithm, reduces the simultaneous
+origin to a calculation with binary forms.
+
+We state the polynomial conditions and the resulting
+comparison in section~2. Sections~3 and~4 treat the
+current lattice and the opposite divisor. Sections~5
+and~6 prove the simultaneous order. Section~7 relates
+the bounds to scalar tests and the reflection problem.
+
+\section{The scalar conditions}
+
+Write $k(i)=\min(i,m-i)$, and put
+\[
+ \gamma_k=\sum_{j=1}^k(\ep_j-\ep_{m+1-j}),\qquad
+ \mu=\sum_{j=1}^n\gamma_{k(i_j)}
+\]
+for a list of heights $\ii=(i_1,\ldots,i_n)$ with
+$1\le i_j<m$. We use the standard torus weights.
+At fixed length and mode consider dual evaluations on
+\begin{equation}\label{2.1}
+ \theta^a\prod_{\beta=1}^r\eta(Y_\beta)
+     \prod_{\alpha=1}^H D(t_\alpha)
+     \bigotimes_{j=1}^n\La^{i_j}S(z_j).
+\end{equation}
+Their length is $a+2r+mH+\sum_j i_j$. The mode is
+the length plus $r$ plus the polynomial weight, with
+$Y$ of weight two and $z,t$ of weight one.
+
+Take $n$ in increasing order. For fixed $n$ take the
+lists of the $k(i_j)$, sorted in increasing order, in
+increasing lexicographic order. This orders the weights
+$\mu$ and refines dominance. Indeed the sums of the
+first $l\le m/2$ coordinates of $\mu$ are
+$\sum_j\min(l,k(i_j))$. At the first unequal entry,
+the list with smaller entry has a smaller such sum
+for some $l$. For the same $\mu$ take $H$ in increasing
+order, followed by the counts of high columns of
+height $m-k>k$ for $k=1,2,\ldots$ successively in
+increasing order. Finally take $r$ in decreasing order.
+At each stage we take the image on the common kernel
+of the earlier evaluations. Permutation of the columns
+of a given list is understood. The evaluations are
+exhaustive since they include individual entries.
+
+Put $R=\C[\zz]$ and $V=\C^m$. In
+\[
+ R\otimes\bigotimes_j(\La^{i_j}V\otimes\La^{i_j}V^*)
+\]
+let $\vv$ be the tensor with first $i_j$ output
+and last $i_j$ input labels. The current action uses
+the points $z_j$ on outputs and $-z_j$ on dual inputs.
+Let $\cW$ be the $R$-span of current words on $\vv$.
+It is free on a homogeneous basis of such words, fixed
+termwise by permutations of equal columns. We recall
+the proof in section~3. The character of the basis is
+the graded local Weyl character $\chi_\mu(q)$.
+
+For $u_+=\max(u,0)$ define
+\begin{equation}\label{2.2}
+ d_i=\begin{cases}(a+2i-m)_+,&2i\le m,\\
+                  a+1,&2i>m,\end{cases}
+ \quad B_i=(2i-m-1)_+,\qquad
+ b_{ij}=(i+j-m)_++[i+j>m].
+\end{equation}
+Write
+\begin{align}
+ \Delta={}&\prod_\alpha t_\alpha^{a+1}
+ \prod_{\alpha<\beta}(t_\alpha+t_\beta)^{m+1}
+ \prod_{\alpha,\beta}(t_\alpha^2-Y_\beta)
+ \prod_{\alpha,j}(t_\alpha+z_j)^{i_j+1}\notag\\
+ &{}\times\prod_j z_j^{d_{i_j}}
+ \prod_{j<l}(z_j+z_l)^{b_{i_j i_l}}.                   \label{2.3}
+\end{align}
+
+We define $\cH_m(\ii,a,r)$ in $\C[\zz,\YY]$ with
+symmetry in the $Y$ arguments and in the $z$ arguments
+of each fixed height. Require vanishing at $m+1$
+equal trace arguments. For each $1\le p\le\min(m,r)$,
+set any $p$ arguments equal to $U$. Impose the following
+conditions on this value. An order uses weight zero
+on the unlisted variables. A nonpositive right hand
+side imposes no condition.
+\begin{enumerate}
+ \item The value is divisible by
+ \begin{equation}\label{2.4}
+       U^{(p+a-m)_+}\prod_{j}(U-z_j^2)^{(p+i_j-m)_+}.
+ \end{equation}
+ \item For a slot of height $i$ with argument $z$,
+ \begin{equation}\label{2.5}
+      \ord_{(z,U)\,;\,(1,2)}
+                \ \ge\ 2(a+p+i-m)-B_i-d_i .
+ \end{equation}
+ \item For two slots of heights $i,j$ with arguments
+ $z,w$ the value belongs to
+ \begin{equation}\label{2.6}
+      (z+w,U-z^2)^{(p-(m-i-j)_+)_+}.
+ \end{equation}
+ \item For $i\le j$ and $i+j\le m$ one has
+ \begin{equation}\label{2.7}
+     \ord_{(z,z+w,U)\,;\,(1,2,2)}
+           \ \ge\ 2(a+p+i+j-m)-B_j-d_i-d_j .
+ \end{equation}
+\end{enumerate}
+The last order means that in the independent
+coordinates $z,z+w,U$ every monomial has at least
+the displayed weight. The ideal in \eqref{2.6}
+and the orders in \eqref{2.5}, \eqref{2.7} apply
+before dividing by \eqref{2.4}.
+
+
+Let $\cB_m(\ii,a,r)$ be the space constructed from
+two-dimensional blocks in \cite{Pair}. We recall its
+definition in section~7. For a scalar space $E$ write
+$\cW[E]$ for the span with coefficients in $E$ of
+the chosen current-word basis. All polynomial factors
+in what follows multiply inside the common tensor
+space.
+
+\begin{theorem}\label{1}
+For $0\le a\le m$ the successive image $\cI$ of
+\eqref{2.1} satisfies
+\begin{equation}\label{2.8}
+ \Delta\,\cW[\cB_m]\otimes\C[\ttt]^{\mathfrak S_H}
+   \ \subseteq\ \cI\
+   \subseteq\
+ \Delta\,\cW[\cH_m]\otimes\C[\ttt]^{\mathfrak S_H}.
+\end{equation}
+The lower space uses only block diagonal tests and
+their changes of frame. For $a>m$ the image is zero.
+\end{theorem}
+
+In particular the only gap between the two bounds is
+a problem on scalar polynomials. The elementary example
+$m=3$, $i=j=1$, $a=p=r=1$ exhibits the last order.
+In this case \eqref{2.4}--\eqref{2.6} are empty
+conditions. Equation~\eqref{2.7} gives the ideal
+$(z+w,zw,U)$, with the symmetry between $z,w$
+understood. The weight two on $z+w$ is essential.
+
+\section{Current lattices and the order at one slot}
+
+The frame action is $S(z)\mapsto g(z)S(z)g(-z)^{-1}$.
+For determinant-one frames it fixes \eqref{1.2}.
+In the derivative trace the extra terms contain
+a product of opposite arguments after cyclic
+permutation. Consequently all the ordered kernels
+are current stable.
+
+We collect the facts on ordered current modules
+used in the proof \cite{FL,FKM,Range,Det}.
+For fundamental exterior powers on independent
+legs the global Weyl module is free over the
+symmetric parameter algebra for like weights,
+with local Weyl module as fibre. Extend to the
+ordered parameter ring and then substitute the
+signed points used in $\cW$. A homogeneous basis
+of current words lifting the local basis stays
+a basis of the abstract free module. Its map to
+the tensor space is injective, since at distinct
+points the currents interpolate the individual
+actions and the local Weyl dimension equals the
+product of the fundamental dimensions. Simultaneous
+permutations fix the cyclic vector and each word
+on it. This also gives the asserted graded character.
+A change between such bases is invertible over $R$.
+For membership in $\cW$ one can test the coordinates
+at the primes of height one, by freeness and
+unique factorization.
+
+Along a collision with difference $v$ of two
+points, the available operations are the diagonal
+action and $v$ times one single-leg action.
+Other groups of legs at separated points can be
+treated independently, by interpolation modulo
+the products of the corresponding linear factors.
+In a meeting of $\La^i V$ with $\La^j V^*$ let
+$g=(i+j-m)_+$. By the exterior Pieri decomposition,
+the types are labelled by
+\begin{equation}\label{3.1}
+      c=g+r_1,\qquad 0\le r_1\le\min(i,j)-g .
+\end{equation}
+The primitive sizes are $i-c,j-c$, and the
+type is detected by $c$ contractions followed by
+projection to the kernel of further contraction.
+The order of the lattice on this type is $r_1$.
+For $g=0$ a single-leg operation can increase
+the possible number of contractions by at most
+one. Conversely replace $r_1$ unmatched output
+labels of the cyclic vector by distinct unmatched
+input labels and project using the diagonal group.
+The result has a nonzero $r_1$-fold contraction
+and zero higher contractions. This gives the
+required cost. For $g>0$ complement both exterior
+powers. This changes $c$ to $c-g$ and gives the
+same proof. Two disjoint meetings have additive
+orders. In particular at $z_i=-z_j$ we apply
+\eqref{3.1} twice, to the two different groups.
+
+The two same-sign meetings need a two-column
+argument, since the present ordering allows
+longer lists to be evaluated later.
+
+\begin{lemma}\label{2}
+At $z=w$ the values of \eqref{2.1} satisfy the
+two same-sign lattice conditions, including the
+sum of the two orders.
+\end{lemma}
+\begin{proof}
+Take the two heights $i\le j$ and set $d=j-i$.
+For the output group the Pieri types have column
+heights $j+l,i-l$ with $0\le l\le\min(i,m-j)$.
+Their lattice orders are $l$, by complementing
+the leg of height $j$ in \eqref{3.1}. The input
+group has the analogous label $l'$.
+
+Introduce an auxiliary plane $E$ and take the
+exterior power of degree $i+j$ of
+$\operatorname{diag}(S(z),S(w))$ on $V\otimes E$.
+Keep all other slots fixed and apply the functional.
+By the exterior Cauchy decomposition \cite{Weyl},
+the multiplicity space on $E$ for the indicated
+output type is $\Sym^{d+2l} E$ up to determinant
+twist, and similarly for the input type.
+Equivalently this follows by decomposing each
+weight for the diagonal torus of $E$ by Pieri.
+The map between these spaces is diagonal in the
+weights. Only weights $-d,-d+2,\ldots,d$ can
+occur. Indeed the other weights use columns
+$i-b,j+b$ in one order or the other with $b>0$.
+These have fewer nontrivial columns or an earlier
+list of folded heights. To check the latter,
+if the larger height is high its folded height
+decreases, and if both are low the smaller
+height decreases. If both are high the smaller
+folded height decreases. In the mixed case
+both decrease.
+
+In the expansion at $z=w$ the coefficient of
+$(z-w)^e$ belongs to types of highest weight at
+most $2e$ under simultaneous $\mathrm{SL}(E)$.
+In fact the matrix before taking the exterior
+power is the sum of an invariant matrix and a
+matrix with a rank-one projector on $E$ and
+a factor $z-w$. At most $e$ copies of the
+projector occur and each has highest weight
+at most two. Identify the dual of a binary
+power with the same power using the alternating
+form. In the tensor of the two binary powers
+the types of highest weight at most $2e$
+are divisible by
+\[
+     (X_1Y_2-X_2Y_1)^{d+l+l'-e}
+\]
+when the exponent is positive. This is the
+binary Clebsch--Gordan decomposition, obtained
+also by multiplying the highest monomials by
+successive powers of the alternating form.
+But the weight support above gives, after
+removing a monomial factor, a polynomial of
+degree at most $d$ in $X_1Y_2,X_2Y_1$. Thus
+$e<l+l'$ forces zero. This is the required
+joint order.
+\end{proof}
+
+We recall the remaining single-slot estimates
+from \cite{Ext} in the form needed here.
+For a slot of size $i$ let its type under constant
+conjugation be $\gamma_u$, $0\le u\le k(i)$.
+The order at zero of the evaluated slot is at
+least $k(i)-u+d_i$. With $p$ copies of $\eta(0)$
+the lower bound is
+\begin{equation}\label{3.2}
+       k(i)-u+\max(d_i,2(a+p+i-m)-B_i).
+\end{equation}
+Here the constant copies are among the $r$
+derivative traces. The same proof works with
+the other slots fixed. We give details to check
+the ordering. Put $A=S(z)$ and use the
+type-$\gamma_u$ projection in
+\[
+       \det(1+bA)\La^u(1+bA)^{-1}.
+\]
+By complementary minors its coefficients test
+the copies of this type in the consecutive
+heights $u,\ldots,m-u$, with nonzero constants
+and with the height as the power of $b$.
+Indeed one can take the signed difference of
+principal minors selecting one label from
+each of $u$ disjoint pairs, with the sign
+reversed on interchanging a choice. The
+unpaired labels fill out the minor. The test
+is primitive in size $u$ by cancellation of
+contractions, and in the other sizes it is
+obtained by inserting identity pairs.
+Multiplying by $\exp(-b\theta+zb^2\eta(0))$
+gives order at least $s-u$ at power $b^s$.
+To see this use $A^l=A(A-S(-z))^{l-1}$,
+$\tr A^2=2z\eta(0)+O(z^2)$ and
+$\tr A^l=O(z^l)$ for $l\ge3$. The last
+estimate follows from $[K,S_1]=0$ and
+$S_1^2=KS_2+S_2K$. The determinant follows by
+logarithmic expansion and each inverse entry
+can lose at most one order.
+
+Write $k=k(i)$, $b_0=m-2k$, $D_*=i-k+a+2p$.
+At total power $k+D_*$ the surviving terms
+have height $k+l$, $0\le l\le b_0$, and
+multiplicities $N,J$ of $\theta,z\eta(0)$ with
+$N+2J=D_*-l$ and $N+J\le m$. The latter follows
+by taking the determinant of $1+cK+dKS_1$.
+We may multiply the exponential weights by any
+polynomial of degree $b'$ in $N,J$ at loss of
+at most $b'$ in order. Indeed insert
+$(b\theta)^c(b^2 z\eta(0))^d$ before extraction
+to obtain the falling factorials of degrees $c,d$.
+For low $i$ delete $l=1,\ldots,b_0$ by linear
+factors. For high $i$ delete just
+$l=1,\ldots,b_0-1$ since the low endpoint is
+earlier. On the target endpoint $J>p$ has
+already been killed. The remaining points
+except the target have $J<p$ and
+$N+J\ge a+p+1$. Thus they can be killed
+with either $p$ or $m-a-p$ factors.
+For the first choice and low $i$ one can
+first kill $J<p$ and then only $l=1,\ldots,
+\min(a,b_0)$. Removing $z^p$ gives
+\eqref{3.2}. If $a+p>m$ the value is zero.
+
+For $p$ equal trace arguments a term of $U$
+degree $e$ contains at least $p-e$ constant
+copies when $e\le p$. This proves the joint
+order of \eqref{2.5} after the indicated
+lattice and scalar powers are removed.
+The factor at $U=0$ in \eqref{2.4} follows
+from the same determinant at $K$. If
+$E(y)=S'(y)S(-y)$, then $E^2=0$ and
+$E(y)S(y)=0$. Hence
+$\det(1+bE)=\exp(b\eta(y^2))$ and
+$\eta(y^2)^p\La^i S(y)=0$ for $p+i>m$
+by complementary minors of $1+bE$.
+A Taylor coefficient of order $l$ in $z-y$
+still contains a minor of size at least
+$i-l$ of $S(y)$ by expansion along the
+changed columns. This gives $U-z^2$ to
+the asserted power, by evenness. It also
+gives vanishing for $p>m$.
+
+The determinant factors in \eqref{2.3} use
+the following orders from \cite{TD,Ext}.
+The leading terms of $\theta^aD(t)$ at zero
+and $D(t)D(v)$ at $v=-t$ are
+\[
+  \frac{t^a}{(m-a)!}\theta^{m-a}\eta(0)^a,
+  \qquad \frac{(v+t)^m}{m!}\eta(t^2)^m,
+\]
+by the determinants of $(1+bK)S(t)$ and
+$S(t)S(v)$. Both have fewer determinants.
+Also $\eta(t^2)D(t)=0$. Write $^\vee$ for the
+signed transpose of complementary minors. Then
+\[
+ D(t)\La^i S(z)
+    =\La^i(S(z)S(t))(\La^{m-i}S(t))^\vee .
+\]
+At $z=-t$ the right side starts in order $i$
+with coefficient $\eta(t^2)^i(\La^{m-i}S(t))^\vee/i!$.
+Indeed $S(t)E(-t)=0$ and one can apply the
+complementary identity to $S(t)(1+bE(-t))$.
+The replacement has the same folded height and
+fewer determinants. This gives the extra power
+shown in \eqref{2.3}. Each division above is
+by a polynomial. For the joint orders the
+unrelated factors have nonzero weight-zero part
+at the generic point of the locus in question.
+
+
+\section{Opposite arguments}
+
+Let $A=S(z)$, $B=S(w)$, $\lambda=z+w$ and
+\[
+        g=(i+j-m)_+,\qquad h=(m-i-j)_+ .
+\]
+For the two mixed meetings choose labels
+$c=g+r_1$, $d=g+r_2$ as in \eqref{3.1}.
+The associated primitive sizes are
+\[
+                 (i-c,j-c),\qquad(j-d,i-d).
+\]
+We use the two copies of $V$ in this order.
+In the first copy choose disjoint sets $I_+,J_+$
+of the first pair of sizes and in the second
+choose disjoint sets $I_-,J_-$ of the second
+pair of sizes. Put $I=I_+\sqcup I_-$,
+$J=J_+\sqcup J_-$.
+
+\begin{lemma}\label{3}
+In the chosen component the value has order
+at least $r_1+r_2+b_{ij}$ in $\lambda$. With
+$p$ equal trace arguments $U$, its order in
+$(\lambda,U-z^2)$ is at least
+\begin{equation}\label{4.1}
+          r_1+r_2+b_{ij}+(p-h)_+ .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Consider the polynomial
+\begin{equation}\label{4.2}
+  M=\begin{pmatrix}1&uA\\ vB&1\end{pmatrix},
+       \qquad G=\det M\,\det (M^{-1})_{I,J}.
+\end{equation}
+The coefficient at $u^{i+l}v^{j+l}$ tests the
+primitive sizes above in the two heights
+$i+l,j+l$, up to a nonzero constant whenever
+the sizes are allowed. To verify this expand
+the complementary minor $M_{J^c,I^c}$ along
+the two identity blocks. On the first side
+the selected output labels of $A$ contain
+$I_+$ and the selected input labels of $B$
+contain $J_+$. The others are the same subset
+of the complement of their union, of size
+$c+l$. On the second side use $I_-,J_-$ and
+$d+l$ common labels. In exterior notation
+these are precisely insertions of identity
+pairs into the two disjoint tests. Indeed
+the deleted common indices occur in both
+the row and the column list. Ordering the
+labels with the two prescribed sets at the
+ends shows that the signs of the remaining
+minors are their exterior signs times a
+common sign. This also proves the statement
+for empty sets. By the mixed Pieri decomposition
+these tests and their two independent group
+orbits detect the component. In using arbitrary
+members of these orbits conjugate $A,B$ as
+maps between two spaces by constant matrices
+on those spaces. The alternating products
+below transform by the endpoint matrices
+and the cycles are unchanged.
+
+Use the ideal $\mathfrak a=(\lambda,U-z^2)$.
+We claim that
+\begin{equation}\label{4.3}
+ [u^{i+l}v^{j+l}]\,e^{uv\lambda\eta(U)}G
+                 \quad\text{has order at least }c+d+2l
+                       \text{ in }\mathfrak a .
+\end{equation}
+Expand the inverse by paths and the logarithm
+of the determinant by cycles. A path with $s$
+matrix entries gives order at least $s-1$
+in $\lambda$, and a cycle of length $s\ge4$
+gives at least $s$. To check these orders
+first take independent arguments in each slot.
+Every consecutive sum divides the product by
+\eqref{1.1}. The linear factors are distinct,
+including the closing edge for a cycle of
+length at least three. This works with arbitrary
+coefficient rings by division by the linear
+forms, or by taking linear functionals in finite
+bidegrees. Now identify the alternating arguments.
+The only short cycle in the logarithm contributes
+$-uv\tr(AB)$, with
+\[
+        \tr(AB)=\lambda\eta(z^2)+O(\lambda^2).
+\]
+The exponential in \eqref{4.3} improves its
+order to two. The minor of the inverse has
+size $i+j-c-d$, so the path loss is at most
+this number. This proves \eqref{4.3}.
+
+Multiply by the unchanged slots of \eqref{2.1},
+omitting the $p$ indicated traces, and apply
+the functional. At $l=p$ the term of exponential
+degree $N$ uses the two heights $i+p-N,j+p-N$.
+A common shift outside $[-g,h]$ gives an
+earlier folded list. Indeed for a negative
+shift below $-g$ or a positive shift above $h$
+the smaller folded height decreases, as follows
+by comparison with the two complementary
+endpoints. A vanished height or a determinant
+also reduces the slot count. If $g>0$ the
+endpoint $-g$ changes the heights to $m-j,m-i$,
+an earlier orientation. In fact it removes
+a high column at the smallest folded height
+where the orientations differ.
+
+To isolate $N=p$ multiply the summands by
+a polynomial in $N$ vanishing at the other
+possible values. Each degree costs at most
+one order. Inserting $(uv\lambda\eta(U))^b$
+in \eqref{4.3} realizes the falling factorial
+of degree $b$, with the bound reduced by
+$2b$ and increased by $b$ from $\lambda^b$.
+For $g>0$ at most $g-1$ degrees suffice, and
+for $g=0$ at most $\min(h,p)$ suffice.
+After removing $\lambda^p$ the order is
+at least $c+d+p$ minus that cost. This is
+\eqref{4.1}. Taking $p=0$ proves the first
+assertion, with no $U$ needed.
+\end{proof}
+
+We can now divide the values by $\Delta$ in the
+free current basis. Indeed all the required
+height-one conditions have been proved.
+At the prime $(\lambda,U-z^2)$ the basis of
+the lattice over the local ring in the exterior
+parameters is obtained by multiplying the
+primitive components by $\lambda^{r_1+r_2}$.
+Regular changes of basis do not affect the
+ideal conditions. Thus lemma~\ref{3} gives
+\eqref{2.6} after the indicated powers have
+been removed. The same reasoning applies to
+\eqref{3.2} at a single meeting. The factors
+of \eqref{2.4} are checked at their generic
+points. It remains to prove \eqref{2.7}.
+
+
+\section{The last current coordinate}
+
+Fix $i\le j$, $i+j\le m$, put $j'=k(j)$ and
+let $\cW_{ij}$ denote the ordered module on
+just these two slots. Its cyclic weight is
+$\gamma_i+\gamma_{j'}$. Define the scalar
+functional $\mathcal L$ on the two tensor
+slots by
+\begin{align}
+ P(u,v)&=\det\left(1+uA+vB+
+              \frac{(z-w)^2}{(z+w)^2}uvAB\right),      \label{5.1}\\
+ \mathcal L(\La^i A\otimes\La^j B)
+       &=\frac{[u^iv^j]P(u,v)}
+                  {z^i w^{j'}(z-w)^{2i}}.              \label{5.2}
+\end{align}
+The notation means the linear combination of
+minors specified by the expansion. To see that
+it is well defined one can use the block determinant
+\begin{equation}\label{5.3}
+ P=\det\begin{pmatrix}
+  1+uA&2zuA/(z+w)\\
+  2wvB/(z+w)&1+vB
+ \end{pmatrix}.
+\end{equation}
+The block formula follows by eliminating the
+second diagonal block and multiplying by $1+vB$.
+In the first block row both lists of columns
+are proportional copies of columns of $A$,
+and in the second they come from $B$.
+Expansion therefore gives exactly a linear
+combination of the required products.
+
+\begin{lemma}\label{4}
+The functional $\mathcal L$ is polynomial on
+$\cW_{ij}$. In its abstract fibre at the
+origin it detects the one-dimensional socle
+and vanishes in every lower degree.
+\end{lemma}
+\begin{proof}
+In \eqref{5.3} a term with $l$ crossed pairs
+of indices has the factor
+$(4zw/(z+w)^2)^l$. There are $l$ contractions
+in each mixed meeting and $i-l,j-l$ internal
+contractions. The former give $(z+w)^{2l}$
+on the current lattice. The latter give at least
+$z^{i-l}$ and $w^{(j'-l)_+}$ by \eqref{3.1}.
+This proves regularity at these divisors after
+the division in \eqref{5.2}.
+
+Use \eqref{5.1} at $z=w$. A term with $l$
+occurrences of $AB$ already has $(z-w)^{2l}$.
+There are $i+j-l$ alternating output indices
+and as many alternating input indices. In the
+output group the cyclic vector and its constant
+orbit have both exterior factors supported on
+a common $j$-plane. A word with fewer than $i-l$
+single-leg operations therefore gives zero under
+this alternation. Indeed one operation can
+change at most one slot, and diagonal group
+operators can be moved past the single-leg
+operators by commutators. Thus the remaining
+cost is at least $i-l$ in the output group,
+and the same proof applies to the inputs.
+This gives the full power $2i$.
+
+The local Weyl module of a dominant root-lattice
+weight $\nu$ here is a level-one Demazure module
+in the basic affine representation
+\cite{FL,Kac}. Its cyclic vector is at energy
+$(\nu,\nu)/2$ above the vacuum by the formula
+for affine Weyl translations, with roots of
+squared length two. The positive current degrees
+decrease energy. Every nonzero current submodule
+contains the vacuum. In fact in the finite
+Demazure module one can take a vector killed
+by strictly positive modes and highest for
+the constant algebra. Such a vector is affine
+highest, hence a multiple of the vacuum in the
+irreducible basic module. For the existence
+one can first take the common kernel of the
+positive modes, which act by strictly triangular
+matrices, and then use its stability under
+the constant algebra. The same argument works
+over a field extension.
+
+For $\nu=\gamma_i+\gamma_{j'}$ the top current
+degree is therefore $3i+j'$, with a unique
+trivial line. The functional \eqref{5.2} is
+homogeneous of degree $-3i-j'$ and regular
+on the free basis. It is nonzero over the
+fraction field, as one sees with disjoint
+diagonal supports of sizes $i,j$. The only
+possible nonzero value on a basis word is
+therefore a constant at the top degree.
+This proves the lemma.
+\end{proof}
+
+\begin{lemma}\label{5}
+To prove the bound \eqref{2.7} on all the
+current coefficients it suffices to prove
+on the ordered kernel that
+\begin{equation}\label{5.4}
+ \ord_{(z,z+w,U)\,;\,(1,2,2)}\,
+       \mathcal L\big(\text{value of \eqref{2.1}}\big)
+       \ \ge\ 2(a+p+i+j-m)-B_j .
+\end{equation}
+Here the $p$ traces have been identified at
+$U$ and the other slots may be tested arbitrarily.
+\end{lemma}
+\begin{proof}
+Use the field of the other parameters and the
+local ring at $(z,w,U)$. The other signed
+points are separated from the four points in
+question. By interpolation the current lattice
+is the tensor product of $\cW_{ij}$ with the full
+other spaces over this ring. Thus only the
+indicated two slots need be tested. The scalar
+factors of $\Delta$ have order $d_i+d_j$ in the
+indicated weights and the remaining factors
+have order zero.
+
+Take the local module generated by the values
+under consideration before division by $\Delta$.
+It is stable under currents on the two slots
+by the ordered kernels and the same interpolation.
+Filter its coordinates in the free current
+basis by the indicated positive weights of
+$z,z+w,U$. If the required order fails, take
+the least order attained. The initial vectors
+in that order form a nonzero submodule of
+copies of the local Weyl module, since every
+parameter vanishing at the origin raises the
+order. A common highest vector as in lemma~\ref{4}
+lies in the sum of the top lines. The leading
+map of $\mathcal L$ is injective on those lines
+with their scalar monomials and other tensor
+coordinates retained. This contradicts
+\eqref{5.4}. Multiplication by local coefficients
+preserves the supposed bound, so the argument
+also applies to the generated module.
+\end{proof}
+
+\section{The calculation at the simultaneous origin}
+
+For the proof of \eqref{5.4} use
+\[
+      x=w,\qquad y=z,\qquad \lambda=x+y,\qquad
+      \delta=xy,\qquad Z_l=y^lu+x^lv,\quad Z=Z_1 .
+\]
+The order is given by weights one and two on
+$x,\lambda$, equivalently on $y,\lambda$.
+Both $\delta$ and $\lambda$ have order two.
+Write $\eta(U)=\sum_{l\ge0}\eta_l U^l$.
+In the following polynomial calculations one
+can fix the total length and retain only the
+modes of the argument relevant to the functional.
+
+\begin{lemma}\label{6}
+Set
+\begin{align}
+ C_l&= y^{2l+1}u^2+x^{2l+1}v^2+
+           \frac{2\delta}{\lambda}(y^{2l}+x^{2l})uv ,
+                                                        \label{6.1}\\
+ \Phi&=\exp\left(-(u+v)\theta+
+                  \sum_{l\ge0} C_l\eta_l\right)P(u,v).
+                                                        \label{6.2}
+\end{align}
+In each degree in $u,v$ the expression $\Phi$
+is a polynomial in $Z,Z_2$ with series coefficients
+regular in $x,y$.
+\end{lemma}
+\begin{proof}
+In the logarithm of \eqref{5.3}, cycles use
+the kernel with entries
+$2z_i S(z_i)/(z_i+z_j)$ times the slot variable,
+where $z_i\in\{y,x\}$. First use independent
+arguments for the occurrences in a cycle.
+For length at least three each consecutive
+sum divides the trace of the product, including
+the closing edge. Cancellation leaves a regular
+series times the product of the arguments.
+In length one the trace differs from $\theta$
+by a multiple of the argument. In length two
+the regular numerator to use is
+\[
+ \tr(S(z_1)S(z_2))
+       -(z_1+z_2)\frac{\eta(z_1^2)+\eta(z_2^2)}2.
+\]
+It is divisible by $(z_1+z_2)^2$ by the product
+and its first derivative. The subtracted terms
+of lengths one and two in the logarithm are
+exactly cancelled in \eqref{6.2}. Expanding
+each regular coefficient in its independent
+arguments and summing over the two choices
+at each place now gives products of $Z_l$
+with $l\ge1$. These belong to the indicated
+ring since $Z_{l+2}=\lambda Z_{l+1}-\delta Z_l$.
+Exponentiation proves the assertion.
+\end{proof}
+
+
+Apply an ordered functional $L_0$ to the other
+slots, leaving the two moving slots, the $\theta$
+factors and the $p$ indicated derivative traces
+to be inserted. Take $t,r_l$ as scalar sources
+for $\theta,\eta_l$ and put $r_0=r_*$.
+Consider
+\begin{equation}\label{6.3}
+ F=\frac{L_0\left(e^{t\theta+\sum_l r_l\eta_l}P(u,v)\right)}
+         {\big(\delta(y-x)^2uv\big)^i}.
+\end{equation}
+Here the number of trace arguments outside the
+sources is held fixed. The functional includes
+the other matrix slots componentwise.
+Every coefficient before division with one
+height of folded size less than $i$ vanishes.
+Indeed this gives an earlier list even if the
+other folded size increases, since $i\le j'$.
+A zero height or a determinant reduces the number
+of nontrivial slots. Consequently the numerator
+has $(uv)^i$ and $F$ has degree at most
+$L=m-2i$ in each of $u,v$.
+
+Put
+\begin{align}
+ A_0&=t+u+v,\quad T=\delta t,\quad C=\delta t^2-\lambda r_*,
+                                                         \notag\\
+ B_0&=r_*+tZ+\frac{(y-x)^2}{\lambda}uv,\qquad
+ g_l=\frac{y^{2l+1}-x^{2l+1}}{y-x},\qquad
+ \rho_l=r_l+\delta g_{l-1}r_* \quad(l\ge1).             \label{6.4}
+\end{align}
+The symbols $A_0,B_0$ in this section denote scalar
+polynomials over the field of $x,y$.
+
+\begin{lemma}\label{7}
+For each monomial in $\rho_l$, $l\ge1$, its
+coefficient in $F$ is a sum over the polynomial
+ring in $x,y$ of
+\begin{equation}\label{6.5}
+       A_0^s Z^b B_0^e T^f C^d,\qquad
+       b=0,1,\quad s+b+e\le L.
+\end{equation}
+Additional spectator variables are allowed as
+coefficients.
+\end{lemma}
+\begin{proof}
+First use $\Phi$ in place of $P$ in the
+numerator of \eqref{6.3}. This is the translation
+of the sources to $t-u-v,r_l+C_l$. It is still
+divisible by $(uv)^i$ over the fraction field.
+Indeed neither multiplier in the translation
+has negative powers of $u,v$. By lemma~\ref{6}
+this new numerator belongs to the polynomial
+ring in $Z,Z_2$ after applying the functional,
+with the sources adjoined. In that ring
+\begin{equation}\label{6.6}
+    \delta(y-x)^2uv=(Z_2-xZ)(yZ-Z_2).
+\end{equation}
+The change of the two variables is invertible
+over the fraction field. Since the right hand
+side is monic up to sign in $Z_2$, division by
+its $i$th power is integral. Undoing the
+translation gives $F$ in the ring generated by
+$Z,Z_2,A_0,r_l-C_l$.
+
+We have $Z_2=\lambda Z-\delta(u+v)$ and
+$B_0=r_*-C_0+A_0Z$. Also
+\begin{equation}\label{6.7}
+ Z^2=\lambda A_0Z-\delta A_0^2+
+                         2A_0T-C-\lambda B_0 .
+\end{equation}
+Thus $T,C$ are available. For $l\ge1$ let
+$h_l=-(y^{2l}-x^{2l})/(y-x)$. Then
+$Z_{2l+1}=g_l Z+\delta h_l(u+v)$ and
+\[
+ r_l-C_l+A_0 Z_{2l+1}-g_l B_0-h_l A_0T+h_l C
+       =r_l-(g_l+\lambda h_l)r_*=\rho_l .
+\]
+This proves the assertion about generators
+and permits reduction to $b=0,1$ by \eqref{6.7}.
+
+There is no cancellation of the highest
+$s+b+e$ simultaneously at $u=\infty$ and
+$v=\infty$. At the first end the coefficient
+of that degree from a term in \eqref{6.5}
+is
+\[
+     y^b\big(ty+(y-x)^2 v/\lambda\big)^e T^f C^d .
+\]
+At the other end it uses $x$ instead of $y$
+and $u$ instead of $v$. Compare first the
+highest power of the remaining variable,
+then the lower powers in succession. Since
+$1,y$ and $1,x$ give an invertible two-row
+matrix over the fraction field and $T,C$ are
+independent, both leading coefficients can
+vanish only if all the corresponding terms
+are zero. The variables $\rho_l$ are independent
+of $u,v$. The separate degree bounds of
+\eqref{6.3} prove $s+b+e\le L$.
+\end{proof}
+
+We need a binary-form estimate. Its hypotheses
+concern ordinary polynomial identities. The
+last step of the proof keeps both $x$ and $y$
+as independent variables.
+
+\begin{lemma}\label{8}
+Let $0\le k\le L/2$. In $\C[x,y,t,r_*,H,V]$
+take a binary form $Q$ of degree $L$ in $H,V$
+generated by products of
+\begin{equation}\label{6.8}
+ H,\quad a=Ht+V,\quad z=xV,\quad b=Hr_*+xtV,
+ \qquad T=\delta t,\quad C=\delta t^2-\lambda r_* .
+\end{equation}
+The first four have binary degree one and the
+last two degree zero. Allow coefficients polynomial
+in $x,y$. Suppose $H^k V^k$ divides $Q$.
+For $j_0=k$ take the coefficient of
+$H^{L-k}V^k$. Alternatively, for $2k<L$ and
+$H^k V^{k+1}$ dividing $Q$, take $j_0=L-k$ and
+the coefficient of $H^k V^{L-k}$. In either
+case suppose that coefficient has degree at
+most $p_0$ in $r_*$. The coefficient of
+$t^a r_*^{p_0}$ in it has order in $x,\lambda$
+of weights $1,2$ at least
+\begin{equation}\label{6.9}
+ \begin{cases}
+    2(a+p_0)-2L+3k, & j_0=k,\\
+    2(a+p_0)-L+k+1,& j_0=L-k,\quad 2k<L.
+ \end{cases}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $R_0=\C[x,y]$. Regard $T,C$ as independent
+over the fraction field of $R_0$, so
+\begin{equation}\label{6.10}
+         t=T/\delta,\qquad
+         r_*=(T^2-\delta C)/(\delta\lambda).
+\end{equation}
+At $x=0$ use $H,a$ as binary variables.
+Then $V=a-Ht$ has order $-1$ for the Gauss
+valuation in $x$. Yet every generator of
+\eqref{6.8} has nonnegative order, since
+\begin{equation}\label{6.11}
+  b=(T/\lambda)a-(C/\lambda)H+xT V/(y\lambda).
+\end{equation}
+Write $Q=H^kV^k G$ in the first case.
+The coefficients of $G$ in $H,a$ have order
+at least $k$ by multiplicativity of the Gauss
+valuation. Setting $V=0$ gives $a=Ht$ and
+loses at most $L-2k$ powers of $x$. Thus
+the requested binary coefficient has $x$
+order at least $3k-L$. In the second case
+write $Q=H^k V^{k+1}G$ and set $H=0$ in
+$G$. Then $a=V$, with no loss, and the
+order is at least $k+1$.
+At $y=0$ keep $H,V$ as variables. Each of
+the four binary generators has at most a
+simple pole, so either binary coefficient
+has order at least $-L$.
+
+Multiply the first coefficient by $x^{L-3k}y^L$
+or the second by $x^{-k-1}y^L$, and call the
+result $J$. It belongs to
+\begin{equation}\label{6.12}
+ R_0[T,C,M],\qquad M=\delta r_*,
+       \qquad T^2=\delta C+\lambda M .
+\end{equation}
+In fact over the fraction field of $R_0$
+this is the polynomial ring in $t,r_*$.
+At the two coordinate primes we have proved
+membership using \eqref{6.10}, with $\lambda$
+invertible. At all other primes of height one
+$\delta$ is invertible and membership follows
+directly from the original polynomial. The
+ring in \eqref{6.12} is free over $R_0[C,M]$
+on $1,T$. This follows by division by the
+monic equation and independence over the
+fraction field, using parity in $t$. Its
+monomial basis over $R_0$ proves membership
+from the height-one checks.
+
+In the ring \eqref{6.12} the leading forms for
+$r_*$ degree are generated by $\delta t$,
+$-\lambda r_*$ and $\delta r_*$. To see this,
+give $T$ degree zero and $C,M$ degree one.
+The kernel on the proposed leading forms is
+exactly $(\delta C+\lambda M)$, since $\delta$
+and $\lambda$ are coprime and $t$ is independent.
+Any leading cancellation can therefore be
+removed by the equation of \eqref{6.12}, dropping
+degree. Consequently the coefficient of
+$t^a r_*^{p_0}$ in $J$ belongs to
+$\delta^a(\delta,\lambda)^{p_0}$. Both
+$\delta$ and $\lambda$ have weight two.
+Removing the multiplier of $J$ proves
+\eqref{6.9}.
+\end{proof}
+
+
+\begin{proposition}\label{9}
+The estimate \eqref{5.4} holds. In particular
+the upper inclusion in theorem~\ref{1} holds
+for arbitrary lists of heights.
+\end{proposition}
+\begin{proof}
+Set $k=j'-i$, so $2k\le L$, and consider
+\eqref{6.3} at $u=0$ after division.
+Extract a monomial $\rho^\beta$ in the higher
+sources. Homogenizing the remaining polynomial
+in $v$ to degree $L$ gives precisely a form
+of lemma~\ref{8}, by lemma~\ref{7}. Indeed
+at $u=0$ the three positive-degree expressions
+become $t+v,xv,r_*+txv$, while $T,C$ are
+unchanged.
+
+The only powers of $v$ that can survive lie
+between $k$ and $L-k$. Outside this range the
+second height has folded size less than $j'$
+while the first is $i$. If $j>m/2$, the power
+$k$ also vanishes by the orientation order.
+This holds for all the sources and is preserved
+by the change to $\rho_l$. Thus use the first
+case of lemma~\ref{8} for $j=j'$ and the second
+for $j>j'$. At the chosen end no total
+derivative-trace degree above $p$ survives,
+by the order of $r$ in \eqref{2.1}. Since the
+change in the trace sources is linear, the
+degree in $r_*$ for this endpoint is at most
+$p_0=p-|\beta|$. A negative $p_0$ gives zero.
+
+To recover the $p$ equal arguments put
+$r_l=U^l r_*$ and extract $r_*^p$, with the
+usual nonzero factorial. Each $\rho_l$ in
+\eqref{6.4} supplies a factor
+$U^l+\delta g_{l-1}$ of order at least two,
+so \eqref{6.9} applies with $p$ in place
+of $p_0$. Finally the coefficient of $u^0
+v^{j-i}$ in \eqref{6.3} has already been
+divided by $\delta^i(y-x)^{2i}$. The remaining
+division for \eqref{5.2} is by $x^k$.
+The first bound in \eqref{6.9} therefore gives
+$2(a+p)-2L+2k=2(a+p+i+j-m)$.
+The second gives $2(a+p)-L+1$, which equals
+$2(a+p+i+j-m)-B_j$ for $j>m/2$.
+This proves \eqref{5.4}. Lemma~\ref{5} and the
+previous orders give the upper inclusion.
+Symmetry follows because every current basis
+word is fixed by simultaneous permutations of
+equal slots.
+\end{proof}
+
+\section{Block tests and mode symbols}
+
+We give the precise scalar space in the lower
+bound. Pair the lines $s,m+1-s$ of the matrix,
+using one middle line in odd dimension. Put
+\[
+ Z_s=\{z_l:k(i_l)\ge s\},\qquad
+ T_s=\{z_l:i_l>m-s\}.
+\]
+On a pair set $a_s=\min(2,(a-m+2s)_+)$ and
+on a line $a_s=\min(1,a)$. The sum is $a$.
+Split the $r$ trace arguments into lists
+$\YY_s$. For each pair take a polynomial in
+the space $\cH_2((1,\ldots,1),a_s,|\YY_s|)$
+on $Z_s,\YY_s$. For each line take
+\[
+  \prod_{U\in\YY_s}U^{a_s}
+     \prod_{U<V\ {\rm in}\ \YY_s}(U-V)^2
+                   \C[\YY_s]^{\mathfrak S_{|\YY_s|}},
+\]
+where the order refers to list positions.
+Multiply the chosen polynomials and the factors
+\begin{equation}\label{7.1}
+           \prod_s\prod_{U\in\YY_s,\ z\in T_s}(z^2-U),
+\end{equation}
+then symmetrize over the $r$ arguments. The span
+of all such polynomials over the polynomials
+symmetric in the $z$ arguments of each fixed
+height is $\cB_m(\ii,a,r)$.
+
+\begin{proposition}\label{10}
+The lower inclusion of theorem~\ref{1} holds,
+with the stated tests.
+\end{proposition}
+\begin{proof}
+For size two the definition in section~2
+is exactly the two-dimensional space of
+\cite{Pair}. Indeed for $p=2$ the product
+in \eqref{2.4} supplies all the orders.
+For $p=1$ the opposite condition is one
+zero and the single-slot condition adds a
+zero at $U=z=0$ when $a=1$. At $a=2$ the
+factor $U$ suffices at the origin.
+Equation~\eqref{2.7} is implied by these
+conditions in size two. For example at
+$a=1,p=1$ the required order is two, already
+given by $(z+w,U-z^2)$.
+
+Use the block diagonal construction of
+\cite{Pair}. At the highest coordinate each
+column contributes one upper entry per pair
+with argument in $Z_s$, and a determinant
+on every block with argument in $T_s$.
+Each original determinant contributes to
+all blocks. The block evaluation theorem
+gives the scalar space
+$\Delta\cB_m\otimes\C[\ttt]^{\mathfrak S_H}$
+on this coordinate, on the kernel of the
+earlier tests for that same $\mu$. In applying
+it to the present order, project the test
+functional to the torus weight of $\vv$.
+All earlier folded lists have no such weight.
+Indeed their highest weights cannot dominate
+$\mu$. On the given folded list that weight
+space in the tensor is the single line of
+$\vv$. The projection is available by torus
+changes of frame. Applying the current words
+now gives the entire lower space. Such actions
+on values are obtained from frame changes by
+taking polynomial coefficients in finite mode.
+The ordered kernels stay zero throughout.
+This proves the proposition and completes
+theorem~\ref{1}.
+\end{proof}
+
+To state the consequence put
+\begin{align}
+ \cP&=\C[h,w_l:l\ge0],\qquad P_0(x)=h\id+xS(x),\notag\\
+ \cA_m&=\cP[S_i:i\ge0]\big/
+   \left(P_0(x)P_0(-x)-
+           (h^2-x^2\textstyle\sum_{l\ge0}w_l x^{2l})\id\right).
+                                                        \label{7.2}
+\end{align}
+Here $h$ has length one and mode zero, and
+$w_l$ has length two and mode $2l+2$.
+
+\begin{corollary}\label{11}
+If for a fixed $m$ the scalar equalities
+\begin{equation}\label{7.3}
+       \cB_m(\ii,a,r)=\cH_m(\ii,a,r)
+\end{equation}
+hold for all $\ii,a,r$, then $\cA_m$ is free
+over $\cP$. For a square-zero leading term
+of positive rank $p$ in size $2p+m$ the
+unnormalized reflection algebra has the full
+mode comparison, also after arbitrary subsets
+of the scalar coefficients are set to zero.
+\end{corollary}
+\begin{proof}
+Under \eqref{7.3} the lower tests in
+theorem~\ref{1} separate \eqref{1.1}, by the
+exhaustive filtration. Each test lifts over
+$\cP$ to tensor products of the one- and
+two-dimensional rings \eqref{7.2} and frame
+changes of $P_0$. The two sizes are free over
+the common base by the dimension criterion in
+\cite{Det} and the size-two computation \cite{PBW,Range}. Choose
+homogeneous lifts of a vector space basis
+of $\cZ_m$. They generate $\cA_m$ by induction
+on length. In any relation take the least
+total number of scalar factors. Reduction at
+that order in each free test gives a relation
+among the original basis evaluations for each
+base monomial. By separation all its coefficients
+are zero. This proves freeness.
+
+The reflection consequence uses the transfer
+from \cite{Range,Det}. For the flip $P_{12}$
+use $r(u)=u\id+P_{12}$, a leading term
+$G^2=0$ and the series
+$T(u)=G+\sum_{j>0}T^{(j)}u^{-j}$, filtered
+by $\deg T^{(j)}=j$. The commutative source
+of the mode map splits into the residual ring
+$\cA_m/(h)$ with $w_l=-z_{2l+2}$ and free
+frame coordinates. Here $z_{2l+2}$ are the
+coefficients of the scalar product of $T(u)$
+and $T(-u)$. The comparison on inverting
+$w_0$ is known for all $m$. Freeness makes
+localization injective on the source, proving
+the comparison. The central coefficients have
+regular mode symbols in any order. Passing to
+a quotient by each of them therefore commutes
+with taking the mode graded algebra. For an
+infinite subset take the union of the ideals
+for finite subsets. This proves the assertion.
+\end{proof}
+
+\section{Conclusion}
+
+The bounds use the same current basis and the
+same scalar factors on both sides. The two
+mixed meetings account for the opposite order,
+and the additional order at the origin comes
+from the last current coordinate. After the
+trace translation in the Cauchy determinant,
+the two separate coordinate valuations and the
+quadratic relation \eqref{6.12} give exactly
+the required weights. The remaining equality
+\eqref{7.3} concerns ordinary polynomial spaces.
+The implication to the mode problem does not
+assume that the matrix product scheme is reduced.
+
+
+\begin{thebibliography}{99}
+\bibitem{PBW}
+W.~Zeng,
+\href{https://fresent2.github.io/papers/singular-pbw-comparison/}{\emph{A PBW comparison for singular reflection algebras}}, preprint (2026).
+
+\bibitem{Range}
+W.~Zeng,
+\href{https://fresent2.github.io/papers/stable-pbw-range/}{\emph{Matrix series and a stable PBW range}}, preprint (2026).
+
+\bibitem{Det}
+W.~Zeng,
+\href{https://fresent2.github.io/papers/twisted-determinants/}{\emph{Determinants and twisted matrix products}}, preprint (2026).
+
+\bibitem{TD}
+W.~Zeng,
+\href{https://fresent2.github.io/papers/trace-determinant-series/}{\emph{Trace and determinant series in reflection equations}}, preprint (2026).
+
+\bibitem{Ext}
+W.~Zeng,
+\href{https://fresent2.github.io/papers/twisted-exterior-powers/}{\emph{Exterior powers in the twisted matrix equation}}, preprint (2026).
+
+\bibitem{Pair}
+W.~Zeng,
+\href{https://fresent2.github.io/papers/two-dimensional-blocks/}{\emph{Two-dimensional blocks in reflection equations}}, preprint (2026).
+
+\bibitem{FL}
+G.~Fourier and P.~Littelmann,
+\emph{Weyl modules, Demazure modules, KR-modules, crystals,
+fusion products and limit constructions}, Adv. Math.
+\textbf{211} (2007) 566--593, \arx{math/0509276}.
+\bibitem{FKM}
+E.~Feigin, A.~Khoroshkin and I.~Makedonskyi,
+\emph{Duality theorems for current groups},
+Israel J. Math. \textbf{248} (2022) 441--479,
+\arx{1906.03290}.
+\bibitem{Weyl}
+H.~Weyl, \emph{The Classical Groups. Their Invariants and
+Representations}, Princeton University Press, Princeton (1946).
+\bibitem{Kac}
+V.G.~Kac, \emph{Infinite-Dimensional Lie Algebras}, 3rd ed.,
+Cambridge University Press, Cambridge (1990).
+\end{thebibliography}
+\end{document}

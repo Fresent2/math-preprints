@@ -1,0 +1,1069 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{jheppub}
+\usepackage{amsthm,mathtools,booktabs,microtype}
+\usepackage{hyperref}
+\makeatletter
+\renewcommand{\@fpheader}{}
+\makeatother
+\renewcommand{\afterLogoSpace}{}
+\toccontinuoustrue
+\renewcommand{\beforetochook}{\vspace{2.2em}\thispagestyle{empty}}
+\renewcommand{\afterTocRuleSpace}{\clearpage}
+\setcounter{tocdepth}{1}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,
+ pdfborder={0 0 0}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\La}{\Lambda}
+\newcommand{\calR}{\mathcal R}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calO}{\mathcal O}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\gl}{\mathfrak{gl}}
+\newcommand{\sll}{\mathfrak{sl}}
+\newcommand{\ann}{\operatorname{ann}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1.1em}
+\raggedbottom
+\title{Star slices and quantum normal cones}
+\author{Wentao Zeng}
+\preprint{12 December 2026}
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\SSq}{\mathcal S}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\Ff}{\mathcal F}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\h}{\hbar}
+\newcommand{\T}{^{\mathsf t}}
+
+\newcommand{\NN}{\mathcal N}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\aaV}{\mathfrak a}
+\newcommand{\frI}{\mathfrak i}
+\newcommand{\frn}{\mathfrak n}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\rdd}{\operatorname{rdet}}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\GLm}{\GL_m}
+\abstract{What does a nilpotent function at a constant exterior
+reflection measure in a vector reflection algebra? We identify a
+fixed subscheme of the rank-one star slice with the full square-zero
+matrix scheme. Its trace of highest nonzero degree is a power trace
+of a commutator matrix. On the quantum side we compute the normal
+cone along the first residual matrix wherever the next central
+coefficient is invertible. The matrix in the normal direction has
+scalar square and commutes with the second residual matrix.
+In residual dimension two the entire star slice is recovered from
+the central subalgebra, and the embedded quadratic class generates
+the square of the nilpotent ideal in the central fibre. Multiplication
+by this class recovers the whole quotient by the first residual
+matrix, without localization.}
+\keywords{Reflection equations, normal cones, PBW filtration, nilpotent schemes}
+\hypersetup{pdfauthor={Wentao Zeng},
+  pdftitle={Star slices and quantum normal cones}}
+\input{mathchars.tex}
+\begin{document}
+\maketitle
+
+\section{Introduction}
+
+Can one read a nilpotent function on a commutative reflection
+scheme from commutators in a quantum boundary algebra? Consider the
+rank-one endomorphism of $\La^2\C^6$ sending $e_4\wedge e_5$ to
+$e_1\wedge e_2$ and killing the other basis vectors. In a transverse
+slice to its orbit there are three reduced components and a nonzero
+quadratic function $\Theta$ supported at their common vertex
+\cite{Star}. We will show that the restriction of this function to a
+natural fixed subscheme is
+\begin{equation}\label{1.1}
+          \Theta\longmapsto(\tr K)^2
+                =-2\tr\big((C^\circ)^2\big),\qquad
+          C_{ij}=[T^{(1)}_{i4},T^{(1)}_{1j}],\quad i,j=2,3 .
+\end{equation}
+Here $T$ is the generating matrix of a four-dimensional vector
+reflection algebra at $G=E_{14}$, $K=T^{(1)}_{\{2,3\},\{2,3\}}$,
+and the second central coefficient is zero. A circle removes the
+normalized matrix trace times the identity. The right hand side
+generates a bimodule isomorphic to the entire quotient by the
+entries of $K$. The same function on the square-zero scheme is
+present in a different exterior problem, at a direct exterior
+square in dimension eight.
+
+In the exterior problem the bulk operator comes from fusion
+\cite{Poulain}. The two reflection equations have different auxiliary spaces and
+different coefficient rings. We first locate the common ring inside
+each construction. We then compute the quantum normal cone. This
+retains all the higher modes and explains when the matrix of normal
+coordinates is unrestricted. The correction on the other components
+is a commutation equation involving the next mode. Finally we
+determine the subalgebra generated on the special fibre by $K$ and
+a further trace, including all their products with higher central
+coefficients.
+
+We use the rational vector convention of boundary integrability
+\cite{Sklyanin,MR}, with $r(u)=u\id+P$ and $P$ the flip. Let
+$n=2p+m$, $p,m>0$, and order the spaces as $A,Q,B_0$ of dimensions
+$p,m,p$. Take $G_{AB_0}=\id_p$ as the sole nonzero block.
+The algebra $\calA$ is defined by the coefficients of
+\begin{equation}\label{1.2}
+ r(u-v)T_1(u)r(u+v)T_2(v)=T_2(v)r(u+v)T_1(u)r(u-v),
+ \qquad T(u)=G+\sum_{j>0}T^{(j)}u^{-j}.
+\end{equation}
+We impose no scalar normalization. Put $x=u^{-1}$ and
+$\bar F(x)=F(-x)$. The equation implies
+$T\bar T=z(x)\id$ with $z(x)=\sum_{j>0}z_{2j}x^{2j}$ central
+\cite{VII,PBW}. For the mode filtration $\deg T^{(j)}=j$ let
+$\RR$ be the Rees algebra with parameter $\h$. In formulas over
+$\RR$ we write $T^{(j)}$ for its lift $\h^jT^{(j)}$, and similarly
+for $z_j$. Then the bulk matrix is $u\id+\h P$.
+Putting $\h=1$ recovers $\calA$ and putting $\h=0$ gives its mode
+graded ring. The commutative coefficient ring $R_G$ is defined by
+$T\bar T=z\id$ alone, including the even scalar coefficients. Its
+map to the mode graded ring is an isomorphism for $m\le3$ and
+over $z_4\ne0$ for every $m$, also after $z_2=0$ \cite{PBW}.
+We use these results with precisely this filtration.
+
+The order-one and order-two relations give
+\begin{equation}\label{1.3}
+ T^{(1)}=\begin{pmatrix}U&Z_1&C_1\\0&K&Y_1\\0&0&U\end{pmatrix},
+ \quad K^2=c\id,\quad c=-z_2,\qquad
+ J=T^{(2)}_{QQ}-Y_1Z_1,\quad W=z_4 .
+\end{equation}
+The entries of $K$ are central. For a matrix of indeterminates $X$
+define
+\[
+ \HH_m=\C[X,c]/(X^2-c\id_m),\qquad
+ \SSq_m^0=\HH_m/(c),\qquad \HH_0=\C[c],\quad\SSq_0^0=\C .
+\]
+The corresponding matrix degree is one, with $\deg c=2$.
+The variable $c$ will mean the scalar square of the matrix in the
+ring at hand. Its normal symbol has order two.
+
+\begin{theorem}\label{1}
+Put $\BB=\RR[W^{-1}]$, $\frI=(K)$, $\DD=\BB/\frI$.
+In $\DD$ the entries of $J$ are central and $J^2=W\id$. There are
+graded algebra isomorphisms
+\begin{align}
+ \gr_{\frI}\BB
+     &\simeq(\HH_m\otimes_\C\DD)/([X,J]),\label{1.4}\\
+ \gr_{\frI}(\BB/(c))
+     &\simeq(\SSq_m^0\otimes_\C\DD)/([X,J]).\label{1.5}
+\end{align}
+Here $\gr_{\frI}=\bigoplus_{l\ge0}\frI^l/\frI^{l+1}$,
+$[X,J]=XJ-JX$ is a matrix, $X$ represents the initial entries
+of $K$, and $\DD$ has normal degree zero. The formulas commute with
+$\h=0,1$. They hold for the commutative coefficient ring on the
+same open set. On the component where $J$ is scalar the commutation
+condition is empty.
+\end{theorem}
+
+\begin{theorem}\label{2}
+Let $\theta=\tr K$ on $c=0$. In $\calA/(c)$, in $R_G/(c)$ and
+in both $(\gr\calA)/(\sigma_2 c)$ and $\gr(\calA/(c))$,
+\begin{equation}\label{1.6}
+ \theta^{m+1}=0,\qquad
+ \ann(\theta^m)=(K),\qquad \ann(\theta^{m-1})=(K^\circ)
+\end{equation}
+over $W\ne0$. For $m\le3$ these formulas hold globally, and
+multiplication by $\theta^m$ identifies the quotient by $(K)$
+strictly with the ideal $(\theta^m)$, with mode degree shift $m$.
+For $m=2$ this ideal is the square of the whole nilpotent ideal.
+\end{theorem}
+
+We shall see that the universal square-zero matrix in these statements
+is obtained by keeping the original equations on a fixed subscheme
+of the exterior slice. No identification of the ambient algebras
+is required.
+
+\section{From the star to a commutator}
+
+Use $N=m+4$ and two ordered end spaces of dimension two, with bases
+$a_1,a_2$ and $b_1,b_2$, around a middle space of dimension $m$.
+The star $S_1$ sends $b_1b_2$ to $a_1a_2$ in exterior notation.
+The constant scheme uses all coefficients of
+$R(s)K_1^{\rm ext}R(t)K_2^{\rm ext}-K_2^{\rm ext}R(t)K_1^{\rm ext}R(s)$
+for $R(s)=s(s+2)\id+(s+2)P-sj\mu$, where $\mu$ is exterior
+multiplication and $j$ the signed sum over the six ordered
+$(2,2)$ shuffles. Thus $(j\mu)^2=6j\mu$.
+
+We recall the local presentation proved in \cite{Star}. A unit
+coefficient at the pivot separates a smooth factor of dimension
+$4m+5$. The transverse coordinate ring $R_m^{\rm st}$ is generated
+by four $m$-square matrices $P_{ij}$, with mixed block
+$b_j v\mapsto\sum_i a_i\wedge P_{ij}v$. Write $P_{iz}=\sum z_jP_{ij}$
+and use the analogous notation on the other side. The relations are
+\begin{align}
+ P_{1z}v\wedge P_{2z}v&=0,\qquad
+ P_{z1}\T f\wedge P_{z2}\T f=0,\label{2.1}\\
+ P_{ij}P_{kl}&=c_{ij,kl}\id,\qquad
+ c_{ij,kl}=c_{kj,il}=c_{il,kj} .\label{2.2}
+\end{align}
+They are polynomial identities in $v,f,z$ and the scalars are
+normalized traces. Let $t_{ij}=\tr P_{ij}$, $\Theta=\det(t_{ij})$.
+
+\begin{proposition}\label{3}
+Identify the two end spaces and let $\GL_2$ act by conjugation on
+the colour indices. Its fixed subscheme is $\Spec\SSq_m^0$.
+In the product of the slice with the $d$-line impose
+\begin{equation}\label{2.3}
+ P_{11}=X,\qquad P_{22}=dX,\qquad P_{12}=P_{21}=0 .
+\end{equation}
+This gives $\Spec\HH_m[d]/(cd)$. For $m=1,2$ the entire transverse
+ring is
+\begin{equation}\label{2.4}
+ R_m^{\rm st}\simeq
+ \left(\C[T_{ij}]\otimes\HH_m\,/\,(\det(T)c)\right)^{\mathbb G_m},
+ \qquad P_{ij}=T_{ij}X ,
+\end{equation}
+with weights $1,-1,-2$ on $T,X,c$. For any $m$ the right side
+is a quotient of the transverse ring.
+\end{proposition}
+\begin{proof}
+Diagonal and elementary matrices give the fixed equations
+$P_{ij}=\delta_{ij}X$ over every coefficient algebra.
+In \eqref{2.3} both wedge equations vanish, and the square equations
+are precisely $X^2=c\id$ and $dc=0$. At $d=1$ the reconstructed
+exterior matrix is $\La^2(J_2\oplus X)$, where $J_2$ sends
+$b_i$ to $a_i$ and kills the $a_i$. Indeed its middle exterior
+block is $\La^2X$ and the end-to-end mixed correction is zero.
+Thus the fixed subscheme involves a quotient by linear equations,
+distinct from the invariant ring in \eqref{2.4}.
+
+For \eqref{2.4} the displayed products generate the degree-zero
+subring since $c=(X^2)_{11}$. Substitution verifies both groups of
+equations. In size one only the determinant remains. In size two
+one can check the reverse map directly in degree two. The Segre
+relations have dimension $\binom42^2=36$. The three traceless-square
+relations for $X$ times all quadrics in $T$ add $30$, and $\det(T)c$
+adds one. Generation of the degree-zero ideal follows since in equal bidegrees
+one can group the unused $T$'s and $X$'s in pairs, and the Segre
+relations interchange their partners. In \eqref{2.1}--\eqref{2.2}
+the rank is also $67$, as calculated from the original slice
+in \cite{Star}. For a direct count, split a matrix as a scalar and
+three traceless coordinates. Products of two matrices in either
+order being scalar impose the proportionality minors on their
+traceless coordinates and the symmetric scalar--traceless cross
+terms. The remaining antisymmetric cross terms follow from the
+two wedge identities by polarization. In fact for $A=a\id+U$,
+$B=b\id+V$ the wedge at the same vector reduces modulo these
+minors to $v\wedge(aV-bU)v$. The traceless matrix $aV-bU$ must
+then vanish. This gives the four pairs in one row or one column.
+The two polarizations give the sum and difference of the other
+two pairs. Finally the separate symmetry in \eqref{2.2} imposes
+the one remaining scalar equation. This proves the equality of
+ideals directly.
+\end{proof}
+
+
+The family \eqref{2.3} has a second description. Blow up
+$\Spec\HH_m\times\mathbb A^1_\xi$ along $(c,\xi)$. On the chart
+$\xi=cd$ the fibre at $\xi=0$ has precisely this ring. Indeed
+$c$ is regular in $\HH_m$ by \cite{Star}, so there is no further
+saturation. Equivalently,
+\begin{equation}\label{2.5}
+ \HH_m[d]/(cd)=\HH_m\times_{\SSq_m^0}\SSq_m^0[d] .
+\end{equation}
+This glues the original scheme to the normal cone of its Cartier
+divisor along the whole divisor. The same ring occurs as a full
+slice at the star sending $b_0b_i$ to $a_0a_i$, $1\le i\le t$,
+in dimension $m+2t+2$ for $t\ge3$ \cite{Star}. For $t=2$ there
+are additional column and row coordinates $u,v$. Scaling them with
+opposite weights gives \eqref{2.5} as fixed subscheme. They vanish
+over $d\ne0$. In particular at $m=2,d=1$ one gets the direct
+exterior square on three pairs in dimension eight, with transverse
+ring $\SSq_2^0$. The case of zero residual size in this second
+description gives the reduced node $\C[c,d]/(cd)$.
+
+On the vector side \cite{PBW} gives inclusions
+$\HH_m\hookrightarrow\calA$ and
+$\SSq_m^0\hookrightarrow\calA/(c)$ with central image, by $X\mapsto K$.
+They are strict for mode degree and hold as well in the classical
+and mode graded rings. Classically a retraction is given by the matrix
+with blocks $T_{AB_0}=\id$, $T_{B_0A}=-cx^2\id$, $T_{QQ}=xX$ and
+all other entries zero. Quantum injectivity uses an oscillator over
+the same coefficient algebra. We will give another detection
+argument below.
+
+Fix any one of the $p$ pairs with index $a$. Define, at $\h=1$,
+$C_{ij}=[(Y_1)_{ia},(Z_1)_{aj}]$ without summing over $a$. The first
+commutator in \eqref{1.2} yields
+\begin{equation}\label{2.6}
+ C_{ij}=\delta_{ij}U_{aa}-K_{ij},\qquad C^\circ=-K^\circ .
+\end{equation}
+Thus a commutative retraction fixing $K$ is impossible for $m>1$.
+Over the Rees algebra take the commutator divided by $\h$ and
+over the mode graded ring take the induced Poisson bracket. For
+every $s\ge2$ on $c=0$ one obtains
+\begin{equation}\label{2.7}
+              \tr\big((C^\circ)^s\big)=-(s-1)\theta^s/m^{s-1}
+\end{equation}
+by expanding $(\theta\id/m-K)^s$. In the exterior slice the class
+$\Theta t_{11}^{m-2}$ for $m\ge2$ is supported at the vertex
+\cite{Star}. Its restriction at $d=1$ is
+\begin{equation}\label{2.8}
+           \theta^m=-\frac{m^{m-1}}{m-1}\tr\big((C^\circ)^m\big).
+\end{equation}
+The diagonal substitution $X=\diag(\eps_i)$, $\eps_i^2=0$, gives
+$m!\prod_i\eps_i\ne0$. Formula \eqref{1.1} is the case $m=2$.
+For comparison, the global quadratic witness of \cite{I} restricts
+with unit pivot to $\Theta^2/2$ \cite{Star}, hence to $\theta^4/2$
+on the fixed scheme. It vanishes in the smallest case.
+
+\section{The second residual matrix}
+
+We give the coefficient calculations used in the proof of
+theorem~\ref{1}. A pivot with disjoint end blocks appears in
+\cite{VII,Gom}. Here we need the order of the products and the
+absence of any spectral shift. Suppress the subscript on $B_0$
+in block indices. Use the series
+\begin{equation}\label{3.1}
+ B=T_{AB},\quad X_0=T_{BB}B^{-1},\quad Y=T_{QB}B^{-1},
+ \quad Z=B^{-1}T_{AQ},\quad D=T_{QQ}-YBZ .
+\end{equation}
+The leading terms of $D$ are $xK+x^2J$. The product equation gives
+\begin{align}
+ T&=\begin{pmatrix}\id\\Y\\X_0\end{pmatrix}
+       B\,(-\bar X_0-Z\bar Y,Z,\id)
+    +\begin{pmatrix}0\\\id\\-\bar Z\end{pmatrix}D\,(-\bar Y,\id,0)
+    + e_B z\bar B^{-1}e_A\T ,\label{3.2}\\
+ D\bar D&=z\id,\qquad [K,J]=0 .\label{3.3}
+\end{align}
+Here $e_A,e_Q,e_B$ are coordinate inclusions. To verify the
+reconstruction, the first block row follows from $T\bar T e_B=e_Bz$.
+Subtract the first summand. The remainder has zero first row and
+last column. Multiplying by the barred first column frame on the
+right and the barred first row frame on the left determines the
+remaining blocks as displayed. With
+$P_0=e_Q\T-Y e_A\T$ and $Q_1=e_Q-e_B Z$ we have
+$P_0T=D(-\bar Y,\id,0)$ and
+$TQ_1=\left(\begin{smallmatrix}0\\\id\\-\bar Z\end{smallmatrix}\right)D$.
+Apply them to $T\bar T$ to get \eqref{3.3}, and differentiate
+the Schur complement to obtain $[a,D]=P_0[a,T]Q_1$.
+
+\begin{lemma}\label{4}
+$B$ satisfies RTT and commutes entrywise with $D$ at independent
+arguments. The series $D$ satisfies \eqref{1.2} with the same bulk
+parameter $\h$. Its first two coefficients have central $K$ and
+\begin{equation}\label{3.4}
+ [J_{ij},J_{kl}]
+  =\h\big(J_{kj}K_{il}-K_{kj}J_{il}
+             +\delta_{il}(KJ)_{kj}-\delta_{kj}(KJ)_{il}\big).
+\end{equation}
+Modulo $(K)$, the entries of $J$ commute with all of $T$ and
+$J^2=W\id$.
+\end{lemma}
+\begin{proof}
+Put $a=\h/(u-v)$, $b=\h/(u+v)$. In this proof subscripts $u,v$
+mean evaluation at those spectral variables. The entry commutator
+in \eqref{1.2} is
+\begin{align}
+ [T_{ij}(u),T_{kl}(v)]={}&
+ a\big((T_v)_{kj}(T_u)_{il}-(T_u)_{kj}(T_v)_{il}\big)\nonumber\\
+ &+b\big(\delta_{il}(T_vT_u)_{kj}-\delta_{kj}(T_uT_v)_{il}\big)
+ +ab\,\delta_{ij}(T_vT_u-T_uT_v)_{kl} .\label{3.5}
+\end{align}
+In the last term $\delta_{ij}$ is on the first leg. The first
+coefficient in $u^{-1}$ proves centrality of $K$ and \eqref{2.6}.
+For $B$ against $B$ only the first line occurs. For $B$ against $D$
+use the differentiation rule. The first line vanishes after the
+two projections, one at each end, and the remaining terms have
+disjoint indices.
+
+Write $U'=Y_u-Y_{-v}$, $V'=Z_u-Z_{-v}$,
+$U_*=Y_u-Y_v$, $V_*=Z_u-Z_v$. The same projections give
+\begin{align}
+ [Y_{i\alpha}(u),D_{kl}(v)]
+ &=-a(U_*)_{k\alpha}(D_v)_{il}
+     +b\delta_{il}(D_vU')_{k\alpha},\label{3.6}\\
+ [Z_{\alpha j}(u),D_{kl}(v)]
+ &=a(D_v)_{kj}(V_*)_{\alpha l}
+     -b\delta_{jk}(V'D_v)_{\alpha l} .\label{3.7}
+\end{align}
+For instance $P_0(v)T_u e_B=U_* B_u$ and
+$(-\bar Y_v,\id,0)T_u e_B=U' B_u$ give \eqref{3.6}.
+To check the full equation, project $[T_{ij}(u),T_v]$ for
+$i,j$ in $Q$ and subtract $[(YBZ)_{ij}(u),D_v]$.
+Beyond the right hand side of \eqref{3.5} with $T$ replaced by
+$D$, the remaining terms are, summing over $\alpha$,
+\begin{align*}
+ &a[(D_v)_{kj},(Y_u)_{i\alpha}](B_u V_*)_{\alpha l}
+   -a(U_* B_u)_{k\alpha}[(Z_u)_{\alpha j},(D_v)_{il}]\\
+ &\hspace{12mm}
+   +ab\delta_{ij}(D_v U' B_u V_*-U_* B_u V'D_v)_{kl}.
+\end{align*}
+Substitute \eqref{3.6} and \eqref{3.7}. The $a^2$ terms cancel
+using $[B_u,D_v]=0$ entrywise, and the two $ab$ terms cancel
+the last line. This proves the unshifted equation.
+
+The first-mode bracket for $D/x$ gives \eqref{3.4}. To prove
+centrality modulo $(K)$ expand the projected commutator with any
+$T_{ij}(u)$ first at $v=\infty$. In \eqref{3.5} the $v$ factor
+starts or ends each matrix word. The projections at that end
+supply $D_v$ times an ordinary series. After imposing $K=0$ this
+gives order at least three including the prefactors, so the
+coefficient of $v^{-2}$ vanishes. The square follows from
+\eqref{3.3}.
+\end{proof}
+
+
+\section{A deformation of the second matrix}
+
+We construct representations over a parameter $q$ independent of
+$\h$. Their $q$-order will measure the normal degree in
+theorem~\ref{1}. Choose nonzero scalars $a,\beta$ and commuting
+matrices
+\begin{equation}\label{4.1}
+                          X^2=a^2\id,\qquad J_*^2=\beta^2\id .
+\end{equation}
+They can be taken simultaneously diagonal. In this section the
+symbol $X$ denotes a possible value of the normal coordinate.
+Set
+\[
+ H=\begin{pmatrix}
+  0&0&-\id_p\\0&qX&0\\-q^2a^2\id_p&0&0
+ \end{pmatrix}.
+\]
+
+\begin{lemma}\label{5}
+There is a matrix $L$ with entries polynomial in $q$ over Weyl
+algebras with parameter $\h$, such that
+\[
+ [H,L]=0,\qquad L^2=\beta^2\id,\qquad H+xL
+ \quad\text{satisfies the reflection equation}.
+\]
+At $q=0$ it has the form
+\begin{equation}\label{4.2}
+            L(0)=\begin{pmatrix}
+              \beta\id_p&*&*\\0&J_0&Y_0\\0&0&\beta\id_p
+              \end{pmatrix}.
+\end{equation}
+At $\h=q=0$ setting the Weyl symbols to zero gives $J_0=J_*$
+and zero off-diagonal blocks.
+\end{lemma}
+\begin{proof}
+First invert $q$. On the $H$-space of eigenvalue $\sigma qa$,
+$\sigma=\pm1$, take the $p$ columns $e_A-\sigma qa e_B$ and
+the $\sigma a$-space of $X$. Choose the first $p$ labels as
+positive, and the remaining signs according to $J_*/\beta$.
+Write $i,j$ for positive and $u,b$ for negative indices in this
+space, and $s$ for the number of negative indices. Put
+$\delta=2\h\sigma qa$, $\lambda=\beta+\delta s$ and $\nu=-\beta$.
+On polynomials in the entries $Z_{ui}$ let
+\begin{align}
+ L_{ui}&=Z_{ui},&
+ L_{ij}&=\lambda\delta_{ij}
+        +\delta\sum_u Z_{uj}\partial_{ui},\nonumber\\
+ L_{ub}&=\nu\delta_{ub}-\delta\sum_i Z_{ui}\partial_{bi},&
+ L_{ib}&=\delta(\nu-\lambda)\partial_{bi}
+       -\delta^2\sum_{u,j}Z_{uj}\partial_{ui}\partial_{bj}.
+ \label{4.3}
+\end{align}
+Use independent variables for the two spaces.
+
+For verification take the Lie relations
+\begin{equation}\label{4.4}
+ [L_{ij},L_{kl}]=\delta(\delta_{il}L_{kj}-\delta_{kj}L_{il})
+\end{equation}
+with indices now arbitrary in one space. The upper block
+parabolic has the one-dimensional representation with diagonal
+blocks $\lambda\id,\nu\id$ and zero upper right. Induction and the
+ordinary PBW theorem identify the commuting lower block with
+polynomial multiplication. Commuting once past every $Z_{uj}$
+and checking on $1$ gives exactly \eqref{4.3}. For example
+$[L_{ib},Z_{uj}]=\delta(\delta_{ij}L_{ub}-\delta_{ub}L_{ij})$
+determines the second derivatives. On $1$, the two diagonal blocks
+of $L^2$ act by $\lambda^2+\delta s(\nu-\lambda)=\beta^2$ and
+$\nu^2=\beta^2$. Its lower block has factor
+$\lambda+\nu-\delta s=0$, and its upper block kills $1$.
+By \eqref{4.4} the entries of $L^2-\beta^2\id$ transform as a
+matrix, so they kill all polynomials. This proof also covers empty
+blocks. Substituting $H+xL$ in \eqref{3.5} leaves
+\[
+ [L_{ij},L_{kl}]=\h\big(L_{kj}H_{il}-H_{kj}L_{il}
+             +\delta_{il}(HL)_{kj}-\delta_{kj}(HL)_{il}\big).
+\]
+Across the two spaces the two eigenvalues sum to zero. Within
+one space this is precisely \eqref{4.4}.
+
+For the first $p$ columns put $Z_{ui}=qz_{ui}$, replacing
+$\partial_{ui}$ by $q^{-1}\partial_{z_{ui}}$. Other columns are
+unscaled. Only the Weyl generators $\h\partial$ occur. Every
+entry is regular at $q=0$. The first $p$ columns of $L$ are
+$\beta$ times their coordinate columns modulo $q$. Indeed a
+derivative with a scaled index in the diagonal blocks is accompanied
+by the outer factor $\delta$ and, in these columns, by a scaled
+variable. The first $p$ rows need only be regular. Transform back
+to $A,Q,B_0$. A $B_0$ input uses the difference of the two columns
+divided by $2qa$ and is therefore regular. A $B_0$ output carries a
+factor $qa$. This gives \eqref{4.2}. On the $Q$-spaces the diagonal
+signs and unscaled lower variables survive at zero. Setting the
+symbols to zero at $\h=0$ gives the claimed values.
+\end{proof}
+
+For the dressing use a scalar series $g(0)=1$ with independent
+coefficients, a Weyl matrix $L_o$ and an independent ordinary
+Yangian matrix $L_r$ of constant $\id$ in the following product.
+\begin{align}
+ L_o(x)&=\begin{pmatrix}\id&P_0\\0&\id\end{pmatrix}
+   \begin{pmatrix}\id&0\\0&x\id_p\end{pmatrix}
+   \begin{pmatrix}\id&0\\Q'&\id\end{pmatrix},\qquad
+ [(P_0)_{ia},Q'_{bj}]=\h\delta_{ij}\delta_{ab},\nonumber\\
+ T(x)&= x g(x)L_r(x)L_o(x)(H+xL)
+                         L_o(-x)^{-1}L_r(-x)^{-1} .\label{4.5}
+\end{align}
+The notation $P_0$ here denotes a new rectangular matrix. The
+oscillator satisfies RTT with $r(u)=u\id+\h P$ by multiplication
+\cite{Osc,VII}. For a matrix $E+xF$ this is just
+$[F_{ij},F_{kl}]=\h(E_{il}F_{kj}-E_{kj}F_{il})$. The dressing
+preserves the equation by RTT and $r(s)r(-s)=(\h^2-s^2)\id$.
+The ordinary RTT factor is its mode Rees version, free over
+$\C[\h]$ with independent commuting symbols by Yangian PBW
+\cite{MNO}. Thus the target is $\h$-torsion free. Checking relations
+after inverting $\h$ and rescaling the modes proves factorization
+through the actual Rees algebra, including any saturation of its
+homogeneous presentation.
+
+The factor $x$ cancels the single pole and the constant is $G$.
+Directly from the middle block and the product,
+\begin{equation}\label{4.6}
+ K=qX,\qquad c=q^2a^2,\qquad W=\beta^2-q^2a^2[x^2](g\bar g).
+\end{equation}
+We work in formal series in $q$, where $W$ is invertible. At $q=0$
+the image of $J$ is exactly $J_0$. In fact before applying $L_r$
+one has
+\[
+ Y_1=-Y_0+(P_0)_Q Q'_A,\qquad Z_1=Q'_Q,\qquad
+ T^{(2)}_{QQ}=J_0+Y_1Z_1 .
+\]
+Here the subscript on $P_0$ selects rows and those on $Q'$ select
+columns. This follows first by conjugating by the lower triangle
+in \eqref{4.5}, then applying the diagonal factor and the upper
+triangle, in that order. The scalar factor does not change these
+entries at $K=0$. An ordinary frame of first coefficient $F$ adds
+$F_{QA}$ to $Y_1$ and $F_{BQ}$ to $Z_1$, making exactly the
+corresponding correction to their product.
+
+\section{Proof of the normal cone theorem}
+
+Consider first $\DD$. Its central base is described by
+\[
+             \mathcal J=\C[W,W^{-1},J]/(J^2-W\id).
+\]
+After the faithfully flat extension $\beta^2=W$ the two projectors
+$(\id\pm J/\beta)/2$ identify the base with the disjoint union of
+the spaces of complementary subspaces of dimensions $s,m-s$,
+times the invertible $\beta$-line. This follows over arbitrary
+commutative algebras by the direct summands of the two idempotents.
+In particular the base is smooth. We can choose local frames of
+the summands, or pull back to the full frame bundle.
+
+\begin{lemma}\label{6}
+In such frames $\DD$ is free over the extended $\mathcal J[\h]$
+with an ordered monomial basis. The generators are the positive
+coefficients of $B,X_0,Y,Z$, the positive even coefficients of
+$f=(z/(x^4 W))^{1/2}$ with constant one, and independent coordinates
+of the positive coefficients of
+\begin{equation}\label{5.1}
+               \log(FJ^{-1}/f),\qquad F=x^{-2}D,
+ \qquad \tau_0(A)=J\bar A J^{-1},\quad \tau_0(\log(FJ^{-1}/f))
+                                      =-\log(FJ^{-1}/f).
+\end{equation}
+The family of homomorphisms \eqref{4.5} at $q=0$ detects the
+classical fibre of this basis at $\h=0$.
+\end{lemma}
+\begin{proof}
+The first assertion needed for spanning is the exact logarithm
+constraint. The series $V=FJ^{-1}/f$ satisfies $V\tau_0(V)=\id$
+by \eqref{3.3}. Its inverse is a series in $V-\id$ alone, so the
+logarithm assertion is valid over the noncommutative ring. In
+eigenframes the independent entries are selected by parity and
+the two signs. Equation \eqref{3.2} reconstructs every entry of $T$.
+
+For this spanning argument only, count the index within each of
+the displayed series, giving $\h$ and the base degree zero.
+Every reconstructed coefficient of index $i$ has degree at most
+$i$. In the mixed commutator with $F(v)$ use the projections in
+section 3. Each word of \eqref{3.5} has its $T_v$ at one end.
+The projection there leaves $D_v$ at that end, together with series
+of nonnegative index. Its $v^{-2}$ cancels the factor $v^2$ in
+$F(v)$. For two copies of $F$ use lemma~\ref{4}. In all three
+calculations the rational prefactors lower the available total
+index by at least one when expanded at infinity in one variable
+first. The product and inverse rules give the same bound for
+commutators of the proposed coordinates. This nonnegative relative
+filtration proves ordered spanning by induction. It has no role in
+defining the ideal $\frI$.
+
+At $\h=q=0$ in \eqref{4.5} set all oscillator and parabolic symbols
+to zero. Before the ordinary frame the matrix is
+\[
+   g\begin{pmatrix}
+        x^2\beta\id_p&0&\id_p\\0&x^2J_*&0\\0&0&-x^2\beta\id_p
+     \end{pmatrix}.
+\]
+The diagonal end terms can be absorbed by a frame with identity
+constant. More explicitly, in the commutative ring the columns $T e_B$ and $e_B$
+are paired by $v\mapsto T\bar v$ with square $z$. Its complementary
+frame is $e_Q-e_B\bar Z$. Formula \eqref{3.2} shows that the action
+there is $D$ followed by the bar. This construction also applies
+to the seed after dressing. Choose $g=f$, take $J_*=J$ in its
+eigenframe, and on the residual space use
+$V_0=\exp(\tfrac12\log(FJ^{-1}/f))$. Then
+$V_0\tau_0(V_0)^{-1}=FJ^{-1}/f$. On the pairs match the two frames.
+The resulting ordinary frame has constant identity. This realizes
+every classical choice of the displayed coordinates and of $J$.
+
+The target of \eqref{4.5} has independent symbols modulo $\h$.
+A linear relation on ordered monomials over the base, after taking
+the least power of $\h$ among its coefficients, would contradict
+the preceding test. Indeed we can cancel that power in the target.
+The same argument works with local base coefficients by clearing
+denominators on the frame chart or evaluating on the corresponding
+open set at $\h=0$. This proves the lemma.
+\end{proof}
+
+
+Return to the normal filtration. By \eqref{3.3} the right hand
+side of \eqref{1.4}, denoted by $M$, surjects onto the left hand
+side because the ideal is centrally generated. In the frames above
+the commutation equation says exactly that $X$ is block diagonal.
+Its coordinate factor is
+\begin{equation}\label{5.2}
+                   \HH_s\otimes_{\C[c]}\HH_{m-s}.
+\end{equation}
+Each $\HH_l$ is free over $\C[c]$ and is reduced, as follows from
+the highest weight calculation in \cite{Star,PBW}. The tensor product
+is free and its generic fibre is geometrically reduced by the
+two-eigenspace description. Thus \eqref{5.2} is reduced and the
+points $c\ne0$ are dense. Lemma~\ref{6} also gives $\h$-separation
+of $M$ and freeness over $\C[\h]$ on the frame charts.
+
+Apply \eqref{4.5} to each element of $\frI^l$ and take $[q^l]$.
+This defines a map out of its normal symbol, since $K=qX$. On $M$
+it evaluates the homogeneous normal factor at $X$ and the factor
+from $\DD$ by the representation at $q=0$. After reduction modulo
+$\h$ these maps separate the whole source. Indeed all commuting
+pairs \eqref{4.1} with $a\beta\ne0$ occur by simultaneous change of
+basis, and the free coordinates can be prescribed by lemma~\ref{6}
+at each such pair. The chart is reduced, including the independent
+normal factor \eqref{5.2}. A class killed by all the maps therefore
+lies in $\h M$. Divide by $\h$ in the targets and repeat. Since
+$\bigcap_{i\ge0}\h^i M=0$, this proves \eqref{1.4}. Only the
+unspecialized normal factor was tested on a dense set here.
+
+In this associated graded algebra the initial form of $c$ is
+regular. Thus for $l\ge2$
+\[
+                          (c)\cap\frI^l=c\frI^{l-2}.
+\]
+Indeed a coefficient of smaller order would have nonzero product
+in that smaller associated degree. This finite argument does not
+require separation of $\BB$ in the normal filtration. Taking the
+quotient proves \eqref{1.5} with the full matrix-square ideal.
+Each normal piece, before and after this quotient, is flat over
+$\C[\h]$ by the frame description. The same holds for every finite
+quotient by $\frI^l$, by its successive extensions. Reducing the
+short exact sequences of these quotients at $\h=0,1$ therefore
+commutes with taking the pieces. At $\h=0$ the ordinary and
+specialized comparisons of \cite{PBW} over $W\ne0$ give the stated
+classical result. This completes the proof of theorem~\ref{1}.
+
+We make explicit the content of the scalar component. After adjoining
+$\beta$, take the summands $s=0,m$. Their sum descends, since it is
+cut out by the spectral idempotent for $(\tr J)^2/W=m^2$ among
+the distinct values $(2s-m)^2$. Denote this idempotent of $\DD$
+by $e$. Then
+\begin{equation}\label{5.3}
+     e\gr_{\frI}\BB=\HH_m\otimes e\DD,\qquad
+     e\gr_{\frI}(\BB/(c))=\SSq_m^0\otimes e\DD .
+\end{equation}
+In particular for $m=2$ formula \eqref{2.4} applied to the first
+normal algebra gives
+\begin{equation}\label{5.4}
+ \left(\C[T_{ij}]\otimes e\gr_{\frI}\BB\,/\,(\det(T)c)
+       \right)^{\mathbb G_m}=R_2^{\rm st}\otimes e\DD .
+\end{equation}
+The torus counts each normal degree with sign minus and gives $T$
+weight one. It fixes $e\DD$. Thus the star construction commutes
+with keeping the entire degree-zero quantum algebra.
+
+In fact on this summand any homogeneous quotient of $\HH_m$ by
+an ideal $\aaV\subset(X)$ gives the corresponding quotient of
+the normal cone. To see this for $\BB/\aaV(K)$, use the same
+upper bound and replace the seed in \eqref{4.5} by $H+x\beta\id$
+over $\HH_m/\aaV$, with $H_{QQ}=qX$ and $H_{BA}=-q^2c\id$.
+This works for arbitrary nilpotents and requires no inverse of $c$.
+The classical frame test now has an actual section over the whole
+coefficient algebra, since $J=\beta\id$. The same $\h$-separation
+argument proves the assertion. The summand can be taken on the
+associated graded itself. It also lifts to each finite normal
+neighbourhood since idempotents lift modulo nilpotent ideals. The
+off-diagonal corners for a lift vanish. Indeed each such corner
+lies in the ideal generated by the central entries of $K$, hence
+equals that ideal times the corner, and iteration gives zero.
+The central lift is consequently unique.
+
+\section{Two traces and the highest power}
+
+The power in \eqref{2.8} also has a module interpretation. In
+$\SSq_l^0$, putting $\sigma=\tr X$, one has
+\begin{equation}\label{6.1}
+       \sigma^l\ne0,\qquad X\sigma^l=0,\qquad
+                          X^\circ\sigma^{l-1}=0\quad(l>0).
+\end{equation}
+For instance $\det(\id+tX)=\exp(t\sigma)$ and the adjugate is
+$\exp(t\sigma)(\id-tX)$. The degree bounds give the two vanishings.
+The diagonal test proves nonvanishing.
+
+\begin{proof}[Proof of theorem~\ref{2}]
+In \eqref{1.5} the initial power $\theta^m$ on a sign chart
+of size $s,m-s$ is
+$\binom ms(\tr X_+)^s(\tr X_-)^{m-s}$, using one for an empty
+factor. By \eqref{6.1} it is nonzero and its product with the entire
+degree-zero module is injective, since the two square-zero rings
+are independent tensor factors over $\C$. Hence an element killed
+by $\theta^m$ has zero class modulo $(K)$. The reverse inclusion
+already follows from \eqref{6.1} before taking normal symbols.
+If $\theta^{m-1}a=0$, first write $a=\theta b$ modulo $(K^\circ)$
+using the result for $\theta^m$. Then $\theta^m b=0$, so $b\in(K)$.
+Modulo $(K^\circ)$ we have $\theta^2=0$, giving the other
+annihilator. This includes $m=1$.
+
+For $m\le3$ the comparison after killing $K$ holds in all modes
+\cite{PBW}. In the resulting classical ring the residual series is
+$x^2$ times a new series with scalar product $z/x^4$. Its constant
+scalar $W$ is regular by the same result. Thus the quotient by
+$(K)$ has no $W$-torsion classically or quantum mechanically, the
+latter by regularity of its symbol. This descends the first
+annihilator from the open set, and the second follows as before.
+The same argument in the associated graded shows that multiplication
+by $\theta^m$ on a representative of minimum filtered degree raises
+the degree by exactly $m$. For $m=2$ the full ideal of nilpotents
+has square $(\theta^2)$ by \cite{PBW}.
+\end{proof}
+
+There is a second central trace in the special fibre. Define
+\begin{equation}\label{6.2}
+     \tau=\tr(KJ),\qquad \Omega=\tau+2c\,\tr C_1,\qquad
+     B_*=\tr J+\tfrac{2}{m}\theta\,\tr C_1 .
+\end{equation}
+
+\begin{proposition}\label{7}
+In the Rees algebra $\Omega$ is central. In the quotient by $c$
+the entries of $KJ$ commute with each other, $\tau$ is central and
+\begin{equation}\label{6.3}
+ (\theta,\tau)^{m+1}=0,\qquad  (\theta,\tau)^m=(\theta^m)
+\end{equation}
+as two-sided ideals.
+\end{proposition}
+\begin{proof}
+Taking $[v^{-2}]$ in \eqref{3.6}, \eqref{3.7} gives
+\[
+ [Y(u),\tau]=2\h cY(u),\qquad [Z(u),\tau]=-2\h c Z(u).
+\]
+For example $[Y_{i\alpha}(u),J_{kl}]=
+\h(Y_{k\alpha}(u)K_{il}+\delta_{il}(KY_u)_{k\alpha})$.
+Contraction of the first-mode relation for $D/x$ with $K$ gives
+$[\tau,D]=0$ since $K^2=c\id$. Also $[B,\tau]=[X_0,\tau]=0$.
+For the latter, project \eqref{3.5} with $i,j$ in $B_0$ against
+$D_v$. Each first-line term either vanishes or contains $\bar Z_v D_v$,
+and the nonzero second-line terms contain $Z_v$ or $Y_v$ next to
+a factor of order at least one, or the prefactor $ab$ times a
+factor of order at least one. Thus $[T_{BB},J]=0$.
+The first mode in \eqref{3.5} gives
+$[\tr C_1,Y]=\h Y$, $[\tr C_1,Z]=-\h Z$, and zero on
+$B,X_0,D$. Now \eqref{3.2} proves centrality.
+
+By \eqref{3.4} the bracket of two entries of $KJ$ is a multiple
+of $c$. Indeed multiplying the two output indices by $K$ puts
+$K^2$ in each of the first two terms and in the contracted products
+in the last two. At $c=0$ the matrix $sK+tKJ$ therefore has
+commuting entries and square zero. Apply the determinant identity
+of \eqref{6.1} to it. In degree $m$ it gives
+\begin{equation}\label{6.4}
+       (s\theta+t\tau)^m=\theta^m\rdd(s\id+tJ).
+\end{equation}
+Here the determinant on the right uses increasing row order.
+To check the order, expand the determinant of $K(s\id+tJ)$
+in increasing column order. For any list of intermediate indices
+the sum over rows of the central factors is the determinant of
+the corresponding columns of $K$. Thus the answer is $\det K$
+times the column-ordered determinant of $s\id+tJ$. We have
+$m!\det K=\theta^m$, and every commutator between entries of $J$
+is killed by this factor by \eqref{3.4} and \eqref{6.1}. We can
+therefore change to row order. Comparing coefficients proves
+\eqref{6.3}.
+\end{proof}
+
+
+We give the exact joint bound, including products with minors. Use
+the Borel convention in which the northeast minors $D_k$ of $K$
+are highest vectors. For a partition $\lambda$ write
+$D_\lambda=\prod_a D_{\lambda'_a}$ and take $k,k'$ to be its
+first two column heights, with absent heights zero.
+The empty product is one.
+
+\begin{theorem}\label{8}
+On $c=0$ the subalgebra generated by $K,\tau,z_4,z_6,\ldots$ is the
+same in the classical ring, the quantum ring, and the two graded
+rings of the comparison. It is free over $\C[z_4,z_6,\ldots]$.
+A highest vector basis over this ring is
+\begin{equation}\label{6.5}
+ D_\lambda\theta^i\tau^j,\qquad
+ k\le m/2,\qquad i\le m-2k,\qquad i+j\le m-k-k',\qquad i,j\ge0 .
+\end{equation}
+In particular the subalgebra of the two traces alone is
+$\C[s,t]/(s,t)^{m+1}$.
+\end{theorem}
+\begin{proof}
+In $\SSq_m^0$ the highest vectors are $D_\lambda\theta^i$ for
+$i\le m-2k$ \cite{Star}. One can see the bound by expanding the
+opposite corner of the complementary minor identity for
+$(\id+uK)^{-1}=\id-uK$. Multiplication by the invariant $\tau$
+and the higher scalars preserves this spanning assertion. For
+the last bound put $V=\id+sK+tKJ$. Its inverse is $\id-sK-tKJ$
+and $\det V=\exp(s\theta+t\tau)$. For minors of $K$ with index
+sets $(I,J_1)$ and $(H,D)$ consider
+\[
+     \binom{E_I\T}{E_H\T K}\ V^{-1}\ (K E_{J_1},E_D),
+\]
+where $E_I$ inserts the selected coordinate columns. Its determinant
+is their product by block triangularity, since $KV^{-1}=V^{-1}K=K$.
+After multiplication by $\det V$ complementary minors give degree
+at most $m-k-k'$. This proves the bound. All entries in this
+calculation lie in a commutative subring by proposition~\ref{7}.
+
+To prove independence we can localize at $W$ and take normal
+symbols. The orders assigned to $K,\theta,\tau$ are each one,
+and to higher scalars zero. A relation would give a relation in
+its least order. In \eqref{1.5} the symbols are $X,\tr X,\tr(XJ)$.
+On every sign chart the central coefficients $z_6,z_8,\ldots$
+are independent over the base by lemma~\ref{6}, since they are
+the positive coefficients of $W f^2$. The normal factors can be
+evaluated over rings with nilpotents. One need only evaluate the
+commutative base and the factors \eqref{5.2} modulo $c$, as their
+extension by the basis of $\DD$ is faithful.
+
+For fixed $\lambda$ use the $k$ pairs of opposite coordinates and
+$m-2k=l$ remaining single lines. On the first $k'$ pairs let $X$
+be the upper matrix unit, with $J$ scalar of square $\beta^2=W$.
+On each of the next $k-k'$ pairs use a simultaneous conjugate of
+\[
+   X=\diag(\eps_a,\eps_b),\qquad J=\beta\diag(1,-1),
+   \qquad \eps_a^2=\eps_b^2=0 ,
+\]
+by a fixed shear for which the corner of $X$ is
+$\eps_a-\eps_b$. On each single line take $X=\eps_s$ and
+$J=\beta\sigma_s$ with $\sigma_s=\pm1$ independently. This
+substitution is legal even when the entries of $J$ have been
+diagonalized in a different frame. Up to sign $D_\lambda$ supplies
+one difference on every sheared pair and units on the first pairs.
+The first trace can then use only single lines. The second can use
+one extra difference on any sheared pair or a signed single line.
+
+Fix $i+j=L$ and complete exactly $t=(L-l)_+$ specified sheared
+pairs to their top products. Take also the product of $L-t$ specified
+single lines and one chosen term of the difference on every
+uncompleted pair. Its coefficient, up to a nonzero numerical
+factor and $\beta^j$, is the elementary symmetric function of
+degree $j-t$ in the selected signs. All choices are possible by
+\eqref{6.5}. Distinct $j$ give different degrees in the character
+basis of the sign group. This proves independence over the higher
+scalars, with $\beta$ variable and nonzero. Different $\lambda$
+have distinct highest weights and different $L$ for the same
+$\lambda$ have distinct normal orders. Thus all upper bounds are
+sharp in every stated ring. Since the spanning relations are
+identical, the maps on these subalgebras identify their
+presentations. The empty partition proves the last assertion.
+\end{proof}
+
+In size two write $b_0=\tr J/2$ and
+$d_0=\tr(K^\circ J^\circ)/2$. Then
+$\tau=\theta b_0+2d_0$. The computation of the full special fibre
+in \cite{PBW} gives the nilpotent ideal $(\theta,d_0)$. It is
+therefore centrally generated by $\theta,\tau$. It has cube zero,
+and \eqref{1.1}, \eqref{1.6} and \eqref{6.3} identify its square
+with $\calA/(K)$ as a shifted bimodule. This is stronger than survival
+of a function of the first mode.
+
+\section{Before central specialization}
+
+The mixed trace admits a lift with a frame correction. Some central
+elements require a different formula even though they agree with
+functions on the invertible open set. Define
+\begin{equation}\label{7.1}
+           P_*=\prod_{b=1}^{m-1}
+                  \big(\theta-(m-2b)\sqrt c\big)\in\HH_m .
+\end{equation}
+The factors pair under the sign change. Interpret $\theta=\tr K$
+also before specialization.
+
+\begin{proposition}\label{9}
+The centre of $\calA$ contains a polynomial extension
+$\HH_m[\Omega,z_4,z_6,\ldots]$ and contains $P_*B_*^j$ for every
+$j\ge0$. We have
+\begin{equation}\label{7.2}
+         P_*K^\circ=0,\quad
+         \theta^2P_*=m^2cP_*,\quad
+         \theta P_*\Omega=mcP_* B_* .
+\end{equation}
+Nevertheless $P_*B_*$ does not belong to the displayed polynomial
+extension.
+\end{proposition}
+\begin{proof}
+In the classical coefficient ring invert $c$. The matrix $K$ and
+the scalar coefficients above $z_2$ are arbitrary with $K^2=c\id$.
+For example the residual series $xS$ may be taken with
+$S=(w/c)^{1/2}K$, $w=-z/x^2$. The first correction in the pivot
+$B$ is a free frame variable, and the residual coefficient $J$
+does not change as it varies. Thus $\Omega$ is independent over
+the other coefficients, because its coefficient on $\tr C_1$ is
+$2c$. The comparison over $c\ne0$ in \cite{PBW} and the absence
+of $c$-torsion in $\HH_m$ prove the assertion on leading symbols,
+and hence on the filtered algebra.
+
+On all nonscalar sign families $P_*$ vanishes. On scalar families
+$K^\circ=0$ and $\theta^2=m^2c$. These tests separate $\HH_m$
+\cite{Star}, giving the first two equations. Modulo $(K^\circ)$
+one has $[Y,\tr J]=2\h(\theta/m)Y$ and
+$[Z,\tr J]=-2\h(\theta/m)Z$ by \eqref{3.6}--\eqref{3.7}.
+The first-mode bracket with $D/x$ shows that $\tr J$ commutes
+with $D$ modulo this ideal. The other frame brackets vanish as
+in proposition~\ref{7}. Thus $B_*$ is central modulo $(K^\circ)$,
+which proves the assertion about $P_*B_*^j$. The last relation in
+\eqref{7.2} follows by multiplication. On the fibre $c=0$ the
+leading symbol of $P_* B_*$ contains the free frame term
+$2\theta^m\tr C_1/m$ with nonzero coefficient even after inverting
+$W$, by theorem~\ref{2}. The other generators on this fibre are
+independent of this frame coordinate. To make the symbol argument
+explicit, retain only the homogeneous part of any proposed
+polynomial of the degree of $P_* B_*$. Higher terms cannot cancel
+by the independence before specialization just proved. Reduction
+of this symbol at $c=0$ gives the contradiction.
+\end{proof}
+
+\begin{proposition}\label{10}
+For $m\le3$ the quotient by $(K^\circ)$ has the full mode comparison.
+Multiplication by $P_*$ identifies $\calA/(K^\circ)$ strictly
+with $(P_*)$, with mode shift $m-1$. In particular
+$\ann P_*=(K^\circ)$. In these sizes the residual classical ring
+of $S(x)S(-x)=w(x^2)\id$ with variable $S_0$ has mode Hilbert
+series
+\begin{equation}\label{7.3}
+             \prod_{i\ge1}(1-t^{2i-1})^{-m^2}(1-t^{2i})^{-1},
+             \qquad \deg S_j=j+1 .
+\end{equation}
+\end{proposition}
+\begin{proof}
+We give the extra argument needed for the scalar constraint in the
+chain degeneration of \cite{PBW}. Write $S_0=a\id$. With least
+weights $i^2$ on $S_i$, the chain at site zero now has the single
+variable $a$ and no edge to site one. The later sites have the
+usual scalar-square relations and adjacent commutations. In the
+lifting proof of \cite{PBW} the error of the constant square is
+identically zero and the correction at site zero for the odd
+equations starts at zero. Thus the lifts keep $S_0=a\id$ exactly.
+Separation by invertible chains of sizes at most three proves that
+this is the full initial ideal, and $a$ is regular. Inverting $a$
+now suffices for the mode comparison because the oscillator with input
+matrix $a\id$ has the usual symbol section over $a\ne0$, respecting
+the scalar constraint. Hence no additional relation occurs.
+
+On this quotient $P_*$ is $2^{m-1}(m-1)!a^{m-1}$, which is
+regular. Together with $P_*K^\circ=0$ this proves the annihilator
+both classically and quantum mechanically. The same computation
+on the symbol of a representative of minimum degree proves strictness.
+
+Finally give $S_i$ index $i$ in the scalar-constant quotient. Each
+index space is a finite torsion-free $\C[a]$-module, by the
+homogeneity in length and regularity of $a$. It is free. At $a=1$
+the scalar square-root and the logarithm leave one scalar in each
+positive even index and an arbitrary matrix in each positive odd
+index. At $a=0$ divide $S$ by $x$, shifting the index to the mode
+degree of the unrestricted residual ring. Equal fibre dimensions
+give \eqref{7.3}.
+\end{proof}
+
+\section{Conclusion}
+
+The first star, the direct exterior square and the central fibre
+of the vector algebra share a square-zero scheme. The restriction
+of the vertex class is measured by a power of the first commutator,
+and multiplication by that class detects the whole quotient by
+the first residual matrix in the stated range. The normal cone
+calculation shows how the eigenspaces of the second matrix
+separate the normal directions with one common scalar square.
+The global assertions for larger residual size still require control
+on the locus $z_4=0$. In particular the normal cone on its complement
+does not decide the unrestricted PBW question there.
+
+\begin{thebibliography}{99}
+\bibitem{Star}
+W.~Zeng,
+\href{https://fresent2.github.io/papers/exterior-star-orbits/}{\emph{Star orbits of the exterior reflection scheme}}, preprint (2026).
+
+\bibitem{Sklyanin}
+E.K.~Sklyanin, Boundary conditions for integrable quantum systems,
+J. Phys. A \textbf{21} (1988) 2375.
+\href{https://doi.org/10.1088/0305-4470/21/10/015}{doi:10.1088/0305-4470/21/10/015}.
+\bibitem{MR}
+A.I.~Molev and E.~Ragoucy, Representations of reflection algebras,
+Rev. Math. Phys. \textbf{14} (2002) 317. \arx{math/0107213}.
+\bibitem{VII}
+W.~Zeng,
+\href{https://fresent2.github.io/papers/singular-reflection-quotients/}{\emph{Singular quotients of reflection algebras}}, preprint (2026).
+
+\bibitem{PBW}
+W.~Zeng,
+\href{https://fresent2.github.io/papers/singular-pbw-comparison/}{\emph{A PBW comparison for singular reflection algebras}}, preprint (2026).
+
+\bibitem{I}
+W.~Zeng,
+\href{https://fresent2.github.io/papers/constant-exterior-reflections/}{\emph{Constant reflections on exterior squares}}, preprint (2026).
+
+\bibitem{Poulain}
+L.~Poulain d'Andecy, Fusion formulas and fusion procedure for the
+Yang--Baxter equation, Algebr. Represent. Theory \textbf{20} (2017) 1379.
+\arx{1307.6808}.
+\bibitem{Gom}
+T.~Gombor, Derivations for the MPS overlap formulas of rational
+spin chains, JHEP \textbf{10} (2025) 035. \arx{2505.20234}.
+\bibitem{Osc}
+V.V.~Bazhanov, R.~Frassek, T.~\L ukowski, C.~Meneghelli and M.~Staudacher,
+Baxter $Q$-operators and representations of Yangians,
+Nucl. Phys. B \textbf{850} (2011) 148. \arx{1010.3699}.
+\bibitem{MNO}
+A.~Molev, M.~Nazarov and G.~Olshanski, Yangians and classical Lie algebras,
+Russian Math. Surveys \textbf{51} (1996) 205. \arx{hep-th/9409025}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,727 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{jheppub}
+\usepackage{amsthm,mathtools,mathrsfs,booktabs,microtype,tikz}
+\usepackage{hyperref}
+\makeatletter
+\renewcommand{\@fpheader}{}
+\makeatother
+\renewcommand{\afterLogoSpace}{}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,
+  pdfborder={0 0 0}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\fin}{\mathcal V}
+\newcommand{\Sch}{\mathcal S}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\ve}{\varepsilon}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\e}{\mathrm e}
+\newcommand{\sph}{\mathbb S}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\tens}{\otimes}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\cyc}{\operatorname{cyc}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\suppc}{C^\infty_c}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\hmin}{\mathcal H^\infty}
+\newcommand{\bb}{\mathbb B}
+\newcommand{\bstar}{\mathbin{\star}}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cL}{\mathcal L}
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\Sym}{Sym}
+\newcommand{\cB}{\mathcal B}
+\allowdisplaybreaks[2]
+\setcounter{tocdepth}{2}
+\let\papercontents\tableofcontents
+\renewcommand{\tableofcontents}{\begingroup\linespread{.91}\small\setlength{\parskip}{0pt}\papercontents\endgroup}
+\renewcommand{\afterTocRuleSpace}{\clearpage}
+\title{Sharp sewing bounds for free conformal fields}
+\author{Wentao Zeng}
+\preprint{13 December 2026}
+
+\abstract{When does a scalar generalized free field give a bounded operation on arbitrary states in disjoint balls? For \(m\geq3\) strictly separated balls we identify the exact threshold with the Hausdorff dimension of the limit set of their inversions. At equality the multilinear norm is one but the squared sum of the coefficients diverges. Below threshold we determine the exponential growth rate in arbitrary independent energy budgets by a finite-dimensional minimization. At threshold the squared sum in an energy box grows as the square root of its size. The suprema of the critical dimension for three and four balls are one and the Apollonian dimension, respectively. We give two rational certificates for the transition of three equal balls in the three-dimensional free scalar. For the radial field at a point we determine the rate at proportional energy cutoffs for weights at least one and for weight one half. In the latter case a fixed light cutoff \(k/2\) gives the equivalent \((2\sqrt{N\log N})^k/\sqrt{k!}\). The same theories have simultaneous sharp OPE convergence for all fixed finite-energy fields.}
+\keywords{Conformal Field Theory, Conformal Bootstrap, Space-Time Symmetries}
+
+\hypersetup{pdfauthor={Wentao Zeng},
+  pdftitle={Sharp sewing bounds for free conformal fields}}
+\input{mathchars.tex}
+\begin{document}
+\maketitle
+
+\section{Introduction}\label{sec:1}
+
+Does a positive separation between three balls make the three-point function bounded on the product of their radial Hilbert spaces? This question matters when inserting complete sets of states simultaneously on several edges of an operator product expansion (OPE). With a separating sphere and the external states fixed, a small extra dilation gives an exponential tail by radial quantization~\cite{PRER,KQR2}. At a vertex with three variable inputs one needs to track how the normalization of that estimate depends on all three states.
+
+Moriwaki constructed conformally flat disk operations for the free scalar on spaces filtered by particle number, and exhibited configurations for which continuity on unrestricted Fock inputs fails, including a binary product in three dimensions~\cite{MoriInd}. This raises two quantitative questions. Which configurations are bounded, and how fast can the norm grow with the allowed energy when boundedness fails? A further question concerns the sum of squared matrix elements. For three balls this sum pairs the vertex with its conjugate in the sewing used for genus-two expansions~\cite{High,Genus}. It can impose a different requirement from the norm on three separate vectors.
+
+There is a geometric precedent for the threshold. Dong, Maguire, Maloney and Maxfield related a scalar instability in a hyperbolic handlebody to the Hausdorff dimension of a limit set, comparing with generalized free contributions to boundary conformal blocks~\cite{Fract}. In that problem a bulk Green function and a one-loop determinant detect the critical dimension. Here the starting objects are Gaussian sphere correlation functions in \(d\geq3\) and a fixed system of round balls. We work directly with the Hilbert norms of the radial states. The limit set enters through the powers of a self-adjoint matrix of one-particle contraction operators. Its operator norm is recovered from a positive sum over words in the inversions. The two directions of the boundedness criterion use coherent vectors and the Gaussian H\"older inequality~\cite{CDP}, respectively.
+
+Theorems~\ref{1} and~\ref{2} decide boundedness for every strict configuration. Theorem~\ref{3} then computes the exponential rate of the largest coefficient, the multilinear norm and the square root of the squared sum in any box of growing energies. The proof uses a simple extremal eigenvector and the concentration of a tilted energy measure on a ray. Theorem~\ref{4} gives the worst three- and four-ball thresholds. The change from three to four balls is already visible for the four-dimensional massless scalar. In section~\ref{sec:6} we give certified bounds for the three-dimensional equilateral transition.
+
+The point-field estimates in theorems~\ref{6} and~\ref{7} have a different normalization. The fields are placed at \(0,e,\infty\), and the finite energies vary before any fixed damping has been chosen. The case of a light insertion between two heavy states exhibits an additional logarithm at the three-dimensional unitarity bound. Finally, proposition~\ref{8} explains the compatibility of these growth rates with sharp simultaneous OPE convergence in all the same theories.
+
+\section{The one-particle operator}\label{sec:2}
+
+Work on the conformal sphere in \(d\geq3\). A finite collection of \(m\geq3\) closed round balls has pairwise disjoint closures. Choose a point of the complement as infinity and write their charts as
+\begin{equation}\label{2.1}
+  g_i x=a_i+r_i x,\quad |x|\leq1,\qquad
+  L_{ij}=|a_i-a_j|>r_i+r_j .
+\end{equation}
+The chart of an outgoing state is obtained by radial adjunction. Choosing any other conformal parametrizations of the same balls gives unitary changes of the Hilbert inputs. Energy cutoffs, when used, refer to the chosen charts. We use a real scalar generalized free field of dimension \(h\geq(d-2)/2\), with two-point function \(|x-y|^{-2h}\) and Gaussian moments. The endpoint includes the free massless scalar. We use no Lagrangian.
+
+The one-particle space \(H\) has a real form with total vectors \(v(x)\), \(|x|<1\), and kernel
+\begin{equation}\label{2.2}
+    \langle v(x),v(y)\rangle=(1-2x\cdot y+|x|^2|y|^2)^{-h}.
+\end{equation}
+This is the reflected two-point function. Positivity also follows from the positive scalar spectral measure, a massless shell at the endpoint and a multiple of \((m^2)^{h-d/2}\dd m^2\) over massive shells above it~\cite{DR}. Null states are divided out. Denote the one-particle energy by \(D_1\). It acts by \(D_1 u=(h+n)u\) on the span of the order \(n\) Taylor coefficients of \(v\) at zero. Indeed the kernel pairs equal degrees and \(q^{D_1}v(x)=q^h v(qx)\). The multiplicity is at most \(\binom{n+d-1}{d-1}\). For a ball automorphism \(k\), the map \(v(x)\mapsto |k'(x)|^h v(kx)\) is unitary, as follows from~\eqref{2.2}. Here and below the derivative denotes the conformal scale.
+
+Let \(Jx=x/|x|^2\). For \(i\ne j\) define
+\begin{equation}\label{2.3}
+ f_{ij}=Jg_i^{-1}g_j,\qquad
+ C_{ij}v(y)=|f'_{ij}(y)|^h v(f_{ij}(y)),\qquad
+ A=(C_{ij})_{i,j=1}^m,\qquad C_{ii}=0 .
+\end{equation}
+Each map sends the closed unit ball into its interior. Its image is a hyperbolic ball in the Poincar\'e model. Move its hyperbolic centre to zero by a ball automorphism. It follows that \(f_{ij}=k_1(d_q) k_2\), with ball automorphisms \(k_1,k_2\) and \(0<q<1\), where \(d_q\) is the dilation \(x\mapsto qx\). Consequently \(C_{ij}\) is a product of \(q^{D_1}\) with unitaries on its two sides. It is trace class. Substitution gives
+\begin{equation}\label{2.4}
+   \langle v(x),C_{ij}v(y)\rangle
+       =\frac{(r_i r_j)^h}{|g_i x-g_j y|^{2h}},\qquad C_{ij}^*=C_{ji}.
+\end{equation}
+In particular \(A\) is compact self-adjoint on \(H^{\oplus m}\). Write \(r(A)=\|A\|\).
+
+The full radial Hilbert space is the symmetric Fock space \(\cF(H)\) with energy \(D=\dd\Gamma(D_1)\). We use the isometric symmetric tensor convention and the unnormalized exponential vectors \(\mathcal E(z)=\bigoplus_{k\geq0} z^{\otimes k}/\sqrt{k!}\). Wick's rule defines a multilinear form \(T\) on finite-energy states in the \(m\) balls. With the bilinear extension of the real inner product, its generating series is
+\begin{equation}\label{2.5}
+ T(\mathcal E(z_1),\ldots,\mathcal E(z_m))
+       =\exp\!\left(\tfrac12(z,Az)\right),\qquad z=(z_1,\ldots,z_m).
+\end{equation}
+Here the equality can first be read as a formal identity in the particle numbers. There are no contractions within an input. It follows from~\eqref{2.4} and differentiation at the centres. The coefficients of fixed total particle number define Hilbert tensors since \(A\) is Hilbert--Schmidt.
+
+We distinguish the following quantities. The multilinear norm takes the supremum on the product of the unit balls of finite-energy states. The second quantity sums over an orthonormal energy basis \(\{e_\nu\}\) on each leg,
+\begin{equation}\label{2.6}
+   Z=\sum_{\boldsymbol\nu}|T(e_{\nu_1},\ldots,e_{\nu_m})|^2.
+\end{equation}
+Finiteness of \(Z\) is continuity as a functional on the Hilbert tensor product. For three balls this sum is the positive sewing of the trilinear tensor with its conjugate. Throughout we work directly with this sum, so no prescription for a partition function on a curved space is needed.
+
+\begin{theorem}\label{1}
+The multilinear norm of \(T\) is one for \(r(A)\leq1\) and infinite for \(r(A)>1\). Furthermore
+\begin{equation}\label{2.7}
+ Z=\begin{cases}
+   \det(I-A^2)^{-1/2},&r(A)<1,\\
+   +\infty,&r(A)\geq1 .
+ \end{cases}
+\end{equation}
+The determinant is the Fredholm determinant.
+\end{theorem}
+\begin{proof}
+Suppose first that the multilinear norm is finite. For any finite real energy vector \(z\) across the legs use~\eqref{2.5} on \(\mathcal E(tz_i)\) for \(t\in\RR\). Continuity justifies the evaluation by particle truncation. The norms give \(\exp(t^2\|z\|^2/2)\) on the right of the norm inequality. Sending \(t\) to infinity gives \((z,Az)\leq\|z\|^2\). Using \(\ii t\) gives the reverse bound with a minus sign. Density implies \(-I\leq A\leq I\). This is the coherent-vector test used in free field constructions~\cite{MoriInd}.
+
+Conversely, restrict to any finite real coordinate spaces on the legs. For \(\|A\|\leq1\) the compression of \(I+A\) is the covariance \(Q\) of a joint centred Gaussian vector \((X_1,\ldots,X_m)\), with standard marginals. Identifying symmetric tensors with normalized Hermite polynomials is an isometry on each leg. The expectation of the product of the corresponding Wick polynomials agrees with \(T\), by taking coefficients in~\eqref{2.5}. The Gaussian H\"older inequality~\cite{CDP} applies since \(Q\leq 2I\). It gives
+\[
+       |T(F_1,\ldots,F_m)|
+          \leq {\bf E}\prod_i|F_i(X_i)|
+          \leq \prod_i\|F_i\|_2 .
+\]
+One can replace \(A\) by \(tA\), \(t\uparrow1\), for a degenerate covariance. The estimate is uniform in the finite coordinates and the vacuum gives equality.
+
+For~\eqref{2.7} use the canonical unitary from the tensor product of the individual Fock spaces to \(\cF(H^{\oplus m})\), which sends products of exponential vectors to \(\mathcal E(z)\). A real orthogonal diagonalization of \(A\) can be performed separately in each total particle sector on this Fock space. In one mode of eigenvalue \(\lambda\) the squared norm contribution is
+\[
+          \sum_{k\geq0}\binom{2k}{k}\frac{\lambda^{2k}}{4^k}.
+\]
+It diverges for \(|\lambda|\geq1\) and equals \((1-\lambda^2)^{-1/2}\) otherwise. Multiplication over finite mode sets and monotone convergence give~\eqref{2.7}, since \(\sum\lambda^2<\infty\) and a nonzero extremal absolute eigenvalue is attained.
+\end{proof}
+
+\section{Reflections and the critical dimension}\label{sec:3}
+
+Let \(\sigma_i=g_iJg_i^{-1}\) be the inversion in the \(i\)-th boundary sphere. The group \(\Gamma\) generated by the \(\sigma_i\) acts on hyperbolic space \(\mathbb H^{d+1}\). Its critical exponent is
+\begin{equation}\label{3.1}
+    \delta=\inf\left\{s>0:
+       \sum_{\gamma\in\Gamma}\exp[-s\,d_{\mathbb H}(o,\gamma o)]<\infty\right\}.
+\end{equation}
+The choice of the interior point \(o\) does not matter. We denote by \(\Lambda\) the limit set on the conformal boundary. It is the set of endpoints of infinite reduced words. Indeed, the balls are disjoint and each inversion takes every other ball strictly inside its own. The resulting nested balls shrink uniformly as shown below. This is the reflection description of Schottky groups~\cite{McMullen}. The subgroup of even words has index two.
+
+\begin{theorem}\label{2}
+For every strict configuration with \(m\geq3\),
+\begin{equation}\label{3.2}
+   \delta=\dim_{\rm H}\Lambda,\qquad
+   r(A)\ \begin{cases}<\\=\\>\end{cases}\ 1
+   \quad\Longleftrightarrow\quad
+   h\ \begin{cases}>\\=\\<\end{cases}\ \delta ,
+\end{equation}
+where the respective rows correspond. The eigenvalue \(r(A)>0\) is simple and all other eigenvalues have strictly smaller absolute value.
+\end{theorem}
+
+We give a proof including the comparison with the Hilbert operator. This comparison is crucial for arbitrarily high derivatives. The dimension argument is the usual bounded distortion argument for conformal contractions~\cite{McMullen}.
+
+\subsection{Words and norms}
+
+For a word \(w=i_0\cdots i_n\) with consecutive indices unequal put \(f_w=f_{i_0i_1}\cdots f_{i_{n-1}i_n}\), in composition order, and \(l_w=|f_w'(0)|\). The number of steps is \(n\). For \(n=0\) the map is the identity. By finiteness choose \(0<\kappa<1\) such that all one-step images lie in \(\kappa\bb\), with \(\bb\) the open unit ball. For every \(n\geq1\), both \(f_w\) and \(J f_w^{-1}J\) have this property, as the latter is the map of the reversed word. Thus any finite pole of \(f_w\) has distance at least \(1/\kappa\) from zero. The derivative of a M\"obius map with pole \(p\) is proportional to \(|x-p|^{-2}\). It follows that
+\begin{equation}\label{3.3}
+   |f_w'(x)|\asymp l_w\quad (|x|\leq1),\qquad
+   |f_w(x)-f_w(y)|\asymp l_w |x-y|.
+\end{equation}
+Constants in this section may depend on the configuration. They are independent of the length and the word.
+
+Let \(q_w\) be the radius of the image after centring it by a ball automorphism. The hyperbolic and Euclidean metrics are comparable on \(\kappa\bb\), so \(q_w\asymp l_w\). The hyperbolic Lipschitz constant of a dilation of factor \(q\) is \(q\), attained at zero. By the factorization used for~\eqref{2.3} we have \(q_w\leq\theta^n\) for some \(\theta<1\). The positive minimum of all step derivatives on the closed ball gives \(l_w\geq b^n\) for some \(b>0\). In particular the cylinder balls \(g_{i_0}f_w(\overline{\bb})\) shrink uniformly. For the corresponding product \(C_w\) we obtain
+\begin{equation}\label{3.4}
+  \|C_w\|=q_w^h\asymp l_w^h,\qquad
+  \langle v(0),C_w v(0)\rangle=l_w^h .
+\end{equation}
+
+For real \(s\geq0\) let \(Z_n(s)=\sum_{|w|=n}l_w^s\), where \(|w|\) counts steps. These sums have an exponential rate \(p(s)\) and satisfy
+\begin{equation}\label{3.5}
+            Z_n(s)\asymp_s p(s)^n,\qquad
+            p(s)=\lim_{n\to\infty} Z_n(s)^{1/n}.
+\end{equation}
+To see this, concatenation at a common vertex and~\eqref{3.3} give the upper bound \(Z_{n+k}\leq C_s Z_n Z_k\). For a lower bound, join any two words by a fixed path of two steps between the end and start vertices. Such paths exist since \(m\geq3\). This injection gives \(Z_{n+k+2}\geq c_s Z_n Z_k\), and the two extra steps can be removed using the upper bound. Apply subadditivity and superadditivity to \(\log Z_n\) shifted by constants of the appropriate signs. This proves~\eqref{3.5}. The bounds \(b^n\le l_w\le C\theta^n\) give continuity and strict decrease of \(p\), with \(p(0)=m-1\) and \(p(s)\to0\). With \(v_0=(v(0),\ldots,v(0))\),~\eqref{3.4} gives
+\begin{equation}\label{3.6}
+    m^{-1} Z_n(h)=m^{-1}\langle v_0,A^n v_0\rangle
+          \leq\|A^n\|\leq C Z_n(h).
+\end{equation}
+In particular \(r(A)=p(h)\). Restriction to words with any one initial vertex still gives a sum comparable to \(p(s)^n\), by the same two-step joining argument.
+
+The zero of \(\log p\) is~\eqref{3.1}. In the half-space model take \(o_j=g_j(0,1)\) at the top of the \(j\)-th hemisphere, extending the similarities to the upper half-space. The extension of \(f_w\) at \((0,1)\) has height comparable to \(l_w\). For a finite pole the ratio to \(l_w\) is \(|p|^2/(1+|p|^2)\), and for an affine map it is one. Its image lies in the unit half-ball. Now
+\[
+    g_{i_0} f_w(0,1)=\sigma_{i_0}\cdots\sigma_{i_{n-1}}o_{i_n}.
+\]
+For a point of bounded horizontal coordinates and bounded height \(y\), its exponential negative distance from \(o\) is comparable to \(y\). Replacing \(o_{i_n}\) by \(o\) costs only a constant factor. Each reduced word of \(n\) reflections has \(m-1\) choices of the final index for \(n\geq1\), and the disjoint-ball action has no further relations. This proves the claim.
+
+For completeness, covers by cylinders give \(\dim_{\rm H}\Lambda\leq\delta\). For the reverse inequality assign length \(n\) cylinders probabilities \(l_w^\delta/Z_n(\delta)\), continuing each by an arbitrary infinite tail. A weak limit along a subsequence on the compact symbolic space gives mass at most \(C l_u^\delta\) to each prefix \(u\), by~\eqref{3.3} and~\eqref{3.5}. Stop each infinite word the first time the Euclidean cylinder diameter falls below \(r\). The stopped round balls have diameters comparable to \(r\) by~\eqref{3.3} and the finite one-step lower bound. They have disjoint interiors. A ball of radius \(r\) meets a bounded number of them by volume comparison. The image probability therefore gives each such ball mass \(O(r^\delta)\), proving the dimension identity. This proves~\eqref{3.2}.
+
+\subsection{The extremal eigenvector}
+
+For a real vector \(u\) set \(U_i(x)=\langle v(x),u_i\rangle\). On the compact limit sets in local coordinates \(\Lambda_i=g_i^{-1}(\Lambda\cap g_i\bb)\), the action of \(A\) is
+\begin{equation}\label{3.7}
+       (Au)_i(x)=\sum_{j\ne i}|f'_{ji}(x)|^h U_j(f_{ji}(x)),
+\end{equation}
+where the left side denotes evaluation. The weights are positive. Restriction to the \(\Lambda_i\) is injective on each eigenspace of eigenvalue of modulus \(r=r(A)\). In fact if all the restrictions vanish, every image after \(n\) steps of any \(x\in\bb\) lies within \(C\theta^n\) of its own limit set. On \(\kappa\overline{\bb}\) the evaluations are Lipschitz by~\eqref{2.2}. Consequently \(|(A^n u)_i(x)|\leq C_u\theta^n r^n\) by~\eqref{3.5}, which forces \(u=0\) for such an eigenvector.
+
+Compact self-adjointness gives convergence of \((A/r)^{2n} v_0\) to a vector \(v_*\) in the sum of the two possible extremal eigenspaces. Its evaluations on every \(\Lambda_i\) are bounded below by a positive constant, by the lower estimate on words at a fixed vertex, reversal and~\eqref{3.3}. Then \(v_*+A v_*/r\) is a strictly positive eigenfunction on these sets of eigenvalue \(r\). Divide~\eqref{3.7} by this eigenfunction and \(r\) to obtain averaging with strictly positive probabilities. A real \(r\)-eigenvector gives a continuous ratio attaining its maximum. Every forward image of a maximizer is a maximizer. These images are dense on the union of the labelled limit sets, since any prescribed finite prefix can be reached by a joining path. Thus the ratio is constant, which proves simplicity by the injectivity just proved. For a putative \(-r\)-eigenvector, start at the maximum absolute ratio. Its value must alternate signs along each path. Even and odd lengths separately give dense sets, since the complete graph without loops on at least three vertices has paths of both parities between all vertices. Continuity forces the ratio to vanish. This finishes the proof of theorem~\ref{2}.
+
+\section{Growth with independent energy cutoffs}\label{sec:4}
+
+Fix the charts~\eqref{2.1}. For \(s=(s_i)\geq0\) replace \(r_i\) by \(r_i\e^{-s_i}\), and use the subscripts \(s\) on the resulting forms. Set
+\begin{equation}\label{4.1}
+    A_s=Q_s A Q_s,\qquad Q_s=\bigoplus_i \exp(-s_i D_1),\qquad
+    \rho(s)=r(A_s).
+\end{equation}
+The identity follows from~\eqref{2.4}, and \(T_s\) is \(T\) with \(\exp(-s_iD)\) on each input. The domain of strict configurations contains a neighbourhood of every such \(s\). Formula~\eqref{4.1} can be started from slightly larger balls. It therefore defines a trace-norm analytic family near any real parameter in the domain, including when a component is zero. The simple leading eigenvalue is real analytic by a local resolvent contour. If \(u\) is a real normalized top eigenvector, differentiation gives
+\begin{equation}\label{4.2}
+        -\partial_i\log\rho(s)=2\langle u_i,D_1 u_i\rangle=:w_i(s)>0 .
+\end{equation}
+Indeed \(A_s\) maps into the domain of an exponential of \(D_1\) on each leg and all components of \(u\) are nonzero by the positivity in theorem~\ref{2}. In particular the boundary \(\rho=1\) is regular. The region \(\rho\leq1\) is convex in the parameters \(s\). For example, the strict sublevel is the convergence domain of the positive series
+\begin{equation}\label{4.3}
+       Z_s=\sum_{\boldsymbol\nu}
+             \e^{-2s\cdot\lambda(\boldsymbol\nu)}
+               |T(e_{\nu_1},\ldots,e_{\nu_m})|^2,\qquad
+             \lambda_i(\boldsymbol\nu)=\lambda_{\nu_i},
+\end{equation}
+where \(D e_{\nu_i}=\lambda_{\nu_i}e_{\nu_i}\). H\"older's inequality and closure give the assertion in the nonnegative orthant. Near any \(s_*\) with \(\rho(s_*)=1\), on the side of convergence,
+\begin{equation}\label{4.4}
+        Z_s=H(s)\,[1-\rho(s)^2]^{-1/2},
+        \qquad 0<H(s_*)<\infty .
+\end{equation}
+Here \(H\) is analytic, by the spectral gap in theorem~\ref{2} and analytic dependence of the Fredholm determinant after removal of the simple eigenprojection.
+
+For a vector of budgets \(a=(a_i)>0\), define \(N_E(a)\) to be the norm of \(T\) with the \(i\)-th input restricted to \(D\leq a_i E\), and \(M_E(a)\) the maximum of the absolute values of the corresponding energy basis entries. Let \(B_E(a)\) be their squared sum. These numbers are all at least one.
+\begin{theorem}\label{3}
+For arbitrary positive budgets the following limits exist.
+\begin{align}
+ \lim_{E\to\infty}\frac{\log M_E(a)}{E}
+ =\lim_{E\to\infty}\frac{\log N_E(a)}{E}
+ =\lim_{E\to\infty}\frac{\log B_E(a)}{2E}
+ &=\min_{\substack{s\geq0\\\rho(s)\leq1}} a\cdot s=:\gamma(a).
+ \label{4.5}
+\end{align}
+The rate is positive precisely for \(h<\delta\). If \(h=\delta\), then \(N_E(a)=1\) for all \(E\), whereas
+\begin{equation}\label{4.6}
+         B_E(a)\ \sim\ \frac{2H(0)}{\sqrt{\pi}}\,
+               \sqrt{E\,\min_i\frac{a_i}{w_i(0)}} .
+\end{equation}
+\end{theorem}
+\begin{proof}
+The feasible set is closed and nonempty since \(\rho(s+t\mathbf 1)\leq\e^{-2ht}\rho(s)\), and the cost is coercive there. By theorem~\ref{1} any feasible \(s\) gives \(N_E(a)\leq\exp(Ea\cdot s)\). The vacuum deals with the lower bound when \(s=0\) is feasible. We also have
+\begin{equation}\label{4.7}
+ M_E\leq N_E\leq\sqrt{B_E}\leq M_E\prod_i
+         \big(\rank\id_{[0,a_iE]}(D)\big)^{1/2}.
+\end{equation}
+The ranks have logarithm \(o(E)\). In fact for \(\beta>0\),
+\[
+        \log\tr\e^{-\beta D}
+      =\sum_{k\geq1}k^{-1}\tr\e^{-k\beta D_1}
+      \leq\sum_{k\geq1}\frac{\e^{-k\beta h}}{k(1-\e^{-k\beta})^d}<\infty .
+\]
+Bound the rank at \(x\) by \(\e^{\beta x}\tr\e^{-\beta D}\) and send \(\beta\) to zero after taking the exponential rate.
+
+Consider a minimizer \(s_*\) in the case \(\rho(0)>1\). It has at least one positive component and lies on \(\rho=1\) by continuity. With \(w=w(s_*)\), there is \(\tau>0\) such that
+\begin{equation}\label{4.8}
+     a_i=\tau w_i\quad(s_{*,i}>0),\qquad
+     a_i\geq\tau w_i\quad(s_{*,i}=0).
+\end{equation}
+To see this fix an index with \(s_{*,j}>0\), vary component \(i\), and compensate with \(j\) on the smooth level surface. The compensating derivative is \(-w_i/w_j\). For a vanishing component only positive variations are needed. Thus \(\tau=a_j/w_j\) works.
+
+We give the local positive-measure calculation for every point \(s_*\) of \(\rho=1\). With \(\lambda=\lambda(\boldsymbol\nu)\) introduce the locally finite measure
+\[
+       \mu_E=E^{-1/2}\sum_{\boldsymbol\nu}
+          |T(e_{\nu_1},\ldots,e_{\nu_m})|^2\,
+           \e^{-2s_*\cdot\lambda}\,\delta_{\lambda/E}.
+\]
+For every \(\xi_i>0\), its Laplace transform tends by~\eqref{4.4} to
+\begin{equation}\label{4.9}
+   \lim_{E\to\infty}E^{-1/2}Z_{s_*+\xi/(2E)}
+      =\frac{H(s_*)}{\sqrt{w\cdot\xi}}
+      =\frac{H(s_*)}{\sqrt\pi}
+             \int_0^\infty t^{-1/2}\e^{-t w\cdot\xi}\dd t .
+\end{equation}
+This gives convergence on bounded continuity sets to the indicated measure on the ray \(tw\). For a direct justification, multiply the measures by \(\e^{-\mathbf 1\cdot x}\), push forward by \(x_i\mapsto\e^{-x_i}\) to the closed cube, and use convergence of the integrals of all monomials including the constant. Polynomial approximation gives weak convergence there, and undoing the weight on compact sets proves the assertion.
+
+For \(s_*=0\) on the boundary, the box \(0\le x_i\le a_i\) is a continuity set and gives~\eqref{4.6}. For the positive minimum,~\eqref{4.8} gives \(s_*\cdot(\tau w)=a\cdot s_*\). For every \(\epsilon>0\) the open box \(0<x_i<a_i\) intersected with \(s_*\cdot x>\gamma(a)-\epsilon\) contains a nonempty segment of the ray just below \(t=\tau\). Its \(\mu_E\)-mass has a positive lower limit. Removing the exponential weight there gives
+\[
+            B_E(a)\geq c_\epsilon\sqrt E\,
+                        \exp[2E(\gamma(a)-\epsilon)]
+\]
+for all sufficiently large \(E\). This proves the limits by~\eqref{4.7}.
+\end{proof}
+
+In a configuration permuted transitively by isometries of the charts and with \(a_i=1\), a constant vector \(s\) minimizes the cost, by averaging over the symmetry group. For a regular simplex of equal balls with \(L\) the edge length in units of the radius, if the transition occurs at \(L_*>2\) then
+\begin{equation}\label{4.10}
+                  \gamma(\mathbf 1)=m\max\{0,\log(L_*/L)\}.
+\end{equation}
+Thus the norm rate controls the largest entry in any fixed energy basis even though the divergence at criticality occurs only after squaring and summing.
+
+\section{Universal bounds for three and four balls}\label{sec:5}
+
+The relative position of two boundary spheres is measured by their inversive distance
+\begin{equation}\label{5.1}
+          b_{ij}=\frac{L_{ij}^2-r_i^2-r_j^2}{2 r_i r_j}.
+\end{equation}
+It is greater than one for disjoint closed balls and equals one at external tangency. Let \(\delta_{\rm Ap}\) be the Hausdorff dimension of the Apollonian gasket, with \(1.30568<\delta_{\rm Ap}<1.30569\)~\cite{Ap}.
+
+\begin{theorem}\label{4}
+For strict configurations of three balls in any \(d\geq3\) the supremum of \(\delta\) is one and is never attained. For four balls the corresponding unattained supremum is \(\delta_{\rm Ap}\). Thus at three balls \(Z<\infty\) for every configuration if and only if \(h\geq1\). At four balls the analogous condition is \(h\geq\delta_{\rm Ap}\). Below each threshold there are strict configurations in each of the three regimes of theorem~\ref{1}.
+\end{theorem}
+
+We first prove a comparison that also applies to longer lists. Use the hyperboloid with Lorentz form of signature \((-,+,\ldots,+)\). A bounding hyperplane has outward unit spacelike normal \(n_i\), oriented towards the ball. In the upper half-space realization the scalar products are \(\langle n_i,n_j\rangle=-b_{ij}\), \(i\ne j\). For instance one can take
+\[
+       n_i=\frac{1}{2r_i}
+       \big(1+|a_i|^2-r_i^2,\ 2a_i,\ |a_i|^2-r_i^2-1\big).
+\]
+The reflections act by \(v\mapsto v-2\langle v,n_i\rangle n_i\). Take \(o\) outside all the closed half-spaces and \(u_i=-\langle o,n_i\rangle>0\).
+\begin{lemma}\label{5}
+Consider two such configurations with indexed normals, allowing exterior tangencies, and suppose \(b'_{ij}\ge b_{ij}\ge1\) for all pairs. Their critical exponents obey \(\delta'\le\delta\).
+\end{lemma}
+\begin{proof}
+Apply successive reflections of a reduced word, writing the current vector as \(o+\sum x_i n_i\). Initially \(x=0\). The letter \(i\) changes only
+\begin{equation}\label{5.2}
+            x_i\longmapsto 2u_i-x_i+2\sum_{j\ne i}b_{ij}x_j.
+\end{equation}
+Every coefficient stays nonnegative and the last updated value is a maximum. Indeed the preceding maximum occurs at some \(j\ne i\). The same property holds for the differences of the two recursions, provided \(u'_i\ge u_i\), because the new difference has the form~\eqref{5.2} with nonnegative extra terms \(2\sum_{j\ne i}(b'_{ij}-b_{ij})x_j\) and the primed coefficients on the differences. The initial constants \(u'_i\) can be multiplied by a single factor \(C\geq1\) to arrange this, multiplying all primed \(x_i\) by the same factor. The displacement satisfies
+\[
+        \cosh d_{\mathbb H}(o,\gamma o)=1+\sum u_i x_i
+        \le C^2\cosh d_{\mathbb H}(o',\gamma' o').
+\]
+Both systems have their group elements indexed freely by reduced words, by the action on open balls and their exterior. Comparison of the positive series in~\eqref{3.1} proves the result.
+\end{proof}
+
+\begin{proof}[Proof of theorem~\ref{4}]
+By the lemma it suffices for the upper bound to consider a regular simplex of equally sized balls with \(b_{ij}=\min_{k\ne l} b_{kl}\). Such a simplex exists in \(\RR^{m-1}\) for \(m=3,4\). Increasing the radii up to tangency only increases the comparison exponent. The normals of a symmetric system span a space of signature \((-,+,\ldots,+)\) of dimension \(m\), since their Gram matrix has eigenvalues \(1-(m-1)b\) and \(1+b\). Thus all displacements can be computed in \(\mathbb H^{m-1}\), using a base point in that subspace. The reflection groups restricted to it are faithful by the same action on disjoint interiors.
+
+For \(m=3\) the limiting mirrors bound an ideal hyperbolic triangle. Its even reflection subgroup is a lattice in \(\mathbb H^2\), with critical exponent one. For \(m=4\) the four circles on the boundary of \(\mathbb H^3\) are mutually tangent. Their inversions give the Apollonian limit set. More explicitly, the four dual circles through the triples of tangencies are again mutually tangent, and reflection in the original circles generates the packing from this dual configuration~\cite{OhShah}. All such symmetric tangent systems are equivalent by the Gram matrix of the normals. The even subgroup is geometrically finite and its exponent equals the Hausdorff dimension of the gasket~\cite{BJ,OhShah}. One may use the dimension identity for Kleinian limit sets of zero area here, since \(\delta_{\rm Ap}<2\) as a Hausdorff dimension~\cite{Ap}.
+
+These comparisons are sharp. In the symmetric family choose the bases of normals continuously within the fixed Lorentz space of dimension \(m\), using the two eigenspaces of the Gram matrix. The even groups converge algebraically to the limiting group as \(b\downarrow1\), using generators \(\sigma_1\sigma_j\). Lower semicontinuity of the critical exponent for algebraic convergence of discrete M\"obius groups~\cite{BJ} gives the matching lower limit. For the triangle view \(\mathbb H^2\) inside \(\mathbb H^3\).
+
+For strictness let \(s_0=1\) or \(\delta_{\rm Ap}\) as appropriate. Realize the symmetric family in \(d=3\) with one-particle weight \(s_0\). The exponent depends only on the Gram data by lemma~\ref{5}. If a strict symmetric member had exponent \(s_0\), increasing its radii slightly would give \(r(A)>1\) by~\eqref{4.2}, hence exponent greater than \(s_0\), a contradiction. Every strict member of the original family is bounded above by one of these strict symmetric exponents. Finally when \(h<s_0\), the symmetric family has members with \(\delta>h\), while deep shrinkage gives \(r(A)<1\). Continuity gives the intervening critical member.
+\end{proof}
+
+In particular a binary product on the full Hilbert inputs, tested against the outgoing Hilbert space, is bounded for every choice of strict balls for the free scalar in \(d\ge4\). In \(d=4\) this assertion fails for three inputs and one output. In \(d=3\) it can already fail for two inputs~\cite{MoriInd}. These statements concern fixed separated charts.
+
+For a direct lower test take equal radii one and centres at the vertices of a regular simplex of side \(L>2\). Use at each centre the one-particle vector \(v(t e_i)\) with \(e_i\) pointing towards the barycentre and \(0<t<1\). Equations~\eqref{2.2} and~\eqref{2.4} give
+\begin{equation}\label{5.3}
+        r(A)\ge (m-1)
+       \left[\frac{1-t^2}{L-\sqrt{2m/(m-1)}\,t}\right]^{2h}.
+\end{equation}
+For \(m=4\), \(h=1\), taking \(t=\sqrt2/3\) gives unboundedness whenever
+\(2<L<\sqrt3+2/(3\sqrt3)\). For \(m=3\), \(h=1/2\), taking \(t=\sqrt3/4\) gives the interval \(2<L<19/8\).
+
+\section{A certified threshold in three dimensions}\label{sec:6}
+
+Let \(m=3\), \(d=3\), \(h=1/2\) and take three unit balls at the vertices of an equilateral triangle of side \(L\). The function \(\rho\) in~\eqref{4.1} is strictly decreasing in \(\log L\) up to scale, so there is a unique threshold \(L_*\). The threshold has the rational enclosure
+\begin{equation}\label{6.1}
+ 2.382173450023763189 < L_* < 2.382173450023763196 .
+\end{equation}
+We give the reduction and two certificates. Neither requires computing a Hausdorff dimension from a finite subset of the limit set.
+
+The invariant circle in the plane of the centres has radius \((L^2/3-1)^{1/2}\) about the barycentre. It is orthogonal to the three unit circles. Its arcs cut out by the balls have central half-angle \(\alpha\), \(\sin\alpha=\sqrt3/L\). On each such arc use \(x=\tan(\theta/2)/\sqrt3\), with \(\theta\) measured from the arc centre. Set
+\begin{equation}\label{6.2}
+       c=\tan(\alpha/2)/\sqrt3,\qquad
+       0<c<1/3,\qquad L=\frac{1+3c^2}{2c}.
+\end{equation}
+In the target chart reflection on the circle acts by \(x\mapsto c^2/x\). Changing the source centre by \(\pm2\pi/3\) before reflecting gives the two maps
+\[
+             f_\pm(x)=c^2\frac{\pm1-3x}{1\pm x},\qquad |x|\leq c .
+\]
+The maps contract this interval strictly, since \(4c^2/(1-c)^2<1\). The one-dimensional derivative at weight \(1/2\) yields the positive operator
+\begin{equation}\label{6.3}
+       (\mathcal L_c p)(x)=
+          2c\sum_{\pm}\frac{p(f_\pm(x))}{1\pm x}.
+\end{equation}
+Its spectral radius on continuous functions equals \(r(A)\). Indeed the limit set is contained in the circle, as can be seen by choosing a point on the circle in the last ball of each nested cylinder. The derivatives in the arc coordinates differ from the ambient conformal factors by the ratio of two chart scales bounded above and below uniformly over all iterated words. The distortion estimate~\eqref{3.3} and the fixed-vertex form of~\eqref{3.5} therefore give \(\mathcal L_c^n1\asymp r(A)^n\), uniformly on the closed interval. This also gives a direct comparison by any positive continuous function with \(\mathcal L_c p<p\) or \(\mathcal L_c p>p\) everywhere.
+
+\subsection{Polynomial inequalities on the whole interval}
+
+Use the rational values
+\begin{equation}\label{6.4}
+      D_0=10^{18},\qquad b=248902349960110177,\qquad
+      c_-=\frac{b}{D_0},\qquad c_+=\frac{b+1}{D_0}.
+\end{equation}
+For each, take an even polynomial \(p=\sum_{j=0}^K p_j x^{2j}\) with nonnegative integer coefficients, \(K=21\), \(p_0=10^{60}\). For reproducibility the coefficient selection can be specified entirely by recurrences. Start with \(p_j=0\) for \(j>0\). Repeat 50 times, replacing all coefficients simultaneously, with
+\begin{align*}
+      A_{ij}&=\sum_{\ell=0}^{\min(2i,2j)}
+           3^\ell\binom{2j}{\ell}\binom{2j+2i-\ell}{2j},\\
+      v_i&=\sum_{j=0}^K A_{ij}\lfloor c^{4j}p_j\rfloor,\qquad
+      p_i\ \longleftarrow\
+                   \lfloor 10^{60} v_i/v_0\rfloor .
+\end{align*}
+This selection uses the Taylor section of~\eqref{6.3}. Only the next sign test is used in the proof.
+
+Write \(R(y)=(1-x^2)^{2K+1}(\mathcal L_c p-p)(x)/p_0\), \(y=x^2\). This is a polynomial of degree at most \(n=3K+1\). For \(R(y)=\sum_j z_j y^j\), its Bernstein coefficients on \([0,1/16]\) in degree \(n\) are
+\[
+        B_i=\sum_{j=0}^i \frac{\binom{i}{j}}{\binom{n}{j}}\,16^{-j} z_j .
+\]
+Clearing the positive denominator \(n!\,16^n D_0^{4K+1}p_0\) gives the integer comparisons
+\begin{equation}\label{6.5}
+         \max_i B_i(c_-)<-10^{-19},\qquad
+         \min_i B_i(c_+)>9\cdot10^{-20}.
+\end{equation}
+The coefficients \(z_j\) may be computed by taking the even part of
+\[
+    \sum_{k=0}^K \frac{4p_k}{p_0} c^{4k+1}
+      (1-3x)^{2k}(1-x)^{2k+1}(1-x^2)^{2K-2k}
+\]
+and subtracting \((1-x^2)^{2K+1}p(x)/p_0\). These small finite checks are reproduced in \texttt{sewing.py}. Since \(c_\pm^2<1/16\), the signs on the entire interval give \(r(A)<1\) at \(c_-\) and \(r(A)>1\) at \(c_+\). Substitution into the decreasing function in~\eqref{6.2} proves~\eqref{6.1}.
+
+\subsection{An infinite matrix check}
+
+Set \(x=cz\). On even power series in \(z\) the matrix of~\eqref{6.3} is
+\begin{equation}\label{6.6}
+    M_{ij}=4c^{2i+2j+1}
+       \sum_{\ell=0}^{\min(2i,2j)}4^\ell\binom{2i}{\ell}\binom{2j}{\ell},
+         \qquad i,j\geq0 .
+\end{equation}
+Indeed the expansion of \([(1-u)(1-v)-4uv]^{-1}\) in the product \(4uv/((1-u)(1-v))\) gives the displayed coefficients of \(u^{2i}v^{2j}\). The same coefficients follow by expanding the denominator \(1-u-v-3uv\) first in \(v\). Thus \(M\) is symmetric and positive semidefinite by its sum of squares. At both test values
+\[
+       M_{ij}\leq q^{i+j},\qquad q=9/16,
+\]
+using \(\sum_\ell 2^\ell\binom{2i}{\ell}=3^{2i}\). In particular \(M\) is compact on \(\ell^2\), has a leading eigenvector with nonnegative entries by the variational principle and has strictly positive entries. Its positive eigenvector decays at least as \(O(q^i)\) by the matrix bound. Its power series is strictly positive on \([-1,1]\) and represents an eigenfunction of the rescaled operator, by absolute convergence. Hence its eigenvalue equals \(r(A)\).
+
+Block \(M\) as \(\left(\begin{smallmatrix}4c&b^t\\ b&F\end{smallmatrix}\right)\) separating index zero, using \(b\) here for a column. We have
+\[
+        \|F\|\leq q^2/(1-q^2)<1,\qquad
+        \|b\|\leq q/\sqrt{1-q^2},\qquad
+        \|b\|/(1-\|F\|)<2 .
+\]
+The sign of \(r(A)-1\) is that of \(4c-1+b^t(I-F)^{-1}b\). For any trial vector \(u\) the error in replacing this expression by \(4c-1+b^t u\) is at most \(2\|b+Fu-u\|\).
+
+Here is a separate rational calculation, given in \texttt{schur.py}. Truncate the indices to \(0,\ldots,100\), rounding each entry down to a multiple of \(10^{-45}\). From zero iterate the rounded map \(u\mapsto b+Fu\) 140 times, rounding each resulting component down to the same grid. Extend the result by zero. Compute the zeroth and remaining residuals of \(M(1,u)^t-(1,u)^t\) in the rounded matrix. The sum of their absolute errors, including omitted rows, is at most
+\[
+     (1+\|u\|_1)\left(101\cdot10^{-45}+\frac{q^{101}}{1-q}\right).
+\]
+The rounded zeroth residual with error twice the sum of this bound and the remaining absolute rounded residuals gives the following enclosures for the Schur expression in units of \(10^{-18}\), respectively.
+\[
+          (-2.760,-2.759)\quad(c_-),\qquad
+          (1.360,1.361)\quad(c_+).
+\]
+These give the signs independently of the polynomial test.
+
+\section{Energy bounds for the radial field at a point}\label{sec:7}
+
+The preceding results have a consequence for the simultaneous variation of three energies in the canonical OPE frame. Let \(P_N=\id_{[0,N]}(D)\). The field \(Y(a,e)\) at a unit vector \(e\) is initially a form between finite-energy states. With all three entries allowed to be superpositions, put
+\begin{equation}\label{7.1}
+        F_N(M)=\sup_{a\in P_M\cF(H),\ \|a\|\leq1}
+                    \|P_N Y(a,e)P_N\|.
+\end{equation}
+This norm enters estimates that use four-point crossing to bound a light insertion between two heavy states. Here it is possible to determine the leading growth in several regimes.
+
+Place chart centres at \(e,0,\infty\), with local maps \(x\mapsto e+t x,\ x\mapsto u x,\ x\mapsto J(vx)\), respectively, and the reflected conjugation on the last argument. The corresponding positive radii in the three local charts satisfy
+\begin{equation}\label{7.2}
+          t+u<1,\qquad v(1+t)<1,\qquad t,u,v>0 .
+\end{equation}
+They imply \(uv<1\). A global inversion or translation moving infinity into the complement gives charts as in section~\ref{sec:2}, up to ball automorphisms. Write \(\rho(t,u,v)\) for \(r(A)\) in these charts. The trilinear form equals
+\(\langle v^D c,Y(t^Da,e)u^D b\rangle\). All three factors are initially on finite states. Hence
+\begin{equation}\label{7.3}
+       \log F_N(M)\leq M\log(1/t)+N\log(1/(uv))
+             \qquad\text{if \eqref{7.2} holds and }\rho(t,u,v)\leq1 .
+\end{equation}
+
+\begin{theorem}\label{6}
+Fix \(\alpha>0\). For \(h\geq1\),
+\begin{equation}\label{7.4}
+     \log F_N(\alpha N)=N g(\alpha)+O_{h,\alpha}(\log(2+N)),
+       \qquad g(\alpha)=\alpha\operatorname{arsinh}(1/\alpha)
+                                    +\operatorname{arsinh}\alpha .
+\end{equation}
+For \(h=1/2\) in \(d=3\) the limit of \(N^{-1}\log F_N(\alpha N)\) exists and equals
+\begin{equation}\label{7.5}
+       \min_{\eqref{7.2},\ \rho(t,u,v)\leq1}
+           \{\alpha\log(1/t)+\log(1/(uv))\}\ >\ g(\alpha).
+\end{equation}
+In particular at equal cutoffs the rate for \(h\geq1\) is \(2\log(1+\sqrt2)\).
+\end{theorem}
+\begin{proof}
+Without the spectral constraint the infimum of the expression on the right of~\eqref{7.5} over~\eqref{7.2} is
+\begin{equation}\label{7.6}
+  \min_{0<t<1}\left\{-\alpha\log t+\log\frac{1+t}{1-t}\right\}
+       =g(\alpha),\qquad t_0=\frac{\alpha}{1+\sqrt{1+\alpha^2}} .
+\end{equation}
+For \(h\geq1\) theorem~\ref{4} justifies this upper bound. We prove sharpness with an explicit Wick bilinear. Write \(C_n=(2h)_n/n!\), with \((a)_n\) the rising factorial. In the one-particle module the unit states
+\[
+       e_n=C_n^{-1/2}\frac{(e\cdot P)^n}{n!}e_0
+\]
+are orthonormal by the restriction of~\eqref{2.2} to the line, with \(e_0\) the primary state. Use \(b=c=e_n\) with \(n=\lfloor N-h\rfloor\). For \(a\) use the normalized Wick product of \(e_k\) and \(e_l\), of dimension \(2h+k+l\). Its form has the contraction
+\begin{equation}\label{7.7}
+       \frac{(-1)^k}{\sqrt{1+\delta_{kl}}}
+        \binom{n+k}{k}\binom{n}{l}
+        \frac{C_{n+k}}{\sqrt{C_k C_l}}
+\end{equation}
+and the term with \(k,l\) exchanged, where a binomial coefficient with lower argument greater than the upper one is zero. Indeed the two generating kernels on the line are \((1+x-y)^{-2h}\) and \((1-z(1+x))^{-2h}\). Take \(k,l\) even and within a bounded distance below
+\[
+          N\frac{t_0}{1-t_0},\qquad N\frac{t_0}{1+t_0},
+\]
+respectively, reducing them by a bounded amount if needed so that \(2h+k+l\leq \alpha N\). The two nominal values sum to \(\alpha N\). There is no cancellation. Stirling's estimate on the two binomials gives the logarithm \(Ng(\alpha)+O(\log N)\), since the \(C_j\)'s and their reciprocals contribute \(O_h(\log N)\). This proves~\eqref{7.4}.
+
+For \(h=1/2\) the feasible part of any bounded cost sublevel stays away from contact. To prove this, consider a limiting configuration with positive radii and one tangent pair \(i,j\). Their reflections multiply to a parabolic translation, as is seen by moving the tangency to infinity. Write \(k\) for the third index. The reduced blocks
+\[
+            w_n=(\sigma_i\sigma_j)^n\sigma_k,\qquad n\geq1
+\]
+have \(d_{\mathbb H}(o,w_n o)\leq 2\log n+C\), from the hyperbolic distance formula after conjugation. Thus some finite sum of \(\exp[-d_{\mathbb H}(o,w_n o)/2]\) exceeds one. This strict inequality persists in a neighbourhood and at some exponent strictly larger than \(1/2\). All concatenations of these blocks are distinct reduced words in the strict configurations. The triangle inequality gives divergence of their Poincar\'e series, by multiplication of the lower bounds. This contradicts feasibility by theorem~\ref{2}. The argument also covers two contacts.
+
+Consequently the minimum is attained strictly inside~\eqref{7.2}, at \(\rho=1\). In logarithmic coordinates \(-(\log t,\log u,\log v)\) the derivatives~\eqref{4.2} are all strictly negative for \(\log\rho\). The normal \(w\) is therefore proportional to \((\alpha,1,1)\). The tilted measure argument~\eqref{4.9} applies verbatim to the unscaled coefficients \(\langle c,Y(a,e)b\rangle\). Indeed in a neighbourhood of the optimizer their weighted squared sum on \(\rho<1\) is~\eqref{2.7} for the balls in~\eqref{7.2}. No convergence at the unscaled radii is needed. The lower estimate on a segment of the limiting ray and the rank comparison~\eqref{4.7} prove~\eqref{7.5}. Strict inequality follows because the unconstrained cost reaches \(g(\alpha)\) only with both limiting contacts.
+\end{proof}
+
+\subsection{A light leg and two heavy legs}
+
+For a threshold \(M\ge h\), let \(\mu\) be the largest Fock energy at most \(M\), and put \(R=N/\mu\). The distinction between \(M\) and \(\mu\) matters for a fixed insertion.
+
+\begin{theorem}\label{7}
+As \(R\to\infty\), uniformly in \(\mu\geq h\), one has
+\begin{align}
+   \log F_N(M)&=\mu\log R+O_h(\mu), &&h>1/2 ,
+          \label{7.8}\\
+   \log F_N(M)&=\mu\big[\log R+\log\log R+1+\log2\big]
+               +O\!\left(\log(2+\mu)+\frac{\mu}{\log R}\right),
+                  &&h=1/2 .\label{7.9}
+\end{align}
+For \(h=1/2\) and fixed integer \(k\geq1\) this last result admits the refinement
+\begin{equation}\label{7.10}
+      F_N(k/2)\ \sim\ \frac{(2\sqrt{N\log N})^k}{\sqrt{k!}} .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Set \(p=1/R\), \(u=v=\e^{-p/2}\), and take \(t\leq p/4\) for small \(p\). In the order \(e,0,\infty\) the operator~\eqref{2.3} has the block form
+\[
+  A=\begin{pmatrix}0&X^*&Y^*\\ X&0&Q\\ Y&Q&0\end{pmatrix},
+                \qquad Q=\exp(-pD_1).
+\]
+The two concentric charts have fixed the identification giving this positive \(Q\). Theorem~\ref{2} shows that \(I-A\geq0\) suffices to bound the multilinear norm. The lower two by two block of \(I-A\) is positive invertible. Its Schur complement reduces the condition to
+\begin{equation}\label{7.11}
+  \begin{pmatrix}X\\Y\end{pmatrix}^{\!*}
+   \begin{pmatrix}I&-Q\\-Q&I\end{pmatrix}^{-1}
+  \begin{pmatrix}X\\Y\end{pmatrix}\leq I .
+\end{equation}
+The norm on the left is bounded by
+\begin{equation}\label{7.12}
+       4\sum_{j\geq0} \max\{\|Q^j X\|^2,\|Q^j Y\|^2\}.
+\end{equation}
+Indeed the diagonal resolvent is \(\sum_{j\geq0}Q^{2j}\) and the off-diagonal one is \(\sum_{j\geq0}Q^{2j+1}\). In the cross term use that \(Q\) is a contraction.
+
+Put \(z_j=\exp[-p(j+1/2)]\). For a pair of inversive distance \(b>1\) the centred radius is \(q(b)=b-\sqrt{b^2-1}\). This follows by taking the pair to concentric charts, for which \(b=(q+q^{-1})/2\). Multiplication by \(Q^j\) replaces \(u\) or \(v\) by \(z_j\). Thus the two squared norms in~\eqref{7.12} are \(q(b)^{2h}\) with
+\[
+       b_X=\frac{1-z_j^2-t^2}{2t z_j},
+       \qquad b_Y=\frac{1-z_j^2+t^2 z_j^2}{2t z_j}.
+\]
+Since \(1-z_j^2\geq1-\e^{-p}\), expansion of \(q(b)=1/(b+\sqrt{b^2-1})\) gives the uniform upper bound
+\begin{equation}\label{7.13}
+       q(b)\leq\frac{t z_j}{1-z_j^2}\big[1+C(t/p)^2\big] .
+\end{equation}
+For \(h>1/2\), summing the powers \(2h\) and using \(z_j/(1-z_j^2)=1/(2\sinh(p(j+1/2)))\) gives a bound \(C_h(t/p)^{2h}\) on~\eqref{7.12}. Take \(t=c_h p\) for sufficiently small \(c_h>0\). For \(h=1/2\),
+\[
+        \sum_{j\geq0}\frac{1}{2\sinh(p(j+1/2))}
+           =\frac{\log(1/p)+O(1)}{2p}.
+\]
+Use \(1/\sinh x=1/x+O(x)\) up to one and an exponential tail thereafter. Hence~\eqref{7.11} holds with
+\begin{equation}\label{7.14}
+          t=\frac{p}{2(\log(1/p)+C_0)}
+\end{equation}
+for a sufficiently large fixed \(C_0\). Substitution into~\eqref{7.3} with \(M\) there replaced by \(\mu\) proves the upper bounds.
+
+For \(h>1/2\), write \(\mu=kh+n\) with \(k\geq1\), \(n\) a nonnegative integer. Distribute \(n\) as evenly as possible among \(k\) integers \(n_i\). Take the light state to be the normalized Wick product of the line descendants \(e_{n_i}\). The ket is the unit symmetric tensor power \(\psi^{\otimes k}\), with \(\psi\) a unit equal positive superposition of \(e_l\) for \(N/(4k)\leq l\leq N/(2k)\). Its energy is at most \(N\) for large \(R\). Use the vacuum for the bra. A single contraction at \(e\) has, up to sign \((-1)^{n_i}\), the value
+\[
+      \sum_l \psi_l\binom{n_i+l}{n_i}
+                \frac{C_{n_i+l}}{\sqrt{C_{n_i} C_l}}
+      \ \geq\ \e^{-C_h'(n_i+1)} R^{n_i+h}.
+\]
+Indeed \(C_l\asymp_h (l+1)^{2h-1}\) increases, \(l\geq N/(4k)\), \(n_i+1\leq C_h''\mu/k\), and the binomial is at least \((l/(n_i+1))^{n_i}\). The number of terms is comparable to \(N/k\). The normalized Wick combinatorial factor is \((k!/\prod_j m_j!)^{1/2}\geq1\) for occupation numbers \(m_j\) of the \(n_i\)'s. All signs agree. Multiplying proves the lower bound in~\eqref{7.8}.
+
+For \(h=1/2\) write \(k=2\mu\) and choose the normalized light state \({:}\phi^k{:}/\sqrt{k!}\). In the line modes \(C_n=1\). The point field at \(e\) has creation and annihilation parts each with coefficients one on these modes. In fact the creation coefficients follow from \(v(r e)\), and the annihilation coefficients from its reflected dual at \(r=1\) as forms. Put
+\begin{equation}\label{7.15}
+   \begin{aligned}
+      J_0&=\lfloor R\rfloor,\qquad d_n=n+1/2,\qquad
+      H_0=\sum_{n=0}^{J_0}\frac1{d_n}=\log R+O(1),\\
+      z_n&=\frac1{d_n}\sqrt{\frac{(1-\eta)N}{H_0}}\qquad(0\leq n\leq J_0).
+   \end{aligned}
+\end{equation}
+Use the unit coherent vector \(\e^{-\|z\|^2/2}\mathcal E(z)\) on both heavy legs, after projection by \(P_N\). Its projected norm is at most one.
+
+We keep the projection on both sides of the normal product. For each choice of \(j\) creations and \(k-j\) annihilations in this product, the projected expectation before the binomial factor equals
+\begin{equation}\label{7.16}
+    \left(\sum_n z_n\right)^k
+     {\bf P}\left\{U+\sum_{a=1}^j X_a\leq N,\
+                    U+\sum_{a=j+1}^k X_a\leq N\right\}.
+\end{equation}
+Here \(U=\sum d_n N_n\) with independent Poisson variables of means \(z_n^2\), and the \(X_a\) are independent of each other and \(U\), with probabilities \(1/(d_n H_0)\) at \(d_n\). To verify the identity, remove the annihilated occupations on the ket and the created ones on the bra. The remaining occupations are equal, with weights \(\prod_n\e^{-z_n^2}z_n^{2N_n}/N_n!\). Each removal contributes \(z_n\), including repeated removals, by the square roots in the Fock normalization. This also explains why both inequalities involve the same \(U\).
+
+We have \({\bf E}U=(1-\eta)N\), \(\operatorname{Var} U=(1-\eta)N(J_0+1)/H_0\), and \({\bf E}\sum X_a=k(J_0+1)/H_0\). Taking
+\[
+      \eta=C\left(\frac1{H_0}+\frac1{\sqrt{k H_0}}\right)
+\]
+with large fixed \(C\), and then taking \(R\) sufficiently large, gives \(\eta<1/2\). Chebyshev's inequality for \(U\) up to the excess \(\eta N/2\), and Markov's inequality for the sum of the \(X_a\)'s at the same threshold, bound the probability in~\eqref{7.16} from below by \(1/2\), uniformly in \(j,k\). Summation over the choices gives
+\[
+           F_N(k/2)\geq
+             \frac{(2\sqrt{(1-\eta)NH_0})^k}{2\sqrt{k!}} .
+\]
+Since \(k\eta=O(1+k/H_0)\), Stirling's estimate proves the lower bound in~\eqref{7.9}.
+
+For fixed \(k\) take instead \(\eta=H_0^{-1/4}\). Both failure probabilities tend to zero, giving the lower equivalent in~\eqref{7.10}. To prove the upper equivalent, let \(a(f)\) denote the annihilator of a one-particle vector with all levels above \(N\) removed. On the energy cutoff
+\[
+       \|a(f)P_N\|\leq\sqrt N\|D_1^{-1/2}f\|
+\]
+by Cauchy--Schwarz in the mode index and \(\dd\Gamma(D_1)=D\). Annihilators lower energy. In a matrix element of a normal product apply all of them on their own side, using the adjoints of creators on the other side. For an undifferentiated field this costs \(\sqrt{N(\log N+O(1))}\) per factor. The normalized light state used above therefore gives at most the claimed equivalent.
+
+For a fixed order \(l\geq1\) spacetime derivative the cost is \(O_l(N^{l+1/2})\). Indeed the squared level norm of its creation coefficient times \(r^{2n-2l}\), summed over depths \(n\), is obtained from~\eqref{2.2} at \(x=y=r e\) by \(l\) derivatives in each variable. It is \(O_l((1-r)^{-1-2l})\), since the denominator before raising to \(-1/2\) has a double zero there and its first derivatives are \(O(1-r)\). Taking \(r=\exp(-1/J)\) bounds the squared coefficient sum on \(J\le n<2J\) by \(O_l(J^{1+2l})\). Dyadic summation with \(D_1^{-1}\) gives the asserted cost. The annihilation part satisfies the same bound by inversion, which gives derivatives of order at most \(l\). The space of insertion states up to \(k/2\) is finite dimensional. Apart from the single unit Wick power of \(k\) undifferentiated factors, an orthogonal complement is spanned by Wick monomials of smaller total energy or fewer undifferentiated factors. Their costs are \(o((N\log N)^{k/2})\) by the preceding estimates, uniformly on the unit ball of this fixed complement. This proves~\eqref{7.10}.
+\end{proof}
+
+\section{Consequences for multiple OPEs}\label{sec:8}
+
+The critical dimension found here concerns an operation with varying vectors in all the balls. It is possible for the unrestricted operation to be unbounded even when the actual multiple OPEs of all fixed local fields have exponential tails. We give the argument for this separation. We also describe precisely where a trace condition would enter.
+
+\begin{proposition}\label{8}
+For the scalar generalized free field above, any finite family of fixed finite-energy insertions admits simultaneous sharp OPE cutoffs on any finite system of disjoint or nested strict round spheres. The result is the Gaussian correlation function, with an error bounded on strict compact sets by \(C\sum_i\e^{-c_i E_i}\), \(c_i>0\). The conclusion also holds for a countable family of independent such fields with locally finite one-particle spectrum and positive minimum weight.
+\end{proposition}
+\begin{proof}
+Use particle number as a filtration. A one-particle contraction between any two of the boundary legs at one vertex is an operator of norm at most one by~\eqref{2.3}. The statement applies also when one boundary is outgoing, using adjunction. For multiple species the one-particle operators are orthogonal sums of contractions. For any fixed particle bounds Wick expansion gives finitely many pairings of slots in the tensors, with constants depending only on the particle bounds. Each pairing costs at most the product of the input norms. Indeed join two tensors, contracting all paired slots between them at once. Flattening on these slots gives two Hilbert--Schmidt maps with the remaining slots as output, and the intervening tensor product of pair contractions has norm at most one. The Hilbert--Schmidt norm of the product is at most the product of the two Hilbert--Schmidt norms. Continue with the merged tensor, allowing tensor products if there are no paired slots. No internal trace is taken. This proves the claim, also by duality on an outgoing leg. Particle number of the output is at most the sum on the inputs, by Wick contraction. A fixed point insertion can always be put in a small additional ball by inverting its finite scaling.
+
+To identify the value after a cut, first use the one-particle composition rule. In local coordinates the inclusions act by \(v(x)\mapsto |f'(x)|^h v(fx)\), and composition follows by the chain rule. A Wick pairing of a field on one side with another on the opposite side therefore factors through the one-particle identity at the cut. If \(k\) such lines cross, the identity on symmetric \(k\)-tensors is the average over the \(k!\) permutations of the slots, giving precisely the sum over matching lines with the two normalized Fock factors. Equivalently one obtains this identity by expanding~\eqref{2.5} and pairing the two exponential vectors at the intermediate boundary. This proves the value first for translates of primaries, then for derivatives by the Taylor coefficients and for finite linear combinations. It applies to all the cuts, from the leaves inward. In particular different refinements give the same Gaussian function.
+
+Frame changes act by one-particle unitaries and their symmetric powers. All stages are invariant under energy cutoffs and changes of frame. Reserve an empty annulus of log-width \(c_i>0\) on edge \(i\) in its given frame. This supplies \(\exp(-c_iD)\) with norm at most \(\e^{-c_i E_i}\) on the omitted subspace. All other vertex norms on the required finite particle stages are bounded. Telescoping over edges proves the estimate. Summing the resulting product bounds over unit energy intervals also gives absolute convergence after each interval is contracted. The balls, collars and finite insertion scalings can be chosen uniformly on a neighbourhood of each geometry. Compactness completes the proof.
+\end{proof}
+
+The radial metric of this example is positive and reflection is the Fock adjoint. Hence the Gaussian functions satisfy all mixed four-point sewing identities and all higher reflection inequalities. Their Lorentzian versions are the Wick functions with the scalar positive-energy two-point measure~\cite{DR}. For finite words, the one-particle spectral measure is tempered and supported in the forward cone. Wick contractions between distinct normal factors are well defined as positive-energy boundary values. For example on an ordered graph the momentum on an edge is bounded in Euclidean norm by a constant times the sum of time components crossing an intermediate cut traversed by that edge. Thus the pushforward of the product of the positive spectral measures has polynomial growth in the external momenta. Derivatives add only polynomial factors. This gives temperedness and the ordered tube, and the field commutator vanishes at spacelike separation by the mass decomposition. The supercritical cases in the previous sections are therefore realized with positive, local theories.
+
+\subsection{A trace comparison independent of the example}
+
+For an arbitrary positive radial space with finite energy cutoffs and common three-point form at \(0,e,\infty\), suppose the vacuum entry gives the identity pairing. Define \(F_N(M)\) by~\eqref{7.1} on that space and let \(C_{ijk}\) be the entries on an orthonormal energy basis with dimensions \(\lambda_i\). For positive \(s\) put
+\[
+        Z(s)=\sum_{i,j,k}
+              \e^{-2s(\lambda_i+\lambda_j+\lambda_k)}|C_{ijk}|^2 .
+\]
+A finite \(Z(s)\) at some \(s\) is equivalent to the conjunction
+\begin{equation}\label{8.1}
+  \log F_N(N)=O(1+N),\qquad
+              \tr\e^{-\beta D}<\infty\ \ \text{for some }\beta>0 .
+\end{equation}
+Indeed the vacuum leg gives \(\tr\e^{-4s D}\leq Z(s)\), while Cauchy--Schwarz gives \(F_N(N)\leq\e^{3s N}\sqrt{Z(s)}\). Conversely the first bound in~\eqref{8.1} bounds \(|C_{ijk}|\) by \(C\e^{A(\lambda_i+\lambda_j+\lambda_k)}\), so the trace condition gives convergence at \(2(s-A)\geq\beta\). This equivalence only concerns existence at one sufficiently deep damping.
+
+For example take \(\lceil\exp(j^2)\rceil\) independent scalar species of weight \(d+j\) for each integer \(j\geq1\). All finite cutoffs have finite rank. Every strict triple has a multilinear norm of one, since the operator in~\eqref{2.3} is a direct sum of one-species operators of norm less than one by theorem~\ref{4}, with their norms tending to zero by the one-step contraction bound. The Gaussian H\"older proof applies to finite coordinate sets. The canonical bound~\eqref{7.3} at one fixed triple therefore gives \(\log F_N(N)=O(1+N)\). The trace in~\eqref{8.1} diverges for every \(\beta>0\). This separates existence of the positive squared sum at any depth from the simultaneous convergence in proposition~\ref{8}.
+
+\section{Conclusion}\label{sec:9}
+
+For a scalar generalized free field the same number governs the convergence of a positive sum over inversions and the norm of the matrix of one-particle contractions. The Hausdorff dimension criterion separates three regimes. Above threshold the vertex is a Hilbert tensor. At threshold only the multilinear bound survives. Below threshold even the largest entry in an energy basis grows exponentially in any box with positive budgets. The simplicity of the leading eigenvalue fixes the power at the transition and the direction of concentration in energy space.
+
+The result supplies quantitative tests for hypotheses used in reconstructing a theory from lower correlation functions. Requiring uniform boundedness of every binary disk operation would exclude the three-dimensional free scalar. Requiring it only for three balls leaves a further obstruction for four balls in four dimensions. For all the examples considered here the particle-number filtration suffices for simultaneous sharp OPE convergence on arbitrary strict spherical cuts. The argument uses the Gaussian structure, and the geometric threshold is not asserted for interacting theories.
+
+\begin{thebibliography}{99}
+\bibitem{PRER}
+D.~Pappadopulo, S.~Rychkov, J.~Espin and R.~Rattazzi,
+OPE convergence in conformal field theory,
+Phys. Rev. D \textbf{86} (2012) 105043.
+\href{https://arxiv.org/abs/1208.6449}{arXiv:1208.6449}
+
+\bibitem{KQR2}
+P.~Kravchuk, J.~Qiao and S.~Rychkov,
+Distributions in CFT. Part II. Minkowski space,
+JHEP \textbf{08} (2021) 094.
+\href{https://arxiv.org/abs/2104.02090}{arXiv:2104.02090}
+
+\bibitem{MoriInd}
+Y.~Moriwaki, Conformally flat factorization homology in Ind-Hilbert spaces and conformal field theory.
+\href{https://arxiv.org/abs/2602.08729}{arXiv:2602.08729}
+
+\bibitem{High}
+N.~Benjamin, J.~Lee, H.~Ooguri and D.~Simmons-Duffin,
+Universal asymptotics for high energy CFT data, JHEP \textbf{03} (2024) 115.
+\href{https://arxiv.org/abs/2306.08031}{arXiv:2306.08031}
+
+\bibitem{Genus}
+D.~Simmons-Duffin and Y.~Xu, A genus-2 crossing equation in \(d\geq 2\).
+\href{https://arxiv.org/abs/2511.07569}{arXiv:2511.07569}
+
+\bibitem{Fract}
+X.~Dong, S.~Maguire, A.~Maloney and H.~Maxfield, Phase transitions in 3D gravity and fractal dimension,
+JHEP \textbf{05} (2018) 080.
+\href{https://arxiv.org/abs/1802.07275}{arXiv:1802.07275}
+
+\bibitem{CDP}
+W.-K.~Chen, N.~Dafnis and G.~Paouris, Improved H\"older and reverse H\"older inequalities for Gaussian random vectors,
+Adv. Math. \textbf{280} (2015) 643.
+\href{https://arxiv.org/abs/1306.2410}{arXiv:1306.2410}
+
+\bibitem{DR}
+M.~D\"utsch and K.-H.~Rehren, Generalized free fields and the AdS-CFT correspondence,
+Ann. Henri Poincar\'e \textbf{4} (2003) 613.
+\href{https://arxiv.org/abs/math-ph/0209035}{arXiv:math-ph/0209035}
+
+\bibitem{McMullen}
+C.T.~McMullen, Hausdorff dimension and conformal dynamics III. Computation of dimension,
+Amer. J. Math. \textbf{120} (1998) 691.
+\href{https://doi.org/10.1353/ajm.1998.0031}{doi:10.1353/ajm.1998.0031}
+
+\bibitem{Ap}
+P.L.~Vytnova and C.L.~Wormell, Hausdorff dimension of the Apollonian gasket,
+Invent. Math. \textbf{239} (2025) 909.
+\href{https://arxiv.org/abs/2406.04922}{arXiv:2406.04922}
+
+\bibitem{OhShah}
+H.~Oh and N.~Shah, The asymptotic distribution of circles in the orbits of Kleinian groups,
+Invent. Math. \textbf{187} (2012) 1.
+\href{https://arxiv.org/abs/1004.2130}{arXiv:1004.2130}
+
+\bibitem{BJ}
+C.J.~Bishop and P.W.~Jones, Hausdorff dimension and Kleinian groups,
+Acta Math. \textbf{179} (1997) 1.
+\href{https://arxiv.org/abs/math/9403222}{arXiv:math/9403222}
+\end{thebibliography}
+\end{document}

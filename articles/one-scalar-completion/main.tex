@@ -1,0 +1,908 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{jheppub}
+\usepackage{amsthm,mathtools,mathrsfs,booktabs,microtype,tikz}
+\usepackage{hyperref}
+\makeatletter
+\renewcommand{\@fpheader}{}
+\makeatother
+\renewcommand{\afterLogoSpace}{}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,
+  pdfborder={0 0 0}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\fin}{\mathcal V}
+\newcommand{\Sch}{\mathcal S}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\ve}{\varepsilon}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\e}{\mathrm e}
+\newcommand{\sph}{\mathbb S}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\tens}{\otimes}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\cyc}{\operatorname{cyc}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\suppc}{C^\infty_c}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\hmin}{\mathcal H^\infty}
+\newcommand{\bb}{\mathbb B}
+\newcommand{\bstar}{\mathbin{\star}}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cL}{\mathcal L}
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\Sym}{Sym}
+\newcommand{\cB}{\mathcal B}
+\allowdisplaybreaks[2]
+\setcounter{tocdepth}{2}
+\let\papercontents\tableofcontents
+\renewcommand{\tableofcontents}{\begingroup\linespread{.91}\small\setlength{\parskip}{0pt}\papercontents\endgroup}
+\renewcommand{\afterTocRuleSpace}{\clearpage}
+\title{A one-scalar obstruction to CFT completion}
+\author{Wentao Zeng}
+\preprint{13 December 2026}
+
+\abstract{A single real scalar of dimension \(d-2\) is assigned the two-, three- and four-point functions of a sum of \(N\) massless squares, continued polynomially to real \(N>0\). In every integer dimension \(d\ge3\), the measured pair kernel is positive precisely for \(N\ge1\). We prove that it admits a positive radial completion with all mixed four-point functions of finite states precisely for integral \(N\). Every such completion has the same projected products in the generated sector. If the cubic is omitted, nonintegral \(N>1\) becomes possible and requires exactly two scalar primaries of that dimension at minimum. The proof isolates two simultaneous singularities in a four-point function with an arbitrary fourth primary. We use harmonic compatibility on two null cones in even dimensions and continuation on a covering space in odd dimensions. Conserved charges then fix each projected chain by finite Ward identities. The alternating norm testing integrality is determined before any higher-point sum. We obtain exponential OPE estimates on strict round trees, reflection positivity and a tempered positive-energy continuation for the sector.}
+\keywords{Conformal Field Theory, Conformal Bootstrap, Higher Spin Symmetry}
+
+\hypersetup{pdfauthor={Wentao Zeng},
+  pdftitle={A one-scalar obstruction to CFT completion}}
+\input{mathchars.tex}
+\begin{document}
+\maketitle
+
+\section{Introduction}\label{sec:1}
+
+Can low-point data of just one scalar pass the positive four-point test yet rule out every positive solution of the full mixed four-point equations? Can the same data, when consistent, force all the higher functions of their generated sector? We study both questions with a single parameter and without any multiplicity-one assumption.
+
+For an integer \(d\ge3\) put
+\[
+           p=d-2,\qquad \delta=p/2,\qquad
+           q(x)=x\cdot x,\qquad g_{ij}=q(x_i-x_j)^{-\delta}.
+\]
+Let \(A\) be a real scalar primary of dimension \(p\). For a real number \(N>0\) prescribe
+\begin{align}
+   \langle A_1 A_2\rangle&=2N g_{12}^2,\nonumber\\
+   \langle A_1 A_2 A_3\rangle&=8N g_{12}g_{23}g_{31},\nonumber\\
+   \langle A_1 A_2 A_3 A_4\rangle&=
+       4N^2\sum_{\{ij,kl\}}g_{ij}^2g_{kl}^2+
+       16N\sum_{(ijkl)} g_{ij}g_{jk}g_{kl}g_{li}.
+                                                       \label{1.1}
+\end{align}
+There are three pairings and three unoriented cycles. A completion may add arbitrary fields with arbitrary couplings, subject to the common positive radial laws and all the mixed four-point equations in section~\ref{sec:2}. We call these assumptions B. They include the derivative fields and all tensor components. No higher functions are supplied.
+
+\begin{theorem}\label{1}
+The data~\eqref{1.1} have a positive radial realization through pairs if and only if \(N\ge1\). They admit a B completion if and only if \(N\) is a positive integer. In every completion the sector generated by \(A\) with all its projected OPEs is uniquely isomorphic over \(A\) to that of
+\begin{equation}\label{1.2}
+                  \sum_{\alpha=1}^N :\!\phi_\alpha^2\!:
+\end{equation}
+for independent real massless fields with covariance \(g\).
+
+For fixed finite fields in this sector, on any finite tree of strict round cuts the simultaneous energy cutoffs converge to the Wick functions with error bounded by
+\begin{equation}\label{1.3}
+                   C_K\sum_i \exp(-c_i E_i),\qquad c_i>0 ,
+\end{equation}
+uniformly on compact subsets \(K\) of the strict geometry. All the resulting functions satisfy reflection positivity, including between different orders, and have the local tempered positive-energy Wightman continuation.
+\end{theorem}
+
+The cubic measurement in this statement is essential. If it is omitted, take \(N^{1/4}:\!\phi^2\!:\) and add an independent generalized free scalar of dimension \(p\) with two-point coefficient \(2(N-\sqrt N)\). This realizes the same two- and four-point functions for all \(N\ge1\). Its cubic coefficient is \(8N^{3/4}\).
+
+We determine the minimum scalar multiplicity when the cubic is omitted. We also bound the length of ordinary scalar words needed to detect a negative reflected square if all functions are continued by the Wick rule. These two consequences are given in section~\ref{sec:9}.
+
+There are several routes to related free-field conclusions. The scalar classification in four-dimensional globally conformal theories is based on rational functions and harmonic bilocals~\cite{NST,NRT}. Positive-energy representations of the bilocal Lie algebras give strong integrality and realization results~\cite{BNRT,BNQ}. Positivity of determinants and related tensors also detects a nonintegral number of colours in a prescribed continuation of a free theory~\cite{BR}. The higher-spin theorems starting from a conformal field theory with a unique stress tensor constrain whole systems of current correlators~\cite{MZ,AD}. Here even a tensor implementing the full geometric action is optional. In particular a negative norm computed by continuing a high-point free function would have to be justified for every possible completion of~\eqref{1.1}.
+
+The essential step is a statement about three copies of \(A\) tested against an arbitrary fourth field. We prove it using the analyticity and convergence supplied by single cuts~\cite{PRER,KQR1,KQR2}. Clearing poles in even dimension and separating branches in odd dimension give different ways to isolate a coefficient with two singular separations. Its form is fixed by two harmonic equations, and its normalization by the cubic saturation in~\eqref{1.1}. In even dimension the compatibility identity used in this step is related to the differential equation for a harmonic bilocal in~\cite{NRT}. In odd dimension the possible singularities over the collinear locus have to be considered separately.
+
+The resulting fields permit a direct construction of the needed symmetries of the massless equation~\cite{East,Bek}. A current is applied only between finite grades. This suffices to fix each projected chain coefficient by the four-point rules, with no assumption of a common domain for unprojected higher products. The proof of the rank obstruction then takes place in the proposed radial Hilbert space itself.
+
+The mixed-field obstructions of~\cite{WZ36,WZ41} use several external labels. We isolate what can already be forced from the measurements of a single scalar. The massless specialization of the matching argument in~\cite{WZ41} gives a complementary approach.
+
+\section{Pairs and two massless slots}\label{sec:2}
+
+We specify B. The radial space has a positive inner product and a unitary positive-energy representation of the covering group of \(\SO_0(2,d)\). Use the algebraic and completed energy sums
+\[
+     \fin=\bigoplus_{\lambda\ge0}\HH_\lambda,\qquad
+     \HH=\widehat{\bigoplus}_{\lambda\ge0}\HH_\lambda,\qquad
+     D|_{\HH_\lambda}=\lambda,\qquad Q_\lambda=\id_{\{\lambda\}}(D).
+\]
+Only finitely many states counted with multiplicity are below each finite cutoff. The vacuum \(\Omega\) is a unit vector spanning \(\HH_0\). Use ordinary bosonic tensor fields with reflected conjugates. Translations and lowerings obey \(P_\mu^*=K_\mu\). Lowest-weight modules with nulls removed give the decomposition by primaries and descendants. Equivalently at each energy take the orthogonal complement to all translates from one unit below. These are the primaries, and the Gram relations among translates follow by the conformal commutators.
+
+All \(a\in\fin\) label fields. A common three-point tensor gives the finite matrix elements of \(Y(a,x)\), with identity, permutation, derivative, conformal Ward and radial adjoint laws. For homogeneous inputs the vacuum and scaling formulas include
+\begin{equation}\label{2.1}
+     Y(a,x)\Omega=\exp(x\cdot P)a,\qquad
+     Y(a,r e)b=r^{D-d_a-d_b}Y(a,e)b,\qquad r>0,\quad |e|=1 ,
+\end{equation}
+where \(d_a,d_b\) are their dimensions. At a primary, radial adjunction uses inversion about the unit sphere with factor \(|x|^{-2d_a}\), the orthogonal reflection in the hyperplane perpendicular to \(x\) on the indices, and conjugation. Use the corresponding jets on derivatives. These formulas initially concern finite components. All four-point functions of the finite labels are real analytic and single valued at distinct Euclidean positions, including in charts at infinity. In any separating round sphere they are given by the pairing of the two pair states in the corresponding frames. The states, determined by their matrix elements against finite duals, are Hilbert vectors. We use the same covariance and permutation rules for these functions. This is the only crossing hypothesis.
+
+A strict cut puts the insertions away from the boundary on their respective sides. For any fixed pair in the unit ball, increase both radii by one common factor \(r>1\) still keeping the pair inside the ball. Equation~\eqref{2.1} bounds its tail above \(E\) by \(r^{-E-d_a-d_b}\) times the norm at the larger configuration. The latter is locally bounded by its reflected four-point value. Thus a single cut can always be summed absolutely after the contraction at each grade. The generated sector means the smallest complex linear subspace of \(\fin\) containing the vacuum and the given generators and stable under the global Lie algebra, conjugation with a reflection, and \(Q_\lambda Y(a,e)b\) for its labels in every direction. Its Hilbert completion inherits B. Indeed each component of a pair with an arbitrary centre is given by the translated component rule, with only finitely many translations at the given output grade.
+
+\subsection{The Gram kernel through two fields}
+
+Let \(o\) denote the unit lowest vector of the massless scalar module of weight \(\delta\). For \(w(x)=\exp(x\cdot P)o\) the one-particle kernel in the unit ball is
+\[
+        \langle w(x),w(y)\rangle
+              =(1-2x\cdot y+q(x)q(y))^{-\delta}.
+\]
+Its homogeneous waves are harmonic, with order \(l\) harmonics at energy \(\delta+l\). This follows from the fundamental solution or the generating series for the spherical harmonics. Its algebraic space is the polynomials in \(P_\mu\) on \(o\) modulo \(\sum P_\mu^2=0\).
+
+For any \(N\ge1\) use \(0,2,4\) such slots with an extra label in the span of pairings of the slots. Its metric is \(N^{c(L,L')}\) where \(c\) counts the loops of the overlaid pairings. Take simultaneous permutation invariants with inner product of symmetrized tensors given by the sum over permutations, and make the three particle numbers orthogonal. In four slots the eigenvalues of the label metric are \(N(N+2),N(N-1),N(N-1)\). Quotient by nulls. There is a single vacuum and finite-dimensional cutoff spaces. Denote the symmetrized two-slot state by \(S(u,v)\) for one-particle inputs \(u,v\), writing \(S(x,y)\) when they are \(w(x),w(y)\). In particular
+\begin{equation}\label{2.2}
+ \langle S(u,v),S(u',v')\rangle =
+  N\big(\langle u,u'\rangle\langle v,v'\rangle+
+                   \langle u,v'\rangle\langle v,u'\rangle\big).
+\end{equation}
+Use \(S(x,x)\) for the one-field state. For a pair take
+\begin{equation}\label{2.3}
+ A(x)A(y)\Omega=
+       2N g(x-y)^2\Omega+4g(x-y)S(x,y)+R(x,y),
+           \qquad g(x)=q(x)^{-\delta},
+\end{equation}
+where \(R\) has the four waves at \(x,x,y,y\) with the indicated pairing of coincident waves. The Gram kernel is exactly~\eqref{1.1} by Wick contraction, an identity polynomial in \(N\) which holds for all positive integers. The explicit contractions and wave transformations give covariant pairs with convergent expansions in every ball. This proves the pair test. If a common tensor just on the tested legs is desired, project these pairs against the irreducible output modules, include permutations, derivatives and the vacuum identities, and use zero for remaining primary triples. There is no assertion of full mixed crossing for this prescription.
+
+The lower endpoint of the pair test can be seen using only scalar coefficients of the four-point function. Suppose \(N>0\) and normalize the field to \(A/\sqrt{2N}\). In the reflected kernel of the pair at \(x,0\) against that at \(y,0\) put \(K=(1-2x\cdot y+q(x)q(y))^{-\delta}\). After the vacuum subtraction the kernel is
+\[
+    \frac{4(1+K)}{N(q(x)q(y))^\delta}
+                       +1+K^2+\frac4N K .
+\]
+The homogeneous terms of \(K\) are harmonic. At each grade the first summand has angular order larger by \(p\) than the degree of the regular term. Thus the last three terms must themselves give positive coefficient matrices in a positive realization. In the regular pair write \(L,T_\mu,S_2\) for the constant, linear and scalar quadratic coefficients, the last multiplying \(q(x)\). Then
+\[
+ \|L\|^2=2+4/N,\qquad \|S_2\|^2=4\delta^2/d ,
+\]
+by taking the spherical average at quadratic order in both variables. The lowering identities are \(K_\nu L=0,\ K_\nu T_\mu=4\delta\,\delta_{\mu\nu}L,\ K_\nu S_2=2\delta T_\nu/d\). Indeed the differential lowering on a singular term \(q(x)^{-\delta}H_j(x)\), \(H_j\) harmonic of degree \(j\), gives
+\(q(x)^{-\delta}(2(j+\delta)x_\nu-q(x)\partial_\nu)H_j\), still of the singular harmonic type. The regular coefficients hence transform separately. Using \(K_\nu P^2 L=12\delta P_\nu L\) for \(P^2=\sum_\mu P_\mu^2\), one obtains
+\[
+             \|S_2-P^2L/(12d)\|^2
+                           =\frac{8\delta^2}{3d}(1-1/N).
+\]
+This proves \(N\ge1\). In particular the failure below one is visible inside the measured scalar kernel, independently of any choice of cubic.
+
+In a B completion the vacuum, singles and pairs have that very Gram kernel. The identification of their spans intertwines dilations and rotations and the corresponding spectral projections. For dilations use inward rescaling with field factors, which intertwines the bounded self-adjoint \(\exp(-tD)\) on the two closed spans. Translations and lowerings on their finite components are intertwined by differentiation and the Ward identities. This can also be seen directly by the finite shifts on each grade and the analytic Gram kernel of the differentiated pairs.
+
+At energy \(p+k\) the one-displaced-slot term of~\eqref{2.3} with \(y=0\) has angular degree \(k\). The regular term has degree at most \(k-p\), when present. Taking the top harmonic therefore produces all one-slot derivatives. Total translations give the derivatives of the other slot by induction. Thus the full symmetric two-slot module belongs to the span, and so does the regular remainder in~\eqref{2.3}. The identification includes the ordinary reflected conjugation on these slots, since the construction uses the real scalar, orthogonal harmonic projections and derivatives. In particular
+\begin{equation}\label{2.4}
+                S(x,x)=A(x)\Omega,\qquad Q_pY(A,e)A=4A .
+\end{equation}
+Here the equality with the measured single field uses the prescribed cubic as well as the four-point norm. Without the saturated overlap it would fail.
+
+\section{The four-point problem with three equal fields}\label{sec:3}
+
+Take a finite primary dual \(b\) at infinity of integer energy \(h>0\). Keep all its rotation components together. We remove the vacuum term in each channel and write
+\begin{equation}\label{3.1}
+ f(x_1,x_2,x_3)=
+ \langle b,A_1 A_2 A_3\rangle
+       -2N\sum_{\{i,j\}}g_{ij}^2\langle b,A_k\Omega\rangle ,
+\end{equation}
+where \(k\) is the other label. This is translation invariant by \(K_\mu b=0\), symmetric and homogeneous of degree \(\nu=h-6\delta\). Near \(x_1=x_2\), with \(x_3\) separated, it has the form
+\begin{equation}\label{3.2}
+       f=g_{12} H_{12}+\text{analytic terms},\qquad
+       H_{12}=4\langle b,Y(A,x_3)S(x_1,x_2)\rangle .
+\end{equation}
+The centre for this formula can first be taken at zero and then varied by translation. The coefficient is symmetric and harmonic separately in \(x_1,x_2\), by the wave kernel and a single B sewing. Indeed both the two-slot part and the four-slot part have norm convergent Taylor series at coincident positions inside the separating ball. For integral \(\delta\), \(H_{12}\) can be recovered from \(q(x_1-x_2)^\delta f\) by harmonic projection in the displacement at the second point. The analytic remainder after multiplication has zero harmonic projection. For half-odd-integral \(\delta\) the two powers are distinguished by sign around a complex null separation.
+
+\begin{proposition}\label{2}
+For every such dual there is a harmonic polynomial \(C\), homogeneous of degree \(h-p\) and even, such that
+\begin{equation}\label{3.3}
+      H_{12}=g_{13} C(x_2-x_3)+g_{23} C(x_1-x_3)
+                                    +\text{a polynomial}.
+\end{equation}
+A polynomial of negative degree is understood to be zero. The same \(C\) works in each channel.
+\end{proposition}
+
+We prove the proposition separately for the two parities of \(d\). We first give the analytic domains and a rotation bound needed in the proof. No condition on the number or energies of other primaries besides B will enter the proposition.
+
+\subsection{Three domains in the plane variables}
+
+Set \(x_2=0,\ x_3=e\), a real unit vector. Take \(x_1\) in a plane through \(e\) with coordinates \(z=x_1^1+\ii x_1^2,\ w=x_1^1-\ii x_1^2\). The variables will be continued independently. With \(D_0=\CC\setminus[1,\infty)\), \(D_1=\CC\setminus(-\infty,0]\), the formula near zero continues in the form
+\begin{align}
+ f&=R_0(z,w)+(zw)^{-\delta}H_0(z,w),
+                  && R_0,H_0\in\mathcal O(D_0^2),\nonumber\\
+ f&=R_1(z,w)+[(1-z)(1-w)]^{-\delta}H_1(z,w),
+                  && R_1,H_1\in\mathcal O(D_1^2).
+                                                        \label{3.4}
+\end{align}
+For the first formula use the two independent radial variables \(v,v'\), with \(z=4v/(1+v)^2,\ w=4v'/(1+v')^2,\ |v|,|v'|<1\)~\cite{PRER,KQR1}. For \(v'=\bar v\) the plane transformation
+\[
+             t\longmapsto -1+\frac{2(1-v)}{2-(1+v)t}
+\]
+takes \((0,z,1,\infty)\) to \((-v,v,1,-1)\). Its derivatives in the four charts, the last using the reciprocal coordinate, are
+\[
+       (1-v^2)/2,\quad (1+v)^3/[2(1-v)],\quad
+                  2(1+v)/(1-v),\quad -2(1-v)/(1+v).
+\]
+The other derivatives use \(v'\). The conformal scales and rotation entries are products, ratios and square roots of nonvanishing factors, all with branches on the bidisc. In the real extension to \(d\) dimensions one can use the special conformal map with parameter \((1+\bar v)/2\) in the plane followed by the similarity with multiplier \((1-v^2)/2\) and translation by \(-v\). Its normalized perpendicular action is fixed. The squared distance \(zw\) differs from \(4vv'\) by a nonzero analytic factor. In this frame~\eqref{2.3} gives the two displayed analytic parts. The subtracted vacuum term is covariant, and the two other subtractions are regular on the bidisc. For odd \(p\), uniqueness of the two powers identifies \(H_0\) with the germ in~\eqref{3.2}. For even \(p\) we only use the pole order here.
+
+To check convergence, place the separating radius strictly between the inner points and one. The homogeneous parts in the inner displacements after the explicit factors are removed are polynomials. On any circle of radius \(\rho\) below the separating radius their norms are bounded uniformly in degree by the two-slot and four-slot kernels with that dilation. The \(l+1\) coefficients of a homogeneous polynomial of degree \(l\) in \(v,\bar v\), multiplied by \(\rho^l\), are bounded by its supremum norm there by Fourier integration. The series therefore converge normally on smaller product discs, also after pairing with the exterior states. Taking the radius arbitrarily close to one proves the first assertion. Interchanging \(0,e\) proves the second.
+
+For a plane-rotation component of the dual with angular exponent \(m\in\mathbb Z\) in the matrix element we also have
+\begin{equation}\label{3.5}
+ f=z^\alpha w^\gamma\left[R_\infty(1/z,1/w)
+                  +(zw)^\delta H_\infty(1/z,1/w)\right],\qquad
+ \alpha=(\nu+m)/2,\quad\gamma=(\nu-m)/2 ,
+\end{equation}
+where both functions are holomorphic on \(D_0^2\). Indeed rotate and scale by the plane multiplier \(1/z\) and interchange the two nonzero points. This equality first holds for \(w=\bar z\). Its continuations are taken from the real slice. In particular it applies on the cover of the product of two planes slit along \([0,1]\). In every formula a product power denotes a product of powers in the two variables fixed on that slice.
+
+We use the following elementary analytic observation. If a function is holomorphic on \(B\times V\), for discs \(B,V\) with \(0\in V\), and is entire in the second variable for first arguments off a real line, with joint holomorphy there, it extends to \(B\times\CC\). Indeed expand in the second variable with coefficients \(a_l(z)\). The subharmonic functions \(l^{-1}\log|a_l|\) for \(l>0\) are locally bounded above, and tend to \(-\infty\) off the line. The convergence is locally uniform. Otherwise take violating points tending to a limit, use the submean inequality on fixed small discs around them, and subtract from a common upper bound. On a smaller common disc Fatou's lemma contradicts boundedness of the resulting means. This proves the assertion by summation. It also shows that any common holomorphic function on \(D_0^2\cup D_1^2\) extends to \(\CC^2\). Expand at \(w=1/2\) and use that this strip in \(w\), \(0<\Re w<1\), is available for every \(z\), with all \(w\) available for nonreal \(z\).
+
+\subsection{A small unitarity bound}
+
+We include the specific representation argument at the one exceptional energy. Let \(\mathcal P\) be a primary space of energy \(p=d-2\). We consider functions of two independent vectors transforming covariantly in this space. Conjugate duals are identified by the unitary rotation action. For an irreducible summand with a nonzero such function, the space has a vector invariant under \(\SO(d-2)\), the stabilizer of a two-frame.
+
+\begin{lemma}\label{3}
+Among these summands only the scalar and summands of the two-form representation can occur. In three dimensions only the scalar occurs.
+\end{lemma}
+\begin{proof}
+It suffices to bound equivariant polynomials of two vectors \(u,v\). Indeed restrict a nonzero equivariant function to a rotation orbit of an independent pair. On that compact orbit the function is continuous by covariance. Polynomials approximate it uniformly, and averaging with the inverse representation over rotations gives a nonzero equivariant polynomial with values in the summand. Choose one of minimal total degree and of fixed bidegree. Its three traces vanish, since \(\Delta_u,\Delta_v,\partial_u\cdot\partial_v\) preserve covariance. Repeated application of \(E=u\cdot\partial_v\) up to its last nonzero value gives such a polynomial \(T\) of bidegree \(a,b\) with \(ET=0\). With \(F=v\cdot\partial_u\) one has \([E,F]=E_u-E_v\), where \(E_u=u\cdot\partial_u,\ E_v=v\cdot\partial_v\). The adjoint of \(E\) in the polynomial inner product with multiplication adjoint to differentiation is \(F\). Thus \(a\ge b\), and \(FT=0\) at equality.
+
+In the convention \([K_\mu,P_\nu]=2\delta_{\mu\nu}D-2M_{\mu\nu}\), the map on vector lists \(L_\mu\) of primary states given by \((\mathcal M L)_\mu=\sum_\nu M_{\mu\nu} L_\nu\) is bounded above by \(p\). This is the squared norm inequality for \(\sum P_\mu L_\mu\). Acting on an equivariant polynomial, \(M_{\mu\nu}\) is \(u_\nu\partial_{u_\mu}-u_\mu\partial_{u_\nu}\) plus the corresponding \(v\) operator. Differentiating this equation and using the vanishing traces gives
+\begin{align*}
+ \mathcal M\partial_v T&=(d+b-3)\partial_v T,\\
+ \mathcal M\partial_u T&=(d+a-3)\partial_u T+\partial_v FT,\\
+ \mathcal M\partial_v FT&=(d+b-2)\partial_v FT+(a-b)\partial_u T .
+\end{align*}
+Here the derivatives denote vector lists. If \(a>b\), the combination \(\partial_u T+\partial_v FT/(a-b)\) has eigenvalue \(d+a-2\) and is nonzero, since contraction with \(u\) gives \((a+1)T\). This contradicts the bound. Thus \(a=b\), and for \(b>0\) the first equation gives \(b\le1\). Bidegree \((1,1)\) with \(ET=0\) is antisymmetric, yielding the two-form. In \(d=3\) the two-form is a vector, already excluded by the same bound at bidegree \((1,0)\).
+\end{proof}
+
+We will also use the bound in the proof directly on polynomials with all three traces zero, without the minimality condition. At this energy and equal bidegrees \(j,j\), if \(E T=F T=0\), then \(j\le1\). When \(j=1\), symmetry under interchange of \(u,v\) forces zero.
+
+\section{Two null separations in even dimension}\label{sec:4}
+
+Suppose \(\delta\) is an integer. Use the independent vector variables and polynomials
+\begin{equation}\label{4.1}
+ u=x_1-x_3,\quad v=x_1-x_2,\qquad
+ z_0=q(u),\quad t=q(v),\quad s=q(u-v),\quad k=u\cdot v .
+\end{equation}
+Here \(z_0\) is a squared distance, distinct from the complex plane coordinate \(z\). Put \(\nabla=\partial_u+\partial_v\). By the three domains of the preceding section,
+\begin{equation}\label{4.2}
+                       f=\frac{P(u,v)}{(z_0 t s)^\delta}
+\end{equation}
+with \(P\) a homogeneous polynomial of degree \(h\). To see polynomiality first fix \(x_2=0,\ x_3=e\). The cleared product is entire in \(z,w\) by~\eqref{3.4} and the analytic observation there. On every real direction \(x_1=r n\) the entire function of \(r\) is \(O(|r|^h)\) on a large circle. This follows from~\eqref{3.5} with the clearing factors, or by rescaling \(x_1\) to \(n\) and using regularity of the cleared pair at \(0,e/r\). The real Taylor expansion at \(x_1=0\) exists in all coordinates by~\eqref{3.2}. Thus a single polynomial of degree at most \(h\) gives all the lines. After undoing the normalization the same statement holds for either nonzero point at fixed value of the other. Interpolation at finitely many generic positions of the first point gives polynomial coefficients in the second. Homogeneity gives the asserted degree.
+
+\subsection{Compatibility on the two cones}
+
+We use the two harmonic equations before taking the second separation null. This order also works at \(\delta=1\), where differentiating the regular part after clearing one pole could affect the result. Write
+\[
+                     H=t^\delta f=P/(s z_0)^\delta .
+\]
+Near \(v=0\), with \(u\ne0\), \(H+tL\) is harmonic under both \(\Delta_v\) and \(\nabla^2\) for an analytic \(L\), by~\eqref{3.2}. On \(t=0\), after complexification, the equations give
+\begin{align*}
+ \Delta_v H+4(E_v+\delta+1)L&=0,\\
+ (\Delta_u+2\partial_u\cdot\partial_v)H+4v\cdot\partial_u L&=0.
+\end{align*}
+The Euler field \(E_v\) is tangent to that cone, as is \(v\cdot\partial_u\). Eliminating \(L\) gives
+\begin{equation}\label{4.3}
+ (E_v+\delta)(\Delta_u+2\partial_u\cdot\partial_v)H
+                       -(v\cdot\partial_u)\Delta_v H=0
+                              \qquad (t=0).
+\end{equation}
+This rational identity extends over the cone where the expressions are defined. The use of both harmonic equations here is related to the compatibility condition for bilocal fields in~\cite{NRT}.
+
+Multiply~\eqref{4.3} by \(z_0^{\delta+1}\) and take \(z_0=0\) where \(k\ne0\). The fundamental solution \(z_0^{-\delta}\) is harmonic away from the divisor. Writing \(B=P/s^\delta\), the result is \(2(E_v+\delta)u\cdot\nabla B-k\Delta_v B=0\). Since \(\nabla s=0\) and \(s=-2k\) on the two cones, this becomes
+\begin{equation}\label{4.4}
+    2E_v(u\cdot\nabla P)-k\Delta_v P
+                  -2\delta(v-u)\cdot\partial_v P=0
+                  \qquad (z_0=t=0).
+\end{equation}
+There is also the identity with \(u,v\) interchanged. The locus \(k\ne0\) is dense on the product of the two complex cones. In particular~\eqref{4.4} holds in the polynomial quotient by \((z_0,t)\), since the two nondegenerate quadrics in the disjoint variables are irreducible for \(d\ge3\).
+
+In this quotient decompose the bidegree \((h-b,b)\) of \(P\) as
+\[
+                   \sum_l k^l T_b^{(l)}(u,v),\qquad
+             \deg T_b^{(l)}=(h-b-l,b-l),
+\]
+where all three traces of \(T_b^{(l)}\) vanish. Indeed in each bidegree the orthogonal complement of the ideal of \(z_0,t,k\) in the polynomial inner product is the joint trace kernel. Decompose there, divide the remainder modulo \(z_0,t\) by \(k\) and repeat. The result is unique because \(k\) is a nonzero divisor in this quotient. The operators \(E,F\) of the preceding section preserve the joint trace kernel.
+
+Fix \(l\), write \(T_b=T_b^{(l)}\), and set unavailable bidegrees to zero. Comparing \(v\)-degree \(b-1\) in~\eqref{4.4} and then using the interchanged equation gives
+\begin{align}
+  (\delta+b-l-1) E T_b&=-(b-1)(h-b+1-\delta)T_{b-1},\nonumber\\
+  (\delta+h-b-l) F T_{b-1}&=-(h-b)(b-\delta)T_b .
+                                                        \label{4.5}
+\end{align}
+For the first equation one uses \(1\le b\le h+1\), for the second \(0\le b\le h\). To verify the comparison, a term \(t T\) of \(v\)-degree \(b\) in a lift contributes \(2kT\) to \(EP\) and \(4(\delta+b-1)T\) to \(\Delta_v P\) modulo the two quadrics. Their contributions cancel. Multiples of \(z_0\) drop out. On \(k^l T_b\) the Laplacian contributes \(2l k^{l-1} E T_b\) on the cones. Substitution gives exactly the first line. The second is its image under swapping the variables and reversing the degrees.
+
+Suppose that this list is nonzero, and let \(b_0\) be its first occupied degree. Symmetry under \(u,v\) gives \(b_0\le h/2\). Then \(E T_{b_0}=0\) by the first line, including the case of a vanishing prefactor, when \(b_0=l\) and there is no \(v\) to differentiate. This also holds for \(b_0=0\). The second line gives \(b_0=\delta\), since \(h>0\) and \(h-b_0>0\). Thus \(n=h-2\delta\ge0\) and \(l\le\delta\).
+
+If \(n>0\), the commutator of \(E,F\) gives \(EF T_\delta=n T_\delta\). Applying~\eqref{4.5} at \(b=\delta+1\) and cancelling \(n\) implies
+\[
+       (2\delta-l)(h-1-l)=\delta(h-\delta-1).
+\]
+Both factors on the left are at least the corresponding ones on the right, which are positive. Thus \(l=\delta\). In this case \(T_\delta\) is a harmonic polynomial of degree \(n\) in \(u\) alone. The remaining values through \(h-\delta\) are fixed successively by the second line of~\eqref{4.5}. They are the bidegrees of \(T_\delta(u-v)\) after the common \(k^\delta\) is factored out. Indeed its binomial coefficients give \(F T_{b-1}=-(b-\delta)T_b\), and its coefficients have all three traces zero. If \(n=0\), there is only \(T_\delta\), of bidegree \((\delta-l,\delta-l)\), killed by \(E,F\). It is equivariant with the given primary rotation type by uniqueness of the polynomial decomposition. Lemma~\ref{3} and the bound following it, with symmetry in \(u,v\), give \(l=\delta\) again. Since \(s=-2k\) on this locus we have proved
+\begin{equation}\label{4.6}
+              P\equiv s^\delta C(u-v)\pmod{(z_0,t)}
+\end{equation}
+for an even harmonic polynomial \(C\) of degree \(n\). The zero polynomial is allowed throughout. Symmetry of the three inputs gives the same coefficient at each of the three double intersections.
+
+\subsection{Higher powers of the two quadrics}
+
+We must upgrade~\eqref{4.6} from the reduced cones to the full pole orders. Subtract from \(f\) the three terms \(g_{ij}g_{ik}C(x_j-x_k)\), one per central point \(i\), and denote its new numerator by \(P'\). Each subtracted term containing \(g_{12}\), after removing that factor, is separately harmonic in \(x_1,x_2\), since each variable appears in just one of the remaining factors. The third term is regular near the pair. Thus~\eqref{3.2} persists with the corresponding subtraction, and \(P'\) vanishes on the two cones.
+
+We claim \(P'\in(z_0^\delta,t^\delta)\). For \(\delta=1\) this is already proved. Otherwise work at a smooth point of the two cones with \(k\ne0\), where \(z_0,t\) are part of local analytic coordinates. In the expansion modulo these powers consider a nonzero term \(z_0^a t^b T\), \(0\le a,b<\delta\), of least total order in the two variables, with \(T\) nonzero on the intersection. Its total order is positive. For \(b>0\), use
+\begin{equation}\label{4.7}
+            \nabla^2\left(\frac{P'}{z_0^\delta s^\delta}\right)
+                             =0\pmod{t^{\delta-1}} .
+\end{equation}
+This is a rational identity of coefficients for \(z_0\ne0\). It follows first near \(v=0\) from the new~\eqref{3.2} since the Laplacian lowers the order in \(t\) by at most one. Clearing the other denominators gives divisibility by \(t^{\delta-1}\) there, hence along the irreducible divisor. In the Laurent coefficients with negative \(z_0\)-power and \(t\)-power below \(\delta-1\), terms in the discarded ideal contribute nothing. At total order \(a+b-\delta-2\) the selected term gives
+\[
+        8(a-\delta)b\, k\, z_0^{a-\delta-1}t^{b-1} T/s^\delta
+\]
+with the coefficient evaluated on the intersection. Only the derivative hitting both different powers can lower the total order by two. The other terms of least order give different bidegrees. This contradicts~\eqref{4.7}. If \(b=0\) use the other pair and \(a>0\).
+
+For precision the calculation on this open locus proves the polynomial ideal assertion. Successively splitting a polynomial into harmonics times powers of \(z_0,t\) in the two sets of variables gives unique coefficients modulo the two quadrics at each order. A lowest surviving coefficient is nonzero somewhere on the smooth locus with \(k\ne0\), since the quotient there is a domain and the harmonic representatives are unique. The local computation excludes it.
+
+The same assertion holds for each pair of squared distances. The intersection of the three pair ideals of powers is generated by
+\[
+                     z_0^\delta t^\delta,\quad
+                     z_0^\delta s^\delta,\quad t^\delta s^\delta .
+\]
+Indeed for \(a=z_0^\delta,b=t^\delta,c=s^\delta\), \(c\) is a nonzero divisor modulo \((a,b)\) by the same least-order argument, and similarly in the other orders. For an element \(aX+bY\) in all three ideals reduce modulo \((a,c)\) and \((b,c)\), obtaining \(Y\in(a,c)\), \(X\in(b,c)\). This proves the assertion.
+
+Consequently the remaining \(f\) is a sum of single factors \(g_{ij}\) times polynomials. Multiply by \(t^\delta\) and project harmonically in \(v\) at \(x_2\) fixed. A term regular there contributes zero. A single \(g_{12}\) times a polynomial gives a polynomial, and the two subtracted terms involving that edge give exactly the two explicit terms in~\eqref{3.3}. This proves proposition~\ref{2} in even dimension.
+
+\section{Separating the two branches in odd dimension}\label{sec:5}
+
+Now \(p=2\delta\) is odd. We will extract the part which changes sign around both separations at one vertex. A continuation across collinear positions cannot be presumed on that sheet.
+
+\subsection{A covering by strips}
+
+Use two complex parameters \(U,V\) for the two plane variables of section~\ref{sec:3} and put
+\begin{equation}\label{5.1}
+      z=\sin^2(\pi U/2),\qquad w=\sin^2(\pi V/2),\qquad
+             L=(\sin\pi U\sin\pi V)^p .
+\end{equation}
+Start on \(V=\bar U\), away from coincident points. Formula~\eqref{3.4} gives a lift \(\mathcal F\) of \(f\) such that \(L\mathcal F\) is holomorphic on the union of the tubes
+\[
+        |\Re U-j|<1,\qquad |\Re V-j|<1,\qquad j\in\mathbb Z .
+\]
+For even \(j\) the two images are in \(D_0\) and the denominator of the singular term is \((\sin(\pi U/2)\sin(\pi V/2))^p\). For odd \(j\) use \(D_1\) and cosines. These are the correct powers on the real slice, and the formulae agree on successive overlaps by uniqueness there. The base of the union is connected and its convex hull is \(|\Re(U-V)|<2\), as follows by interpolating between the squares along their common diagonal direction. Bochner's tube theorem~\cite{Boch} gives a single holomorphic \(L\mathcal F\) on this larger tube.
+
+Figure~\ref{fig:1} shows the domains at the next step.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=.77cm,y=.77cm,font=\small]
+\begin{scope}
+\begin{scope}
+\clip (-3,-2.3) rectangle (3,2.3);
+\fill[black!5] (-5,-3)--(-1,-3)--(5,3)--(1,3)--cycle;
+\foreach \j in {-3,-2,...,3}{
+ \draw[black!75,thin] (\j-1,\j-1) rectangle (\j+1,\j+1);
+ \fill (\j,\j) circle (1.25pt);
+}
+\draw[thick,dashed] (-4,-2)--(2,4) (-2,-4)--(4,2);
+\end{scope}
+\draw[->] (-3.15,0)--(3.25,0) node[right] {\(\Re U\)};
+\draw[->] (0,-2.45)--(0,2.7) node[above] {\(\Re V\)};
+\foreach \x in {-2,2}{\node[below,fill=white,inner sep=1pt] at (\x,-.08) {\(\x\)};}
+\node[below] at (0,-2.65) {(a) Real base of the tubes};
+\end{scope}
+\begin{scope}[xshift=7.55cm]
+\fill[black!5] (-3,-2.3) rectangle (3,2.3);
+\draw[->] (-3.15,0)--(3.25,0) node[right] {\(\Re\zeta\)};
+\draw[->] (0,-2.45)--(0,2.7) node[above] {\(\Im\zeta\)};
+\foreach \x in {-2,2}{
+ \draw[thick,dashed] (\x,-2.3)--(\x,2.3);
+ \draw[fill=white,thick] (\x,0) circle (2.5pt);
+ \node[below right] at (\x,-.04) {\(\x\)};
+}
+\node[below] at (0,-2.65) {(b) The variable \(\zeta=U-V\)};
+\end{scope}
+\end{tikzpicture}
+\caption{Continuation after clearing the explicit powers in odd dimension. In (a) the squares come from alternating pair channels. Their convex hull is the open strip between the dashed lines. In (b) period-four translates of the strip leave vertical lines. The third channel and the submean argument fill the lines except at the open circles and their translates. Section~\ref{sec:5} removes the remaining points by the harmonic equations.}
+\label{fig:1}
+\end{figure}
+
+The domain \(\Im U\Im V<0\) gives a second continuation by~\eqref{3.5}. Both plane variables then avoid \([0,1]\), since a real squared sine of a nonreal argument lies outside this segment. In each of the two products of half-planes we use the lifted powers of the sines, with the signs prescribed by the real slice. These are single valued since \(2\alpha,2\gamma,p\) are integers. In particular the lifted function has separate periods four. It agrees with the tube on each of the two intersections, which are convex and meet \(V=\bar U\).
+
+Translate the tube by multiples of four in \(U\), using the second continuation on overlaps with the opposite half-planes. With
+\[
+            \zeta=U-V,\qquad \xi=(U+V)/2
+\]
+the translated tubes cover every \(\xi\) unless \(\Re\zeta=2+4j\). At a point of this wall with \(\Im\zeta\ne0\) a neighbourhood of \(\xi=0\) is available from the opposite half-planes. Apply the submean observation in section~\ref{sec:3} with the first variable \(\zeta\) and second \(\xi\). We obtain holomorphy of \(L\mathcal F\) except possibly at
+\begin{equation}\label{5.2}
+                         U-V=2+4j,\qquad j\in\mathbb Z .
+\end{equation}
+Periodicity in both parameters follows also from the half-planes by uniqueness. Simultaneous shifts of \(U,V\) by two and simultaneous negation preserve \(\mathcal F\) by the initial real slice and then by continuation.
+
+On these branches put
+\[
+   \sigma:U\mapsto -U,\qquad \eta:U\mapsto 2-U,\qquad
+             T=\tfrac14(1-\sigma)(1-\eta)\mathcal F ,
+\]
+with \(V\) fixed. The operations commute modulo the period four. Expressions using several branches are first taken where all the required arguments avoid~\eqref{5.2} and the poles of the clearing factors. In particular they are available at any noncollinear real configuration. For \(x_1\) in the normalized plane use \(z\) in the upper half-plane and choose \(0<\Re U<1,\ \Im U>0,\ V=\bar U\). Each of the four first arguments \(U,-U,2-U,U+2\) then has difference from \(V\) outside~\eqref{5.2}.
+
+The separate sign parts \((1-\sigma)\mathcal F/2\) and \((1-\eta)\mathcal F/2\) on the physical branch are precisely \(g_{12}H_{12}\) and \(g_{13}H_{13}\) in their respective germs. For the first assertion use the strip about zero where sine is odd, and for the second the strip about one where cosine changes sign. These formulas continue the germs to the noncollinear configurations. The sign parts and \(T\) have the same total homogeneity, translation and rotation rules as \(f\), using positive real distances to undo the normalization. Interchanging \(x_2,x_3\) interchanges the two signs. Indeed the normalized plane map can be \(z\mapsto1-z,\ w\mapsto1-w\), implemented by a rotation and translation. It lifts to \(U\mapsto1-U,\ V\mapsto1-V\) and exchanges the two operations. Changing the sign convention for the imaginary coordinate merely swaps \(z,w\) with the corresponding transformation on the rotation components. The operations in \(V\) give the same projections as in \(U\) by the simultaneous symmetries. These observations also justify the use of arbitrary oriented planes through the line of the other points.
+
+\subsection{The part odd in both separations}
+
+Use \(u,v,z_0,t,s,k\) as in~\eqref{4.1} and define \(B\) at noncollinear real points by
+\begin{equation}\label{5.3}
+                         T=g_{12}g_{13}B(u,v).
+\end{equation}
+Then \(B\) is symmetric under interchange of \(u,v\) and has degree \(n=h-p\). The function \(t^\delta T\) is harmonic at both endpoints of the first edge, and \(z_0^\delta T\) at both endpoints of the second.
+
+Here we explain why these differential equations can be continued as equations in the full position variables. The germ \(t^\delta(1-\sigma)\mathcal F/2\) is \(H_{12}\). In lifted coordinates its multiplier is the product of the two sines to power \(p\), including the scale of the normalizing distance. This multiplier is invariant under \(\eta\). Hence the difference of the two continuations of the germ, divided by two, gives \(t^\delta T\). In the normalized coordinates derivatives of positions are obtained by the chain rule for the scale, rotation and the two real plane coordinates \((z+w)/2,(z-w)/(2\ii)\). Locally take the unit vector along \(x_3-x_2\) and the unit transverse vector along the transverse projection of \(x_1-x_2\) as the first two axes. Variations of this orthonormal frame have coefficients rational in the scale, longitudinal coordinate and transverse radius, with possible denominators from the scale and radius only. This follows by differentiating a normalized vector, whose differential is the perpendicular projection divided by its length. Rotation derivatives act by fixed matrices on the components. Thus at fixed frame the differential equations complexify with single-valued coefficients away from \(z=w\) and the branch loci of the coordinate change. They continue on the intersection of the lifted domains used in the difference, away from those hypersurfaces. This complement is connected, since the excluded complex hypersurfaces are locally finite and paths can be perturbed off them. The same reasoning for \(\sigma\), which preserves the cosine multiplier, proves the second assertion.
+
+Set \(J=\partial_u\cdot\partial_v B\). Harmonicity at \(x_2,x_3\) and the two equations at \(x_1\) give
+\begin{equation}\label{5.4}
+   \Delta_u B=\Delta_v B=0,\qquad
+    2\delta\,u\cdot\nabla B=z_0 J,\qquad
+    2\delta\,v\cdot\nabla B=t J .
+\end{equation}
+Apply \(\Delta_u\) to the first equation containing \(J\), and \(\Delta_v\) to the second. For instance \(\Delta_u(u\cdot\nabla B)=2J\) and \(\Delta_u(z_0 J)=(2d+4E_u)J\). Therefore
+\begin{equation}\label{5.5}
+                     (E_u+1)J=(E_v+1)J=0 .
+\end{equation}
+If \(n\ne0\), homogeneity gives \(J=0\). At fixed \(u-v\), the two equations in~\eqref{5.4} then make \(B\) independent of the component of \(u\) along \(u-v\) and of the length of the perpendicular component. Indeed \((u-v)\cdot\nabla\) and \(u\cdot\nabla\) are the two corresponding vector fields at fixed difference. Since \(\nabla^2 B=2J=0\), its dependence on the perpendicular direction is harmonic on the whole sphere \(\mathbb S^{d-2}\) and hence constant. We conclude that \(B=C(u-v)\). This is a homogeneous harmonic function away from zero and \(n=h-p>-p\). Its spherical expansion shows that it is an ordinary harmonic polynomial, zero for \(n<0\). Symmetry gives evenness.
+
+For \(n=0\) the angular dependence must be examined. By lemma~\ref{3} we need only a scalar or a two-form. In the latter case \(d\ge5\) here, and an invariant two-form at a two-frame is a multiple of its oriented area form. Put
+\[
+      a=u/|u|,\qquad b'=v/|v|,\qquad c=a\cdot b',\qquad r=|u|/|v|.
+\]
+The scalar is a function of \(r,c\) and the two-form is \(a\wedge b'\) times such a function, up to a fixed intertwiner. Subtract \(r^2\) times the last equation in~\eqref{5.4} from the preceding one. With \(N_{b'}=a\cdot\partial_{b'}^{\,\sph}\) and \(N_a=b'\cdot\partial_a^{\,\sph}\) the spherical derivatives, we find
+\[
+       \big((1-2rc+r^2)r\partial_r+r(N_{b'}-N_a)\big)B=0 .
+\]
+The two angular derivatives agree on \(c\) and on \(a\wedge b'\), giving \(1-c^2\) and \(-c\,a\wedge b'\), respectively. Thus \(B\) is independent of \(r\), and symmetry excludes the two-form. In the scalar case \(\Delta_u B=0\) now implies
+\begin{equation}\label{5.6}
+                     B'(c)=c_0(1-c^2)^{-(d-1)/2}.
+\end{equation}
+If \(c_0\ne0\) the primitive has a logarithm at \(c=-1\). Indeed the exponent \((d-1)/2\) is a positive integer and the coefficient of \((1+c)^{-1}\) in the derivative is nonzero. Fix \(x_2=0,\ x_3=e,\ x_1=\alpha_0 e+\epsilon e_2\) with \(0<\alpha_0<1\). Then \(1+c\) has a double zero at \(\epsilon=0\). For small nonzero complex \(\epsilon\) all four terms defining \(T\) are single valued in the punctured disc. The inverse branches in~\eqref{5.1} are regular since \(z,w\) are near an interior point of \((0,1)\). The possible exception~\eqref{5.2} occurs only at the centre of this disc. The real prefactors in~\eqref{5.3} likewise have single-valued analytic continuations there. Thus the nonzero logarithmic monodromy is impossible. This proves \(B=C\) constant at the exceptional energy as well.
+
+\subsection{Removal of the collinear exception}
+
+In the normalized plane the formula \(T=g_{12}g_{13}C(x_2-x_3)\) is analytic through \(z=w\) in the open segment \(0<z=w<1\). At \(0<U=V<1\), three of the four terms defining \(T\), namely \(\mathcal F,\sigma\mathcal F,\eta\mathcal F\), are already holomorphic. The fourth term is \(\mathcal F(U+2,V)\) by the period. Solving for this term gives continuation through the missing wall near those points. The equality used to solve holds on an open real slice of noncollinear points and hence in the complex germ. Equivalently take Laurent coefficients of \(L\mathcal F\) about \(\zeta=2\) at fixed \(\xi\). The coefficients of the negative powers are entire in \(\xi\) by~\eqref{5.2} and vanish on an interval. Thus all vanish identically. Periodicity removes every other possible exception of~\eqref{5.2}. We have proved that \(L\mathcal F\) is entire.
+
+It follows that the part of \(H_{12}\) left after subtracting the singularity at the first endpoint,
+\begin{equation}\label{5.7}
+        H_{12}-g_{13} C(x_2-x_3)
+                    =\tfrac14 t^\delta(1+\eta)(1-\sigma)\mathcal F ,
+\end{equation}
+has at worst order \(p-1\) in the real distance as \(x_1\to x_3\) with \(x_2\) fixed and separated. In detail, in the cover the right side is even at \(U=1\) and at \(V=1\) separately. For the latter use the simultaneous \(\eta\)-symmetry and commutation of the two projections. Its pole order in each variable there is at most \(p\), hence at most \(p-1\) since \(p\) is odd. Each difference \(U-1,V-1\) is locally a nonzero factor times a square root of \(1-z,1-w\), respectively. Taking \(w=\bar z\) proves the claimed bound. The estimate is uniform in the plane orientation by finite-dimensional rotations, and locally uniform in the two separated positions by normalization. This argument allows lower even pole orders.
+
+The continued \(H_{12}\) is symmetric in its two endpoints. Indeed the germs agree there by~\eqref{3.2} and uniqueness continues this statement on the connected noncollinear real domain. Thus after subtracting both explicit terms of~\eqref{3.3}, the remainder \(D_0'\) satisfies the same estimate at either collision with \(x_3\). It is bounded near other collinear configurations with distinct points, by the removal of~\eqref{5.2} and the finite-dimensional rotations. It is analytic at \(x_1=x_2\ne x_3\) by the original germ.
+
+Here are details justifying removability in all position variables. At fixed \(x_3\) the remainder is harmonic in each of the other variables away from the exceptional sets. For fixed \(x_2\ne x_3\) it extends harmonically in \(x_1\) across the line of collinearity off the two points. A bounded harmonic function off a line in \(d\ge3\) has this property locally. For instance compare the difference from the harmonic extension of its bounded boundary data on a small ball with an arbitrarily small positive multiple of the harmonic barrier \(-\log r+\text{constant}\) in transverse dimension two and \(r^{3-d}\) in higher transverse dimension. Here \(r\) is distance to the line. Apply the maximum principle outside a shrinking cylinder and then send the multiplier to zero. At \(x_1=x_3\) the singularity is \(O(|x_1-x_3|^{1-p})=o(|x_1-x_3|^{-p})\). The singular spherical harmonics are excluded by this bound. The same holds with the two endpoints reversed. The bounds are locally uniform when the other endpoint is separated. Consequently the remainder is locally integrable off the full coincidence, and each separate Laplacian vanishes distributionally there by integration in one variable first. For the second Laplacian near the first collision use slices off that collision, which suffice by local integrability. It is therefore harmonic in \(2d\) real coordinates away from the common origin in \((x_1-x_3,x_2-x_3)\).
+
+Finally the degree is \(h-4\delta>2-2d\). A homogeneous harmonic function of this degree in \(2d\) dimensions has a removable origin and is a polynomial, by the spherical harmonics once more. This proves proposition~\ref{2} in odd dimension.
+
+\section{The product of a two-slot field with the scalar}\label{sec:6}
+
+Set \(x_1=x_2\) in~\eqref{3.3} and use~\eqref{2.4}. The left side becomes \(4\langle b,A_3 A_2\rangle\), with the vacuum on the right implicit. By~\eqref{2.3} its nonregular term for \(h>0\) is \(16g_{23}\langle b,S(x_2,x_3)\rangle\). The last bracket is a polynomial harmonic in the difference, by translation invariance and the two wave equations. A factor \(g\) times a harmonic homogeneous polynomial cannot itself be regular unless the polynomial vanishes. Indeed the angular degree of its restriction to the sphere exceeds the total degree after the factor is included. Comparing gives
+\begin{equation}\label{6.1}
+                  C(x_2-x_3)=8\langle b,S(x_2,x_3)\rangle .
+\end{equation}
+
+We can now state the exact information about the two-slot OPE required for the proof. Use \(S\) also for a field label in the symmetric square, at the origin of its local coordinates. For every integer-energy dual \(b\), in a germ with a ball separating the first two positions from \(x_3\),
+\begin{align}
+ \langle b,Y(A,x_3)S(x_1,x_2)\rangle
+      ={}&2N g_{13}g_{23}\langle b,\Omega\rangle
+                  +2g_{13}\langle b,S(x_2,x_3)\rangle \nonumber\\
+        &+2g_{23}\langle b,S(x_1,x_3)\rangle
+                  +\text{a polynomial in the three positions}.
+                                                          \label{6.2}
+\end{align}
+For the vacuum the first term follows directly from~\eqref{2.2} by inversion. For the other primaries this is proposition~\ref{2} and~\eqref{6.1}. Applying the global lowering equations on the right, equivalently translating the bra state, gives the formula for all descendants. The differential operators on \(x_1,x_2\) are the scalar ones of weight \(\delta\), since the two-slot subspace intertwines the global action. The displayed terms transform by these same laws since the two-point contractions do. The differential operators have polynomial coefficients, so the remaining term stays polynomial at each step.
+
+Differentiate~\eqref{6.2} in \(x_1,x_2\) and evaluate at zero. For a finite label \(S(u,v)\) this says that the product \(Y(A,x)S(u,v)\), projected to each integer output energy, has precisely the Wick contraction terms and a polynomial remainder. In this assertion the contraction terms are included in full, even when one of their components is regular. The assertion also holds in the reverse order by permutation and common translation, using
+\[
+                   Y(a,x)b=\exp(x\cdot P)Y(b,-x)a
+\]
+at finite output grades. Translation changes energy by integers and has only finitely many terms at a fixed output grade. In particular the assertion for one order needs no information about the noninteger grades of the other.
+
+\subsection{Quadratic conserved currents}
+
+We use the Green identity to obtain the symmetries acting on these two-slot fields. We give the construction to avoid any assumption on the number of conserved currents. Let \(\mathfrak g\) be the complex conformal Lie algebra and \(\iota\) the linear anti-involution of its enveloping algebra reversing products and sending \(X\in\mathfrak g\) to \(-X\). Use any element \(B\) with \(\iota B=-B\). On one massless slot write
+\[
+          B(a)=\exp(-\operatorname{ad}(a\cdot P))B,\qquad
+          B\, w(a)=\exp(a\cdot P) B(a)o=\mathcal D_B^a w(a).
+\]
+Here \(a\in\RR^d\) is a position. The first expression is polynomial in \(a\) by the conformal commutators. The last writes the finite state \(B(a)o\) as derivatives on the wave. The operator \(\mathcal D_B\) is a differential symmetry of harmonic functions in the sense needed here. Indeed each generator acts by the weight-\(\delta\) scalar differential law preserving the equation, and \(\mathcal D_{XY}=\mathcal D_Y\mathcal D_X\) on these waves. These are the usual enveloping algebra symmetries of the scalar equation~\cite{East,Bek}. Moving each generator across the two-point function negates it and reverses their order. Hence
+\begin{equation}\label{6.3}
+                     (\mathcal D_B^x+\mathcal D_B^y)g(x-y)=0 .
+\end{equation}
+
+Use an auxiliary slot symbol \(\phi\). In the next formula the notation \(:\!\phi(u)\phi(v)\!:\) means precisely the field with label \(S(u,v)\), with all position arguments in the local chart. No single \(\phi\) field in the theory is assumed. Put
+\begin{equation}\label{6.4}
+ j_\mu^B(y)=\frac{1}{2p\,|\mathbb S^{d-1}|}
+       :\!\big(\phi(y)\partial_\mu(\mathcal D_B\phi)(y)
+              -(\partial_\mu\phi)(y)(\mathcal D_B\phi)(y)\big)\!: .
+\end{equation}
+All derivatives here include the derivatives of explicit polynomial coefficients. This is a finite polynomial combination of finite fields. Its divergence is zero by the two separate harmonic equations. This follows already for the labels, by the ordinary sum of translations on the two slots.
+
+The outward flux \(Q_B\) about zero acts on any finite state by the sphere integral in that pair OPE. The matrix elements at each finite output grade are independent of radius. For a monomial of degree \(l\) multiplying a field of energy \(d_j\), the term constant in radius has energy shift \(d_j-l-(d-1)\). Only these terms can survive in the full integral, by linear independence of powers. Thus each charge has finitely many shifts, all integral. In particular~\eqref{6.2} provides every output needed to calculate its action on \(A\). The vacuum is killed since the fields on it are regular. The vacuum bra also kills the charge. For this last assertion the two-point pairing with a current tests only the two-slot subspace by adjunction, and there it is given by~\eqref{2.2}. The integral is a sum of Green fluxes of two decaying harmonic multipoles, including their transforms by \(\mathcal D_B\). These transforms are again finite sums of decaying multipoles by differentiating~\eqref{6.3} in the other variable. The flux therefore vanishes at infinity.
+
+At a point \(x\), the same current in translated coordinates is the one for \(B(x)\), since \(B(x+y)=\exp(-\operatorname{ad}(y\cdot P))B(x)\). We have the finite matrix identity
+\begin{equation}\label{6.5}
+                 [Q_B,Y(a,x)]=Y(Q_{B(x)}a,x).
+\end{equation}
+To see this, put the field at \(x\) between a finite state at zero and a finite dual at infinity. In the four-point function integrate the current over a sphere enclosing both finite points, then deform to the two small spheres. The first integral gives the left action on the projected product, and the two smaller integrals give the right action and the local insertion. All three expansions are justified by B on strict spheres, uniformly on the integration surfaces. In the outer integral one reindexes the fixed output grades of the current against the exterior dual. Radius independence for each finite input then selects just the stated shifts. This proof does not require a decay estimate for a general polynomial current in a product at infinity.
+
+\subsection{Action on the elementary fields}
+
+The singular terms of~\eqref{6.2} give
+\begin{equation}\label{6.6}
+                          Q_B A=2 S(Bo,o).
+\end{equation}
+Here are the normalizations. For any harmonic \(H\) regular in a ball containing \(x\), the outward Green flux of \(g(y-x)\partial H(y)-H(y)\partial g(y-x)\) is \(p|\mathbb S^{d-1}|H(x)\), by a small sphere. In~\eqref{6.4}, contracting the first slot with one chosen slot of \(A(x)\) gives this factor times the transformed remaining current slot at \(x\). Contracting the second instead gives the same result by~\eqref{6.3} and differentiation of Green's formula in \(x\). In taking that derivative the uncontracted spectator slot is held fixed. The two choices of slot in \(A\) give the factor two in~\eqref{6.6}. The double contraction has zero flux as in the vacuum calculation. A regular term has zero limiting flux. These calculations use only the finite component identities in~\eqref{6.2} and their reversals, so the notation with auxiliary slots is valid even at nonintegral \(N\).
+
+\begin{lemma}\label{4}
+For all finite one-particle inputs one has
+\begin{equation}\label{6.7}
+                Q_B S(u,v)=S(Bu,v)+S(u,Bv).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Apply~\eqref{6.5} to \(Y(A,x)A\), obtaining the sum of \(Y(Q_{B(x)}A,x)A\) and \(Y(A,x)Q_B A\). Take a fixed integer output grade. By~\eqref{6.6} the two products on the right are two-slot products with \(A\). Their contraction terms agree with the ordinary free calculation by~\eqref{6.2}. In their sum the double contractions cancel by~\eqref{6.3}. So do the terms in the single contractions in which \(B\) acts at either end of the contracted line. The two remaining actions, on the uncontracted line, give
+\[
+       4g(x)\big(S(Bw(x),o)+S(w(x),Bo)\big)
+\]
+up to polynomial terms in \(x\). The left hand side is \(4g(x)Q_B S(x,0)\) up to polynomials by~\eqref{2.3} and the finite shifts. At radius power \(k-p\) take the angular projection of order \(k\). The polynomials cannot contribute and all three series after removing \(g(x)\) are harmonic in \(x\). This proves~\eqref{6.7} on one-displaced-slot derivatives.
+
+To extend to the other slot, translations of the coordinate system conjugate the charge by
+\[
+             \exp(-\operatorname{ad}(x\cdot P))Q_B=Q_{B(x)} .
+\]
+One may use this as a Taylor identity. Indeed the commutator with \(P_\mu\) differentiates the constituent fields under the integral. The integral of the total derivative, including the polynomial coefficients, is zero by independence of the centre of a sphere enclosing the origin. The derivative of the explicit coefficients is the charge for \(-[P_\mu,B]\), giving \([P_\mu,Q_B]=Q_{[P_\mu,B]}\). This proves the identity, which terminates. Apply it to all total translations of the vectors just tested. Since these span the full two-slot space by section~\ref{sec:2}, the lemma follows.
+\end{proof}
+
+At this point the global action of the charges on other states is immaterial. Equation~\eqref{6.5} holds on each intervening finite grade, and~\eqref{6.7} supplies every local action needed on an elementary label. The integer grades singled out in proposition~\ref{2} were sufficient for this step. In the following sums arbitrary real intermediate energies are allowed.
+
+\section{Ward equations for two-slot fields}\label{sec:7}
+
+For clarity we write \(F(u,v)\) for the elementary field with label \(S(u,v)\), so \(F(o,o)=A\). Its inner product is~\eqref{2.2} and its derivative and adjoint laws are the two-slot ones. We now use an infinite supply of transverse harmonics to separate individual lines of a contraction. Every use of a charge requires only polynomial interpolation on a finite list.
+
+\subsection{Axial modes}
+
+Fix \(e=e_1\) and put \(P=P_1,\ K=K_1\) when discussing the axial algebra. The one-particle module, with \(o\) denoted by \(1\) in polynomial notation, is
+\[
+ \CC[P_1,\ldots,P_d]/(P_1^2+\sum_{j=2}^d P_j^2)
+    =\bigoplus_{l\ge0}\CC[P]\otimes \operatorname{Harm}_l(P_\perp).
+\]
+Here \(P_\perp=(P_2,\ldots,P_d)\) and \(\operatorname{Harm}_l\) is the space of transverse harmonic polynomials of degree \(l\). This is the ordinary harmonic decomposition with \(\sum_{j=2}^d P_j^2\) replaced by \(-P^2\). Its harmonic vectors have energy \(h_l=\delta+l\), satisfy \(K w=0\) by tracelessness, and have eigenvalue \(l(l+d-3)\) for the transverse Casimir \(C_\perp=-\sum_{2\le i<j\le d}M_{ij}^2\). Axial descendants preserve that eigenvalue. For each \(l\) choose a real unit harmonic \(u_l\), taking \(u_0=o\).
+
+On any finite list of degrees let \(\pi_l\) be the polynomial in \(C_\perp\) interpolating the projection to degree \(l\) on that list. The operators
+\begin{equation}\label{7.1}
+       \pi_l P,\quad\pi_l D,\quad\pi_l K,\qquad
+       U_{n,w}=\pi_n w(P_\perp)\pi_0
+                       -(-1)^n\pi_0 w(P_\perp)\pi_n
+\end{equation}
+for a real unit harmonic \(w\) of degree \(n>0\) have \(\iota B=-B\), since the transverse Casimir is fixed under \(\iota\) and commutes with the axial algebra. Thus we have actual charges acting as the sum of each indicated operator on the two slots. The interpolation lists are enlarged before computing any finite set of products so as to include all transverse degrees reached in them. Axial translations preserve transverse degrees at every order. Local translation of an operator at \(t e\) means replacing \(D,K\) by
+\[
+                      D+tP,\qquad K+2tD+t^2P .
+\]
+The translation of \(U_{n,w}\) leaves it unchanged.
+
+The one-particle contractions on the axis obey the usual infinitesimal Ward equations for these operators. In fact a conformal generator at both positions preserves the two-point function, so moving a product to the other side reverses it and negates each generator. For the negative eigenspace this gives the claimed two-term Ward equation. At real \(t>s\) the axial primaries \(w,w'\) of degree \(l\) have pairing \(\langle w,w'\rangle(t-s)^{-2h_l}\) for real polarizations, by the axial Ward identities and conjugation. Unequal degrees give zero, and axial derivatives differentiate this formula. Consequently
+\begin{equation}\label{7.2}
+         U_{n,w}o=w,\qquad
+         U_{n,w}w'=c_n\langle w,w'\rangle P^{2n}o,\qquad
+                            c_n=-1/(p)_{2n}
+\end{equation}
+for real \(w'\) of degree \(n\). Indeed the second output must have this axial degree by homogeneity, and the two-point identity, with
+\(\partial_s^{2n}(t-s)^{-p}=(p)_{2n}(t-s)^{-2n-p}\), fixes the scalar. We use the rising factorial \((p)_j=\prod_{i=0}^{j-1}(p+i)\). The charge acts only between degrees zero and \(n\) on the list. These computations use a reference one-particle module. No field of dimension \(\delta\) has been assumed to exist in B.
+
+\subsection{The form of the chain coefficients}
+
+For \(k\) two-slot fields \(F_i\) of fixed energies \(d_i\), put \(V_i=Y(F_i,e)\) and consider the formal series
+\begin{equation}\label{7.3}
+   \sum_{\lambda_1,\ldots,\lambda_{k-1}}
+       \langle\Omega,V_1Q_{\lambda_1}V_2\cdots
+                   Q_{\lambda_{k-1}}V_k\Omega\rangle
+        \prod_{i=1}^k t_i^{\lambda_{i-1}-\lambda_i-d_i},
+                              \qquad \lambda_0=\lambda_k=0 .
+\end{equation}
+The order is \(t_1>\cdots>t_k>0\). After the field factors this is a series in the independent ratios \(t_{i+1}/t_i\), with nonnegative real exponents in locally finite lists. Finite shifts of the exponents, products, Euler derivatives and division by any \(t_i-t_j\) with \(i\ne j\) are legitimate. For the last operation use the geometric series in the smaller over the larger variable. Each coefficient calculation involves only finitely many terms. Every charge equation holds in this calculus. Use~\eqref{6.5} between adjacent finite projections and sum over the places of the charge. An energy shift on either side of a cut gives exactly the same finite matrix after reindexing the grade at that cut. The two terms cancel, the end terms vanish, and each translated action is polynomial. This proves the Ward law without summing a high-point function. The global \(P\) at a vertex gives its ordinary derivative by~\eqref{2.1} and the translation law.
+
+A pairing of slots is a matching of the \(2k\) slots, with no edge inside a single vertex. For fixed ordered vertices it determines a graph \(\mathcal G\) with two incident edges at each vertex, possibly a double edge. Denote the product of the one-particle contractions on this pairing by \(L_\mathcal P\). Use the derivatives of the contractions for the indicated one-particle labels, and expand in the ordered ratios.
+
+\begin{lemma}\label{5}
+There are constants \(c_\mathcal G\), initially allowed to depend on the order, such that for all slot vectors~\eqref{7.3} equals
+\begin{equation}\label{7.4}
+                         \sum_{\mathcal P} c_{\mathcal G(\mathcal P)}
+                                                    L_\mathcal P .
+\end{equation}
+In particular each constant is independent of the degrees, derivatives and polarizations labelling the slots.
+\end{lemma}
+
+\begin{proof}
+First let each transverse degree in use occur twice, at different vertices, with its fixed unit \(u_l\) at both ends. For this configuration there is only one possible nonzero pairing. At the two vertices \(i,j\) of an edge of degree \(l\) write \(w_i,w_j\) for the series with one axial translation in the indicated slot. By the first two charges in~\eqref{7.1}, with \(F\) the original series,
+\[
+                   w_i+w_j=0,\qquad
+               t_i w_i+t_j w_j=-2h_l F .
+\]
+Thus \(w_i=-2h_l F/(t_i-t_j)\). Adding at each vertex gives its derivative. After division by the corresponding product of contractions all Euler derivatives vanish, leaving only a constant. The same two equations solve inductively for any axial derivatives at either occurrence. The intrinsic dilation at derivative order \(a\) has eigenvalue \(h_l+a\), so only lower-order data are needed. The result is the same constant times the differentiated product. If any degree occurs at just one vertex, translation and dilation instead force zero, even when it occurs twice there, since the total intrinsic weight is positive.
+
+Here is a transfer between arbitrary degrees which will also resolve repeated labels. Let the selected slot have degree \(l\), unit polarization \(w\) and derivative order \(a\). Take a fresh degree \(n>0\) and its fixed \(u_n\). If \(l=0\) use \(U=U_{n,u_n}\) and \(w=o\). If \(l>0\) use \(U=[U_{l,w},U_{n,u_n}]\). By~\eqref{7.2} the two endpoints alone are affected. The commutator kills degree zero. In both cases \(Uu_n=c_n P^{2n} w\), and on any harmonic of degree \(l\) the output is proportional to \(P^{2l}u_n\). The operator commutes with \(P\). Use the charge
+\begin{equation}\label{7.5}
+                (\operatorname{ad}(\pi_l K))^{2n} U .
+\end{equation}
+At its centre the image of \(P^a u_n\) is
+\[
+            c_n\prod_{j=1}^{2n}(a+j)(2h_l+a+j-1)\ P^a w .
+\]
+This nonzero coefficient follows from \(KP^m w=m(2h_l+m-1)P^{m-1}w\), since the localized lowering kills the input. At all other positions its translated action sends a degree \(l\) slot to a finite combination of axial derivatives of \(u_n\) and kills the unselected degrees. To put its centre at \(t_i\), replace \(\pi_l K\) in~\eqref{7.5} by \(\pi_l(K-2t_i D+t_i^2P)\). This is a polynomial linear combination of valid Ward equations.
+
+Replace the selected slot at \(i\) by \(P^a u_n\), and apply the centred identity. One term restores that slot with the displayed coefficient. Each other term changes one more occurrence of \(l\) to degree \(n\), with some derivatives. When degree \(l\) occurred exactly twice and all degrees were paired, this transfers the whole edge to degree \(n\). For the initial unit assignment with \(a=0\), the two-point Ward identity for that edge shows that its constant must be unchanged. Indeed the restoring term on the undifferentiated unit pairing is nonzero and the other term has the same graph with its already determined derivative rule. Using fresh intermediate degrees allows any assignment of distinct degrees to the edges. Interchanging the two slots at one vertex preserves the series, so the constant depends only on the graph.
+
+With constants so defined, the proposed sum~\eqref{7.4} satisfies every slot Ward identity used in this proof, by the two-point identity on each edge. Subtract it from the original series. For a degree occurring \(m_l\ge3\) times the transfer reduces \(\sum_l\max(0,m_l-2)\) strictly. This also applies if another slot of the selected degree occurs at the same vertex. For degrees occurring twice at different vertices the transfer can replace arbitrary polarizations at both ends by a fresh fixed one, up to the axial derivatives already allowed. Isolated degrees give zero in both formulas. The resulting induction, followed by linearity in the slots, proves the lemma.
+\end{proof}
+
+\subsection{Identifying the four-field constants}
+
+For \(k\le4\),~\eqref{7.3} on the axis is the expansion of an actual function. The first and last spectral variables next to the vacuum have their ordinary descendant expansions. One way to justify the simultaneous interpretation, including for arbitrary derivative labels, is the following. Fix \(t_2,t_3\) with \(t_2>t_3>0\). In the four-field case the inner and reflected outer pair vectors are norm analytic in \(t_4\) and \(t_1^{-1}\) near zero. Their Gram kernels are real analytic by B, in charts at infinity with primary factors removed and finite jets for descendants. Analyticity in norm follows by taking finite differences in the two slots of the Gram kernel, then using its convergent double Taylor series to bound the vector Taylor remainder in norm. Their Taylor coefficients are the one-field grades at the ends by~\eqref{2.1} and its adjoint. At each fixed pair of these end grades the middle expansion converges by B with those two finite fields at zero and infinity. Thus equality of the formal series implies equality of the axial values, first near these endpoints and then everywhere in the chamber by real analyticity. The argument with fewer fields uses the same vacuum and adjoint equations.
+
+For the lowest field \(A=F(o,o)\),~\eqref{7.4} now gives a sum of products of \(g_{ij}\) on the line. In fact it gives the same formula off the line. Apply arbitrary global translation derivatives to the individual fields before using the lemma. By the total two-slot action, this differentiates the same products in all directions, with unchanged constants. We have equality of every Taylor coefficient at a separated axial configuration. Both sides are real analytic and the labelled configuration space is connected, which gives the claim.
+
+At four points the three products with double edges and the three with a single cycle are linearly independent off the line. The six distances of a nondegenerate tetrahedron range over an open set, and the products are different monomials in their inverses. Comparing with~\eqref{1.1} thus determines the coefficient of each individual graph. At two and three points there is just one graph each.
+
+\section{All orders and integrality}\label{sec:8}
+
+For two, three and four elementary fields the constants \(c_\mathcal G\) of lemma~\ref{5} are now precisely the Wick constants with weight \(N\) per cycle. At three vertices the simple cycle has eight slot assignments. At four vertices there are four assignments for a graph of two double edges and sixteen for a connected cycle. Thus the coefficients just found, divided by the respective multiplicities, give \(N^{\#\text{cycles}}\). At two vertices the assertion follows from~\eqref{2.2}.
+
+We next compare adjacent positions in~\eqref{7.3} at arbitrary length, still in the formal calculus. For distinct transverse degrees put \(F_{ab}=F(u_a,u_b)\), writing a mode number also as \(a\) or \(b\). These are primaries for the axial conformal algebra. They are self-conjugate on the axis since the polarizations are real and transverse. For disjoint modes \(a,b,c,d\), the two ordered limits
+\[
+         \lim_{t\downarrow0} Y(F_{ab},te)F_{cd},\qquad
+         \lim_{t\downarrow0} Y(F_{cd},te)F_{ab}
+\]
+exist in norm and are equal. With shared modes we have
+\begin{align}
+       \lim_{t\downarrow0} t^{2h_a}Y(F_{ab},te)F_{ac}
+                      &=F_{bc},\qquad a,b,c\ \text{distinct},
+                                                    \nonumber\\
+       \lim_{t\downarrow0} t^{2(h_a+h_b)}Y(F_{ab},te)F_{ab}
+                      &=N\Omega .                     \label{8.1}
+\end{align}
+Here only the actual functions through order four have been used. In the disjoint case there is no internal contraction in either pair. Its reflected norm has a finite limit and the cross inner product of the orders has that same limit by the two-slot Wick formula. The fixed radial expansion has nonnegative squared norms at each power, so there are no grades below the sum of the energies and the limit is the component at the sum. For a single shared slot the rescaled norm squared and the overlap with \(F_{bc}\) both tend to \(N\), since the only singular line inside the pair is the contraction \(t^{-2h_a}\). Every other term is regular in the pair separation on its own side. For two shared slots the result follows from the vacuum coefficient and the positive gap. All these estimates also follow by expanding the finitely many diagrams, without using positivity of a higher-order continued Wick formula.
+
+To determine \(c_\mathcal G\) in general put a distinct transverse degree on each edge of the graph, with equal unit harmonics at its two ends. In~\eqref{7.4} just one pairing is then nonzero. Pick adjacent vertices \(i,i+1\) and give their points coordinates \(1,r\), \(0<r<1\). Fix the powers of all exterior \(t_j\), \(j\ne i,i+1\). Reading from the two ends in~\eqref{7.3} fixes every grade except \(\lambda_i\). The remaining one-variable series is exactly
+\[
+                      \langle u,Y(F_i,e)Y(F_{i+1},r e)v\rangle
+\]
+for two fixed finite states, or zero if an exterior grade is absent. This step can be made before putting \(t_i=1\) by keeping the common homogeneity. The series converges by B. Multiply by \((1-r)^{\sum 2h_a}\) over shared edges of the two selected vertices and let \(r\uparrow1\). The cut about \(r e\) gives the above disjoint product or~\eqref{8.1}, now inserted at \(e\). Indeed the fixed finite leading grade gives a continuous matrix element at that centre, and the remaining grades are suppressed uniformly in a small neighbourhood using the separating sphere.
+
+On the product in~\eqref{7.4} the directly shared factors have been cancelled. At fixed exterior powers only finitely many terms of the remaining binomial products occur, as is seen by bounding their nonnegative indices first at the two outermost vertices and then successively towards the selected pair. Setting \(r=1\) therefore gives the merged product at these same coefficients. The product after merging has a nonzero leading monomial. Comparing with the finite-state calculation shows that interchanging adjacent disjoint vertices preserves the constant. Fusing a single shared edge gives the constant for the shortened cycle, while removing a double edge gives \(N\) times the remaining constant. Indeed the exterior powers after either operation are exactly those of the remaining chain, with the merged vertex at one, or with a vacuum insertion there. Choosing two linked vertices with the fewest intervening vertices allows them to be made adjacent by disjoint interchanges. Repeating the reductions proves
+\begin{equation}\label{8.2}
+                            c_\mathcal G=N^{\#\text{cycles}}
+\end{equation}
+at every order. Only a single infinite sum was used at a time in the comparison. The identity of formal series now applies to arbitrary derivatives and repeated labels by the lemma.
+
+\subsection{A finite negative norm if the rank is nonintegral}
+
+Take \(2m\) distinct modes, divided into two lists of \(m\) each. For a matching \(P\) between the lists build a vector \(Z_P\) from the vacuum by applying the \(V_{F_{ab}}\) for its edges in any fixed order, after each operation projecting to the previous energy plus \(h_a+h_b\). Its pairing with \(Z_Q\) is a coefficient of~\eqref{7.3} by axial self-conjugacy. The specified exponents are zero on the ket and \(-2(h_a+h_b)\) at each bra vertex. Each mode must be contracted across the two halves. These exponents select precisely the leading term of every axial contraction by nonnegativity of the ratio indices. Equation~\eqref{8.2} therefore gives
+\[
+               \langle Z_Q,Z_P\rangle=N^{c(Q,P)} .
+\]
+The alternating combination over the \(m!\) permutations has norm squared
+\begin{equation}\label{8.3}
+              m!\sum_{\sigma\in S_m}\sgn(\sigma)N^{\cyc(\sigma)}
+                         =m!\prod_{i=0}^{m-1}(N-i).
+\end{equation}
+The identity follows by inserting the last letter, either as a new cycle or at one of \(m-1\) places in the preceding cycles with the opposite sign. At a noninteger \(N>1\) take \(m=\lfloor N\rfloor+2\). The right side is strictly negative. The contradiction uses only positive norms of finite vectors in the postulated completion.
+
+\subsection{The sector and its sharp OPEs}
+
+For a positive integer \(N\), the ordinary theory of \(N\) massless copies realizes the data. In the sector of its sum of squares every state is a linear combination of normal products of derivative slots connected by index lines. This span is closed under the projected OPE by Wick contraction.
+
+In any proposed completion at this \(N\), take the span \(\mathcal L\) of chains of \(Q_\lambda Y(F,e)\) acting on the vacuum along the fixed axis for all two-slot fields \(F\). The corresponding span in the free realization is isometric to it. Indeed their inner products are coefficients of~\eqref{7.3}, with the adjoint insertion at \(e\) given by the same finite combination of elementary fields on both sides. Equations~\eqref{7.4} and~\eqref{8.2} give equality of these coefficients. Positivity identifies the linear relations, including all possible null combinations at small \(N\). No product at coincident unit points without intervening projections is involved.
+
+Commute the conformal algebra through the chains, reindexing projections by the fixed shifts. The local actions at \(e\) preserve the space of elementary fields and agree on the two sides. Thus \(\mathcal L\) is conformally invariant in the algebraic sense. It is also invariant under conjugation with a reflection fixing the axis. Rotations act on the finite levels, so the isometry intertwines the elementary insertions with arbitrary directions, and all reflected conjugations. The elementary states themselves belong to \(\mathcal L\) by their vacuum components.
+
+Here is the step to arbitrary left factors. Induct on the chain length of a homogeneous \(u\) in \(\mathcal L\), assuming that \(Q_\mu Y(u,e)w\) stays in the span for \(w\) there and is identified by the isometry. For elementary \(F\) and any finite dual \(b\), consider
+\[
+             \langle b,Y(F,(1+\epsilon)e)Y(u,e)w\rangle,
+                           \qquad 0<\epsilon<1 .
+\]
+The cut about zero gives the free answer when \(b\) is in the span, and zero when \(b\) is orthogonal to it. This follows first at every grade and then by the assumed four-point sewing. In the cut about \(e\) the coefficient of \(\epsilon^{\nu-d_F-d_u}\) is the matrix element of
+\[
+                         Y(Q_\nu Y(F,e)u,e)w
+\]
+against \(b\). These coefficients are unique, by absolute convergence at a fixed small positive argument and local finiteness of the union of the two spectra. Hence each output grade lies in the span and has the required identification. This proves the induction. It follows that \(\mathcal L\) is exactly the sector generated by \(A\). In one direction \(A\) is elementary, and in the other every two-slot label already occurs in the span of pairs and their translated derivatives in section~\ref{sec:2}. In the free realization the entire two-slot module is already generated by the measured pair. The resulting isomorphism is unique by generation.
+
+For clarity this identification yields the simultaneous estimate in theorem~\ref{1} directly. At fixed external particle numbers every stage of a finite Wick contraction involves a bounded number of slots. At a vertex the one-particle maps between pairs of disjoint boundary legs, with adjunction for an outgoing leg, are contractions. Indeed the inclusion of one ball into the other chart acts on the translated one-particle kernel by conformal transport. A ball-preserving change of frame is unitary by the kernel, and a concentric inclusion acts by \(\exp(-sD)\), \(s>0\). Every strict inclusion reduces to this case by taking the hyperbolic centre to zero. The Wick maps on bounded particle stages are bounded multilinearly. For each pairing, contract all mutual slots of two tensors at once. This is composition of two Hilbert--Schmidt maps with a tensor product of one-particle contractions between them, costing at most the product of the Hilbert norms. Repeat with the merged tensor. Disconnected factors use tensor products. There are only finitely many pairings and normalization factors, and a point field can be placed in a small auxiliary ball.
+
+Inserting a boundary identity preserves the free answer by composition of the one-particle maps and symmetrization of the crossing lines with the Fock normalization. All intermediate vectors are in the closed sector by grade closure. Reserve a collar of log-width \(c_i>0\) at every prescribed cut. The error of its factor \(\exp(-c_iD)\) above \(E_i\) is at most \(\exp(-c_i E_i)\). The vertex bounds and telescoping give the stated estimate, uniformly in small neighbourhoods of each strict geometry. A finite cover gives the compact version. Reserving the factors also gives absolute summation after contraction at each grade since the sector spectrum is integral. Thus all these trees yield the same functions.
+
+Reflection positivity is the Gram identity in the free state space. It includes mixed lengths, conformal transport to a hyperplane with the spin and derivative adjoints, and compactly supported smearings on separated configurations by norm integration. The massless one-particle measure is supported in the forward cone and locally finite in spacetime dimension \(d\ge3\). In a Wick graph every edge momentum runs forward from an earlier to a later vertex. Its energy is bounded by the sum across any cut traversed by that edge, a partial sum of external energies. Thus the pushforward of the product measures has polynomial growth, also with fixed derivative factors. This gives the holomorphic ordered tube and tempered positive-energy boundary values. The Wightman inequalities are the Fock inequalities and spacelike commutation follows from the scalar commutator and its derivatives~\cite{DR}. This completes theorem~\ref{1}.
+
+\section{Multiplicity and finite reflection tests}\label{sec:9}
+
+Two consequences concern measurements in which only the original scalar appears. The first allows the cubic to vary. The second uses the polynomial Wick prescription at higher orders as a separate test.
+
+\begin{corollary}\label{6}
+For \(N\ge1\) keep only the two- and four-point functions in~\eqref{1.1}. Among B completions the minimum multiplicity of scalar primaries of energy \(p\) is one at integral \(N\) and two at nonintegral \(N\).
+\end{corollary}
+\begin{proof}
+Even without the cubic, the pair-pair Gram kernel fixes
+\[
+                  B_0=\tfrac14 Q_pY(A,e)A .
+\]
+It is an \(e\)-independent real scalar primary of norm squared \(2N\). Indeed the identification in section~\ref{sec:2} applies on the closed span of pairs alone. Its energy-\(p\) component is the two-slot diagonal, annihilated by all lowerings. If the scalar multiplicity is one, then \(B_0=\pm A\). After a possible change of sign of \(A\) the cubic coefficient is \(4\|A\|^2=8N\). Theorem~\ref{1} gives integrality.
+
+For integral \(N\) take the invariant sector of the \(N\) massless fields under orthogonal changes of copy basis. Its only scalar primary at this energy is the trace square. For nonintegral \(N\) the one-copy construction in the introduction, restricted to even parity in the massless field, has just its square and the added generalized free scalar at energy \(p\). Both sectors obey B by the free construction and orthogonal projection onto invariants.
+\end{proof}
+
+\begin{corollary}\label{7}
+Let \(N>1\) be nonintegral and \(m=\lfloor N\rfloor+2\). Prescribe also the higher functions of \(A\) by polynomial continuation of the Wick rule. The reflected kernels on words of length at most \(m-1\), including mixed lengths, are positive semidefinite. There is a finite linear combination of scalar words with strictly negative reflected square using at most \(2m\) fields per word. If \(m\le d+1\), at most \(2m-1\) suffice. The points in each word can be taken distinct and strictly inside the ball.
+\end{corollary}
+\begin{proof}
+In \(2r\) open slots the pairing metric can be written
+\begin{equation}\label{9.1}
+ N^{c(P,Q)}=\sum_{\pi\succeq P,Q}
+                       \prod_{j=0}^{|\pi|-1}(N-j).
+\end{equation}
+Here \(\pi\) is a set partition coarser than both pairings. For positive integers count exact equality patterns of the indices. Then use the polynomial identity. Each partition contributes its weight times a rank-one positive matrix. When \(r\le m-1\) all weights are nonnegative. Expand the words into open slots and pair the resulting vectors as in section~\ref{sec:2}. This proves the first assertion.
+
+For the upper bounds use normal products as auxiliary expressions in the continued Wick rule. In all arguments involving limits, the rule has a continuous realization with a possibly indefinite form. Up to a fixed word length take the finite sum of the one-particle tensor powers with the pairing labels, give the labels an ordinary Euclidean norm and use the finite matrix in~\eqref{9.1} for the form. A word in the ball is the finite sum over its internal contractions, with the remaining waves and pairing labels symmetrized. Every identity here follows also by polynomial continuation from large integers. In particular the contractions with a spectator in this proof are computed explicitly.
+
+Write \(S(u,v)\) inside normal products for a pair of creation slots joined by one index line. Every normal product of \(r\) such pairs of finite waves belongs to the norm closure, for this auxiliary norm, of linear combinations of scalar words of length at most \(2r\). To see this, first produce a single two-slot insertion at a specified centre in the presence of any fixed separated spectators. For two nearby \(A\)'s subtract their double contraction, leaving the single contraction with coefficient \(4g\) and a regular Taylor series. The angular coefficient of order \(j\) at radial power \(j-p\) gives the corresponding derivative in the first slot, since even with spectator contractions it is harmonic there. All the regular terms at that power have lower angular order. Moving the centre gives total derivatives and hence every pair of finite slots. These operations are limits of finite linear combinations at distinct positions. Indeed the finitely many spectator kernels and uncontracted waves are analytic in the auxiliary norm at the centre. Angular integrals are limits of finite sums and derivatives are limits of finite differences.
+
+Use this extraction at \(r\) separated centres, one at a time. To keep only the normal product, subtract all terms having a contraction between centres. They have at most \(r-1\) remaining pairs, joined according to the open paths, and scalar factors from contractions and loops. By induction they require at most \(2r-2\) scalar insertions. The induction allows waves at different positions on the same line, by their norm convergent one-particle Taylor series in the ball. The uncontracted product extends continuously to coincident centres, so we can take all finite waves at zero. This proves the closure assertion, starting from the vacuum. Moreover a pair \(S(o,v)\) for \(v\) in the span of \(o,P_\mu o\) needs only one insertion, by the field and its first derivatives. If such a pair is present in the product, the cost is at most \(2r-1\), since the subtractions still cost at most \(2r-2\).
+
+Form the determinant of \(S(u_i,v_j)\) for two lists of \(m\) independent real finite waves, with normal products in every term. With \(2m\) distinct orthonormal waves its square is~\eqref{8.3} by direct contraction. For \(m\le d+1\) take \(u_1=o\) and the second list orthonormal in the span of \(o,P_\mu o\). The first list may overlap the second but is itself orthonormal. Every determinant term now has one pair of cost one. The square of the entire determinant is still a positive constant times \(\prod_{j=0}^{m-1}(N-j)\). Indeed the squared norm of the determinant is a polynomial of degree at most \(m\) by counting loops. It vanishes at zero and at every integer \(1,\ldots,m-1\) by the rank of the copy contraction. At \(N=m\) the creation polynomial is the product of the two determinants of the wave lists against the \(m\) copies. Each determinant is nonzero by independence within its list, and their product is nonzero in the symmetric algebra. Its Fock square is strictly positive. This proves the sign assertion also with the shorter words. Continuity of the form gives strict negativity for an actual finite linear combination by approximation.
+\end{proof}
+
+For example at \(N=3/2\) the smaller four-slot metric eigenvalue is \(3/4\), while the six-distinct-mode determinant with \(m=3\) has square \(-9/4\). There is a direct check of the shorter bound in this example. Choose both lists equal to \(o,P_1o/\sqrt p,P_2o/\sqrt p\). At \(N=3\) the creation polynomial is \(\det(X)^2\) for a \(3\) by \(3\) matrix of independent creation variables. Its square is \(144\). Indeed the six identical permutation pairs contribute \(6\cdot 2^3\), the nine unordered pairs differing by a transposition contribute \(9\cdot 2^2\cdot 2\), and the six remaining unordered pairs contribute \(6\cdot 2^2\). These monomials are distinct, as each union contains at most one alternating cycle of length greater than two. Thus the continued square is \(24N(N-1)(N-2)\), equal to \(-9\) at \(N=3/2\). The first row of the determinant costs only a field or its first derivative. Five scalar insertions per side suffice for approximation.
+
+The last corollary concerns the specific higher functions just prescribed. Theorem~\ref{1} has a different quantifier. It excludes every B completion with the measured cubic, regardless of how its higher functions might have been chosen.
+
+\begin{proposition}\label{8}
+For the continued Wick functions of corollary~\ref{7}, four insertions per side suffice for a negative test when \(1<N<2\) and \(f_d(N)<0\), where
+\[
+\begin{array}{c|l|r}
+d& f_d(N)&c_d\\ \hline
+3&5N^3+20N^2-4N-32&248832000\\
+4&4N^3+15N^2-8N-28&3057647616\\
+6&7N^3+25N^2-20N-52&63700992000
+\end{array}
+\]
+In particular this applies at \(N=11/10\) in all three dimensions and at \(N=3/2\) in dimension six.
+\end{proposition}
+\begin{proof}
+First use integral rank. Write \(u,y_i,z_{ij}\) for the vectors of creation variables across copies for the waves \(o,P_i o/\sqrt p,P_iP_j o/p\), respectively. The first two levels are orthonormal. The third level is traceless and has Gram matrix \(2d/p\) times the orthogonal projector onto symmetric traceless tensors, by expanding the one-particle kernel. Set
+\[
+ s=u\cdot u,\quad x_i=u\cdot y_i,\quad X_{ij}=y_i\cdot y_j,\quad
+ Z_{ij}=u\cdot z_{ij},\qquad t=\tr X .
+\]
+Take the following five normal products, with repeated indices summed:
+\[
+ st^2,\qquad t x_i x_i,\qquad x_iX_{ij}x_j,\qquad
+ s X_{ij}(X_{ij}+Z_{ij}),\qquad x_i Z_{ij}x_j .
+\]
+Each uses at most four insertions in the closure argument above. Indeed \(s,x_i,X_{ij}+Z_{ij}\) are jets of a single field up to constants, hence so is \(t\). Any other pair costs two. Subtracting contractions between the three pairs costs at most four.
+
+Their Gram determinant is
+\[
+                c_d N^5(N-1)^3(N+2)^4 f_d(N).
+\]
+Here are explicit arithmetic instructions to verify the factorization. At each rank \(r=1,2,3\) replace \(z_{ij}\) by
+\(\sqrt{2d/p}\,[(h_{ij}+h_{ji})/2-\delta_{ij}h_{kk}/d]\)
+with independent orthonormal variables \(h\). For each monomial with exponent list \(\alpha\) let \(v_\alpha\) be its column of five coefficients. Sum \(\alpha!\,v_\alpha v_\alpha^{\rm t}\) to get \(G_r\). Each entry has degree at most three in the rank and vanishes at zero by loop counting. Thus the displayed result follows by taking the determinant of
+\[
+ \tfrac12 N(N-2)(N-3)G_1-\tfrac12 N(N-1)(N-3)G_2+
+ \tfrac16 N(N-1)(N-2)G_3 .
+\]
+The negative determinant implies a strictly negative direction, which persists under finite approximation.
+\end{proof}
+
+\section{Conclusion}
+
+For the polynomial data~\eqref{1.1} in every \(d\ge3\), the two- and four-point measurements allow a continuous range of parameters. Recording the cubic selects a particular dimension-\(d-2\) state in the measured pair. The four-point equations with arbitrary fourth fields then determine a singular bilinear product. The harmonic equations at two separations and the integrality of the shifts in the current calculation were essential to this determination.
+
+The norm testing \(N\) is a finite norm in the proposed completion, although the number of insertions used to compute it can grow without bound. Its sign and the uniqueness of the projected products depend on common data for all mixed tests. No step identifies finite external crossing with these full equations.
+
+As a consequence, even the one-field completion problem in this family has no test consisting of a fixed finite list of real polynomial constraints in the measurements and a fixed finite number of real auxiliary variables. Projection and restriction to the polynomial curve~\eqref{1.1} would give a semialgebraic set in \(N\) by real quantifier elimination~\cite{BCR}. The set of positive integers is not semialgebraic. This leaves open tests using unbounded auxiliary dimension. For general data with different singular OPEs, the sufficiency of mixed four-point equations for simultaneous convergence also remains open.
+
+\begin{thebibliography}{99}
+\bibitem{NST}
+N.M.~Nikolov, Y.S.~Stanev and I.T.~Todorov,
+Four-dimensional CFT models with rational correlation functions,
+J. Phys. A \textbf{35} (2002) 2985.
+\href{https://arxiv.org/abs/hep-th/0110230}{arXiv:hep-th/0110230}
+
+\bibitem{NRT}
+N.M.~Nikolov, K.-H.~Rehren and I.~Todorov,
+Harmonic bilocal fields generated by globally conformal invariant scalar fields,
+Commun. Math. Phys. \textbf{279} (2008) 225.
+\href{https://arxiv.org/abs/0704.1960}{arXiv:0704.1960}
+
+\bibitem{BNRT}
+B.~Bakalov, N.M.~Nikolov, K.-H.~Rehren and I.~Todorov,
+Unitary positive-energy representations of scalar bilocal quantum fields,
+Commun. Math. Phys. \textbf{271} (2007) 223.
+\href{https://arxiv.org/abs/math-ph/0604069}{arXiv:math-ph/0604069}
+
+\bibitem{BNQ}
+B.~Bakalov, N.M.~Nikolov, K.-H.~Rehren and I.~Todorov,
+Infinite dimensional Lie algebras in 4D conformal quantum field theory,
+J. Phys. A \textbf{41} (2008) 194002.
+\href{https://arxiv.org/abs/0711.0627}{arXiv:0711.0627}
+
+\bibitem{BR}
+D.J.~Binder and S.~Rychkov,
+Deligne categories in lattice models and quantum field theory, or making sense of \(O(N)\) symmetry with non-integer \(N\),
+JHEP \textbf{04} (2020) 117.
+\href{https://arxiv.org/abs/1911.07895}{arXiv:1911.07895}
+
+\bibitem{MZ}
+J.~Maldacena and A.~Zhiboedov,
+Constraining conformal field theories with a higher spin symmetry,
+J. Phys. A \textbf{46} (2013) 214011.
+\href{https://arxiv.org/abs/1112.1016}{arXiv:1112.1016}
+
+\bibitem{AD}
+V.~Alba and K.~Diab,
+Constraining conformal field theories with a higher spin symmetry in \(d>3\) dimensions,
+JHEP \textbf{03} (2016) 044.
+\href{https://arxiv.org/abs/1510.02535}{arXiv:1510.02535}
+
+\bibitem{PRER}
+D.~Pappadopulo, S.~Rychkov, J.~Espin and R.~Rattazzi,
+OPE convergence in conformal field theory,
+Phys. Rev. D \textbf{86} (2012) 105043.
+\href{https://arxiv.org/abs/1208.6449}{arXiv:1208.6449}
+
+\bibitem{KQR1}
+P.~Kravchuk, J.~Qiao and S.~Rychkov,
+Distributions in CFT. Part I. Cross-ratio space,
+JHEP \textbf{05} (2020) 137.
+\href{https://arxiv.org/abs/2001.08778}{arXiv:2001.08778}
+
+\bibitem{KQR2}
+P.~Kravchuk, J.~Qiao and S.~Rychkov,
+Distributions in CFT. Part II. Minkowski space,
+JHEP \textbf{08} (2021) 094.
+\href{https://arxiv.org/abs/2104.02090}{arXiv:2104.02090}
+
+\bibitem{East}
+M.~Eastwood, Higher symmetries of the Laplacian, Ann. Math. \textbf{161} (2005) 1645.
+\href{https://arxiv.org/abs/hep-th/0206233}{arXiv:hep-th/0206233}
+
+\bibitem{Bek}
+X.~Bekaert, Singletons and their maximal symmetry algebras.
+\href{https://arxiv.org/abs/1111.4554}{arXiv:1111.4554}
+
+\bibitem{Boch}
+J.~Noguchi, A brief proof of Bochner's tube theorem and a generalized tube.
+\href{https://arxiv.org/abs/2007.04597}{arXiv:2007.04597}
+
+\bibitem{DR}
+M.~D\"utsch and K.-H.~Rehren, Generalized free fields and the AdS-CFT correspondence,
+Ann. Henri Poincar\'e \textbf{4} (2003) 613.
+\href{https://arxiv.org/abs/math-ph/0209035}{arXiv:math-ph/0209035}
+
+\bibitem{BCR}
+J.~Bochnak, M.~Coste and M.-F.~Roy, \emph{Real Algebraic Geometry},
+Ergebnisse der Mathematik und ihrer Grenzgebiete, vol.~36,
+Springer, Berlin (1998).
+
+\bibitem{WZ36}
+W.~Zeng,
+\href{https://fresent2.github.io/papers/multiple-ope-completion/}{\emph{Multiple OPEs and obstructions to CFT completion}}, preprint (2026).
+
+\bibitem{WZ41}
+W.~Zeng,
+\href{https://fresent2.github.io/papers/nonintegral-scalar-crossing/}{\emph{Scalar crossing and nonintegral rank in CFT}}, preprint (2026).
+
+\end{thebibliography}
+\end{document}

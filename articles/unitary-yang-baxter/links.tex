@@ -1,0 +1,71 @@
+\section{Closure, algebra towers and link information}\label{sec:12}
+
+\subsection{Markov moves and the choice of trace}
+
+For $b\in B_n$ let $\rho_{R,n}(\sigma_i)=R_i$. Operators on disjoint sites commute, the braid equation handles neighboring generators, and unitarity supplies inverses. Thus $\rho$ is a representation. Let $w$ denote the signed exponent sum. For an enhancement \eqref{5.1}, set
+\begin{equation}\label{12.1}
+ I(\widehat b)=\alpha^{-w(b)}\beta^{-n}\Tr\big(\rho_{R,n}(b)\mu^{\otimes n}\big).
+\end{equation}
+The compatibility equation makes $\mu^{\otimes n}$ commute with the whole braid algebra. Hence cyclicity proves conjugation invariance, including the exponent factor. For $\delta=\pm1$, the matrix of $b\sigma_n^\delta$ is $(\rho(b)\otimes I)R_n^\delta$. Trace out site $n+1$, pulling $\mu^{\otimes n}$ to the right of the partial trace by cyclicity on the last site for its own weight. The result before normalization is
+\[
+ \Tr\big(\rho(b)(I^{\otimes(n-1)}\otimes L_\delta(\mu))\mu^{\otimes n}\big)
+ =\alpha^\delta\beta\Tr\big(\rho(b)\mu^{\otimes n}\big).
+\]
+The extra factor in the normalization is $\alpha^{-1}\beta^{-1}$ for a positive stabilization and $\alpha\beta^{-1}$ for a negative one. Both cancel. Markov's theorem proves invariance of oriented links \cite{Turaev,KT}.
+
+The unknot has value $D_\mu=\Tr\mu/\beta$. The raw convention \eqref{12.1} is multiplicative under split union by taking disjoint braids. When $D_\mu\ne0$ division by $D_\mu$ gives unknot value one and split-union factor $D_\mu$. When $D_\mu=0$ no such division is used. For example the signed flip with equal-label coefficients $1,-1$ has this feature. Simultaneous rescaling of $\mu,\beta$ changes nothing. Replacing $(\mu,\alpha)$ by $(-\mu,-\alpha)$ multiplies the value by $(-1)^c$ for $c$ components, since $w+n\equiv c\bmod2$.
+
+Negating all braid letters gives a mirror $mL$. Reading the word backwards, with signs retained, gives full orientation reversal $rL$, by a half turn about the horizontal axis in the projection plane and reversal of the arrows. Consequently, with the order of subscripts $R,\mu,\alpha,\beta$,
+\begin{align}
+ I_{R,\mu,\alpha,\beta}(mL)&=I_{R^{-1},\mu,\alpha^{-1},\beta}(L),\notag\\
+ I_{R,\mu,\alpha,\beta}(rL)&=I_{R^t,\mu^t,\alpha,\beta}(L).\label{12.2}
+\end{align}
+The latter identity follows by transposing the trace. Transposition preserves the enhancement equations by cyclicity on the traced site. For Hermitian $\mu$ and real $\beta$, the combination $rm$ conjugates the value, since $b^{-1}$ represents $rmL$, $R$ is unitary and $|\alpha|=1$.
+
+Every unitary braid solution also gives a canonical positive normalization after an explicit change of crossing. With $T=U|T|$ the polar decomposition, put
+\begin{equation}\label{12.3}
+ R^\circ=R(U^*\otimes I),\qquad
+ \mu^\circ=|T|^{-1},\qquad \alpha=\beta=1 .
+\end{equation}
+Theorem~\ref{9} guarantees that these expressions exist. Each crossing exchanges two $T$ labels and gains the inverse phase of the first input label. Both sides of a positive braid relation multiply the same three phases. The new solution has partial trace $TU^*=|T|$ and hence the stated enhancement by theorem~\ref{11}. A common phase of $R$ cancels in $R^\circ$ and a local unitary change of basis transports all data. The unknot value is strictly positive. This construction uses a new crossing when the phases vary across sectors. It does not imply existence of a Markov trace of the specified form on the original braid algebra when \eqref{5.1} fails.
+
+For any $p_R(x)=\sum_j c_j x^j$ annihilating $R$, insertion of $p_R(R_i)=0$ between fixed braids gives
+\begin{equation}\label{12.4}
+ \sum_j c_j\alpha^j I(\widehat{b_1\sigma_i^j b_2})=0 .
+\end{equation}
+Distinct eigenvalues alone give no tower identification. In the qutrit example the minimal polynomial is $(x-1)(x^2+1)(x^2-\sqrt2 x+1)$. Its five roots preclude the usual quadratic Hecke and Temperley--Lieb generators and the cubic BMW generator, even after a common scalar change. We next describe the tower itself.
+
+\subsection{A direct sum of two sectors}
+
+Suppose the pure crossings of $R_e(C;u,v)$ have block enhancements at $\alpha=\beta=1$ and the plane weight is scalar. On a word in $W,U$, apply $Y^e$ to each $W$ site once per $U$ site to its left. This word-dependent unitary removes $Y^e$ from both mixed maps. It leaves the equal-type maps unchanged by the symmetry of $B$. Next multiply this change of basis by $(t/u)^j$, where $t^2=uv$ and $j$ is the number of pairs in which a $U$ precedes a $W$. Conjugation changes the two mixed factors to $t,t$. The weight commutes with this change of basis. It intertwines all generators at each fixed $n$, and is generally not a common tensor power. After extracting $t$ the resulting braid generator is the ordinary direct sum of $t^{-1}B$ and $t^{-1}C$. For generated $C$ this gives a generated representative at the level of braid equivalence, a distinction related to \cite{LPW,MR26}.
+
+Write $L_A$ for the oriented sublink on components in $A$ and use the value one on the empty link. With $\ell(A,A^c)$ the sum of pairwise linking numbers across the partition, the result is
+\begin{equation}\label{12.5}
+ I(L)=\sum_{A\subseteq\pi_0(L)} (uv)^{\ell(A,A^c)}
+ I_B(L_A)\, I_C(L_{A^c}).
+\end{equation}
+Indeed only words fixed by the braid permutation enter the trace. These assign one sector per component. Deleting the strands of the other colour gives the two monochromatic braids. The signed number of mixed crossings is $2\ell(A,A^c)$, proving the formula. Reversing selected components changes the sign of the linking numbers on pairs with one reversed endpoint and reverses their arrows in each pure sublink. This describes individual reversals without a general assumption of reversibility. The same proof gives a sum over assignments to any number of sectors whose different colours cross by scalar flips.
+
+The Bell contribution can be identified without a knot census. In the normalization $P_{\bigcirc}=1$ let $P$ satisfy $v^{-1}P_+-vP_-=zP_0$, and write $V(x)=P(x^2,x-x^{-1})$. Since $B+B^{-1}=\sqrt2 I$ and its unknot is $\sqrt2$, the oriented skein identity and uniqueness by the descending-diagram recursion give
+\begin{equation}\label{12.6}
+ I_B(L)=\sqrt2\,P_L(\ii,-\ii\sqrt2)
+ =\sqrt2\, V_L(-e^{\ii\pi/4})
+\end{equation}
+for nonempty $L$. The split-union factor agrees as well. Equivalently, the projections $p_j=(I+P_j)/2$ satisfy $p_j p_{j\pm1}p_j=p_j/2$ by anticommutation, giving the Temperley--Lieb relation with loop modulus $\sqrt2$. This Bell representation and its Jones specialization are classical \cite{FRW,Jones}.
+
+Let $D_k(B)$ be its braid-image algebra with $D_0(B)=D_1(B)=\C$. The monomials $P_1^{a_1}\cdots P_{k-1}^{a_{k-1}}$ for $a_i=0,1$ form a basis by Pauli orthogonality. The commutator over $\F_2$ is the path adjacency form. Its radical is zero for odd $k$ and is generated by the alternating vector $(1,0,1,\ldots,1)$ for positive even $k$, by the recurrence $a_{j-1}=a_{j+1}$ with zero boundary. Thus $D_k(B)$ is $M_{2^{(k-1)/2}}$ for odd $k$, and two copies of $M_{2^{(k-2)/2}}$ for positive even $k$. In the latter case the two central projections have equal rank since the nontrivial central Pauli word is traceless.
+
+\begin{proposition}\label{30}
+For $R=R_0(1;1,-1)$ and $n\ge3$ the actual image algebra is
+\begin{equation}\label{12.7}
+ D_n(R)\cong\bigoplus_{k=0}^n M_{\binom nk}(\C)\otimes D_k(B).
+\end{equation}
+At level two it is $\C^5$. In \eqref{12.7} the enhanced trace at occupancy $k$ is the matrix trace on the word index times $2^{-k/2}$ times the ordinary defining trace of $D_k(B)$ on $W^{\otimes k}$.
+\end{proposition}
+\begin{proof}
+The projections onto a pair of plane sites and a pair of line sites are spectral projections of a crossing. Conjugating by braids gives the corresponding diagonal tests on any pair of positions. For a word of length at least three some pair has equal type. Its type and the outcomes of the tests with each remaining position determine the entire word. The tests commute, so each word projection belongs to $D_n(R)$. Adjacent unlike exchanges then supply every matrix unit between words of a fixed weight by preserving the ordered plane tensor factors, up to known scalar phases. On the word with all plane sites first, one has the entire algebra $D_k(B)$. Conversely on any two word spaces the only nonscalar actions after identifying the ordered plane sites are the plane crossings. This gives equality. The trace formula follows from the tensor-product weight, and the five spectral projections give the second level.
+\end{proof}
+
+The inclusions are the concrete maps $x\mapsto x\otimes I$. From level three onward appending a line preserves $k$ and its simple label, while appending a plane site uses $D_k(B)\subset D_{k+1}(B)$. Between positive even and odd levels each existing adjacent simple pair is linked once, as follows from the matrix sizes and the two central projections. The step from $k=0$ to $1$ also has multiplicity one. At the two-to-three step the mixed pair splits into its two one-dimensional exchange eigenspaces, the pure line stays one-dimensional, and the plane pair splits by $P_1=\pm1$. Restriction on each word with specified final letter gives the corresponding multiplicities. The increasing number of central blocks in \eqref{12.7} precludes identifying the full tower with $\End(X^{\otimes n})$ for an object of a fusion category with a fixed finite set of simple objects. This argument does not preclude a realization of its \emph{braid subalgebras}.
+
+The Bell generators normalize the finite Pauli group and have determinant one. Their image is finite by the scalar-kernel argument in theorem~\ref{15}. If $C$ also has finite braid images at every level and $uv$ is torsion, the fixed-level change of basis preceding \eqref{12.5} presents the image as permutations of finitely many word spaces with entries from finite groups of monochromatic braids and scalar roots. Thus it is finite. For infinite-order $uv$ the same argument after quotienting the independent scalar actions on word spaces shows that the image is virtually abelian. It is infinite because a mixed double crossing has eigenvalue $uv$. The identity component of its compact closure is then an abelian torus. These statements concern fixed normalizations. An arbitrary common phase may itself make a finite image infinite.

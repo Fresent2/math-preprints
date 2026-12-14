@@ -1,0 +1,1677 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{jheppub}
+\usepackage{amsthm,mathtools,booktabs,microtype}
+\usepackage{hyperref}
+\makeatletter
+\renewcommand{\@fpheader}{}
+\makeatother
+\renewcommand{\afterLogoSpace}{}
+\toccontinuoustrue
+\renewcommand{\beforetochook}{\vspace{2.2em}\thispagestyle{empty}}
+\renewcommand{\afterTocRuleSpace}{\clearpage}
+\setcounter{tocdepth}{1}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,
+ pdfborder={0 0 0}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\La}{\Lambda}
+\newcommand{\calR}{\mathcal R}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calO}{\mathcal O}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\gl}{\mathfrak{gl}}
+\newcommand{\sll}{\mathfrak{sl}}
+\newcommand{\ann}{\operatorname{ann}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1.1em}
+\raggedbottom
+\title{Singular transitions at reflecting Wilson lines}
+\author{Wentao Zeng}
+\preprint{12 December 2026}
+
+\usepackage{tikz}\usetikzlibrary{arrows.meta,decorations.markings}
+\newcommand{\Ad}{\operatorname{Ad}}
+\abstract{A square-zero numerical matrix can satisfy the rational
+reflection equation even though two successive reflections annihilate
+the line. We study this discrepancy in the rational orbifold of
+four-dimensional Chern--Simons theory. A local Ward identity and
+unfolding exclude such a full reflection in a fixed class of Wilson
+networks. We compute the entire Wilson matrix through order $\hbar^2$
+in a projected Landau gauge with a common heat cutoff. The mixed
+gluon and ghost loop cancels a term from overlapping image chords.
+The remaining angle dependence gives the framing shift.
+For any finite-dimensional simple fixed-line label the first exchange determines a unique determinant-normalized
+solution of the full algebraic equation. We compute the positive
+weight gauge-anomaly cohomology in the local straight-line jet
+complex. On a single exterior boundary label one external state
+measures a square-zero matrix of prescribed rank $r$, and another
+measures a determinant corner on a fused bulk line. We evaluate the
+first nonzero Wilson contribution to the latter at order $\hbar^r$.
+The algebraic corner shifts the spectral centre by $r/2$ and the
+vacuum parameter by $-r$. These calculations require no claim of a
+full orbifold quantization.}
+\keywords{Chern--Simons theory, Wilson lines, boundary integrability, Yangians}
+\hypersetup{pdfauthor={Wentao Zeng},
+  pdftitle={Singular transitions at reflecting Wilson lines}}
+\input{mathchars.tex}
+\begin{document}
+\maketitle
+
+\section{Introduction}
+Can a singular solution of a reflection equation be measured at a
+reflecting Wilson line? There is an immediate tension. The rational
+equation permits every constant $J\ne0$ with $J^2=0$. The orbifold
+construction of Bittleston and Skinner \cite{BittlestonSkinner2019}
+imposes a nondegenerate two-reflection relation. We distinguish
+the entire operator from a matrix element between two boundary
+states. In the latter experiment one must specify what carries the
+missing charge.
+
+We work with the perturbative gauge theory of Costello, Witten and
+Yamazaki \cite{CWY2018I,CWY2018II}. Its rational orbifold supplies
+the geometry, propagator and line algebra \cite{BittlestonSkinner2019}.
+Elliptic and trigonometric orbifolds \cite{BittlestonSkinner2020}
+and quantum affine symmetric pairs \cite{AppelVlaar2025} involve
+different spectral data. We use the ordinary rational reflection
+equation throughout. The boundary coideal is also called a twisted
+Yangian for an inner symmetric pair. No transposed crossing or
+soliton-changing outer automorphism is used.
+
+We first derive an obstruction at an uncharged junction and
+compute the charged transition from the gauge propagator. The first exchange was
+computed in \cite{BittlestonSkinner2019}. At the next order
+we evaluate the ordered graph integrals, including the projected
+ghost determinant, and compare with the exact reflection equation.
+We calculate the relative current
+cohomology controlling straight-line counterterms and then
+use dressing and projection \cite{Sklyanin1988,FrahmSlavnov1999}
+to exhibit an exact representation with both determinant
+normalizations. The mixed sector with just one last colour
+fixes the full operator for an irreducible fixed-line label.
+We then calculate two different matrix elements on a single
+exterior boundary site. They give the determinant corners of \cite{Base} with
+a specified lower boundary. A separate classical test treats a
+coupled pair of gauge fields. We make no inference from a solution
+of the reflection equation alone to a solution of the quantum master
+equation.
+
+\section{The reflected line}
+Take $N\geq3$ odd, $V=\C^N=U\oplus\C e_N$, $m=\dim U=N-1$,
+with projectors $p,q$. Let
+\[
+ G=\SL_N(\C),\quad \tau=-p+q,\quad \sigma=\Ad_\tau,\qquad
+ \mathfrak h=\mathfrak s(\gl(U)\oplus\gl_1).
+\]
+Here $\Ad_\tau X=\tau X\tau^{-1}$. In particular
+$\tau^2=\id$ and $\det\tau=1$. The invariant form is the defining
+trace. We perturb around the trivial connection with independent
+complex components, with no compact reality condition. The smallest
+example has $N=3$ and $\mathfrak h\simeq\gl_2$.
+
+On $M=\mathbb R^2_{x,y}\times\C_z$ take
+$\mathcal P(x,y,z)=(-x,y,-z)$, with the corresponding action on
+$\bar z$. On the cover the theory has
+\begin{align}
+ A&=A_xdx+A_y dy+A_{\bar z}d\bar z,\qquad A=\sigma\mathcal P^* A ,
+ \nonumber\\
+ S_{\rm orb}&=\frac1{4\pi}\int_M dz\wedge
+  \tr\left(A\wedge dA+\tfrac23 A\wedge A\wedge A\right).
+ \label{2.1}
+\end{align}
+We fix the parameter $\hbar$ by the crossing below. With the
+literal convention $dz\wedge d\bar z=-2i\,d\Re z\wedge d\Im z$,
+$S_{\rm orb}=-2iI$ for the real-density functional used below.
+A weight written as $\exp(iS_{\rm orb}/\hbar_{\rm form})$ then
+has $\hbar_{\rm form}=-2\hbar$ in our units. Reflection reverses the real
+orientation and negates $dz$. Thus \eqref{2.1} equals the
+action on $x\leq0$ with coefficient $1/(2\pi)$. The cut $x=0$
+pairs the values at $z,-z$ with signs $-,+,-$ on $x,y,\bar z$
+and applies $\sigma$. Normal derivatives acquire an additional
+minus sign. The tangential boundary variation cancels between
+paired points.
+
+Writing $d'=d_{\mathbb R^2}+\bar\partial$, our BRST convention is
+\[
+ sA=d'c+[A,c],\quad sc=-[c,c]/2,\quad c=\sigma\mathcal P^*c .
+\]
+Classical gauge variations have an even parameter with the same
+parity under reflection. Gauge transformations are based at infinity.
+On the fixed line $L=\{x=z=0\}$ only the even algebra $\mathfrak h$
+couples to $A_y$. The odd complement $\mathfrak m$ can occur with
+an odd spectral derivative. A boundary line in $B$ couples at
+lowest order by $\int_L\rho_B(A_y)\,dy$. In an ordered exponential
+the allowed holomorphic jets couple to
+$\partial_z^j A_y/j!$ with even generators from $\mathfrak h$ and
+odd generators from $\mathfrak m$. Quantum consistency requires
+a coideal module, just as bulk labels require Yangian lifts.
+
+The incident line is the defining evaluation line $V(z)$. On the
+folded path its partner is $V^\sigma(-z)$, with
+$\rho_{V^\sigma}(X)=\rho_V(\sigma X)$. Using $\tau$ to identify the
+reflected colour with $V$ at the external end gives a matrix
+$K(z)\in\End(V\otimes B)$ for this map between labelled lines.
+The tree insertion on the cut is $\tau$. With path factors ordered
+as in \cite{BittlestonSkinner2019}, the holonomy on the cover is
+$W_i\tau W_r\tau^{-1}$, where $W_r$ is on the reflected segment.
+The final $\tau^{-1}$ is removed in the chosen external convention.
+
+\begin{proposition}\label{1}
+Assume a paired, undecorated cut, an isotopy-invariant renormalized
+line with inverse transport, and a straight lift or a framing
+transported with the isotopy. Keep the full boundary state space
+and insert no operators between two consecutive reflections.
+Then $K(z)K(-z)=\id$ in the above normalization. For generic
+$z$ no scalar Laurent renormalization has a finite nonzero
+square-zero leading operator. A bare numerical rank-one
+square-zero insertion already fails the classical Ward identity.
+\end{proposition}
+\begin{proof}
+At a point of the cut with $z\ne0$ the gauge parameter $X$ on one
+side is arbitrary. On the paired point it is $\sigma X$. The two
+endpoint terms in the variation with an insertion $D$ are
+$XD-D\sigma X$. Vanishing for every $X$ implies
+$D\tau^{-1}\in\C\id$ by irreducibility. For an isolated line the
+fixed-line symmetry alone would already exclude $E_{12}$, since
+$[E_{21},E_{12}]=E_{22}-E_{11}$.
+
+For the composite, write the three segments as
+$W_i\tau W_m\tau W_r$. Replace $W_m$ by its orbifold image. The
+two insertions combine into $\tau^2$, and the excursion in the
+cover can be pulled off the boundary line. The spectral separation
+from $L$ permits the deformation. What remains is straight
+transport with a spectator boundary line. The normalized expectation
+is the identity. This is the unfolding argument for boundary
+unitarity \cite{BittlestonSkinner2019}. A change of scalar convention
+multiplies the identity by $a(z)a(-z)$. In particular
+$K=\tau\otimes\id_B+O(\hbar)$ over $\C(z)[[\hbar]]$. A nonzero
+Laurent scalar merely changes the order and multiplies this
+invertible coefficient by a unit of the coefficient field.
+\end{proof}
+
+This is algebraic unitarity. There is no Hermitian adjoint or
+positivity assumption. A fixed spectral zero of a scalar is outside
+the last assertion. In a regular family of fixed labels and
+frames, reduction of the normalized inverse identity still gives
+an inverse. For comparison, in the two-plane of $e_1,e_N$, the
+involutions
+\[
+ \begin{pmatrix}-1&e^{-1}\\0&1\end{pmatrix}
+\]
+are conjugate to the original involution for $e\ne0$. Multiplying
+by $e$ before reduction gives $E_{1N}$. The conjugating frame has
+a pole, the adjoint gluing has no regular limit and the two-pass
+scalar tends to zero. Thus even a legitimate numerical degeneration
+of fused matrices \cite{CompanionIII} need not preserve the
+field space of \eqref{2.1}.
+
+\section{A charged transition}
+Take $B=U$ with the natural action of $\mathfrak h$. Thus the
+central element $Z=p-mq$ has eigenvalue one on $B$. Figure~\ref{fig:1}
+specifies the open network. We represent its external colour
+indices by matrices acting on columns. Reversing the convention
+for all open indices transposes the measured transition.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[>=Latex,scale=0.93, every node/.style={font=\small}]
+\foreach \d/\l in {0/1,6.6/2}{
+ \begin{scope}[xshift=\d cm]
+ \draw[thick,->] (0,-1.75) -- (0,1.82);
+ \node[above] at (0,1.82) {$\langle e_2|,\ U(0)$};
+ \node[below] at (0,-1.75) {$|e_1\rangle,\ U(0)$};
+ \draw[thick,->] (-3.65,-1.41) -- (-1.35,-0.52);
+ \draw[thick] (-1.35,-0.52) -- (0,0) -- (-1.35,0.52);
+ \draw[thick,->] (-1.35,0.52) -- (-3.65,1.41);
+ \node[above] at (-3.05,1.20) {$V^\sigma(-z)$};
+ \node[below] at (-3.05,-1.20) {$V(z)$};
+ \fill (0,0) circle(2pt);
+ \node[right] at (0,0) {$\tau$};
+ \ifnum\l=1
+ \draw[densely dashed,thick] (-1.95,-.754)--(0,-1.37);
+ \fill (-1.95,-.754) circle(1.6pt); \fill (0,-1.37) circle(1.6pt);
+ \else
+ \draw[densely dashed,thick] (-1.95,.754)--(0,1.37);
+ \fill (-1.95,.754) circle(1.6pt); \fill (0,1.37) circle(1.6pt);
+ \fi
+ \end{scope}}
+\end{tikzpicture}
+\caption{The two single exchanges in the topological plane. The
+vertical line lies at spectral value zero. The apparent common
+vertex on the cut represents two paired bulk endpoints at $z,-z$.
+The dashed lines are propagators. States at infinity specify a
+matrix element of the full network.}\label{fig:1}
+\end{figure}
+
+Use the Landau propagator and image prescription of
+\cite{BittlestonSkinner2019}, with $D=(\partial_x,\partial_y,4\partial_z)$,
+$\epsilon_{xy\bar z}=1$ and $C=\sum_a t_a\otimes t^a$ in trace-dual
+bases. Suppressing the overall $\hbar$, these are
+\begin{align}
+ \Delta_{ij}(w,w')&=-\frac{C}{4\pi}\epsilon_{ijk}D^k
+     \frac1{|w-w'|^2},\nonumber\\
+ \widetilde\Delta_{ij}(w,w')&=\Delta_{ij}(w,w')
+ +\mathcal P^\ell{}_j(\id\otimes\sigma)
+      \Delta_{i\ell}(w,\mathcal P w').
+ \label{3.1}
+\end{align}
+On the bulk crossing away from the cut we take $R=\id+\hbar C/z+
+O(\hbar^2)$ with $C=P-\id/N$ on $V^{\otimes2}$. The unbraided
+matrix acts on the ordered colour spaces. Interchanging the actual
+lines includes the flip.
+
+For the incoming ray $(s\cos\theta,s\sin\theta,z)$, $s\leq0$,
+$0<\theta<\pi/2$, both images at the boundary insertion $(0,y,0)$
+contribute. Their sum projects the colour to
+$C_{\mathfrak h}=\sum_\alpha t_\alpha\otimes t^\alpha$ and doubles
+it. The remaining scalar integral is
+\begin{align}
+ &\frac{2\bar z\cos\theta}{\pi}
+ \int_{-\infty}^0 ds\int_{\mathbb R}
+ \frac{dy}{(s^2\cos^2\theta+(y-s\sin\theta)^2+|z|^2)^2}
+ \nonumber\\
+ &\hspace{2em}=\bar z\int_{-\infty}^0
+   \frac{dw}{(w^2+|z|^2)^{3/2}}=\frac1z .
+ \label{3.2}
+\end{align}
+Here the $y$-integral is $\pi/(2a^3)$ at
+$a^2=s^2\cos^2\theta+|z|^2$. On the outgoing ray the signs of
+the $x$ tangent and of $z$ both reverse. The second integral is
+the same and $\tau$ commutes with all $t_\alpha$.
+
+For completeness, the colour-independent part on the boundary
+factor comes from the incident--reflected exchange and two image
+self-contractions. In radial variables the first has scalar
+$(2\bar z/\pi)\int_0^\infty r\,dr/(r^2+4|z|^2)^2$ times the sector
+angle $\pi-2\theta$. Each ordered self-contraction has sector
+angle $\theta$ in the same integral \cite{BittlestonSkinner2019}.
+The sum gives $1/(4z)$. Hence
+\begin{equation}\label{3.3}
+ K(z)=\tau+\frac{\hbar}{z}
+ \left(\frac14\sum_a t_a\tau t^a\otimes\id_B
+      +2(\tau\otimes\id_B)C_{\mathfrak h}\right)+O(\hbar^2).
+\end{equation}
+In this formula identities on unchanged factors are implicit. Put
+$b=(N-2)/4$ and $F=\sum_{i,j\leq m}E_{ij}\otimes E_{ji}$.
+Since $\sum t_a\tau t^a=(\tr\tau)\id-\tau/N$ and
+$C_{\mathfrak h}=F-\id/N$ on $V\otimes U$, we obtain
+\begin{align}
+ K(z)&=\tau+\frac{\hbar}{z}
+      \left(-b\id-\frac{9}{4N}\tau-2F\right)+O(\hbar^2),\nonumber\\
+ \langle e_2|K(z)|e_1\rangle_B&=-\frac{2\hbar}{z}E_{12}
+                             +O(\hbar^2).
+ \label{3.4}
+\end{align}
+The last matrix is a charged amplitude. Local gauge transformations
+vanish at the external states. Under global changes of colour those
+states transform as well. The $E_{21}$ variation of the transition
+is cancelled in the full tensor by the boundary variation, since
+$[X\otimes\id+\id\otimes X|_U,F]=0$ for $X\in\mathfrak h$.
+
+There is a useful test of a proposed alternative interpretation.
+For $a=e_1$, $d=e_2$, $J=a d^*$ and $Q=\ker J/\im J$, choose
+the standard representatives in $Q$. Let $i_a$ insert $a$ by
+wedging on the left and $\pi_d$ extract $d\wedge\La^{k-1}Q$.
+Then
+\[
+ \pi_d i_a=0,\qquad \pi_d\rho_k(E_{21})i_a=\id_{\La^{k-1}Q}.
+\]
+Consequently neither the inclusion nor the projection can
+intertwine even the level-zero action with any action on the
+smaller space when it is nonzero. The obstruction survives
+all regular quantum corrections to an uncharged junction.
+
+
+\section{The second-order Wilson calculation}
+We can test the normalization of the entire matrix, including
+its diagonal entries. The distinction between the coordinate of
+a straight line and its transported label matters at this order.
+Put
+\[
+ a=\sin\theta,\qquad c=\cos\theta,\qquad
+ \varphi=\pi/2-\theta,\qquad H=2\varphi/\pi,\qquad
+ w=z-\frac{\hbar N}{2\pi}\varphi .
+\]
+The angle is clockwise from the upward vertical. This is the
+framing convention of \cite{CWY2018I,BittlestonSkinner2019}.
+The lift itself does not bend. In comparing different straight
+lifts we hold $w$ fixed.
+
+On the cover take the classical ordered exponentials on
+$\gamma_+(s)=(cs,as,z)$ and $\gamma_0(l)=(0,l,0)$, with smaller
+parameters on the left. The image is
+$\gamma_-(s)=(-cs,as,-z)$. Pushing the tree identification to
+the right replaces the folded path by $\gamma_+$ on the full
+real axis. Write $W=\La^k V$, $1\le k<N$, and let $B$ be
+a finite-dimensional fixed-line label. We suppress the actions
+on the two factors in
+\begin{equation}\label{4.1}
+ S=\sum_b t_b\sigma(t^b),\qquad
+ C=C_{\mathfrak h}=C_s+C_z,\qquad
+ C_z=\frac{Z\otimes Z}{mN},\qquad X_0=S/4+2C ,
+\end{equation}
+where $C_s$ is the trace Casimir tensor of $\sll_m$. Here $S$ acts
+on $W$ and commutes with $\mathfrak h$. In this section $C$
+denotes only the fixed-algebra tensor.
+
+\begin{theorem}\label{2}
+Use the gauge and the cutoff prescription below with the classical
+vertices, divide out vacuum diagrams and insert no finite local
+counterterms. For $z\ne0$ and $0<\theta<\pi/2$, the sum through
+order two exists on removing the cutoffs. With
+$\tau_W=\La^k\tau$ it is
+\begin{align}
+ {\cal K}_{W,B}(z)\tau_W^{-1}
+ &=\id+\frac{\hbar}{z}X_0+
+    \frac{\hbar^2}{z^2}\left(\frac{X_0^2}2+\frac{NH}4 X_0\right)
+      +O(\hbar^3)\nonumber\\
+ &=\id+\frac{\hbar}{w}X_0+\frac{\hbar^2}{2w^2}X_0^2+O(\hbar^3).
+ \label{4.2}
+\end{align}
+\end{theorem}
+
+We give the cutoff rules explicitly. Use the real density
+$d^4p=dx\,dy\,d\Re z\,d\Im z$. In the units of
+\eqref{3.1} the quadratic and cubic terms on invariant fields
+are generated with weight $\exp(-I/\hbar)$ by
+\[
+ I=\frac1{4\pi}\int d^4p\,\epsilon^{ijk}
+ \tr\left(A_i\partial_j A_k+\tfrac23 A_i A_j A_k\right).
+\]
+Indeed the unprojected inverse kinetic operator is twice the
+direct propagator. Projection has the factor $1/2$ and gives
+\eqref{3.1}. A cubic vertex with three specified incident
+fields has factor
+$-\epsilon^{ijk}\tr([T_i,T_j]T_k)/(2\pi\hbar)$, with the three
+slots in the displayed order and no sum over their assignments.
+Gauge fixing supplies the Faddeev--Popov determinant of
+$D^i(\partial_i+\ad A_i)$ on invariant ghosts. Write
+$\Box=D^i\partial_i$.
+In each propagator and in $D\Box^{-1}$ replace $d^{-2}$, where
+$d$ is squared Euclidean distance, by
+\[
+         \int_{\epsilon}^{L}\lambda e^{-\lambda d}\,d\lambda,
+         \qquad 0<\epsilon<L<\infty .
+\]
+This common heat regularization uses the flat kernels of
+\cite{CWY2018I,THFT} and their pullbacks by $\mathcal P$. We
+perform the space integrals before sending $\epsilon$ to zero
+and $L$ to infinity. The argument concerns these Wick coefficients.
+It does not invoke a quantization theorem for an orbifold.
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[>=Latex,scale=.96, every node/.style={font=\small}]
+\foreach \i/\l in {0/a,3/b,6/c,9/d,12/e}{
+ \begin{scope}[xshift=\i cm]
+  \draw[thick,->] (-1.23,0)--(1.23,0);
+  \node at (0,-.45) {(\l)};
+ \end{scope}}
+\foreach \i in {0,3,6}{
+ \draw[thick,->] (\i-1.23,1.58)--(\i+1.23,1.58);}
+\draw[dashed] (-.7,0)--(.7,1.58) (.7,0)--(-.7,1.58);
+\draw[dashed] (3,0)--(3,1.58);
+\draw[densely dotted,thick] (2.2,0) to[out=90,in=90] (3.8,0);
+\draw[dashed] (5.2,0)--(6,.72)--(6,1.58);
+\draw[densely dotted,thick] (6.8,0)--(6,.72);
+\fill (6,.72) circle(1.7pt);
+\draw[densely dotted,thick] (8,0) to[out=90,in=90] (9.35,0)
+  (8.65,0) to[out=90,in=90] (10,0);
+\draw[dashed] (11.22,0)--(11.22,.84)
+  to[out=75,in=105] (12.78,.84)--(12.78,0);
+\draw[densely dotted,thick] (11.22,.84) to[out=-75,in=-105] (12.78,.84);
+\fill (11.22,.84) circle(1.7pt);
+\fill (12.78,.84) circle(1.7pt);
+\end{tikzpicture}
+\caption{Ordered contractions on the cover. The lower line is
+$\gamma_+$ and the upper line, when present, is $\gamma_0$.
+Dots along an edge denote a reflected propagator. Dashed edges
+are direct, with the factor of two understood at the fixed line.
+The panels show crossed exchanges, a bridge inside a chord, the
+cubic vertex, crossing chords and the mixed loop. The last panel
+includes the ghost contribution.}\label{fig:2}
+\end{figure}
+
+A diagram with $l$ external attachments and $v$ trivalent vertices
+has order $(l+v)/2$, counting a ghost vertex as trivalent.
+An internal one-point insertion vanishes. Its colour is invariant
+under $\mathfrak h$, hence proportional to $Z$, whereas the
+automorphism $T\mapsto-T^{\mathsf t}$ preserves the rules and
+negates $Z$. This also removes tadpoles. The remaining cases at
+second order have $(l,v)=(4,0),(3,1),(2,2)$.
+Figure~\ref{fig:2} shows one ordering of each relevant type.
+
+\subsection{Ordered exchanges}
+We give the coefficients in units of $\hbar^2/z^2$.
+A bridge is a propagator between the two lines. Its integral on the
+full lift is $2/z$ by \eqref{3.2}. After division by this
+integral the pair
+$(cs,l-as)/|z|$ has density
+\[
+                d\nu(x,y)=\frac{dx\,dy}{\pi(1+x^2+y^2)^2}.
+\]
+The difference of two samples is isotropic, so their orders in
+$s$ and $l$ disagree with probability $H/2$. The colour for
+agreeing orders is $C^2$. Reversing the two boundary generators
+adds $m C_s$ since
+$\sum_{\alpha,\beta}t_\alpha t_\beta\otimes
+[t^\beta,t^\alpha]=m C_s$ by the adjoint Casimir of $\sll_m$.
+Including the factor $1/2!$ gives $2C^2+mH C_s$.
+
+Self-contractions on the fixed line vanish. Only an image chord
+can join two sites $s<t$ on the bulk lift. Its scalar density is
+\[
+ \frac{4ac\bar z}{\pi}\,
+ \frac{ds\,dt}{((s+t)^2c^2+(t-s)^2a^2+4|z|^2)^2}.
+\]
+It integrates to $1/(4z)$. The pair
+$(L_1,R_1)=(c(s+t),a(t-s))/(2|z|)$ has law $\nu$ conditioned on
+$R_1>0$. The site of an independent bridge lies between the
+endpoints precisely when $|X-L_1|<R_1\cot\theta$, where $X$
+has the first marginal of $\nu$. Its probability is
+\begin{equation}\label{4.3}
+ p_\theta=\frac2\pi\int_0^1\arctan(\sqrt u\cot\theta)\,du
+       =\frac2\pi(\varphi/c^2-a/c).
+\end{equation}
+Indeed a pair of independent standard normals divided by the
+square root of an independent $\chi^2_2$ variable has law $\nu$.
+Conditioning on the two denominators gives the absolute value of
+a Cauchy variable with scale $\sqrt u$ for $R_1/(X-L_1)$ in
+absolute value. The ratio of one exponential to the sum of the two
+is uniform on $(0,1)$.
+
+Define $\Phi(T)=\sum_b t_b T\sigma(t^b)$. Moving a bridge from
+outside the chord to inside changes its colour by
+\[
+ {\cal D}=\sum_\alpha(\Phi(t_\alpha)-t_\alpha S)\otimes t^\alpha
+          =-(N-2)C_s+N C_z .
+\]
+In fact if $T$ commutes with $S$ then
+$\Phi(T)-TS=-\sum_b[t_b,[\sigma(t^b),T]]/2$. On $\mathfrak h$
+the double commutator sums to twice the adjoint $\mathfrak h$
+Casimir minus the adjoint $\g$ Casimir. Thus one bridge and one
+chord give $SC/2+p_\theta{\cal D}/2$.
+
+
+For two image chords let $o_\theta$ be the probability that their
+intervals overlap, including nesting. The probabilities of overlap
+and nesting are respectively
+\[
+ \Pr\big(\tan\theta\,|L_1-L_2|<R_1+R_2\big),\qquad
+ \Pr\big(\tan\theta\,|L_1-L_2|<|R_1-R_2|\big).
+\]
+Their average is $H$, by restoring independent signs to $R_i$
+and using isotropy. The nesting probability is $p_\theta$.
+To see this, first take the $R_i$ signed. For a fixed ordering
+ask that $R_1-R_2>\tan\theta\,|L_1-L_2|$ and $R_2>0$.
+These are three positive Gaussian inequalities conditional on
+the denominators. The pair correlations of the three left sides
+are $\cos(2\theta),-c\sqrt u,-c\sqrt u$, with $u$ uniform as
+before. For three centered normal variables the probability of
+three positive signs is $1/8+\sum_{i<j}\arcsin(\rho_{ij})/(4\pi)$.
+This follows by expanding the three indicators in signs.
+Odd moments vanish and a two-sign correlation is twice the
+arcsine divided by $\pi$, by planar angles. Multiplying by eight
+for the conditioning and both orders gives
+\[
+   2H-\frac4\pi\int_0^1\arcsin(c\sqrt u)\,du
+     =p_\theta,\qquad o_\theta=2H-p_\theta .
+\]
+All these probability integrals are absolutely convergent.
+
+For disjoint, nested and crossing chords the respective colours are
+$S^2,\Phi(S),\Phi(S)-NS$. For the last difference use
+$\sum_{b,d}t_b t_d\,\sigma([t^b,t^d])=-NS$.
+The tensor needed for the loop is
+\begin{equation}\label{4.4}
+ M=\sum_{b,d}t_b t_d\,
+     \tr_{\g}(\ad(t^b)\ad(t^d)\sigma),\qquad
+ \Phi(S)-S^2=2NS-M.
+\end{equation}
+Indeed the preceding double commutator on $S$ gives
+$\Phi(S)-S^2=\sum_b[t_b,[t^b,S]]/2$ since $S$ is
+$\mathfrak h$-invariant. Expanding the derivations on its two
+factors gives $2NS$. The cross term
+$\sum_{b,d}[t_b,t_d][t^b,\sigma(t^d)]$ is $-M$ by invariance
+of the trace form. Since the crossing probability is
+$2(o_\theta-H)$, the two-chord answer is
+\begin{equation}\label{4.5}
+               \frac{S^2+2NH S-o_\theta M}{32}.
+\end{equation}
+
+\subsection{The cubic vertex}
+At a vertex $(X,Y,\zeta)$ the propagator from a line with unit
+tangent $t$ through $(0,0,z_0)$ gives, apart from
+$1/(\pi d^2)$, the one-form
+\[
+ -(\bar\zeta-\bar z_0)n\cdot(dX,dY)
+    +\tfrac12\big(n\cdot(X,Y)\big)\,d\bar\zeta,\qquad n=(-t_y,t_x).
+\]
+All attachments from the same straight lift have proportional
+forms. Hence only one direct bulk, one image bulk and one fixed
+attachment can survive the wedge at the vertex. Let $s,t,l$ now
+denote the respective parameters on $\gamma_+,\gamma_-,\gamma_0$.
+The two allowed orders of direct and image give a factor
+$\operatorname{sgn}(t-s)$ on the whole parameter plane. Their
+common colour after extracting this sign is
+\[
+ \sum_{b,d,\alpha}\tr([t^b,t^d]t_\alpha)
+          t_b\sigma(t_d)\otimes t^\alpha={\cal D}.
+\]
+Here one contracts $b$ first. With the fixed attachment doubled,
+the vertex factor is $-1/\pi$ after removing $\hbar^2$.
+The determinant of the three one-forms in the indicated order is
+$c(aX\bar z^2-cY\bar z\bar\zeta)$. Let $I_3$ denote its integral
+with the sign, the measure $ds\,dt\,dl\,dX\,dY\,d^2\zeta$ and
+the three factors $1/(\pi d_i^2)$. The cutoff can be removed
+directly. Integrating the absolute bounds on each line gives a
+product of inverse squared distances from three disjoint real
+lines in four dimensions. The transverse singularities are
+integrable in three dimensions. At large radius their angular
+neighbourhoods are separate and the integrated radial bound is
+$O(r^{-3})$.
+
+Set $z=1$ by scaling and rotation, restoring $z^{-2}$ at the end.
+Use Schwinger variables $P,Q,J$ for the three denominators, and put
+\[
+ T=P+Q,\quad \delta=P-Q,\quad L=T+J,\quad
+ A=4a^2PQ+JT,\qquad B'=4PQ+JT .
+\]
+After the line integrations the quadratic form for $(X,Y)$ and
+the mean of the independent $\bar\zeta$ are
+\[
+ G=\begin{pmatrix}a^2T+J&-ac\delta\\-ac\delta&c^2T\end{pmatrix},
+       \qquad \det G=c^2 A,\qquad
+       \mathbb E\bar\zeta=\delta/L .
+\]
+Retain the order variable $h=t-s=-2cX+\eta$, where $\eta$
+is independent normal noise of variance $T/(2PQ)$. From the
+covariance $G^{-1}/2$ one obtains
+\[
+  \operatorname{Var}(h)=\frac{TB'}{2PQ A},\qquad
+  \operatorname{Cov}((X,Y),h)=(-cT,-a\delta)/A .
+\]
+For a centered joint normal pair,
+$\mathbb E(U\operatorname{sgn}h)=
+\sqrt{2/\pi}\operatorname{Cov}(U,h)/\sqrt{\operatorname{Var}(h)}$,
+by regression. Multiplying by the ordinary Gaussian integrals yields
+\begin{align}
+ z^2 I_3&=-2ac\int_{P,Q,J>0}
+ \frac{PQ\sqrt{JB'/T}}{A L^2}e^{-B'/L}\,dP\,dQ\,dJ\nonumber\\
+ &=-\frac{ac}2\int_0^\infty
+       \frac{\sqrt y\,dy}{(1+y)^{3/2}(a^2+y)}
+  =-ac\int_0^1\frac{r^2\,dr}{a^2+c^2r^2}\nonumber\\
+ &=-\frac ac(1-a\varphi/c)=-\frac\pi2(H-p_\theta).
+ \label{4.6}
+\end{align}
+For the second line set $P=Tx$, $Q=T(1-x)$,
+$J=4Tx(1-x)y$. The absolute Jacobian is $4T^2x(1-x)$.
+Integration of $T$ leaves an integrand independent of $x$.
+Finally $r^2=y/(1+y)$. The cubic contribution is therefore
+$(H-p_\theta){\cal D}/2$. Together the graphs touching the
+fixed line so far give
+\[
+ 2C^2+SC/2+H(m C_s+{\cal D}/2)=2C^2+SC/2+NH C/2 .
+\]
+
+
+\subsection{The reflected loop}
+It remains to include two trivalent vertices joined by two
+internal edges. Write $p_i=(x_i,y_i,\zeta_i)$ for the vertices
+and $r_i=(x_i,y_i,2\bar\zeta_i)$. In this calculation put
+$J_0=\operatorname{diag}(-1,1,-1)$ and
+$E(u)_{jk}=\epsilon_{jkl}u_l$. Each external image term can be
+made direct by reflecting its vertex. The internal edges still
+sum over both choices. This accounts for a factor four, also when
+one external attachment is fixed. For a direct or image choice
+$A=\id,J_0$ let $u_A=r_1-A r_2$. The gluon numerator from vertex
+one to vertex two is $E(u_A)A$. Its scalar is $1/(2\pi d_A^2)$,
+with the cutoff understood and $d_A$ the corresponding squared
+Euclidean distance. Use the doubled numerator of the preceding
+one-form on each external leg, so its scalar is also $1/(2\pi d^2)$.
+Denote these two numerators by $f,g$.
+
+Here are the relative signs and multiplicities. For a pair of
+distinct internal choices $A,B'$ the gluon contraction is
+\[
+ G_{A B'}=\sum_{j,k,m,n}
+ E(f)_{jk} E(g)_{mn}
+ (E(u_A)A)_{jm}(E(u_{B'})B')_{kn}.
+\]
+For $A=\id$, $B'=J_0$ the colour is $-M$ by antisymmetry of the
+structure constants. The two assignments cancel the factor
+$1/2$ for the parallel edges. The two labelled vertices give
+$4/(2\pi)^2=1/\pi^2$ including the external images.
+For ghosts expand the logarithm of the determinant. If $\Pi$ is
+projection to invariant ghosts, the quadratic term is
+\[
+ -\tfrac12\operatorname{Tr}
+          (\Pi\Box^{-1}D^i\ad A_i)^2 .
+\]
+The two assignments of the external fields cancel $1/2$ and the
+two projection factors cancel the four external choices.
+The directed derivative kernel from two to one has numerator
+$A u_A$ at two and scalar $1/(2\pi^2 d_A^2)$. In the reverse
+direction the numerator at one is $-u_A$.
+Consequently the ghost colour is $M$ with a plus sign after
+reversal, and the two assignments of internal choices give
+\[
+ L_{A B'}=(g\cdot A u_A)(f\cdot u_{B'})
+               +(g\cdot B'u_{B'})(f\cdot u_A).
+\]
+The extra $1/\pi$ per internal derivative puts the overall
+factor at $1/\pi^2$ as for the gluons. For identical internal
+choices both expressions carry an additional $1/2$ and
+$L_{A A}=G_{A A}$, so those graphs cancel with their common
+unsigned trace tensor. These contractions use all ghost modes
+of the projected Landau gauge.
+
+For mixed choices the elementary epsilon contraction gives
+\begin{equation}\label{4.7}
+ L_{\id J_0}-G_{\id J_0}
+       =4(y_1-y_2)\big((f\cdot r_1)g_y-f_y(g\cdot r_2)\big).
+\end{equation}
+A vertical leg at the fixed line gives zero in this expression.
+Thus there is no loop correction to the bridge. For two bulk
+legs write $\eta_i=-a x_i+c y_i$ and $b_i=\bar\zeta_i-\bar z$.
+Now $f=(2ab_1,-2cb_1,\eta_1)$ and likewise for $g$. The numerator
+is
+\[
+                -16c\bar z(y_1-y_2)(\eta_1 b_2-\eta_2 b_1).
+\]
+Both the trace tensor and the integral are symmetric in the two
+legs. We can use half the unrestricted integral. Including the
+four edge denominators, the prefactor of this numerator is
+$M/(32\pi^6)$.
+
+Set $z=1$ again and introduce positive Schwinger variables
+$P,Q$ for the external legs and $D,E$ for the direct and image
+internal edges. Temporarily put
+\begin{align*}
+ J&=D+E,\qquad A=PQ+J(P+Q)+4DE,\qquad B'=4E(PQ+D(P+Q)),\\
+ Z_0&=1+\frac{J}{c^2}\left(\frac1P+\frac1Q+\frac{a^2}{D}\right).
+\end{align*}
+After the two line integrals $\pi/\sqrt{PQ}$ the remaining
+real quadratic form is
+\[
+ P\eta_1^2+Q\eta_2^2+D(x_1-x_2)^2+E(x_1+x_2)^2+J(y_1-y_2)^2 .
+\]
+In coordinates $\eta_1,\eta_2,x_1-x_2,x_1+x_2$ the last term
+is a rank-one update, with
+$y_1-y_2=(\eta_1-\eta_2+a(x_1-x_2))/c$. Thus the real
+integral is $\pi^2/(2c^2\sqrt{PQDE Z_0})$ and
+\[
+ \mathbb E\big((y_1-y_2)(\eta_1,\eta_2)\big)
+              =\frac1{2c Z_0}(1/P,-1/Q).
+\]
+The complex quadratic matrix has diagonal $P+J,Q+J$ and
+off-diagonal $E-D$, hence determinant $A$. Its integral is
+$\pi^2 e^{-B'/A}/A$ and
+$\mathbb E(b_1,b_2)=-2E(Q+2D,P+2D)/A$.
+The mean numerator is $8B'/(PQ Z_0 A)$. All integrations so far
+hold on each finite cutoff box. The resulting scalar integrand
+is positive. Monotone convergence and the finite integral below
+therefore justify the limit in this prescription.
+
+In units of $\hbar^2 M/z^2$ the loop gives
+\begin{align}
+ I_2&=\frac1{8\pi c^2}\int_{\mathbb R_+^4}
+       \frac{B'\sqrt{DE}\,e^{-B'/A}}{PQ A^2 Z_0^{3/2}}\,
+                      dP\,dQ\,dD\,dE\nonumber\\
+ &=\frac c{32\pi}\int_0^\infty\int_0^\infty
+    \frac{t\,dt\,dd}{(1+t)(d+a^2+(1+d)t)^{3/2}}\nonumber\\
+ &=\frac c{16\pi}\int_0^\infty \frac{t\,dt}{(1+t)^2\sqrt{a^2+t}}
+   =\frac{(2-c^{-2})\varphi+a/c}{16\pi}
+   =\frac{o_\theta}{32}.
+ \label{4.8}
+\end{align}
+For the reduction use $P=pE,Q=qE,D=dE$ and integrate $E$.
+The resulting density with prefactor $1/(32\pi c^2)$ is
+$\sqrt d/(pq(pq+d(p+q))Z_0^{3/2})$ in $p,q,d$.
+Change to $p^{-1},q^{-1}$, then to $t=d(p^{-1}+q^{-1})$ and
+$p^{-1}\in(0,t/d)$. The last elementary integral uses
+$\xi=\sqrt{a^2+t}$. Equations \eqref{4.5} and
+\eqref{4.8} cancel the entire term in $M$.
+Adding the terms involving $C$ proves \eqref{4.2}.
+\hfill$\square$
+
+For instance, in the network of figure~\ref{fig:1}, the measured
+coefficient through this order is
+\begin{equation}\label{4.9}
+ \langle e_2|{\cal K}_{V,U}|e_1\rangle
+  =-2\left[\frac{\hbar}{w}
+        +\left(b-\frac9{4N}\right)\frac{\hbar^2}{w^2}\right]E_{12}
+      +O(\hbar^3).
+\end{equation}
+The square in \eqref{4.2} retains the fixed-line identity
+and all unchanged colours. It was obtained without imposing the
+inverse relation. A change of local line couplings or of spectral
+label must be accounted for separately when comparing prescriptions.
+
+
+\section{Local gauge anomalies on the straight fixed line}
+We can test a larger class of fixed-line labels before constructing
+the algebraic operator. Write
+\[
+ \mathfrak l=(\sll_N[[z]])^{\sigma\mathcal P}
+   =\mathfrak h[[z^2]]\oplus z\mathfrak m[[z^2]],\qquad
+ \mathfrak n=\ker(\mathfrak l\longrightarrow\mathfrak h).
+\]
+The coefficient of $z^j$ is a jet of weight $j$. We use continuous
+cochains of fixed total weight. The classical module $B$ is a
+finite-dimensional $\mathfrak h$-module pulled back by evaluation
+at zero. Thus positive jets act trivially at order zero. The
+classical twisted current presentation and its coideal quantization
+are described in \cite{BelliardRegelskis,BittlestonSkinner2019}.
+
+\begin{theorem}\label{3}
+If $Z=p-mq$ acts on $B$ by a scalar, then for every $k>0$
+\begin{equation}\label{5.1}
+ H^1_k(\mathfrak l,\mathfrak h;\End B)
+   = H^2_k(\mathfrak l,\mathfrak h;\End B)=0.
+\end{equation}
+In particular a consistent local gauge anomaly of positive weight
+in the straight-line jet complex can be removed by a covariant
+counterterm. At weight $2s$ that counterterm uses only the
+$2s$-th jet. At odd weight the relative two-cochain itself vanishes.
+\end{theorem}
+
+\begin{proof}
+Identify $\mathfrak h$ with $\gl_m$ by
+$H\mapsto\operatorname{diag}(H,-\tr H)$.
+Write $H_i$ for its element of degree $2i$, $i\ge1$.
+The upper column $P_j(x)$ and lower row $Q_j(y)$ of degree
+$2j+1$, $j\ge0$, have charges $N,-N$ under $Z$.
+For $L(H)=H+(\tr H)\id_m$ the brackets are
+\begin{align}
+ [P_j(x),Q_l(y)]&=(xy)_{j+l+1},\nonumber\\
+ [H_i,P_j(x)]&=P_{i+j}(L(H)x),\qquad
+ [H_i,Q_l(y)]=-Q_{i+l}(yL(H)).
+ \label{5.2}
+\end{align}
+Together with ordinary even commutators these equations generate
+$\mathfrak n$ from degree one, weight by weight.
+The coefficient module has charge zero. This proves the assertion
+about one-cocycles and eliminates two-cochains at odd weight.
+
+Let $\Theta$ be a relative two-cocycle of weight $2s$.
+Its possible entries are linear maps $A_j:\gl_m\to\End B$ and
+bilinear maps $B_i$ given by
+\[
+ \Theta(P_j(x),Q_{s-1-j}(y))=A_j(xy),\qquad
+ \Theta(H_i,M_{s-i})=B_i(H,M).
+\]
+Here $0\le j\le s-1$, $1\le i\le s-1$. The first formula uses the
+linear isomorphism between column tensor row and $\gl_m$.
+The cocycle identity on $H_i,P_j,Q_{s-1-i-j}$ gives
+\begin{equation}\label{5.3}
+ B_i(H,M)= A_{i+j}(L(H)M)-A_j(ML(H)),
+ \qquad 0\le j\le s-1-i .
+\end{equation}
+First let $H=\id_m$. The differences $A_{i+j}-A_j$ are independent
+of $j$, hence are $iD$ with $D=A_1-A_0$ when $s>1$.
+For traceless $M$, the two entries $B_i(\id_m,M)$ and
+$B_{s-i}(M,\id_m)$ are $NiD(M)$ and $(s-i)D(M)$.
+Skew symmetry forces $D(M)=0$. Taking both matrices equal to
+$\id_m$ forces $NsD(\id_m)=0$. Consequently all $A_j=A_0$,
+also when $s=1$, and $B_i(H,M)=A_0([H,M])$.
+With the differential $d_{\rm CE}\phi(X,Y)=
+X\cdot\phi(Y)-Y\cdot\phi(X)-\phi([X,Y])$, put
+$\phi(H_s)=-A_0(H)$ and zero on other weights.
+Equivariance is inherited from $\Theta$.
+Then $\Theta=d_{\rm CE}\phi$, proving \eqref{5.1}.
+\end{proof}
+
+We spell out the physical scope of this calculation.
+Consider the first remaining gauge variation supported on a smooth,
+straight segment of $L$ without endpoints. Assume locality in regular
+cover fields, the unbroken independent dilations of $x,y$, the
+simultaneous complex rescaling of $z,\hbar$, and a fixed constant
+$\mathfrak h$ action. Use the ordinary gauge-field and ghost sector,
+modulo covariant total derivatives along the line. These are the
+straight Wilson line hypotheses of the jet argument of
+\cite{CWY2018I}, now restricted by the orbifold parity. They
+exclude separate anomalies of the background theory.
+
+Indeed the two topological weights exclude $x$ derivatives and
+$A_x$, and allow one $A_y$ or a $y$ derivative of the ghost.
+The latter can be moved onto the parallel transport. If $a$ counts
+antiholomorphic derivatives and $A_{\bar z}$ insertions together
+and $b'$ counts holomorphic derivatives, the radial and angular
+weights at order $\hbar^k$ require $a+b'=b'-a=k$.
+Thus $a=0$. With $A^{(i)}=\partial_z^i A_y/i!$ and similarly for
+$c^{(j)}$, the variation is a sum of insertions
+\[
+ \hbar^k\int_L\sum_{i+j=k}
+      \Theta(A^{(i)} z^i,c^{(j)} z^j)\,dy .
+\]
+Varying once more, the term with the derivative of a ghost imposes
+antisymmetry after integration by parts. Moving the derivative
+onto the holonomy gives the degree-zero module action. The
+remaining coefficient of $A_y c c$ is proportional to
+$d_{\rm CE}\Theta$. A change of coupling by the insertion of
+$\phi(A^{(k)}z^k)$ changes this coefficient of the original gauge
+variation by $-d_{\rm CE}\phi$ in the convention of
+\eqref{2.1}. These statements follow by substituting
+$sA_y=\partial_yc+[A_y,c]$ and $sc=-[c,c]/2$. The divided jets
+make the Leibniz convolution coefficient one.
+
+Relative cochains suffice here. For an invariant closed two-cochain,
+insertion of a constant $H$ gives a closed one-cochain by the
+Cartan identity. Restricted to $\mathfrak n$ it factors through
+degree one. Invariance under $Z$, which commutes with $H$, kills
+this restriction, and positive weight excludes two constant inputs.
+Thus the cocycle is already horizontal. For example at weight two
+the only possible block is $\Theta(P_0(x),Q_0(y))=A_0(xy)$.
+The insertion $-A_0(\partial_z^2 A_y|_{\mathfrak h}/2)$ cancels
+it. For $B=U$ the map is $A_0(M)=aM+d(\tr M)\id$.
+The test concerns the class of the anomaly and does not compute
+the two diagram coefficients $a,d$ in a chosen regulator.
+
+The charge hypothesis is substantive. If $T$ denotes the column
+module with action $L(H)$, let $B=\C\oplus\La^2 T$.
+On two degree-one columns take the wedge as an element of
+$\Hom(\C,\La^2T)\subset\End B$. This equivariant weight-two
+cocycle cannot be exact since two columns commute. Its existence
+permits an obstruction but does not by itself imply a nonzero
+coefficient in perturbation theory. For scalar charge the vanishing
+also reflects the degree-two and degree-three relations for the
+positive twisted currents \cite{BelliardRegelskis}.
+
+
+\section{An exact extension}
+Write $u=w/\hbar$ for the transported spectral label. For a
+straight line in its reference direction $w=z$. Expand at infinity. Up to its scalar the
+bulk matrix is $r(u)=u\id+P$. The evaluation label in the convention
+of \cite{Base} has centre $-u$. On $V_1\otimes V_2\otimes B$ the
+ordinary equation reads
+\begin{equation}\label{6.1}
+ r_{12}(u-v)K_{1B}(u)r_{12}(u+v)K_{2B}(v)
+ =K_{2B}(v)r_{12}(u+v)K_{1B}(u)r_{12}(u-v).
+\end{equation}
+The boundary space is shared. For example the involution
+$J\otimes\operatorname{diag}(1,-1)+\id\otimes(E_{12}+E_{21})$
+on $V\otimes\C^2$ fails \eqref{6.1}. The coefficient of $v^2$
+in the left side minus the right is minus the commutator of the
+two boundary actions. Its matrix element from $e_1\otimes e_2
+\otimes e_2$ to $e_1\otimes e_1\otimes e_1$ is $2$.
+
+\subsection{Scalar factors}
+Use $R(u)=f(u)(\id+P/u)$ and the vacuum solution
+$G(u)=g(u)(\tau-b\id/u)$. The latter solves \eqref{6.1} by
+$\tau^2=\id$. The following prescription retains the $SL_N$ centre
+in the determinant convention of \cite{BittlestonSkinner2019}.
+Both scalar functions are units with constant one at infinity.
+For $u_j=u+j$, $0\leq j<N$, impose
+\begin{align}
+ \prod_j f(u_j)&=\frac{u+N-1}{u+N},\qquad
+ \prod_j g(u_j)=D(u)^{-1},\label{6.2}\\
+ D(u)&=\frac{(u+N-1-b)\prod_{j=1}^{N-1}(u+j+b)}
+                {\prod_{j=0}^{N-1}(u+j)}
+       \prod_{i<j} f(u_i+u_j)\left(1-\frac1{u_i+u_j}\right).
+ \nonumber
+\end{align}
+The coefficient equations are triangular with diagonal $N$.
+They give $f=1-1/(Nu)+O(u^{-2})$ and
+$g=1-1/(4Nu)+O(u^{-2})$.
+
+Here is a check of both formulas. Compress the ordered product of
+$N$ bulk matrices against a volume tensor. Any nonempty word in
+$h$ distinct swaps with an extra vector compresses to
+$(-1)^{h-1}\id/N$. Indeed all but one can be moved to the
+alternating side, and the last is a one-site partial trace.
+Thus the undressed determinant is
+$1+(1-\prod_j(1-1/u_j))/N=(u+N)/(u+N-1)$.
+For the boundary determinant take the ordered product
+\begin{equation}\label{6.3}
+ {\cal B}_k(\mathbf u)=K_1(u_0)
+   \prod_{j=1}^{k-1}\left[
+      \left(\prod_{i=0}^{j-1} R_{i+1,j+1}(u_i+u_j)\right)
+       K_{j+1}(u_j)\right]
+\end{equation}
+with indices increasing from left to right. When $k=N$ and $g=1$,
+the alternating matrix element is precisely $D$. To see this,
+move the sum crossings on the first $j$ legs past $K_{j+1}$
+only when the legs are disjoint. The product of the $j$ crossings
+with the last site, divided by their antisymmetric scalars, is
+$(2u_j\id-(j+1)A_{j+1})/(2u_j-j-1)$ on
+$\La^j V\otimes V$. This follows by the same swap expansion,
+using $\sum_{i=1}^j P_{i,j+1}=\id-(j+1)A_{j+1}$ after
+compression on the first $j$ sites. For $l$ plus signs and
+$k-l$ minus signs the normalized numerator with $Y=u+k-1$ is
+\[
+ \prod_{i=0}^{l-1}(Y-i-b)\prod_{i=0}^{k-l-1}(-Y+i-b).
+\]
+Inserting the last site with weights $l/k,(k-l)/k$ in the
+preceding compressed crossing proves this by induction, as in
+\cite{CompanionIII}. Taking $l=1$ yields \eqref{6.2}.
+
+The bulk condition implies
+$f(u)f(-u)=(1-u^{-2})^{-1}$ by multiplying the translated
+determinant relations at $u$ and $-u-N+1$ and using uniqueness.
+For the boundary, $A_N{\cal B}_N=A_N{\cal B}_N A_N$ by sliding
+each adjacent difference crossing $r(-1)$ through the word with
+\eqref{6.1}. Reversing the legs at $-u-N+1$ gives the inverse
+word up to $\prod_j(1-b^2/u_j^2)$ when $g=1$. Indeed every
+crossing is inverted and disjoint factors commute. Compression
+therefore gives
+$D(u)D(-u-N+1)=\prod_j(1-b^2/u_j^2)$.
+The same uniqueness argument yields
+$g(u)g(-u)=(1-b^2/u^2)^{-1}$. These are formal identities,
+without a prescription for analytic continuation through poles.
+
+\subsection{The fixed-line module}
+Let $Y=V$ be a new defining evaluation site. On $V\otimes Y$
+consider the coaction
+\begin{equation}\label{6.4}
+ D_t(u)=R(u+t)G(u)R(-u+t)^{-1}.
+\end{equation}
+Here $t$ is dimensionless. It changes the site evaluation by a
+multiple of $\hbar$ in physical coordinates. The RTT relation
+for $R$ proves \eqref{6.1} by moving the two positive monodromies
+to the left and the two inverse monodromies to the right. Explicitly,
+for $T(u)=R(u+t)$ one uses
+\[
+ T_1(-u)^{-1}R_{12}(u+v)T_2(v)
+ =T_2(v)R_{12}(u+v)T_1(-u)^{-1},
+\]
+which follows from RTT and bulk unitarity. The same move in
+\eqref{6.3} puts $\prod_j T_{j+1}(u_j)$ on the left and
+the ordered inverse factors on the right. Their top determinants
+are one by \eqref{6.2} and reversal. Thus \eqref{6.4}
+has boundary determinant one. Its two-pass identity follows
+by direct cancellation. This realizes the rational boundary RTT
+relations with the centre fixed \cite{MolevRagoucy2002,BittlestonSkinner2019}.
+
+\begin{theorem}\label{4}
+In the family \eqref{6.4}, $U\subset Y$ is a boundary
+submodule precisely for $t=-b$. Projection to $U$ along the last
+coordinate is a quotient precisely for $t=b$. On the submodule
+the exact answer is
+\begin{align}
+ D_{-b}(u)|_{V\otimes U}
+ &=c(u)\left[u^2\tau+(b^2-1)\id-2u(F+bq)\right],
+ \label{6.5}\\
+ c(u)&=\frac{g(u)f(u-b)}{f(-u-b)}
+        \frac{(u+b)^2}{u(u-b)((u+b)^2-1)} .\nonumber
+\end{align}
+It agrees through order $\hbar^2$ with \eqref{4.2}. Its
+$e_1$ to $e_2$ boundary amplitude is exactly $-2u c(u)E_{12}$.
+\end{theorem}
+\begin{proof}
+Strip the scalar and write the polynomial numerator as
+\[
+ ((u+t)\id+P)(u\tau-b\id)((u-t)\id+P).
+\]
+On $e_N\otimes e_j$ with $j\leq m$ the exchange into
+$e_j\otimes e_N$ has coefficient $-2u(t+b)$. In the other
+direction the coefficient is $2u(t-b)$. All the other entries
+preserve the boundary splitting. Relative to the cubic leading
+term these are the first off-block coefficients, of order
+$u^{-2}$. This tests the first higher boundary generator that
+can obstruct the inclusion or projection. At $t=-b$ the restriction
+of the numerator has a common factor $u+b$ and division gives
+the bracket in \eqref{6.5}. Restoring the factors of the inverse
+bulk matrix proves the scalar formula. Since
+$u^2c(u)=1+(b-9/(4N))/u+O(u^{-2})$ and
+$\tau-2q=-\id$, the first coefficient is \eqref{3.4}.
+The matrix commutes with $\tau$, so its inverse identity forces
+the second coefficient after stripping $\tau$ to be $X_0^2/2$.
+This is \eqref{4.2}.
+\end{proof}
+
+In particular the couplings to the first odd jet in the restricted
+boundary label vanish by parity and
+$\Hom_{\mathfrak h}(\mathfrak m,\End U)=0$. The two off-block
+coefficients explain why level-zero covariance of a split vector
+space by itself would be insufficient. The normalized submodule
+is irreducible since the level-zero action already is. Any constant
+boundary insertion commuting with all its generators is scalar.
+
+Let $K^{[d]}$ be the physically computed truncation after
+order $d=1,2$. In the difference of the two sides of the normalized
+\eqref{6.1}, the only terms at order $\hbar^{d+1}$ involving a
+further correction are its commutators with the other leg's tree
+matrix. They vanish. The exact extension therefore proves zero
+residual through order $\hbar^{d+1}$. In particular the second-order
+graphs check the reflection equation through order three when
+using the standard rational bulk matrix. This does not evaluate
+the third-order Wilson graphs. The matrix element by itself solves the numerical
+equation since $E_{12}^2=0$. In the two-pass product the boundary
+index must be summed over all intermediate states. Repeating the
+selected transition omits that sum and gives zero.
+
+
+\subsection{Reconstruction for a simple fixed-line label}
+Let $B$ be any finite-dimensional irreducible $\mathfrak h$-module,
+let $\chi$ denote the eigenvalue of $Z$, and define
+\[
+ F_B=\sum_{i,j=1}^m E_{ij}\otimes\rho_B(E_{ji})
+\]
+using the identification $\mathfrak h=\gl_m$ above. Extend $F_B$
+by zero on $e_N\otimes B$. The defining trace restricted to
+$\mathfrak h$ pairs $H,M$ by $\tr(HM)+\tr H\tr M$.
+The dual of a matrix unit is therefore its transpose minus
+$\delta_{ij}\id_m/N$. It follows that $C_{\mathfrak h}=F_B-\chi\id/N$
+on $V\otimes B$. The same integral \eqref{3.2} gives
+\begin{equation}\label{6.6}
+ K_B(u)=\tau+u^{-1}
+ \left(-b\id-\frac{1+8\chi}{4N}\tau-2F_B\right)+O(u^{-2}).
+\end{equation}
+
+\begin{theorem}\label{5}
+Among formal solutions of \eqref{6.1} commuting with the diagonal
+$\mathfrak h$ action and having \eqref{6.6}, the full operator
+is unique up to a scalar. Normalizing the last colour block to one,
+it is
+\begin{equation}\label{6.7}
+ K^0_B(u)=
+ \begin{pmatrix}
+ -(u+b+F_B)(u-b-F_B)^{-1}&0\\
+ 0&\id_B
+ \end{pmatrix}
+\end{equation}
+on $(U\otimes B)\oplus(e_N\otimes B)$. There is a unique scalar
+with constant term one giving boundary determinant one. With this
+scalar the two-pass relation holds and the coefficient is exactly
+\eqref{6.6}.
+\end{theorem}
+
+\begin{proof}
+The two blocks have different total $Z$-charges. The last is
+irreducible, hence its matrix is scalar. After dividing by it,
+write $M(u)$ for the upper block. In the sector with exactly one
+last colour the two possible orders give
+\[
+ r(x)=\begin{pmatrix}x&1\\1&x\end{pmatrix},\qquad
+ K_1(u)=\operatorname{diag}(M(u),1),\qquad
+ K_2(v)=\operatorname{diag}(1,M(v)).
+\]
+The unshown identities act on $U\otimes B$. With $x=u-v$, $y=u+v$,
+an off-diagonal entry requires
+\[
+               (xM(u)+y)M(v)=yM(u)+x.
+\]
+Write $M(u)=-\id+M_1/u+\cdots$. Taking the constant term at
+$u=\infty$ gives $(2v+M_1)M(v)=-2v+M_1$.
+Now \eqref{6.6} fixes $M_1=-2(b+F_B)$, proving necessity.
+
+Conversely these rational functions of one operator commute and
+solve both off-diagonal equations. In the sector without a last
+colour, $L(u)=u+b+F_B$ satisfies RTT by the $\gl_m$ commutators.
+The upper block is $L(u)L(-u)^{-1}$ and therefore solves by the
+same RTT argument as \eqref{6.4}. The remaining sector is
+scalar. The block construction for the defining impurity is the
+projected solution of Frahm and Slavnov \cite{FrahmSlavnov1999}.
+Here the fixed-line charge and the measured first exchange remove
+the freedom in its shift, and the mixed sector gives uniqueness
+for general $B$.
+
+Let $D_B(u)$ be the top alternating compression of \eqref{6.3}
+for $K_B^0$ and the normalized $R$. It is scalar on $B$ by
+equivariance and equals one at infinity. The top determinant
+condition $\prod_j g_B(u_j)=D_B(u)^{-1}$ therefore determines
+a unique unit. Reversal as in \eqref{6.2}, now using
+$K_B^0(u)K_B^0(-u)=\id$, gives $g_B(u)g_B(-u)=1$. Thus the same inverse argument for the
+second coefficient applies once the first is fixed.
+
+For the first coefficient, the $N$ individual insertions in
+$D_B$ contribute $2mb+2\chi$. In each pair crossing the leading
+volume expectation of the conjugated flip is
+$-((\tr\tau)^2-N)/(N(N-1))=-(N-4)/N$.
+Indeed the two $\tau$ factors left by moving the flip through
+the word act on two distinct occupied colours, averaged over all
+ordered pairs. The scalar $f$ contributes $-1/N$ at the same
+argument $2u+O(1)$. Thus all pair crossings contribute
+$-(N-1)(N-3)/4$ to the coefficient of $u^{-1}$.
+The scalar equation restores \eqref{6.6} since
+\[
+ g_B(u)=1-\left(b+\frac{1+8\chi}{4N}\right)u^{-1}+O(u^{-2}).
+ \qedhere
+\]
+\end{proof}
+
+This reconstruction is conditional on the ordinary reflection
+equation for the full operator. It gives an algebraic solution
+without assuming an all-orders construction of the field theory.
+For example, let $B=\La^rU$ with $2r\le m$. The occupied and
+unoccupied Pieri channels give $(F_B-\id)(F_B+r\id)=0$ on
+$U\otimes B$, as one also sees by antisymmetrizing $r+1$ sites.
+Take disjoint basis vectors $a_1,\ldots,a_r,d_1,\ldots,d_r$ in $U$.
+Let $a=a_1\wedge\cdots\wedge a_r$ and let $\psi$ be the sum of the
+dual wedges obtained from $a$ by replacing just $a_j$ by $d_j$,
+in the original position. Then $\psi(a)=0$ and
+\begin{equation}\label{6.8}
+ \langle\psi|K_B^0(u)|a\rangle
+   =\frac{-2u}{(u-b-1)(u-b+r)}\,J,\qquad
+ J=\sum_{j=1}^r a_j d_j^* .
+\end{equation}
+Indeed $(s-F_B)^{-1}=(s+r-1+F_B)/((s-1)(s+r))$
+on $U\otimes B$, and the matrix element of $F_B$ is $J$.
+Thus every permitted rank occurs on one irreducible boundary
+line. In a fixed splitting these examples are supported on $U$.
+Any square-zero operator on $V$ of rank $r$ is conjugate to such
+a matrix if the orbifold splitting may also be transported.
+
+
+
+\subsection{The determinant for a general highest weight}
+In fact the boundary scalar in theorem~\ref{5} can be
+computed without multiplying an $N$-site tensor. Let
+$\lambda=(\lambda_1,\ldots,\lambda_m)$ be the highest weight
+of $B$ for $\gl_m$, including any common central shift.
+Let $D_{\varnothing}$ denote the top determinant for the
+one-dimensional trivial label in the same last-colour convention.
+
+\begin{proposition}\label{6}
+For $s=u-b$ and $l_i=\lambda_i+1-i$ one has
+\begin{equation}\label{6.9}
+ \frac{D_B(u)}{D_{\varnothing}(u)}
+ =\prod_{i=1}^m
+ \frac{u+b+m+1-i+\lambda_i}{u+b+m+1-i}
+ \,\frac{s+i-1}{s+i-1-\lambda_i}.
+\end{equation}
+In particular this factor is inverted by $u\mapsto-u-m$ and
+its first coefficient in $u^{-1}$ is $2\chi$.
+\end{proposition}
+
+\begin{proof}
+Take the top word on $e_N\otimes\La^m U$, projecting on the left
+by $A_N$. This suffices because $A_N{\cal B}_N=A_N{\cal B}_N A_N$
+and the indicated input has nonzero projection. Move all crossings
+of the first site immediately to the right of $K_1^0(u)$ by
+commuting disjoint factors. The remaining word is the top boundary
+word on $U$ with arguments $u+1,\ldots,u+m$ and boundary
+$M=L(u)L(-u)^{-1}$, with the argument of $M$ shifted on each site.
+One may insert the alternating projection on these $m$ sites before
+the first-site crossings. Indeed the ordered factors with arguments
+$2u+1,\ldots,2u+m$ obey RTT in these sites, so their left alternating
+projection kills any adjacent symmetric input.
+
+Ignoring scalars common to all $B$, the compressed first-site
+crossing is
+\[
+ \id+\frac{\sum_{j=2}^N P_{1j}}{2u+m}
+\]
+on the alternating block, by the same swap expansion as before.
+The identity term acts on the last colour. For the other term
+the final $A_N$ changes each exchanged colour by a minus sign
+and requires $M(u)$ to restore the exchanged $U$ index.
+Summing over the occupied colours gives the factor
+\begin{equation}\label{6.10}
+ 1-\frac{\tr_U M(u)}{2u+m}
+   =\frac{2u}{2u+m}
+     \left(1+\tr_U(s-F_B)^{-1}\right).
+\end{equation}
+The partial trace acts by a scalar on $B$.
+
+For a summand of highest weight $\lambda+\epsilon_i$ in
+$U\otimes B$, the Casimir difference gives
+$F_B w_i=l_i w_i$ on every vector of the summand.
+The tensor rule is multiplicity free. In the Weyl character
+formula multiplication by the sum of the variables increments
+one exponent of the numerator alternant, summed over all rows.
+Repeated exponents give zero. Dividing the summand dimension by
+$\dim B$ gives $\prod_{j\ne i}(l_i-l_j+1)/(l_i-l_j)$ by the
+Weyl formula, with zero for a forbidden addition.
+Partial fractions now give
+\[
+       1+\tr_U(s-F_B)^{-1}
+           =\prod_{i=1}^m\frac{s+1-l_i}{s-l_i}.
+\]
+For the remaining $m$-site word the RTT determinant argument of
+\cite{MolevRagoucy2002}, with increasing shifts, gives
+$d_L(u+1)/d_L(-u-m)$ times the common alternating crossing factor.
+Here
+\[
+            d_L(w)=\prod_{i=1}^m(w+b+m-i+\lambda_i).
+\]
+Indeed order the input as $e_m,\ldots,e_1$ and apply the rightmost
+factor first to a highest vector of $B$. Each off-diagonal term
+either raises that vector or repeats a previously used colour
+in the alternating output. Inversion reverses the shifted product.
+Multiplying this determinant ratio by \eqref{6.10} and dividing
+by its value for $\lambda=0$ yields \eqref{6.9}.
+\end{proof}
+
+
+\section{Exterior transitions}
+\subsection{Several defining sites}
+We now work algebraically over the spectral function field. The
+bulk operator for a centred column of $k$ vectors and one extra
+vector, with scalar suppressed, is
+\begin{equation}\label{7.1}
+ (u+c_k)\id+\Omega_k,\qquad c_k=(k-1)/2,\quad
+ \Omega_k=\sum_{ij}\rho_k(E_{ij})\otimes E_{ji}.
+\end{equation}
+Here $\rho_k$ denotes the Lie action on $\La^k V$. To verify it
+compress the $k$ fundamental crossings at consecutive arguments
+$u-c_k,\ldots,u+c_k$. A word of $j>0$ swaps compresses to
+$(-1)^{j-1}\Omega_k/k$. Telescoping the resulting scalar product
+gives \eqref{7.1}. Moreover
+$\Omega_k=\id-(k+1)A_{k+1}$ on the compressed space, so
+$(\Omega_k+c_k)^2=(k+1)^2/4$. This also fixes the inverse crossing.
+
+Use the consecutive arguments $u_i=u-c_k+i$ in \eqref{6.3}.
+Let $S_k(u;b)$ denote the vacuum alternating compression up to
+a common scalar, with parameter $b$ allowed to vary. It has
+eigenvalues $s_0,s_1$ according as $e_N$ is absent or present.
+The weight formula above gives
+\begin{equation}\label{7.2}
+ \frac{s_1}{s_0}=-\frac{u+c_k-b}{u-c_k+b}.
+\end{equation}
+If only one sector exists we use the corresponding scalar class.
+After dressing by $r$ successive sites as in \eqref{6.4}, denote
+the fused matrix by $D^{(r)}_k$. It acts on
+$\La^k V\otimes Y_1\otimes\cdots\otimes Y_r$ with $Y_j=V$.
+Take distinct modes $a_1,d_1,\ldots,a_r,d_r$ in the standard basis
+of $U$, put $J=\sum a_j d_j^*$ and identify $Q=\ker J/\im J$
+with the remaining modes. Let $i_A$ wedge the $a_j$ in order and
+$\pi_D$ extract the coefficient of the $d_j$ in the same order,
+zero on the other occupations.
+
+\begin{theorem}\label{7}
+The matrix element changing each site from $a_j$ to $d_j$
+vanishes for $k<r$ or $k>N-r$. Otherwise, writing $\doteq$ for
+equality up to a nonzero common scalar, it is
+\begin{equation}\label{7.3}
+ \langle d_1\cdots d_r|D^{(r)}_k(u)|a_1\cdots a_r\rangle
+ \ \doteq\
+ i_A S_{k-r}^{Q}(u+r/2\,;b-r)\pi_D .
+\end{equation}
+Its generic rank is $\binom{N-2r}{k-r}$. The projective answer
+is independent of the constant site shifts $t_j$. For $r=1$
+and $t_1=-b$ the same answer holds on the submodule of
+theorem~\ref{4}.
+\end{theorem}
+
+\begin{proof}
+Diagonal weight conservation forces the input wedge to contain
+all $d_j$, no $a_j$, and forces the reverse condition on output.
+This gives the support and both vanishings. For one site the
+RTT move used after \eqref{6.4}, now on $k$ lines, reduces
+the problem to the matrix element of
+\[
+ (u+c_k+t+\Omega_k)\,S_k(u;b)\,(u+c_k-t+\Omega_k).
+\]
+With no last mode present the coefficient of $\Omega_k$ is
+$2u s_0$, since $\Omega_k^2=(1-k)\Omega_k+k\id$.
+With one last mode present, compress to that mode in the wedge
+and the site in $U$. The compressed $\Omega_k$ is
+$C=\Omega_{k-1}^{U}$. The two-step excursion through the sector
+with $e_N$ at the site contributes the operator
+\[
+ k\id+(1-k)C-C^2=\id-C .
+\]
+Here $C^2=(2-k)C+(k-1)\id$. Thus the coefficient of $C$ is
+$(2u+1)s_1-s_0$. Only these linear coefficients contribute to a
+change of site colour. In either sector the corresponding matrix
+element of the linear operator replaces $d_1$ by $a_1$ with the
+exterior sign. The new ratio is
+\begin{equation}\label{7.4}
+ \frac{(2u+1)s_1-s_0}{2u s_0}
+ =-\frac{u+c_k+1-b}{u-c_k+b}
+ =-\frac{w+c_{k-1}-(b-1)}{w-c_{k-1}+b-1},
+ \quad w=u+\tfrac12 .
+\end{equation}
+Both scalar coefficients are generically nonzero on the sectors
+that exist. At degree one or a one-dimensional remainder only
+the existing sector is needed.
+
+For the induction place the next site outside the previous dressing
+product. Take the inner transitions first. On the only possible
+input and output, the rightmost crossing cannot remove an already
+required $d_j$, since the inner projection would kill the result.
+The leftmost crossing must retain each previously inserted $a_j$.
+Hence both remaining crossings use only the residual modes, and
+$u+c_k=(u+j/2)+c_{k-j}$ after $j$ removals. Applying
+\eqref{7.4} again proves \eqref{7.3}. The output and input
+ordering signs cancel under a simultaneous reordering of the
+pairs. The surviving lower boundary has nonzero eigenvalues over
+the function field, giving the rank.
+\end{proof}
+
+A numerical reflection equation for this amplitude needs a separate
+argument. Use the numerical vector family
+\[
+ \xi=-e(b-r),\qquad H=\bigoplus_{j=1}^r
+ \begin{pmatrix}0&1\\e^2&0\end{pmatrix}_{a_j,d_j}
+ \oplus e\tau_Q,\qquad K_e(u)=\xi\id+uH .
+\]
+Since $H^2=e^2\id$, ordinary boundary fusion applies. A transition
+from the second to the first member of a pair takes the difference
+of its two sign eigenvalues divided by $2e$. In the weight formula
+for the fused numerator this difference quotient is $u$ times
+the lower weight at $u+1/2$. Indeed for $p'$ other plus and $q'$
+other minus signs it removes the factors
+$\xi+e(u+c_k-p')$ and $\xi-e(u+c_k-q')$ by subtraction, with
+$p'+q'=k-1$. Conjugation by a diagonal frame balancing each
+two-plane to $e\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$
+shows that every entry has order at least $k-r$. Equality requires
+all $r$ transitions. This proves that the leading coefficient is
+\eqref{7.3} projectively. Taking leading coefficients in the
+unreduced equations proves both its numerical self-equation and
+the mixed equation with $J$ of \cite{Base}. In the latter the
+crossings are \eqref{7.1} at $u-v,u+v$ and $J$ is on the
+vector leg. For $r>1$ the one-vector transition between the same
+two product states is zero. The auxiliary numerical seed in this
+argument is supplied by the arc.
+
+The two translations have distinct meanings. For a curved line
+the framing law in the clockwise angle convention is
+$z-\hbar N\varphi/(2\pi)=\mathrm{const}$ \cite{CWY2018I,BittlestonSkinner2019}.
+Our folded straight line has no kink on the cover. With the
+fusion string fixed, the half-shift is the change in the column
+centre. No extra rotation has been inserted. At residual dimension
+$n=N-2r\geq3$ the vacuum parameter would be $(n-2)/4=b-r/2$.
+A one-dimensional Lie algebra character of charge $\lambda$ on
+$Z_n=p_n-(n-1)q_n$ adds
+$2\lambda\tau_n Z_n/(n(n-1))$ to the single-exchange coefficient.
+Its identity part is $-\lambda/(n-1)$. Thus matching $b-r$
+requires $\lambda=-r(n-1)/2$. When $r$ is odd this corresponds
+to a half-integral determinant power on $\GL_{n-1}$, so it need
+not integrate to a character of the actual fixed subgroup. The
+comparison concerns perturbative Lie algebra labels.
+
+
+\subsection{The same irreducible boundary line}
+The $r$ sites in theorem~\ref{7} can be combined into one
+simple fixed-line label. The external readout for the exterior
+corner differs from \eqref{6.8} when $r>1$.
+
+\begin{theorem}\label{8}
+Use $B=\La^r U$, $a=a_1\wedge\cdots\wedge a_r$ and
+$d=d_1\wedge\cdots\wedge d_r$. In the exterior fusion of
+\eqref{6.7}, the transition from $a$ to $d$ is
+\eqref{7.3} projectively in the middle range and vanishes
+outside it. For the normalized straight Wilson network with bulk
+colour $\La^k V$ at $z\ne0$, the first nonzero contribution
+in the middle range is
+\begin{equation}\label{7.5}
+ \langle d|\mathcal K_k(z)|a\rangle
+  = r!\left(\frac{2\hbar}{z}\right)^r
+         (\La^k\tau)i_A\pi_D+O(\hbar^{r+1}).
+\end{equation}
+The perturbative statement uses ordinary Wilson couplings at
+tree level and local corrections of positive order in $\hbar$.
+\end{theorem}
+
+\begin{proof}
+First work with $Y=\La^r V$. The restriction to the alternating
+site image of the monodromy
+$\prod_{j=1}^r r_{0j}(u+t-j+1)$ is proportional to $u+t+\Omega$,
+where $\Omega=\sum E_{ij}\otimes\rho_r(E_{ji})$ on $V\otimes Y$.
+The ordered product preserves the image by the adjacent
+Yang--Baxter identity. Its value follows from the swap expansion
+of \eqref{7.1}. Using $\Omega^2=(1-r)\Omega+r\id$ gives the
+dressed numerator
+\[
+ (u+t+\Omega)(u\tau-b)(u-t+r-1+\Omega).
+\]
+The only leakage from $V\otimes\La^rU$ is from
+$e_N\otimes\La^rU$ to $U\otimes(e_N\wedge\La^{r-1}U)$.
+Its coefficient multiplying the corresponding exchange in
+$\Omega$ is
+\[
+ (u-b)(u-t+r-1)-(u+b)(u+t+1-r)=2u(r-1-t-b).
+\]
+In fact $\Omega$ has zero diagonal on the source, and the diagonal
+action on the image of this exchange is $1-r$ by the quadratic
+identity. At $t=r-1-b$ the last colour block of the restriction
+is $(u+b)(u-b-1)(u-b+r)$ and the upper block is
+$-(u+b)(u+r-1-b+F_B)(u+b+F_B)$.
+Dividing gives precisely \eqref{6.7}.
+
+Consequently the full ordered boundary fusion restricts to this
+single site. Apply theorem~\ref{7} with shifts $t-j+1$.
+To read the output wedge it suffices to extract the ordered
+$d_1\otimes\cdots\otimes d_r$ component. Alternating the input
+sums over all permutations of the $a_j$. Permuting these modes
+by a simultaneous colour change fixes the $d_j$ and $Q$ and
+acts on the output determinant by its sign. Thus the relative
+sign cancels the input sign and the nonzero terms add. This
+proves the exact algebraic assertion, including nonvanishing.
+
+For the perturbative calculation take the two straight rays of
+figure~\ref{fig:1} with colour $\La^k V$ and the straight fixed
+line with colour $B$. The net weight transferred has $r$ distinct
+positive and $r$ distinct negative indices. Conservation of the
+diagonal $\mathfrak h$ weights requires at least $r$ gauge fields
+at each line, since one adjoint insertion can change at most
+one such unit. Equivalently use the Cartan generator with entries
+$+1$ on the $a_j$, $-1$ on the $d_j$ and zero elsewhere.
+An adjoint field changes its weight by at most two. A diagram
+with $p$ propagators, $l$ external gauge insertions and $v_3$
+cubic vertices has $2p=l+3v_3$ and order
+$p-v_3=(l+v_3)/2$. Corrections to a local Wilson coupling have
+additional positive order. At order $r$ only $r$ free exchanges
+between the two lines can occur. A contraction on the same line
+carries zero net weight. Vacuum factors start with one.
+
+The only contributing generators are
+$\rho_k(a_i d_j^*)\otimes\rho_r(d_j a_i^*)$.
+On each line these generators commute, and they commute with the
+folding action. After summing Wick pairings, the ordered integrals
+are therefore $1/r!$ times the $r$-th power of the integrated
+single exchange. Each integral is $2/z$ by \eqref{3.2}.
+Set
+\[
+ W=\sum_{i,j=1}^r\rho_k(a_i d_j^*)\otimes\rho_r(d_j a_i^*).
+\]
+The matrix element of $W^r$ is $(r!)^2 i_A\pi_D$.
+There are $r!$ bijections of the source and target modes and
+$r!$ orders of the replacements. The signs of each bijection on
+the two wedges multiply to one. Restoring the tree action gives
+\eqref{7.5}.
+\end{proof}
+
+At $r=2$ the coefficient in \eqref{7.5} is $8$ and at
+$r=3$ it is $48$, with the power of $\hbar/z$ and tree matrix
+understood. The same coefficients follow by expanding the fused
+algebraic solution. The argument does not compute the general
+second or third correction for a transition of smaller charge.
+
+
+\section{A separate test with two gauge fields}
+We give a classical Ward test for the coupled theory
+\cite{Stedman,Doubled}. Here take $G_d=\SL_3$ and the upper
+block $H_d=\SL_2$, with $\g_d=\mathfrak h_d\oplus\mathfrak f$
+orthogonal and embedding index $\iota$. On
+$\Sigma\times\mathbb P^1$ choose $\omega=dz/z$. Denote the second
+connection by $B_d$. In the conventions of \cite{Stedman} the
+action is
+\[
+ \frac{i}{8\pi^2}\int\omega\wedge
+ \left(\mathrm{CS}_{\g_d}(A)-\iota\,\mathrm{CS}_{\mathfrak h_d}(B_d)
+       -\iota\,\bar\partial\langle A^{\mathfrak h_d},B_d\rangle_{\mathfrak h_d}
+ \right).
+\]
+The restricted form is $\iota\langle\ ,\ \rangle_{\mathfrak h_d}$.
+At a simple pole choose gauged chiral data
+$A_-=B_{d,-}$ and $A_+^{\mathfrak h_d}=B_{d,+}$.
+They kill the defect variation
+$\epsilon^{ij}\langle A_i-B_{d,i},\delta A_j+\delta B_{d,j}\rangle$
+by orthogonality. For the second pole one may interchange the two
+light-cone directions.
+For transformations $(u_d,v_d)$ the relative value
+$y=u_d^{-1}v_d$ at the chiral pole centralizes $\mathfrak h_d$
+and normalizes $\mathfrak f$, with
+$\partial_-y=0$ and $(y^{-1}\partial_+y)_{\mathfrak h_d}=0$.
+In particular local diagonal $H_d$ transformations are allowed.
+
+Consider a junction from the defining $G_d$ line to the defining
+$H_d$ line. On the diagonal subgroup its tensor $L_d$ obeys
+$L_d(X\oplus0)=XL_d$ for every $X\in\sll_2$. The only solutions
+are multiples of $[\,\id_2\ \ 0\,]$. In reverse the only tensors
+are multiples of the inclusion. Along the minus direction the
+connections agree on the block, so these maps also intertwine
+classical transport. For the full relative symmetry the maps carry
+opposite weights under $\operatorname{diag}(a,a,a^{-2})$.
+A single bare junction is excluded if this symmetry is gauged
+without compensation. A pair connected along the minus direction
+has cancelling relative weights because $\partial_-y=0$ there.
+Its composite colour map at trivial holonomy is the block
+projector. More generally a neutral endomorphism must lie in the
+diagonal $\sll_2$ commutant $\C p+\C q$, which contains no
+nonzero square-zero element. This is a local constraint in the
+coupled theory. No quantization of its line algebra is used.
+
+\section{Checks and limitations}
+The exact checks use $x=2u$ and integer coefficients. For
+$N=3,5,7$ the shared spaces in \eqref{6.1} for $B=U$ have
+dimensions $18,100,294$. All coefficients vanish for
+\eqref{6.5}. Keeping only the terms displayed in
+\eqref{3.4} leaves a residual starting at order
+$\hbar^3$. A change of the $F$ coefficient produces a nonzero term
+at order $\hbar^2$. The two scalar difference equations and both
+unitarity identities were checked to degree ten in $1/u$.
+The fundamental products in \eqref{6.3} were computed separately,
+before contraction. For $(N,r,k)=(5,1,2)$ the two primitive factors
+are $2x+1$ and $-2x-3$. Using the lower vacuum charge exchanges
+their absolute shifts and fails this comparison. For $(7,2,3)$
+the calculation on $7^5$ components gives rank three with factors
+$2x+1$ and $-2x-7$ up to a common sign. These checks retain the
+discarded polynomials separately. The claims about ranks are generic.
+
+We also formed \eqref{6.7} on six simple labels, including
+$(2,1)$ for $\gl_4$ and $(3,1)$ with determinant twist $-2$
+for $\gl_2$. The unrestricted shared equations vanish.
+For the three $\gl_2$ labels the full top product agrees with
+\eqref{6.9}. For the $\gl_4$ label $(2,1)$ the same
+test on one boundary input gives
+$(2x+1)(2x+27)/((2x-11)(2x+15))$, where here $x=2u$
+is twice the first argument of the top word.
+
+On a single site $\La^r U$ the independent products with
+$(N,r,k)=(7,2,3),(7,3,3)$ have boundary dimensions $15,20$.
+The shared vector equations have dimensions $735,980$.
+The leading coefficients, before dividing out any common
+spectral polynomial, agree with \eqref{7.5} in both cases.
+On the current side one can take all charge-zero two-chains of
+the positive jets before imposing any other equivariance.
+At $m=4$, weight eight, the chain space has dimension $440$.
+The bracket has rank $16$ and the preceding differential has rank
+$424$. At $m=2$ the same neutral homology vanishes in every
+even weight through twelve. The full weight-two homology of the
+positive jets includes the two charged wedges and has dimension
+$m(m-1)$.
+
+For the second-order calculation we checked the signed colour
+contractions, the gluon and ghost numerators, the covariance
+matrices in the Gaussian reductions and the final antiderivatives
+symbolically. The mixed colours were tested on eleven pairs of
+exterior labels, through dimension $525$. The vacuum trace identity
+\eqref{4.4} was tested for every $1\le k<N$ at $N=3,5,7$.
+For $B=U$ the truncation after \eqref{4.2} gives a residual
+starting at order four. Using the same rational equation in the raw
+coordinate at $\theta=\pi/4$ gives a nonzero third-order term.
+
+The gauge calculation gives \eqref{4.2} in the specified
+prescription and the lowest allowed order \eqref{7.5}. Theorem~\ref{3}
+settles the straight-line counterterm question under its local
+hypotheses. It neither evaluates general two-loop contact
+coefficients nor treats endpoint, collision or background
+anomalies. In particular these results do not prove the full
+orbifold quantum master equation. The coupled theory was tested
+only at the level of classical gauge covariance.
+
+\section{Conclusion}
+The ordinary free reflection is obstructed by paired gauge
+covariance and unfolding. The open network with a dynamical
+boundary line instead measures a square-zero transition already
+at single exchange. At second order the classical Wilson
+vertices give exactly half the square of the first coefficient
+after transport and removal of the tree factor. The result includes
+the loop with one image propagator. For scalar charge
+the local relative two-cocycles are removable by explicit positive
+jets. The mixed colour sector fixes the algebraic reflection on
+a simple label. A single exterior site supports both the vector
+transition of any allowed rank and the exterior determinant
+transition, with different outgoing states. The latter retains
+a change of central charge. Neither the external
+state selection nor the induced smaller space defines a new
+uncharged local junction.
+
+\begin{thebibliography}{99}
+
+\bibitem{BittlestonSkinner2019}
+R.~Bittleston and D.~Skinner, Gauge theory and boundary integrability,
+JHEP \textbf{05} (2019) 195. \arx{1903.03601}.
+
+\bibitem{CWY2018I}
+K.~Costello, E.~Witten and M.~Yamazaki, Gauge theory and integrability, I,
+ICCM Notices \textbf{6} (2018) 46. \arx{1709.09993}.
+
+\bibitem{CWY2018II}
+K.~Costello, E.~Witten and M.~Yamazaki, Gauge theory and integrability, II,
+ICCM Notices \textbf{6} (2018) 120. \arx{1802.01579}.
+
+\bibitem{BittlestonSkinner2020}
+R.~Bittleston and D.~Skinner, Gauge theory and boundary integrability II.
+Elliptic and trigonometric cases, JHEP \textbf{06} (2020) 080.
+\arx{1912.13441}.
+
+\bibitem{AppelVlaar2025}
+A.~Appel and B.~Vlaar, Trigonometric $K$-matrices for finite-dimensional
+representations of quantum affine algebras, J. Eur. Math. Soc.,
+\href{https://doi.org/10.4171/JEMS/1686}{doi:10.4171/JEMS/1686}.
+\arx{2203.16503}.
+
+\bibitem{Sklyanin1988}
+E.K.~Sklyanin, Boundary conditions for integrable quantum systems,
+J. Phys. A \textbf{21} (1988) 2375.
+\href{https://doi.org/10.1088/0305-4470/21/10/015}{doi:10.1088/0305-4470/21/10/015}.
+
+\bibitem{FrahmSlavnov1999}
+H.~Frahm and N.A.~Slavnov, New solutions to the reflection equation and the projecting method,
+J. Phys. A \textbf{32} (1999) 1547. \arx{cond-mat/9810312}.
+
+\bibitem{Base}
+\emph{Singular Yangian intertwiners and recursive exterior boundary fusion},
+research manuscript and accompanying exact certificates (6 December 2026), unpublished.
+
+\bibitem{CompanionIII}
+W.~Zeng,
+\href{https://fresent2.github.io/papers/reverse-exterior-fusion/}{\emph{Reverse fusion of exterior boundaries}}, preprint (2026).
+
+\bibitem{THFT}
+O.~Gwilliam, E.~Rabinovich and B.R.~Williams,
+Quantization of topological-holomorphic field theories. Local aspects,
+\arx{2107.06734}.
+
+\bibitem{BelliardRegelskis}
+S.~Belliard and V.~Regelskis, Drinfeld J presentation of twisted Yangians,
+SIGMA \textbf{13} (2017) 011. \arx{1401.2143}.
+
+\bibitem{MolevRagoucy2002}
+A.I.~Molev and E.~Ragoucy, Representations of reflection algebras,
+Rev. Math. Phys. \textbf{14} (2002) 317. \arx{math/0107213}.
+
+\bibitem{Stedman}
+J.~Stedman, Four-dimensional Chern--Simons and gauged sigma models,
+\arx{2109.08101}.
+
+\bibitem{Doubled}
+J.~Stedman, Hamiltonian analysis of doubled 4d Chern--Simons,
+\arx{2601.18647}.
+\end{thebibliography}
+\end{document}

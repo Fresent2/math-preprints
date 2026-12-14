@@ -1,0 +1,59 @@
+\subsection{Uniform full twists and a localization obstruction}
+
+For $n\ge2$ put $\delta_n=\sigma_1\cdots\sigma_{n-1}$ and use $\delta_1=1$. Consider the condition
+\begin{equation}\label{12.12}
+ \rho_{R,n}(\delta_n^{nN})=I\qquad(n\ge2)
+\end{equation}
+with a \emph{single} positive integer $N$. This concerns the central full twists. Finite order of the two-site operator alone does not enter as a substitute for \eqref{12.12}.
+
+\begin{theorem}\label{35}
+If a unitary braid operator satisfies \eqref{12.12}, then each eigenvalue $t$ of its unnormalized partial trace has the form
+\begin{equation}\label{12.13}
+ t=\xi\sqrt m,\qquad m\in\Z_{>0},\qquad \xi^{2N^2}=1.
+\end{equation}
+If the eigenspace has dimension $s$, then $m\le s^2$ and the Schmidt rank on its tensor square is at least $s^2/m$.
+\end{theorem}
+\begin{proof}
+Restrict to the tensor powers of the eigenspace, which reduce the braid action by theorem~\ref{8}. Use the letter $R$ for the restriction, so $T=tI$, $t\ne0$ by theorem~\ref{9}, and write $\alpha=t/|t|$, $D=s/|t|$, $u=t/s$. Put $\tau_n=s^{-n}\Tr\rho_{R,n}$. By \eqref{9.7}, $\tau_n(\delta_n)=u^{n-1}$. Since $R^{2N}=I$, we have $t\in\Q(\zeta_{2N})$. Moreover $s t^{n-1}$ is an algebraic integer for all $n$, since the eigenvalues of $\rho(\delta_n)$ are $nN$th roots of unity. Taking finite valuations as in theorem~\ref{2} proves integrality of $t$.
+
+Use the scalar enhancement $(|t|^{-1}I,\alpha,1)$. The two braids $\delta_n^k$ and $\delta_k^n$ close to the same oriented torus link by exchanging the two coordinates of the standard torus in $S^3$ \cite{KT}. Therefore
+\begin{equation}\label{12.14}
+ D^n\alpha^{-(n-1)k}\tau_n(\delta_n^k)
+ =D^k\alpha^{-(k-1)n}\tau_k(\delta_k^n).
+\end{equation}
+Take $k>1$ coprime to $2N$ and $n=1+kN$. Then $\delta_k^n$ acts as $\delta_k$, while $\gcd(k,nN)=1$. The automorphism $\sigma_k$ raising $nN$th roots to their $k$th powers gives
+$\tau_n(\delta_n^k)=\sigma_k(u)^{n-1}$ by the ordinary matrix trace. Here $u\in\Q(\zeta_{nN})$ since $nN$ is even. Substitution in \eqref{12.14} yields
+\begin{equation}\label{12.15}
+ \big(D\,\sigma_k(u)\big)^{n-1}=\alpha^{k(n-1)} .
+\end{equation}
+In particular for every $k$ prime to $2N$ we have $|\sigma_k(t)|=|t|$, choosing representatives larger than one. Complex conjugation commutes with the cyclotomic Galois group, so $|t|^2$ is a rational algebraic integer.
+
+For $k=1+2N$ and $k=1+4N$, the automorphism fixes $u$. Since $Du=\alpha$, \eqref{12.15} gives $\alpha^{2N^2(1+2N)}=\alpha^{4N^2(1+4N)}=1$. The greatest common divisor of these exponents is $2N^2$. The size and rank bounds follow from theorem~\ref{9} and $\|\Tr_2 R\|\le s$.
+\end{proof}
+
+A strict localization identifies the abstract braid-image algebra at each level faithfully with its tensor image \cite{RW,GHR,GR26}. Theorem~\ref{1} gives this faithfulness automatically for the braid subalgebra of a twisted tower when the translated elements act locally. For a simple object $X$ of a unitary braided fusion category write $D_X=\operatorname{FPdim}(X)$ and $\theta_X$ for its ribbon twist. The balancing identity gives the eigenvalues $\theta_Y/\theta_X^n$ of the full twist on the summands $Y$ of $X^{\otimes n}$. The orders are uniformly bounded by the finiteness of the simple labels and the root-of-unity theorem for twists \cite{EGNO}. Consequently \eqref{12.13} applies to every unitary localization of such $X$. The trace comparison in the next corollary is an additional hypothesis.
+
+\begin{corollary}\label{36}
+Suppose a unitary localization on a $d$-dimensional space has the normalized categorical trace on the braid algebra. Then
+\[
+ D_X^2\in\Z,\qquad D_X^2\mid d^2,\qquad
+ \operatorname{SchmidtRank}(R)\ge D_X^2 .
+\]
+The trace hypothesis holds, in particular, if there is only one compatible tracial state on the braid-image tower.
+\end{corollary}
+\begin{proof}
+The normalized trace has Markov parameter $u=\theta_X/D_X$ by closing the last strand. By the scalar partial trace criterion \cite{Lec}, $T=duI$. Directly, use the Markov rule on $R_1^*R_2$ and theorem~\ref{8} to obtain $\tr_d(T^*T)=d^2|u|^2=|\tr_d T|^2$. Theorem~\ref{35} makes $d^2/D_X^2$ integral. Since $D_X$ is an eigenvalue of an integral fusion matrix, $D_X^2$ is a rational algebraic integer. Apply the rank bound in theorem~\ref{9}.
+\end{proof}
+
+\input{producttrace}
+
+The weak integrality conclusion has a finite test using only periodic elements. It can be applied without a given localization. Use the canonical spherical trace divided by $D_X^n$ and take an even $N$ divisible by all the twist orders in the category. Put $M=N(N+1)$, choose a positive representative $k>1$ of each unit modulo $M$, and let $l$ be any common multiple of these representatives. Set $n=1+lM$.
+
+\begin{proposition}\label{38}
+If the normalized categorical traces of the spectral projections of $\delta_j$ are rational for $j=N+1$ and $j=n$, then $D_X^2$ is an integer.
+\end{proposition}
+\begin{proof}
+Use $u=\theta_X/D_X$. At the first level rationality gives $u^N\in\Q(\zeta_M)$ since $\delta_{N+1}$ has order dividing $M$. At the second level $u^{n-1}$ thus belongs to this same field, and $\delta_n$ has order dividing $nN$. Each chosen $k$ is coprime to both $M$ and $nN$, so power $k$ acts on the common cyclotomic extension. Rationality at the second level identifies the conjugate of $u^{n-1}$ with the normalized trace of $\delta_n^k$. In the category the analogue of \eqref{12.14} holds with $D_X,\theta_X$ by the ribbon trace construction \cite{TurBook}. Since $n\equiv1\bmod kN$, the right side has modulus $D_X$. Consequently $u^N$ has all its conjugates of modulus $D_X^{-N}$. Now $D_X$ is totally real, since $2D_X$ is an eigenvalue of the real symmetric integral fusion matrix $N_X+N_X^t$. As $\theta_X^N=1$, all conjugates of $D_X$ have absolute value $D_X$. This proves the assertion.
+\end{proof}
+
+Rowell and Wang proved necessity of weak integrality when the braids generate the full endomorphism algebras \cite{RW}. Galindo proved sufficiency of weak integrality, with a trace-compatible construction \cite{Gal}. Li and Ruan proved necessity under property F in the pseudounitary setting \cite{LR}. For further cases including nondegenerate pivotal categories see \cite{AB}. The restrictions above involve neither a supplied associator on the local space nor finiteness of the braid images. Faithfulness alone permits a change of multiplicities. It gives no immediate rationality statement for the categorical trace of a spectral projection. Thus the general converse for simple objects is left open.

@@ -1,0 +1,872 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{jheppub}
+\usepackage{amsthm}
+\usepackage{mathtools}
+\usepackage{microtype}
+\usepackage{mathrsfs}
+\makeatletter
+\renewcommand{\@fpheader}{}
+\makeatother
+\renewcommand{\afterLogoSpace}{}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,pdfborder={0 0 0}}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{1.6em}
+\newtheoremstyle{numbered}{9pt}{7pt}{\itshape}{}{\bfseries}{.}{.55em}{}
+\theoremstyle{numbered}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Dom}{Dom}
+\DeclareMathOperator{\ad}{ad}
+\DeclareMathOperator{\sech}{sech}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doiurl}[1]{\href{https://doi.org/#1}{doi:#1}}
+
+\title{Twist Gaps at Individual Spins}
+\author{Wentao Zeng}
+\preprint{13 December 2026}
+
+\abstract{For a positive crossing-symmetric scalar four-point function in $d\ge3$, let $t_J$ be the lowest half-twist at even spin $J\ge2$ and $m_J$ the infimum over spins at least $J$. We prove that $m_J$ is attained, nondecreasing and concave, and is strictly below the external dimension $\Delta$ unless the correlator is generalized free. A positive integral with two smearings gives $t_J=m_J$ for $\Delta<J+d-1$. A missed minimum requires an infinite tower at the same half-twist. In four dimensions the strict range is sharp. For each even $J\ge2$ a scalar of dimension $J+3$ in a free finite-helicity theory has $t_2=\cdots=t_J=\Delta$ and $t_{J+2}=1$. Thus saturation at one spin can coexist with a nonzero connected four-point function. The example has no local stress tensor of dimension four.}
+\keywords{Conformal bootstrap, conformal field theory, higher spin symmetry, dispersion relations}
+\hypersetup{pdfauthor={Wentao Zeng},
+  pdftitle={Twist Gaps at Individual Spins}}
+\input{mathchars.tex}
+\begin{document}
+\maketitle
+
+\section{Introduction}
+
+If an identical scalar OPE has a twist gap of twice the external dimension at one even spin, must its four-point function be generalized free? This question occurs in the search for extremal functionals in the dispersive bootstrap \cite{Disp}. It asks for a rigidity statement at equality. Even if the maximal gap were known, the uniqueness of the saturating solution would require a further argument.
+
+Classical positivity arguments constrain the variation of the leading twist with spin \cite{Nacht,KZ,Kundu}. The relation between a trajectory of operators and an individual coefficient of a Lorentzian dispersion relation becomes delicate in the presence of twist accumulation. In particular the derivation in \cite{Kundu} discusses the limitation of a twist expansion beyond an accumulation point. The Lorentzian inversion formula \cite{CH} gives a different approach to spin dependence. The existence of accumulation towards double twist follows under general hypotheses from the lightcone bootstrap \cite{Fitz,KZ,PQR,VR}. None of these observations by itself identifies a minimum over a tail of spins with the minimum at the first spin of that tail.
+
+We keep these two minima separate. If $t_J$ denotes the least half-twist at spin $J$ with a nonzero coupling, write $m_J=\inf_{\ell\ge J}t_\ell$ with even spins understood. For a scalar of dimension $\Delta$ we show that the tail minimum is attained, is concave as a function of the spin cutoff and is strictly less than $\Delta$ for every finite cutoff when the four-point function differs from the generalized free one. Theorem~\ref{1} gives a first bound on the location of its minimizers and shows that a missed minimum requires infinitely many minimizing spins. Theorem~\ref{8} retains the transverse conformal descendants and improves the range to $\Delta<J+d-1$. In this range saturation at the one spin indeed fixes the correlator.
+
+The method starts with two independent smearings of a positive dispersion integral. A fixed angular coefficient selects the tail of spins. The order of removing the smearings matters when a sum of collinear blocks is singular near an end of the integration interval. We first keep a positive width, control both ends, and then use a family of tests reaching the boundary. For the sharper range the first steps of the angular coefficient matrix have to be inverted before testing positivity. The resulting integration by parts requires the transverse descendants of each conformal family to be summed.
+
+At the boundary of this range in four dimensions a single free field of helicities $\pm(J+1)/2$ supplies an explicit exception to rigidity. The scalar is a Hermitian bilinear. Its OPE has a contracting channel with no low even spins and a four-particle channel attaining the generalized free value there. Theorem~\ref{11} verifies that it satisfies the crossing and positivity hypotheses. In particular the answer depends on whether a local stress tensor is imposed. All the positive results below concern one scalar correlator. No local stress tensor or closed system of higher correlators is assumed.
+
+\section{Individual spins and the minimum over higher spins}\label{sec:2}
+
+Take a four-point function of identical real scalar primaries of dimension $\Delta>0$ in $d\ge3$. Set $\nu=(d-2)/2$. We use two independent cross ratios $z,x$ and put
+\begin{align}
+ G(z,x)&=(zx)^{-\Delta}g(z,x),&
+ g(z,x)&=1+\sum_{h,\ell} c_{h,\ell}\,g_{h,h+\ell}(z,x),\label{2.1}\\
+ G(z,x)&=G(1-z,1-x),&
+ c_{h,\ell}&>0,\qquad 0<z,x<1 .\label{2.2}
+\end{align}
+The sum includes only nonzero couplings. Its entries are unitary global conformal blocks of dimension $2h+\ell$ and even spin $\ell\ge0$. Thus $h$ is half the twist. There are finitely many entries below each dimension, and the sum converges in the open square. We normalize the blocks by the leading term $z^h k_{h+\ell}(x)$ at fixed $x$, where
+\begin{equation}\label{2.3}
+           k_B(x)=x^B{}_2F_1(B,B;2B;x).
+\end{equation}
+For the generalized free solution we write
+\begin{equation}\label{2.4}
+ G_{\rm f}(z,x)=(zx)^{-\Delta}
+                  +((1-z)(1-x))^{-\Delta}+1 .
+\end{equation}
+We assume $\Delta\ge\nu$. The arguments for the scalar crossing equation do not require higher correlators, a stress tensor, a large-spin expansion or an analytic trajectory.
+
+For even $J\ge2$ define
+\begin{equation}\label{2.5}
+   m_J=\inf\{h:\ell\ge J\},\qquad
+   t_J=\inf\{h:\ell=J\}.
+\end{equation}
+These infima refer to \eqref{2.1}, with the empty infimum set to infinity. The difference between them matters even in a free, local, unitary theory.
+
+\begin{theorem}\label{1}
+Under \eqref{2.1}--\eqref{2.2} the following hold for every even $J\ge2$.
+\begin{enumerate}
+ \item $m_J$ is attained, $\nu\le m_J\le\Delta$ and
+ \begin{equation}\label{2.6}
+              2m_{J+2}\ge m_J+m_{J+4}.
+ \end{equation}
+ If $G\ne G_{\rm f}$, then $m_J<\Delta$ for every $J$.
+ \item For every integer $k\ge0$ such that
+ \begin{equation}\label{2.7}
+                         J+m_J+1+2k>\Delta
+ \end{equation}
+ the minimum is attained at a spin in $J,J+2,\ldots,J+2k$. In particular $t_J=m_J$ for $J+\nu+1>\Delta$.
+ \item If $t_J>m_J$, then infinitely many spins attain $m_J$. All sufficiently large even spins have $t_\ell=m_J$ in this case. If the minimum occurs at only finitely many spins, its first occurrence among spins at least $J$ is at $J$.
+\end{enumerate}
+\end{theorem}
+
+A strengthening at equality in \eqref{2.7} for $k=0$ will be proved in section~\ref{sec:7}. By definition $m_J$ is nondecreasing. In conjunction with \eqref{2.6}, equality at two consecutive spins implies constancy from the first of them onwards.
+
+\begin{corollary}\label{2}
+If there are only finitely many spinning primaries with twist strictly below $2\Delta$ in the scalar OPE, then $G=G_{\rm f}$. In the range $J+\nu+1>\Delta$ it suffices to exclude such primaries at the single spin $J$. The single-spin conclusion holds at every even $J\ge2$ if no half-twist below $\Delta$ occurs at infinitely many spins.
+\end{corollary}
+\begin{proof}
+For the first claim take $J$ above the finite set of spins. The second follows by taking $k=0$. For the third, a nonfree solution would have $m_J<\Delta$ and only finitely many spins there, hence $t_J=m_J$.
+\end{proof}
+
+We use the word nonfree here only for disagreement of the given four-point function with \eqref{2.4}. A Wick polynomial of free fields can have this property. In section~\ref{sec:8} we construct such examples with $t_J=\Delta$ and $m_J=1$ in four dimensions.
+
+\subsection{Restriction to a plane}
+
+Write
+\[
+ Z(p)=\frac{4p}{(1+p)^2},\qquad
+ \rho(x)=\frac{1-\sqrt{1-x}}{1+\sqrt{1-x}} .
+\]
+Our direct-channel expansion will be
+\begin{equation}\label{2.8}
+ g(Z(p),x)=1+\sum_{\alpha,B} d_{\alpha B}\,p^\alpha k_B(x),
+                           \qquad d_{\alpha B}\ge0 .
+\end{equation}
+Here $B,\alpha>0$ and $B-\alpha$ is an even integer, of either sign. An entry from a primary $(h,\ell)$ satisfies
+\begin{equation}\label{2.9}
+ \alpha\ge h,\qquad B\ge h,\qquad B-\alpha\le\ell,\qquad
+ \alpha=h\ \Longrightarrow\ B=h+\ell .
+\end{equation}
+Every primary supplies a positive leading term with $\alpha=h$, $B=h+\ell$. There are finitely many terms with bounded $\alpha+B$ once degeneracies at a pair of weights have been combined.
+
+We recall why these assertions hold \cite{HR,Hog,PQR,VR}. In the two commuting positive-energy Möbius representations on a plane, take joint lowest vectors of weights $(A,B)$. Their coefficients in the paired scalar expansion are squares of three-point couplings. The descendants contribute $k_A(z)k_B(x)$ by the two one-dimensional Ward recursions, with ratios $(A+n)^2/((2A+n)(n+1))$ in the first series. The planar spins of coupled lowest vectors are even, by symmetry of the identical scalar three-point structure under interchange. Equivalently, at opposite points the scalar pair has only even angular momenta, and projection off the two translation images preserves that selection rule. Lowest vectors can be counted in the quotient by those images. It is spanned by transverse translations applied to the original primary multiplet. The latter has planar angular frequencies between $-\ell$ and $\ell$. A transverse translation increases each of the weights by $1/2$, so that $|B-A|\le\ell$, both weights are at least $h$ and $A=h$ requires the highest planar frequency on the primary itself. Null states can only remove terms. The highest frequency is present by the block normalization. The quadratic transformation
+\begin{equation}\label{2.10}
+ k_A(Z(p))=(4p)^A{}_2F_1(1/2,A;A+1/2;p^2)
+\end{equation}
+gives \eqref{2.8} at $\alpha=A+2j$ and proves \eqref{2.9}. All comparisons on real positive radii and all normal convergence statements inside the two disks follow by positivity. In particular on the logarithmic cover of both punctured disks the reduced correlator is invariant under opposite rotations of the two radial variables by $\pi$.
+
+We will also use a polynomial estimate. For fixed $0<p_0<1$ the sum of $d_{\alpha B} p_0^\alpha 4^B$ for $B\le L$ is $O_{p_0}((1+L)^{2\Delta})$. Evaluate the positive sum at $\rho(x)=\exp(-1/(1+L))$. Crossing bounds the value of $g$ by $C(1-x)^{-\Delta}$ and \eqref{2.10} bounds each retained term from below. Further fixed powers of $\alpha$ are harmless if $p_0$ is decreased. These estimates also hold with the coordinates interchanged.
+
+\section{A positive integral with two independent smearings}\label{sec:3}
+
+In an angular dispersion argument the two lightcone factors in $1-x$ are often put equal from the beginning. We keep them independent. For $s>0$, $b,c>0$ set
+\begin{align}
+ p&=s/u,\qquad z=Z(p),\qquad
+ x=x_{bc}(u)=\frac{2u(b+c)}{(1+bu)(1+cu)},\label{3.1}\\
+ 1-z&=\left(\frac{u-s}{u+s}\right)^2,\qquad
+ 1-x=\frac{1-bu}{1+bu}\frac{1-cu}{1+cu},\qquad
+ F_s(u;b,c)=\frac{g(z,x)}{(b+c)^\Delta} .\notag
+\end{align}
+For now $b,c$ lie in a fixed compact subinterval of $(0,\infty)$ and
+\begin{equation}\label{3.2}
+                s<r<1/\max(b,c)
+\end{equation}
+throughout that interval. The contours below start at $|u|=r$. Near its positive real point we use the direct expansion \eqref{2.8}. For $u>r$ let $F_s^+$ be its continuation above the real axis. Also let $F_s^{\rm o}$ be the average of the two continuations with opposite boundary signs on $b,c$ in \eqref{3.1}. Both are distributions in $b,c$.
+
+\subsection{Boundary signs}
+
+Write the positive power expansion of the reduced correlator at the crossed arguments as
+\[
+                g(1-z,1-x)=\sum_{A,B} e_{AB}(1-z)^A(1-x)^B .
+\]
+Here we include the identity, $e_{00}=1$. These are ordinary powers from the two hypergeometric expansions, with the initial weights of each string allowed to be real. Define for $v>0$
+\begin{equation}\label{3.3}
+ f_B(v)=(1-v-i0)^{B-\Delta}(1+v)^{-B},
+                      \qquad q_B(v)=\Im f_B(v).
+\end{equation}
+The powers are boundary values from the indicated side, including at negative integers. For example, at $B-\Delta=-1$ the imaginary part is $\pi\,2^{-B}\delta(v-1)$. In general the family of boundary values is entire in the exponent, by successive differentiation or the standard boundary-value construction \cite{GS}. We have
+\begin{equation}\label{3.4}
+ \operatorname{supp}q_B\subset[1,\infty),\qquad
+ q_B=0\quad\Longleftrightarrow\quad B-\Delta\in\mathbb Z_{\ge0}.
+\end{equation}
+
+For real $u>r$ the same-side boundary is
+\[
+ F_s^+=\left(\frac z{1-z}\right)^\Delta(2u)^\Delta
+       \sum_{A,B}e_{AB}(1-z)^A f_B(ub)f_B(uc).
+\]
+In the opposite boundary conjugate just one of the two factors and take the real part. Therefore
+\begin{equation}\label{3.5}
+ F_s^{\rm o}-\Re F_s^+
+      =2\left(\frac z{1-z}\right)^\Delta(2u)^\Delta
+       \sum_{A,B}e_{AB}(1-z)^A q_B(ub)q_B(uc).
+\end{equation}
+For finite $u$ intervals this is an identity of distributions. Indeed the two crossed radii in the ordinary power series have modulus strictly less than one on compact subsets with $u>s$ and $b,c>0$. Only bounded $B$ can give singular powers. For bounded $B$ the boundary family has uniform finite order on compact sets. In summing over such $B$ one may bound the coefficients with a fixed positive value of the second argument since $B$ is bounded. For larger $B$ the two factors have ordinary locally bounded values after the fixed negative powers have been absorbed. This proves local distributional convergence. The use of separate tests on $b,c$ makes the right hand side a sum of squares even when $q_B$ contains derivatives of delta functions.
+
+For an even integer $J\ge2$ define the real symmetric form
+\begin{equation}\label{3.6}
+ M_J(s;b,c)=\int_r^\infty
+        u^{-J}\big(F_s^{\rm o}(u;b,c)-\Re F_s^+(u;b,c)\big)\,du .
+\end{equation}
+We write $M_J(s;f)$ for its pairing with $f(b)f(c)$ and $M_J(s;f_1,f_2)$ for its polarization. It is independent of $r$ under \eqref{3.2}. The convergence and contour formula are given next. Positivity gives, for real $f$ supported in $(0,R]$ and satisfying $sR<1$,
+\begin{align}
+ 0\le M_{J+2}(s;f)&\le R^2 M_J(s;f),\label{3.7}\\
+ M_{J+2}(s;f)^2&\le M_J(s;f) M_{J+4}(s;f) .\label{3.8}
+\end{align}
+Indeed $u\ge1/R$ is necessary in \eqref{3.5}, and the second inequality is Cauchy--Schwarz in $u$.
+
+\subsection{Closing the contour}
+
+\begin{lemma}\label{3}
+Let $\Gamma_r$ be the upper semicircle from $-r$ to $r$, oriented clockwise. Then
+\begin{equation}\label{3.9}
+ M_J(s;b,c)=\int_r^\infty u^{-J} F_s^{\rm o}(u;b,c)\,du
+         +\frac12\Re\int_{\Gamma_r}u^{-J}F_s(u;b,c)\,du .
+\end{equation}
+The right side uses only direct-channel data. In its first term the opposite boundary is the average from $\Im b>0$, $\Im c<0$ and the conjugate choice, taken in the direct expansion. That expansion can be integrated term by term after smooth compact smearing of $b,c$.
+\end{lemma}
+
+\begin{proof}
+We provide the analytic details since the discontinuity across just one cut would have a different sign property. In the annulus $s<|u|<1/\max(b,c)$ both arguments are on the direct radial disks. For the second variable take
+\[
+ w=\sqrt{1-x}
+ =\exp\left(\frac12\left(\log\frac{1-bu}{1+bu}+\log\frac{1-cu}{1+cu}\right)\right),
+                 \qquad \rho(x)=\frac{1-w}{1+w},
+\]
+with logarithms initially real. The factors have positive real parts there. Continuing $u$ to $-u$ in the annulus inverts $w$ and changes the signs of both radial variables with opposite turns. Thus $F_s$ is even, single-valued there. In the upper right quadrant outside the inner circle use the crossed expansion. The two factors in $1-x$ have modulus below one, as does $(u-s)/(u+s)$. At a positive imaginary $u$ the crossed arguments have modulus one but neither equals one. Their crossed radial variables still have modulus less than one locally, allowing continuation across the axis. In the upper left quadrant use the reflected continuation $\overline{F_s(-\bar u;b,c)}$. The two expressions agree near the axis in the annulus and hence all along the axis by uniqueness. This proves holomorphy throughout the open upper half-annulus extended to infinity.
+
+On a large upper right semicircular arc, $z$ and $x$ are respectively asymptotic to $4s/u$ and $2(b+c)/(bc u)$. Hence
+\[
+ 1-|\rho(1-z)|\ge C_{s,b,c}|u|^{-1/2},\qquad
+ 1-|\rho(1-x)|\ge C_{s,b,c}|u|^{-1/2}
+\]
+for positive constants locally uniform in the given parameters. Compare the reduced crossed expansion with its positive radial majorant at these moduli. Crossing back on the positive square bounds that majorant by $C|u|^{2\Delta}$. The factor $(zx/((1-z)(1-x)))^\Delta$ has absolute value $O(|u|^{-2\Delta})$. This proves boundedness on the large arcs and on the outer real tails, where the opposite boundary has the same bound. The left side follows by reflection. Cauchy's theorem, with the two real integrals combined by reflection, yields \eqref{3.9}. To pass to the boundary on a finite real interval take lines a small height above it, then take distributional limits on $b,c$. The two boundary factors in \eqref{3.5} are in separate variables and these limits are locally uniform in $u$. Equivalently the positive heights replace the two arguments $b,c$ by common small rotations into their upper half-planes.
+
+For the opposite signs take $b$ in the upper and $c$ in the lower half-plane near their positive real intervals. The two factors in $1-x$ have arguments in $(-\pi,0)$ and $(0,\pi)$, respectively. Thus $\Re w>0$ and $|\rho(x)|<1$. The direct and crossed continuations agree by analytic uniqueness, first near positive data with $ub,uc<1$ and then along these deformations. In particular if both factors have become negative on the real limit the opposite assignment gives no turn about $x=1$.
+
+We spell out a uniform test estimate. With $b,c$ in the indicated complex rectangles and $u\ge r$ real,
+\begin{equation}\label{3.10}
+ 1-|\rho(x)|\ \ge\ c_0\min(\Im b,-\Im c)
+\end{equation}
+for small positive heights. On a bounded $u$ interval this follows by multiplying the two square roots with arguments in opposite quadrants. Their product has real part at least a constant times the lesser height, using
+$\Re\sqrt{v}=\sqrt{(|v|+\Re v)/2}$ and the analogous imaginary-part formula. For large $u$ both factors approach $-1$ on opposite sides, so $w$ is close to one. By \eqref{2.10}
+\[
+ |k_B(x)|\le 4^B|\rho(x)|^B(1-|\rho(x)|^2)^{-1/2}.
+\]
+For a smooth compact test the paired estimate is $C_N4^B(1+B)^{-N}$ for every $N$, uniformly for $u\ge r$. To see this extend a test of one variable into the rectangle by its Taylor polynomial in the imaginary displacement through a chosen order, with a smooth cutoff. Its $\bar\partial$ derivative is $O(|\Im b|^l)$ for an arbitrary prescribed $l$. Apply Stokes' formula in the two rectangles, with the analogous extension in $c$. The integrals of the preceding bound with the two powers of the heights give the stated decay by \eqref{3.10}. One can use the two Taylor expansions successively for a joint test. Holomorphic bounded factors on these rectangles cause no change. This argument also gives the distributional boundary uniformly. The inner arc has exponential decay of the direct expansion on compact parameter sets. The polynomial estimate after \eqref{2.10} and $\int_r^\infty u^{-J}du<\infty$ finish the proof.
+\end{proof}
+
+\section{The angular coefficient of a collinear block}\label{sec:4}
+
+For fixed $J$ let
+\begin{equation}\label{4.1}
+     L=J+\alpha-1,\qquad n=\frac{B-\alpha-J}{2}.
+\end{equation}
+For $n\ge0$ define
+\begin{align}
+ H_{L,n}(b,c)
+   &=\left(\frac{bc}{b+c}\right)^L
+         C_{L,n}(-1)^n P_n^{(L,-1/2)}
+                         \left(1-\frac{8bc}{(b+c)^2}\right),\label{4.2}\\
+ C_{L,n}&=\frac{2^L}{\sqrt\pi}
+       \frac{\Gamma(L+n+1/2)}{\Gamma(L+n+1)} .\notag
+\end{align}
+Here $P_n^{(L,-1/2)}$ is the Jacobi polynomial. For $n<0$ put $H_{L,n}=0$.
+
+\begin{proposition}\label{4}
+As a distribution on compact parameter sets satisfying \eqref{3.2},
+\begin{equation}\label{4.3}
+ M_J(s;b,c)=\frac{\pi^2}{(b+c)^\Delta}
+   \sum_{\alpha,B}d_{\alpha B}
+            \frac{\Gamma(2B)}{\Gamma(B)^2}\,s^\alpha H_{L,n}(b,c).
+\end{equation}
+The series is absolutely summable on a fixed smooth test. In particular only primaries of spin $\ell\ge J$ can contribute and $\alpha\ge m_J$ there.
+\end{proposition}
+
+\begin{proof}
+Apply the right hand side of \eqref{3.9} to a term of \eqref{2.8}. The identity term gives zero by closing the contour. Consider the function
+\[
+                u^{-J-\alpha}k_B(x_{bc}(u)).
+\]
+On the positive real axis the average with opposite boundary signs is precisely the real part of the upper continuation of this individual term. Indeed at $x=1$ the series for $k_B$ is an analytic function plus a single logarithm with analytic coefficient. Changing the boundary of just one factor either exchanges conjugates for $x>1$ or removes a turn at $0<x<1$. In the latter case the change is purely imaginary. The singularities in $b,c$ are only locally integrable logarithms. This observation is specific to individual collinear terms. It cannot be applied to the full series on the same-side boundary.
+
+Thus \eqref{3.9} on this term can be computed by a large upper semicircle, with a factor $-1/2$ on its real part. The continuation from large positive $u$ just above the real line is
+\begin{equation}\label{4.4}
+ k_B(x)+2\pi i\frac{\Gamma(2B)}{\Gamma(B)^2}
+                P_{B-1}\left(\frac{bc\,u+u^{-1}}{b+c}\right) .
+\end{equation}
+The first $k_B$ uses the branch at small positive $x$ and $P_{B-1}$ is the Legendre function. In fact $1-x$ turns by $-2\pi$ and the coefficient of $-\log(1-x)$ in $k_B$ is
+\[
+ \frac{\Gamma(2B)}{\Gamma(B)^2}
+    x^B{}_2F_1(B,B;1;1-x)
+  =\frac{\Gamma(2B)}{\Gamma(B)^2}P_{B-1}(2/x-1).
+\]
+These are the zero-balanced continuation and Pfaff identities \cite{DLMF}. The formula continues along the upper arc. The first term in \eqref{4.4} is $O(|u|^{-B})$ there.
+
+In the Legendre function it suffices to keep the powers of $u$ of degree at least $L$. Its branch growing as a power of the argument $v$ has expansion
+\begin{equation}\label{4.5}
+ \frac1{\sqrt\pi}
+   \sum_{j\ge0}\frac{(-1)^j\Gamma(B-j-1/2)}
+                       {j!\,\Gamma(B-2j)}(2v)^{B-1-2j}.
+\end{equation}
+Only the terms with $B-1-2j\ge L$ are meant in this formula. It follows by the hypergeometric connection at infinity or the Legendre equation with leading coefficient fixed by the value at one \cite{DLMF}. The other exponent $-B$ is strictly below $L$. At a resonance the powers displayed have nonsingular coefficients, and any logarithm at the lower exponent is still negligible after the arc integration. If $B-1<L$, both branches give a vanishing large arc. These estimates hold up to the negative ray on the chosen continuation by the convergent local expansions at infinity.
+
+After multiplying by $u^{-J-\alpha}$ the relevant powers are $u^{2j-1}$ with integral $j\ge0$. All those with $j>0$ integrate to zero on the semicircle. The coefficient of $u^{-1}$ contributes $i\pi$. Substituting $v=(bc\,u+u^{-1})/(b+c)$ in \eqref{4.5}, the coefficient of $u^L$ is zero for $n<0$. For $n\ge0$, after division by $(bc/(b+c))^L 2^L/\sqrt\pi$ it is
+\[
+ \sum_{j=0}^n
+ \frac{(-1)^{n-j}\Gamma(L+n+j+1/2)}
+ {(n-j)!\,j!\,\Gamma(L+j+1)}
+                   \left(\frac{4bc}{(b+c)^2}\right)^j.
+\]
+The terminating hypergeometric series gives \eqref{4.2}. The real part of $(-1/2)(2\pi i)(i\pi)$ is $\pi^2$. Absolute summability after testing was proved before evaluation of each contour in lemma~\ref{3}, and \eqref{2.9} gives the spin restriction.
+\end{proof}
+
+There are two useful consequences for compact tests. For any such $f$, the series gives
+\begin{equation}\label{4.6}
+          M_J(s;f)=O_f(s^{m_J})
+\end{equation}
+when $m_J$ is finite, with zero identically if the indexing set is empty. Indeed retain a fixed larger admissible $s$ for absolute convergence. The constant can be controlled by a fixed finite number of test derivatives on each fixed compact interval, as in the proof of lemma~\ref{3}. Also the scaling law is
+\begin{equation}\label{4.7}
+                M_J(s;ab,ac)=a^{J-1-\Delta}M_J(as;b,c),\qquad a>0 .
+\end{equation}
+This follows equally by changing $u$ to $au$ in the defining integral.
+
+For a nonnegative integer $k$, consider testing \eqref{4.3} with
+\begin{equation}\label{4.8}
+                   (bc)^k\varphi(b+c).
+\end{equation}
+Temporarily take $\varphi$ smooth with compact support in $(0,1/s)$. At a fixed $\tau=b+c$ the substitution $y=4bc/(b+c)^2$ gives
+\begin{align}
+ \int_{b+c=\tau} (bc)^k\,\frac{H_{L,n}(b,c)}{(b+c)^\Delta}\,db
+ &=\frac{C_{L,n}}{2\,4^{L+k}}
+       \tau^{L+2k+1-\Delta} A_{L,n,k},\label{4.9}\\
+ A_{L,n,k}
+ &=\int_0^1 y^{L+k}(1-y)^{-1/2}
+                    (-1)^n P_n^{(L,-1/2)}(1-2y)\,dy .\notag
+\end{align}
+Here the integral on the first line means that $c=\tau-b$ and $0<b<\tau$. Rodrigues' formula and integration by parts give
+\begin{equation}\label{4.10}
+ A_{L,n,k}=
+ \begin{cases}
+ \displaystyle\binom{k}{n}\mathrm B(L+k+1,n+1/2),&0\le n\le k,\\
+ 0,&n>k .
+ \end{cases}
+\end{equation}
+Indeed the differentiated expression in Rodrigues' formula is $y^{L+n}(1-y)^{n-1/2}$, and every boundary term vanishes. Thus there is a finite width in $B-\alpha$ and all weights within it are strictly positive. To use this identity one must justify integration up to $b=0$ or $c=0$. A distributional expansion on compact subintervals by itself gives no such justification.
+
+\section{The endpoints of the smearing integral}\label{sec:5}
+
+There are two different endpoints. One of $b,c$ can tend to zero with the other fixed, or both can tend to zero together. We first treat the former. This step ensures that the polynomial projection \eqref{4.10} has no extra distribution supported at the ends of the angular interval.
+
+\begin{lemma}\label{5}
+Multiply the nonidentity terms of \eqref{2.8} by $\lambda^B$, $0<\lambda<1$, and denote the resulting function by $g_\lambda$. For $0<p\le p_0<1$ the functions
+\[
+              g_\lambda(Z(p),x\pm i0)
+\]
+are uniformly bounded on compact subintervals of $1<x<\infty$, independently of $p,\lambda$.
+\end{lemma}
+\begin{proof}
+The damping in the initial exponent $B$ is useful because it preserves the block calculation of section~\ref{sec:4}. We give the estimate by Abel inversion. Put
+\[
+ Y=2(\cosh t-1),\qquad x=4/(4+Y),\qquad
+ H_p(Y)=g(Z(p),x),\qquad
+ a(B)=4^B/\mathrm B(B,1/2).
+\]
+At $t>0$, a change of variable $v=e^{t-u}$ in Euler's integral gives
+\begin{equation}\label{5.1}
+ k_B(x)=a(B)\int_t^\infty
+              \frac{e^{-(B-1/2)u}}{\sqrt{2\cosh u-2\cosh t}}\,du .
+\end{equation}
+Thus for $T_p(t)=\sum d_{\alpha B}p^\alpha a(B)e^{-(B-1/2)t}$,
+\begin{equation}\label{5.2}
+           T_p(t)=-\frac{2\sinh t}{\pi}
+             \int_Y^\infty H_p'(v)\frac{dv}{\sqrt{v-Y}}.
+\end{equation}
+In detail \eqref{5.1} represents $H_p-1$ by a half integral of $T_p(u(v))/\sqrt{v(4+v)}$ with $v=2(\cosh u-1)$. Each term of this last function decreases to zero, since its logarithmic derivative in $u$ is $1/2-B-\coth u$. Apply a second half integral to the negative derivative in the translated half-integral formula. The beta integral $\mathrm B(1/2,1/2)=\pi$ proves \eqref{5.2} term by term, and positivity justifies summation.
+
+On closed annuli in $0<|Y|<4$, $H_p$ continues to both sides of the negative axis with a uniform bound, including on small extensions across either side. Indeed $1-x=Y/(4+Y)$ has crossed radial variable of modulus bounded away from one for $|Y|\le R<4$. In the crossed expansion compare at a fixed larger real crossed radius, then apply crossing back at that positive point. The prefactor $Z(p)^\Delta$ cancels the possible growth $Z(p)^{-\Delta}$. Thus the bound is independent of small $p$. The same holds for the derivative on smaller annuli by Cauchy's estimate. Also $\int_R^\infty |H_p'(v)|\,dv$ is uniformly bounded at fixed $R>0$ by monotonicity on the positive axis. In \eqref{5.2} take the path from $Y$ radially out to a fixed larger radius below four, around to the positive axis, then out to infinity. Continue the square root from the original path. The endpoint singularity is integrable and the two latter pieces are bounded away from the moving endpoint. This continues the inverse and bounds it uniformly for $0<\Re t\le t_0$, $\theta_0\le|\Im t|\le\theta_1<\pi$, for sufficiently small $t_0$ and fixed $\theta_0>0$. The continued expression agrees with the normally convergent series on this strip by uniqueness from the right half-plane.
+
+For $\rho=\rho(x\pm i0)$ the argument of $\rho$ on the indicated compact interval is bounded away from $0,\pm\pi$. Euler's integral for \eqref{2.10} now writes the nonidentity part of $g_\lambda$ as
+\[
+ \int_0^1\frac{dv}{v\sqrt{(1-v)(1-v\rho^2)}}
+       \sum_{\alpha,B} d_{\alpha B}p^\alpha a(B)(\lambda v\rho)^B.
+\]
+Near $|\lambda v|=1$ the sum is bounded by \eqref{5.2} with $t=-\log(\lambda v\rho)$, up to the bounded factor $e^{-t/2}$. Away from one the positive series bound applies. At $v=0$ it gains a strictly positive power of $v$ since the initial weights $B$ are uniformly bounded below away from zero by unitarity. This proves the claim.
+\end{proof}
+
+\begin{proposition}\label{6}
+For the test \eqref{4.8}, with $\varphi$ smooth of compact support in $(0,1/s)$, the pairing of $M_J$ is defined by cutting off at $b,c>0$ and removing smooth cutoffs on dyadic scales. It is the sum of \eqref{4.9} integrated against $\varphi(\tau)d\tau$, with the coefficients $\pi^2d_{\alpha B}s^\alpha\Gamma(2B)/\Gamma(B)^2$ and with $0\le n\le k$.
+\end{proposition}
+\begin{proof}
+Use first the right hand side of \eqref{3.9} with $g_\lambda$ in place of $g$, with no change to the opposite signs. This is a regularization of that right hand side only. No crossed-channel positivity is asserted for $g_\lambda$. The compact test result is \eqref{4.3} multiplied termwise by $\lambda^B$. We give a uniform bound on the contribution where $b$ is in a dyadic interval of size $\epsilon$ at zero with a fixed smooth rescaled cutoff and $c$ stays in a positive compact interval. By symmetry this suffices. The same proof works for a joint smooth test with bounded derivatives in $b/\epsilon,c$ after removing the factor $b^k$.
+
+On the inner arc there is a uniform margin in the direct disks taking $r$ a little smaller than the reciprocal upper endpoint. The contribution is $O(\epsilon^{k+1})$. In the opposite boundary integral the following bounds on the smeared integrand, before the $u^{-J}$, are uniform in $u$ and $\lambda$.
+\begin{enumerate}
+ \item On a bounded $u$ interval with $u\ge r$, the $b$ factor in $1-x$ is near one. Complex displacement in $c$ alone gives a radial margin at least a constant times the height. The argument of \eqref{3.10} applies.
+ \item For large $u$ with $ub\le1/2$ and $uc\ge2$, $x$ belongs to a fixed compact subinterval of $(1,\infty)$, so lemma~\ref{5} applies directly.
+ \item If $ub$ is in a compact subinterval of $(0,\infty)$ about one and $uc\ge2$, displace the rescaled $b$ into the half-plane of its prescribed sign. The other factor in $1-x$ is negative with modulus bounded below and takes the opposite boundary sign. Thus $1-|\rho(x)|$ is at least a constant times the rescaled height. The same Stokes estimate as for \eqref{3.10} applies in this variable, uniformly in the rescaled tests.
+ \item For $ub,uc\ge2$ the opposite boundary has $x$ real in $[0,1-\delta]$ for a fixed $\delta>0$, and the positive majorant applies.
+\end{enumerate}
+These regions can be covered with smooth partitions in $ub,uc$ with bounded derivatives in the rescaled variables. In particular the estimate in the second region concerns ordinary boundary values away from one. All bounds after integration are $O(\epsilon^{k+1})$ including the Jacobian in $b$. They also hold for the undamped direct boundary, either by the compact distributional limit or by the same estimates. This permits taking $\lambda\uparrow1$ after removing the two axis cutoffs.
+
+At fixed $\lambda<1$ the series may be integrated term by term up to the axes. For instance the preceding bounds on an individual collinear term cost at most $4^B$ times a fixed polynomial in $1+B$ even in the second region: use Euler's integral with $|\rho|=1$ away from $\rho^2=1$. The factor $\lambda^B$ absorbs this loss and $s/r<1$ handles the first exponent. Consequently \eqref{4.9}--\eqref{4.10} are valid at fixed $\lambda$. For $\varphi\ge0$ pass to the limit in the resulting nonnegative series by monotone convergence. An arbitrary test is a difference of such tests. This proves the proposition.
+\end{proof}
+
+\section{The proof of the twist bounds}\label{sec:6}
+
+\subsection{A positive test reaching zero}
+
+First $m_J$ is finite. Otherwise \eqref{4.3} would vanish for compact tests. The crossed identity in \eqref{3.5} alone excludes that possibility by \eqref{3.4}, choosing a test pairing nontrivially with $q_0(ub)$ for $u$ in a small positive interval. Unitarity gives $m_J\ge\nu$.
+
+Fix an integer $k\ge0$ obeying \eqref{2.7}. Let $0<\gamma<1$ be fixed and choose $R=s^{-\gamma}$. With a nonnegative smooth cutoff $\chi$ equal to one through one and zero from two onwards put
+\begin{equation}\label{6.1}
+               f_k(b)=b^k e^{-b}\chi(b/R),\qquad b>0 .
+\end{equation}
+We use the cutoff only to keep $s$ within the permitted range of the contour. For small $s$, $4sR$ is less than any prescribed positive constant.
+
+\begin{lemma}\label{7}
+The forms $M_J(s;f_k)$ are well defined by a limit of compact tests, with \eqref{3.5}, \eqref{3.7} and \eqref{3.8} still valid, using $2R$ as support bound. Let $a_{J,k}$ be the minimum of the $\alpha$ in \eqref{2.8} with
+\[
+              J\le B-\alpha\le J+2k.
+\]
+The set is nonempty, and the minimum exists. With $L,n$ as in \eqref{4.1}, set
+\begin{equation}\label{6.2}
+ W_{J,k}(\alpha,B)=\pi^2 d_{\alpha B}\frac{\Gamma(2B)}{\Gamma(B)^2}
+ \frac{C_{L,n}\, A_{L,n,k}}{2\,4^{L+k}}\,
+                         \Gamma(L+2k+2-\Delta).
+\end{equation}
+There is some $\delta>0$ such that
+\begin{equation}\label{6.3}
+ M_J(s;f_k)=s^{a_{J,k}}
+       \sum_{\substack{\alpha=a_{J,k}\\0\le n\le k}}W_{J,k}(\alpha,B)
+                       +O(s^{a_{J,k}+\delta}).
+\end{equation}
+The leading coefficient is strictly positive and independent of $\gamma$.
+\end{lemma}
+\begin{proof}
+For tests on a dyadic interval of scale $a$ with amplitude $a^k$ at $a\le1$ and all rescaled test derivatives bounded after that factor is removed, \eqref{4.6} and \eqref{4.7} give
+\[
+     M_J(s;f)\le C s^{m_J}a^{J+1+2k+m_J-\Delta}.
+\]
+The square roots are summable at zero by \eqref{2.7}. The square decomposition \eqref{3.5} exhibits a map of tests into a Hilbert sum of weighted $L^2$ spaces in $u$. The partial sums converge there, and for each fixed $u$ the pairing with $q_B(ub)$ is eventually independent of the lower cutoff. This proves the assertion about the definitions and inequalities. At scales $1\le a\le 4R$ the same estimate for a piece of $f_k$ gains $C e^{-c a}$ after differentiating any fixed number of times, since $as$ remains small.
+
+In the joint pairing we may replace $\chi(b/R)\chi(c/R)$ by $\chi((b+c)/R)$ up to $O(s^N)$ for every $N$. Here is a detail for this use of a joint test. Split $b,c$ into dyadic intervals of scales $a,a'$ and rescale each to its fixed compact interval. For a smooth joint multiplier on that rectangle expand it in a Fourier series after multiplying by larger compact cutoffs. The product tests with Fourier indices $i,j$ have seminorms bounded by fixed powers of $1+|i|,1+|j|$. Cauchy--Schwarz for $M_J$ and the preceding dyadic bounds apply to each product. The rapid decay of the Fourier coefficients pays for these powers. For the difference of the two cutoffs the rescaled multiplier seminorms are bounded and at least one scale is comparable to $R$, giving the assertion. This argument also permits taking away a cutoff at $b+c=0$ by the same positive power summability. It identifies the resulting integral with the axis limits in proposition~\ref{6}.
+
+Thus up to this rapidly decreasing error we may use \eqref{4.9} with $\varphi(\tau)=e^{-\tau}\chi(\tau/R)$. Start away from $\tau=0$ and use monotone convergence with additional cutoffs increasing to one. Each surviving term is positive and has $\alpha\ge m_J$. Its integral is bounded at zero because $L+2k+2-\Delta>0$. The pairs with $0\le n\le k$ have finitely many $\alpha$ below each cutoff. For a finite set of them the upper cutoff can be replaced by infinity with exponentially small error, giving \eqref{6.2}. For completeness, for any fixed $A\ge m_J$ the total from $\alpha\ge A$ is $O_A(s^A)$. In the $\tau$ integrand factor out $(s\tau)^A$ from $(s\tau)^\alpha$. The sum of the remaining coefficients with a fixed small geometric factor in $\alpha-A$ is finite by the polynomial bound after \eqref{2.10} and the gamma ratio bounds in \eqref{4.9}. Here $B=\alpha+J+2n$ with bounded $n$, and $s\tau$ is uniformly small on the cutoff support. The remaining $\tau$ integral of $e^{-\tau}\tau^{J+2k+A-\Delta}$ is finite. This proves \eqref{6.3} if there is a term.
+
+We check nonvanishing in a way that will also give strictness. For $B$ as in \eqref{3.4} with $q_B\ne0$ the function
+\begin{equation}\label{6.4}
+ u\ \longmapsto\ \int_0^\infty b^k e^{-b} q_B(ub)\,db
+       =u^{-1-k}\langle q_B(v),v^k e^{-v/u}\rangle
+\end{equation}
+is not identically zero by Laplace uniqueness on the positive half-line. Cutting off at $R$ does not change the uniform limit on compact $u$ intervals. In particular the crossed identity alone gives $M_J(s;f_k)\ge c s^\Delta$ for small $s$. The alternative of an empty projected sum is impossible, and $a_{J,k}\le\Delta$.
+\end{proof}
+
+\subsection{Removing the width}
+
+Choose first $k$ so large that \eqref{2.7} holds by unitarity at $J$ and all larger spins. The same $\gamma$ and probes work in all three terms of \eqref{3.8}. The estimates \eqref{3.7} and \eqref{6.3} imply $a_{J+2,k}\ge a_{J,k}-2\gamma$. Letting $\gamma$ decrease to zero gives monotonicity. Cauchy--Schwarz gives $2a_{J+2,k}\ge a_{J,k}+a_{J+4,k}$. In fact
+\begin{equation}\label{6.5}
+                         a_{J,k}=m_J .
+\end{equation}
+The inequality $a_{J,k}\ge m_J$ follows from \eqref{2.9}. For every primary with spin $\ell\ge J$, its leading term contributes to $a_{\ell,k}$ as a candidate, so $a_{J,k}\le a_{\ell,k}\le h$. Taking the infimum proves \eqref{6.5}. The argument works for any $k$ satisfying \eqref{2.7} at $J$ since $m_\ell\ge m_J$. Equality in \eqref{6.5} requires a primary at $h=m_J$ with $\alpha=h$, hence with spin $B-\alpha$ by \eqref{2.9}. This proves the attainment, width and concavity assertions.
+
+Suppose now that some nonidentity joint lowest term $k_A(z)k_B(x)$ has $B-\Delta\notin\mathbb Z_{\ge0}$. In the crossed channel use just that term, keeping the initial power in the second coordinate and all the powers in the first. On a compact $u$ interval with \eqref{6.4} bounded away from zero, the resulting positive contribution in \eqref{3.5} is at least $c s^\Delta\log(1/s)$ after integration. Indeed $k_A(1-z)$ has a positive logarithmic divergence with coefficient $\Gamma(2A)/\Gamma(A)^2$. The same applies with $A,B$ interchanged. Consequently $m_J=\Delta$ forces all nonidentity terms of $G$ to have nonnegative integral powers in both variables in the direct expansion.
+
+In that case $G-G_{\rm f}$ is entire in either variable with the other fixed in $(0,1)$. To see this, the direct radial variable extends the difference to the plane slit from one to infinity, with zero regular and single-valued by the integral powers. The crossed expansion extends it through that slit and agrees by uniqueness on the connected overlap. At large $|z|$ either $|\rho(z)|$ or $|\rho(1-z)|$ is at most $1-c|z|^{-1/2}$ by the square root formula. At this radius the positive-real majorant for the reduced correlator in that channel is $O_x(|z|^\Delta)$ by crossing. Restoring the prefactor gives boundedness. Thus the difference is constant in either variable. The reduced correlator is invariant under $z\mapsto z/(z-1)$ and $x\mapsto x/(x-1)$ with opposite turns as noted after \eqref{2.10}. A constant in the unreduced difference violates this identity unless zero. This proves strictness for $G\ne G_{\rm f}$.
+
+\subsection{A finite set of minimizing spins}
+
+Suppose $m=m_J$ occurs at only finitely many spins, all strictly larger than $J$. On any compact test multiply \eqref{4.3} by $s^{-m}$ and let $s\downarrow0$. Absolute summability at a larger parameter gives the limit without any gap above $m$. It is the finite sum over the minimizing primaries, with $\alpha=m$, $B=m+\ell$. This applies to $J+2$ as well. Now take smooth real tests of integral one supported in $[1-\epsilon,1+\epsilon]$ tending to the point at one. By \eqref{3.7} the limiting coefficient at $J+2$ can be no larger than that at $J$.
+
+For each such primary the relevant coefficient at $b=c=1$ is the coefficient of $u^{B-1-2n}$ in $P_{B-1}((u+u^{-1})/2)$ with $n=(\ell-J)/2\ge1$. The formula \eqref{4.2} gives
+\[
+ H_{L,n}(1,1)=\frac{\Gamma(L+n+1/2)}{\sqrt\pi\,\Gamma(L+n+1)}
+                                \frac{(1/2)_n}{n!}.
+\]
+Replacing $J$ by $J+2$ changes $(L,n)$ to $(L+2,n-1)$ and multiplies this coefficient by
+\[
+ \frac{L+n+1/2}{L+n+1}\frac{n}{n-1/2}>1 .
+\]
+The strict inequality follows from $L+1>0$. The remaining factors do not change, giving a contradiction. Infinitely many minimizing spins give $m_\ell=m_J$ for all even $\ell\ge J$, and $k=0$ in \eqref{2.7} gives $t_\ell=m_J$ for all sufficiently large $\ell$. This proves theorem~\ref{1}. \hfill$\square$
+
+\section{A bound which retains the transverse dimensions}\label{sec:7}
+
+The estimate \eqref{2.7} treated the plane lowest vectors independently. We now keep the relations between them in each exchanged conformal family. This improves the threshold by $\nu=(d-2)/2$.
+
+\begin{theorem}\label{8}
+Let $J\ge2$ be even and $m=m_J$. For every integer $j\ge0$ such that
+\begin{equation}\label{7.1}
+                   \Delta<J+m+1+\nu+2j ,
+\end{equation}
+at least one of the spins $J,J+2,\ldots,J+2j$ has half-twist $m$ in the OPE. If $\Delta=J+m+1+\nu$ and $t_J>m$, then $m=\nu$. Thus
+\begin{equation}\label{7.2}
+ \Delta<J+d-1\qquad\Longrightarrow\qquad t_J=m_J .
+\end{equation}
+In this range a gap $t_J\ge\Delta$ at that one spin forces $G=G_{\rm f}$. At $\Delta=J+d-1$, if $G\ne G_{\rm f}$ and $t_J\ge\Delta$, then all sufficiently large even spins carry conserved currents.
+\end{theorem}
+
+We shall prove the theorem in several steps. The leading coefficients from section~\ref{sec:6} form a finite triangular matrix. Removing one row of this matrix corresponds to an integration by parts on the crossed side. The integrations by parts would have boundary terms for the individual powers in that channel. Summing the transverse descendants changes the exponent at the boundary by precisely $\nu$.
+
+\subsection{The coefficient matrix}
+
+Fix $J,m$ throughout. Write $L=J+m-1$ and take the least $k\ge0$ with
+\begin{equation}\label{7.3}
+             p=L+2k+1-\Delta>-1 .
+\end{equation}
+The result is already proved for $j\ge k$, so suppose $k\ge1$. Then $\Delta\ge L+2k$, $-1<p\le1$. For $i=0,\ldots,k$ use the simultaneous tests
+\[
+                 J_i=J+2(k-i),\qquad f_i(b)=b^i e^{-b}\chi(b/R)
+\]
+from \eqref{6.1}. Every test obeys \eqref{2.7} at its own spin. Set
+\begin{equation}\label{7.4}
+ V_i=\frac{1}{\Gamma(p+1)}\lim_{s\downarrow0}
+                     s^{-m} M_{J_i}(s;f_i).
+\end{equation}
+These limits are finite and $V_k>0$. By \eqref{6.3}, $V$ is a nonnegative linear combination of columns $W_n^k$ for $0\le n\le k$. The multiplier of the $n$th column is nonzero precisely when spin $J+2n$ occurs at $m$. In the notation of \eqref{4.9}--\eqref{4.10},
+\[
+ (W_n^k)_i=\frac{C_{L',n'}A_{L',n',i}}{2\,4^{L'+i}},
+       \qquad L'=L+2k-2i,\qquad n'=n-k+i ,
+\]
+where negative $n'$ gives zero. Indeed a contribution at $\alpha=m$ requires the leading term of a primary at $h=m$, and the gamma factor in \eqref{6.2} is common. Use the same definition of columns at every smaller $k$, with a column identically zero if $n>k$.
+
+For $k\ge1$ put $M=L+2k-1$. Define a linear map $R_k$ from $k+1$ coordinates to $k$ coordinates by $Z=R_k Y$, where $Z_{-1}=0$ and
+\begin{equation}\label{7.5}
+ (M-i)Z_i-iZ_{i-1}
+    =2\big((2M-2i+1)Y_{i+1}-(2i+1)Y_i\big),
+                         \qquad 0\le i<k.
+\end{equation}
+The diagonal factors $M-i$ are positive. We have
+\begin{equation}\label{7.6}
+             R_k W_n^k=W_n^{k-1},\qquad
+             R_k e_k=\frac{2(2L+2k+1)}{L+k}\,e_{k-1},
+\end{equation}
+where $e_k$ is the last coordinate vector. To verify the first identity write the entries for $n'\ge0$ as
+\begin{equation}\label{7.7}
+ \frac{\binom{i}{k-n}}{2^{L+2k+1}\sqrt\pi}
+ \frac{\Gamma(L+k+n-i+1/2)\Gamma(L+2k-i+1)
+       \Gamma(n-k+i+1/2)}
+      {\Gamma(L+k+n-i+1)\Gamma(L+k+n+3/2)} .
+\end{equation}
+For $0\le n\le k$ and $i+1\ge k-n$, divide \eqref{7.5} by $(W_n^k)_{i+1}$. Cancelling gamma factors with $\Gamma(t+1)=t\Gamma(t)$ gives the identity, with terms carrying $\binom{i}{k-n}=0$ omitted. If $i+1<k-n$ all entries vanish. This includes the last column $n=k$, whose image is zero. The second identity follows at $i=k-1$ since all earlier entries vanish.
+
+Write $R_{k,j}=R_{j+1}\cdots R_k$, including the identity for $j=k$. To prove \eqref{7.1} it suffices to have
+\begin{equation}\label{7.8}
+                 (R_{k,j} V)_j>0 .
+\end{equation}
+We will obtain this inequality by writing $V$ as a sum of vectors on which these maps have explicit positive last coordinates.
+
+\subsection{Normalized discontinuities}
+
+For every $B\ge0$ let
+\begin{align}
+ \sigma_\Delta(B)&=\frac{\pi}{\Gamma(\Delta-B)},&
+ \mathcal Q_{\Delta,B}(v)
+      &=\frac{(v-1)_+^{B-\Delta}}{\Gamma(1+B-\Delta)}
+                                           (1+v)^{-B},\label{7.9}\\
+ Q_{\Delta,B}(r)&=\langle\mathcal Q_{\Delta,B}(v),e^{-rv}\rangle,
+                                                   \qquad r>0 .\notag
+\end{align}
+The normalized positive-side power is continued as a distribution through every exponent, so $q_B=\sigma_\Delta(B)\mathcal Q_{\Delta,B}$, including the zeros of $\sigma_\Delta$. The normalization allows limits as $B$ tends to such a zero. With $p$ as in \eqref{7.3} put
+\begin{equation}\label{7.10}
+ T_i^k(\Delta,B)=\frac1{\Gamma(p+1)}
+      \int_0^\infty r^p\left(Q_{\Delta,B}^{(i)}(r)\right)^2\,dr ,
+                               \qquad 0\le i\le k .
+\end{equation}
+These are strictly positive, since multiplication of $\mathcal Q_{\Delta,B}$ by $v^i$ cannot annihilate this nonzero distribution and the Laplace transform is injective. The vector is continuous in $B$ on compact intervals. In fact $\Delta\ge L+2k>k+1$, the density at large $v$ is $O(v^{-\Delta})$ locally uniformly in $B$, and the singularity at one has uniformly bounded distributional order there. Thus derivatives through $k$ are bounded at zero and decay exponentially times a fixed polynomial at infinity. Later we also use these definitions with a changed dimension and exponent.
+
+\begin{lemma}\label{9}
+There exist a positive locally finite measure $\eta$ supported on $[m,\infty)$ and $c\ge0$ such that
+\begin{equation}\label{7.11}
+                  V_i=\int T_i^k(\Delta,B)\,d\eta(B)
+                                      +c\,\delta_{ik}.
+\end{equation}
+Furthermore there exists a positive locally finite measure $\lambda$ on $[m,\infty)$ giving
+\begin{equation}\label{7.12}
+ \int f(B)\,d\eta(B)=
+ \int \sum_{a\ge0} C_a(h)(1+h-\Delta)_a^2 f(h+a)\,d\lambda(h)
+\end{equation}
+for compactly supported continuous $f$. Here $C_a(h)$ are the nonnegative Taylor coefficients of
+\begin{equation}\label{7.13}
+ (1-w)^{-\nu}{}_2F_1(h-\nu,h-\nu;2h-2\nu;w),
+\end{equation}
+with the hypergeometric factor equal to one at $h=\nu$.
+\end{lemma}
+
+The single coordinate allowed in \eqref{7.11} accounts for weight that escapes to infinite $B$ in the limit. Its sign and position will be important. We prove the two assertions separately.
+
+\subsection{A positive measure on the crossed exponents}
+
+For $0<y<1$ put
+\begin{equation}\label{7.14}
+ D_B(y)=2^{\Delta+1}\sigma_\Delta(B)^2
+   \left(\frac{Z(y)}{1-Z(y)}\right)^\Delta
+                 \sum_A e_{AB}(1-Z(y))^A .
+\end{equation}
+Use the convention of summing over the exponents $B$ in the crossed power expansion, with the identity included. The variable $r$ from now on denotes $1/u$ in the positive integral. Define
+\[
+       Q_{i,R}(r,B)=
+       \langle\mathcal Q_{\Delta,B}(v),v^i e^{-rv}\chi(rv/R)\rangle .
+\]
+The change $b=rv$ in the test pairing of \eqref{3.5} gives
+\begin{equation}\label{7.15}
+ s^{-m} M_{J_i}(s;f_i)
+   =\int_0^{2R} r^p\sum_B (sr)^{-m}D_B(sr)\,
+                                            Q_{i,R}(r,B)^2\,dr .
+\end{equation}
+Indeed the powers coming from $u^{-J_i}(2u)^\Delta$, the two tests with their Jacobians and $du$ give exactly $r^{p-m}$ before factoring out $s^m$. We take $s$ small enough that $2sR<1$.
+
+For every fixed $A_0$ there is a uniform bound
+\begin{equation}\label{7.16}
+              \sum_{B\le A_0} D_B(y)\le C_{A_0} y^m,\qquad y\downarrow0 .
+\end{equation}
+In \eqref{7.15} for $i=k$ keep $1/2\le r\le1$. There $D_B(sr)\ge c D_B(s)$ by positivity and monotonicity of the series in \eqref{7.14}. The integral of $Q_{k,R}^2$ on this interval is bounded below uniformly for $B$ in the indicated compact set by continuity, Laplace uniqueness and convergence as $R\to\infty$. The finite limit \eqref{7.4} proves \eqref{7.16}. When $B<m$ the total in \eqref{7.14} is $O(y^\Delta(1+|\log y|))$. Only finitely many conformal primaries can contribute there since their spins are below $J$ and their half-twists below $m$. For each, the bounded second exponents come from finitely many plane lowest pairs and a bounded number of descendants in that variable. The first coordinate contributes at most the logarithm from a fixed $k_A(1-Z(y))$. Here $\Delta>m$ since $k\ge1$.
+
+Form positive measures by averaging
+\begin{equation}\label{7.17}
+ \eta_\epsilon=\frac1{\log(s_0/\epsilon)}
+       \int_\epsilon^{s_0}\sum_B y^{-m}D_B(y)\,\delta_B\,\frac{dy}y
+\end{equation}
+at a fixed sufficiently small $s_0$. By local boundedness select a sequence $\epsilon\downarrow0$ giving vague convergence to $\eta$. The estimate just proved excludes mass below $m$.
+
+Insert a continuous compact cutoff $f(B)$ in \eqref{7.15} and average in $ds/s$ as in \eqref{7.17}. The result after division by $\Gamma(p+1)$ tends to $\int f T_i^k\,d\eta$. To justify this, first replace the cut transforms by $(-1)^iQ_{\Delta,B}^{(i)}$. For $r\le R/2$ the omitted tail has $v\ge R/r$ and its transform is $O(e^{-cR})$ by integrability of $v^{k-\Delta}$ at infinity. For $r\ge R/2$ exponential bounds hold for both transforms, including the finitely many derivatives used at the singularity. Estimate \eqref{7.16} controls the sum. Set $D_B(y)=0$ above $s_0$ in this computation and extend $r$ to infinity, with errors tending to zero as $s\downarrow0$. For the change from $s$ to $y=sr$, replacing the interval $[\epsilon r,s_0 r]$ by $[\epsilon,s_0]$ inside the unnormalized average costs $O(1)$ by \eqref{7.16} and integrability of
+\[
+  r^p(1+|\log r|)\sup_{B\in\operatorname{supp}f}
+                                      |Q_{\Delta,B}^{(i)}(r)|^2 .
+\]
+This proves the claim. Positivity gives $\int T_i^k\,d\eta\le V_i$ by monotone convergence.
+
+We show that escape to infinity is impossible for $i<k$. At $B>\Delta$ use the unnormalized $q_B$, which has constant sign. For any fixed $A>1$, the part with $v\ge A$ in the transform with $v^i$ is bounded in absolute value by $A^{i-k}$ times the entire transform with $v^k$ in absolute value. This uses $0\le\chi\le1$ and positivity after removing the sign. On $1\le v\le A$ its absolute value for $B\ge\Delta+1$ is bounded by
+\begin{equation}\label{7.18}
+ C_A |\sin\pi(B-\Delta)| e^{-c_A B-r}
+\end{equation}
+for some $c_A>0$, using $(v-1)/(v+1)\le(A-1)/(A+1)$. The exponential in $B$ suffices because for every $\beta>0$ we have
+\begin{equation}\label{7.19}
+ y^{-m}\left(\frac{Z(y)}{1-Z(y)}\right)^\Delta
+ \sum_{B>\Delta+1,A'} e_{A'B}(1-Z(y))^{A'}
+                     e^{-\beta B}\sin^2\pi(B-\Delta)\le C_\beta .
+\end{equation}
+Indeed use a fixed nonnegative test in \eqref{3.5} supported near a sufficiently large positive $b_0$. On $1\le u\le2$ its integral against $q_B(ub)$ has absolute value bounded below by $c_{b_0} e^{-\beta B/2}|\sin\pi(B-\Delta)|$. This follows by increasing $b_0$ so that the ratio $(ub-1)/(ub+1)$ on the support exceeds $e^{-\beta/2}$. Use \eqref{4.6} at $s=y$ and compare the crossed coefficients at $s/u$ and $s$ as in \eqref{7.16}. This proves \eqref{7.19}.
+
+In \eqref{7.15} the normalization $\sigma_\Delta(B)^2$ cancels when the unnormalized transforms are used. Thus \eqref{7.18} and \eqref{7.19} bound the part from $B>B_0$, $v\le A$ in squared norm by $C_A e^{-c_A B_0}$ uniformly in small $s$, since $p>-1$. The other part is bounded in squared norm by $A^{2(i-k)}$ times the bounded expression for $i=k$. Let $B_0\to\infty$ and then $A\to\infty$. This proves \eqref{7.11}.
+
+\subsection{The weights inside a conformal family}
+
+We prove the large-spin coefficient limit used to identify $\eta$. At each fixed order expand a block as
+\begin{equation}\label{7.20}
+ g_{h,b}(w,x)=w^h\sum_{a\ge0} w^a\sum_{l=-a}^a
+                            A_{al}(h,b) k_{b+l}(x),
+                 \qquad b=h+\ell,\quad A_{00}=1 .
+\end{equation}
+All coefficients are nonnegative. These rules follow from the plane restriction used in \eqref{2.9}, here with ordinary powers for $w$. Indeed the offset in the second lowest weight is at most the increase over $h$ in the first, and at least its negative, since their sum at a lowest pair is at least $2h+\ell$. The weights are shifted by integers because the planar spin is even and a contributing joint lowest component at an odd transverse level must have the appropriate angular parity. More explicitly, a primary component of plane frequency $j$ has $\ell-|j|$ indices available outside that frequency, up to paired indices. Transverse translations must contract with those indices or with each other in the scalar coupling. Their number has parity $\ell-j$. This follows as well from the unique scalar-scalar-spin three-point polynomial. Thus both weight shifts are integral. We use $k_B$ in the second variable before summing its descendants.
+
+For fixed $a$, uniformly on compact sets of $h\ge\nu$ including shortening,
+\begin{equation}\label{7.21}
+      A_{al}(h,b)=O(1),\qquad
+      \lim_{\ell\to\infty}\sum_{l=-a}^a 4^l A_{al}(h,b)=C_a(h).
+\end{equation}
+Here is a derivation. Use $U=1/w-1/2$, $V=1/x-1/2$, $Q(U)=U^2-1/4$ and $\mathcal L_U=\partial_U Q(U)\partial_U$, with the analogous definition for $V$. The quadratic scalar block equation \cite{DO} conjugated by $g=(U-V)^{-\nu}F$ reads
+\begin{equation}\label{7.22}
+ \left[\mathcal L_U+\mathcal L_V+
+          2\nu(1-\nu)\frac{UV-1/4}{(U-V)^2}\right]F
+   =\big[\xi(\xi-1)+b(b-1)\big]F,\qquad \xi=h-\nu .
+\end{equation}
+Indeed before conjugation the extra first derivatives are $2\nu(Q(U)\partial_U-Q(V)\partial_V)/(U-V)$ and the first eigenvalue is $h(h-2\nu-1)$. The interaction in \eqref{7.22} starts at order $w$ with a polynomial of degree at most $a$ in $V$ at order $a$. One has
+\[
+ V k_b=k_{b-1}+\frac{b^2}{4(2b-1)(2b+1)}k_{b+1},
+ \qquad
+ \mathcal L_U w^\lambda=\lambda(\lambda-1)w^\lambda-\lambda^2w^{\lambda+1},
+\]
+by the series and the differential operator. Work at sufficiently large $b$ for the finite set of shifts in question. At order $w^{\xi+a}$ of $F$ the equation for the coefficient of $k_{b+l}$ has denominator
+\[
+                 a(2\xi+a-1)+l(2b+l-1).
+\]
+The noncentral shifts $l\ne0$ therefore cost $O(1/b)$, while the central equation has a denominator bounded below except possibly for $a=1$ at $\xi=0$. At $a=1$ the central coefficient of $g$ in \eqref{7.20} is exactly $h/2$: a new lowest pair $(h+1,b)$ has odd planar spin and the descendant of the original pair gives $h/2$. Thus the central coefficient of $F$ there is $\xi/2$, also at $\xi=0$. Induction now gives uniform bounds and existence of the limits in this finite recursion.
+
+The central coefficient of multiplication by any fixed polynomial in $V$ on the initial string tends to its circular mean at $V=\cos\theta/2$. In fact the two shift weights tend to $1,1/16$, and a path returning to its initial index uses equal numbers of each shift. The interaction has zero mean coefficient by coefficient, since
+\[
+ \left.\frac{UV-1/4}{(U-V)^2}\right|_{V=\cos\theta/2}
+       =\frac12\frac{d}{d\theta}\frac{\sin\theta}{U-\cos\theta/2}.
+\]
+The limiting central recurrence for $F$ is the one for $k_\xi(w)$, interpreted as one at $\xi=0$. Undo the conjugation by multiplying by $w^\nu(1-w(V+1/2))^{-\nu}$. Summing shifted coefficients with weights $4^l$ evaluates limiting multiplication by $V$ at $1/4+4/16=1/2$. This gives exactly \eqref{7.13}, proving \eqref{7.21}.
+
+Finally
+\begin{equation}\label{7.23}
+       \frac{k_{b+l}(1-Z(y))}{k_b(1-Z(y))}\ \longrightarrow\ 4^l
+                            \qquad (b\to\infty,\ y\downarrow0)
+\end{equation}
+jointly at fixed $l$. In \eqref{5.1} the lower endpoint $t$ tends to zero. For any $\delta>0$ the fraction of the weight at $u>\delta$ tends to zero, even with the extra fixed exponential $e^{|l|u}$. Compare the integral there to that on $[\delta/4,\delta/2]$ for $t<\delta/4$. The ratio of the factors $a(b+l)/a(b)$ tends to $4^l$ by the gamma ratio estimate. This proves \eqref{7.23}.
+
+Construct $\lambda$ by using in \eqref{7.17} only the terms of \eqref{7.14} with $B=h$ coming from the leading power of each crossed primary, including its factor $c_{h,\ell} k_{h+\ell}(1-Z(y))$. Exclude the identity. These measures are locally bounded by the full measures by positivity. Pass to a subsequence giving vague convergence. Bounded spins at bounded $h$ make no contribution by the logarithmic estimate used above, and $\lambda$ is supported on $[m,\infty)$. For a test of compact support only finitely many shifts $a$ are needed. The relative weight of each shift is given by \eqref{7.20}, \eqref{7.21} and \eqref{7.23}, times
+\[
+            \sigma_\Delta(h+a)^2
+              =(1+h-\Delta)_a^2 \sigma_\Delta(h)^2
+\]
+in place of the initial squared factor. This equality involves no division at zeros. The limits are uniform as the spin increases and $y$ decreases. Finite initial spin ranges and a fixed interval of $y$ away from zero can be discarded before applying them, by local finiteness and logarithmic averaging. This proves \eqref{7.12} and finishes lemma~\ref{9}. \hfill$\square$
+
+\subsection{Summing the transverse descendants}
+
+Put $\delta=\Delta-\nu$ and $\tilde p=p+\nu$. In the present case $k\ge1$, so
+\[
+               \delta\ge J+m-1-\nu+2k\ge1+2k .
+\]
+In $T^k(\delta,B-\nu)$ keep $L$ fixed and replace $p$ by $\tilde p=L+2k+1-\delta$. We claim that for $B\ge\nu$,
+\begin{equation}\label{7.24}
+ \sum_{a\ge0}\frac{(\nu)_a}{a!}(1+B-\Delta)_a^2
+                       T_i^k(\Delta,B+a)
+          =2^{-\nu} T_i^k(\delta,B-\nu).
+\end{equation}
+Since the two arguments of the test are independent, this summation has a simple proof in distributions. Multiplying by the rising factorial shifts the normalized power in \eqref{7.9}:
+\[
+ (1+B-\Delta)_a\mathcal Q_{\Delta,B+a}(v)
+       =\left(\frac{v-1}{v+1}\right)^a\mathcal Q_{\Delta,B}(v).
+\]
+First use this at fixed $r>0$ in the square of the transform, with variables $v,w\ge1$. The binomial sum of the two resulting factors is
+\[
+ \left(1-\frac{v-1}{v+1}\frac{w-1}{w+1}\right)^{-\nu}
+               =\left(\frac{(v+1)(w+1)}{2(v+w)}\right)^\nu .
+\]
+Convergence holds also with the necessary derivatives on compact sets. For large $v,w$ the sums of absolute derivatives grow at most polynomially: each fixed derivative costs powers of $1+a$ in the binomial series and the inverse of $1-(v-1)(w-1)/((v+1)(w+1))$ is at most polynomial. The exponential $e^{-r(v+w)}$ therefore suffices. Multiplication by the numerator changes both normalized powers to $\mathcal Q_{\delta,B-\nu}$. Represent $(v+w)^{-\nu}$ by the Laplace integral in a new variable $t>0$. The resulting transform product is the square of the $i$th derivative at $r+t$. The interchange is justified first at fixed $r>0$ by exponential decay in $t$ and the local distributional bounds. Finally integrate against $r^p/\Gamma(p+1)$, using positivity and the beta integral in $r,t$. This gives \eqref{7.24}.
+
+The hypergeometric coefficients of the remaining factor in \eqref{7.13} will be denoted by $b_l(h)$, so $b_0(h)=1$ and
+\[
+ b_l(h)=\frac{(h-\nu)_l^2}{l!\,(2h-2\nu)_l},\quad l>0,\ h>\nu,
+ \qquad b_l(\nu)=0,\quad l>0 .
+\]
+Equations \eqref{7.11}--\eqref{7.12} and the rising-factorial product identity give the vector representation
+\begin{equation}\label{7.25}
+ V=2^{-\nu}\int\sum_{l\ge0}
+     b_l(h)(1+h-\Delta)_l^2\, T^k(\delta,h+l-\nu)\,d\lambda(h)
+                         +c e_k .
+\end{equation}
+All entries before taking linear combinations are nonnegative and finite, so the summations and integrations here require no conditional rearrangement. In particular the shift of the dimension in this formula does not assert that a new crossing equation exists at dimension $\delta$.
+
+\subsection{An integration by parts and the endpoint}
+
+\begin{lemma}\label{10}
+For $B'\ge0$, if $\tilde p>1$ then
+\begin{equation}\label{7.26}
+                  R_k T^k(\delta,B')=T^{k-1}(\delta,B') .
+\end{equation}
+The new exponent is $\tilde p-2$. If $k=1$ and $\tilde p=1$, the single coordinate on the left is nonnegative and vanishes precisely when $B'=0$.
+\end{lemma}
+
+\begin{proof}
+Write $Q=Q_{\delta,B'}$, $P=\tilde p$. At zero one has
+\begin{equation}\label{7.27}
+             Q(0)=2^{1-\delta}\frac{\Gamma(\delta-1)}{\Gamma(B')}.
+\end{equation}
+Integrate the beta integral first at $B'>\delta-1$ and then continue using the normalized power. The distributional derivative of $(v^2-1)\mathcal Q_{\delta,B'}$ is $((2-\delta)v+2B'-\delta)\mathcal Q_{\delta,B'}$. Thus
+\begin{equation}\label{7.28}
+          rQ''-(\delta-2)Q'=(r+2B'-\delta)Q .
+\end{equation}
+For $i<k$ set $y=Q^{(i)}$, $D=\delta-2-i$, $C=2B'-\delta$, and $z=Q^{(i-1)}$ if $i>0$. The differentiated equation reads
+\[
+                 r y''-D y'=(r+C)y+i z ,
+\]
+where the last term is omitted at $i=0$. Write $I_i(a)=\int_0^\infty r^a (Q^{(i)})^2dr$. Multiply by $r^{P-1}y$ and $r^P y'$ in turn. For $P>1$ the boundary terms vanish by boundedness at zero of the derivatives through $k$ and exponential decay at infinity. Integration by parts gives
+\begin{align*}
+ -I_{i+1}(P)+\frac{(P+D)(P-1)}2 I_i(P-2)
+   &= I_i(P)+C I_i(P-1)-\frac{i(P-1)}2 I_{i-1}(P-2),\\
+ (P+1+2D)I_{i+1}(P)
+   &= (P+1+2i)I_i(P)+CP I_i(P-1)\\
+   &\hspace{5mm} -iP(P-1) I_{i-1}(P-2).
+\end{align*}
+Terms with negative indices are absent. Eliminate $C I_i(P-1)$ and use $P+D=M-i$ to find
+\[
+ (2M-2i+1)I_{i+1}(P)-(2i+1)I_i(P)
+   =\frac{P(P-1)}2\big((M-i)I_i(P-2)-i I_{i-1}(P-2)\big).
+\]
+Division by $\Gamma(P+1)$ proves \eqref{7.26} by \eqref{7.5}.
+
+For $P=1$, $k=1$ one must keep the boundary term at zero in the first integration. More explicitly that identity becomes
+\[
+        -I_1(1)+\frac{\delta-1}{2} Q(0)^2=I_0(1)+C I_0(0).
+\]
+The second identity at $i=0$ is unchanged. They give
+\[
+                (2L+3)I_1(1)-I_0(1)
+                        =\frac{\delta-1}{2}Q(0)^2.
+\]
+Equation \eqref{7.27} gives the asserted sign and zero of the last coordinate under $R_1$.
+\end{proof}
+
+We can now prove theorem~\ref{8}. Under \eqref{7.1} the exponent $\tilde p-2(k-j)$ is greater than $-1$. Thus each step down to $j$ in \eqref{7.26} starts strictly above one. The required bounds on derivatives still hold at every smaller index. Applying $R_{k,j}$ to \eqref{7.25} therefore gives a nonnegative combination of vectors with strictly positive last coordinate, including any last-coordinate contribution from $c e_k$ by \eqref{7.6}. The combination is nonzero since $V_k>0$. All the maps are finite linear combinations of absolutely integrable entries. This proves \eqref{7.8}.
+
+At $\Delta=J+m+1+\nu$ the final step to zero starts at exponent one. The preceding steps are unchanged. If $t_J>m$, the zero coordinate in \eqref{7.8} must vanish by \eqref{7.6} and the support of the original columns. The last assertion of lemma~\ref{10} forces $c=0$ and $h=\nu$ almost everywhere for the nonzero measure $\lambda$, using already the $l=0$ term of \eqref{7.25}. Since $h\ge m\ge\nu$, we obtain $m=\nu$. The remaining claims follow from theorem~\ref{1} and the fact that a nonzero-spin primary at the unitarity bound has a null divergence. This completes the proof. \hfill$\square$
+
+\section{A four-dimensional counterexample at the boundary}\label{sec:8}
+
+We give a construction for every even $J\ge2$. The construction uses massless finite-helicity fields, whose unitary conformal representations and free nets are classical \cite{Lledo,LMPR}. Only their ordinary chiral field strengths occur below. No potentials or indefinite inner products are needed.
+
+\begin{theorem}\label{11}
+In four dimensions there is a Hermitian scalar primary of dimension $\Delta=J+3$ with
+\begin{equation}\label{8.1}
+     t_2=t_4=\cdots=t_J=\Delta,\qquad
+     t_{J+2}=m_J=1,\qquad G\ne G_{\rm f}.
+\end{equation}
+It belongs to the even Wick algebra of a unitary free conformal theory. The algebra has a unique vacuum, locally finite energy spectrum, rational Euclidean correlators and a local vacuum realization. It has no dimension-four spin-two primary implementing the stress tensor.
+\end{theorem}
+
+\begin{proof}
+Put $N=J+1$, an odd integer at least three, and $s=N/2$. Use a free chiral field $F_{\alpha_1\ldots\alpha_N}$ and its adjoint $\bar F_{\dot\alpha_1\ldots\dot\alpha_N}$, symmetric separately in their spinor indices, with weights $(s,0),(0,s)$ of $\operatorname{Spin}(4)$ and dimension $s+1$. For completeness, the nonzero two-point contraction at separated Euclidean points is proportional, up to the spinor reflection convention, to
+\begin{equation}\label{8.2}
+       \frac{x_{\alpha_1\dot\beta_1}\cdots x_{\alpha_N\dot\beta_N}}
+                              {(x^2)^{N+1}}
+\end{equation}
+with both sets of indices symmetrized. The $FF$ and $\bar F\bar F$ contractions vanish. The positive-frequency kernel is the positive null-cone measure times the symmetric tensor power of $p_{\alpha\dot\beta}$. Indeed on the future cone this matrix is rank one and positive, and differentiation of the scalar massless kernel gives \eqref{8.2} since traces drop out on symmetrization. This constructs the one-particle inner product with its null relations. The conjugate field uses the other helicity. Antisymmetric Fock quantization applies because $N$ is odd. The anticommutator is a derivative of the massless commutator distribution, hence has causal support. Conformal covariance follows also from the two-point tensor and the free construction. The even fields are local bosonic fields. Equivalently one can use the even part of the local CAR algebras, on their even vacuum sector.
+
+At derivative order $n$ the one-particle spaces of the two chiralities have respective types
+\begin{equation}\label{8.3}
+             (s+n/2,n/2),\qquad (n/2,s+n/2).
+\end{equation}
+One direct verification uses $p_{\alpha\dot\beta}=\lambda_\alpha\bar\lambda_{\dot\beta}$. The first wave has $N+n$ undotted and $n$ dotted factors all separately symmetric. The resulting spinor polynomials span the indicated representation, with no further relation since a polynomial in $\lambda,\bar\lambda$ vanishing for all complex $\lambda$ is zero. This is the massless equation with all its differentiated relations. The conformal energy of the jet is $s+1+n$. Thus finite energy multiplicities, nonnegative energy and uniqueness of the vacuum hold in the Fock space and for finitely many copies. Wick contractions are rational. The radial product and iterate expansions are the expansions of these contractions and the translated uncontracted jets. Against finite endpoints they converge on the respective strictly separated spheres by the binomial expansions, or by expanding the spinor derivatives of the massless kernel in spherical harmonics. At each fixed particle number conformal primaries and their descendants are the orthogonal positive-energy decomposition. Hence in particular the scalar OPE has the positivity and convergence of \eqref{2.1}.
+
+On one copy let
+\[
+           A={:}F_{\alpha_1\ldots\alpha_N}
+                         F^{\alpha_1\ldots\alpha_N}{:},
+                        \qquad a=A+A^\dagger .
+\]
+The invariant contraction uses $N$ alternating spinor forms. It is antisymmetric on the two factors since $N$ is odd, so the exterior square contains this nonzero scalar. Its state is a primary since both particles are at the bottoms of their respective conformal modules and the special conformal generators act additively. The dimension of $a$ is $2s+2=J+3$. Use the normalized field $\phi=a/\|a\|$, with the norm of the primary state. The waves created by $F$ and $\bar F$ carry opposite helicities. In particular the two-particle states $a_+$ of $A$ and $a_-$ of $A^\dagger$ lie in the exterior squares of orthogonal one-particle spaces, each invariant under the connected conformal group.
+
+In $\phi\times\phi$ the two-particle sector comes only from a single contraction between $A$ and $A^\dagger$, leaving one particle of each chirality. At derivative orders $n,m$ the Clebsch--Gordan rule applied to \eqref{8.3} says that a traceless symmetric tensor of type $(j,j)$ requires
+\[
+             j\ge\max\big\{|s+(n-m)/2|,|s-(n-m)/2|\big\}
+                        =s+|n-m|/2 .
+\]
+Its spin $2j$ is therefore at least $N$. No even spin through $J=N-1$ can occur in this channel. The zero-particle term consists only of the identity. The four-particle term has no contractions. Its coefficient at dimension $2\Delta+n$ is a homogeneous polynomial in the separation of degree $n$ by Taylor expansion. Its angular momentum is at most $n$, so it cannot contribute below half-twist $\Delta$ at any spin.
+
+We check attainment at the low spins. In the part with two particles of each helicity the exterior algebra of the orthogonal sum gives an isometric tensor product of the two exterior squares. In particular it contains the tensor product of the scalar families of $a_+,a_-$. The two ways of placing the even pairs in this product have the same sign. The terms with four equal helicities are orthogonal to it. For an even spin $\ell$ choose a complex null vector $v$ and form
+\[
+        \sum_{i=0}^\ell d_i (P_v^i a_+)\otimes(P_v^{\ell-i}a_-),
+        \qquad d_0=1,\qquad
+ \frac{d_{i+1}}{d_i}=-\frac{(\ell-i)(\Delta+\ell-i-1)}
+                             {(i+1)(\Delta+i)} .
+\]
+It is a spin-$\ell$ primary. Indeed $K_\mu P_v^i$ on a scalar primary gives $2i(\Delta+i-1)v_\mu P_v^{i-1}$ by the conformal brackets since $v^2=0$. The recursion cancels every term. Different derivative allocations are orthogonal and $d_\ell=(-1)^\ell=1$. The two endpoint terms pair nontrivially with the two cross products in the OPE, with the same sign and the same scalar normalization. For example contract the separation with a null polarization dual to $v$. This proves that $t_\ell=\Delta$ for every even spin through $J$.
+
+Finally the single contraction at a nonzero separation $x$ has, up to a nonzero numerical factor and the tensor \eqref{8.2}, the uncontracted form
+\[
+       {:}F_{\alpha(N)}(x)\bar F_{\dot\beta(N)}(0){:}
+            +(-1)^N{:}F_{\alpha(N)}(0)\bar F_{\dot\beta(N)}(x){:} .
+\]
+The relative sign follows by exchanging the two even scalar fields, translating back and using the parity of the numerator in \eqref{8.2}. The overall coefficient is nonzero because the four choices of a pair contracted between the two antisymmetric invariant tensors agree after the Fermi signs. Here $\alpha(N),\dot\beta(N)$ denote the two sets of $N$ symmetric indices. The first nonzero term is of derivative order one. Its projection onto angular degree $N+1$ is nonzero. On a null polarization all spinor indices and the extra derivative are symmetrized, giving the difference between the two nonzero, orthogonal first-jet allocations in \eqref{8.3}. Its energy is $N+3$, so the half-twist there is one. It couples to a primary at this spin. The only lower two-particle energy has spin $N$ and its primary coupling to the identical scalars vanishes by odd parity. Its descendants therefore have zero coupling as well. Equivalently the surviving difference is orthogonal to the total derivative. The four-particle threshold is higher. Thus $t_{J+2}=1$ and the connected part cannot vanish, proving \eqref{8.1}. Theorem~\ref{8} and theorem~\ref{1} also imply the tower at all sufficiently large even spins.
+
+The least nonvacuum energy of the even algebra is $2(s+1)=J+3>4$. In particular there is no state for a dimension-four stress tensor. The conformal action and physical locality of this example do not require such a field. This finishes the proof.
+\end{proof}
+
+For $J=2$ the example has helicities $\pm3/2$ and a scalar of dimension five. Its lowest spin-two twist is ten whereas the spin-four twist is two. This gives a decrease of the individual minima despite the nondecrease of the minima over higher spins. The example concerns a free theory with an infinite tower of conserved currents. It does not contradict a result imposing a local stress tensor or valid only below accumulation of the leading twists. It also shows that a functional nonnegative for every allowed block in the single-spin gap problem, and strictly positive on all the off-lattice spinning primaries necessary to force \eqref{2.4}, cannot have a valid vanishing sum rule throughout the unrestricted parameter range. The equality issue is independent of the existence of a sharp numerical upper bound on $t_J$.
+
+\section{Conclusion}
+
+A positive angular test naturally controls the least half-twist among spins above a given cutoff. This minimum has the expected monotonicity and concavity. The finer question is which spin carries it. The transverse contribution gives a sufficient range for the first spin to carry the minimum, and the finite-helicity construction saturates the boundary of that range in four dimensions.
+
+The example separates rigidity from the numerical problem of bounding $t_J$. It disproves unrestricted uniqueness at the generalized free threshold. It leaves open a general bound on $t_J$ outside the stated range. An additional question is how the possible towers at a missed minimum are constrained when a stress tensor with finite two-point normalization and the corresponding local Ward identities is required.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{6pt plus .2ex minus .05ex}
+\bibitem{Disp}
+S.~Caron-Huot, D.~Maz\'a\v{c}, L.~Rastelli and D.~Simmons-Duffin, \emph{Dispersive CFT sum rules}, JHEP \textbf{05} (2021) 243, \arxiv{2008.04931}.
+\bibitem{Nacht}
+O.~Nachtmann, \emph{Positivity constraints for anomalous dimensions}, Nucl.\ Phys.\ B \textbf{63} (1973) 237.
+\bibitem{KZ}
+Z.~Komargodski and A.~Zhiboedov, \emph{Convexity and liberation at large spin}, JHEP \textbf{11} (2013) 140, \arxiv{1212.4103}.
+\bibitem{Kundu}
+S.~Kundu, \emph{A generalized Nachtmann theorem in CFT}, JHEP \textbf{11} (2020) 138, \arxiv{2002.12390}.
+\bibitem{CH}
+S.~Caron-Huot, \emph{Analyticity in spin in conformal theories}, JHEP \textbf{09} (2017) 078, \arxiv{1703.00278}.
+\bibitem{Fitz}
+A.L.~Fitzpatrick, J.~Kaplan, D.~Poland and D.~Simmons-Duffin, \emph{The analytic bootstrap and AdS superhorizon locality}, JHEP \textbf{12} (2013) 004, \arxiv{1212.3616}.
+\bibitem{PQR}
+S.~Pal, J.~Qiao and S.~Rychkov, \emph{Twist accumulation in conformal field theory. A rigorous approach to the lightcone bootstrap}, \arxiv{2212.04893}.
+\bibitem{VR}
+B.C.~van Rees, \emph{Theorems for the lightcone bootstrap}, SciPost Phys.\ \textbf{18} (2025) 207, \arxiv{2412.06907}.
+\bibitem{HR}
+M.~Hogervorst and S.~Rychkov, \emph{Radial coordinates for conformal blocks}, Phys.\ Rev.\ D \textbf{87} (2013) 106004, \arxiv{1303.1111}.
+\bibitem{Hog}
+M.~Hogervorst, \emph{Dimensional reduction for conformal blocks}, JHEP \textbf{09} (2016) 017, \arxiv{1604.08913}.
+\bibitem{GS}
+I.M.~Gel'fand and G.E.~Shilov, \emph{Generalized Functions, Vol. 1. Properties and Operations}, Academic Press (1964).
+\bibitem{DLMF}
+NIST, \emph{Digital Library of Mathematical Functions}, \href{https://dlmf.nist.gov/}{National Institute of Standards and Technology}.
+\bibitem{DO}
+F.A.~Dolan and H.~Osborn, \emph{Conformal partial waves. Further mathematical results}, \arxiv{1108.6194}.
+\bibitem{Lledo}
+F.~Lled\'o, \emph{Conformal covariance of massless free nets}, \arxiv{math-ph/0006018}.
+\bibitem{LMPR}
+R.~Longo, V.~Morinelli, F.~Preta and K.-H.~Rehren, \emph{Split property for free massless finite helicity fields}, Ann.\ Henri Poincar\'e \textbf{20} (2019) 2555, \arxiv{1806.04967}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,152 @@
+\section{Coupled directions in a twisted tower}\label{sec:7}
+
+Consider the coefficient problem in \eqref{2.1}. The coefficient of $U_1^s U_2^t$ in the two braid products agrees precisely when
+\begin{align}
+ &f(t)\sum_c f(s-c)f(c)\nu(s-c,c)\tau(c,t)^{-1} \notag\\
+ &\hspace{23mm}= f(s)\sum_a f(a)f(t-a)\nu(a,t-a)\tau(s,a)^{-1}.
+ \label{7.1}
+\end{align}
+This is the coefficient equation of \cite{GR26}. Suppose the support is a subgroup $H$ of size $N$, restricting the data to $H$, and $|f(g)|=1/\sqrt N$ there. Set $\ell(g)=f(g)/f(0)$ and
+\begin{equation}\label{7.2}
+ \omega(g,h)=\nu(g,h)\ell(g)\ell(h)/\ell(g+h).
+\end{equation}
+We assume $\omega$ is a bicharacter. This precisely specifies the quadratic hypothesis in our calculation. Flatness alone need not give it. After the basis change $V_i^g=\ell(g)U_i^g$ and an overall phase the coefficients are constant, the same-site cocycle is $\omega$, and $\tau$ is unchanged. If the initial $\nu$ is a bicharacter, the hypothesis says that the second multiplicative difference of $\ell$ is bilinear.
+
+\begin{theorem}\label{15}
+Under these hypotheses $r_i=N^{-1/2}\sum_{g\in H}V_i^g$ is a unitary braid family if and only if $\omega$ is a perfect pairing and
+\begin{equation}\label{7.3}
+ \tau(s,t)=\omega(s,Et)^{-1},\qquad
+ \omega(Es,Et)=\omega(s,t)
+\end{equation}
+for an automorphism $E$ of $H$. It is unique for the given pair $(\omega,\tau)$. All these families admit faithful tensor-power realizations and have finite braid image at every level in the displayed normalization. For fixed $\omega$ they have isomorphic braid towers with identical coefficient traces.
+\end{theorem}
+\begin{proof}
+In $r_i^*r_i$ the coefficient at $h$ is $N^{-1}\sum_g\omega(g,h)^{-1}$. Thus unitarity is equivalent to perfection. Write
+\[
+ G(\chi)=\sum_{x\in H}\omega(x,x)^{-1}\chi(x),\qquad \chi\in\widehat H.
+\]
+Equation \eqref{7.1} is $G(L(s,t))=G(K(s,t))$ with
+\[
+ L(s,t)(x)=\omega(s,x)\tau(x,t)^{-1},\qquad
+ K(s,t)(x)=\omega(x,t)\tau(s,x)^{-1}.
+\]
+Both homomorphisms onto $\widehat H$ are surjective by perfection. The function $G$ has no nonidentity translation period. In fact Fourier inversion would then force $\omega(x,x)^{-1}$ to vanish wherever the period character differs from one. If $z\in\ker L$, replacing $(s,t)$ by $(s,t)+z$ shows that $K(z)$ is a period of $G$. The reverse inclusion is identical. Thus $K=D L$ for a unique automorphism of $\widehat H$. Write $D\chi(x)=\chi(Ex)$. Comparison at $t=0$ gives the first identity of \eqref{7.3} and comparison at $s=0$ gives the second. Conversely these identities give $K=DL$ and $G(D\chi)=G(\chi)$ by a change of variable. This argument also works when the polarization of $x\mapsto\omega(x,x)$ is degenerate, including at the prime two.
+
+Sending $V_i^g$ in the $E$ tower to $V_i^{E^{i-1}g}$ in the identity tower preserves all products, inclusions, braid elements and coefficient traces. This is a position-dependent relabelling, which need not be a local equivalence \eqref{3.1}.
+
+For the realization put $V=\C[H]$, $X_g e_x=e_{x+g}$ and $Z_\chi e_x=\chi(x)e_x$. Take adjacent copies of
+\begin{equation}\label{7.4}
+ V^g=X_g Z_{\omega(g,-)}\otimes Z_{\tau(g,-)} .
+\end{equation}
+Direct multiplication gives \eqref{2.1}. A normal ordered basis element has shift labels $(g_1,\ldots,g_{n-1},0)$, so distinct basis elements are Hilbert--Schmidt orthogonal. The resulting two-site braid matrix acts by
+\begin{equation}\label{7.5}
+ R e_{x,y}=N^{-1/2}\sum_g\omega(g,x)\tau(g,y)e_{x+g,y}.
+\end{equation}
+It has $\Tr_2 R=\sqrt N I$. To see finiteness, include in the finite Pauli group the scalar roots of order the exponent of $H$. Any Pauli word $P$ satisfies $P V_i^g P^*=\chi(g)V_i^g$ for some character $\chi$. Choose $h$ with $\omega(h,g)=\chi(g)^{-1}$. Left translation in the sum gives
+\[
+ r_i P r_i^*=\omega(h,h)P V_i^h .
+\]
+Thus the image acts by automorphisms of a finite group with scalar centralizer, since all shifts and characters are present. On a fixed second label $y$ the matrix \eqref{7.5} is diagonal-unitarily conjugate to the Fourier matrix $(\omega(z,x)/\sqrt N)_{z,x}$ times the diagonal $\omega(x,x)^{-1}$. The square of that Fourier matrix is a permutation by character orthogonality. The determinant of $R$ is therefore a root of unity. Taking determinants bounds the scalar kernel of the conjugation action, proving finiteness.
+\end{proof}
+
+For example take $H=\F_3^2$, $\zeta=e^{2\pi\ii/3}$ and
+\begin{equation}\label{7.6}
+ \omega(g,h)=\zeta^{g^t C h},\qquad
+ C=\begin{pmatrix}1&1\\0&-1\end{pmatrix},\qquad E=I .
+\end{equation}
+The two basis directions do not commute on one site. Their commutation phase is $\zeta$. The pairing cannot split as an orthogonal sum of cyclic pairings, since such a sum is symmetric. Neither assertion rules out a different presentation of the same matrix. The known signed and metric examples of \cite{GR26} motivate this calculation. For instance, their third metric family has $C=\left(\begin{smallmatrix}1&0\\1&1\end{smallmatrix}\right)$ in the two scalar labels of the metric group, with $\tau$ given by its commutator. Our result classifies a specified coefficient problem and does not assert novelty of all of its matrices.
+
+
+\subsection{The trace and an Alexander colouring}
+
+For a braid $b$ on $n$ strands of word length $l$, let $\mathcal I_\omega$ denote the invariant with $\mu=I/\sqrt N$ and $\alpha=\beta=1$. Write the letters in multiplication order as $\sigma_{i_p}^{\varepsilon_p}$. Let $\sigma$ be the automorphism of $H$ characterized by
+$\omega(x,h)=\omega(h,\sigma x)$ and put $T_0=-\sigma$. Let $\operatorname{Col}_{T_0}(b)$ be the number of fixed points on $H^n$ of the Alexander quandle braid action with crossing
+\begin{equation}\label{7.7}
+ (x,y)\longmapsto ((1-T_0)x+T_0y,x).
+\end{equation}
+The convention of processing the letters in written order is used below. With column actions this counts fixed points on the reversed word. This is itself a link invariant, since word reversal preserves braid relations and takes Markov moves to Markov moves up to conjugacy.
+
+\begin{theorem}\label{16}
+For every oriented braid closure the squared modulus $|\mathcal I_\omega|^2$ equals $\operatorname{Col}_{T_0}$ or zero. It equals $\operatorname{Col}_{T_0}$ when $N$ is odd. For even $N$ the exact zero test is nontriviality of the restriction of \eqref{7.8} to its polar radical.
+\end{theorem}
+\begin{proof}
+Use $E=I$ by theorem~\ref{15}. On
+$K=\{g\in H^l:\sum_{p:i_p=i}g_p=0\text{ for all }i\}$ define
+\begin{equation}\label{7.8}
+ q(g)=
+ \prod_{\varepsilon_p=-1}\omega(g_p,g_p)
+ \prod_{\substack{p<r\\ i_p=i_r}}\omega(g_p,g_r)
+ \prod_{\substack{p<r\\ i_p=i_r+1}}\omega(g_r,g_p).
+\end{equation}
+The inverse generator has coefficient $\omega(g,g)/\sqrt N$ at $g$. The remaining factors in \eqref{7.8} come from same-site multiplication and moving a lower-index letter to the left in normal ordering. The coefficient trace therefore gives
+\begin{equation}\label{7.9}
+ \mathcal I_\omega(\widehat b)=N^{(n-l)/2}\sum_{g\in K}q(g).
+\end{equation}
+Write $D$ for the radical of $q(g+h)/(q(g)q(h))$ on $K$. Translating one variable in the squared sum and using character orthogonality gives $|K|\sum_{g\in D}q(g)$. On $D$ the function is a character with $q(-g)=q(g)$, hence has order at most two. This proves the stated zero test. If $a$ different indices occur then $|K|=N^{l-a}$. It remains to prove the count $N^{n-a}|D|$.
+
+For a fixed $g\in K$, let $X_i$ be the sum of the earlier labels at position $i$ immediately before letter $p$, taking $X_0=X_n=0$. Write $i=i_p$. In the polarization of \eqref{7.8} the coefficient of a test variable $h_p$, expressed as $\omega(h_p,L_p)$, has
+\begin{equation}\label{7.10}
+ L_p=\sigma(X_i-X_{i-1})+X_{i+1}-X_i+
+ \begin{cases}
+  -g_p,&\varepsilon_p=1,\\
+  \sigma g_p,&\varepsilon_p=-1 .
+ \end{cases}
+\end{equation}
+Indeed the later sum on the same index is $-X_i-g_p$ and the later sum at $i-1$ is $-X_{i-1}$. The inverse coefficient adds $(1+\sigma)g_p$. Perfection and the defining constraints of $K$ say that $g\in D$ precisely when $L_p=c_i$ depends only on $i$. Choose $z_j^0$ with $z_{i+1}^0+\sigma z_i^0=-c_i$ on every used edge. There are $N^{n-a}$ choices, one free value for each component of the subgraph of the path on $n$ vertices. Put $z_i=z_i^0+X_i-X_{i-1}$. At a letter these values update by $(z_i,z_{i+1})\mapsto(z_i+g_p,z_{i+1}-g_p)$. By \eqref{7.10}, on a positive letter this is
+\[
+ (z_i,z_{i+1})\longmapsto ((1+\sigma)z_i+z_{i+1},-\sigma z_i),
+\]
+and on a negative letter it is the inverse. Rescaling $x_i=T_0^{1-i}z_i$ gives \eqref{7.7}. The label sums vanish precisely when all final values equal their initial values, by telescoping from $X_0=0$. The construction reverses by reading off the changes in $z_i$ at crossings. This establishes the count.
+
+
+\end{proof}
+
+When $H=\Z/2$, $\omega(x,y)=(-1)^{xy}$ and $b=\sigma_1^2$, the two labels coincide on $K$. Then $q(g)=(-1)^{g_1}$ is a nontrivial character with $D=K$. The trace vanishes while the colouring count is four. Formula \eqref{7.9} retains the phase when the squared modulus loses it.
+
+
+\subsection{Recognizing the tensor realization}
+
+The criterion below concerns the matrix \eqref{7.5}. It uses the same basis on both factors and therefore addresses a stronger question than an isomorphism of braid towers.
+
+\begin{theorem}\label{17}
+The matrix \eqref{7.5} is locally monomial if and only if there exists a subgroup $K\le H$ such that
+\begin{equation}\label{7.11}
+ |K|^2=N,\qquad \omega(K,K)=1,\qquad EK=K.
+\end{equation}
+For $N>1$ it is neither of group type nor an ordinary direct sum. If $N=p^2$ for a prime $p$ and the commutator pairing of $\omega$ is nondegenerate, it is not a nontrivial external product.
+\end{theorem}
+\begin{proof}
+Write $R=\sum_y L_y\otimes |y\rangle\langle y|$, with
+$L_y=N^{-1/2}\sum_g\omega(g,Ey)^{-1}V_g$ and $V_g=X_gZ_{\omega(g,-)}$. Each $L_y$ is unitary and every entry has modulus $N^{-1/2}$. The twisted product gives
+\begin{equation}\label{7.12}
+ L_{y+u}=\omega(u,y+u)L_yV_{-Eu}.
+\end{equation}
+Suppose $(f_j)$ is an orthonormal basis giving monomiality. For fixed $i,j$, all $L_y f_i$ with $y\in\operatorname{supp}f_j$ lie on the same basis line, by comparing second coordinates in $R(f_i\otimes f_j)$. Thus each $L_y$ permutes the basis lines. Whenever $y,y+u$ occur in a single support, \eqref{7.12} makes $V_{-Eu}$ diagonal in this basis. Let $K$ be generated by all such differences. Then every $V_g$ with $g\in EK$ is diagonal. Such translations preserve every support, so $EK\subseteq K$ and equality holds. Each support is now a full coset of $K$.
+
+For $R(f_i\otimes f_j)$ write $L_y f_i=c_y f_k$ on that coset. The output vector on the second site is proportional to a basis vector with coordinates $c_y f_j(y)$. Both it and $f_j$ are eigenvectors of every $V_u$, $u\in K$. Dividing their coordinate equations shows that $c_{y+u}/c_y$ is constant in $y$ on the coset. By \eqref{7.12} this ratio is $\omega(u,y+u)$ times a fixed eigenvalue. Hence $\omega(K,K)=1$. Perfection implies $|K|^2\le N$. On the other hand $L_0$ maps a unit vector supported on $|K|$ positions to one with the same support size. Each output coordinate has modulus at most $\sqrt{|K|/N}$ by Cauchy--Schwarz. Thus $|K|^2\ge N$.
+
+Conversely choose one representative $a$ per coset and take the character basis
+\[
+ f_{a,\chi}=|K|^{-1/2}\sum_{k\in K}\chi(k)e_{a+k},\qquad \chi\in\widehat K.
+\] The coefficient at $z$ of $L_y f_{a,\chi}$ is proportional to
+\[
+ \omega(z-a,a-Ey)\sum_{k\in K}\chi(k)\omega(z-a,k)\omega(k,a-Ey)^{-1}.
+\]
+The sum is supported on one coset because the left annihilator of $K$ is $K$. The prefactor restricts to a scalar times a character there. Hence each $L_y$ is monomial in this basis. The translations $V_{-Eu}$ for $u\in K$ act diagonally. By \eqref{7.12} the first output line is constant as $y$ varies over a coset and the change of phase is a character of $K$, since $\omega(K,K)=1$. The second output is therefore a basis line as well.
+
+The left and right Schmidt spaces of \eqref{7.5} are the span of the $V_g$ and the full diagonal algebra, respectively, by perfection of $\tau$. The Schmidt rank is $N$. A group-type operator has rank $N^2$, since its left factors $g_j|x_k\rangle\langle x^j|$ are linearly independent for the dual basis $(x^j)$, with independent right factors $|x_j\rangle\langle x^k|$. An ordinary direct sum has noncommuting right legs, since the mixed flips supply all rectangular matrix units in both directions by slicing. Finally in the stated prime-square case the left algebra has scalar centre by the nondegenerate commutator pairing, so is $M_p(\C)$ by its dimension. In an external product both leg algebras are tensor products of the respective leg algebras. Simplicity and primality force one left algebra to be scalar. The corresponding braid operator is $I\otimes D$, which forces $D$ scalar by the braid equation. Then the right algebra of the product is too small, being abelian in the remaining $p$-dimensional factor.
+\end{proof}
+
+In \eqref{7.6} the polynomial $x^2+xy-y^2$ has no nonzero zero in $\F_3^2$. Thus the regular matrix of size $81$ fails \eqref{7.11}. Its commutator pairing is perfect. This gives a coupled example excluded from the first two sources but contained in the third.
+
+\begin{corollary}\label{18}
+Let $H=\F_p^2$ for an odd prime $p$ and let $T_0$ have irreducible characteristic polynomial over $\F_p$. Write $\operatorname{Col}_{T_0}=p^{2m}$ and let $c$ be the number of link components. Then the full invariant is
+\begin{equation}\label{7.13}
+ \mathcal I_\omega=(-1)^{c-m}p^m .
+\end{equation}
+\end{corollary}
+\begin{proof}
+Identify $H$ with $\F_{p^2}$ using $T_0$ as multiplication by a generator $\lambda$ of this field extension. Since $T_0=-C^{-1}C^t$ in a matrix model, its determinant is one and $\lambda^p=\lambda^{-1}$. It preserves the bilinear pairing. The exponent over $\F_p$ of \eqref{7.8} is therefore a quadratic form invariant under simultaneous multiplication by $\lambda$. Its polar form $B$ satisfies $B(sx,y)=B(x,s^p y)$ for all $s\in\F_{p^2}$, by linearity and the identity for $\lambda$. Its radical is a subspace over $\F_{p^2}$, say of dimension $k$. Every vector of nonzero quadratic value spans a nonsingular field line on which the quadratic form is a nonzero scalar times $s^{p+1}$. Indeed $B(sx,sx)=s^{p+1}B(x,x)$. Splitting off orthogonal lines gives $l-a-k$ such terms. The sum of a nontrivial additive character of a scalar times the norm is $1-(p+1)=-p$, by counting norm fibres. Each radical coordinate contributes $p^2$. Formula \eqref{7.9} yields $(-1)^{l-a-k}p^{n-a+k}$. Here $m=n-a+k$ and $l\equiv n-c\pmod2$ by the braid permutation, giving \eqref{7.13}.
+\end{proof}
+
+In \eqref{7.6} the characteristic polynomial of $T_0$ is $x^2+1$ over $\F_3$. Thus the entire invariant is determined by a nine-element Alexander quandle and the component count. The argument also proves \eqref{7.13} in the presence of unused braid generators.

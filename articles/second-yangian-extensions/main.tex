@@ -1,0 +1,1890 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{jheppub}
+\usepackage{amsthm,mathtools,booktabs,microtype,array}
+\usepackage{hyperref}
+\makeatletter
+\renewcommand{\@fpheader}{}
+\makeatother
+\renewcommand{\afterLogoSpace}{}
+\toccontinuoustrue
+\renewcommand{\beforetochook}{\vspace{2.2em}\thispagestyle{empty}}
+\renewcommand{\afterTocRuleSpace}{\clearpage}
+\setcounter{tocdepth}{1}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,
+pdfborder={0 0 0}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\n}{\mathfrak n}
+\newcommand{\slg}{\mathfrak{sl}_3}
+\newcommand{\glg}{\mathfrak{gl}_3}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\calC}{\mathcal C}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\calJ}{\mathcal J}
+\newcommand{\calK}{\mathcal K}
+\newcommand{\calM}{\mathcal M}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\vv}[2]{V_{#1,#2}}
+\newcommand{\word}[1]{\mathsf{#1}}
+\newcommand{\pp}{{+}}
+\newcommand{\mm}{{-}}
+\newcommand{\ri}{\mathrm i}
+\newcommand{\rE}{\mathrm E}
+\newcommand{\bmat}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\qa}{\mathsf a}
+\newcommand{\qb}{\mathsf b}
+\newcommand{\qe}{\mathsf e}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\title{Second extensions at a Yangian resonance}
+\author{Wentao Zeng}
+\preprint{12 December 2026}
+\abstract{Do the simple constituents of a resonant tensor product suffice
+as intermediate objects for all second extensions between them?
+We answer this question for the tensor square of the eight-dimensional
+evaluation module of the type $A_2$ Yangian at separation one.
+The quantum determinant acts by a fixed scalar series.
+The $54$ paths through the five constituents span $18$ of the $20$
+dimensions of the second extension group. The two missing classes
+are self-extensions through modules of length two. Restriction to
+two commuting operators detects both classes. For the upper bound
+we lift the current algebra resolution and compute two identities
+among the defining relations. We determine the full finite
+extension algebra. Its Hilbert polynomial is
+$5+16t+20t^2+14t^3+6t^4$. Two generators of degree three
+remain after adjoining the two diagonal classes. Spectral
+translation pairs the jumping classes and recovers the extra
+diagonal generators by division at the collision.}
+\keywords{Yangians, Yoneda extensions, current algebras, tensor products}
+\hypersetup{pdfauthor={Wentao Zeng},
+  pdftitle={Second extensions at a Yangian resonance}}
+\input{mathchars.tex}
+\begin{document}
+\maketitle
+\section{Introduction}
+
+How much of a second extension can one recover by splicing
+two short exact sequences through a single simple constituent?
+Consider the evaluation module $W=L_{(2,1,0)}$ of dimension eight
+and the tensor product $W(0)\otimes W(1)$ for the RTT Yangian of
+$\glg$. Its five simple factors, in the order used throughout, are
+\[
+       A,\quad O,\quad C_+,\quad C_-,\quad D,
+   \qquad \dim S_i=8,\ 1,\ 10,\ 10,\ 35,
+   \qquad S=\bigoplus_i S_i .
+\]
+The factor $D$ contains two irreducible $\slg$-modules.
+Its two summands belong to the same vertex.
+
+The adjoint intertwiner and the mixing of the two adjoint
+summands in the tensor square have been studied in
+\cite{Stronks,DM}. An earlier calculation \cite{VI} gave the
+first extensions and the ranks of the products through the five
+vertices. Even if every one of these products vanishes at a given
+pair of endpoints, an extension through a nonsimple object can
+survive there. We compute in the category $\calC_d$ of all
+finite-dimensional modules on which the quantum determinant is
+the scalar series $d$ in \eqref{2.2}. This condition excludes a
+nilpotent part at every coefficient. Write
+$\calE^n_{ik}=\Ext^n_{\calC_d}(S_k,S_i)$ and use composition
+order, so that $i$ is the row and $k$ the column.
+
+\begin{theorem}\label{1}
+The dimensions of $\calE^1$ and $\calE^2$ are
+\begin{equation}\label{1.1}
+ E=\bmat{1&1&1&1&0\\1&0&0&0&1\\1&0&1&0&1\\1&0&0&1&1\\0&1&1&1&1},
+ \qquad
+ N=\bmat{1&0&1&1&2\\0&0&1&1&0\\1&1&0&1&1\\1&1&1&0&1\\2&0&1&1&1}.
+\end{equation}
+For the multiplication maps
+\begin{equation}\label{1.2}
+ \bigoplus_{j}\calE^1_{ij}\otimes\calE^1_{jk}
+      \longrightarrow\calE^2_{ik}
+\end{equation}
+the rank matrix is $P=N-\diag(1,0,0,0,1)$. Each missing line has
+a representative with intermediate image of length two.
+The inclusions of the Serre category on these five simples into
+$\calC_d$ and of $\calC_d$ into all modules over the same central
+quotient induce isomorphisms at these endpoints through degree two.
+The same statements hold at separation $-1$ after translating the
+central series.
+\end{theorem}
+
+Here is the multiplication through degree two. In degree zero we
+have the five vertex idempotents. Put
+\[
+ I=\{A,D\},\qquad J_0=\{O,+,-\},\qquad J_*=\{+,-\},
+\]
+where signs denote the corresponding $C$'s. Take both arrows
+$x_{ij}\colon j\to i$ between the two parts $I,J_0$, with a loop
+$x_{ii}=t_i$ at each vertex except $O$. Set all absent arrows
+equal to zero. After the normalization in section~\ref{sec:2}
+a basis of the space of quadratic relations consists of
+\begin{equation}\label{1.3}
+ x_{ij}x_{ji}=0\quad\text{for each return},\qquad
+ \sum_j x_{ij}x_{jk}=0\quad (i\ne k).
+\end{equation}
+The first rule includes the loop squares. For distinct endpoints
+there is at least one path, and we keep all but the last intermediate
+vertex in the indicated order. The two other basis elements are
+$\eta_A,\eta_D$ on the diagonal. In particular $54-18=36$ counts
+relations on paths, and the
+sum of the cokernel dimensions in \eqref{1.2} is two.
+
+The two self-extensions have a common origin. Translate the
+target while fixing the source. A product through $O$ which
+vanishes at the original parameter becomes divisible by the
+separation. Its quotient at the collision is precisely the
+missing class. The extension algebra also sees this phenomenon
+two degrees higher.
+
+Let $U$ be the central quotient and $\calL$ its category of modules
+locally finite for $\g=\slg$. Write
+$\calH^n_{ik}=\Ext^n_{\calL}(S_k,S_i)$. This is relative
+cohomology for $(U,U(\g))$.
+
+\begin{theorem}\label{2}
+The comparison $\calE^\bullet\to\calH^\bullet$ is an
+isomorphism of graded algebras. The dimensions of the full
+algebra and of its two subalgebras are
+\begin{equation}\label{1.4}
+\begin{array}{c|rrrrrr}
+ n&0&1&2&3&4&\ge5\\ \hline
+ \calE^\bullet&5&16&20&14&6&0\\
+ \langle\calE^0,\calE^1\rangle&5&16&18&4&0&0\\
+ \langle\calE^0,\calE^1,\calE^2\rangle&5&16&20&12&6&0
+\end{array}
+\end{equation}
+Two further classes $\psi_{AD},\psi_{DA}$ of degree three generate
+the full algebra together with the bottom three degrees.
+All relations on words of three degree-one arrows follow from
+\eqref{1.3}. A presentation is given in theorem~\ref{13}.
+\end{theorem}
+
+The bound for theorem~\ref{1} and all its representatives are
+obtained directly in this paper. For the all-degree assertion
+we use the finite comparison theorem of \cite{A}. It permits us
+to verify relations on finite representatives in an induced
+resolution. The category with only the five simple factors
+has a different third group, described in \cite{F}.
+The general collision and the role of the neighboring modules
+are studied in \cite{C,D}.
+
+The choice of the category is also important in comparing methods.
+Self-extensions on the quantum loop side were studied in
+\cite{CMY}. Equivalences with Yangian representations involve
+conditions on the allowed spectra \cite{GTL}. For ordinary current
+algebras there are explicit second-extension computations
+\cite{BDMN}. Here the current algebra enters through a filtration.
+Its homology specifies how many generators the resolution requires.
+The differentials acting on the five modules still depend on the
+Yangian relations. We compute them below over $\Q$, then extend
+scalars to $\C$.
+
+
+\section{The two tensor products}\label{sec:2}
+
+\subsection{Conventions}
+
+We use $r(x)=x\id+P_{12}$, where $P_{12}$ interchanges tensor
+factors, and set $X_{ij}=T_{ji}$. Write
+$X_{ij}(z)=\sum_{p\ge0}X_{ij}^{(p)}z^{-p}$, with
+$X_{ij}^{(0)}=\delta_{ij}$. Our RTT equations are
+\begin{equation}\label{2.1}
+ [X_{ij}^{(p+1)},X_{kl}^{(q)}]-[X_{ij}^{(p)},X_{kl}^{(q+1)}]
+ +X_{il}^{(p)}X_{kj}^{(q)}-X_{il}^{(q)}X_{kj}^{(p)}=0
+ \qquad(p,q\ge0).
+\end{equation}
+We write $G=X^{(1)}$, $B=X^{(2)}$. Thus $G_{ij}$ acts as
+$E_{ij}$ and every mode transforms as a matrix of Lie generators.
+The coproduct is $\Delta X_{ij}=\sum_m X_{mj}\otimes X_{im}$.
+For separation one the central equation, with factors written in
+multiplication order, is
+\begin{equation}\label{2.2}
+ \sum_{\sigma\in\mathfrak S_3}\!\!\operatorname{sgn}(\sigma)
+   X_{1\sigma(1)}(z)X_{2\sigma(2)}(z+1)X_{3\sigma(3)}(z+2)
+   = d(z)\id,\qquad d(z)=\frac{(z+3)(z+4)}{z(z+1)} .
+\end{equation}
+In the row formula for the quantum determinant of \cite{MNO}
+the argument is $z+2$. The algebra $U$ is the quotient by
+all coefficients of \eqref{2.2}. For separation $-1$ we use
+$d(z+1)$. The equivalence from the positive to the negative
+category takes $X(z)$ to $X(z+1)$.
+
+Identify $W$ with the traceless three by three matrices, with
+$E_{ij}$ acting by $[E_{ij},-]+\delta_{ij}\id$.
+Let $L,R$ denote these actions on the first and second factors.
+Evaluation at $s$ means $X_{ij}(z)=\delta_{ij}+E_{ij}/(z-s)$.
+Consequently on $W(0)\otimes W(s)$,
+\begin{equation}\label{2.3}
+ G=L+R,\qquad B_{ij}=sR_{ij}+\sum_m L_{mj}R_{im},\qquad
+ X(z)=\id+G/z+B/[z(z-s)].
+\end{equation}
+The quantum determinant is group-like \cite{MNO}. The scalar on
+$W(0)$ is $(z+4)/(z+1)$ as follows from the column formula on the
+highest vector. Thus the product at $s=1$ gives \eqref{2.2}.
+One can check the central equation without division at special
+points. Multiply by $\prod_{j=0}^2(z+j)(z+j-s)$ and evaluate the
+two polynomials of degree at most six at $-3,-2,\ldots,3$.
+
+\subsection{Highest vectors and the change of sign}
+
+Use the ordered basis
+\[
+ \begin{array}{llll}
+ e=E_{13},& a=E_{12},& b=E_{23},& h=E_{11}-E_{22},\\
+ k=E_{22}-E_{33},& d_0=E_{21},& c=E_{32},& f=E_{31}.
+ \end{array}
+\]
+The letter $\word d$ in a word denotes $d_0$. In the next display
+juxtaposition of two vectors means their tensor product. Put
+\begin{equation}\label{2.4}
+ p=eh+ab+2ba-ke,\qquad q=-ek+2ab+ba+he,\qquad
+ \omega=\sum_\nu v_\nu v^\nu ,
+\end{equation}
+where the two bases are dual under the trace form.
+For $s=1$ and $-1$ respectively the six ordinary highest vectors,
+with the last two grouped at $D$, are
+\begin{equation}\label{2.5}
+ \begin{array}{c|ccccc}
+ & A&O&C_+&C_-&D\\ \hline
+ 1&p&\omega&ae-ea&be-eb&ee,\ q\\
+ -1&q&\omega&ae-ea&be-eb&ee,\ p-2q/3
+ \end{array}
+\end{equation}
+Our coordinates for each summand are fixed as follows. Start with
+its highest vector. Process the list from the beginning, applying
+$G_{32}$ and then, separately, $G_{21}$ to each retained vector.
+Append a result precisely when it increases the rank of the list.
+Concatenate the lists in \eqref{2.5} from left to right. These
+instructions also specify all larger matrices below.
+
+\begin{lemma}\label{3}
+For $s=1$ the socle is $A$, the middle layer is
+$O\oplus C_+\oplus C_-$ and the head is $D$. For $s=-1$
+the head and socle are interchanged. On the five diagonal blocks
+the negative action is equivalent to $X(z+1)$.
+\end{lemma}
+\begin{proof}
+Applying $G_{12}$ and $G_{23}$ to \eqref{2.5} gives zero.
+The ordinary highest weights after removing $(2,2,2)$ have
+Dynkin labels $(1,1),(0,0),(3,0),(0,3),(2,2),(1,1)$.
+The repeated highest vectors are independent. The dimensions
+$8,1,10,10,27,8$ therefore fill the tensor product.
+
+Let $F_s$ have the columns just constructed. For clarity we give
+the block calculation with enough detail to repeat the row tests.
+If a traceless matrix $Y$ is expressed in the indicated basis,
+its coordinate column is
+\[
+ (Y_{13},Y_{12},Y_{23},Y_{11},-Y_{33},Y_{21},Y_{32},Y_{31})^t .
+\]
+Use this rule on the eight commutators with each $E_{ij}$, add
+$\delta_{ij}\id$, and form \eqref{2.3}. For each $i,j$ solve
+$F_s Z_{ij}=B_{ij}F_s$. Slice the rows and columns at
+$0,8,9,19,29,56,64$. Outside diagonal blocks, the union of the
+nonzero positions, with the two $D$-slices denoted by $D_{27},D_8$,
+has both $(D_{27},D_8)$ and $(D_8,D_{27})$.
+After grouping them, the positions between distinct vertices are
+\begin{equation}\label{2.6}
+ \begin{array}{c|l}
+  s=1 &(A,j),\ (j,D)\ (j\in J_0),\quad (A,D)\\
+  s=-1 &(D,j),\ (j,A)\ (j\in J_0),\quad (D,A).
+ \end{array}
+\end{equation}
+Only the first two families in each row are used as arrows.
+The two internal transitions make $D$ simple. The other diagonal
+blocks are simple already for $\g$. The adjacent pairs have disjoint
+ordinary constituents. Their nonzero transitions cannot be removed
+by a Lie-module splitting. Every simple submodule projecting to a
+middle constituent would split such an adjacent pair, and projection
+onto the head would likewise split a pair. Applying the quotient
+argument in the reverse direction proves the statements about the head.
+
+For a further check, the three diagonal entries on the highest line
+at $s=1$, and the monic Drinfeld polynomials, are as follows.
+We put $m=z(z-1)(z+1)$.
+\begin{equation}\label{2.7}
+ \begin{array}{c|cc|cc}
+ &G&B&P_1&P_2\\ \hline
+ A&(3,2,1)&(3,0,0)&z-1&z+1\\
+ O&(2,2,2)&(0,0,0)&1&1\\
+ C_+&(4,1,1)&(6,0,0)&m&1\\
+ C_-&(3,3,0)&(3,3,0)&1&m\\
+ D&(4,2,0)&(6,2,0)&z(z+1)&z(z-1)
+ \end{array}
+\end{equation}
+These follow by taking the first column of the diagonal blocks.
+The upper generators kill that column. Successive ratios of the
+diagonal series equal $P_i(z+1)/P_i(z)$, our convention for the
+highest weight parameters \cite{CP}. In particular $O$ is the
+scalar matrix $c_0(z)\id$ with $c_0(z)=1+2/z$.
+For the negative sign the same test replaces $B$ in \eqref{2.7}
+by $B-G$ and $P_i(z)$ by $P_i(z+1)$. More precisely, in these
+bases the maps from the negative blocks to the translated positive
+blocks are
+\begin{equation}\label{2.8}
+ H_A=H_O=H_+=H_-=\id,\qquad H_D=\diag(\id_{27},-16\id_8/9).
+\end{equation}
+Each identity acts on the indicated summand. Multiplication of
+the slices gives $G_+ H_i=H_i G_-$ and
+$(B_+-G_+)H_i=H_iB_-$ entry by entry, with the subscripts on
+matrices denoting the sign of $s$. Equation \eqref{2.3} proves
+the asserted equivalences.
+\end{proof}
+
+For a matrix $Y$ of operators write $Y^\circ$ for subtraction of
+$\frac13\sum Y_{ii}$ from every diagonal entry. Put $g=G^\circ$
+and $u=B^\circ$. We describe an extension in a Lie splitting by
+its upper block for $u$. For $(A,j),(j,D)$ take the corresponding
+blocks of $Z$ at $s=1$. For $(j,A),(D,j)$ use the negative blocks
+conjugated by \eqref{2.8}, multiplying respectively by
+\begin{equation}\label{2.9}
+       (2,1,1),\qquad (9/16,9/8,9/8) \qquad (j=O,+,-).
+\end{equation}
+These are the matrices $x_{ik}$ used below.
+For $t_i$ use $g$ on $S_i$. The next section will justify this
+description for arbitrary extensions, including those for which
+\eqref{2.3} gives no common denominator.
+
+
+\section{The central quotient and the comparison maps}\label{sec:3}
+
+\subsection{Homology of the positive currents}
+
+Let $\n=t\g[t]$ and let $\vv ab$ denote the irreducible $\g$-module
+with Dynkin labels $(a,b)$. We give a short derivation of the
+case of the Garland--Lepowsky formula needed here
+\cite{Garland,GL,Kostant,BDMN}. It keeps track of the current degree
+as well as the homological degree. We use the ordinary Lie homology
+complex \cite{Weibel}.
+
+\begin{lemma}\label{4}
+For $i,j\ge0$ and $\epsilon=0,1$, the module
+$V_{3i+\epsilon,3j+\epsilon}$ occurs once in
+$H_\bullet(\n,\C)$, in homological degree $2(i+j)+\epsilon$
+and current degree
+\begin{equation}\label{3.1}
+     F(i)+F(j)+F(i+j+\epsilon),\qquad F(r)=r(r+1)/2 .
+\end{equation}
+These are all the summands.
+\end{lemma}
+\begin{proof}
+Write $x_p=xt^p$. Normalize the boundary $\partial$ by
+$\partial(x_p\wedge y_q)=[x,y]_{p+q}$. With trace-dual bases
+as in \eqref{2.4}, define the odd derivation
+\[
+ L(x_p)=\frac12\sum_{0<r<p}\sum_\nu
+              [x,v_\nu]_r\wedge(v^\nu)_{p-r}.
+\]
+If $\calD$ counts current degree and $\Omega$ is the Casimir for the
+diagonal action with the trace form, then
+\begin{equation}\label{3.2}
+              \partial L+L\partial=3\calD-\Omega/2 .
+\end{equation}
+Indeed on one letter the left side is $3(p-1)x_p$ since the
+adjoint Casimir is $6$. In a wedge the terms in which the bracket
+and the splitting use disjoint letters cancel. The cross term for
+two letters is
+\[
+ L([x,y]_{p+q})-\ad(x_p)L(y_q)+\ad(y_q)L(x_p).
+\]
+Put $A_r=\sum_\nu[x,[y,v_\nu]]_r\wedge(v^\nu)_{p+q-r}$.
+Exchanging $x,y$ gives $-A_{p+q-r}$ by invariance of the trace
+tensor. Jacobi gives $\sum_{r=1}^{p+q-1}A_r$ for the first term.
+The other two remove the terms with $r>p$ and $r<p$, respectively.
+The remainder is $-\sum_\nu[x,v_\nu]_p\wedge[y,v^\nu]_q$.
+This is precisely the cross term of $-\Omega/2$.
+
+Each current degree is finite-dimensional. The homotopy
+\eqref{3.2} contracts the isotypic component of $\vv ab$ except
+possibly in current degree
+\begin{equation}\label{3.3}
+                    \frac{a^2+ab+b^2+3a+3b}{9}.
+\end{equation}
+All weights are in the root lattice, so $a\equiv b\bmod 3$.
+Integrality excludes the residue $2$. Write $a=3i+\epsilon$,
+$b=3j+\epsilon$. In simple-root coordinates the weight is
+$(P,Q)=(2i+j+\epsilon,i+2j+\epsilon)$.
+
+Suppose the number of highest-root letters minus the number for
+its negative is $r$. The exterior condition bounds the total
+degree below by
+\[
+              F(|r|)+F(|P-r|)+F(|Q-r|).
+\]
+For each root, the cheapest way to achieve a given excess is to
+use the indicated sign alone, starting with degree one and omitting
+no degree. The displayed strictly convex sequence has its unique
+minimum at $r=i+j+\epsilon$. Indeed the cost of moving one step
+left increases by at least $2-\epsilon$ and that of moving one
+step right by at least $1+\epsilon$. This minimum agrees with
+\eqref{3.3}. The unique exterior monomial of that weight and degree
+uses the first $i,j,i+j+\epsilon$ modes of $a,b,e$ in the
+notation of section~\ref{sec:2}. It is highest since raising a
+simple-root letter duplicates a highest-root letter. There is no
+other exterior length at that weight and degree, so it is a cycle
+and cannot be a boundary.
+\end{proof}
+
+\subsection{Two highest relations}
+
+Subscripts on an array may be Lie letters, by linearity in the
+matrix units. For example $g_e=g_{13}$ and $u_h=u_{11}-u_{22}$.
+Use square brackets for commutators. Define
+\begin{align}
+ r_+&=[u_a,u_e]+g_eu_a-u_eg_a ,
+ &r_-&=[u_e,u_b]+g_eu_b-u_eg_b . \label{3.4}
+\end{align}
+
+\begin{proposition}\label{5}
+For any prescribed scalar quantum determinant with constant term
+one, $g,u$ present the quotient. The relations are the Lie
+relations on $g$, covariance of $u$, tracelessness, and
+$r_+=r_-=0$. In particular they suffice for finite triangular
+matrices of any size.
+\end{proposition}
+\begin{proof}
+Give mode $m$ filtration degree $m-1$. The RTT PBW theorem
+\cite{MNO} identifies the associated graded before specialization
+with $U(\glg[t])$. In determinant coefficient $m$ the term
+of top degree is $\sum_i X_{ii}^{(m)}$. Every shifted lower mode
+or product of at least two positive modes has smaller degree.
+Thus ordered PBW monomials with each trace generator replaced
+by that determinant coefficient still give a basis. This follows
+by leading terms and downward induction, also in degree zero
+where the first trace is unchanged. These replacements are
+central, so the monomials in the traceless coordinates form
+a free basis over the central polynomial algebra. Specializing
+gives $\gr U=U(\g[t])$ with precisely those monomials. Ordering
+the constant Lie factors last also proves right freeness over
+$U(\g)$.
+
+The algebra $\g[t]$ is generated in degrees zero and one by
+perfectness. Equation \eqref{2.1} at $(p,q)=(1,2)$ gives
+\eqref{3.4}, with the third mode absent at these indices.
+In the relative free algebra
+$\mathcal T=T(\g)\rtimes U(\g)$ the $u$'s form the tensor
+generators and the $g$'s act on them by commutators. The two
+elements in \eqref{3.4} are highest for this action, of weights
+$(3,0),(0,3)$. This follows by commuting with $g_a,g_b$.
+They generate $R=\vv30\oplus\vv03$. Their leading terms identify
+$R$ with the kernel of $\bigwedge^2\g\to\g$.
+
+For completeness, let $K$ be the homogeneous kernel of
+$T(\g)\to U(\n)$, sending the generator $x$ to $x_1$.
+Splitting off the last letter identifies
+$K/K\g$ with the kernel of $U(\n)\otimes\g\to U(\n)$ given
+by multiplication. Taking indecomposable generators of this
+kernel gives
+\[
+ K/(\g K+K\g)\simeq\Tor^{U(\n)}_2(\C,\C)=H_2(\n,\C).
+\]
+Here the first two terms of the graded free resolution are
+minimal, since $K$ has no terms of degree one. By lemma~\ref{4}
+all the generators are in degree two, where they are exactly $R$.
+This also recovers the current presentation in \cite{GWX} for
+$\slg$. The symbol algebra of the proposed presentation therefore
+receives a surjection from $U(\g[t])$ and surjects onto $\gr U$.
+Their composite fixes the generators. The filtered presentation
+follows.
+\end{proof}
+
+We will also use the change of generators
+\begin{equation}\label{3.5}
+ Q_{ij}=\sum_m g_{im}g_{mj},\qquad J=2u-Q^\circ,\qquad
+ 4r_\pm=[J_x,J_y]-[Q_x,Q_y],
+\end{equation}
+where $(x,y)=(a,e),(e,b)$, respectively. To check the last
+identity, move a Lie letter past a current using
+$[g_x,u_y]=u_{[x,y]}$. In either pair
+$[u_x,Q_y]+[Q_x,u_y]=-2(g_eu_z-u_eg_z)$
+with $z=a,b$, respectively. The map $u\mapsto u+\lambda g$
+preserves the relations and gives an automorphism. Its derivative
+is the simultaneous family of loops used in \eqref{2.9} and the
+paragraph following it.
+
+\subsection{Where a finite representative is needed}
+
+Let $\calF$ denote the Serre subcategory of $\calC_d$ generated by
+the five simples. Inclusions give comparison maps, in order,
+\begin{equation}\label{3.6}
+ \Ext^n_{\calF}\ \longrightarrow\ \Ext^n_{\calC_d}\
+ \longrightarrow\ \Ext^n_{\calL}\ \longrightarrow\ \Ext^n_U .
+\end{equation}
+We suppress the same two endpoints in each group. Here
+$\Ext_U$ allows infinite-dimensional modules without a Lie
+splitting condition. Each object of $\calL$ is a sum of
+finite-dimensional simple $\g$-modules, by complete reducibility
+on its finite submodules. Kernels and quotients stay in $\calL$.
+Short exact sequences there split over $\g$.
+
+\begin{lemma}\label{6}
+For finite endpoints in the indicated categories all arrows
+of \eqref{3.6} are isomorphisms through degree one.
+In degree two the first two arrows are injective and the last
+is an isomorphism. A relative class in $\Ext^2_{\calL}(T,S')$
+comes from $\calC_d$ precisely when some monomorphism
+$S'\to M$ with $M$ finite kills it by pushout.
+\end{lemma}
+\begin{proof}
+An extension of finite modules is finite. Its composition
+factors are those of the two ends. For degree two split a
+representative at its middle image $K$ into
+\[
+       0\to S'\to M\to K\to0,\qquad
+       0\to K\to N\to T\to0 .
+\]
+Its Yoneda class vanishes in the larger category precisely when
+the second class lifts to $\Ext^1(T,M)$ by the connecting sequence
+\cite{Stacks}. The lift has finite middle term, and all its factors
+belong to the smaller Serre category if the original ones did.
+The equality of first extensions descends as well. This proves
+the injections. The same sequence starting from an embedding
+$S'\to M$ proves the pushout criterion, with $K=M/S'$.
+
+For the last map choose a surjection $P\to T$ with
+$P=U\otimes_{U(\g)}T$. Its kernel $K_1$ belongs to $\calL$.
+Indeed the adjoint action on words in the generators is locally
+finite. Induction of any finite $\g$-module $V$ gives a projective
+in $\calL$ by adjunction. Such modules and their direct sums
+provide enough projectives, computing relative Ext
+\cite{Hochschild}. In all $U$-modules right freeness and the
+two Whitehead lemmas \cite{Weibel} give
+\[
+ \Ext^q_U(U\otimes_{U(\g)}V,S')
+   =H^q(\g,\Hom_{\C}(V,S'))=0\qquad(q=1,2).
+\]
+The coefficients here are finite-dimensional. Hence in either
+category the second group in question identifies naturally with
+$\Ext^1(K_1,S')$. To compare these first groups, take an induced
+surjection onto $K_1$ from a finite $\g$-module of generators.
+One may take $\g\otimes T$ by the presentation above, using
+\eqref{4.2} below. The same vanishing for $q=1$ identifies both
+first groups with the same cokernel of Hom spaces.
+\end{proof}
+
+The comparison theorem of \cite{A} strengthens the middle arrow
+of \eqref{3.6} to an isomorphism in all degrees. Its hypotheses
+apply by a scalar twist to determinant one. More explicitly,
+one bounds the ordinary highest weights by a finite lower set.
+The maximal highest line has a polynomial corner, with the two
+associated ideals of columns and rows finite free over it.
+Removing the maximal type preserves Ext of the lower quotient.
+The degree-two injection above then allows the lifting
+obstruction for higher classes to be tested in that lower
+category, inductively. Passing to all bounds gives the finite
+comparison. The same theorem identifies absolute Ext with
+relative Ext tensored with $H^\bullet(\slg,\C)$, an exterior
+algebra in degrees three and five \cite{Weibel}. In particular
+the absolute total dimension for $S$ will be $244$. For
+theorem~\ref{1} the elementary lemma alone suffices.
+
+\section{The first three differentials}\label{sec:4}
+
+\subsection{A filtered resolution}
+
+Put $V_n=H_n(\n,\C)$, writing $[m]$ for a summand placed in
+current degree $m$. The beginning of lemma~\ref{4} reads
+\begin{equation}\label{4.1}
+\begin{array}{c|l}
+ n& V_n\\ \hline
+ 0 & \vv00[0]\\
+ 1 & \vv11[1]\\
+ 2 & (\vv30\oplus\vv03)[2]\\
+ 3 & (\vv41\oplus\vv14)[4]\\
+ 4 & \vv33[5]\oplus(\vv60\oplus\vv06)[6]\\
+ 5 & \vv44[8]\oplus(\vv71\oplus\vv17)[9]
+\end{array}
+\end{equation}
+We use $P_n(T)=U\otimes_{U(\g)}(V_n\otimes T)$ for a finite
+module $T$, with $T$ placed in degree zero. These are filtered
+by adding the indicated shifts to the filtration on $U$.
+The augmentation $P_0(T)\to T$ is the action. On generators let
+\begin{equation}\label{4.2}
+ \partial_1(1\otimes x\otimes v)
+   =u_x\otimes v-1\otimes u_xv,\qquad x\in\g .
+\end{equation}
+For $\partial_2$ split every tensor letter in a relation.
+For a term $l u_x s$ the contribution of that occurrence is
+$l\otimes x\otimes sv$ with the coefficient of the term.
+Lie letters are never split. This is the relative derivation
+of the free algebra, since $[g_y,u_x]=u_{[y,x]}$ is respected
+by the diagonal action across the tensor sign. Telescoping gives
+$\partial_1\partial_2=0$.
+
+We explain the exactness test used several times below.
+The connected graded algebra $U(\n)$ has a minimal graded free
+resolution of $\C$. To construct it, choose at each step homogeneous
+generators of the kernel modulo its product by the positive ideal.
+They generate by induction on degree. Tensoring the resolution with
+the trivial right module sets all its differentials to zero.
+Thus the generators are precisely the Tor spaces $V_n$, including
+their internal degrees. All choices can be made $\g$-equivariantly
+by splitting each finite degree. In the associated graded,
+$P_n(T)$ is $U(\n)\otimes V_n\otimes T$ with diagonal Lie action.
+The desired complex there is the preceding resolution tensored
+over $\C$ with $T$. The first two symbol maps are multiplication
+and splitting the last letter of a quadratic relation.
+
+Suppose a filtered complex has this graded resolution up to the
+generators already checked. At an exact position, lift a preimage
+of the leading term of a cycle and subtract its boundary. Repeat
+in strictly lower degree. This proves exactness with preimages
+of no higher filtration degree, hence strictness. Conversely any
+new symbol cycle lifts to a cycle, since its initial error is a
+cycle one position earlier in lower filtration and can be removed
+by this same argument. Lifts of the generators can be chosen
+$\g$-equivariantly. The filtered pieces of the induced modules
+are finite by right PBW ordering, and the filtrations are bounded
+below. This establishes the existence of the resolution and also
+shows that explicit cycle formulas suffice once they induce
+generators modulo the positive ideal. No completion is involved.
+
+\subsection{An identity on each of two highest lines}
+
+We specify formulas on a pair $v=(v_+,v_-)$, with the tags
+$0,1$ denoting the plus and minus entry. A suffix $D$ or $C$
+applies $\ad g_{21}$ or $\ad g_{32}$ in the order written.
+For example $v_{0DC}=[g_{32},[g_{21},v_+]]$.
+A lowercase word $xy$ in the middle column means
+$\ad J_x\ad J_y$ applied to the indicated entry.
+An uppercase word $XY$ in the last column means right
+multiplication by $g_xg_y$. Single letters have the corresponding
+meaning. Add all contributions in a row and sum over rows.
+The following table defines $L_+(v)$.
+\begin{equation}\label{4.3}
+ \begin{array}{c|l|l}
+ \text{entry}&\text{adjoint operators}&\text{right factors}\\ \hline
+ 0 & -7\word{ab}+\word{ba}+4\word{eh}+7\word{ek}
+       -2\word{he}-3\word{ke}
+     &-9\word{AB}-18\word{EH}-9\word{EK}-72\word E\\
+ 0D&2\word{ae}&-6\word{AE}\\
+ 0DC&2\word{ee}&-9\word{EE}\\
+ 1&-6\word{aa}&9\word{AA}\\
+ 1C&-3\word{ae}-\word{ea}&3\word{AE}\\
+ 1CC&-\word{ee}&0
+ \end{array}
+\end{equation}
+For $L_-$ exchange $0,1$, $a,b$, $c,d$, $h,k$, and send
+$e,f$ to $-e,-f$, also on capital letters. This is the diagram
+symmetry in our basis.
+
+A mark $[v]$ in a word $l[v]s$ will mean the element
+$l\otimes(v\otimes s)$ of
+$U\otimes_{U(\g)}(V\otimes U)$, where $V$ is the module of the
+mark. On applying it to a generator with coefficient $t\in T$
+we replace $s$ by $st$. In particular
+$g_x[v]=[v]g_x+[xv]$. This convention lets the same formulas
+work for every $T$.
+
+\begin{proposition}\label{7}
+In $\mathcal T$ one has $L_\pm(r)=0$. With $R$-marks on the
+highest relations, $L_\pm([r])$ specify $\partial_3$ on the
+two highest generators of $V_3$.
+\end{proposition}
+\begin{proof}
+Here and below the identities can be checked by short finite
+word calculations. We give the expansion and reduction rules to
+make the checks reproducible. The alphabet in increasing order is
+$a,b,c,d,e,f,h,k$. Write $J$-letters in lower case and
+$g$-letters in capitals. In a Lie bracket use the ordinary
+three by three matrices, taking diagonal coefficients
+$(Y_{11},-Y_{33})$ on $h,k$. Move a capital past a lower-case
+letter, or put a pair of capitals in order, by the recursion
+\begin{equation}\label{4.4}
+       N(lXYs)=N(lYXs)+N(l[X,Y]s).
+\end{equation}
+Use a lower-case bracket if one of the two is lower case.
+Stop when the lower-case word precedes an ordered capital word.
+Only an out-of-order pair is used in \eqref{4.4}, and we always
+take the first. This is PBW in the relative free algebra.
+
+For an explicit verification of the zero, start the two entries at
+$xy-yx-N(Q_x Q_y-Q_y Q_x)$, with $(x,y)$ as in \eqref{3.5}.
+Here $g_{11},g_{22},g_{33}$ in $Q$ are
+$(2h+k)/3,(-h+k)/3,(-h-2k)/3$ in capitals. For every suffix
+letter $Z$ replace $v$ by $N(Zv-vZ)$. A middle-column term
+$xy$ contributes
+\[
+            N(xyv-xvy-yvx+vyx).
+\]
+A right-column term contributes $N(vXY)$ or $N(vX)$.
+The following are the counts after collecting equal words.
+The second column counts triples $(l,\text{tag},s)$ before
+substituting the entries. The last columns count surviving
+coefficients by number of current letters after substitution.
+\[
+\begin{array}{c|r|rrr}
+ &\text{triples}&4&2&0\\ \hline
+ L_+&45&0&0&0\\
+ L_-&45&0&0&0
+\end{array}
+\]
+For example the term $-6\word{aa}$ contributes the multipliers
+$-6a^2[v_1]+12a[v_1]a-6[v_1]a^2$. The computation uses
+\eqref{4.4} alone, before imposing $r=0$.
+
+For the marked check realize $R$ on the cubic monomials in a
+standard column $x$ and, separately, in a dual column $y$,
+with highest marks $x_1^3,y_3^3$. The action on a generator
+is the ordinary matrix on $x$ and its negative transpose on $y$,
+extended by derivation. Use the substitution below on both sides of
+a mark. It is also useful for the longer identities in
+section~\ref{sec:7}.
+\begin{enumerate}
+\item For each length $n$ and root weight needed, list the words
+of $n$ current letters in that weight. Form the rows
+$N(l\,(4r)_\rho\,s)$ with $|l|+|s|=n-2$ and $l,s$ current
+words, of the required total weight. Here $\rho$ runs through a
+basis of lowering descendants in the two cubic modules. One can
+take the first independent words in breadth-first order, using
+$D,C$ in that order.
+\item Eliminate on the length-$n$ words in lexicographic order,
+carrying along the shorter terms. Use the pivot rows to replace
+pivot words and repeat on the shorter current words. Capital
+suffixes are multiplied back on the right using \eqref{4.4}.
+For leading symbols retain just the length-$n$ part.
+\item Reduce the left word first, move its capital suffix across
+the mark by $g_x[v]=[v]g_x+[xv]$, and reduce the right word.
+For raising, act on the two words by commutator and on the
+mark by its Lie action.
+\end{enumerate}
+For \eqref{4.3}, raising each marked sum by $g_a$ and $g_b$
+gives zero in all four tests. Only $n\le2$ is required here.
+Each elimination subtracts a multiple of a defining relation,
+so a zero remainder proves the identity without a confluence
+assumption. The two weights in simple-root coordinates are
+$(3,2),(2,3)$, giving the required Dynkin labels.
+
+Finally apply the splitting derivation to $L_\pm(r)=0$.
+Splitting outside a relation leaves an actual relation on one
+side and vanishes in the quotient. The remaining terms give
+$\partial_2\partial_3=0$. In the symbol, only terms of full
+current degree on the left survive. The coefficient $-6J_a^2$
+on the opposite mark in the plus formula survives by PBW, as
+does $-6J_b^2$ in the minus formula. These nonzero highest
+vectors generate both summands in degree four by \eqref{4.1}
+and the exactness test above.
+\end{proof}
+
+\subsection{The upper bound and a product test}
+
+For finite modules $T,S'$ put
+\begin{equation}\label{4.5}
+ C^n=\Hom_\g(V_n,\Hom_\C(T,S')),\qquad
+ d^n=\Hom_U(\partial_{n+1},S').
+\end{equation}
+We identify a map with its values on the indicated highest
+generators. For an operator $M$ let $M^l$ and $M^r$ denote
+its actions on the target and the source, respectively.
+For $z,w$ arrays set
+\[
+      c(z,w)=(z_a w_e-z_e w_a,\ z_e w_b-z_b w_e).
+\]
+The first three maps are
+\begin{align}
+ (d^0 f)_x&=u_x^l f-fu_x^r,\notag\\
+ d^1 y&=c(u^l,y)+c(y,u^r)
+       +(g_e^l y_a-y_e g_a^r,\ g_e^l y_b-y_e g_b^r),\label{4.6}\\
+ d^2 v&=(L_+(v),L_-(v)).\notag
+\end{align}
+In the last line every commutator on a rectangular matrix is
+left action minus right action. These formulas are functorial
+in both modules and $d^1d^0=d^2d^1=0$.
+
+\begin{corollary}\label{8}
+For any two finite modules over the same scalar quotient in
+proposition~\ref{5},
+\begin{equation}\label{4.7}
+ \dim\Ext^2_{\calC_d}(T,S')\ \le\
+ \dim C^2-\rk d^1-\rk d^2=\dim\Ext^2_U(T,S').
+\end{equation}
+The product of two one-extensions with upper blocks $z,w$
+has relative representative $c(z,w)$. A sum of such products
+vanishes in the finite category precisely when
+$d^1Y=-\sum c(z,w)$ has a solution in $C^1$.
+\end{corollary}
+\begin{proof}
+The bound follows from lemma~\ref{6} and proposition~\ref{7}.
+For a product, take the first extension as coefficient sequence,
+lift $w$ to a column with top entry zero and apply $d^1$.
+Its top component is $c(z,w)$. The connecting map is Yoneda
+composition. For sums use the direct sum of the intermediate
+objects. Equivalently $Y$ is the missing corner of an upper
+triangular representation on three layers. Proposition~\ref{5}
+makes this a criterion for the entire central quotient.
+\end{proof}
+
+
+\section{The twenty classes}\label{sec:5}
+
+\subsection{The rank calculation}
+
+Here are the linear algebra conventions used for all numerical
+statements. We give the steps explicitly since several spaces
+of equal dimension play different roles. For a pair $(i,k)$ put
+$S'=S_i,T=S_k$. To find the copies of $\vv ab$ in
+$\Hom_\C(T,S')$, take the matrix units $E_{rs}$ for which
+\begin{equation}\label{5.1}
+ \wt(r)-\wt(s)=
+       \big((2a+b)/3,(b-a)/3,-(a+2b)/3\big).
+\end{equation}
+Order by row and then column. Stack the coefficients of
+$G^l_{12}Y-YG^r_{12}$ and $G^l_{23}Y-YG^r_{23}$ on these units.
+Use the nullspace basis from reduced row echelon form, setting
+the free coordinates successively equal to the coordinate vectors
+in increasing order. For two or three highest lines concatenate
+in the order of \eqref{4.1}. Lowering gives the entire map.
+For example, from $y_e$ get $y_b=[g_{21},y_e]$,
+$y_a=-[g_{32},y_e]$, then $y_h=-[g_{21},y_a]$ and
+$y_k=-[g_{32},y_b]$. Tracelessness gives the diagonal entries.
+
+For a list of independent columns $V$ and a column $w$ in its span,
+take the first independent rows $I'$ and return
+$(V_{I'})^{-1}w_{I'}$. Check by multiplying back on all rows.
+With this coordinate rule the following operations give the table.
+\begin{enumerate}
+\item Construct the columns of $d^0,d^1,d^2$ by \eqref{4.6}
+on successive basis elements. For $C^1$ store the $e$ entry
+and for the other spaces store all highest entries.
+\item For every allowed intermediate vertex $j$ append the column
+$c(x_{ij},x_{jk})$ to a separate matrix $P_{ik}^{\rm col}$,
+abbreviated to $B_2$ in this calculation. Check
+$d^2 B_2=0$ and that $d^1$ annihilates every proposed arrow.
+\item Compute $r_j=\rk d^j$, $m=$ number of columns of $B_2$,
+and $p=\rk(d^1\mid B_2)-r_1$. For a return check that each
+column of $B_2$ lies in $\im d^1$. Otherwise check that their
+sum lies there. In each check solve on pivot columns with
+the remaining variables set to zero, and multiply back.
+\end{enumerate}
+Write $c_n=\dim C^n$ and $u_2=c_2-r_1-r_2$.
+The symbols $\alpha,\beta$ are distinct signs, and an off-diagonal
+row includes both orders. All entries here are integers.
+\begin{equation}\label{5.2}
+\begin{array}{c|rrrr|rrr|rr|r}
+  &c_0&c_1&c_2&c_3&r_0&r_1&r_2&m&p&u_2\\ \hline
+ OO&1&0&0&0&0&0&0&2&0&0\\
+ DA&1&3&4&2&1&2&0&3&2&2\\
+ AA&1&2&2&0&0&1&0&4&0&1\\
+ C_\alpha C_\beta&0&0&1&1&0&0&0&2&1&1\\
+ AO&0&1&0&0&0&0&0&1&0&0\\
+ DO&0&1&0&0&0&0&0&1&0&0\\
+ OC_\alpha&0&0&1&0&0&0&0&2&1&1\\
+ AC_\alpha&0&1&1&1&0&0&0&2&1&1\\
+ C_\alpha C_\alpha&1&1&0&0&0&0&0&3&0&0\\
+ DC_\alpha&0&2&3&3&0&1&1&2&1&1\\
+ DD&2&6&8&8&1&4&3&4&0&1
+\end{array}
+\end{equation}
+In the last line $d^0$ has rank one because a relative scalar
+on the two ordinary summands is a nontrivial change of splitting.
+The first extension dimensions $c_1-r_0-r_1$ give $E$.
+For the nonloop arrows nonsplitting follows from lemma~\ref{3}
+and translation. The loop on a nontrivial vertex has nonzero
+first diagonal entry on the highest line, where every
+$d^0$ vanishes. Hence the chosen arrows are bases.
+
+Some small checks distinguish the ranks in \eqref{5.2}.
+At $OO$ the entire relation space $C^2$ vanishes. At $DA$ the
+first two columns of $d^1$ and the first two of $B_2$ form
+\begin{equation}\label{5.3}
+ \bmat{
+ -12/5&-3/5&0&-27/80\\
+ -16/5&6/5&27/4&-27/10\\
+ 36/5&9/10&0&-81/20\\
+ -16/5&-12/5&27/4&-27/10
+ },\qquad \det=-59049/200 .
+\end{equation}
+The third product has coordinates $(-1,-1)^t$ modulo $d^1$ in
+the resulting product basis. At $C_+C_-$ there is no $C^1$.
+The second component of $c$ from the first row and fifth column
+of the two products gives $-27,27$, respectively. In particular
+each is nonzero and the sum vanishes. At $C_+D$ the first row
+of $d^2$ is $(1152/5,54/5,-108)$ and the other two rows
+are multiples of it. At $DD$ the first three rows and columns
+of $d^2$ give
+\[
+ \bmat{256/5&-432/5&-432/5\\
+ -41984/25&-1312/25&-512/25\\
+ 18432/25&-2624/25&-1024/25},
+ \qquad\det=-56623104/5 .
+\]
+The sum of the $c_2-r_1$ is $27$. The four ordered pairs
+between $D$ and a sign remove one dimension each, and $DD$
+removes three more. This accounts for the difference between
+the relation count and the bound $20$.
+
+One may check the product ranks directly in RTT coordinates.
+For the missing upper blocks $y,z$ of modes two and three,
+with zero auxiliary trace, stack all $81$ equations
+\begin{equation}\label{5.4}
+ \begin{split}
+ [B_{ij},y_{kl}]-[B_{kl},y_{ij}]
+    +G^l_{il}y_{kj}-y_{il}G^r_{kj}
+    -\delta_{jk}z_{il}+\delta_{il}z_{kj}
+    =-\sum (x_{ij}x'_{kl}-x_{kl}x'_{ij}).
+ \end{split}
+\end{equation}
+In this formula the indices run from one to three and $x,x'$
+are consecutive arrows. The third trace drops out. Solving the
+four simple-root covariance equations on all nine entries
+simultaneously gives $c_1$ variables in each mode after removing
+the trace. The coefficient ranks before and after adjoining the
+individual products are $c_1+r_1$ and $c_1+r_1+p$ in every row.
+Indeed the $z$ columns embed the bracket component, leaving the
+two highest relations on the complementary part of
+$\bigwedge^2\g$. Direct elimination in the tensor basis gives
+the same ranks at both signs.
+
+\subsection{Two extensions through nonsimple images}
+
+For $i\in I$ write $a_i=x_{iO}$, $b_i=x_{Oi}$. Choose a solution
+\begin{equation}\label{5.5}
+                  d^1 Y_i=-c(a_i,b_i).
+\end{equation}
+We may take $Y_A=3u_A/4$, and in the coordinates of
+\eqref{5.1} we take
+\[
+         Y_D=(243/640,\ 39/10,\ -6/5,\ 21/20,\ 0,\ 0)^t .
+\]
+Write $(i\gets j)$ for the extension with diagonal blocks
+$S_i,S_j$ in that order and upper block $x_{ij}$. Put
+$K_i=(i\gets O)$ and $K'_i=(O\gets i)$.
+The following one-extensions are specified by their upper blocks.
+The notation $T\to S'[1]$ means a class in $\Ext^1(T,S')$.
+\begin{equation}\label{5.6}
+\begin{array}{c|c@{\qquad}c|c}
+ u_i:K_i\to S_i[1] &(t_i,0)&
+ v_i:S_i\to K_i[1]& (Y_i,b_i)^t\\
+ u'_i:K'_i\to S_i[1] &(a_i,Y_i)&
+ v'_i:S_i\to K'_i[1]& (0,t_i)^t
+\end{array}
+\end{equation}
+Here $u_i$ with a vertex subscript denotes an extension, while
+$u_x$ with a Lie subscript denotes a generator.
+The checks are \eqref{5.5} and $c(t_i,a_i)=c(b_i,t_i)=0$,
+the latter since both corresponding $C^2$ vanish.
+Thus these are actual finite modules by proposition~\ref{5}.
+Define
+\begin{equation}\label{5.7}
+           \eta_i=u_i v_i,\qquad [\eta_i]_{\rm rel}=c(t_i,Y_i).
+\end{equation}
+In $0\to S_i\to M_1\to M_0\to S_i\to0$ the map between
+middle terms is the projection to $K_i$ followed by its inclusion.
+The two middle terms both have dimension $17$ for $A$ and $71$
+for $D$.
+
+At $AA$ the two rows of $d^1$ are $(3,3)$, and the product
+via $O$ is $(-9/4,-9/4)^t$. The new column is $(9/4,-9/4)^t$.
+At $DD$ the new column is
+\[
+ (81/160,-18/5,63/20,0,243/160,-36/5,-63/20,0)^t .
+\]
+The two row functionals
+\begin{equation}\label{5.8}
+ (2/9,-2/9),\qquad
+ (0,0,0,5/72,160/243,0,0,0)
+\end{equation}
+kill $d^1$ and all products in the respective blocks and take
+value one on the new columns. This proves independence even
+after passage to all modules. The entries $p$ in \eqref{5.2}
+together with these two classes attain every bound $u_2$.
+All representatives already lie in $\calF$. Lemma~\ref{6}
+now proves the comparisons in theorem~\ref{1}. The counts
+$m-p$ and the column tests prove \eqref{1.3}. Translation
+and \eqref{2.8} give the negative assertion, with $D$ first
+and $A$ last if the order is taken from the socle to the head.
+
+\subsection{Detection by two commuting operators}
+
+There is an independent way to see why the extra classes survive.
+It also restricts possible decompositions using other simples.
+For a vertex $i\in I$ let $\lambda_i$ be its ordinary highest
+weight in \eqref{2.7}. Take the $\lambda_i$ weight space and
+on it retain only the two operators
+\begin{equation}\label{5.9}
+                    B_{11},\qquad B_{22}-G_{12}G_{21}.
+\end{equation}
+This is an exact functor to modules over a polynomial algebra in
+two variables. Indeed both preserve weights, and \eqref{2.1}
+gives
+\[
+ [B_{11},B_{22}]=B_{12}G_{21}-G_{12}B_{21}
+                   =[B_{11},G_{12}G_{21}].
+\]
+On a Lie splitting the full second trace has no off-diagonal
+block, by the second coefficient of \eqref{2.2}. Thus the upper
+blocks in \eqref{5.9} are just the two diagonal entries of the
+displayed traceless arrays.
+
+The space selected in $O$ is zero. In $S_i,K_i,K'_i$ we get
+the same one-dimensional module. For \eqref{5.7} the first
+extension gives the vector $(1,0)$ at $A$ or $(2,0)$ at $D$.
+The second coordinate from $Y_i$ is $-3/4$ or $-3/2$,
+respectively. The Koszul resolution for two variables, shifted
+by the character, takes a product of two tangent vectors to
+their determinant in the order of the variables. The results are
+$-3/4,-3$. In particular the restrictions are injective on
+the two self-extension lines. The opposite factorization in
+\eqref{5.6} swaps the two vectors, giving
+\begin{equation}\label{5.10}
+                         u'_i v'_i=-\eta_i .
+\end{equation}
+
+\begin{proposition}\label{9}
+Let $i\in I$ and let $T$ be simple in $\calC_d$. All products
+from $S_i$ back to $S_i$ through $T$ vanish if
+$\dim\Ext^1_{\calC_d}(S_i,T)\le1$.
+\end{proposition}
+\begin{proof}
+The anti-involution $X_{ij}(z)\mapsto X_{ji}(z)$ preserves
+\eqref{2.1} and the determinant by its equivalent row and column
+expressions \cite{MNO}. Its vector-space duality fixes the
+isomorphism classes of simples. Indeed the top ordinary weight
+line in the dual has the same diagonal series as the original,
+so highest weight uniqueness applies \cite{CP,MNO}. Equivalently
+one may use PBW ordered with lowering entries first and raising
+entries last. The diagonal series commute on a maximal weight
+space by RTT, using the lower entry on the left and the raising
+entry on the right. A common eigenvector generates a simple
+module with a single highest line, and the cyclic highest weight
+module has a unique simple quotient. In particular the invariant
+forms identifying the simples with their duals are symmetric,
+since the highest line pairs nondegenerately with itself.
+
+Duality fixes both operators in \eqref{5.9}. On the self-extension
+line it acts by $-1$ since it fixes first extensions of the
+one-dimensional character and reverses their products.
+Consequently $(x,y)\mapsto x^\vee y$ on
+$\Ext^1(S_i,T)$ is alternating with values in $\C\eta_i$.
+Here the symmetric identifications give $x^{\vee\vee}=x$.
+Duality identifies the reverse arrow space with the given one,
+which proves the assertion.
+\end{proof}
+
+There is a second necessary condition on a possible intermediate
+simple. Restrict \eqref{5.9} to the simultaneous generalized
+character of the highest line of $S_i$ in weight $\lambda_i$.
+This remains an exact functor by primary decomposition. If the
+result on the intermediate object is zero, every such return
+is zero by \eqref{5.8}--\eqref{5.10} and the two-variable
+test. These are exclusion criteria. The quantifier on
+intermediate simples in theorem~\ref{1} is exactly the five
+displayed constituents.
+
+\section{Products and new generators in degree three}\label{sec:6}
+
+\subsection{Three arrows}
+
+We will use the following rule for connecting maps in
+\eqref{4.5}. If $x$ is a one-extension between two possible
+targets, lift a cocycle to the lower component of the corresponding
+column and apply the next differential. Read its upper component.
+This represents left multiplication by $x$. For a one-extension
+between sources, lift to the first component of a row and read
+the second. On a class of degree $n$ this gives $(-1)^{n+1}$
+times right multiplication. Indeed $P_j(T)$ is functorial and
+exact in $T$ in the displayed range, and the two short exact
+sequences of cochain complexes split as vector spaces. For
+degree zero the row rule gives $-fx$ by \eqref{4.6}.
+The connecting maps in the two variables anticommute, as is
+seen by lifting to the common square and applying the differential
+twice. Factoring a Yoneda extension into short ones proves the
+sign by induction. The column rule is the usual connecting
+map in the coefficient module.
+
+We use this rule on \eqref{4.3}. In a word
+$l[v]s$, replace the left action on $l$ by the triangular
+one for a column test, or the right action on $s$ for a row test.
+The off-diagonal part of $J$ is $2x$ and that of $g$ is zero.
+For example a word $J_aJ_e$ on the left has off-diagonal
+$2J_a^l x_e+2x_aJ_e^r$ for the two diagonal actions concerned.
+
+Let $i,k$ be distinct elements of $I$ and let $\alpha,\beta$
+be distinct elements of $J_*$. Define
+\begin{equation}\label{6.1}
+         p_{ik}=x_{i+}x_{+k},\qquad
+         q_{\alpha\beta}=x_{\alpha A}x_{A\beta}.
+\end{equation}
+Modulo \eqref{1.3} three nonloop arrows multiply to zero.
+Indeed a return already vanishes. Otherwise the two vertices in
+$J_0$ are distinct and we can replace the intermediate vertex
+between them by the other member of $I$, with a minus sign.
+This produces a return. Loops move past an arrow with a minus
+sign or die at $O$, since $t_O=0$. Two loops thus give zero.
+The only possible cubic words left are
+\begin{equation}\label{6.2}
+              t_i p_{ik},\qquad t_\alpha q_{\alpha\beta}.
+\end{equation}
+For the first pair the two choices of sign as intermediate vertex
+are negatives of one another after a loop is included. The path
+through $O$ contributes zero.
+
+Their column tests, in the order $AD,DA,+-,-+$ and the
+coordinates of \eqref{5.1}, are
+\begin{equation}\label{6.3}
+       (1536,1536)^t,\quad (-972,-972)^t,\quad
+       -15552,\quad 2592.
+\end{equation}
+For example use $v=c(x_{i+},x_{+k})$ in the lower component
+of the column for $t_i$. In every block of \eqref{6.3}, $d^2$
+is zero. Thus all four classes survive. The number of words is
+$\sum_{i,k}(E^3)_{ik}=178$. The dimension of the relations
+generated by \eqref{1.3} in length three is exactly $174$.
+Every pure word of length four is zero.
+
+\subsection{Products with the two diagonal classes}
+
+The finite-category zero products are
+\begin{equation}\label{6.4}
+ t_i\eta_i=\eta_i t_i=\eta_i a_i=b_i\eta_i=\eta_i^2=0
+                   \qquad (i\in I).
+\end{equation}
+To see this write $\iota_i:S_i\to K_i$ and
+$\pi'_i:K'_i\to S_i$ for the natural maps. Restricting $t_i u_i$
+to $S_i$ gives $t_i^2=0$, and $\Ext^2(O,S_i)=0$.
+Projecting $v_i a_i$ to $O$ gives $b_i a_i=0$, with the same
+remaining group. Thus both products vanish. In the other
+factorization \eqref{5.10}, projection of $v'_i t_i$ to $S_i$
+and restriction of $b_i u'_i$ to $O$ give zero, with
+$\Ext^2(S_i,O)=0$. This proves the first four equalities.
+For the last, $v_i u'_i$ restricts to $v_i a_i=0$ on $O$,
+so it factors through $\pi'_i$. The resulting class from $S_i$
+to $K_i$ factors through $\iota_i$, since $\Ext^2(S_i,O)=0$.
+Consequently
+\begin{equation}\label{6.5}
+               v_i u'_i\in\C\,\iota_i\eta_i\pi'_i .
+\end{equation}
+Apply $u_i$ and $v'_i$ on the two sides and use the first
+equalities in \eqref{6.4}.
+
+There remain eight products $\eta_i x_{i\alpha}$ and
+$x_{\alpha i}\eta_i$ for $i\in I$, $\alpha\in J_*$.
+Use $v=c(t_i,Y_i)$ in the row or column rule. The following
+table gives the first coordinate of the raw connecting column
+$w$ in $C^3$. In the four blocks with $r_2=1$ we include a
+two-row check, giving the first two coordinates of the first
+column $d$ of $d^2$ and the second coordinate of $w$.
+\begin{equation}\label{6.6}
+ \begin{array}{c|r|rr|r}
+ &w_1&d_1&d_2&w_2\\ \hline
+ A+&2592&&&\\
+ A-&-15552&&&\\
+ +A&-1944&&&\\
+ -A&1944&&&\\
+ D+&-9234/5&128&-384/5&158922/25\\
+ D-&635688/25&-128/5&-512/5&-373248/25\\
+ +D&5508/5&1152/5&4096/15&-17472/5\\
+ -D&-96/5&192&-324&-5508/5
+ \end{array}
+\end{equation}
+Each indicated determinant is nonzero. In the first four rows
+$d^2$ vanishes. All eight products are independent since their
+blocks are distinct and disjoint from \eqref{6.2}.
+
+\subsection{Two lifts of quadratic paths}
+
+The previous twelve products do not span even the finite
+third extensions. For $i\ne k$ in $I$, $b_i p_{ik}=0$ by
+the three-arrow calculation. Exactness for $K'_i$ gives a lift
+\[
+ \widetilde p_{ik}\in\Ext^2_{\calC_d}(S_k,K'_i),
+       \qquad \pi'_i\widetilde p_{ik}=p_{ik}.
+\]
+It is unique since $\Ext^2(S_k,O)=0$. Define
+\begin{equation}\label{6.7}
+                 \psi_{ik}=u'_i\widetilde p_{ik}.
+\end{equation}
+Changing the choice of $u'_i$ extending $a_i$ changes this
+by a multiple of $t_i p_{ik}$. For a numerical convention take
+the solution of \eqref{5.5} with free coordinates zero in $u'_i$,
+so its two coordinates at $A$ are $(3/4,0)^t$. This gives the
+same $\eta_A$.
+
+\begin{proposition}\label{10}
+The twelve products in \eqref{6.2} and \eqref{6.6} together
+with \eqref{6.7} are independent in relative cohomology and
+in finite-dimensional Yoneda extensions.
+\end{proposition}
+\begin{proof}
+In the relative complex the lift is the column
+$(0,c(x_{i+},x_{+k}))^t$ since $C^2(S_k,O)=0$ in the
+notation with source first. Its differential is zero also
+in the top component because $C^3(S_k,O)=0$.
+For the next column test take the extension $u'_i$ of this
+two-block target. In each block the columns for
+$(t_i p_{ik},\psi_{ik})$ are
+\begin{equation}\label{6.8}
+ \begin{array}{c|c|r}
+ &\text{columns}&\text{determinant}\\ \hline
+ AD&\bmat{1536&2304\\1536&-1152}&-5308416\\[2pt]
+ DA&\bmat{-972&-8019/5\\-972&2916/5}&-2125764
+ \end{array}
+\end{equation}
+Here again $d^2=0$. Together with \eqref{6.6} this proves
+the assertion by functoriality of the comparison.
+\end{proof}
+
+The two constructions can be expressed as triple Massey
+products \cite{May}. Use the convention in which, given
+$xy=yz=0$, one extends $x$ across the extension $y$, lifts $z$
+to that extension and composes. The choices differ by the two
+outer products, by the exact sequences of $y$. The same rule
+works for $z$ of degree two. For $\langle t_i,a_i,b_i\rangle$
+the extension is $K_i$ and the choices in \eqref{5.6} give
+$\eta_i$. Both indeterminacy products are zero by \eqref{1.3}.
+For $\langle a_i,b_i,p_{ik}\rangle$ it is $K'_i$, and
+\eqref{6.7} gives $\psi_{ik}$ modulo $\C t_i p_{ik}$,
+since $\Ext^2(S_k,O)=0$. The determinant in \eqref{6.8}
+detects this coset.
+
+\section{The remaining relative groups}\label{sec:7}
+
+\subsection{The next identities}
+
+For a pair $z$ of highest entries in $C^3$ keep the conventions
+of \eqref{4.3}. The three components of $d^3 z$ are given by
+$M_{33},M_{60},M_{06}$. The first is
+\begin{equation}\label{7.1}
+ M_{33}(z)=4\word b\,z_0-\word e\,z_{0D}
+                  -4\word a\,z_1-\word e\,z_{1C}.
+\end{equation}
+For the second use the following table, and for the third
+apply the exchange following \eqref{4.3}.
+\begin{equation}\label{7.2}
+\begin{array}{c|l|l}
+ &\text{adjoint operators}&\text{right factors}\\ \hline
+0 &10\word{ce}-12\word{ec}+2\word{ha}
+    &-238\word A-48\word{AH}-90\word{AK}-60\word{CE}\\
+0D&\word{aa}&2\word{AA}\\
+0C&-2\word{ba}+12\word{ek}+2\word{he}-10\word{ke}
+    &-74\word E-76\word{AB}-24\word{EH}-34\word{EK}\\
+0CD&0&24\word{AE}\\
+0DC&\word{ea}&-11\word{AE}\\
+0CDC&\word{ee}&-12\word{EE}
+\end{array}
+\end{equation}
+
+\begin{lemma}\label{11}
+The marked formulas \eqref{7.1}--\eqref{7.2} and their indicated
+counterpart give $\partial_4$ on the generators in \eqref{4.1}.
+\end{lemma}
+\begin{proof}
+For the highest vector test use the marks $x_1^4y_3$ and
+$y_3^4x_1$ in $\Sym^4(\C^3)\otimes(\C^3)^*$ and its dual.
+One can compute in these spaces without quotienting since
+the submodules generated by the two highest vectors are
+$\vv41,\vv14$. To check composition use instead the cubic
+marks of proposition~\ref{7}. Start with $z=L([r])$.
+For each line of \eqref{7.1} or \eqref{7.2} first apply the
+suffix by successive commutators. For each lower-case word
+apply its letters from right to left by
+$w\mapsto J_xw-wJ_x$. For each capital word append it on
+the right. Collect before the current reductions, then apply the
+three reduction steps in proposition~\ref{7}. Only lengths at
+most four occur. More explicitly the word list in step one
+is obtained by taking each cubic descendant $\rho$, each word
+$w$ of length $n-2$ of the desired weight minus $\wt(\rho)$,
+and every cut $w=ls$. This specifies the finite calculation
+without a search for new identities. The resulting counts are
+\[
+\begin{array}{c|rr|r|r}
+ &\multicolumn{2}{c|}{\text{raising remainders}}
+    &\multicolumn{2}{c}{\text{terms in }M(L([r]))}\\
+ &g_a&g_b&\text{before reduction}&\text{after reduction}\\ \hline
+ 33&0&0&308&0\\
+ 60&0&0&1961&0\\
+ 06&0&0&1960&0
+\end{array}
+\]
+For the fourth-degree marks in the raising test both tensor
+factors contribute to the action of a Cartan letter. In the
+composition count the Lie letters on the left have already
+been moved across the cubic marks and the capitals ordered by
+\eqref{4.4}. This proves the cycle identities.
+
+In the leading left symbols the first line has the nonzero
+term $4J_b[z_0]$. The second has $J_a^2[z_{0D}]$,
+which is nonzero by PBW, and the third has its exchanged term.
+In current degree six an earlier generator could only contribute
+from $\vv11\otimes\vv33$. Its constituents are
+$\vv44,\vv52,\vv25,2\vv33,\vv41,\vv14,\vv22$,
+so neither $\vv60$ nor $\vv06$ can arise this way.
+Now apply the filtered exactness test of section~\ref{sec:4}.
+\end{proof}
+
+\subsection{The last possible differential}
+
+Every ordinary constituent of $\Hom_\C(S_k,S_i)$ has highest
+weight $(a,b)$ with $a+b\le8$, by \eqref{2.7}.
+Lemma~\ref{4} excludes $C^n$ for $n\ge6$. In $C^5$ only
+$\vv44$ at $DD$ occurs, with multiplicity one. We give the
+symbol and the evaluation proving that this last coordinate
+is hit.
+
+Use the Hopf structure obtained by replacing $X(z)$ with
+$X(z-2)/c_0(z-2)$. The determinant is now one, the first mode
+is $g$, and the traceless second mode is $u$. The trivial object
+is $O$. The coproduct of $g$ is primitive and
+\begin{equation}\label{7.3}
+ \begin{split}
+ \Delta J_{ij}&=J_{ij}\otimes1+1\otimes J_{ij}
+    +\sum_m(g_{mj}\otimes g_{im}-g_{im}\otimes g_{mj}),\\
+ \mathcal S(J_{ij})&=-J_{ij}-3g_{ij}.
+ \end{split}
+\end{equation}
+These follow by expansion of the coproduct and the antipode
+identity. Tensoring on the right with $T$ is exact and has the
+exact right adjoint $-\otimes T^*$ in $\calL$. It preserves
+projectives. Hence we may calculate relative Ext from $O$ to
+$S'\otimes T^*$ instead. The action on $Y\in\Hom_\C(T,S')$ is
+\begin{equation}\label{7.4}
+ \mathcal J_{ij}Y
+ =J^l_{ij}Y-YJ^r_{ij}-3Yg^r_{ij}
+      +\sum_m(g^l_{im}Yg^r_{mj}-g^l_{mj}Yg^r_{im}).
+\end{equation}
+
+Use $s_{33},s_{60},s_{06}$ for the three generators of $V_4$.
+For the next symbol write $a,b,e$ for the symbols of the
+corresponding $J$'s. A generator of the kernel of the preceding
+symbol map in degree eight and weight $(4,4)$ has component
+\begin{equation}\label{7.5}
+       30bb[s_{60}]-5(eb+be)[s_{60,D}]+ee[s_{60,DD}]
+\end{equation}
+on the $\vv60$ summand. We detail a finite verification so the
+nonzero projection in this assertion is testable.
+
+In \eqref{7.1} and \eqref{7.2} keep just the left current words
+of maximal degree on their marked entries. Call the resulting
+columns $F_{33},F_{60},F_{06}$. They take values in
+$U(\n)\otimes V_3$. For a word $w$ and a lowering string $r$
+let $[j,w,r]$ denote the following column. Lower $F_j$ by $r$
+using the Lie action on every letter and on its mark, multiply
+on the left by $w$, and reduce the current word by the homogeneous
+version of \eqref{4.4} and the subsequent elimination.
+Form a matrix as follows.
+\begin{enumerate}
+\item Take $[33,w,r]$ for every string $r$ of $d'$ letters $D$
+and $c'$ letters $C$ in every distinct order, with
+$0\le d',c'\le2$. Use every length-three word $w$ of
+simple-root weight $(1+d',1+c')$. This gives $129$ columns.
+\item Append the image of \eqref{7.5} under the exchange
+$a\leftrightarrow b$, $e\mapsto-e$, $D\leftrightarrow C$,
+$60\leftrightarrow06$, then the image of \eqref{7.5} itself.
+For example the last column is
+$30[60,bb,\varnothing]-5[60,eb,D]-5[60,be,D]+[60,ee,DD]$.
+\item Index rows by the union of nonzero pairs
+(current word, monomial mark). There are $188$ rows.
+Both the first $130$ columns and all $131$ have rank $45$.
+Explicitly, take the first independent columns $P$ of the first
+$130$, then the first independent rows $I'$ of $P$.
+For the last column $v$ the residual
+$v-P(P_{I'})^{-1}v_{I'}$ has empty support.
+\end{enumerate}
+Thus the last column can be cancelled without altering the
+$\vv60$ component. The term $bb[s_{60}]$ proves that the
+resulting vector is nonzero. Since the first kernel generators
+are precisely $\vv44$ in degree eight by \eqref{4.1}, this
+weight vector is a highest generator. It lifts to a filtered
+cycle for source $O$. No lower term can alter \eqref{7.5} since
+the second simple-root coordinate of a weight in $\vv60$
+is at most two and adding one Lie adjoint weight gives at most
+three.
+
+In the basis of $D$ from \eqref{2.5}, numbering rows and columns
+from one, take the highest matrix of type $(6,0)$ in
+$\End_\C(D)$,
+\[
+              Z=12E_{1,23}+3E_{2,26}+E_{4,27}.
+\]
+Use it on $s_{60}$ and put zero on the other summands. Substituting
+\eqref{7.4} in \eqref{7.5} gives, with $\mathcal D_1 Z=[g_{21},Z]$,
+\begin{equation}\label{7.6}
+ 30\mathcal J_b^2Z
+ -5(\mathcal J_e\mathcal J_b+\mathcal J_b\mathcal J_e)\mathcal D_1 Z
+ +\mathcal J_e^2\mathcal D_1^2Z=1344E_{1,27}.
+\end{equation}
+This proves surjectivity at the last coordinate. In particular
+the fifth relative group vanishes. The dimensions of $C^5$ and
+the absence of $C^6$ imply the same last rank in the resolution
+with source $D$.
+
+\subsection{Relative ranks and finite representatives}
+
+Apply the coordinate rule \eqref{5.1} to \eqref{7.1} and
+\eqref{7.2}. Alongside \eqref{5.2} the additional entries are
+\begin{equation}\label{7.7}
+\begin{array}{c|rr|rr|rr}
+ &c_4&c_5&r_3&r_4&\dim\calH^3&\dim\calH^4\\ \hline
+ DA&1&0&0&0&2&1\\
+ C_\alpha C_\beta\ (\alpha\ne\beta)&1&0&0&0&1&1\\
+ C_\alpha C_\alpha&1&0&0&0&0&1\\
+ AC_\alpha&0&0&0&0&1&0\\
+ DC_\alpha&1&0&1&0&1&0\\
+ DD&6&1&5&1&0&0
+\end{array}
+\end{equation}
+Both orders are included and omitted entries are zero.
+In particular proposition~\ref{10} accounts for the whole
+relative third group.
+
+For degree four use connecting maps again, now in
+\eqref{7.1}--\eqref{7.2}. At $ik$ take $p_{ik}\eta_k$
+and at $\alpha\beta$ take $-x_{\alpha A}\eta_A x_{A\beta}$,
+allowing $\alpha=\beta$. These conventions give the raw
+column after the two successive tests of section~\ref{sec:6}.
+For the former start with $\eta_k$ and apply two column tests.
+For the latter start with $\eta_A$, apply the row test on
+$x_{A\beta}$, then the column test on $x_{\alpha A}$.
+In the unique component of $C^4$ the matrix has one nonzero
+entry, in its first row and last column.
+\begin{equation}\label{7.8}
+\begin{array}{c|rrrrrr}
+ & AD& DA& ++&+-&-+&--\\ \hline
+ \text{component}&33&33&33&60&06&33\\
+ \text{entry}&-34560&43740&116640&8398080&-1399680&-699840
+\end{array}
+\end{equation}
+These blocks have zero incoming differential. All six relative
+lines therefore have finite-dimensional representatives.
+
+
+\section{Translation and the presentation}\label{sec:8}
+
+\subsection{Division at the collision}
+
+From now on use the normalized Hopf convention of
+\eqref{7.3}. Denote translation by $z$ by $S_i(z)$, so
+$u$ changes to $u+zg$ and $O$ is fixed. A polynomial family
+of cohomology groups means cohomology over $\C[z]$ of the
+fixed-source relative complex with this target. It has a
+natural map after specialization to the cohomology of the
+specialized complex. Products of finite families can be
+computed by the same connecting maps over $\C[z]$, since
+their Lie splittings are constant.
+
+Keep $K_i$ and $v_i$ fixed. The row $(t_i,0)$ in
+\eqref{5.6} is an extension $u_i(z):K_i\to S_i(z)[1]$
+for every $z$. Indeed its differential is zero by the same
+calculation, with $c(g,g)=0$ on the two commuting root
+pairs. The coboundary of the Lie projection $(1,0)$ from
+$K_i$ to $S_i(z)$ is $(zg,-a_i)$. Composing with $v_i$ gives
+\begin{equation}\label{8.1}
+      a_i(z)b_i=z\,u_i(z)v_i,\qquad
+      (u_i(z)v_i)|_{z=0}=\eta_i .
+\end{equation}
+The lift across $K_i$ therefore implements division by the
+separation, even though the left side specializes to zero.
+The cochain calculation is polynomial and does not divide a
+class in the special fiber.
+
+For comparison with the symmetric-power construction of
+\cite{C}, let $E_m=\Sym^m\C^3$ and put $e_{ij}=x_i\partial_{x_j}$.
+Take the traceless constituent of $\End(E_m)$ with first action
+$[e_{ij},-]$ and second action, before projection and removal
+of the auxiliary trace,
+\[
+       Y\longmapsto a e_{ij}Y-bYe_{ij}-\sum_p e_{pj}Ye_{ip}.
+\]
+Its two scalar channels have coefficients $\nu,\nu-3$,
+$\nu=a-b-m+1$, on the maps
+$\alpha_{ij}(1)=e_{ij}-\tr(e_{ij})I/\dim E_m$ and
+$\beta_{ij}(Y)=\tr(e_{ij}Y)/\dim E_m$. At a root these give
+the arrows to and from the scalar module. The two cases in
+this paper have the following normalizations.
+\begin{equation}\label{8.2}
+ \begin{array}{c|rrrr|rr|r}
+       &m&a&b&\nu&a_i/\alpha&b_i/\beta&\eta_i/\zeta_i\\ \hline
+       A&1&3&0&3&-1&-27/4&27/4\\
+       D&2&2&1&0&-9/2&3/2&-27/4
+ \end{array}
+\end{equation}
+Here $\zeta_i$ is the divided class with the two unscaled
+arrows. To check the module identifications, the top ratios
+of the displayed actions are $1+m/(w-a)$ and $1+m/(w-b-m)$.
+They give exactly \eqref{2.7} after the shift by two, and
+the positive layers are simple by the nonzero internal
+transition coefficients $\nu+l,\nu-3-l$ for $1\le l<m$.
+For a direct check of arrow factors, identify the two modules
+by an intertwiner $F$ solving the first- and second-mode
+equations. One may fix its scalar by the first arrow value
+in \eqref{8.2} and compare the second. Equivalently the
+product of the two factors, independent of that scalar, is
+the ratio of the determinants in the test \eqref{5.9}.
+For the unscaled class the first tangent is $(m,0)$ and the
+second has second coordinate $-m/(3(2\nu-3))$, obtained by
+varying $a$ at fixed $b$ and dividing by the derivative of
+$\nu(\nu-3)$. Thus the test gives $-1/9,4/9$.
+Comparison with $-3/4,-3$ gives the last column. This also
+identifies the two exceptional lines with the collision
+classes detected by the transfer matrix in \cite{C}.
+
+\subsection{All translated pairs}
+
+Let $h=(1,0,2,2,1)$ in our usual order. By a nonunit factor
+of $d^j$ we mean a nonconstant nonzero monic Smith factor.
+Put $k_{ik}$ equal to the monic index of the image of the
+product through $O$ in the torsion-free part of the persistent
+cohomology group, as in \cite{B}.
+
+\begin{proposition}\label{12}
+For the target $S_i(z)$ and source $S_k$ there is a free
+line in degree $h_i+h_k$ over $\C[z]$ and no other free
+cohomology. In addition to this line, each zero of a factor
+in the following table gives one class in degree $j$ and
+one in degree $j+1$ in that fiber. All factors occur once.
+The symbol $\alpha$ is read as $1$ or $-1$ in polynomials.
+\begin{equation}\label{8.3}
+ \begin{array}{c|cccc|c}
+    ik& d^0&d^1&d^2&d^3& k_{ik}\\ \hline
+    iO,\ Ok&-&-&-&-&1\\
+    ii\ (i\ne O)&z&-&-&-&z\\
+    I\,J_*,\ J_*\,I&-&z&-&-&z\\
+    AD,\ DA&-&-&z&z&1\\
+    C_\alpha C_{-\alpha}&-&-&z(z-\alpha)&-&z(z-\alpha)
+ \end{array}
+\end{equation}
+There are no further factors.
+\end{proposition}
+\begin{proof}
+Here are the reduction details. Keep the highest bases of
+\eqref{5.1} and replace every left $u$ by $u+zg$, hence
+every left $J$ by $J+2zg$. In \eqref{4.6},
+\eqref{7.1} and \eqref{7.2} the entries have degree at most
+two in $z$. A convenient way of repeating the calculation
+with scalar matrices is to use at $0,1,-1$ the values
+$A_0,A_+,A_-$. The matrix is
+\begin{equation}\label{8.4}
+  A_0+\tfrac z2(A_+-A_-)+\tfrac{z^2}2(A_++A_--2A_0).
+\end{equation}
+For the last rank at $DD$, use the internal Hom resolution
+of section~\ref{sec:7}. The two coefficients on $60,06$ in
+the degree-eight generator of \eqref{7.5} and its exchanged
+form have relative coefficient $1$ by the elimination there.
+No lower term can affect either of them by the weight test.
+Using the highest matrices with last free coordinate one,
+their images in the $44$ coordinate are
+$672(z+1)(z+2),672(z-1)(z-2)$. Their gcd is one. Thus the
+last map is onto in every fiber. This conclusion is
+independent of the choice of resolution, since $C^5$ has
+one entry and $C^6=0$.
+
+For the first four maps one can take the following short
+Smith reduction. Pick a nonzero entry of least degree, using
+row and then column order to break ties, and move it to the
+first position. Divide the remaining entries of its column
+and row by it, subtracting polynomial multiples. A nonzero
+remainder becomes the next pivot of smaller degree. When
+the row and column are clear, if an interior entry is not
+divisible by the pivot add its row to the first row and
+repeat. Otherwise record the monic pivot and pass to the
+remaining rectangle. The accumulated changes of basis have
+nonzero constant determinants. The ranks at zero are exactly
+\eqref{5.2} and \eqref{7.7}. The numbers of unit pivots are
+these same ranks. The remaining nonzero pivots from this
+procedure are those of \eqref{8.3}.
+
+We give explicit checks for the largest rectangle family.
+In the following list a string specifies increasing row or
+column indices starting at one. Each $R/C$ denotes the
+corresponding minor in the matrix indicated. The last column
+is the monic gcd of the listed minors.
+\[
+\begin{array}{c|l|c}
+ DD& R/C&\gcd\\ \hline
+ d^0&12/12&z\\
+ d^1&1234/1234,\ 1235/1234&1\\
+ d^2&123/123,\ 123/124,\ 125/123,\ 156/123&1\\
+ d^3&12345/12357,\ 12345/13567,\ 12346/12345&1
+\end{array}
+\]
+For instance the two minors for $d^1$ are
+$512(z-2)(z-1)(z+1)/15$ and $36(23z-25)/125$.
+For $d^3$ the second and third in this list are proportional
+to $(z-2)(z-1)^2(2z-1)$ and $(z+1)^3(z+2)^2$.
+The indicated lower ranks and $d^{j+1}d^j=0$ saturate the
+available dimensions over $\C(z)$ except for the line at
+degree two. The free ranks in every block are obtained by
+subtracting the two adjacent generic ranks from $c_j$.
+At $AD$ the first entries of $d^2,d^3$ are $-4096z/15,10z$.
+At $C_+C_-$ the only entry of $d^2$ is $-576z(z-1)$.
+These tests distinguish the two adjacent jumps at $AD$ from
+the isolated two-root map at the sign pair.
+
+All five endpoints have root-lattice weights. The determinant
+identity of \cite{B} therefore gives
+\[
+             k_{ik}^{(-1)^{h_i+h_k}}
+               =\prod_{j=0}^3 g_j^{(-1)^j}
+\]
+with $g_j$ the product of the factors in column $j$.
+This gives the last column. It can also be computed directly.
+In degree $h_i+h_k$ append to the incoming matrix the column
+of the composition through $O$. Use $a_i,b_k$ for one-step
+paths and the two-step paths via $A$ at a sign. Divide the
+product of the nonzero monic pivots of the augmented matrix
+by that of the original. This quotient is the index by
+saturation of the boundaries inside cycles. For instance,
+at $DD$ the augmented minor $12346/12347$ is $-24576z/25$.
+At degree zero use the identity of $O$. Finally splitting
+a finite free complex over the polynomial PID into elementary
+pairs and single lines proves the fiber rule.
+\end{proof}
+
+The connecting map of translation over the dual numbers is
+multiplication by $t=\sum t_i$. Its square is zero and
+$t x=(-1)^{\deg x}xt$, by translating a representative
+sequence \cite{B}. In a scalar pair the connecting map at a
+root is multiplication by the derivative of the polynomial.
+All roots in \eqref{8.3} are simple. Consequently at zero
+there are $18$ such pairs and $25$ persistent lines. The former
+count is a count over all degrees. In particular the equality
+of this count with the total rank of \eqref{1.2} is not an
+identification of subspaces.
+
+The quotient $\ker(t\cdot)/\im(t\cdot)$ inherits multiplication
+by graded centrality and has one line of degree $h_i+h_k$ at
+each pair of endpoints. Its multiplication has a simple form.
+A middle vertex different from $O$ gives zero by degree. With
+middle vertex $O$ the multiplication is nonzero precisely
+when one endpoint is $O$ or the two endpoints are distinct
+members of $I$. Indeed the kernel modulo image is the
+specialization of the free part, and the last column of
+\eqref{8.3} tests precisely this component.
+
+\subsection{The relations}
+
+For $\alpha,\beta\in J_*$ consider the family of four-arrow
+products
+\begin{equation}\label{8.5}
+       x_{\alpha i}(z)a_i(z)b_i x_{i\beta},\qquad i=A,D .
+\end{equation}
+They agree by applying the distinct-endpoint relation twice
+on the two sides of $O$. The degree-four cohomology in this
+block is free by \eqref{8.3} and the vanishing of $C^5$.
+Divide by $z$ using \eqref{8.1} and specialize. This gives
+the same $x_{\alpha i}\eta_i x_{i\beta}$ for both choices
+of $i$. Relative to the constant generator represented by
+$x_{\alpha A}\eta_A x_{A\beta}$ at zero the coefficients of
+\eqref{8.5} are
+\begin{equation}\label{8.6}
+                \begin{array}{c|cccc}
+                   &++&+-&-+&--\\ \hline
+                  &z&z(1-z)&z(1+z)&z .
+                \end{array}
+\end{equation}
+In fact the degree-four cochain space is constant of rank
+one here, the incoming map is identically zero, and the
+index gives the monic polynomial. Its derivative at zero
+in the indicated basis is one by division. Thus each of the
+four classes can itself be read as a derivative.
+
+\begin{theorem}\label{13}
+A presentation of the full finite algebra $\calE^\bullet$
+is given by the vertex idempotents, the degree-one arrows,
+$\eta_i$ of degree two and $\psi_{ik}$ of degree three for
+$i\ne k$ in $I$. In addition to \eqref{1.3} and \eqref{6.4},
+impose
+\begin{align}
+ \eta_i p_{ik}&=-p_{ik}\eta_k,&
+ x_{\alpha i}\eta_i x_{i\beta}&=x_{\alpha k}\eta_k x_{k\beta},
+       \label{8.7}\\
+ t_i\psi_{ik}&=\eta_i p_{ik}=-\psi_{ik}t_k,&
+ x_{ji}\psi_{ik}&=\psi_{ik}x_{kj}=0,\notag\\
+ \eta_i\psi_{ik}&=\psi_{ik}\eta_k=\psi_{ik}\psi_{ki}=0 .\notag
+\end{align}
+Here $\alpha,\beta\in J_*$ may agree and $j\in J_0$.
+The same presentation holds for relative extensions.
+\end{theorem}
+\begin{proof}
+We just proved the relation with two signs. To check
+$\eta_i p_{ik}=-p_{ik}\eta_k$, start with $c(t_i,Y_i)$
+and apply the two row tests, first with $x_{i+}$ and then
+with $x_{+k}$. The raw entries in the $33$ component for
+$AD,DA$ are $-34560,43740$, respectively, the same as the two
+column tests in \eqref{7.8}. The two row signs multiply to
+$(-1)^3(-1)^4=-1$, proving the formula. On $K'_i$ the
+translation class is $v'_i\pi'_i$ since the off-diagonal
+array $b_i$ is constant and $O$ has zero translation. Thus
+\[
+ t_i u'_i=-u'_i t_{K'_i}=-u'_i v'_i\pi'_i=\eta_i\pi'_i .
+\]
+Multiplying by $\widetilde p_{ik}$ and using graded centrality
+gives both formulas for the loops on $\psi$. Every indicated
+nonloop product with $\psi$ is zero by \eqref{7.7}, and
+all products of degree greater than four vanish by comparison
+and section~\ref{sec:7}.
+
+We verify that this list suffices. A word with $\psi$ either
+has no other letter, vanishes, or reduces by a neighboring loop.
+In a word with $\eta$ move any loop to it. A nonloop segment of
+length three vanishes. Between two $\eta$'s a nonzero segment
+could only have length two, with different endpoints in $I$.
+Through $O$ it vanishes, through $+$ use the first relation of
+\eqref{8.7}, and through $-$ use \eqref{1.3} to reduce to the
+previous cases. The result has an $\eta$ square. With only one
+$\eta$, a segment of length two on either side can be moved
+across it in the same way. Thus three or more nonloop letters
+again give zero. The remaining words in degree four reduce to
+\[
+  \eta_i p_{ik}\quad(i\ne k),\qquad
+  x_{\alpha A}\eta_A x_{A\beta}\quad(\alpha,\beta\in J_*).
+\]
+Together with the bases in lower degrees this bounds the
+presented algebra by $5+16+20+14+6=61$. The map into finite
+extensions followed by the relative comparison carries these
+spanning vectors to bases, by \eqref{5.2}, \eqref{5.8},
+\eqref{6.3}, \eqref{6.6}, \eqref{6.8} and \eqref{7.8}.
+The comparison is an isomorphism by \cite{A}. Thus the
+presentation is exact. Removing the two $\psi$'s, or also
+the $\eta$'s, gives the other two rows of \eqref{1.4}.
+This proves theorem~\ref{2}.
+\end{proof}
+
+\section{Conclusion}\label{sec:9}
+
+The $18$ dimensions of two-arrow products exhaust every
+off-diagonal block. The missing two dimensions occur at $A$ and
+$D$, where every two-arrow return vanishes. The first arrow of
+a return through $O$ and a filling of that return enter a single
+extension through a length-two object. Restriction to
+\eqref{5.9} retains two independent first-order variations in
+this object and detects the resulting second class. The
+independent upper bound uses the degree-four current identities
+on the relation space. Both the upper bound and the detection
+are valid without any pole constraint on the middle terms.
+
+The full finite extension algebra has dimension $61$.
+Adjoining the two diagonal classes to the arrows generates
+a subalgebra of dimension $59$. The two remaining generators
+are the lifts in \eqref{6.7}. The translation calculation
+explains both the degree-two collision and four degree-four
+products by division at a simple zero. Restricting the allowed
+composition factors of all intermediate modules to the five
+vertices preserves the result through degree two but changes
+the higher algebra \cite{F}.
+
+\begin{thebibliography}{99}
+
+\bibitem{Stronks}
+L.~Stronks, J.~van de Leur and D.~Schuricht,
+On rational $R$-matrices with adjoint $SU(n)$ symmetry,
+J. Phys. A \textbf{49} (2016) 444001. \arx{1606.02516}.
+
+\bibitem{DM}
+K.~Dahiya and E.~Mukhin,
+Intertwiners of representations of untwisted quantum affine algebras
+and Yangians revisited,
+J. Math. Phys. \textbf{66} (2025) 051701. \arx{2503.09845}.
+
+\bibitem{VI}
+W.~Zeng,
+\href{https://fresent2.github.io/papers/yangian-resonances/}{\emph{Extensions at Yangian resonances}}, preprint (2026).
+
+\bibitem{A}
+W.~Zeng,
+\href{https://fresent2.github.io/papers/finite-yangian-extensions/}{\emph{Finite extensions of Yangian modules}}, preprint (2026).
+
+\bibitem{F}
+W.~Zeng,
+\href{https://fresent2.github.io/papers/yangian-spectral-contraction/}{\emph{Spectral contraction for Yangian modules}}, preprint (2026).
+
+\bibitem{C}
+W.~Zeng,
+\href{https://fresent2.github.io/papers/yangian-cubic-relation/}{\emph{A cubic relation at Yangian resonances}}, preprint (2026).
+
+\bibitem{D}
+W.~Zeng,
+\href{https://fresent2.github.io/papers/yangian-square-grid/}{\emph{A square grid of Yangian extensions}}, preprint (2026).
+
+\bibitem{CMY}
+V.~Chari, A.~Moura and C.A.S.~Young,
+Prime representations from a homological perspective,
+Math. Z. \textbf{274} (2013) 613. \arx{1112.6376}.
+
+\bibitem{GTL}
+S.~Gautam and V.~Toledano Laredo,
+Yangians, quantum loop algebras and abelian difference equations,
+J. Amer. Math. Soc. \textbf{29} (2016) 775. \arx{1310.7318}.
+
+\bibitem{BDMN}
+B.D.~Boe, C.M.~Drupieski, T.R.~Macedo and D.K.~Nakano,
+Extensions for generalized current algebras,
+\arx{1511.00024}.
+
+\bibitem{MNO}
+A.~Molev, M.~Nazarov and G.~Olshanski,
+Yangians and classical Lie algebras,
+Russian Math. Surveys \textbf{51} (1996) 205. \arx{hep-th/9409025}.
+
+\bibitem{CP}
+V.~Chari and A.~Pressley,
+Yangians, integrable quantum systems and Dorey's rule,
+Commun. Math. Phys. \textbf{181} (1996) 265. \arx{hep-th/9505085}.
+
+\bibitem{Garland}
+H.~Garland, Dedekind's $\eta$-function and the cohomology of
+infinite dimensional Lie algebras,
+Proc. Natl. Acad. Sci. USA \textbf{72} (1975) 2493.
+
+\bibitem{GL}
+H.~Garland and J.~Lepowsky,
+Lie algebra homology and the Macdonald--Kac formulas,
+Invent. Math. \textbf{34} (1976) 37.
+
+\bibitem{Kostant}
+B.~Kostant, Powers of the Euler product and commutative subalgebras
+of a complex simple Lie algebra,
+Invent. Math. \textbf{158} (2004) 181. \arx{math/0309232}.
+
+\bibitem{Weibel}
+C.A.~Weibel, \emph{An Introduction to Homological Algebra},
+Cambridge Stud. Adv. Math. \textbf{38},
+Cambridge University Press (1994).
+
+\bibitem{GWX}
+S.~Gautam, C.~Wendlandt and S.~Xu, On the uniqueness of Yangians,
+to appear in Algebr. Represent. Theory. \arx{2506.21904}.
+
+\bibitem{Stacks}
+The Stacks Project Authors, \emph{The Stacks Project},
+\href{https://stacks.math.columbia.edu/tag/06XP}{Ext groups}.
+
+\bibitem{Hochschild}
+G.~Hochschild, Relative homological algebra,
+Trans. Amer. Math. Soc. \textbf{82} (1956) 246.
+
+\bibitem{May}
+J.P.~May, Matric Massey products, J. Algebra \textbf{12} (1969) 533.
+
+\bibitem{B}
+W.~Zeng,
+\href{https://fresent2.github.io/papers/yangian-r-matrix/}{\emph{Yangian extensions and the \texorpdfstring{$R$}{R}-matrix}}, preprint (2026).
+
+\end{thebibliography}
+\end{document}

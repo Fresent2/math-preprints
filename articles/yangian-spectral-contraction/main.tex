@@ -1,0 +1,1276 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{jheppub}
+\usepackage{amsthm,mathtools,booktabs,microtype,array}
+\usepackage{hyperref}
+\makeatletter
+\renewcommand{\@fpheader}{}
+\makeatother
+\renewcommand{\afterLogoSpace}{}
+\toccontinuoustrue
+\renewcommand{\beforetochook}{\vspace{2.2em}\thispagestyle{empty}}
+\renewcommand{\afterTocRuleSpace}{\clearpage}
+\setcounter{tocdepth}{1}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,
+pdfborder={0 0 0}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\n}{\mathfrak n}
+\newcommand{\slg}{\mathfrak{sl}_3}
+\newcommand{\glg}{\mathfrak{gl}_3}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\calC}{\mathcal C}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\calJ}{\mathcal J}
+\newcommand{\calK}{\mathcal K}
+\newcommand{\calM}{\mathcal M}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\vv}[2]{V_{#1,#2}}
+\newcommand{\word}[1]{\mathsf{#1}}
+\newcommand{\pp}{{+}}
+\newcommand{\mm}{{-}}
+\newcommand{\ri}{\mathrm i}
+\newcommand{\rE}{\mathrm E}
+\newcommand{\bmat}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\qa}{\mathsf a}
+\newcommand{\qb}{\mathsf b}
+\newcommand{\qe}{\mathsf e}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\newcommand{\OO}{O}
+\newcommand{\rr}{\mathfrak r}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\tens}{\otimes}
+\newcommand{\ot}{\otimes}
+\newcommand{\Ker}{\operatorname{ker}}
+\newcommand{\Nil}{\operatorname{nil}}
+\newcommand{\calV}{\mathcal V}
+\newcommand{\bt}{\mathrm{b}}
+\newcommand{\Om}{\Omega}
+\title{Spectral contraction for Yangian modules}
+\author{Wentao Zeng}
+\preprint{12 December 2026}
+\abstract{The five constituents of the resonant tensor square
+of the adjoint evaluation module of $Y(\mathfrak{sl}_3)$ generate
+a Serre category. We identify it with nilpotent representations
+of a path algebra obtained by contracting the spectral line at
+the trivial vertex. This contraction accounts for a countably
+infinite third self-extension group which maps to zero in the
+full finite-dimensional category. We compute the graded dimensions
+by a periodic resolution and a decomposition of the bar complex.
+The third self-extensions at the trivial vertex generate an algebra
+with relations given by the coefficients of the square of one
+series. Adjoining two further adjoint modules kills the entire
+degree-three comparison kernel between the original simples.}
+\keywords{Yangians, Serre subcategories, quivers, bar resolution}
+\hypersetup{pdfauthor={Wentao Zeng},
+  pdftitle={Spectral contraction for Yangian modules}}
+\input{mathchars.tex}
+\begin{document}
+\maketitle
+
+\section{Introduction}
+
+How many simple modules are needed to witness the vanishing
+of an extension? At a resonance of two eight-dimensional
+Yangian modules, the five simple constituents suffice through
+degree two \cite{E}. We show that the same restriction produces
+infinitely many spurious classes in degree three. All of them
+at the trivial vertex disappear upon adjoining a single
+appropriate simple module.
+
+We work over $\C$ with the RTT conventions
+$r(w)=wI+P_{12}$, $X_{ij}=T_{ji}$,
+$\Delta X_{ij}=\sum_p X_{pj}\otimes X_{ip}$ \cite{MNO}.
+Use the two evaluation modules $W(0),W(1)$ on traceless
+three by three matrices, with action
+$E_{ij}Y=[E_{ij},Y]+\delta_{ij}Y$ and evaluation
+$X_{ij}=\delta_{ij}+E_{ij}/(w-a)$ at $a$. Fix the determinant
+of their tensor product as a scalar series on all modules.
+It is convenient to replace $X(w)$ by
+$X(w-2)/(1+2/(w-2))$, setting the determinant to one.
+This is an equivalence by scalar normalization \cite{A}.
+Write $\calC$ for the full finite-dimensional category in
+these coordinates. Denote the five simples by
+\[
+          A,\quad O,\quad +,\quad -,\quad D
+        \qquad (\dim=8,1,10,10,35),
+\]
+where $O$ is trivial and the two signs have Lie highest weights
+$(3,0),(0,3)$. Their Serre category $\calF$ consists of the
+modules all of whose composition factors are on this list.
+
+Put $I=\{A,D\}$, $J=\{O,+,-\}$, $J_*=\{+,-\}$. Let $B$ be
+the path algebra of the doubled complete bipartite graph
+$I,J$ modulo equality of any two length-two paths with the
+same distinct endpoints. Words are written in composition
+order. Let $R=\C[t]$ and use the projection $B\to\C$ to the
+vertex $O$ followed by scalar extension for the map to $R$.
+Define
+\begin{equation}\label{1.1}
+               H=(B\otimes R)\times_R\C .
+\end{equation}
+Thus the coefficient of the idempotent of $O$ is constant.
+This is the sense in which we contract one spectral line.
+The algebra is graded by nonloop length and degree in $t$.
+Write $\Nil H$ for finite modules killed by a power of the
+positive ideal.
+
+\begin{theorem}\label{1}
+There is an exact equivalence $\Nil H\simeq\calF$ respecting
+the five simple labels. The comparison
+$\Ext^\bullet_{\calF}\to\Ext^\bullet_{\calC}$ on these simples
+is onto in all degrees and an isomorphism through degree two.
+In degree three its kernel consists of one line at each of
+$++$ and $--$, and
+\begin{equation}\label{1.2}
+      \Ext^3_{\calF}(O,O)=\bigoplus_{h\ge0}\C\xi_h
+           \qquad (\text{internal bidegree }(4,h)).
+\end{equation}
+The subalgebra with unit $e_O$ generated by the $\xi_h$ has
+precisely the defining relations
+\begin{equation}\label{1.3}
+           \sum_{i+j=N}\xi_i\xi_j=0\qquad(N\ge0).
+\end{equation}
+\end{theorem}
+
+The bidegrees here are the degrees of the chains detected by
+the classes. In \eqref{1.3} the generators are noncommuting.
+For example $\xi_0^2=0$ but $\xi_0\xi_1\ne0$. More generally
+the space of words of length $r\ge1$ with sum of indices $h$
+has dimension $\binom h{r-1}$ in this subalgebra.
+
+Let $g$ be the traceless first mode and $u$ the traceless
+second mode. Write $B_+,B_-$ for the two adjoint Lie modules
+with $u=g,2g$, respectively. These are simple Yangian
+modules, distinct from $A$. We verify their actions below.
+
+\begin{theorem}\label{2}
+In the Serre category obtained by adjoining $B_\alpha$ to the
+five points, the images of \eqref{1.2} and of the extra line
+at $\alpha\alpha$ vanish. After adjoining both $B_+,B_-$,
+the image of the degree-three comparison from $\calF$ between
+the original simples has total dimension $14$ and maps
+isomorphically onto the full degree-three group.
+\end{theorem}
+
+The reconstruction of a category of iterated extensions from
+higher relations is a general problem \cite{Keller}. We
+construct the algebra in \eqref{1.1} by actual families
+of Yangian matrices. Six families use one edge each. A seventh
+is the original resonant tensor product after a singular
+change of basis with a regular limit. The calculation of
+Ext then separates into a finite periodic resolution for
+$B$ and a bar calculation at $O$. The latter keeps the
+differences of spectral parameters on successive visits to
+$O$. Their diagonal ideals give \eqref{1.3}. For
+theorem~\ref{2} only third-order families on four squares
+are needed. We do not require a presentation for the larger
+seven-simple category.
+
+\section{The path algebra and the Yangian data}\label{sec:2}
+
+Write $p_{ij}$ for the edge from $j$ to $i$ and $T_i$ for
+the loop $e_i t$ at $i\ne O$. The positive ideal is generated
+by these elements.
+
+\begin{lemma}\label{3}
+A presentation of $H$ has the doubled graph, these four loops,
+the equalities of length-two paths with distinct endpoints
+and the two cubic relations
+\begin{equation}\label{2.1}
+   T_i p_{iO}p_{Oi}=p_{iO}p_{Oi}T_i\qquad(i\in I).
+\end{equation}
+In fixed positive nonloop length and at fixed endpoints there
+is one basis element for each possible walk on a single
+unoriented edge, and one further element if a walk using two
+or more edges exists. Each can carry any given nonnegative
+power of $t$.
+\end{lemma}
+\begin{proof}
+Call a walk using at least two different unoriented edges
+mixed. In length two every mixed walk has distinct endpoints
+and all such walks between them are equal. In length three,
+write a walk as $i,j,k,l$ in travel order. If $i\ne k$ the
+middle $j$ is free to change, and if $j\ne l$ then $k$ is
+free to change. At least one inequality holds for a mixed
+walk. Both parts have size at least two, so all choices except
+the single-edge walk are connected by these moves.
+
+A mixed triple can be moved one position to the right in a
+longer word by arranging $j\ne l$. Thus one may assume a
+mixed suffix of length one less. Inductively it suffices to
+change the first neighbor while keeping this suffix mixed.
+In length four choose the second neighbor different from
+the start and the end if its part has three elements. If
+its part has two, choose it different from the start and
+take the third neighbor distinct from both choices of first
+neighbor in the other part. In either case the two suffixes
+are mixed and the first neighbor can be changed. In larger
+length choose the second neighbor different from the start
+and use a mixed remaining walk, possible in every compatible
+length at least three. This proves the claimed normal forms
+for $B$.
+
+A loop moves across any edge avoiding $O$ by a length-two
+relation. To cross $O$ on a return use \eqref{2.1}, and on
+a nonreturn replace the intermediate $O$ by a sign. For
+a fixed nonloop word all loops can thus be moved to any
+eligible position. A length-two replacement involving $O$
+can be made after moving the loops to a nontrivial endpoint
+of the replaced segment. There is always such an endpoint
+when they are distinct. Thus the proposed elements span.
+They map to the indicated elements in \eqref{1.1}. They
+are independent since single-edge walks can be tested by
+setting every other edge to zero, and mixed walks by sending
+every arrow to the corresponding matrix unit times a variable
+$x$. Sending every available loop to the diagonal matrix unit
+times $t$ separates loop degrees. This also proves the
+presentation.
+\end{proof}
+
+We record the small amount of Yangian structure used in
+the construction. Write $a=12$, $b=23$, $e=13$ for Lie
+indices. All modules below are split over $\g=\slg$.
+The entries $g,u$ are traceless, $g$ gives the Lie action,
+$u$ is an adjoint covariant, and the remaining relations are
+\begin{equation}\label{2.2}
+ [u_a,u_e]+g_eu_a-u_eg_a=0,\qquad
+ [u_e,u_b]+g_eu_b-u_eg_b=0 .
+\end{equation}
+Their sufficiency for any fixed determinant follows by the
+PBW and positive-current argument of \cite{E,C}. With fixed
+diagonal actions write $d^0$ for changes of Lie splitting,
+$d^1$ for the linearization of \eqref{2.2} and
+\[
+             c(Y,Z)=(Y_aZ_e-Y_eZ_a,\ Y_eZ_b-Y_bZ_e).
+\]
+The class of the product of two extension arrays $Y,Z$ is
+detected by $c(Y,Z)$ modulo $\im d^1$. This follows by
+solving for the missing corner in a three-step triangular
+action. In particular its vanishing is equivalent to solvability
+of $d^1L=-c(Y,Z)$, also for sums of products by taking a
+direct sum of middle terms.
+
+We use the following conclusions of the explicit calculation
+in \cite{E}. Write $x_{ij}$ for the normalized extension
+arrays there. They form a basis in degree one on the graph
+of lemma~\ref{3}, with $x_{ii}=g_i$ at a loop. In degree two
+all returns vanish, and for each pair of distinct endpoints
+the sum of the corresponding paths is the only relation.
+Their span has dimension $18$. There are two further lines
+at $A,D$, detected by a wedge of two commuting operators.
+The transpose duality $X_{ij}\mapsto X_{ji}$ is $-1$ on
+these lines and fixes the simple labels and the loops. The
+representatives can all be taken inside $\calF$, and the
+comparison is injective there in degree two. The latter
+property holds for every Serre subcategory in degree two,
+since vanishing of a two-extension amounts to lifting a
+short extension through the first middle term. The lift
+stays in the subcategory.
+
+For clarity the normalization can be obtained without any
+choice of reverse arrows. In the two tensor products at
+separations $1,-1$ take the adjacent upper blocks of the
+second mode. The former give $x_{Aj},x_{jD}$, $j\in J$.
+Translate the negative blocks to the positive parameters
+and identify their Lie summands as in \cite{E}. Take the
+identity on the one-summand vertices and
+$\diag(1_{27},-16\,1_8/9)$ on $D$. Multiply the negative
+blocks $x_{jA},x_{Dj}$ so obtained by $(2,1,1)$ and
+$(9/16,9/8,9/8)$, respectively, in the order $O,+,-$.
+These conventions will fix the coefficients of a simultaneous
+deformation.
+
+\section{Seven families and the equivalence}\label{sec:3}
+
+Let $S$ be the direct sum of the five vertices with diagonal
+action $U_0$ of $u$. For series $U_0+\sum_{p\ge1}x^p U_p$
+the relations require precisely
+\begin{equation}\label{3.1}
+           d^1 U_r=-\sum_{p=1}^{r-1}c(U_p,U_{r-p})
+\end{equation}
+at each order, with Lie covariance throughout.
+
+\subsection{A family on each edge}
+
+On an edge $i,j$, $i\in I,j\in J$, start with the two
+off-diagonal blocks $x_{ij},x_{ji}$ at order one.
+Choose contravariant symmetric forms on the two simples
+making these maps transposes of each other. This is possible
+by scaling one form. The two adjacent Lie representations
+have no common constituent, so coboundaries in these blocks
+are zero and duality identifies the actual one-dimensional
+spaces of arrays. We construct a self-adjoint family,
+meaning transpose combined with exchange of the two auxiliary
+indices, with diagonal coefficients even and off-diagonal
+coefficients odd in $x$.
+
+Suppose the family exists modulo $x^r$. Let $M_r$ be this
+finite module over $\C[x]/x^r$ and $L=S_i\oplus S_j$.
+The obstruction in \eqref{3.1} is represented by
+\begin{equation}\label{3.2}
+     0\longrightarrow L\xrightarrow{x^{r-1}}M_r
+       \xrightarrow{x}M_r\longrightarrow L\longrightarrow0.
+\end{equation}
+Indeed split at $xM_r$. The successive row and column blocks
+are $U_{r-p}$ and $U_p$ on the intermediate powers, giving
+exactly the displayed sum. Thus zero class is sufficient for
+the lift. The form given by the coefficient of $x^{r-1}$
+in the extended pairing identifies \eqref{3.2} with its
+transpose reverse. For even $r$ it is diagonal by parity
+and hence zero, since the only possible diagonal line has
+transpose sign $-1$. Solve and average with the transpose.
+For odd $r\ge3$ it is off-diagonal. On an $O$ edge the
+relevant second group is zero. On a sign edge add a multiple
+of $g_i$ to the preceding even coefficient. This preserves
+the equations so far and changes the $ij$ obstruction by
+that multiple of $c(g_i,x_{ij})$. This class spans the line
+by the two-path relation. Self-adjointness then kills the
+reverse obstruction too. Solve in one direction and take
+the transpose in the other. At every step only the
+immediately preceding even coefficient can change, so the
+series exist to all orders.
+
+\subsection{The full tensor family}
+
+Write $Z_0,Y$ for the matrices of the ordinary second mode
+at separation one and of its derivative with respect to
+separation, in the positive tensor basis. Thus with $L,R'$
+the two evaluation actions we have
+\[
+  (Z_0)_{ij}=R'_{ij}+\sum_pL_{pj}R'_{ip},\qquad
+           Y_{ij}=R'_{ij}.
+\]
+Let $N$ send the Lie basis of $A$ identically to that of the
+eight-dimensional summand in $D$ and vanish elsewhere.
+Use $N^2=0$ and set
+\begin{equation}\label{3.3}
+ \begin{split}
+       h&=-9x^2/4,\qquad
+       D_x=\diag(x\,1_A,1_{J},x^{-1}1_D),\\
+       U(x)&=\big(D_x(1+hN/3)(Z_0+hY)
+                      (1-hN/3)D_x^{-1}\big)^\circ .
+ \end{split}
+\end{equation}
+The center of the original tensor family varies. Its first
+trace does not, so after the fixed shift and the determinant
+normalization its traceless second mode is exactly the one
+in \eqref{3.3}. Conjugation commutes with the Lie action.
+
+Here are details of the regularity check. At order zero in
+$h$ the only off-diagonal blocks are $Aj,jD,AD$. They have
+positive $x$-weight one or two. Put $Z_1=Y+[N,Z_0]/3$.
+The blocks of negative weight are
+\begin{equation}\label{3.4}
+       (Z_1)_{DA}=0,\qquad (Z_1)_{jA}=-4x_{jA}/9,\qquad
+              (Z_1)_{Dj}=-4x_{Dj}/9 .
+\end{equation}
+One direct matrix check of \eqref{3.4} is the following.
+Use $a=E_{12}$, $b=E_{23}$, $e=E_{13}$ as traceless
+matrices and $h_1=E_{11}-E_{22}$, $h_2=E_{22}-E_{33}$.
+The complete highest vectors and lowering prescription in
+\cite{E} give the column matrix $F$ in the basis
+$e,a,b,h_1,h_2,E_{21},E_{32},E_{31}$ on both factors.
+Form $Z_0,Y$ by multiplying by $F^{-1},F$ on the left
+and right. Slice at $0,8,9,19,29,56,64$. Add one third
+of the first eight rows to the last eight rows of $Y$
+using the rows of $Z_0$, and subtract one third of the
+last eight columns of $Z_0$ in the first eight columns.
+On the $13$ entry the resulting $DA$ block is zero,
+and the six ratios to the unscaled transported negative
+blocks are
+\[
+              (-8/9,-4/9,-4/9),\qquad(-1/4,-1/2,-1/2).
+\]
+Lowering gives the other traceless entries. This proves
+\eqref{3.4}. Higher $h$-powers have $x$-order at least
+two even after conjugation. Thus \eqref{3.3} is regular,
+with diagonal constant term $U_0$ and first coefficient
+exactly the twelve arrows. The parity of each block is
+that of the difference of its two weights. The relations
+hold for $x\ne0$ and hence identically.
+
+\subsection{Gluing and comparison}
+
+The edge series and the full series have the same linear
+arrows. At each vertex subtract the sum of the incident
+second diagonal coefficients from that of the full series.
+Equation \eqref{3.1} shows that the difference is a
+one-cocycle. A diagonal Lie change of basis at order two
+removes its coboundary part. The remainder is a multiple of
+$g_v$ at each $v\ne O$. Translating each edge family by
+$\lambda_{ij}x^2$ adds its coefficient to both nontrivial
+ends. The edge incidence matrix with row $O$ deleted has
+rank four. For instance the $AO,DO$ columns isolate $A,D$
+and the two sign columns adjacent to $A$ then isolate the
+signs. Thus the second diagonal coefficients can be matched
+exactly. With free coordinates set to zero in the successive
+solves of \eqref{3.1}, followed by averaging as above, one
+check gives the difference vector and a solution
+\[
+  (-3/2,-9/8,-9/8,-33/20),\quad
+        (3/4,-9/8,-9/8,-33/20,0,0)
+\]
+in vertex order $A,+,-,D$ and edge order $I\times J$.
+A diagonal conjugation can be made on the full family and
+preserves parity.
+
+Translate all families by the same variable $t$. Their
+entries lift to the positive-ideal completion of $H$ with
+matrix coefficients on the corresponding simple spaces.
+Indeed single-edge coefficients at positive $x$-degree
+are supplied by the respective edge series. The difference
+from their sum in the full series goes on the unique mixed
+element, whenever it exists. Without a mixed element the
+only compatibility conditions are the adjacent terms at
+length one and the diagonal terms at length two, already
+verified. At length zero use $U_0+t g$ with $g_O=0$.
+This constructs an action on
+$\bigoplus_v S_v\otimes L_v$ for every nilpotent representation
+$L$ of $H$, evaluating the lifted words on $L$. The relations
+hold because all seven tests separate each bidegree by
+lemma~\ref{3}. The resulting exact functor sends the simples
+to the indicated simples and is an isomorphism on first
+extensions by its linear term.
+
+There are eighteen independent quadratic equalities in the
+presentation of $H$ and two cubic ones. In degree two of
+Yoneda Ext the number of generating relations bounds the
+dimension from above. To see this here, finite nilpotent Ext
+on the vertex simples is the graded dual of ordinary Tor.
+Indeed take the union of bar cochains inflated from the
+quotients by powers of the positive ideal. As in \cite{A}
+every finite sequence and diagram comes from a finite quotient,
+and the union is exactly the direct sum over internal degrees
+since the algebra is generated in degree one. Splitting off
+the last arrow identifies second Tor with the space of
+relations modulo positive multiples on either side. This
+proves the bound $20$.
+
+All eighteen independent products survive under the functor.
+The two further classes also lift. Restrict to $i,O$ and
+write $K_i$ for the arrow from $O$ to $i$. One extension
+of $K_i$ by $i$ is given by the loop on the two $i$ copies,
+with zero further arrows. An extension of $i$ by $K_i$ uses
+the two successive edges $i\to O\to i$ with loops zero.
+Both satisfy \eqref{2.1}. Their images use a row $(g_i,0)$
+and a column $(Y_i,x_{Oi})^t$ where
+$d^1Y_i=-c(x_{iO},x_{Oi})$. This product is the nonzero
+class $\eta_i$ of \cite{E}, independent of the filling by
+the vanishing of loop squares. The dimension bound proves
+degree-two injectivity on the simples.
+
+An exact functor between length categories which matches
+simples, is an isomorphism on Hom and first Ext of simples
+and injective on their second Ext is an equivalence. Indeed
+apply the two long exact sequences and induction on length,
+first in one variable and then the other, preserving these
+three comparison properties. Lift objects by their successive
+short extensions. This proves the equivalence. In the full
+finite algebra of \cite{E} the only generators still needed
+are the two degree-three classes obtained by lifting a
+quadratic path across a short extension. The obstruction is a
+product of three nonloop arrows, already zero by the quadratic
+relations in $\calF$. Thus their representatives lift too,
+and comparison is onto in all degrees.
+
+\section{The resolution without loops}\label{sec:4}
+
+We give the resolution and all rules needed for the graded
+dimension formula below. A generator $v[d]$ denotes the left
+projective $Be_v$ with generator in nonloop degree $d$.
+A list of vertices stands for a direct sum. For a fixed source
+$v$ write $k=\sigma v$ where $\sigma$ exchanges $A,D$ and
+fixes $J$, and write $L$ for the opposite part of the
+bipartition. Orders on the two parts are $A,D$ and $O,+,-$.
+For $v\in J$ let $(a,b)$ be the ordered list $J\setminus\{v\}$.
+
+\begin{proposition}\label{4}
+A minimal graded resolution $P_\bullet(v)$ of the vertex
+simple over $B$ has the terms
+\begin{equation}\label{4.1}
+\begin{array}{c|cccccccc}
+ &0&1&2&3&4&5&6&7\\ \hline
+ v\in I&v&L[1]&k[2]^2&k[4]&v[6]&v[8]^2&L[9]&k[10]\oplus k[12]\\
+ v\in J&v&L[1]&(a,b)[2]&v[4]&v[6]&(a,b)[8]&L[9]&v[10]\oplus v[12]
+\end{array}
+\end{equation}
+and $P_{q+7}(v)=P_q(\sigma v)[12]$ for $q\ge1$.
+Projection in degree seven onto the summand of shift twelve
+gives a class whose right multiplication implements this
+periodicity in all positive degrees.
+\end{proposition}
+\begin{proof}
+Denote by $m_{ij}^{(d)}$ the mixed path of length $d$
+from $j$ to $i$ when it exists, and use $m^{(1)}_{ij}=p_{ij}$.
+Write $R_{ij}=p_{ij}p_{ji}$ for a return. The differential
+is specified by columns, the values on the projective
+generators. If a column contains $w$ in a row, the vector
+$y$ on its generator contributes $yw$ to that row.
+For all $v$ the first columns are $p_{jv}$, $j\in L$.
+The two columns in degree seven have entries
+$\epsilon_j m^{(d)}_{kj}$ for $d=1,3$, respectively, in the
+rows $j\in L$. Here $\epsilon=(1,1,1)$ for $v\in I$ and
+$(1,-1)$ for $v\in J$. The degree-eight columns, indexed
+by $j\in L$, are
+\begin{equation}\label{4.2}
+                (-m^{(3)}_{jk},p_{jk})^t .
+\end{equation}
+From degree nine the differential is that seven steps earlier
+for source $k$, shifted by twelve.
+
+For $v\in J$ the intervening columns in order are
+\begin{equation}\label{4.3}
+\begin{array}{c|l}
+ 2&(p_{xA},-p_{xD})^t\quad(x=a,b)\\
+ 3&(m_{va}^{(2)},-m_{vb}^{(2)})^t\\
+ 4&R_{vA}-R_{vD}\\
+ 5&m_{xv}^{(2)}\quad(x=a,b)\\
+ 6&(p_{ja},-p_{jb})^t\quad(j=A,D).
+\end{array}
+\end{equation}
+For $v\in I$ put
+\[
+  W=\bmat{0&1&-1\\-1&0&1},\qquad
+  V=\bmat{1&0&-1\\0&1&-1}.
+\]
+Index their columns by $j\in J$ and rows by $\ell=1,2$.
+The intervening differentials are
+\begin{equation}\label{4.4}
+\begin{array}{c|l}
+ 2&(W_{\ell j}p_{kj})_{j\in J}\quad(\ell=1,2)\\
+ 3&(\sum_j V_{\ell j}R_{kj})_{\ell=1,2}\\
+ 4&m_{vk}^{(2)}\\
+ 5&\sum_j W_{\ell j}R_{vj}\quad(\ell=1,2)\\
+ 6&(V_{\ell j}p_{jv})_{\ell=1,2}\quad(j\in J).
+\end{array}
+\end{equation}
+Every entry has positive length.
+
+Here is a finite component calculation of exactness, including
+a reproducible rank test. A basis of the component of length
+$d$ and target $u$ in $P_q(v)$ consists, for each row $w[b]$,
+of the paths $u\gets w$ of length $d-b$ from lemma~\ref{3}.
+Use the empty path only for equal endpoints and length zero.
+For positive length of compatible parity list the edges
+containing both endpoints, and append the mixed symbol if
+the length is at least three or is two with distinct
+endpoints. For incompatible parity or negative length use
+the empty list. To multiply two positive symbols keep the
+edge if they have the same edge label and use the mixed
+symbol otherwise. This rule follows from the proof of
+lemma~\ref{3}.
+
+For the position $q$ let $M_q$ be the largest shift in
+$P_{q-1},P_q,P_{q+1}$, omitting a missing term. For
+$d\ge M_q+4$ the basis labels and the matrices depend only
+on parity. It suffices to test $0\le d\le M_q+5$.
+For each $u,d$ form the matrix $D_q$ by the rule
+\[
+ (D_q)_{(r,z),(s,y)}
+    =\sum_{w:\,yw=z}\text{coefficient of }w
+                   \text{ in row }r\text{ of column }s .
+\]
+Use $D_0=0$. The following triples are the sums of the
+component dimensions, outgoing ranks and incoming ranks
+over these finite ranges. They involve only integer
+matrices. For example at $v=O$, $q=3$, $u=O$, $d=4$
+the sole column is the difference in \eqref{4.3} and has
+rank one. At $d=6$ both return columns have the same image,
+so the outgoing rank is one and the incoming difference
+also has rank one.
+\begin{equation}\label{4.5}
+\begin{array}{c|rrrrrrrrr}
+ q&0&1&2&3&4&5&6&7&8\\ \hline
+ A:\dim&30&75&72&36&36&60&102&71&75\\
+ \rk D_q&0&35&56&22&19&20&65&42&35\\
+ \rk D_{q+1}&29&40&16&14&17&40&37&29&40\\ \hline
+ O:\dim&25&60&58&29&29&50&82&59&60\\
+ \rk D_q&0&28&45&18&15&17&52&35&28\\
+ \rk D_{q+1}&24&32&13&11&14&33&30&24&32
+\end{array}
+\end{equation}
+For an explicit elimination rule, scan columns from the left.
+Subtract the recorded column with the same first nonzero row,
+normalized to pivot one, until the column vanishes or a new
+pivot row occurs. In the latter case divide by its first
+entry and record the column. Count the recorded columns.
+Multiplying consecutive lists on generators by the same path
+rule gives zero in degrees two through nine. For example
+the three mixed terms in the first two steps for $v\in I$
+cancel by the row sums of $W$, and at the join in
+\eqref{4.2} both products are the same mixed path with
+opposite signs. Thus the two ranks at each component sum to
+at most its size, less the augmentation at the unique simple
+component. Equality of the sums in \eqref{4.5} proves
+componentwise equality. Permutation of vertices in each part
+and the prescribed repetition finish exactness. For $v\in J$
+the order of $a,b$ is immaterial by a row exchange and sign.
+
+For the last assertion lift the degree-seven projection to
+the identity on the repeated tail. Its compatibility at the
+join is precisely the second row of \eqref{4.2}. Minimality
+proves that it induces an isomorphism on Ext in all positive
+degrees. Path reversal gives the corresponding left
+periodicity.
+\end{proof}
+
+For vertices $i,j$ write $V_{ij}$ for the positive Tor spaces
+of $B$ with target $i$ and source $j$, retaining both homological
+degree $q$ and nonloop degree $d$. In other words take the
+summands $i[d]$ of $P_q(j)$ with $q>0$. Denote the reduced
+bar coproduct cut at $O$ by
+\begin{equation}\label{4.6}
+              \Delta_O:V_{ij}\longrightarrow
+                           V_{iO}\otimes V_{Oj} .
+\end{equation}
+It is dual to Yoneda multiplication through $O$.
+
+For use in the dimension formula, here are explicit ways to
+compute this rank when $i,j\ne O$. In the first period write
+$(r,s)$ for the right and left degrees of a product through
+$O$. The nonzero cases are
+\begin{equation}\label{4.7}
+\begin{array}{c|c|c}
+ (r,s)&\text{endpoints}&\text{total nonloop degree}\\ \hline
+ (1,1)&\text{distinct in }I&2\\
+ (1,6),(6,1)&\text{distinct in }I&10\\
+ (1,5)&j\in I,\ i\in J_*&9\\
+ (5,1)&j\in J_*,\ i\in I&9\\
+ (2,5),(5,2)&i=j\in J_*&10\\
+ (5,5)&i=j\in J_*&16
+\end{array}
+\end{equation}
+Each resulting image is one-dimensional. These small products
+can be checked directly from the columns as follows. For the
+summand $O[b]$ at degree $r$, set $F_0$ equal to projection
+onto it. For $l=1,\ldots,s$ and a generator $y=u[d]$ at
+degree $r+l$, form the column $F_{l-1}D_{r+l}y$ and solve
+\[
+       D_l(O) F_l y=F_{l-1}D_{r+l}y
+\]
+in component $(u,d-b)$, taking the first independent columns
+and setting all free entries to zero. Read the empty path
+coefficients at the desired summand of $P_s(O)$. This is the
+chain lift for composition. To specify the arithmetic, for
+$j=A$ the outputs at $D$ in degrees $(1,1),(1,6),(6,1)$
+are $(0,-1),(-1,0),(1,0)$. The two sign outputs for $(1,5)$
+in the three ordered coordinates are $(0,-1,0),(0,0,1)$.
+For $j=+$ the outputs at $+$ for $(2,5),(5,2),(5,5)$
+are $(1,0),(1,0),-1$. At $A,D$ for $(5,1)$ they are
+$(1,0),(0,1)$. The remaining pairs have zero projections
+by the same rule. The generator shifts alone exclude several
+pairs, for example $(2,2)$. This computation uses no higher
+relations on $H$.
+
+For arbitrary $r,s>0$ subtract multiples of seven to bring
+each to $1,\ldots,7$. For each subtracted period apply
+$\sigma$ to the source $j$ and subtract twelve from the total
+nonloop degree. To see why, transport the periods to the
+right. At $O$ the period of shift twelve is unique up to
+scalar, so the left and right period classes agree up to
+a unit. Every positive group from a nontrivial vertex to
+$O$ in fixed bidegree has dimension at most one. Hence a
+period at $O$ can be passed across such a class, using the
+two periodicity isomorphisms, up to a nonzero factor.
+The table computes ranks also for the joint image of all
+cuts. Indeed after reduction the only degree sums congruent
+modulo seven from different rows are to be compared at the
+same shifted internal degree and endpoints. The sums in
+\eqref{4.7} are $2,7,6,10$, distinct modulo seven.
+For sum seven the two products at the same endpoints are
+proportional by the displayed coordinates. This proves the
+rank rule for \eqref{4.6}.
+
+\section{The bar complex after contraction}\label{sec:5}
+
+Let $s,x,y$ count homological degree, nonloop length and loop
+length. Use a space and its Hilbert series interchangeably in
+the following formulas. Thus $R$ has series $(1-y)^{-1}$
+and $L=tR$ has series $y/(1-y)$. Denote the positive Tor
+spaces just computed by $V_{ij}(s,x)$. Put
+\begin{equation}\label{5.1}
+ \begin{split}
+  Z_{ij}&=V_{ij}+ V_{iO}\frac{L}{1-V_{OO}L}V_{Oj},\\
+  T_{ij}&=Z_{ij}+\delta_{ij},\qquad
+  K_{ij}=\ker(\Delta_O:V_{ij}\to V_{iO}\otimes V_{Oj})+\delta_{ij}.
+ \end{split}
+\end{equation}
+In the second line the added unit is the degree-zero
+summand at equal endpoints. The geometric series is locally
+finite in nonloop degree.
+
+\begin{theorem}\label{5}
+The Hilbert series of $\Ext^\bullet_{\calF}(S_j,S_i)$,
+using the internal degrees from \eqref{1.1}, is
+\begin{equation}\label{5.2}
+ \begin{cases}
+      1+R Z_{OO},& i=j=O,\\
+      Z_{ij},&\text{exactly one endpoint is }O,\\
+      (1-y)T_{ij}+(1+s)yK_{ij},& i,j\ne O .
+ \end{cases}
+\end{equation}
+In particular the positive Tor at $O,O$ is, as a graded
+space,
+\begin{equation}\label{5.3}
+         R\otimes V_{OO}\otimes
+            \bigoplus_{l\ge0}(tR\otimes V_{OO})^{\otimes l}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+The finite nilpotent groups are the direct sum of the duals
+of the internal components of Tor, as shown in
+section~\ref{sec:3}. We compute Tor over $H$. Augment onto
+\[
+         D_0=\C e_O\oplus\bigoplus_{i\ne O}R e_i
+\]
+with kernel $J_1=B_{>0}\otimes R$. Use the normalized
+relative bar resolution of the inflated $D_0 e_j$
+\cite{Hochschild,Weibel}. Its terms are
+$H\otimes_{D_0} J_1^{\otimes_{D_0}p}e_j$.
+The ordinary extra degeneracy gives exactness, or one
+can split $H=D_0\oplus J_1$ and insert the first positive
+factor as the first bar letter. These are projectives even
+over $H$. In fact for fixed paths the remaining coefficients
+are polynomials with the variables equal across every internal
+nontrivial vertex and independent across $O$. The leftmost
+ring acts freely if it is $R$ and the other case is a vector
+space over $\C$. Induction from $D_0$ preserves projectives.
+
+First take both endpoints $O$. After tensoring on the left
+with the right vertex simple, the differential multiplies
+neighboring positive letters. Each segment of a bar word
+between successive internal occurrences of $O$ has one
+variable, say $t_1,\ldots,t_l$ in word order. Change
+coordinates to
+\[
+             t_1,\qquad d_a=t_{a+1}-t_a\quad(1\le a<l).
+\]
+Multiplication through an internal $O$ is the substitution
+$d_a=0$ with every other difference retained in order.
+At a nontrivial vertex it preserves all variables. In a
+monomial in the new variables, mark a cut at $O$ when
+$d_a$ has positive exponent. A marked cut cannot be removed
+by the differential. An unmarked cut multiplies just as in
+the ordinary bar complex of $B$.
+
+For fixed ordered positive exponents the complex is therefore
+a tensor product of positive reduced bar complexes for $B$
+separated at the marks, with a free initial $R$. Indeed a
+bar word in each factor may still contain any number of
+unmarked visits to $O$. Concatenating these words at the
+distinguished cuts is inverse to splitting there. The usual
+bar sign at each multiplication is the tensor sign, since
+homological degree counts letters. K\"unneth over $\C$
+gives \eqref{5.3}. With $j=O$ and $i\ne O$ one sets $t_1=0$
+instead and obtains $Z_{ij}$. Path reversal covers the other
+mixed case.
+
+For two nontrivial ends, still resolve $D_0e_j$ and take
+the leftmost variable zero. Before imposing the last simple
+condition the homology is $T_{ij}$, including length zero.
+Resolve the source simple by the cone of multiplication
+by $t$ at the last end. Indeed
+$0\to R\xrightarrow{t}R\to\C\to0$ is exact there, with
+a shift of one in loop degree. On a positive word the last
+variable is now $\sum d_a$. On the split homology this acts
+in two ways. Multiplication by the sum of the existing
+marked variables keeps the same number of marks. At an
+unmarked cut it inserts a new mark of exponent one by the
+reduced bar coproduct \eqref{4.6} on that segment.
+
+On terms with at least one mark the first operation is
+injective on the polynomial coefficients. For a vector
+of fixed positive loop degree, take its part with fewest
+marks. No new insertion from that vector can cancel the
+image with this same number of marks. Hence the kernel has
+loop degree zero. On unmarked terms only the coproduct
+remains, and it is zero on the length-zero term. Thus the
+kernel is exactly $K_{ij}$. The cokernel has series
+$T_{ij}-y(T_{ij}-K_{ij})$, and the suspended kernel adds
+$syK_{ij}$. This proves \eqref{5.2}.
+\end{proof}
+
+For illustration, expand \eqref{5.2} through degree three.
+The contributions through degree two have total dimensions
+$5,16,20$. The third series, summing over all endpoints,
+is
+\begin{equation}\label{5.4}
+            4x^2y+8x^3y+4x^4+
+                         \frac{x^4}{1-y}.
+\end{equation}
+We detail the shifts here. At the two ordered pairs in $I$
+there is a length-four class from $P_3$ and a loop shift of
+the kernel of the cut in $P_2$. At the two opposite sign
+pairs there is one loop shift of $P_2$ each. Between $I$
+and $J_*$ the first marked words use lengths one and two
+and one loop. At each equal sign the unmarked length-four
+class remains. The sole contribution at $O$ is the last
+term of \eqref{5.4}. These counts also follow by substituting
+\eqref{4.1} and \eqref{4.7} in the formula. By surjectivity
+and the full dimensions of \cite{E}, the two same-sign lines
+and the entire $O,O$ part are exactly the comparison kernel
+in degree three.
+
+\subsection{Products of the third self-extensions}
+
+Let $v$ be a generator of $(V_{OO})_{3,4}$. It is the first
+positive return in the loop-free resolution. Define $\xi_h$
+to pair to one with $t_1^h v$ in \eqref{5.3}. This is a
+coefficient functional on a graded space, with no evaluation
+of a nilpotent module at a nonzero point.
+
+On the $O,O$ bar complex, Yoneda multiplication is dual to
+deconcatenation at an $O$ cut. To justify the relative formula
+here, lift a cocycle into the bar resolution by evaluating
+its last block of letters, leaving the preceding letters
+unchanged. A cut at any vertex other than $O$ gives zero,
+and at $O$ the middle tensor ring is $\C$, so the rule is
+balanced. The end differential of the evaluated block cancels
+by the cocycle equation, proving the chain lift formula.
+It also agrees with the finite product by the bar comparison.
+
+In degree six and nonloop length eight there are exactly
+two segments since $(V_{OO})_{6,8}=0$ by \eqref{4.1}.
+Their polynomial coefficients after the cut are
+$(t_2-t_1)\C[t_1,t_2]$. The functional
+$\sum_{i+j=N}\xi_i\xi_j$ restricts the coefficient of
+total degree $N$ to the diagonal, so \eqref{1.3} holds.
+Conversely in homological degree $3r$ and nonloop length
+$4r$ consider the direct summand with $r$ copies of $v$.
+After $r-1$ cuts its coefficient space is exactly
+\begin{equation}\label{5.5}
+          \prod_{a=1}^{r-1}(t_{a+1}-t_a)
+                  \C[t_1,\ldots,t_r] .
+\end{equation}
+Represent $v$ by a three-letter bar cycle. The cuts into
+blocks of length three occur precisely at the prescribed
+segment boundaries. Changing from the initial value and
+differences to the $t_a$ is invertible, which proves the
+claim for the entire indicated ideal.
+
+In total degree $h$ the ideal \eqref{5.5} is the intersection
+of the individual diagonal ideals, since their defining
+linear polynomials are pairwise nonassociate primes. The
+annihilator of the intersection is the sum of their
+annihilators in the finite-dimensional homogeneous component.
+Each annihilator consists of the coefficient relations from
+\eqref{1.3} inserted at that adjacent pair, with arbitrary
+other letters. Thus testing on this single summand already
+excludes every further relation. The dimension is that of
+homogeneous polynomials of degree $h-r+1$ in $r$ variables,
+namely $\binom h{r-1}$. This proves theorem~\ref{1}.
+
+\section{Two additional adjoint modules}\label{sec:6}
+
+We prove theorem~\ref{2}. It is important here to compare
+extensions in the enlarged finite category itself. An equality
+in all Yangian modules would give no information about how
+many extra simple factors were needed.
+
+\subsection{The first syzygies for a finite set of simples}
+
+We explain the use of complete path algebras in this step.
+The duality with coalgebras and the completed quiver formalism
+are discussed in \cite{IMQ}. We give the details needed for
+our finite diagrams. Fix finitely many simple Yangian modules
+with determinant one and use the Lie splittings of
+\eqref{2.2}. For each ordered pair choose complements
+\begin{equation}\label{6.1}
+ C^0=\ker d^0\oplus H_0,\qquad
+ C^1=\im d^0\oplus E\oplus L_1,\qquad
+       \ker d^1=\im d^0\oplus E ,
+\end{equation}
+where $C^0$ is the space of Lie maps and $C^1$ the covariant
+arrays. Use the chosen arrows as basis of $E$. In a module
+filtered by these simples, changes of Lie splitting eliminate
+the $\im d^0$ component on each successive off-diagonal,
+since $d^0$ on $H_0$ is an isomorphism onto this image.
+For the remaining array $X+Y$ with $X$ in $E$, $Y$ in $L_1$,
+the projection onto $\im d^1$ in
+\begin{equation}\label{6.2}
+       d^1Y+c(X+Y,X+Y)=0
+\end{equation}
+solves uniquely for $Y$ as a series in the arrows starting in
+length two. The inverse of $d^1|_{L_1}$ on its image gives
+each next coefficient. The complementary components are
+relations in the completed path algebra, starting in length
+two. Denote the quotient by their closed ideal by $G$.
+
+This construction gives an equivalence with finite nilpotent
+$G$-modules. Indeed a morphism of normalized objects has a
+vertexwise scalar-block part and an $H_0$ part by Schur's
+lemma. In the $\im d^0$ projection of the intertwining
+equations the scalar-block part contributes zero, because
+$E\oplus L_1$ is a fixed complement for every pair.
+The other part is therefore $d^0$-invertibly expressed in
+terms containing that same part and at least one strictly
+triangular factor on the left or right. Iteration forces it
+to be zero. Projection to $E$ then gives precisely the arrow
+intertwining equations. Conversely these imply the equations
+for $Y$ by uniqueness. No condition that a morphism preserve
+a chosen filtration is needed. The same construction works
+with complete coefficients by reduction modulo each power of
+the arrow ideal $\rr$. In particular the functor of
+section~\ref{sec:3} gives a homomorphism
+$\rho:G\to\widehat H$, killing the new vertices and inducing
+the identity on the original arrows modulo their squares.
+One obtains it by normalizing the universal families in the
+same complements, degree by degree. Since translation adds
+the diagonal covariant $t g$ and commutes with the Lie changes
+of basis, a common shift translates only the loop coordinates
+by $t$.
+
+For reference, minimal resolutions by complete projectives
+compute finite Yoneda extensions of the vertex simples.
+Here is a justification including infinite third terms.
+Continuous duality over $\C$ exchanges inverse limits of
+finite nilpotent modules with unions of finite nilpotent
+modules on the opposite side. In the union category any
+extension with finite ends has a finite subextension. Starting
+from the source end choose finitely many lifts spanning a
+finite submodule and then lift its kernel at the next step,
+including the given target at the end. One may include
+prescribed finite subspaces by first adding their images in
+the adjacent terms. For a finite zigzag of comparison maps
+apply this argument in the direction of the arrows, including
+images already chosen. A zigzag is a line with directed edges,
+so this is a finite acyclic procedure, repeating an object
+as separate copies when necessary. Hence finite inclusion
+preserves all Yoneda groups. Duality gives the same conclusion
+for the inverse limit category.
+
+In the latter category, the projective cover is formed by
+lifting the top modulo $\rr$, taking products of the vertex
+projectives. To see this, continuous vector-space surjections
+of inverse limits split by dualizing a vector-space injection.
+Thus one can lift the full top continuously, and extend
+linearly over the algebra by the completed free module
+construction, equivalently by taking the limit of free maps
+on finite coefficient spaces. This also proves projectivity.
+Surjectivity is tested on every finite quotient by nilpotence,
+and the image is closed by duality. Iterating gives a minimal
+resolution. The dual of the top of its term in degree $q$
+is the space of continuous maps to the corresponding simple,
+hence the required Ext.
+
+In particular the first term after the vertex projective
+has one column per outgoing arrow. The second has one per
+minimal relation out of the vertex. Split the last letter
+off the relation to get its entries, as in the graded case.
+Indeed splitting the completed free path ideal this way
+identifies the next kernel modulo its radical with the
+relations modulo the closed space of positive multiples
+on either side. The quadratic coefficients of the relation
+are dual to products of two first classes, by lifting the
+projection onto an arrow summand along the first map. The
+degree-three space is the continuous dual of the top of the
+kernel of this second map. For comparison with $\widehat H$
+map the first terms by $\rho$ and lift successively through
+the exact resolution over $\widehat H$. Concretely at degree
+one split each arrow image at its last letter, and at degree
+two lift the resulting relation columns. This gives the map
+on third kernels in the direction from $G$ to $\widehat H$.
+Its dual is the restriction on Ext by projective comparison
+\cite{Weibel}. In the homogeneous case used for $H$, completing
+the graded resolution gives the same description degree by
+degree.
+
+\subsection{Four short deformations}
+
+Fix $\alpha=+$ or $-$ and adjoin just $B_\alpha$, written
+$B'$ in this proof. Let $\beta$ be the opposite sign.
+The arrays $u=g,2g$ satisfy \eqref{2.2} directly. Their
+Lie module is simple. They are distinct from $A$, whose
+traceless second mode is not proportional to $g$, as seen on
+the highest line in \cite{E}. The added arrows join $B'$
+to $O,\alpha$ in both directions, together with a loop at
+$B'$. There are no arrows to $A,D,\beta$.
+
+We give the finite tests for the arrows, relations and
+deformations used below. The Lie matrices of $B'$ are those
+of $A$ and its $u$ is the indicated scalar multiple.
+For each direction to each vertex, take the matrix units
+on the weight difference $(1,0,-1)$ and the simultaneous
+kernel of the raising actions $g_{12},g_{23}$ on Hom.
+This gives the $13$ values of all covariants. Complete by
+lowering, using $Y_{23}=[g_{21},Y_{13}]$,
+$Y_{12}=-[g_{32},Y_{13}]$ and tracelessness. Square brackets
+between different modules mean left action minus right action.
+Apply the linearization of \eqref{2.2} and subtract the
+rank of $d^0$. For $B'$ against $A,O,\alpha,\beta,D,B'$,
+in either order, the resulting first dimensions are
+$(0,1,1,0,0,1)$. Use the first kernel vector independent
+modulo $d^0$ for each new edge, using reduced row echelon
+form and free entries in row-major order. The loop is $g$.
+From $O$ to $B'$ the relation space in \eqref{2.2} is zero
+by Lie types. Between $B'$ and $\alpha$ it has dimension
+one, and the product of the loop and edge is nonzero by
+substitution. Thus the second group there is one-dimensional
+and the two orders of edge and loop give opposite products.
+For the old edges the corresponding statements follow from
+the two-path products in \cite{E}.
+
+Take the square on $O,i,\alpha,B'$ with $i=A,D$. There is
+a deformation over $\C[x]/x^4$ with no loops at first order
+and all eight edges nonzero at that order. The following
+table gives the multipliers of the ordered arrows
+$(x_{\alpha i},x_{i\alpha},x_{\alpha B'},x_{B'\alpha})$.
+All edges incident to $O$ have multiplier one. The last two
+entries are adjustments to add to the $i,B'$ loops at order
+two.
+\begin{equation}\label{6.3}
+ \begin{array}{c|c|rrrr|rr}
+ \alpha&i&&&&&i&B'\\ \hline
+ +&A&1&-4/9&-3/4&6&0&0\\
+ +&D&1&4/9&3/4&6&-6/5&1/2\\
+ -&A&1&-4/9&-3/8&18&-13/12&13/12\\
+ -&D&1&4/9&3/8&18&13/60&-11/12
+ \end{array}
+\end{equation}
+Here is a means of verifying both orders without inferring a
+third lift from the second. Let $X$ be the first-order array
+of each row. For each block $v,w$ stack the two components
+of $c$ in \eqref{2.2}. Take
+\[
+ Y_{vw}=\operatorname{solve}\big(d^1_{vw},-c(X,X)_{vw}\big).
+\]
+The solve uses the first independent columns and then the
+first independent rows of those columns, inverting that
+square submatrix and setting other coordinates to zero.
+The residual on all rows is zero. Put $E_i,E_{B'}$ equal
+to the diagonal loop arrays supported at the indicated
+vertices. Form the three columns
+\[
+        (c(X,Z)+c(Z,X))_{vw},\qquad Z=E_i,E_{B'},Y
+\]
+and multiply by a basis of the left nullspace of $d^1_{vw}$.
+Stacking over all sixteen blocks gives a matrix of rank two
+on the first two columns. The last column plus the linear
+combination of the first two with the final entries in
+\eqref{6.3} is zero. Correct $Y$ accordingly and apply
+the same solve to the negative cubic expression. This proves
+\eqref{3.1} through order three. All matrices in this test
+are specified by the two tensor representations and the
+Lie basis of section~\ref{sec:3}. In particular a common
+translation $t$ gives a test over $\C[[t]][x]/x^4$ with
+unchanged first edge coefficients. Conjugation to the
+coordinates \eqref{6.1} preserves those coefficients because
+the first-order array already lies in $E$.
+
+For subsequent use record the products of two new or old edge
+coefficients through the three intermediate vertices
+$A,D,B'$. The rows for the two squares and the full five-point
+family, in that order, are
+\begin{equation}\label{6.4}
+ M_{O\alpha}=\bmat{-4/9&0&b\\0&4/9&b\\1&1&0},\qquad
+ M_{\alpha O}=\bmat{1&0&-c\\0&1&c\\1&1&0},
+\end{equation}
+where $(b,c)=(6,3/4)$ for $+$ and $(18,3/8)$ for $-$.
+In each matrix the first two rows span the third. The unique
+minimal relation in the respective ordered pairs has quadratic
+coefficients proportional to
+\begin{equation}\label{6.5}
+\begin{array}{c|rrr}
+ O+&27&-27&2\\
+ +O&9&-9&12\\
+ O-&162&-162&4\\
+ -O&9&-9&24
+\end{array}
+\end{equation}
+using the appropriate $B'$. Indeed the second group is
+one-dimensional by the nonzero old product and degree-two
+injection. Its relation must annihilate the two rows in
+\eqref{6.4}, and the old product gives a nonzero quadratic
+part. This proves the assertion by taking the one-dimensional
+orthogonal complement.
+
+\subsection{Images of third kernels}
+
+We first describe the coordinate that detects each extra
+class on the five-point side. In the resolution of $O$ over
+$H$ the second term has one summand per sign, with columns
+$(p_{\gamma A},-p_{\gamma D})^t$ for $\gamma=+,-$.
+For $h\ge0$ write $w_{\gamma,h}$ for the common path
+$p_{OA}T_A^h p_{A\gamma}=p_{OD}T_D^h p_{D\gamma}$.
+In the third kernel the column
+\begin{equation}\label{6.6}
+                       (w_{+,h},-w_{-,h})^t
+\end{equation}
+is killed by the differential, by the mixed path rule.
+It is minimal. There is no kernel with coefficients of
+nonloop length zero, by independence of the edge rows.
+At length one, at target $i\in I$, the component with
+initial neighbor $i$ in the first projective term separates
+the two single-edge returns at $i$. Their independence with
+any fixed loop power forces both coefficients to vanish.
+No loop is available at target $O$. Thus a radical multiple
+cannot give \eqref{6.6}. These vectors account for the whole
+$O,O$ top by \eqref{5.4}. In the analogous calculation for
+source $\alpha$ and target $\alpha$ the class at nonloop
+length four and loop length zero is exactly the column of
+\eqref{4.3}, with nonzero component at $O$. Indeed on the
+loop-free slice the maps are those of $B$, since every
+other relation starting at $\alpha$ involves a loop.
+Thus vanishing of this length-two coefficient at $O$ suffices
+to kill the extra top component.
+
+Now take the six-point algebra $G$ of \eqref{6.2} for fixed
+$\alpha$. Use $r_{vp}$ for the entry in the row of the
+arrow from the source to $p$ in a minimal relation column
+ending at $v$. For source $O$ the only relation columns
+are the two signs. This follows from the degree-two
+calculations above and the absence of a second group to
+$B'$. A third kernel element ending at $O$ has coefficients
+$y_\alpha,y_\beta$ with
+\begin{equation}\label{6.7}
+             y_\alpha r_{\alpha p}+y_\beta r_{\beta p}=0
+                     \qquad(p=A,D,B').
+\end{equation}
+Evaluate on either square, retaining the common translation
+$t$. The $\beta$ vertex is absent. The entry
+$r_{\alpha B'}$ starts with $x$ times a unit in $\C[[t]]$,
+by \eqref{6.5} and the nonzero edge on that square.
+The series $y_\alpha$ runs from $\alpha$ to $O$ and starts
+at order at least two in $x$. Equation \eqref{6.7} modulo
+$x^4$ forces its $x^2$ coefficient to vanish on both squares.
+
+In more detail, lift $y_\alpha$ to a path series. Its two-edge
+terms run through $A,D,B'$ with any number of intervening
+or endpoint loops. At order two the loops act by $t$ and
+the edges by their linear terms, so its coefficient is the
+appropriate row of $M_{O\alpha}$ applied to a single vector
+of three series in $t$. Longer walks cannot contribute.
+The first two rows kill this vector, hence so does the third.
+In the five-point algebra there is just one mixed path of
+this length from $\alpha$ to $O$ for each loop degree,
+detected by the full test. Thus $\rho(y_\alpha)$ has zero
+component in nonloop length two for every loop power.
+
+For clarity, the comparison at the second term can mix the
+two relation columns only by positive nonloop lengths, since
+their vertices differ. The diagonal entry at $\alpha$ is
+a series in its loop plus positive nonloop terms. Both
+$y$'s already require two edges. Thus the vanishing just
+proved persists in that component of the comparison column.
+Every vector in \eqref{6.6} has a nonzero $\alpha$ component.
+Equivalently the leading kernel equation in $H$ sets the two
+mixed coefficients to opposite values at every $h$.
+Consequently the map of third kernels is zero on this top,
+and dualizing kills all the $\xi_h$.
+
+Finally take source and target $\alpha$. The relation columns
+end at $O,\beta$ and at $i=A,D,B'$. The first two correspond
+to pairs of nonloops. Each $i$ column has the quadratic
+part $T_i p_{i\alpha}-p_{i\alpha}T_\alpha$, up to a unit,
+by the loop product. There is no column at $\alpha$ itself.
+In a third kernel element with coefficients $y_v$, the
+equation at the row of $T_\alpha$ forces every $y_i$ to
+have zero linear part. Indeed its degree-two contribution
+would be a combination of the three single-edge returns
+at $\alpha$, independent since there is no second group
+there. All other coefficients in this equation require
+at least two edges and a positive relation entry.
+
+Evaluate on either square at $t=0$, in the row of
+$p_{B'\alpha}$. The term at $\beta$ is absent. For each
+$i$, $y_i$ starts at order at least two. The corresponding
+relation entry has order at least two as well, since a
+possible linear letter between $B'$ and $i$ can only be a
+loop and all loops start at order two on these squares.
+The only remaining cubic contribution is the quadratic
+part of $y_O$ times the nonzero linear term of $r_{OB'}$.
+Thus $y_O$ has zero quadratic value on both squares.
+The second matrix of \eqref{6.4} gives zero on the full
+family. This kills the length-two, loop-free coefficient
+of $\rho(y_O)$. Under the comparison of second terms no
+other column can change this coefficient, since it has
+a different endpoint and every $y_v$ has length at least
+two. By the preceding description of the $\alpha$ top
+this proves vanishing of the extra same-sign class.
+
+The two choices of $\alpha$ now kill the full kernel of
+theorem~\ref{1}. All classes with nonzero independent images
+in $\calC$ remain independent at every intermediate stage.
+This proves the exact image statement of theorem~\ref{2}.
+
+\section{Conclusion}\label{sec:7}
+
+A single vertex with trivial spectral translation changes
+the homology of a tensor product of a path algebra with a
+polynomial line. The corresponding bar cuts retain differences
+of neighboring spectral variables. At the trivial vertex they
+produce the full family \eqref{1.2} and the diagonal relations
+\eqref{1.3}. Allowing one additional adjoint module supplies
+two independent square tests and removes this entire family.
+Allowing both adjoints also removes the two remaining extra
+third classes between the original simples. The assertion
+concerns the image from the five-simple category. No equality
+of the higher groups of the seven-simple category with the
+full Yangian groups is needed or implied.
+
+\begin{thebibliography}{99}
+
+\bibitem{E}
+W.~Zeng,
+\href{https://fresent2.github.io/papers/second-yangian-extensions/}{\emph{Second extensions at a Yangian resonance}}, preprint (2026).
+
+\bibitem{MNO}
+A.~Molev, M.~Nazarov and G.~Olshanski,
+Yangians and classical Lie algebras,
+Russian Math. Surveys \textbf{51} (1996) 205. \arx{hep-th/9409025}.
+
+\bibitem{A}
+W.~Zeng,
+\href{https://fresent2.github.io/papers/finite-yangian-extensions/}{\emph{Finite extensions of Yangian modules}}, preprint (2026).
+
+\bibitem{Keller}
+B.~Keller, Introduction to $A$-infinity algebras and modules,
+Homology Homotopy Appl. \textbf{3} (2001) 1. \arx{math/9910179}.
+
+\bibitem{C}
+W.~Zeng,
+\href{https://fresent2.github.io/papers/yangian-cubic-relation/}{\emph{A cubic relation at Yangian resonances}}, preprint (2026).
+
+\bibitem{Hochschild}
+G.~Hochschild, Relative homological algebra,
+Trans. Amer. Math. Soc. \textbf{82} (1956) 246.
+
+\bibitem{Weibel}
+C.A.~Weibel, \emph{An Introduction to Homological Algebra},
+Cambridge Stud. Adv. Math. \textbf{38},
+Cambridge University Press (1994).
+
+\bibitem{IMQ}
+K.~Iusenko, J.W.~MacQuarrie and S.~Quirino,
+A functorial approach to Gabriel $k$-quiver constructions for
+coalgebras and pseudocompact algebras,
+Bull. Braz. Math. Soc. (N.S.) \textbf{52} (2021) 697. \arx{1905.09886}.
+
+\end{thebibliography}
+\end{document}

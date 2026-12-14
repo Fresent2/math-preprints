@@ -1,0 +1,794 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{jheppub}
+\usepackage{amsthm,mathtools,booktabs,microtype}
+\usepackage{hyperref}
+\makeatletter
+\renewcommand{\@fpheader}{}
+\makeatother
+\renewcommand{\afterLogoSpace}{}
+\toccontinuoustrue
+\renewcommand{\beforetochook}{\vspace{2.1em}\thispagestyle{empty}}
+\renewcommand{\afterTocRuleSpace}{\clearpage}
+\setcounter{tocdepth}{1}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,
+ pdfborder={0 0 0}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\La}{\Lambda}
+\newcommand{\gl}{\mathfrak{gl}}
+\newcommand{\sll}{\mathfrak{sl}}
+\newcommand{\n}{\mathfrak n}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\spec}{\operatorname{Spec}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\bA}{\bar A}
+\newcommand{\bB}{\bar B}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1.3em}
+\raggedbottom
+
+\newcommand{\bino}[2]{\binom{#1}{#2}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Ker}{\operatorname{ker}}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\dlt}{\partial}
+\newcommand{\Zs}{\mathcal Z}
+\title{Rank gaps for a hook representation}
+\author{Wentao Zeng}
+\preprint{13 December 2026}
+\abstract{We determine all ranks in the mixed reflection equation
+for a rank-one square-zero vector seed and the hook $(2,1,1)$
+in every dimension $N\ge4$. At the larger jump in dimension
+there are $(N-2)^2$ free lower coefficients. We show that the
+rank set is a union of explicit integer intervals with nine
+individual deletions over four dimensions. The reduction uses
+the second elementary symmetric polynomial of three commuting
+copies of a matrix. On the invertible part a loss of rank is
+controlled by zero sums of three reciprocal eigenvalues.
+Square-zero limits and two pairs of reciprocal values suffice
+to prove the interval formula in all sufficiently large
+dimensions.}
+\keywords{Reflection equations, Schur functors, nilpotent orbits, rank spectra}
+\hypersetup{pdfauthor={Wentao Zeng},
+  pdftitle={Rank gaps for a hook representation}}
+\input{mathchars.tex}
+\begin{document}
+\maketitle
+
+\section{Introduction}
+
+Can a fixed mixed reflection equation with a growing number of
+free parameters have a rank set described by a few integer
+endpoints? Consider the hook $(2,1,1)$ in dimension $N=m+2$.
+At one spectral point its lower solution space has dimension
+$m^2$. Even the rank of the coefficient matrix, together with
+the dimensions of the extremal images, leaves an ambiguity.
+For instance in dimension six two invertible middle matrices
+give mixed maps of ranks $36$ and $30$.
+
+The rational evaluation and its reflected action arise from the
+vector crossing and fusion \cite{MNO,Poulain,Young}. The analysis
+of spectral jumps in \cite{Forest,Partners} determines their
+locations and reduces the rank problem to simultaneous maps.
+One can use arbitrarily shaped input diagrams in the closed
+string formula of \cite{Exact}. Here the hook admits a much
+shorter calculation. We determine the lower map explicitly on
+the kernel of exterior multiplication. After the two extremal
+pieces have been separated, a single operator on a symmetric
+cube controls the remaining rank loss.
+
+The rank criterion for a fixed coefficient matrix is
+\eqref{4.3}. Its nonzero spectral part involves an additive
+relation between three reciprocals. We use the number of
+such relations to construct intervals of ranks. A degeneration
+argument proves that higher coefficient ranks cannot contribute
+to the gaps below these intervals. The resulting formula in
+theorem~\ref{1} contains no search over matrices, partitions
+or eigenvalues.
+
+\section{The rank set}
+
+Use the complex field, $V=\C e\oplus Q\oplus\C f$,
+$\dim Q=m\ge2$, $N=m+2$ and $Jf=e$, with $J$ zero on
+$\C e\oplus Q$. This represents every rank-one square-zero
+seed up to conjugacy. Let $F=L_{(2,1,1)}V$ with Lie action
+$\rho$ and put $C=\sum E_{ij}\otimes\rho(E_{ji})$.
+For the incoming matrix $1+C/(z+t)$ use the reflected matrix
+obtained by inversion at $-z$. After clearing primitive scalar
+factors at fixed $t$, the mixed equation is
+\[
+ J(z+C+t)T(z-C-t)=(z-C-t)T(z+C+t)J
+\]
+with $J$ and $T$ on different legs \cite{Young,Exact}.
+Thus the space under study is
+\begin{equation}\label{2.1}
+ \cH(t)=\{T\in\End F:[JC+CJ,T]=0,\quad
+             [J,(C+t)T(C+t)]=0\}.
+\end{equation}
+Write $\cR(t)=\{\rk T:T\in\cH(t)\}$.
+All intervals below contain integers only.
+
+Put $q=\binom m2$, $s=\lfloor m/2\rfloor$ and define
+\begin{align}
+ p_l&=l\left(1+\binom{m+1}2\right)-\binom{l+2}3,\qquad
+ w_l=\binom{m-l}2,\notag\\
+ U_l&=p_l+2q-w_l,\qquad
+ B_l=U_l-w_l-\binom{l+2}3,\qquad 0\le l\le m .
+ \label{2.2}
+\end{align}
+Let $G_m$ be empty except for
+\begin{equation}\label{2.3}
+ G_3=\{12,13\},\quad G_5=\{46,47,48,51\},\quad
+ G_7=\{114,115\},\quad G_8=\{182\}.
+\end{equation}
+
+\begin{theorem}\label{1}
+For $t\notin\{-1/2,1\}$ the rank set is $[0,q]$. At $t=1$
+one adds the single rank $2q+m+\binom m3$. At the other point,
+\begin{equation}\label{2.4}
+ \boxed{\displaystyle
+ \cR(-1/2)=
+ \left(\bigcup_{l=0}^{s-1}[B_l,U_l]\ \cup\ [B_s,U_m]\right)
+ \setminus G_m .}
+\end{equation}
+The dimensions of the solution spaces in these three cases
+are $q^2$, $q^2+1$ and $q^2+m^2$, respectively.
+\end{theorem}
+
+In particular $[B_0,U_0]=[0,q]$. The number of missing integers
+between the successive intervals ending at $U_{l-1}$ and
+starting at $B_l$, for $1\le l\le s$, is
+\begin{equation}\label{2.5}
+ \max\left\{0,(m-l)(l+2)-\binom{l+2}{3}\right\}.
+\end{equation}
+It is positive exactly for $l(l+1)<6(m-l)$.
+Indeed both endpoints are increasing up to $s$ by
+\eqref{2.2}. For $m=5$ the complete exceptional spectrum
+at $-1/2$ is
+\[
+ [0,10]\cup[22,29]\cup[38,45]\cup[49,50]\cup[52,65].
+\]
+An added full column of height $N$ changes $C$ to $C+1$.
+The same statements hold with both exceptional values shifted
+by $-1$ for each added column.
+
+\section{Reduction of the two commutators}
+
+Let $A$ denote the position of $e$ and $B$ the position of $f$.
+On $F$ use the notation $E_{ab}$ also for $\rho(E_{ab})$ and
+put $H_X=E_{XX}$. By the exterior Pieri rule \cite{FH} we can
+take
+\begin{equation}\label{3.1}
+ F=\ker\big(V\otimes\Lambda^3 V\longrightarrow\Lambda^4 V\big).
+\end{equation}
+Write $F_{ab}$ for the space with $a$ letters $e$ and $b$ letters
+$f$. Each number is at most two. In particular
+$F_{02}$ and $F_{20}$ are copies of $W=\Lambda^2 Q$.
+
+\begin{lemma}\label{2}
+Every solution splits into components increasing $a$ by $j$
+and decreasing $b$ by $j$, for $j=1,2$. The component $j=2$
+is an arbitrary map $F_{02}\to F_{20}$. On the first
+commutant the second constraint for a component $j$ reduces to
+\begin{equation}\label{3.2}
+ D_A T=T D_B,\qquad
+ D_X=(H_X+t)(H_X-j+t)+\sum_{i\ne X}E_{iX}E_{Xi}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The entries of $JC+CJ$ impose commutation with
+$E_{AB}, E_{Ai}, E_{iB}$ for $i$ in $Q$, and $H_A+H_B$.
+Scaling the first letter rescales $J$, so the components
+satisfy the equations separately. The first commutant has
+no negative shifts and only scalars in shift zero. Indeed
+choose any highest vector for the middle $\gl_m$ within this
+commutant at shift $j$. Under conjugation it is a highest
+vector for $\gl_N$ of weight $(j,\eta,-j)$, since the three
+other raising blocks already annihilate it. Dominance gives
+$j\ge0$ and $\eta=0$ when $j=0$. Complete reducibility
+and Schur's lemma give the scalar assertion.
+
+A nonzero scalar solution would make $(C+t)^2$ commute with
+$J$ on the vector leg. By diagonal covariance it would commute
+with all conjugates of $J$, which span $\sll_N$. Schur's lemma
+first on $V$ and then on $F$ would make it scalar. The three
+addable contents $2,0,-3$ give three distinct eigenvalues
+of $C$ by Pieri and the quadratic Casimir \cite{FH}. They
+cannot all have the same shifted square.
+
+Write $K=(C+t)T(C+t)$. It commutes with the simultaneous
+raising blocks listed above. If $K_{AA}=K_{BB}$, commuting
+this equality with $E_{Ai},E_{iB},E_{AB}$ on $F$ gives
+$K_{iA}=K_{Bi}=K_{BA}=0$ by covariance. These are exactly
+the remaining entries needed for $[J,K]=0$.
+Expand the diagonal equality. For $i\ne A$, $E_{Ai}$
+commutes with $T$ and for $i\ne B$, $E_{iB}$ does also.
+Moving them across and using the two shifts gives
+\eqref{3.2}. The extremes $F_{02},F_{20}$ have the same
+complementary diagram $(1,1)$ at occupation two. The operators
+on the two sides are equal scalars there, by the Casimir
+formula below. Any map between the extremes extended by zero
+commutes with the raising blocks and $H_A+H_B$, as asserted.
+\end{proof}
+
+For $X=A,B$ write $\Omega_{\bar X}$ for the quadratic Casimir
+on the letters different from $X$. On the full module its
+counterpart has value $4N-4$. Thus
+\[
+ 2\sum_{i\ne X}E_{iX}E_{Xi}=4N-\Omega_{\bar X}-H_X^2-NH_X.
+\]
+This follows by separating the terms in $\sum E_{ij}E_{ji}$
+and using the central weight four. At $j=1$ only the
+following entries are relevant. The complementary types
+follow by interlacing, and the eigenvalues use
+$\sum_i \nu_i(\nu_i+n+1-2i)$ for $\gl_n$.
+\begin{equation}\label{3.3}
+ \begin{array}{c|ccc}
+ (H_X,\nu)&(1,(2,1))&(1,(1,1,1))&(2,(1,1))\\ \hline
+ D_X-t(t-1)&1+2t&4+2t&2+4t
+ \end{array}
+\end{equation}
+
+
+Take a basis $v_i$ of $Q$ with dual basis $v_i^*$. Define
+$\partial w=\sum_i v_i\otimes\iota_{v_i^*}w$ on exterior powers
+and $\pi(v\otimes u)=v\wedge u$. For $v\in Q$ let
+$L_v u=v\wedge u$. Parameterize $F_{11}$ by
+$(p,z)\in W\oplus(Q\otimes Q)$, where $z=\sum v\otimes u$,
+using
+\begin{equation}\label{3.4}
+ e\otimes f\wedge p+
+ f\otimes e\wedge(p+\pi z)+
+ \sum v\otimes e\wedge f\wedge u .
+\end{equation}
+We omit parentheses around the exterior factors.
+Represent $F_{02}$ by $f\otimes f\wedge w$ and $F_{20}$ by
+$e\otimes e\wedge w$. Represent $F_{12},F_{21}$ by
+$f\otimes e\wedge f\wedge u$ and $e\otimes e\wedge f\wedge u$,
+respectively. Finally identify $F_{01}$ with $Q\otimes W$
+by $v\otimes f\wedge w+f\otimes v\wedge w$ and use $e$
+in place of $f$ for $F_{10}$. These formulas give all the
+specified spaces by separating the first factor in \eqref{3.1}.
+
+\begin{proposition}\label{3}
+A shift-one solution is determined by $S\in\End Q$ and
+$P\in\End W$. Its four blocks, in the preceding coordinates, are
+\begin{align}
+ F_{12}\longrightarrow F_{21}:&\quad u\longmapsto Su,\notag\\
+ F_{02}\longrightarrow F_{11}:&\quad
+ w\longmapsto(p,z),\qquad p=Pw,\quad
+ z=\partial p-(1\otimes S)\partial w,\notag\\
+ F_{11}\longrightarrow F_{20}:&\quad
+ (p',z')\longmapsto (4P-\pi(1\otimes S)\partial)p'
+                    +\pi(1\otimes S)z',\notag\\
+ F_{01}\longrightarrow F_{10}:&\quad
+ v\otimes w\longmapsto v\otimes(p+\pi z)+(1\otimes L_v)z .
+ \label{3.5}
+\end{align}
+At $t=-1/2$ one has $P=0$ and arbitrary $S$.
+At $t=1$ one has $S=c\id_Q$ and $P=3c\id_W/4$.
+There are no other nonzero shift-one solutions.
+\end{proposition}
+\begin{proof}
+Write $E_{A\phi}$ for the transfer given by $\phi\in Q^*$
+and $E_{vB}$ for the transfer given by $v\in Q$.
+Commuting the former through the second block in \eqref{3.5}
+gives
+\[
+  -\iota_\phi p+(\phi\otimes1)z=-S\iota_\phi w .
+\]
+This fixes $z$. The image of $F_{12}$ under $E_{vB}$ is the
+part $(0,v\otimes u)$ of $F_{11}$. Its images span the
+second coordinates and force the term $\pi(1\otimes S)z'$.
+Commuting $E_{AB}$ on $F_{02}$ fixes the first coordinates
+because its action on \eqref{3.4} gives $2p+\pi z$.
+Commuting $E_{vB}$ on $F_{02}$ gives the last block.
+
+For sufficiency the remaining square starts at $F_{01}$.
+There $E_{A\phi}$ gives
+$(\phi(v)w,-v\otimes\iota_\phi w)$ in $F_{11}$.
+On a vector $y\in Q\otimes W$ in $F_{10}$ it gives
+$(\phi\otimes1)y+\iota_\phi\pi y$, with $\pi$ now
+exterior multiplication to degree three. For the last line of
+\eqref{3.5}, $\pi y=v\wedge p$. Both paths give
+$\phi(v)(2p+\pi z)-v\wedge S\iota_\phi w$. All other
+commutations either follow by brackets or have zero targets
+by occupation. The possible source spaces are exhausted since
+$F_{22}=0$.
+
+For the second constraint apply \eqref{3.3} first to the map
+out of $F_{02}$. In $F_{11}$ the complementary $(2,1)$ for
+$A$ is given by $p=0$. The alternating summand is given by
+$z=-\partial p/3$. Indeed with one $e$, separation of that
+letter identifies the space with
+$\bar A\otimes\Lambda^2\bar A$ where $\bar A=Q\oplus\C f$.
+The coefficient of $e$ in the first slot is exterior
+multiplication. The alternating inclusion is the coproduct
+of $f\wedge w$, giving $(3w,-\partial w)$ in
+\eqref{3.4}. For $B$ the analogous alternating input is
+$(w,\partial w)$, and its complement has $p+\pi z=0$.
+
+The last eigenvalue of \eqref{3.3} agrees with the first at
+$-1/2$ and with the second at $1$. In the first case $P=0$.
+The third block kills the alternating input. In the second
+case
+\[
+                 (1\otimes S)\partial=\tfrac43\partial P.
+\]
+Preservation of alternating tensors by $1\otimes S$ forces
+$S$ to be scalar. In fact the coefficient on $v_i\otimes v_i$
+for $\partial(v_i\wedge v_j)$ forces every off-diagonal
+entry to vanish, and the two cross coefficients equate all
+diagonal entries. This yields $P=3c\id/4$, and the third
+block becomes $c(p'+\pi z')$. Outside these points both
+$p,z$ vanish identically, forcing $P=S=0$.
+
+The first block connects equal last entries of \eqref{3.3}.
+At $-1/2$ the fourth block kills $\partial\Lambda^3 Q$ and
+takes values in $\ker\pi$, as seen by symmetrizing the
+first two factors in \eqref{4.1} below. At $1$ it is
+$c\,\partial(v\wedge w)/4$. Thus only equal types are
+connected on this block, proving sufficiency at both points.
+\end{proof}
+
+At $t=1$ and $c\ne0$, the two extremal blocks have ranks
+$q$ and the remaining two have ranks $m$ and $\binom m3$.
+The arbitrary top map adds no rank since the third block is
+onto $F_{20}$. This proves the assertions in theorem~\ref{1}
+outside $-1/2$ and all the dimension assertions.
+
+\section{A symmetric cube and reciprocal eigenvalues}
+
+Take $t=-1/2$. For $S$ in proposition~\ref{3} let
+$l=\rk S$, $L=\im S$, $D=S|_L$ and write $D_i$ for the action
+in the $i$th position of $L^{\otimes3}$. On $\Sym^3 L$ put
+\[
+ e_2(D)=D_1D_2+D_1D_3+D_2D_3,\qquad
+ \kappa(S)=\dim\ker e_2(D).
+\]
+The fourth block of \eqref{3.5} is
+\begin{equation}\label{4.1}
+ -(1\otimes\pi)(1+(12))(1\otimes1\otimes S)(1\otimes\partial).
+\end{equation}
+
+\begin{lemma}\label{4}
+The sum of the ranks of the first and fourth blocks in
+\eqref{3.5} is
+\begin{equation}\label{4.2}
+                    M=p_l-\kappa(S).
+\end{equation}
+For this fixed $S$, varying the whole top map gives precisely
+\begin{equation}\label{4.3}
+             [\,U_l-w_l-\kappa(S),\ U_l-\kappa(S)\,].
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $Z$ be the kernel of multiplication from
+$\Sym^2 Q\otimes Q$ to $\Sym^3 Q$. The image of
+$(1+(12))(1\otimes\partial)$ is exactly $Z$. It lies there
+by total symmetrization and has kernel $\Lambda^3 Q$, since
+the last pair was already alternating. The dimensions then
+agree. On $\Sym^2 Q\otimes Q$ the kernel of $1\otimes\pi$
+is $\Sym^3 Q$. Thus the rank of \eqref{4.1} is the dimension
+of $(1\otimes S)Z$ minus its intersection dimension with
+$\Sym^3 Q$, using $1$ here for $\Sym^2 Q$.
+
+Modulo $\ker S$, multiplication is the only obstruction to
+lifting a vector of $\Sym^2 Q\otimes L$ to $Z$.
+More explicitly, lift the last position through $S$ and
+multiply symmetrically. Changing the lift changes the result
+by $\Sym^2 Q\cdot\ker S$, the full kernel of reduction to
+$\Sym^3(Q/\ker S)$. The obstruction map is onto. Hence
+\[
+ \dim(1\otimes S)Z=\binom{m+1}{2}l-\binom{l+2}3 .
+\]
+A symmetric tensor in $\Sym^2 Q\otimes L$ lies in $\Sym^3 L$.
+Identify $Q/\ker S$ with $L$ by $S$. On such a tensor the
+obstruction map becomes the symmetrization of
+$D\otimes D\otimes1$, namely $e_2(D)/3$. This proves
+\eqref{4.2} after adding $l$.
+
+The second block in \eqref{3.5} has kernel $\Lambda^2\ker S$
+and the third has image $Q\wedge\im S$. Both have rank
+$b=q-w_l$. In the remaining two-by-two corner the top can
+induce any map from the kernel of the second block into the
+cokernel of the third, by lifting and extension. This adds
+any integer from zero to $w_l$ to $M+2b$.
+Substitution gives \eqref{4.3}.
+\end{proof}
+
+
+Decompose $D=A\oplus Z$ on its invertible and nilpotent
+primary parts. Here $Z$ denotes the nilpotent operator.
+Write $h=\dim A$ for the dimension of its invertible partner.
+For a nilpotent $Z$ put
+\[
+ b_2(Z)=\dim\ker(Z_1+Z_2)|_{\Sym^2},\qquad
+ b_3(Z)=\dim\ker e_2(Z)|_{\Sym^3}.
+\]
+Use zero for both numbers on the zero space.
+Set $T_a=\binom{a+1}2$.
+
+\begin{lemma}\label{5}
+One has
+\begin{equation}\label{4.4}
+ \kappa(S)=b_3(Z)+h b_2(Z)+c(A),\qquad
+ c(A)=\dim\ker\left(\sum_{i=1}^3(A^{-1})_i\right)\Big|_{\Sym^3}.
+\end{equation}
+Over all invertible $A$ of size $h$,
+\begin{equation}\label{4.5}
+ \{T_a b+c:a,b\ge0,\ a+b\le h,\ 0\le c\le
+       \max(0,h-a-b-1)\}
+ \ \subseteq\ \{c(A)\}\ \subseteq\
+ [0,\max_{0\le a\le h}T_a(h-a)] ,
+\end{equation}
+where the parameters on the left are integers.
+\end{lemma}
+\begin{proof}
+On three invertible factors extract $A^{\otimes3}$ from
+$e_2(A)$. With two invertible factors the remaining operator
+after extracting their product is the identity plus a
+nilpotent. With one invertible factor, extract $A$ and work
+over the commutative algebra generated by $R=A^{-1}$.
+The operator on the other two factors is
+$Z_1+Z_2+RZ_1Z_2$. It factors as
+\[
+ (1+RZ_1/2)(1+RZ_2/2)
+ \left(\frac{Z_1}{1+RZ_1/2}+\frac{Z_2}{1+RZ_2/2}\right).
+\]
+The first two factors together are invertible and symmetric.
+On each Jordan chain the transformation $Z\mapsto Z/(1+RZ/2)$
+is a similarity over that algebra. Apply the successive powers
+of the transformed operator to a cyclic vector. The basis change
+is triangular with diagonal one. Use the same change on the
+two factors, so it respects symmetry. This gives $h b_2(Z)$.
+Three nilpotent factors give the remaining term in
+\eqref{4.4}.
+
+Triangularize $A^{-1}$ and count unordered triples, allowing
+repetition of each index, whose diagonal entries sum to zero.
+This bounds the kernel above and gives equality for a diagonal
+matrix. Apply a real linear functional on $\C$ nonzero on
+all the entries and order by increasing absolute projected
+value. In each zero triple the two smaller entries have one
+sign and the largest has the opposite sign. For a given
+position $i$ let $d_i$ count earlier positions of opposite
+sign. The number of triples is at most $\sum_i T_{d_i}$.
+For three successive runs of signs $+,-,+$, fix the total
+size of the two positive runs and vary the first size.
+Their contributions are affine in that size and the intervening
+one is convex. All later contributions are unchanged.
+Moving to an endpoint cannot decrease the maximum. The same
+holds for $-,+,-$. Iteration leaves at most two runs,
+giving the upper bound in \eqref{4.5}.
+
+For the lower bound use reciprocal eigenvalues $x$ repeated
+$a$ times and $-2x$ repeated $b$ times. A further pair $y$,
+$-2y$ with multiplicities $1,c$ contributes $c$ when $c>0$.
+Choose $x,y$ and all unused values linearly independent over
+$\mathbb Q$, with the indicated repetitions and multiples
+understood. No other triple contributes.
+\end{proof}
+
+For instance $m=4$ and $S=\id$ give $\kappa=0$. Taking
+$S=\operatorname{diag}(2,2,-1,-1)$ gives $\kappa=6$.
+Formula \eqref{4.3} gives the two ranks $36$ and $30$.
+This difference persists with no freedom at the extremes,
+since $l=m$.
+
+\section{The interval endpoints}
+
+We first prove a lower bound uniform in the higher coefficient
+ranks. Denote the shift-one solution by $T(S)$, with zero top.
+
+\begin{lemma}\label{6}
+For $s=\lfloor m/2\rfloor\ge4$ and $\rk S\ge s$ one has
+$\rk T(S)\ge B_s$.
+\end{lemma}
+\begin{proof}
+Suppose no eigenspace of $S$ has dimension greater than $m-s$.
+There exists an $s$-plane $P$ with no nonzero $v\in P$
+satisfying $Sv\in P$. For noneigenlines the incidence dimension
+is at most $m-1+(s-2)(m-s)$, since $P$ must contain a specified
+two-plane. For eigenlines it is at most
+$m-s-1+(s-1)(m-s)$. Both are less than $s(m-s)$.
+Scale $P$ by $t$ and a fixed complement by one, calling this
+change of basis $g_t$. The limit of $t g_t S g_t^{-1}$ at
+zero has just the block from $P$ to the complement, of rank
+$s$ and square zero. Formula \eqref{3.5} is equivariant for
+$\GL(Q)$ and linear in $S$. Rank cannot increase at the limit.
+There $D=0$ on a space of dimension $s$, so \eqref{4.3}
+with zero top gives $B_s$.
+
+Otherwise the large eigenspace has a nonzero eigenvalue
+$\lambda$, since $\dim\ker S\le m-s$. Choose $s$ of its
+eigenvectors in $L$ and triangularize $D$ with these first.
+Let $y$ count the occurrences of $-\lambda/2$ among
+the other $t=l-s$ diagonal entries.
+By taking triples of the first $s$, two of them with a
+nonexceptional remaining entry, or one with two exceptional
+entries, respectively, we obtain
+\begin{equation}\label{5.1}
+ \rk e_2(D)\ \ge\ H+T_s(t-y)+sT_y
+       \ \ge\ \frac{2Ht}{m-s},\qquad H=\binom{s+2}3 .
+\end{equation}
+Indeed $T_s\ge2H/s$ for $s\ge4$, $sT_y\ge H(y/s)^2$
+and $1+x^2\ge2x$. The sequence $B_l$ is concave,
+as $B_l-B_{l-1}=(m^2+5m+2-2l^2-6l)/2$.
+Also $B_m=B_s-2H$ for both parities of $m$.
+By \eqref{4.3}, $\rk T(S)=B_l+\rk e_2(D)$.
+Interpolation between $s$ and $m$ now proves the bound.
+\end{proof}
+
+\begin{proposition}\label{7}
+For $l\le m-l$, all ranks at that fixed coefficient rank
+form $[B_l,U_l]$. For $m\ge11$ the union over $s\le l\le m$
+is $[B_s,U_m]$.
+\end{proposition}
+\begin{proof}
+Write $n=m-l$, $w=\binom n2$. Choose $S$ with $v$ zero
+Jordan blocks of size two, $h=l-v$ nonzero diagonal entries,
+and $n-v$ zero blocks of size one. Here $0\le v\le\min(l,n)$.
+Then $Z$ is zero on dimension $v$ and \eqref{4.4} becomes
+\begin{equation}\label{5.2}
+ \kappa=A_v+c(A),\quad
+ A_v=\binom{v+2}3+(l-v)T_v,\qquad
+ A_{v+1}-A_v=(v+1)(l-v).
+\end{equation}
+By \eqref{4.3}, successive attainable values of $\kappa$ at
+distance at most $w+1$ give intervals with no intervening gap.
+If $l\le n$ the largest step in \eqref{5.2} is at most
+$\lfloor(l+1)^2/4\rfloor\le w+1$. Use $c(A)=0$ and go from
+zero to $A_l=\binom{l+2}3$. These are the absolute bounds on
+$\kappa$, proving the first assertion.
+
+For $l>n$ and $m\ge11$ lemma~\ref{6} gives the needed lower
+bound. Since
+\begin{equation}\label{5.3}
+          U_l-U_{l-1}=1+w+n(l+2),
+\end{equation}
+it suffices to reach or exceed $\kappa=n(l+2)$ from zero
+in steps at most $w+1$. This covers $[U_{l-1}+1,U_l]$.
+When $n=0$ there is nothing to bridge. When $n=1$ use
+$[0,l-1]$ from $a=1$ in \eqref{4.5}, then $A_1=l$ and
+the next two integers from the $l-1$ remaining positions.
+For $n=2$ first reach $A_1$ in the same way. With $h=l-1\ge8$
+use $a=2$ to take the increments $3b$ and $3b+1$ for
+$0\le b\le h-4$, followed by $3(h-3)$. Their steps are at
+most two. Since $3(h-3)+2\ge2h$, this joins $A_2=3l-2$,
+already at least $2(l+2)$.
+
+Assume $n\ge3$ and put $g=n(l+2)$. We have $A_n\ge g$.
+For $n=3$ this uses $l\ge8$, and for $n\ge4$ the difference
+at $l=n+1$ is $n(n^2-13)/6$ and increases with $l$.
+At any $v<n$ with $A_v<g$, choose $a$ least with
+$T_a\ge v+1$. Then $T_a\le w$ since $T_{n-1}=w\ge n$.
+From $A_v$ the choices $1$ and $a$ for the first multiplicity
+in \eqref{4.5} allow steps at most $w+1$ as far as
+\begin{equation}\label{5.4}
+              A_v+K,\qquad K=\max\{h-1,T_a(h-a)\}.
+\end{equation}
+When $a>h$ use the first choice. If $aT_a\le w+1$, then
+$K+w+1\ge(v+1)h$, joining the next value $A_{v+1}$
+or passing it.
+
+Here are the small inequalities left by this bound.
+Since $A_v\ge v(v+1)(l+2)/6$, the test $A_v<g$ implies
+$v(v+1)<6n$. For $a\ge5$, $v\ge a(a-1)/2$ gives
+$n> a^2(a-1)^2/24\ge 2a^2/3$. Hence
+$w\ge a^2(2a^2/3-1)/3\ge aT_a$.
+For $a=4$, failure of $aT_a\le w+1$ would give $n\le9$
+and $v\ge6$, but $A_6=21l-70\ge9(l+2)$ for $l\ge8$.
+For $a=3$ a failure requires $4\le n\le6$ and $3\le v\le5$.
+The values $A_5=15l-40$ and $A_4=10l-20$ already suffice
+when these indices occur, except at $(n,l,v)=(6,7,4)$
+where the next step is $15\le w+1$.
+For $v=3$, $n=4$ only $l=7$ remains and $g-A_3=2\le h-1$.
+For $v=3$ and $n=5,6$, $4h-K\le18-2h\le11\le w+1$
+when $h\ge4$. At $h=3$ use $K\ge2$.
+For $a=2$ a failure requires $n=3$, $l\ge8$.
+At $v=1$ use $3(h-2)\ge2h$, and at $v=2$ use
+$g-A_2=8\le3(h-2)$. The case $a=1$ always satisfies
+the bound. This completes the interval argument.
+\end{proof}
+
+
+\section{The short range}
+
+For completeness we give two ways of computing the small numbers
+$b_2,b_3$ in \eqref{4.4}. For a direct calculation use words of
+length $i$ in Jordan chains in nondecreasing order, with repetition.
+At $i=2$ lower one position by one, at $i=3$ lower two distinct
+positions by one. Sum over all choices, sorting again and dropping
+any term that leaves its chain. Subtract the dimension of the span
+of these sums from the number of words. This gives $b_i$ by the
+definition of the symmetric powers as commutative products.
+In the calculation below there are at most $\binom{11}{3}=165$
+words of length three.
+
+There is also a count using just chain lengths. For $b_2$ assign
+a chain of length $d$ the weights $d-1,d-3,\ldots,1-d$.
+Count unordered pairs of positions, allowing repetitions, with
+weight sum zero or one. Indeed the shift in the chain can be
+taken as a lowering operator of $\sll_2$, and every irreducible
+summand in the symmetric square contributes one such weight and
+one kernel vector \cite{FH}.
+
+\begin{lemma}\label{8}
+For $b_3$ choose an unordered triple of chains with repetition,
+with lengths $a\le b\le c$. Let $G$ permute only positions that
+use the very same chain. Sum the following numbers over these
+triples and $0\le d\le a+b+c-3$. For $2d\le a+2b-1$ use
+\begin{equation}\label{6.1}
+ \frac1{|G|}\sum_{\sigma\in G}
+ [z^d]\frac{(1-z^2)
+ \left(1-\sum_{i:\sigma i=i} z^{a_i}\right)}
+ {\prod_{\gamma\text{ cycle of }\sigma}(1-z^{|\gamma|})},
+ \qquad (a_1,a_2,a_3)=(a,b,c).
+\end{equation}
+Otherwise put $v=\max(0,2(d-c)+1)$. Use zero if $v\ge a$.
+When $v<a$, use $a-v$ for the trivial group and
+$\lceil a/2\rceil-\max(0,d-c+1)$ for the group of order two.
+These exhaust the possibilities.
+\end{lemma}
+\begin{proof}
+Use the chain bases in reverse order. On their tensor product
+the operator is multiplication by $xy+xz+yz$ in
+$\C[x,y,z]/(x^a,y^b,z^c)$. Its nullity is the dimension
+of its cokernel. Taking invariants under $G$ is exact by
+averaging and gives the required symmetric summand. Thus first
+divide by $xy+xz+yz$ and call the resulting graded ring $R$.
+It is the even subring of binary forms via
+$(x,y,z)=(uv,uw,vw)$ with $w=-u-v$.
+The three quadrics span all binary quadrics, and in degree $d$
+both spaces have dimension $2d+1$.
+
+In degree $d$ consider the multiples of $x^a,y^b,z^c$ in $R$.
+The first two have least common multiple of binary degree
+$a+2b$. When $2d\le a+2b-1$ they have zero intersection.
+Their sum is divisible by $u^a$. The third space intersects
+this sum trivially since $vw$ is coprime to $u$ and
+$2d-2c<a$. Thus the three spaces add directly. The trace
+on $R$ has generating function $(1-z^2)/\prod_\gamma
+(1-z^{|\gamma|})$, by taking the symmetric algebra on a
+permutation representation and subtracting the invariant
+quadric. Subtracting the fixed summands and averaging gives
+\eqref{6.1}.
+
+For $2d>a+2b-1$ the first two spaces together are all multiples
+of $u^a$ by the same least common multiple count. The quotient
+is the space of jets of length $a$ at $x=y=0$ on the conic.
+The last space has image of dimension $\min(v,a)$ since
+$vw$ is a unit there in a local trivialization. If $v<a$
+we must have $c>b$ and at most the first two positions can
+be interchanged. In the local coordinate $x/z$ their exchange
+has linear term $-x/z$. On successive jet quotients the signs
+alternate starting with $+1$. The fixed dimension is therefore
+$\lceil a/2\rceil$. The last space injects and its fixed
+dimension is $\max(0,d-c+1)$ from the trace on $R_{d-c}$.
+This proves the formula.
+\end{proof}
+
+\begin{proposition}\label{9}
+For $2\le m\le10$ the rank set at $-1/2$ is \eqref{2.4}.
+\end{proposition}
+\begin{proof}
+We give the finite arithmetic in detail. For $0\le j\le m$
+take every partition $\eta$ of $j$, including the empty
+partition for $j=0$. These are the sizes at zero of $S$.
+Then $l=m-\ell(\eta)$, $h=m-j$, and the sizes of $Z$ are
+the positive parts of $(\eta_i-1)_i$, since we have passed to
+$\im S$. Compute
+\[
+          u=U_l-b_3(Z)-h b_2(Z),\qquad w=w_l .
+\]
+For each partition add the full interval
+$[u-w-\max_a T_a(h-a),u]$ to an upper union $\mathcal U$,
+where $0\le a\le h$. Add $[u-w-x,u-x]$ to a lower union
+$\mathcal L$ for each $x$ on the left of \eqref{4.5}.
+Lemma~\ref{5} gives $\mathcal L\subseteq\cR(-1/2)
+\subseteq\mathcal U$. The endpoint computation is reproduced
+by the following integer loops, where a range includes both
+endpoints. The chain counts above determine every input.
+\begin{verbatim}
+L = empty set, U = empty set
+for j = 0,...,m and eta a partition of j:
+    compute h,l,u,w as above
+    for a = 0,...,h:
+        U = U union [u-w-T(a)*(h-a), u]
+        for b = 0,...,h-a:
+            x = T(a)*b
+            L = L union [u-w-x-max(0,h-a-b-1), u-x]
+\end{verbatim}
+The innermost interval combines consecutive choices of $c$.
+Let $I$ denote the interval union in \eqref{2.4} before
+deletions. The table records the sizes, the excess over $I$
+and the unfilled points. Equality of the two sizes in every
+row proves the claim.
+\begin{center}
+\begin{tabular}{@{}rrrrrl@{}}
+\toprule
+$m$&$B_s$&$U_m$&$|\mathcal L|=|\mathcal U|$&
+$|\mathcal U\setminus I|$&$I\setminus\mathcal L$\\
+\midrule
+2&4&6&5&0&$\varnothing$\\
+3&9&17&11&0&$12,13$\\
+4&24&36&25&0&$\varnothing$\\
+5&38&65&43&0&$46,47,48,51$\\
+6&70&106&76&0&$\varnothing$\\
+7&97&161&117&0&$114,115$\\
+8&152&232&173&0&$182$\\
+9&196&321&245&0&$\varnothing$\\
+10&280&430&336&0&$\varnothing$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{proof}
+
+Proposition~\ref{3} gives the solution spaces and the ranks at
+all points except $-1/2$. Lemma~\ref{4} and
+propositions~\ref{7} and \ref{9} give the remaining rank set.
+Together these prove theorem~\ref{1}.
+
+\section{Conclusion}
+
+For the hook $(2,1,1)$ the lower solution is determined by
+an endomorphism of the middle vector space. Exterior
+multiplication converts the overlap of its images into an
+operator on a symmetric cube. Its rank loss is sensitive to
+resonances among three reciprocal eigenvalues. Nevertheless
+the full union over the coefficients has the short description
+\eqref{2.4}. Only nine additional missing ranks occur beyond
+the gaps determined by the neighbouring endpoints. The result
+concerns all pointwise mixed partners, with no regularity in the
+spectral parameter imposed.
+
+\begin{thebibliography}{99}
+\bibitem{MNO}
+A.~Molev, M.~Nazarov and G.~Olshanski,
+Yangians and classical Lie algebras, Russian Math. Surveys
+\textbf{51} (1996) 205. \arx{hep-th/9409025}.
+\bibitem{Poulain}
+L.~Poulain d'Andecy, Fusion formulas and fusion procedure for
+the Yang--Baxter equation, Algebr. Represent. Theory
+\textbf{20} (2017) 1379. \arx{1307.6808}.
+\bibitem{Young}
+W.~Zeng,
+\href{https://fresent2.github.io/papers/young-reflection-partners/}{\emph{Reflection partners for Young diagrams}}, preprint (2026).
+
+\bibitem{Forest}
+W.~Zeng,
+\href{https://fresent2.github.io/papers/mixed-reflection-forests/}{\emph{Forests in mixed reflection equations}}, preprint (2026).
+
+\bibitem{Partners}
+W.~Zeng,
+\href{https://fresent2.github.io/papers/mixed-partner-ranks/}{\emph{Ranks of mixed reflection partners}}, preprint (2026).
+
+\bibitem{Exact}
+W.~Zeng,
+\href{https://fresent2.github.io/papers/exact-mixed-ranks/}{\emph{Exact ranks in mixed reflection equations}}, preprint (2026).
+
+\bibitem{FH}
+W.~Fulton and J.~Harris, \emph{Representation Theory. A First Course},
+Grad. Texts in Math. \textbf{129}, Springer (1991).
+\end{thebibliography}
+\end{document}

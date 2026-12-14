@@ -1,0 +1,621 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{jheppub}
+\usepackage{amsthm,mathtools,booktabs,microtype}
+\usepackage{hyperref}
+\makeatletter
+\renewcommand{\@fpheader}{}
+\makeatother
+\renewcommand{\afterLogoSpace}{}
+\toccontinuoustrue
+\renewcommand{\beforetochook}{\vspace{2em}\thispagestyle{empty}}
+\renewcommand{\afterTocRuleSpace}{\clearpage}
+\setcounter{tocdepth}{1}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,
+ pdfborder={0 0 0}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\La}{\Lambda}
+\newcommand{\T}{^{\mathsf t}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\slh}{\widehat{\mathfrak{sl}}_2}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\bmC}{\boldsymbol{\nu}}
+\newcommand{\xx}{\mathbf x}
+\newcommand{\yy}{\mathbf y}
+\newcommand{\ZZ}{\mathbf Z}
+\newcommand{\YY}{\mathbf Y}
+\newcommand{\vv}{\mathbf v}
+\newcommand{\ct}{\operatorname{ct}}
+\newcommand{\ep}{\varepsilon}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1.1em}
+\raggedbottom
+\title{Trace insertions and the PBW filtration}
+\author{Wentao Zeng}
+\preprint{13 December 2026}
+
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\zz}{\mathbf z}
+\newcommand{\Tor}{\operatorname{Tor}}
+\abstract{We study the unnormalized rational reflection equation at a
+square-zero matrix of positive rank. We prove that its commutative
+coefficient presentation gives the associated graded algebra
+through mode $m+12$, where $m$ is the dimension left after removing
+the Jordan pairs. The comparison commutes in this range with
+killing the first central coefficient. A stronger assertion
+applies in unbounded mode at residual index at most ten. The
+proof lifts polynomial evaluations from a diagonal of trace
+parameters. In the two-parameter case the obstruction is measured
+by a self-intersection module of a union of graphs. Its two
+spectral operators agree on this module. Throughout the argument
+the defining coefficient ideals retain their nilpotents.}
+\keywords{Reflection algebras, PBW filtration, determinantal ideals, current algebras}
+\hypersetup{pdfauthor={Wentao Zeng},
+  pdftitle={Trace insertions and the PBW filtration}}
+\input{mathchars.tex}
+\begin{document}
+\maketitle
+
+\section{Introduction}
+
+In the rational reflection equation let $G^2=0$ have rank
+$b>0$ in dimension $2b+m$. Use the flip $P_{12}$ and write
+\begin{align}
+ R(u)&=u\id+P_{12},\qquad T(u)=G+\sum_{j>0}T^{(j)}u^{-j},
+                                                        \notag\\
+ R(u-v)T_1(u)R(u+v)T_2(v)
+   &=T_2(v)R(u+v)T_1(u)R(u-v).                         \label{1.1}
+\end{align}
+We work over $\C$. Let $\cA_G$ be the associative coefficient
+algebra with the filtration $\deg T^{(j)}=j$, called mode.
+The product $T(u)T(-u)$ equals
+$z(u)\id=\sum_{j>0}z_{2j}u^{-2j}\id$ with central coefficients
+\cite{PBW}. Retain every coefficient. Denote by $R_G$ the
+commutative coefficient ring of this last product equation
+with indeterminate even scalars. We use the same symbols in
+both presentations. The comparison maps are
+\begin{equation}\label{1.2}
+ R_G\twoheadrightarrow\gr\cA_G,\qquad
+ R_G/(z_2)\twoheadrightarrow(\gr\cA_G)/(\sigma_2 z_2)
+              \twoheadrightarrow\gr(\cA_G/(z_2)).
+\end{equation}
+Here $\sigma_2$ takes the class in mode two. The last map
+involves the initial ideal of the central ideal.
+
+Removing the $b$ Jordan pairs in $R_G$ gives polynomial frame
+variables of positive mode over
+\begin{equation}\label{1.3}
+ \cU_m=\C[w_l,S_i:l,i\ge0]\big/
+  \left(S(x)S(-x)-\textstyle\sum_{l\ge0}w_l x^{2l}\id\right),
+ \qquad S(x)=\sum_{i\ge0}S_i x^i ,
+\end{equation}
+where $S_i$ is an $m$ by $m$ matrix and $w_l=-z_{2l+2}$.
+Use length and index $(1,i)$ on $S_i$, and $(2,2l)$ on $w_l$.
+Their sum is the mode. Write $\cZ_m=\cU_m/(w_l:l\ge0)$.
+
+\begin{theorem}\label{1}
+All three maps in \eqref{1.2} are isomorphisms through mode
+$m+12$. For $m\ge2$, in any mode the first map and the last
+composite are injective on the frame polynomial ring tensored
+with the sum of the residual components of index at most ten,
+in the indicated sources. One may include in that sum all
+components of residual length at most $m+1$.
+\end{theorem}
+
+The index in the theorem is used only on the commutative
+side. In particular there is no assertion that a kernel must
+split by residual index. The full result for $m\le3$ was
+proved in \cite{PBW}. For arbitrary $m$ the length bound,
+a refinement by highest weight and the bound of one on the
+index were obtained in \cite{Range}. The new bound follows
+from separating evaluations in the presence of several
+derivative traces. We also treat two traces in certain
+families without an index bound.
+
+The reason for retaining the fibre $\cZ_m$ with its original
+ideal is that it contains two types of trace,
+\begin{equation}\label{1.4}
+ \theta=\tr S_0,\qquad \eta(x^2)=\tr\big(S'(x)S(-x)\big).
+\end{equation}
+Both disappear on taking the reduced quotient \cite{Range}.
+The derivative of the zero product makes the second series
+even. Its insertions give polynomial conditions at several
+arguments of weight two. The evaluation theorem of \cite{Coll}
+and the description of a single meeting by minors in
+\cite{Min} are our inputs. Section~2 states precisely what
+is used from these results. Sections~3 and~4 lift the kernel
+of restriction to the full diagonal. Section~5 transfers
+the conclusion to \eqref{1.2}.
+
+\section{Scalar evaluations}
+
+Fix $0\le a\le m$ and a list of exterior columns labelled by
+variables $z$ with heights $1\le i(z)<m$. Use $r$ trace
+arguments $Y_j$ and $H$ determinant arguments $t_j$.
+The dual coefficient evaluations on $\cZ_m$ are ordered
+by the filtration of \cite{Coll}. They have the form
+\begin{equation}\label{2.1}
+ \theta^a\prod_{j=1}^r\eta(Y_j)\prod_{j=1}^H\det S(t_j)
+                     \bigotimes_z\La^{i(z)} S(z).
+\end{equation}
+Each image is taken on the kernel of all earlier evaluations.
+This filtration is exhaustive at fixed bidegree. The length
+is $a+2r+mH+\sum_z i(z)$. With weight one on $z,t$ and two
+on $Y$, the index is $r$ plus the polynomial weight.
+
+We give the scalar ideals needed to state the bounds.
+Use $L=\C[\zz]$ on the labelled columns. For $1\le s\le
+\lfloor m/2\rfloor$ set
+\begin{align}
+ Z_s&=\{z:s\le i(z)\le m-s\},&
+ M_s(U)&=\prod_{i(z)>m-s}(z^2-U),\notag\\
+ a_s&=\min(2,(a-m+2s)_+),&
+ E_s(U)+yO_s(U)&=y^{a_s}\prod_{z\in Z_s}(z+y),
+       \qquad U=y^2.                                    \label{2.2}
+\end{align}
+Here $v_+=\max(v,0)$. Let $B$ be block diagonal with blocks
+\begin{equation}\label{2.3}
+ B_s=M_s
+ \begin{pmatrix}E_s&UO_s\\ O_s&E_s\end{pmatrix}.
+\end{equation}
+In odd dimension add the line $M_s U^{[a>0]}$ for
+$s=(m+1)/2$ with the same rule for $M_s$. Write $J_p(U)$
+for the ideal of size $p$ minors of $B$, with $J_p=0$ for
+$p>m$. In particular $J=J_1$ is generated by $M_sE_s$,
+$M_sO_s$ and the line if present.
+
+Take symmetric polynomials in the trace arguments, also
+symmetric in columns of each fixed height. Define $\cH_r$
+by requiring that setting any $p\ge1$ trace arguments
+equal to $U$ gives an element of $J_p(U)$ extended to
+the remaining variables. In the definition of $\cB_r$
+split the arguments among the blocks. On each pair take
+the corresponding $\cH$ for size two with $a_s$ and the
+columns $Z_s$ all of height one. On the line take any
+symmetric polynomial times the squared Vandermonde and
+one factor $Y^{[a>0]}$ per argument. Multiply by
+$M_s(Y)$ for every argument assigned to block $s$.
+Multiply the block values, symmetrize in all trace
+arguments and take the span over the column invariants.
+The spaces are modules over symmetric trace polynomials.
+Indeed such a multiplier can be expanded in products of
+polynomials separately symmetric on the blocks.
+
+
+We use the following consequences of the two comparison
+theorems in \cite{Coll,Min}, with the block tests of
+\cite{Pair}.
+\begin{enumerate}
+\item In a homogeneous basis of current words of nonnegative
+weight, the successive image in \eqref{2.1} is bounded below
+by coefficients in $\cB_r$ and above by coefficients in
+$\cH_r$. Both bounds have the same free symmetric polynomial
+factor in the $t$ variables and the same common polynomial
+factor. The latter has weight at least
+\begin{equation}\label{2.4}
+ \delta=\sum_z d_{i(z)},\qquad
+ d_i=\begin{cases}
+ (a+2i-m)_+,&2i\le m,\\
+ a+1,&2i>m .
+ \end{cases}
+\end{equation}
+Thus at index $e$ only scalar weights $w$ with
+$r+w+\delta\le e$ are needed. The lower evaluations come
+from block substitutions of sizes one and two and changes
+of frame. The remaining evaluations with $a>m$ vanish.
+\item One has $\cB_r\subseteq\cH_r$. For $r\ge1$ the two
+images under $Y_1=\cdots=Y_r=U$ coincide, with value
+space $J_r(U)$ in the invariant ring. For $r>m$ this
+image is zero. In particular $\cB_1=\cH_1$.
+\end{enumerate}
+For the second assertion a product of block minors is
+lifted by using an entry on each singleton and a polarized
+determinant on each double block. For a pair with unscaled
+matrix $A$ in \eqref{2.3} the latter is the symmetrization
+of $A_{11}(U)A_{22}(V)-A_{12}(U)A_{21}(V)$. It meets the
+single conditions and specializes to $\det A$. This also
+explains why we may use homogeneous lifts in every weight.
+
+In calculations we can first use the labelled column ring.
+Every block generator is invariant under permutations at a
+given height. We expand multipliers in trace monomials and
+average the external column coefficients at the end. When
+two or more arguments lie on a pair, we will use internal
+expressions symmetric in the whole list $Z_s$. The distinction
+between this symmetry and the external one will be useful.
+
+\section{Two trace arguments}
+
+Call a pair of distinct columns $z,t$ an edge if
+$i(z)+i(t)\ge m$. In $L[U]$ put
+\begin{equation}\label{3.1}
+ J^0(U)=\bigcap_{\{z,t\}\ {\rm edge}}(z+t,U-z^2),
+ \qquad P=L[U]/J^0(U).
+\end{equation}
+An empty intersection is the unit ideal. From the four
+conditions of \cite{Min}, for $a=0$ one has $J=J^0$,
+and for $a=m$ one has $J=U J^0$. For $0\le a<m$ and
+no edges one has $U\in J$. To see these claims, the
+individual order at $(z,U)$ is
+$2(1-m+a)+\min(2i(z),m-a)$. The order at
+$(z,z+t,U)$ is obtained by adding $\min(2i(t),m-a)$.
+The weights are $(1,2)$ and $(1,2,2)$, respectively.
+The latter order is at most two. At $a=0$ any positive
+order is supplied by the edge condition, and at $a=m$
+the factor $U$ supplies the two orders and is regular
+on every edge. The individual divisibilities at $U=z^2$
+are empty for $p=1$.
+
+\begin{lemma}\label{2}
+The module $P$ has projective dimension at most one over
+$L$. The operators $U$ and $V$ from its two copies agree on
+$\Tor_1^L(P,P)$. Equivalently, in $L[U,V]$,
+\begin{equation}\label{3.2}
+ (U-V)(J^0(U)\cap J^0(V))\subset J^0(U)J^0(V).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Delete a column $z$ of largest height. Write $N$ for its
+neighbors, $D_z=\prod_{t\in N}(z+t)$, and $P'$ for the
+ring of the smaller graph with $z$ retained as a free
+coefficient. There is an exact sequence
+\begin{equation}\label{3.3}
+ 0\longrightarrow P'\xrightarrow{\,U-z^2\,}P
+     \xrightarrow{\,U\mapsto z^2\,} L/(D_z)\longrightarrow0.
+\end{equation}
+The first arrow is injective since $U-z^2$ is regular on
+every edge avoiding $z$. Evaluation is well defined by
+relative primality of the distinct linear factors in the
+unique factorization domain $L$. To check the middle,
+take the odd part divided by $y$ of
+\[
+                    (z+y)\prod_{t\in N}(t+y),\qquad y^2=U .
+\]
+It evaluates to $D_z$ at $U=z^2$. It vanishes on edges
+incident to $z$, and also on all other edges since both
+endpoints of any such edge are neighbors of $z$. Indeed
+the two corresponding factors are even in $y$ as a
+product on the opposite locus and contain $U-t^2$.
+The same argument applies to the factor $z+y$ on an
+incident edge. Subtracting a multiple of this odd
+coefficient reduces the kernel to multiples of $U-z^2$.
+Induction proves the projective dimension assertion.
+
+Embed the second copy of $P$ into the direct sum of the
+edge rings $L/(z+t)$ with $V=z^2$. By the projective
+dimension bound the resulting map on $\Tor_1^L(P,-)$
+is injective. On each summand the group is the kernel of
+$z+t$ on $P$. Embed the first copy likewise. The kernel
+can have a nonzero coordinate only on that edge, and
+$U=z^2$ there. This proves the equality of operators.
+Finally, resolving the two quotients over their respective
+polynomial rings by free modules and tensoring over $L$
+identifies this group with the first Tor over $L[U,V]$
+of the two extended quotients. The resolutions are flat
+over $L$ and extension in the other variable is flat.
+The ideal exact sequence gives the intersection modulo
+the product, as asserted.
+\end{proof}
+
+\begin{lemma}\label{3}
+Suppose $F\in\cH_2$ is zero on the diagonal. Write
+$F=(U-V)^2G$. If $(U-V)G\in J(U)J(V)$ then $F\in\cB_2$.
+\end{lemma}
+\begin{proof}
+The square follows by symmetry. Use the generators
+$M_s E_s,M_s O_s$ and the possible line. Expand all
+multipliers in monomials and antisymmetrize in $U,V$.
+For a term using different blocks, multiplication by
+$U-V$ and symmetrization gives permitted products of
+singletons. For two generators from one pair remove
+$M_s(U)M_s(V)$. The remaining expression is symmetric
+in $Z_s$ and in the arguments, satisfies each singleton
+condition by construction, and vanishes on the diagonal.
+These are sufficient in size two with two arguments.
+On a line the antisymmetrization gives another factor
+$U-V$, as the line generators already occur in both
+variables. The external coefficients may be averaged
+as in section~2.
+\end{proof}
+
+\begin{proposition}\label{4}
+One has $\cB_2=\cH_2$ in all weights if $a=0$, if $a=m$
+or if there are no edges. For general columns and $a$
+the same holds when $2+w+\delta\le10$.
+\end{proposition}
+\begin{proof}
+Subtract a lift of the full diagonal. In the notation
+of lemma~\ref{3}, $G$ belongs to $J(U)\cap J(V)$ since
+$U-V$ is monic up to sign in the other variable.
+For $a=0$ use lemma~\ref{2}. For $a=m$ first extract
+$UV$ from $G$ and apply the same lemma, using regularity
+of $U$ on the graph. With no edges and $a<m$, write
+$(U-V)G=U G-V G$ and use $U\in J(U)$, $V\in J(V)$.
+
+It remains to consider $0<a<m$ with an edge. Either one
+column is high or there are two middle columns. In both
+cases $\delta\ge2$. Thus $G$ has weight at most two.
+If $J$ contains a constant, one block has a unit entry,
+with $M_s=1$. Place both arguments on it and use the
+squared difference, with arbitrary symmetric multipliers.
+Otherwise $G$ is independent of $U,V$. Indeed a term
+$c(U+V)$ would give $c\in J(U)$ by taking the coefficient
+of $V$.
+
+Express this column polynomial in homogeneous generators
+of $J(U)$ of weight at most two. A generator independent
+of $U$ can be repeated on a pair in the sense of using
+the generator just once times $(U-V)^2$. This satisfies
+both singleton conditions and has zero diagonal. Its
+$M_s$ is constant, since any nonempty product defining
+$M_s$ depends on $U$. The line case here would be a
+unit. All other contributing generators have weight two
+and, after rescaling, the form $U+A(\zz)$. Their
+multipliers are constants summing to zero. Use
+\begin{equation}\label{3.4}
+ (U+A)(V+B)-(V+A)(U+B)=(U-V)(B-A)
+\end{equation}
+and lemma~\ref{3} on each difference. This proves
+the proposition.
+\end{proof}
+
+
+\section{Restriction to two values}
+
+For $r\ge3$ define $\pi F=F(U,\ldots,U,V)$, with
+$r-1$ copies of $U$.
+
+\begin{lemma}\label{5}
+On symmetric polynomials of ordinary trace degree at
+most three, $\pi$ is injective. If such a polynomial
+vanishes on the full diagonal then
+\begin{equation}\label{4.1}
+                 \pi F=(U-V)^2(A+C U+D V)
+\end{equation}
+with column coefficients.
+\end{lemma}
+\begin{proof}
+Put $\bar Y=r^{-1}\sum_jY_j$ and
+$Q_k=\sum_j(Y_j-\bar Y)^k$. Up to degree three the
+ring is spanned by products of $\bar Y,Q_2,Q_3$.
+Under $\pi$ these become a linear coordinate independent
+of $U-V$, and the second and third powers of $U-V$
+times nonzero constants. The third constant is nonzero
+precisely because $r>2$. This proves both assertions.
+\end{proof}
+
+\begin{lemma}\label{6}
+Let $p=r-1\ge2$. For every homogeneous $f\in J_p(U)$
+of weight at most three, invariant at each height,
+there exists $F\in\cB_r$ homogeneous of weight
+$4+\deg f$ with
+\begin{equation}\label{4.2}
+                       \pi F=(U-V)^2 f(U).
+\end{equation}
+If $f$ has weight at most one, the same assertion
+holds with the additional factor $V$ on the right
+and two extra units of weight on the left.
+\end{lemma}
+
+\begin{proof}
+Expand $f$ in products of block minors. In this
+expansion put the column coefficients outside and
+retain possible powers of $U$ in the multipliers.
+A size $p$ product assigns $p$ places, one per
+singleton or two per double block. Unchanged blocks
+use the lifts described after \eqref{2.4}. We add
+one place on a chosen block, obtaining an expression
+that vanishes when all its arguments coincide.
+After symmetrization and restriction by $\pi$, the
+exceptional value $V$ must lie on this block. Every
+such term has the same value and the nonzero
+combinatorial scalar can be divided out.
+
+If a singleton of weight at most one occurs, use it
+for the added place. Its entry is a column polynomial
+$g$ with $M_s=1$. Use $g(Y_1-Y_2)^2$ on that block.
+It is allowed on a pair by the two singleton orders
+and the zero diagonal. On a line $g$ is constant and
+the same formula works. There is at least one place
+on an unchanged block. The mean of the arguments of
+that block gives $U$ on restriction in all surviving
+terms. This supplies any multiplier $U$.
+
+If there is a double block of weight zero, then
+$M_s=1$, $a_s=0$ and $Z_s$ is empty. Use the triple
+\begin{equation}\label{4.3}
+ \sum_{\{i,j\}\subset\{1,2,3\}}(Y_i-Y_j)^2 g(Y_k),
+               \qquad \{k\}=\{1,2,3\}\setminus\{i,j\}.
+\end{equation}
+With $g=1$ or $g(U)=U$ this vanishes on the triple
+diagonal and gives twice the required factor at
+$(U,U,V)$. There are no other conditions on this
+block. These two constructions also give the assertion
+with $V$ for products of weight at most one. Indeed
+they give both the unmultiplied value and its product
+by $U$. Multiply the first lift by $\sum_iY_i$ and
+subtract $p$ times the second.
+
+If neither case applies, every occupied block costs
+at least two. There is only one, and it is a double
+block of weight two since a determinant has even
+weight. Hence $p=2$, $M_s=1$ and
+$a_s+|Z_s|=1$. The single ideal on this pair is
+the unit ideal. Use \eqref{4.3} with $g$ equal to its
+determinant. On a double diagonal the specialized
+value is divisible by that determinant at the
+repeated argument, and the triple diagonal is zero.
+This is precisely the size-two condition. No multiplier
+$U$ can occur in this last case. This exhausts the
+products and proves the lemma.
+\end{proof}
+
+\begin{theorem}\label{7}
+The equality $\cB_r=\cH_r$ holds in every weight
+$w$ such that $r+w+\delta\le10$.
+\end{theorem}
+\begin{proof}
+For zero arguments the space consists of the column
+invariants. For one use the diagonal statement in
+section~2, and for two use proposition~\ref{4}.
+For $r\ge3$ subtract an element of $\cB_r$ with the
+prescribed value on the full diagonal. The remainder
+$F$ has weight at most seven and hence ordinary
+trace degree at most three. In \eqref{4.1} we have
+\[
+           A+CU\in J_{r-1}(U),\qquad D\in J_{r-1}(U).
+\]
+Indeed we can cancel $U-V$ in the extended quotient
+and compare powers of $V$. If $r-1>m$ this gives zero
+immediately. The first polynomial has weight at most
+three, and $D$ has weight at most one. Lemma~\ref{6}
+lifts both terms with their squared difference.
+The lifts have the original weight and are therefore
+in the injective range of lemma~\ref{5}. Their sum
+equals $F$.
+\end{proof}
+
+\section{Transfer to the mode filtration}
+
+Let $P_*=\C[w_0,w_1,\ldots]$. Choose a bigraded
+linear section of $\cU_m\to\cZ_m$. The following
+form of scalar independence is useful since the
+powers needed in a localization argument need not
+have bounded index.
+
+\begin{corollary}\label{8}
+Multiplication from $P_*\otimes\cZ_m$ to $\cU_m$
+using the section is a vector space isomorphism
+in index at most ten. This remains true on setting
+any subset of the scalars to zero on both sides.
+Any nonzero combination in the indicated source
+range remains detectable after multiplication
+by an arbitrary monomial in the surviving scalars.
+\end{corollary}
+
+\begin{proof}
+Surjectivity is induction on length. By the bounds
+in section~2 and theorem~\ref{7}, the block tests
+span every successive dual image in this range.
+By the finite exhaustive filtration they separate
+$\cZ_m$ there. The block tests lift to
+\eqref{1.3} over $P_*$ using the same scalars in
+every block and the substitutions
+$S(x)\mapsto g(x) S(x)g(-x)^{-1}$ for invertible
+series $g$. Their targets are free over $P_*$
+by the size-one and size-two results in
+\cite{PBW,Range} and polynomial extension in the
+frame coefficients. The constant frame can be
+localized at its determinant over $\C$.
+
+After any indicated scalar quotient, expand a
+putative relation by the number of surviving
+scalar factors. In the free tests the least
+nonzero order gives for each monomial exactly
+the corresponding combination of zero-fibre
+evaluations. These components have index at
+most ten since removing scalar factors cannot
+increase index. Separation gives a contradiction.
+Multiplying first by a common monomial merely
+shifts the least order and the monomial labels.
+This proves the persistence assertion.
+\end{proof}
+
+\begin{proof}[Proof of theorem~\ref{1}]
+We recall the two localization inputs from
+\cite{PBW,Range}. The first kernel in \eqref{1.2}
+is elementwise killed by powers of $w_0$.
+The kernel of the composite starting at $R_G/(z_2)$
+is elementwise killed by powers of $w_1$.
+The latter uses regularity of $w_0$ on the chart
+$w_1\ne0$ and the mode Rees algebra there.
+It pertains to the quotient with its induced
+filtration.
+
+Use corollary~\ref{8} and, for the length range,
+the separating tests of \cite{Range}. In the
+union of the two ranges each residual component
+is separated by a family of free tests. If several
+components occur in a coefficient of a least-order
+scalar monomial, take their bigraded parts in the
+zero fibre of the tests. The block and frame
+substitutions preserve the bidegrees there, with
+frame length zero and index given by the series
+exponent. Thus the persistence argument works for
+the sum. Equivalently one can compare the separate
+bidegrees of the commutative residual ring after
+multiplication by the common scalar power. The
+polynomial frame coordinates in $R_G$ preserve
+independence. The stated kernels therefore vanish
+on the indicated subspaces.
+
+For a residual degree $(d,e)$ with $d+e\le m+12$,
+either $d\le m+1$ or $e\le10$. This covers every
+summand, since the frame variables have positive
+mode. All arrows in \eqref{1.2} are surjective.
+An isomorphism of the composite in a given degree
+then gives both isomorphisms in that degree. The
+small sizes are included by \cite{PBW}.
+\end{proof}
+
+\section{Conclusion}
+
+The proof separates the image on the full diagonal
+from the kernel of restriction. For two traces the
+graph calculation deals with arbitrary weights in
+the absence of additional conditions at the origin.
+For three or more traces, restriction to multiplicities
+$(r-1,1)$ is sufficient in the range used here. Beyond
+it a new kernel occurs. For example, in four variables
+the sum over pairings of
+$(Y_i-Y_j)^2(Y_k-Y_l)^2$ vanishes there and is nonzero
+at two distinct double values. A general lifting
+theorem must control several groups simultaneously.
+The unrestricted PBW problem for $m\ge4$ remains open.
+
+\begin{thebibliography}{9}
+\bibitem{PBW}
+W.~Zeng,
+\href{https://fresent2.github.io/papers/singular-pbw-comparison/}{\emph{A PBW comparison for singular reflection algebras}}, preprint (2026).
+
+\bibitem{Range}
+W.~Zeng,
+\href{https://fresent2.github.io/papers/stable-pbw-range/}{\emph{Matrix series and a stable PBW range}}, preprint (2026).
+
+\bibitem{Pair}
+W.~Zeng,
+\href{https://fresent2.github.io/papers/two-dimensional-blocks/}{\emph{Two-dimensional blocks in reflection equations}}, preprint (2026).
+
+\bibitem{Coll}
+W.~Zeng,
+\href{https://fresent2.github.io/papers/twisted-collision-orders/}{\emph{Collision orders in twisted matrix products}}, preprint (2026).
+
+\bibitem{Min}
+W.~Zeng,
+\href{https://fresent2.github.io/papers/collision-ideals/}{\emph{Collision ideals and powers of linear forms}}, preprint (2026).
+
+\end{thebibliography}
+\end{document}

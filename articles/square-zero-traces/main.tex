@@ -1,0 +1,744 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{jheppub}
+\usepackage{amsthm,mathtools,booktabs,microtype}
+\usepackage{hyperref}
+\makeatletter
+\renewcommand{\@fpheader}{}
+\makeatother
+\renewcommand{\afterLogoSpace}{}
+\toccontinuoustrue
+\renewcommand{\beforetochook}{\vspace{2em}\thispagestyle{empty}}
+\renewcommand{\afterTocRuleSpace}{\clearpage}
+\setcounter{tocdepth}{1}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,
+ pdfborder={0 0 0}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\La}{\Lambda}
+\newcommand{\T}{^{\mathsf t}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\slh}{\widehat{\mathfrak{sl}}_2}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\bmC}{\boldsymbol{\nu}}
+\newcommand{\xx}{\mathbf x}
+\newcommand{\yy}{\mathbf y}
+\newcommand{\ZZ}{\mathbf Z}
+\newcommand{\YY}{\mathbf Y}
+\newcommand{\vv}{\mathbf v}
+\newcommand{\ct}{\operatorname{ct}}
+\newcommand{\ep}{\varepsilon}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1.1em}
+\raggedbottom
+\title{Trace currents on the square-zero matrix scheme}
+\author{Wentao Zeng}
+\preprint{13 December 2026}
+\abstract{Which coefficients of a nilpotent trace series survive on
+a prescribed function of a square-zero matrix? We answer this question
+for $K=S(0)$ and $\eta(y^2)=\tr(S'(y)S(-y))$ in the coefficient
+ring of $S(x)S(-x)=0$. Each highest vector of the constant matrix
+scheme determines a cyclic module for a commuting current. Its
+annihilator is given by orders at the origin of the powers of the
+current. Splitting every row of a partition into two nearly equal
+parts identifies the module with a subspace of a tensor product of
+level-one affine $\mathfrak{sl}_2$ modules. A two-dimensional triangular
+matrix supplies the required functionals over the full ring of
+scalar coefficients. This gives independent mode symbols for singular
+reflection algebras in arbitrary degree.}
+\keywords{Reflection equations, square-zero matrices, affine Lie algebras, principal subspaces}
+\hypersetup{pdfauthor={Wentao Zeng},
+  pdftitle={Trace currents on the square-zero matrix scheme}}
+\input{mathchars.tex}
+\begin{document}
+\maketitle
+
+\section{Introduction}
+
+Which nilpotent functions of a square-zero matrix remain visible
+when one inserts higher coefficients of a reflection equation?
+The question arises in two local models. A fixed subscheme in a
+slice at a rank-one star of the exterior reflection scheme has
+coordinate ring $\C[K]/(K^2)$ \cite{Star,Cone}. The same matrix
+occurs in a block of the first mode of a singular rational
+reflection algebra \cite{PBW,Cone}. On setting the scalar coefficients
+to zero in the commutative model one obtains
+\begin{equation}\label{1.1}
+ \cZ_m=\C[S_{ij,l}:1\le i,j\le m,\ l\ge0]\big/
+               \big([x^l]S(x)S(-x):l\ge0\big),
+ \qquad S(x)=\sum_{l\ge0}S_lx^l .
+\end{equation}
+Here and below matrix equations denote all their entries. We work
+over $\C$, with $m\ge1$. Setting the positive indices to zero
+retracts \eqref{1.1} onto $\cS_m=\C[K]/(K^2)$, $K=S_0$.
+
+Write
+\begin{equation}\label{1.2}
+ \theta=\tr K,\qquad E(y)=S'(y)S(-y),\qquad
+ \eta(y^2)=\tr E(y)=\sum_{i\ge0}\eta_i y^{2i}.
+\end{equation}
+Differentiating \eqref{1.1} gives $E(y)=S(y)S'(-y)$.
+Taking the trace proves evenness. Using first one expression for
+$E(y)$ and then the other gives $E(y)^2=0$. The traces in
+\eqref{1.2} occur among the generators of the nilradical
+\cite{Range}. Their images on the reduced scheme are zero.
+The constant coefficient $\eta_0=\tr(KS_1)$ was treated together
+with $K$ in \cite{Cone}. Higher coefficients obey additional
+relations which detect the whole shape of a partition.
+
+Let $D_i$ be the minor of $K$ in the first $i$ rows and last $i$
+columns, $D_0=1$. Choose the positive roots for which these corner
+minors are highest vectors. For a partition
+$\lambda=(n_1,\ldots,n_k)$ with $k\le m/2$, let $k_i=\lambda'_i$
+be its column heights, extended by zeros. Put
+\[
+ D_\lambda=\prod_i D_{k_i},\qquad
+ v_{\lambda,a}=D_\lambda\theta^a,\qquad 0\le a\le m-2k .
+\]
+Allow the empty partition. The weight is
+$\lambda^\natural=(n_1,\ldots,n_k,0,\ldots,0,-n_k,\ldots,-n_1)$.
+These vectors give the highest spaces of $\cS_m$ \cite{Star}.
+The integer $a$ and all the row lengths enter the following rule.
+Arrange the multiset
+\begin{equation}\label{1.3}
+ \left\{\left\lfloor\frac{n_i}{2}\right\rfloor,
+             \left\lceil\frac{n_i}{2}\right\rceil:1\le i\le k\right\}
+   \ \sqcup\ \{1^a,0^{m-2k-a}\}
+\end{equation}
+in increasing order $\nu_1\le\cdots\le\nu_m$, retaining repetitions.
+Set $b_p=\nu_1+\cdots+\nu_p$.
+
+\begin{theorem}\label{1}
+Let $\cT_m\subset\cZ_m$ be the subalgebra generated by the entries
+of $K$ and the $\eta_i$. On $v_{\lambda,a}$ the annihilator in
+$\C[h_0,h_1,\ldots]$, acting by $h_i=\eta_i$, is generated by
+\begin{equation}\label{1.4}
+ [Y^l]h(Y)^p\quad(1\le p\le m,\ 0\le l<b_p),\qquad
+ [Y^l]h(Y)^{m+1}\quad(l\ge0),\qquad
+ h(Y)=\sum_{i\ge0}h_iY^i .
+\end{equation}
+Denote the resulting cyclic module by $\cP(\bmC)$. The entire
+$\GL_m$-module with current action is
+\begin{equation}\label{1.5}
+ \cT_m=\bigoplus_{\lambda,a}
+ L(\lambda^\natural)\otimes\cP(\bmC(\lambda,a)).
+\end{equation}
+The summand is based at $v_{\lambda,a}$. Each multiplicity space is
+the cyclic space of the negative modes of the diagonal positive-root
+current of $\slh$ on a tensor of level-one extremal vectors of
+charges $\nu_i$.
+\end{theorem}
+
+The grading in \eqref{1.1} gives $S_l$ length one and index $l$.
+The base vector in \eqref{1.5} has bidegree $(|\lambda|+a,0)$,
+and $h_i$ has bidegree $(2,2i+1)$. In particular $\eta_0^r$
+survives on the base vector precisely for
+$r\le m-k_1-k_2-a$. More generally, for $m=2$ and $n>0$,
+\begin{equation}\label{1.6}
+ \operatorname{ord}_Y K_{12}^{\,n}\eta(Y)
+     =\lfloor n/2\rfloor,\qquad
+ \operatorname{ord}_Y K_{12}^{\,n}\eta(Y)^2=n .
+\end{equation}
+Here the order records the first nonzero coefficient, even when it
+is nilpotent. Taking $\lambda$ empty shows that the trace algebra
+alone is the direct sum of the cyclic spaces of charges $0^{m-a},1^a$,
+with initial vectors $\theta^a$.
+
+The proof uses complementary minors at two opposite parameters.
+They give the orders \eqref{1.4} in the original ring. To attain
+these orders we use the functional realization of principal
+subspaces and the Gordon filtration \cite{FS,FJKLM}. The essential
+step is to realize a pair of charges in \eqref{1.3} by a triangular
+matrix satisfying the full equation with scalar product.
+Section 6 explains why the resulting symbols remain independent
+for the mode filtration.
+
+\section{Orders from complementary minors}
+
+We first give a form of the order bound that applies to arbitrary
+minors. A missing factor is a minor of size zero. The notation
+$s_+=\max(s,0)$ will be used throughout.
+
+\begin{lemma}\label{2}
+Let $M_k$ and $N_j$ be any two minors of the indicated sizes.
+For $1\le p\le m$ one has
+\begin{equation}\label{2.1}
+ \eta(y^2)^p M_k(S(t))N_j(S(-t))
+ \ \in\ (t^2-y^2)^{(k+j+p-m)_+}\cZ_m[[t,y]] .
+\end{equation}
+At zero there is a further relation. If $k+j+a+p>m$,
+\begin{equation}\label{2.2}
+    M_k(K)N_j(K)\theta^a\eta_0^p=0 ,
+\end{equation}
+where $p=0$ is allowed.
+\end{lemma}
+\begin{proof}
+Let $A=S(y)$, $B=S(-y)$, $E=E(y)$.
+In addition to $BA=0$ we have $EA=BE=E^2=0$.
+Take $U=1+sE$ and choose row and column selectors for the
+two minors. Consider
+\[
+ \det U\cdot\det\left[
+       \binom{P\T}{Q\T B}U^{-1}(A R,T)\right].
+\]
+The middle product is block triangular with diagonal blocks
+$P\T A R$ and $Q\T B T$. If $k+j>m$ its determinant is zero.
+Otherwise Cauchy--Binet and complementary minors bound the degree
+in $s$ by $m-k-j$. Since $\det U=\exp(s\tr E)$, the coefficient of
+$s^p$ gives the vanishing at $t=y$ when $k+j+p>m$.
+
+Expand both minors at $t=y$. The coefficient of $(t-y)^l$ is a sum
+of products in which at most $l$ columns have been replaced by
+derivatives. Laplace expansion along those columns leaves two
+minors at $y,-y$ whose sizes sum to at least $k+j-l$.
+This gives the stated order at $t=y$. Replacing $y$ by $-y$
+gives the other order, since the trace is even.
+These factors can be multiplied over any coefficient ring here.
+For instance modulo $t-y$ the factor $t+y$ becomes $2y$,
+a non-zero-divisor. Cancelling successively proves the assertion
+for the two powers.
+
+For \eqref{2.2} use $A=B=K$ and
+$U=1+uK+sKS_1$. The matrices $K$ and $KS_1$ have all four products
+zero since $[K,S_1]=0$. Comparing $u^as^p$ gives \eqref{2.2}.
+\end{proof}
+
+\begin{proposition}\label{3}
+For every $\lambda,a$ as in theorem~\ref{1}, the relations
+\eqref{1.4} hold on $v_{\lambda,a}$.
+\end{proposition}
+\begin{proof}
+The determinant $\det(1+sE)=\exp(s\eta(y^2))$ has degree at most
+$m$, so the last power is zero. For $p\le m$ set $R=m-p$.
+The number in \eqref{1.4} is
+\begin{equation}\label{2.3}
+ b_p=(k_1+k_2+a-R)_+
+       +\sum_{i\ge2}(k_{2i-1}+k_{2i}-R)_+ .
+\end{equation}
+Indeed $k_{2i-1}+k_{2i}$ counts the entries obtained from the
+rows which are at least $i$. The $a$ ones enter only for $i=1$.
+Discarding the $R$ largest entries gives \eqref{2.3}.
+
+Keep the first two minors at zero. In $\eta(Y)^p$ expand
+$\eta(Y)=\eta_0+Yg(Y)$. By \eqref{2.2} a term with fewer than
+$k_1+k_2+a-R$ choices of $Yg(Y)$ vanishes after multiplication
+by the first two minors and $\theta^a$. For each subsequent pair
+of columns use a separate variable $t_i$ in \eqref{2.1}.
+The product with the \emph{same} $\eta(y^2)^p$ is divisible by
+all these factors at once. Modulo any $t_i\pm y$, the other
+linear factors and $y$ are non-zero-divisors. Thus the required
+powers multiply. Setting every $t_i=0$ gives \eqref{2.3}.
+The total result is even in $y$, as required.
+\end{proof}
+
+\section{A cyclic space of the affine current}
+
+We recall the polynomial description needed for \eqref{1.4}.
+Give $h_i$ degree one in the number of insertions and weight $i$.
+In insertion degree $r$ identify a functional $f$ with
+\[
+ F(Y_1,\ldots,Y_r)=f(h(Y_1)\cdots h(Y_r)).
+\]
+We take the graded dual, so the variables occur polynomially.
+The dual of \eqref{1.4} consists of symmetric polynomials that
+vanish when $m+1$ variables coincide and are divisible by $Y^{b_p}$
+when any $p$ variables are set equal to $Y$. The latter assertion
+refers to the resulting polynomial. Both conditions follow by
+allowing arbitrary factors after each generator of the ideal.
+
+\begin{lemma}\label{4}
+This dual is spanned by symmetrizations of the polynomials
+\begin{equation}\label{3.1}
+ \prod_{c=1}^m
+ \left(\prod_{i\in I_c}Y_i^{\nu_c}
+        \prod_{\substack{i<j\\i,j\in I_c}}(Y_i-Y_j)^2\right)
+ H(\YY_{I_1},\ldots,\YY_{I_m}).
+\end{equation}
+The $I_c$ partition the slots into labelled sets, possibly empty,
+and $H$ is symmetric separately in each set.
+\end{lemma}
+\begin{proof}
+An equal group must use distinct sets in every nonzero term,
+so \eqref{3.1} satisfies the two requirements. We give the reverse
+argument using the Gordon filtration \cite{FS,FJKLM}.
+Specialize the variables in groups of sizes
+$p_1\ge\cdots\ge p_b>0$, $\sum p_i=r$, to $U_1,\ldots,U_b$.
+Use decreasing lexicographic order and assume earlier specializations
+vanish. A part larger than $m$ gives zero. Otherwise the result
+is divisible by
+\begin{equation}\label{3.2}
+ \prod_i U_i^{b_{p_i}}
+       \prod_{i<j}(U_i-U_j)^{2\min(p_i,p_j)} .
+\end{equation}
+For the difference factor take two parts $p\ge q$. In their union
+set $l$ variables equal to $u+v$ and the others equal to $u$.
+The coefficient of $v^s$ is polynomial in $l$ of degree at most
+$s$. Indeed a Taylor term using $j$ distinct differentiated
+variables contributes a multiple of $\binom lj$, $j\le s$.
+It vanishes at $l=0,\ldots,q-1$ and $l=p+1,\ldots,p+q$ by the
+earlier specializations. Thus for $s<2q$ the coefficient is zero,
+also at $l=q$.
+
+Choose the size of set $c$ to be $\#\{i:p_i\ge c\}$.
+In an earlier specialization these sizes cannot be distributed
+with each group using distinct sets. At the required specialization
+group $i$ must use precisely $1,\ldots,p_i$, by removing the
+largest group successively. Hence \eqref{3.1} gives \eqref{3.2}
+up to a nonzero constant. The possible multipliers include all
+symmetric polynomials in the $U_i$ for each fixed part size.
+Indeed the difference of the power sums in sets $c$ and $c+1$
+gives the power sums over groups of size $c$. Subtracting these
+values successively proves the lemma, since the last specialization
+sets no two variables equal.
+\end{proof}
+
+In particular, with $q$ recording the sum of the indices of the
+$h_i$ and $z$ their number, the character of the cyclic space is
+\begin{equation}\label{3.3}
+ \sum_{p_1\ge\cdots\ge p_b\ge1,\ p_1\le m}
+ \frac{z^{\sum p_i}
+ q^{\sum_i b_{p_i}+2\sum_{i<j}\min(p_i,p_j)}}
+      {\prod_{a'=1}^m(q)_{\#\{i:p_i=a'\}}},
+       \qquad (q)_s=\prod_{i=1}^s(1-q^i).
+\end{equation}
+The empty list contributes one. In \eqref{1.1} replace $z$ by
+$z^2q$ and the old $q$ by $q^2$ to count length and index, and
+include the degree of the base vector.
+
+Here is the representation-theoretic identification. Use the
+level-one lattice construction for $\slh$ with $(\alpha,\alpha)=2$
+\cite{FS,CLM}. In the lattice sector of parity $\nu\bmod 2$ take
+the extremal vector $|\nu\rangle=e^{\nu\alpha/2}$.
+With $e(Y)=\sum_{j\in\mathbb Z}e_jY^{-j-1}$ the positive-root
+field, its product on this vector is, up to a constant sign,
+\begin{equation}\label{3.4}
+ \prod_i Y_i^\nu\prod_{i<j}(Y_i-Y_j)^2
+ \exp\left(\sum_{l>0}\frac{\alpha_{-l}}{l}\sum_iY_i^l\right)
+ |\nu+2r\rangle .
+\end{equation}
+Indeed the zero mode gives the initial power and commuting the
+annihilation part through a creation part gives $(1-Y_j/Y_i)^2$.
+The shift in charge gives the two remaining powers of $Y_i$.
+The negative Heisenberg generators act freely, so the matrix
+coefficients give every symmetric multiplier. In the tensor
+product take the sum of the $m$ fields. The final charges distinguish
+the sizes of the sets $I_c$, and its matrix coefficients give
+exactly \eqref{3.1}. Thus \eqref{1.4} presents the cyclic module
+for $h_i=e_{-i-1}^{\rm diag}$. For general charges this assertion
+concerns the indicated commuting modes on the tensor of extremal
+vectors. It requires no highest weight assumption on that tensor.
+
+\section{A triangular matrix over the scalar ring}
+
+Put $P=\C[w_0,w_1,\ldots]$, $w(T)=\sum w_iT^i$, and let
+$\cU_m$ have the same generators over $P$ as \eqref{1.1}, with
+equation
+\begin{equation}\label{4.1}
+                 S(x)S(-x)=w(x^2)\id .
+\end{equation}
+The degrees of $w_i$ are $(2,2i)$. A test is a substitution solving
+\eqref{4.1} in an algebra that is free as a $P$-module. Direct sums of matrices in independent tests are taken
+over the same $P$. Our scalar matrix of size one has an arbitrary
+series $a$ with $a(x)a(-x)=w(x^2)$. The second test uses
+\begin{equation}\label{4.2}
+     S(x)=\begin{pmatrix}a(x)&b(x)\\0&d(x)\end{pmatrix},
+ \quad a(x)a(-x)=d(x)d(-x)=w(x^2),\quad
+     a(x)b(-x)+b(x)d(-x)=0 .
+\end{equation}
+No division by the constant terms is made.
+
+\begin{proposition}\label{5}
+The scalar algebra and the coefficient algebra of \eqref{4.2}
+are free over $P$. Any homogeneous vector space basis of the zero
+fibre lifts to a basis by arbitrary homogeneous lifts.
+\end{proposition}
+\begin{proof}
+Use total degree $i+1$ on every series coefficient of index $i$,
+and $2i+2$ on $w_i$. Retain the number $n$ of $b$-slots.
+At zero scalar product use separate symmetric variables $A,D,Z$
+for occurrences of $a,d,b$, respectively, in a functional.
+Write $V_+(A)=\prod_{i<j}(A_i+A_j)$.
+The diagonal equations give the factors $V_+(A)V_+(D)$.
+At fixed total number of diagonal slots, take the components by
+decreasing $|D|$. When earlier components are zero the mixed
+equation imposes every factor $u+z$ with $u\in A$, $z\in Z$,
+since the other term increases $|D|$. All these linear factors
+are pairwise relatively prime. Thus the Hilbert series of the
+zero fibre in $b$-degree $n$ is bounded above coefficientwise by
+\begin{align}
+ \frac{q^n}{(q)_n}
+ \sum_{i,j\ge0}
+ \frac{q^{i+j+\binom i2+\binom j2+in}}{(q)_i(q)_j}
+ &=\frac{q^n}{(q)_n}
+   \prod_{u\ge1}(1+q^{u+n})(1+q^u)\notag\\
+ &=\frac{q^n}{\prod_{u=1}^n(1-q^{2u})}
+     \prod_{u\ge1}(1+q^u)^2 .\label{4.3}
+\end{align}
+The first equality counts subsets of distinct positive integers.
+For a single scalar the corresponding series is
+$\prod_{u\ge1}(1+q^u)$.
+
+For the opposite bound take a parameter $h$ of degree zero and set
+\[
+ (h\id+xS(x))(h\id-xS(-x))=(h^2-x^2 w(x^2))\id .
+\]
+At $h=0$ this gives \eqref{4.1}. Over $\C(h)$ divide the first
+factor by the scalar square root with constant $h$. Its logarithm
+is an arbitrary odd triangular series. Conversely the exponential
+and the scalar square root recover the first factor. These
+operations preserve the grading and the number of upper entries.
+The product for one series of odd degrees is
+$\prod_{u\ge1}(1-q^{2u-1})^{-1}=\prod_{u\ge1}(1+q^u)$.
+The $n$ upper entries give exactly the first factor on the right
+of \eqref{4.3}. Thus the generic Hilbert series is the upper bound
+just found times the Hilbert series of $P$.
+
+In each degree the span of the equations and their multiples
+has rank at the origin at most its generic rank. On the other hand
+lifting a homogeneous zero-fibre basis gives a surjection from a
+free $P$-module by descending total degree. The two bounds coincide,
+proving both assertions. The same argument with a single logarithm
+gives the scalar case.
+\end{proof}
+
+We next compute what the triangular test detects on a row of length
+$n$. A functional on a product of $n$ entries $K_{12}$ and $r$
+series $\eta(Y_i)$ means a functional on the zero fibre evaluated
+on that product. Polynomial dependence on the $Y_i$ is understood
+degree by degree.
+
+\begin{lemma}\label{6}
+For $n\ge1$ the functionals of \eqref{4.2} on
+$K_{12}^{\,n}\prod_{i=1}^r\eta(Y_i)$ span the space
+\eqref{3.1} for the two entries
+$\lfloor n/2\rfloor,\lceil n/2\rceil$. They may be taken to have
+exactly $n$ upper slots and $2r$ diagonal slots.
+\end{lemma}
+\begin{proof}
+The upper bound is proposition~\ref{3} in size two. To prove the
+reverse inclusion fix a symmetric polynomial $H$ in $r$ variables.
+With the notation of proposition~\ref{5} set $|Z|=n$,
+$|A|+|D|=2r$. Define the component of a functional by
+\begin{equation}\label{4.4}
+ (-1)^{d(d+1)/2} V_+(A)V_+(D)
+ \sum_{\substack{I\subset A\\ |I|=r}}
+ \frac{\displaystyle\prod_{p\in A\setminus I,\,v\in D}(p-v)
+        \prod_{i\in I,\,z\in Z}(i+z)}
+      {\displaystyle\prod_{i\in I,\,p\in A\setminus I}(i-p)}
+ H(I),\qquad d=|D|.
+\end{equation}
+The variables in a set are labelled until specialization.
+The poles cancel in pairs on interchanging the two labels of a
+denominator. This gives a polynomial, symmetric in each of
+$A,D,Z$. Its diagonal relations follow from the displayed factors.
+For the mixed relation compare the two evaluations
+\[
+ (A\cup\{u\},D,Z\cup\{-u\}),\qquad
+ (A,D\cup\{-u\},Z\cup\{u\}).
+\]
+In the first evaluation a summand with $u\in I$ is zero.
+For a common $I$ in the remaining terms the ratio of unsigned
+expressions is $(-1)^d$. Indeed the factor
+$\prod_{i\in I}(i+u)$ moves from the first Vandermonde to the
+second evaluation's upper slots, and the common
+$\prod_{i\in I}(i-u)$ cancels the extra denominator.
+The factors from $D$ give the sign. The two signs in
+\eqref{4.4} now make the sum zero.
+
+Set all upper parameters equal to zero. Each trace insertion
+differentiates one pair of diagonal variables at $y,-y$, on the
+$a$ or on the $d$ diagonal. For generic distinct $Y_i=y_i^2$
+it differentiates the unique vanishing factor of $V_+$ for that
+pair. If a pair uses neither of its slots in $I$, its choices
+on the two diagonals cancel. In fact the two factors against a
+variable in $I$ cancel the corresponding denominators if the pair
+is on the first diagonal. Every other variable $v$ contributes
+$v^2-y^2$ on either choice, and changing $d$ by two changes the
+sign. One may pair the terms using the first pair disjoint from
+$I$. Thus each pair uses one slot in $I$, and all pairs are on
+the first diagonal. Writing $\xi_i=\pm y_i$ for the chosen slot,
+one obtains, up to a nonzero numerical constant,
+\begin{equation}\label{4.5}
+   \sum_{\xi_i=\pm y_i}
+       \prod_i \xi_i^{\,n-1}
+       \prod_{i<j}(\xi_i-\xi_j)^2\, H(\xi_1,\ldots,\xi_r).
+\end{equation}
+Here the denominator has given $\prod_i 2\xi_i$ and the squares of
+the sums $\xi_i+\xi_j$. The equality extends to coincident values
+by polynomiality.
+
+In the filtration of lemma~\ref{4} take $t$ double groups and
+$s$ single groups, so $r=2t+s$. Put $\epsilon=0$ for odd $n$
+and $\epsilon=1$ for even $n$. With $L=\{1,\ldots,r\}$ choose
+\begin{align}
+ H(\xi)=\sum_{\substack{B\subset L\\|B|=s}}
+  &\prod_{i\in B}\xi_i^\epsilon
+   \prod_{\substack{i<j\\i,j\in B}}(\xi_i+\xi_j)^2
+   \prod_{\substack{i\in B\\j\notin B}}
+              \frac{\xi_i+\xi_j}{\xi_i-\xi_j}\notag\\
+  &{}\times Q\big((\xi_i^2)_{i\in B},(\xi_j^2)_{j\notin B}\big)
+       \label{4.6}
+\end{align}
+with $Q$ separately symmetric. This is again a polynomial by
+pairwise cancellation. In \eqref{4.5} a double group can only
+use opposite signs. Neither index can belong to $B$ because of
+the sum factors in \eqref{4.6}. Thus a larger number of double
+groups gives zero. Triple groups vanish already in \eqref{4.5}.
+At the specified list $B$ is the set of singles and the rational
+factors against each double group multiply to one.
+
+The singles give the power $\lfloor n/2\rfloor$ in each $Y$ and
+the doubles give $n$ in each $Y$, including the difference of the
+two opposite signs. Distinct groups give the difference exponent
+$2\min(p_i,p_j)$. Every surviving sign choice gives the same
+nonzero constant multiplier. The specialization of $Q$ supplies
+arbitrary separate symmetric polynomials, since a power sum on
+the doubled list is twice the power sum in the double groups.
+This realizes \eqref{3.2} with all its multipliers and proves the
+claim by the same filtration.
+\end{proof}
+
+\section{Independence on the constant matrix scheme}
+
+For clarity we first recall the highest spaces used in
+\eqref{1.5}. The argument also controls traces supported on
+smaller ranks.
+
+\begin{lemma}\label{7}
+The $v_{\lambda,a}$ form a basis of highest vectors in $\cS_m$.
+\end{lemma}
+\begin{proof}
+In degree $l$ the dual modulo $(K^2,\theta)$ is the space in
+$V^{\otimes l}\otimes(V^*)^{\otimes l}$ fixed by simultaneous
+permutations and killed by every contraction, $V=\C^m$.
+An internal contraction corresponds to $\theta$ and one across
+distinct slots to $K^2$. By Schur--Weyl duality and the mixed
+tensor construction of irreducibles \cite{Weyl,Star}, the two
+partition labels must be equal by permutation invariance.
+A label $\lambda$ occurs once when $2\ell(\lambda)\le m$,
+giving highest weight $\lambda^\natural$. To see the contraction condition directly, on
+the tensor of the two Schur modules the sum of the contractions
+followed by their adjoints is half the difference between the
+sum of the two individual quadratic Casimirs and the diagonal
+Casimir. Its kernel is the top summand for disjoint highest
+labels. If the labels overlap, the top Casimir is strictly
+smaller than that sum, so the kernel is zero. The corner
+products are nonzero by evaluation on reverse disjoint pairs.
+
+Complete reducibility applied to multiplication by $\theta$
+gives spanning by $D_\lambda\theta^a$. Since
+$(1+tK)^{-1}=1-tK$ and $\det(1+tK)=\exp(t\theta)$,
+the complementary minor of a corner gives
+$D_k\theta^{m-2k+1}=0$. For the reverse bound take one unit
+in each of the $k$ reverse pairs and put independent commuting
+elements of square zero on the $m-2k$ other diagonal sites.
+All relevant corner minors are units and every indicated trace
+power survives. The different powers have distinct degrees.
+\end{proof}
+
+\begin{proof}[Proof of theorem~\ref{1}]
+By lemma~\ref{7} and invariance of the trace series it suffices to
+prove independence of the proposed cyclic spaces on their highest
+vectors. For each row $i$ put \eqref{4.2} on the ordered pair of
+coordinates $i,m+1-i$. Take $m-2k$ independent scalar lines on
+the remaining coordinates. The corner product becomes, up to
+sign, $\prod_i b_i(0)^{n_i}$, and both traces are additive over
+the blocks.
+
+For a scalar line choose either zero or one prescribed insertion
+of $\theta$. In the dual of its zero fibre take the product of
+all pairwise sums of the slot parameters times a symmetric
+polynomial. This is an allowed functional because the scalar
+equation sets each opposite pair to zero. On inserting $r'$ copies
+of $\eta$ and $\delta=0,1$ copies of $\theta$, the result is
+\[
+ \prod_i Y_i^\delta\prod_{i<j}(Y_i-Y_j)^2
+\]
+times an arbitrary symmetric polynomial up to a nonzero constant.
+Indeed each opposite pair uses its own derivative and the even
+power sums supply all multipliers. Use $\delta=1$ on precisely
+$a$ scalar lines. On each two-dimensional block use lemma~\ref{6}
+with the required number of insertions.
+
+Distribute $r$ trace series over the blocks and take products of
+the functionals. There are exactly $2r+a$ diagonal slots left
+after the corner product. A line with odd slot count must receive
+at least one $\theta$, since $\eta$ uses two slots on the same
+line or block. Hence at most $r$ copies of $\eta$ can occur, and
+at equality the $a$ single traces are forced. In particular
+the diagonal entries of the triangular blocks cannot consume any
+of these $a$ slots. The result at equality is the symmetrization
+over the prescribed block sizes. Products of separately symmetric
+polynomials span the polynomial multipliers across the blocks.
+Lemma~\ref{6} realizes precisely the two sets belonging to each row.
+We obtain every functional \eqref{3.1} for the multiset
+\eqref{1.3}.
+
+In a homogeneous relation of a fixed highest weight, $\lambda$
+is determined and $a+2r$ is fixed. Take its smallest $r$ with a
+nonzero coefficient modulo \eqref{1.4}. The functionals just
+constructed annihilate the terms with larger $r$ and detect a
+nonzero value at this one by lemma~\ref{4}. This is impossible.
+Complete reducibility gives \eqref{1.5} and \eqref{3.4} gives the
+last assertion.
+\end{proof}
+
+\begin{corollary}\label{8}
+The map from $\C[h_0,h_1,\ldots]$ to the subalgebra generated by
+$\eta_i$ has kernel generated by the coefficients of $h(Y)^{m+1}$.
+Every coefficient $\eta_i$ is nilpotent, but products of arbitrarily
+many coefficients are nonzero. On the summand generated by
+$\theta^m$ the action has kernel generated by $h_0$ and the
+coefficients of $h(Y)^{m+1}$.
+\end{corollary}
+\begin{proof}
+Use $\lambda=\varnothing$, first with $a=0$ and then with $a=m$.
+For the latter list $b_p=p$, so all the lower orders follow from
+$h_0=0$. The single-set functionals of \eqref{3.1} work in every
+insertion degree. Modulo any prime the trace series has zero
+$(m+1)$-st power in a power series domain, so all coefficients
+belong to the nilradical.
+\end{proof}
+
+\section{Reflection algebras}
+
+We describe the scope of the comparison. Take the rational
+reflection equation with $R(u)=u\id+P_{12}$, $P_{12}$ the flip,
+\begin{equation}\label{6.1}
+ R(u-v)T_1(u)R(u+v)T_2(v)
+       =T_2(v)R(u+v)T_1(u)R(u-v),
+ \qquad T(u)=G+\sum_{j>0}T^{(j)}u^{-j}.
+\end{equation}
+Assume $G^2=0$, $\operatorname{rank}G=p>0$, and size $2p+m$.
+Keep the scalar coefficients $z_{2i}$ of $T(u)T(-u)$ in the
+algebra $\cA_G$. We use the filtration by mode, $\deg T^{(j)}=j$.
+The commutative coefficient ring $R_G$ is given by the corresponding
+product equation in commuting entries. The mode comparison has the
+following inputs from \cite{PBW,Range}. The ring $R_G$ is
+a polynomial extension of $\cU_m$ by free frame entries in each
+positive mode, with $w_i=-z_{2i+2}$ and
+$\deg S_l=l+1$. There are surjections
+\begin{equation}\label{6.2}
+ R_G\longrightarrow\gr\cA_G,\qquad
+ R_G/(z_2)\longrightarrow(\gr\cA_G)/(\sigma_2 z_2)
+       \longrightarrow\gr(\cA_G/(z_2)).
+\end{equation}
+The first kernel is killed elementwise by powers of $w_0$ and the
+kernel of the composite from $R_G/(z_2)$ by powers of $w_1$.
+Only these localized comparisons are needed below.
+
+\begin{proposition}\label{9}
+Choose homogeneous linear lifts to $\cU_m$ of a basis of $\cT_m$
+in \eqref{1.5}. They are independent over $P$ and remain so over
+the remaining polynomial ring upon setting any subset of the $w_i$
+to zero. With arbitrary polynomial factors in the free frame,
+the resulting subspaces of the indicated sources inject under
+the first map and under the composite in \eqref{6.2}, respectively.
+\end{proposition}
+\begin{proof}
+Include constant changes of basis among the block tests of
+section 5. They separate $\cT_m$ on the zero fibre since a
+nonzero invariant kernel would contain a highest vector.
+Each target is free over $P$ by proposition~\ref{5}.
+In a putative relation take the terms of smallest total degree
+in the scalar variables, counting each $w_i$ once. Mapping to
+any test and reducing modulo the next power of the scalar ideal
+separates the different scalar monomials. The zero-fibre tests
+then force each of their coefficients to be zero. A subset of
+the scalar variables can be set to zero before this argument,
+as freeness survives base change. Tensoring with the polynomial
+frame preserves independence. No nonzero element in either
+subspace can therefore be killed by a power of the indicated
+scalar. The kernel bounds give the assertion.
+\end{proof}
+
+The subspaces in proposition~\ref{9} are defined by lifts. We do
+not infer that arbitrary lifts respect multiplication, or that
+all the $\eta_i$ lift to central elements. In particular
+specializing every scalar in a free test is a commutative
+operation. The quantum specialization used in \eqref{6.2} fixes
+only $z_2$.
+
+For the geometric interpretation take an exterior rank-one star
+in dimension $m+4$. With two end spaces of dimension two the
+transverse presentation of \cite{Star,Cone} uses four matrices
+$P_{ij}$ on the middle space. In the fixed subscheme for simultaneous
+change of the two end bases one has $P_{ij}=\delta_{ij}K$,
+and the product equations give $K^2=0$. Thus
+$\det(\tr P_{ij})$ restricts to $\theta^2$. For $m\ge2$ multiplying
+by $(\tr P_{11})^{m-2}$ gives the base vector of corollary~\ref{8}.
+On this vector the trace current starts at index one, and removing
+that initial zero recovers the same cyclic module as on $1$.
+Indeed $h(Y)=Yg(Y)$ leaves just $g(Y)^{m+1}=0$. This describes
+an entire sequence of independent symbols attached to a function
+supported at the vertex of the square-zero scheme.
+
+\section{Conclusion}
+
+The trace current on each highest vector is determined by the
+two integers obtained from each row and by the power of the
+constant trace. The origin orders come from simultaneous
+divisibility at opposite spectral parameters. The triangular
+test realizes the two integers for each row and preserves
+independence over the scalar ring. This identifies a family of
+affine current spaces inside the original coefficient ring and
+retains their symbols in the mode comparison. The proof concerns
+the subalgebra generated by the constant entries and the trace
+series. Products with arbitrary uncontracted positive modes
+require additional arguments.
+
+\begin{thebibliography}{9}
+\bibitem{Star}
+W.~Zeng,
+\href{https://fresent2.github.io/papers/exterior-star-orbits/}{\emph{Star orbits of the exterior reflection scheme}}, preprint (2026).
+
+\bibitem{Cone}
+W.~Zeng,
+\href{https://fresent2.github.io/papers/quantum-normal-cones/}{\emph{Star slices and quantum normal cones}}, preprint (2026).
+
+\bibitem{PBW}
+W.~Zeng,
+\href{https://fresent2.github.io/papers/singular-pbw-comparison/}{\emph{A PBW comparison for singular reflection algebras}}, preprint (2026).
+
+\bibitem{Range}
+W.~Zeng,
+\href{https://fresent2.github.io/papers/stable-pbw-range/}{\emph{Matrix series and a stable PBW range}}, preprint (2026).
+
+\bibitem{FS}
+B.~Feigin and A.V.~Stoyanovsky,
+\emph{Quasi-particles models for the representations of Lie algebras
+and geometry of flag manifold}, \arx{hep-th/9308079}.
+\bibitem{FJKLM}
+B.~Feigin, M.~Jimbo, R.~Kedem, S.~Loktev and T.~Miwa,
+\emph{Spaces of coinvariants and fusion product I. From equivalence
+theorem to Kostka polynomials},
+Duke Math. J. \textbf{125} (2004) 549--588, \arx{math/0205324}.
+\bibitem{CLM}
+C.~Calinescu, J.~Lepowsky and A.~Milas,
+\emph{Vertex-algebraic structure of the principal subspaces of
+certain $A_1^{(1)}$-modules, I. Level one case},
+Int. J. Math. \textbf{19} (2008) 71--92, \arx{0704.1759}.
+\bibitem{Weyl}
+H.~Weyl, \emph{The Classical Groups. Their Invariants and
+Representations}, Princeton University Press, Princeton (1946).
+\end{thebibliography}
+\end{document}

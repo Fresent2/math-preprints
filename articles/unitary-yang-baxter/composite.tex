@@ -1,0 +1,47 @@
+\subsection{The obstruction in composite dimension}
+
+The prime assumption can be removed in many cases. Given a generated presentation, expand the final external products, passing over internal replacements, and stop on each branch at the last ordinary direct sum or at an initial presentation. Combine all twisted factors into one. We obtain an ambient tower
+\begin{equation}\label{9.6}
+ T_\bullet\otimes D_\bullet(M_1)\otimes\cdots\otimes D_\bullet(M_s)
+\end{equation}
+up to the canonical shuffle. Each $M_j$ is monomial, of group type or an ordinary direct sum. Write $a$ for the site dimension of the combined twisted representation, using $a=1$ for an absent factor, and $b$ for the site dimension of the remaining product. Then $d=ab$. The distinguished element $r$ at level two need not be a pure tensor.
+
+\begin{theorem}\label{23}
+In a local realization of \eqref{9.6}, $a$ divides the multiplicity of every eigenvalue of $\Tr_2 R$. Even with only inclusion compatibility, if $zR$ has finite order for some phase $z$, then $\Tr(zR)/a$ is an algebraic integer.
+\end{theorem}
+\begin{proof}
+At each level keep the defining representation of the last $s$ factors and change only the realization of the twisted tower. We claim that this change preserves normalized traces of all braid words. Indeed extend a $k$-strand word to $N=2k-1$ strands. In $T_N\otimes\End((\C^b)^{\otimes N})$ project onto the centre by $E_N$ from the proof of theorem~\ref{1} on the first factor and normalized matrix trace on the second. This projection is unchanged by inner conjugation. Translating the word by the Coxeter braid as before moves the twisted support to disjoint coordinates. The projected element is thus scalar, proving the claim. No shift covariance of arbitrary elements of the original representation was used.
+
+Choose the regular twisted realization on sites of dimension $h=|H|$ from corollary~\ref{10}. Write $r=\sum_g U^g\otimes K_g$ in \eqref{9.6}. In this model let $\widetilde R$ be the local operator. Its partial trace is
+\[
+ \widetilde T=h I_h\otimes\Tr_2 K_0 .
+\]
+Indeed the shift on the first site gives this formula for the trace \emph{over the first site}, and equality of the two partial traces follows by theorem~\ref{8}. Here the trace of $K_0$ over either site agrees since it is a sum of tensor products of polynomials in the $M_j$.
+
+For a local braid matrix $L$ of site dimension $m$ with partial trace $T_L$ one has
+\begin{equation}\label{9.7}
+ \Tr(L_1\cdots L_{n-1})=\Tr(T_L^{n-1}).
+\end{equation}
+For instance, contract from the right and use $L(I\otimes T_L)=(T_L\otimes I)L$ repeatedly. Let $x_1,\ldots,x_b$ be the eigenvalues of $\Tr_2 K_0$. Comparison with the regular realization gives the ordinary trace of the Coxeter braid on the original space as
+\begin{equation}\label{9.8}
+ a\sum_{j=1}^b (a x_j)^{n-1}.
+\end{equation}
+In a local realization \eqref{9.7} and equality of all power sums, including degree zero, prove the multiplicity assertion.
+
+For the second assertion absorb $z$ into $r$. As in theorem~\ref{2} the numbers in \eqref{9.8} are algebraic integers, even if the original representation is specified only by inclusions. The $a x_j$ are algebraic by Newton's identities. To see integrality, group their distinct nonzero values as $y_1,\ldots,y_e$ with multiplicities $m_i$. Invert the fixed Vandermonde matrix $(y_i^k)_{0\le k<e,1\le i\le e}$ on $e$ consecutive sums beginning in degree $l$. At every finite valuation the valuations of $a m_i y_i^l$ are bounded below independently of $l$. Hence each $y_i$ is integral. Equation \eqref{9.8} for $n=2$ gives the assertion.
+\end{proof}
+
+\begin{theorem}\label{24}
+Consider $R_e(C;u,v)$ under the assumptions of proposition~\ref{21}, with $u\ne v$ or $e=1$. In every odd dimension it lies outside the generated class for local realizations. More generally this holds whenever the multiplicities of the eigenvalues of its partial trace have greatest common divisor one. If $C$ and $uv$ have finite order, it suffices even for inclusion compatibility that no rational prime dividing $d$ divide $2\sqrt2+\Tr C$ in the ring of algebraic integers.
+\end{theorem}
+\begin{proof}
+In odd dimension the multiplicity two of $\sqrt2$ and $a\mid d$ force $a=1$ by theorem~\ref{23}. Either of the other tests also forces $a=1$. Thus as a matrix $R_e$ is a polynomial in the separate $M_j$ acting on the different tensor factors. In particular
+\[
+ \mathcal T(R_e)\ \subseteq\ \bigotimes_j\mathcal T(M_j).
+\]
+The rank-two projection onto $W$ is a sum of minimal product projections on the right. It cannot be a sum of two line projections. For a product of such lines with unit vector $x$, each $M_j$ preserves the tensor square of its corresponding line by theorem~\ref{8}, so $x\otimes x$ would be a $B$-eigenvector. This would make $x$ an eigenvector of both Pauli axes after identifying $W$ with $\C^2$, which is impossible.
+
+Consequently $W$ is a single product space, with one plane $W_j$ and lines on the other factors. Restriction to $W^{\otimes2}$ makes $B$ a polynomial in $M_j|_{W_j^{\otimes2}}$ because the other factors are scalars there. The plane restriction reduces $M_j$ by theorem~\ref{8}. Lemma~\ref{5} and the projection arguments of proposition~\ref{6} exclude monomial and group-type $M_j$. In the remaining case the summand projection commutes with $\mathcal T(M_j)$ and its restriction to $W_j$ is scalar by the Bell commutator. Choose a nonzero vector of the opposite summand and tensor it with the same fixed lines on all other factors. Between this subspace and $W$ the resulting polynomial again has the form $cI+fF$ with the same $f$ in both directions. This contradicts the specified mixing.
+\end{proof}
+
+For finite-order $C$ with partial trace $I$, the trace test holds for every odd $d$ since $(d-2+2\sqrt2)-d=2(\sqrt2-1)$ is twice a unit. In dimension four an example valid even for the weaker compatibility test takes $C=F\operatorname{diag}(1,1,1,\ii)$, $u=1$, $v=-1$, $e=0$. The multiplicities are $2,1,1$. The trace is $2\sqrt2+1+\ii$ and $(1+\ii)/2$ is not integral, as seen by its norm in $\Q(\ii)$. With the last entry $-1$ instead of $\ii$, the multiplicities still exclude local generation, and this second example admits an enhancement by theorem~\ref{11}.

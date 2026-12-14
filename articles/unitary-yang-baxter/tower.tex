@@ -1,0 +1,51 @@
+\section{Traces in twisted group-algebra towers}\label{sec:2}
+
+Let $H$ be a finite abelian group, $\nu$ a normalized unitary $2$-cocycle and $\tau$ a bicharacter. Write $T_n$ for the algebra with basis
+$U_1^{h_1}\cdots U_{n-1}^{h_{n-1}}$, $h_i\in H$, and relations
+\begin{equation}\label{2.1}
+ U_i^g U_i^h=\nu(g,h)U_i^{g+h},\qquad
+ U_i^g U_{i+1}^h=\tau(g,h)U_{i+1}^h U_i^g,\qquad
+ [U_i^g,U_j^h]=0\quad (|i-j|>1).
+\end{equation}
+The basis elements are unitary. We use the inclusions obtained by adjoining a zero coordinate. The coefficient of the identity defines the canonical normalized trace $\epsilon_n$. It is faithful, since $\epsilon_n(x^*x)$ is the sum of the squared moduli of the coefficients of $x$. These are the abelian towers of \cite{GKRZ,GR26}. We allow degenerate commutation pairings at every level.
+
+Let $r=\sum_h f(h)U_1^h$ be unitary and suppose its translates $r_i$ obey the braid relations in the tower. Write $D_n=\C\langle r_i^{\pm1}:1\le i<n\rangle$. A compatible family of normalized traces means a family of tracial states $\eta_n$ on $T_n$ with $\eta_{n+1}|_{T_n}=\eta_n$. In particular, unital $*$-representations $\Phi_n$ on $V^{\otimes n}$ satisfying $\Phi_{n+1}(x)=\Phi_n(x)\otimes I$ on $T_n$ give such a family. Realization of a local operator $R$ also asks that $\Phi_n(r_i)=R_i$. The distinction matters below.
+
+\begin{theorem}\label{1}
+For every compatible family of normalized traces on the twisted tower,
+\begin{equation}\label{2.2}
+ \eta_k|_{D_k}=\epsilon_k|_{D_k}.
+\end{equation}
+It is enough to extend the trace from $T_k$ to $T_{2k-1}$. In particular, any compatible sequence of unital $*$-representations is faithful on the braid algebras $D_k$.
+\end{theorem}
+\begin{proof}
+Take $k\ge2$ and $N=2k-1$. For $a\in H^{N-1}$ write $U^a$ for the normal ordered basis element. The map
+\[
+ E_N(x)=|H|^{1-N}\sum_{a\in H^{N-1}} U^a x (U^a)^*
+\]
+is the projection onto the centre. Indeed the conjugations form an action of $H^{N-1}$ and act diagonally on the basis. A basis vector survives precisely when its commutation character is trivial. In particular $E_N$ cannot introduce any new occupied coordinates. This map is invariant under all inner unitary conjugations. For instance, on each simple matrix block the map is central and preserves the matrix trace, hence takes the normalized block trace times the identity. Every trace on $T_N$ factors through it.
+
+Put $\delta=r_1\cdots r_{N-1}$. The braid relations give $\delta r_i\delta^{-1}=r_{i+1}$ for $i<N-1$. Thus an element $x\in D_k$ supported on coordinates $1,\ldots,k-1$ is conjugate by $\delta^{k-1}$ to an element supported on $k,\ldots,2k-2$. Their central projections agree. The two coordinate subspaces of the twisted algebra intersect only in $\C 1$, so $E_N(x)=\epsilon_N(x)1$. Restriction proves \eqref{2.2}. If $\Phi_k(x)=0$ for $x\in D_k$, apply \eqref{2.2} to $x^*x$ and use faithfulness of $\epsilon_k$.
+\end{proof}
+
+The coefficient trace and its Markov rule were used in \cite{GR26}. Theorem~\ref{1} removes a choice of trace on the braid subalgebra. It requires neither a faithful model of the entire tower nor a Pauli realization. For $x\in D_n$ and a Laurent polynomial $p$, normal ordering gives
+\begin{equation}\label{2.3}
+ \eta_{n+1}(x p(r_n))=\eta_n(x)\eta_2(p(r)).
+\end{equation}
+In a local realization, normalized tensor trace therefore factors on adjacent spectral projections. In particular, if a spectral projection is $P=|e e\rangle\langle e e|$ for a unit vector $e$, then $\tr_{d^3}(P_1P_2)=d^{-3}$, whereas \eqref{2.3} would give $d^{-4}$. Here and below $\tr_m=\Tr/m$ on $m$-dimensional space. Such a spectral line excludes local tower realizations for $d>1$.
+
+We next give a test using only the spectrum. This deals also with an interpretation of compatibility in which only the inclusions and the matrix at level two are specified.
+
+\begin{theorem}\label{2}
+Suppose compatible unital $*$-representations of the tower act on tensor powers of a $d$-dimensional space. Let $A=\Phi_2(r)$ and choose $z\in U(1)$ such that $zA$ has finite order. Put $S=\Tr(zA)$. For every $n\ge2$,
+\begin{equation}\label{2.4}
+ \frac{S^{n-1}}{d^{n-2}}\quad\text{is an algebraic integer}.
+\end{equation}
+In particular $S/d$ is an algebraic integer. These tests do not require $\Phi_n(r_i)$ to act on two specified sites.
+\end{theorem}
+\begin{proof}
+Replace $r_i$ by $zr_i$ and put $A_i=\Phi_n(zr_i)$. The matrices $A_i$ are all conjugate to $zA\otimes I^{\otimes(n-2)}$. They have finite order. The Coxeter braid $\Delta'=A_1\cdots A_{n-1}$ has central $n$th power by the full twist identity \cite{KT}. Decompose the unitary braid representation into irreducible summands. On a summand of dimension $m$, $(\Delta')^n$ is a scalar $\gamma$ and $\gamma^m=\det(\Delta'|_{\rm summand})^n$ is a root of unity since each restricted generator has finite order. All eigenvalues of $\Delta'$ are consequently roots of unity. This proves integrality of its trace without any finiteness assumption on the braid image.
+
+By theorem~\ref{1}, $zf(0)=S/d^2$. The coefficient at zero in the normal ordered product $(zr_1)\cdots(zr_{n-1})$ is $(zf(0))^{n-1}$. Another application of theorem~\ref{1} gives
+$\Tr(\Delta')=d^n(S/d^2)^{n-1}$, proving \eqref{2.4}. If $S\ne0$, take each finite valuation $v$ in the number field $\Q(S)$. The inequalities $(n-1)v(S)\ge(n-2)v(d)$ for arbitrarily large $n$ imply $v(S)\ge v(d)$, as claimed. The case $S=0$ is immediate.
+\end{proof}

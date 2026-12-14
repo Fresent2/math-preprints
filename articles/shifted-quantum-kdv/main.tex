@@ -1,0 +1,838 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{jheppub}
+\usepackage{amsfonts,amssymb,amsthm,mathtools,booktabs}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\makeatletter
+\renewcommand{\@fpheader}{}
+\makeatother
+\renewcommand{\afterLogoSpace}{}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,pdfborder={0 0 0}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ep}{\epsilon}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\coef}[1]{\left[#1\right]}
+\newcommand{\arx}[1]{\href{https://doi.org/10.48550/arXiv.#1}{arXiv:#1}}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.5em}
+
+\newcommand{\G}{\widehat G}
+\newcommand{\B}{\mathcal B}
+\newcommand{\DR}{\mathrm{DR}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\h}{\mathsf h}
+\newcommand{\LL}{\mathcal L}
+\title{The shifted spectrum of quantum KdV}
+\author{Wentao Zeng}
+\preprint{13 December 2026}
+\abstract{What cancels the energy denominators in the perturbative spectrum of the first Hamiltonian structure of quantum KdV?
+We express the joint trace of the quantum double ramification hierarchy as a stationary Hodge potential of an elliptic curve. Hodge reconstruction acts on each partition summand by a closed system of characteristics. Its solution gives a triangular recursion for every eigenvalue, proves shifted homogeneity and gives the polynomial dependence on the Hamiltonian index proposed by van Ittersum and Ruzza, with degree at most $2D$.
+A single inverse series built from reciprocal Stirling coefficients gives both the coefficient $a_m$ of the highest shifted generator in the first Hamiltonian and the leading coefficients in the index polynomials. We prove that both sequences are nonzero outside a set of $O(N^{0.525}\log N)$ indices up to $N$, and certify every order through $1\,000\,000$. A discrete moment bound then gives generic simplicity of the first Hamiltonian in every grade through $1\,800\,000\,000\,000\,000$. Universal nonvanishing for the original hierarchy remains an arithmetic question.}
+\keywords{Quantum KdV, double ramification cycles, shifted symmetric functions, Hodge integrals}
+\hypersetup{pdfauthor={Wentao Zeng},
+  pdftitle={The shifted spectrum of quantum KdV}}
+\input{mathchars.tex}
+\begin{document}
+\maketitle
+\flushbottom
+
+\section{Introduction}
+Why does perturbation theory for quantum KdV produce polynomials in the shifted moments of a partition, even when the first Hamiltonian has a degenerate leading spectrum?
+The quantum double ramification (DR) hierarchy of Buryak and Rossi \cite{BR} quantizes the first Poisson structure of KdV. At zero dispersion its common eigenvectors are Schur functions \cite{Dub}. The joint eigenvectors deform formally \cite{RY}. Van Ittersum and Ruzza \cite{VR} determined the first correction, and proposed a homogeneous expansion with polynomial dependence on the Hamiltonian index. Direct diagonalization introduces small energy differences whose cancellation becomes difficult to track beyond the first few orders.
+
+We compute the full joint trace before separating the eigenlines. Degeneration of an elliptic target expresses this trace in terms of Hodge integrals. The distinguishing feature of the elliptic curve is the pairing of the unit and point classes. The second derivative in the Hodge reconstruction equation differentiates once in each of these two directions. Consequently, an exponential whose logarithm is affine in the point times retains this property. Its slope satisfies a closed transport equation. This reduces the spectral calculation to inversion of a Laurent series transformation and formal residues.
+
+Two different arithmetic questions emerge. The coefficient of the highest shifted generator in the first Hamiltonian determines whether successive spectral coefficients recover successive moments. The leading coefficient of each index polynomial determines whether its degree attains the proposed bound. We obtain both from a single series $T$, by taking $T'$ and its multiplicative inverse. Their nonvanishing tests differ already in small degrees. The argument for polynomiality uses neither test.
+
+An independent fermionic reduction~\cite{WZ70} gives a bounded-rank criterion and a row extractor. The elliptic trace used here gives shifted polynomiality at every order without assuming the criterion.
+
+\section{The spectral formula}
+Let $\B_n$ be the part of degree $n$ in $\Q[p_1,p_2,\ldots]$ with $\deg p_r=r$. Use $\omega_r=p_r$, $\omega_{-r}=r\partial_{p_r}$ for $r>0$ and $\omega_0=0$. Normal ordering puts the multiplication operators on the left. We set $\hbar=1$ and use the parameter $\ep$ of \cite{VR}. With $\Lambda_g(\ep)=\sum_{j=0}^g\lambda_j\ep^j$ the Chern polynomial of the Hodge bundle, the operators are
+\begin{equation}\label{2.1}
+ \G_k=\sum_{\substack{g,l\geq0\\2g-1+l>0}}\frac1{l!}
+ \sum_{\substack{a_1+\cdots+a_l=0\\a_i\ne0}}
+ \left(\int_{\DR_g(0,a_1,\ldots,a_l)}\psi_1^k\Lambda_g(\ep)\right)
+ :\omega_{a_1}\cdots\omega_{a_l}:,\qquad k\geq0 .
+\end{equation}
+The empty tuple is included. We use $\DR_g(0)=(-1)^g\lambda_g$ \cite{JPPZ}. The dimension condition on a term with $\lambda_j$ is $2g-2+l=k+j$. For example,
+\begin{align}
+ \G_0|_{\B_n}&=(n-1/24)\id,\nonumber\\
+ \G_1&=\frac12\sum_{r,s>0}(\omega_r\omega_s\omega_{-r-s}
+                +\omega_{r+s}\omega_{-r}\omega_{-s})
+    +\frac{\ep}{12}\sum_{r>0}r^2\omega_r\omega_{-r}
+    +\frac{\ep}{2880}\id . \label{2.2}
+\end{align}
+Write
+\begin{gather}
+ M_j(\lambda)=\sum_{i\geq1}\left[(\lambda_i-i+\tfrac12)^j-(-i+\tfrac12)^j\right],
+ \nonumber\\ \label{2.3} Q_s=\frac{M_{s-1}}{(s-1)!}+\beta_s\quad(s\geq1),
+ \qquad\sum_{s\geq0}\beta_s z^s=\frac{z/2}{\sinh(z/2)} .
+\end{gather}
+Set $Q_0=1$ and $Q_s=0$ for $s<0$. Thus $Q_1=0$ and $Q_2=|\lambda|-1/24$. We regard $Q_s$ for $s\geq2$ as generators of weight $s$. They are algebraically independent. Indeed, write the $M_j$ as differences of power sums in the two sets of signed Frobenius coordinates. The strictly ordered half-integer points of each fixed rank are Zariski dense. Setting the second set of coordinates to zero in a putative identity and taking the rank large gives independence by the ordinary power-sum theorem.
+
+The eigenvalue of $\G_k(0)$ at $s_\lambda$ is $Q_{k+2}(\lambda)$. For fixed $n$ these tuples separate the partitions, since the signed power sums recover the occupied sites relative to the vacuum. A finite rational linear combination has simple leading spectrum. Perturbation of this combination and commutativity \cite{BR,RY} give eigenvectors $s_\lambda(\ep)=s_\lambda+O(\ep)$ unique up to units, and eigenvalues
+\begin{equation}\label{2.4}
+ \G_k s_\lambda(\ep)=E_k(\lambda;\ep)s_\lambda(\ep),
+ \qquad E_k(\lambda;\ep)=\sum_{m\geq0}\ep^m E_k^{[m]}(\lambda).
+\end{equation}
+All series below are formal. Use $z/(e^z-1)=\sum B_j z^j/j!$ and define
+\begin{equation}\label{2.5}
+ \rho(z)=\sum_{j\geq0}\rho_j z^j
+ =\exp\left(-\sum_{\substack{d\geq1\\d\ {\rm odd}}}
+                 \frac{B_{d+1}}{d(d+1)}z^d\right),
+ \qquad X_k(t)=\sum_{j\geq0}\rho_j\ep^j\frac{t^{k+j}}{(k+j)!}.
+\end{equation}
+Thus $\rho$ is the reciprocal of the Stirling series after the elementary factor is removed from the asymptotic expansion of $\Gamma(1/z)$. We use only its formal coefficients.
+
+\begin{theorem}\label{1}
+For each partition $\lambda$, let $U(t)=t+O(\ep)$ and $v(p)=U^{\langle-1\rangle}(p)$ denote a series and its compositional inverse. The following equations determine the eigenvalues in \eqref{2.4} uniquely.
+\begin{align}
+ U(t)&=X_1(t)+
+ \sum_{i,b\geq0}(-1)^b\rho_{i+b+1}\ep^{i+b+1} E_b\,\frac{t^i}{i!},
+ \label{2.6}\\
+ E_k&=-\int_0^{v(0)} X_k(t)U(t)\,\dd t+
+ \sum_{r\geq0}Q_{r+2}(\lambda)\, r!\,
+       \Res_t\frac{X_k(t)\,\dd t}{U(t)^{r+1}}. \label{2.7}
+\end{align}
+Expand the residue in $\ep$ before taking the coefficient of $t^{-1}\dd t$.
+For every $m,k\geq0$, $E_k^{[m]}$ is a polynomial of shifted weight $k+m+2$, homogeneous for that weight. More precisely there are polynomials $f_{D,\nu}\in\Q[k]$ with $\deg f_{D,\nu}\leq 2D$ such that
+\begin{equation}\label{2.8}
+ E_k=\sum_{D\geq0}\sum_\nu \ep^{D+|\nu|}
+ f_{D,\nu}(k)\, Q_{k+D+2-\ell(\nu)}
+             \prod_{i=1}^{\ell(\nu)} Q_{\nu_i+1}.
+\end{equation}
+The sum includes the empty partition.
+\end{theorem}
+
+The term $E_b$ on the right of \eqref{2.6} carries at least $\ep^{b+1}$. Thus the calculation at a given order only uses lower orders. At order $m$ the residue in \eqref{2.7} only uses $r\leq k+m$, as will follow directly from the expansion below. In particular the recursion introduces no division by an energy difference. For a central mode $\omega_0=c$ the string relation $\partial_c\G_k(c)=\G_{k-1}(c)$ with $\G_{-1}=c\id$ gives
+\[
+ E_k(\lambda;\ep,c)=\frac{c^{k+2}}{(k+2)!}
+       +\sum_{\ell=0}^k\frac{c^\ell}{\ell!} E_{k-\ell}(\lambda;\ep).
+\]
+The scalar displayed separately agrees with $\G_0(c)-\G_0(0)=c^2\id/2$. Assigning $c$ weight one preserves homogeneity.
+
+
+\section{An elliptic trace and its characteristics}
+\subsection{The stationary trace}
+Use the Gromov--Witten theory of a smooth elliptic curve $C$ with insertions of the unit, two odd classes dual under the intersection pairing, and the point class. Denote the respective descendant times by $x_i,\theta_i,\bar\theta_i,y_i$. The odd times anticommute. Let $Z_\ep$ be the exponential of the connected descendant potential with $\Lambda_g(\ep)$ on each connected source. We use the standard factorials for labelled insertions, a variable $q$ for the degree and genus parameter one. For a fixed monomial all genus sums are finite by dimension. In particular an unmarked connected invariant has $2g-2=j\leq g$ at order $\ep^j$. Write $Z_\ep^{\rm st}$ for the specialization $x=\theta=\bar\theta=0$.
+
+\begin{lemma}\label{2}
+One has
+\begin{equation}\label{3.1}
+ Z_\ep^{\rm st}(q,y)=
+ \sum_{n\geq0}q^n\Tr_{\B_n}\exp\!\left(\sum_{k\geq0}y_k\G_k\right)
+ =\sum_\lambda q^{|\lambda|}\exp\!\left(\sum_{k\geq0}y_k E_k(\lambda;\ep)\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+We give the gluing details, since the marked degree-zero contribution and the unmarked covers fix the scalar in this identity. Represent the point insertions at distinct points and degenerate the target to a polygon of rational curves, placing one mark on each of the required components. Extra unmarked components may be inserted so that the polygon has at least two vertices. Use degeneration for maps to curves \cite{Li,OP}, equivalently first a splitting into two lines meeting at two points and then successive splittings of the two-point relative targets. Point representatives avoid the nodes. The ordinary cotangent line at such a mark restricts to the line on the relative map. On a fixed source gluing graph, the normalization sequence expresses the class of the Hodge bundle as the sum of the component classes and a trivial summand from cycles of the graph. One can label the edges before descending by the finite automorphism group. Thus $\Lambda(\ep)$ factors with no additional power of $\ep$.
+
+Each cut in degree $n$ has a profile $\mu\vdash n$. Use labelled relative points with equal multiplicities divided out. In this convention the cylinder with no ordinary mark has diagonal matrix $1/z_\mu$, where $z_\mu=\prod_r r^{m_r(\mu)}m_r(\mu)!$. Indeed, for a positive-degree connected component with profiles $\alpha,\beta$ and no mark the relative dimension is $2g-2+\ell(\alpha)+\ell(\beta)\geq2g$. Only $g=0$ and two single parts can contribute, giving the totally ramified cover of order $r$ with automorphism factor $1/r$. Unmarked degree-zero components can be removed together. Their factor is independent of the contacts and the marked components. Using the same polygon with no marks at degree zero shows that the product of these factors is one. Indeed the smooth elliptic target has trivial tangent bundle, so the virtual integrand for a stable constant map without marks has no class of positive degree on the target factor. No degree-zero component can connect to another vertex of the polygon through a positive contact. Apply this argument to the whole polygon before suppressing the unmarked factors on its individual cylinders.
+
+On the marked connected component the relative invariant with prescribed labelled contacts is
+\[
+ \int_{\DR_g(0,\alpha,-\beta)} \psi_1^k\Lambda_g(\ep).
+\]
+This is the stationary relative-to-rubber identity of Blot and Buryak \cite{BB}, coefficientwise in $\ep$. For a contracted marked component integration of the point condition gives the obstruction factor $(-1)^g\lambda_g$, as in \eqref{2.1}. The other components are unmarked covers. To see the combinatorics explicitly, let $\mu=\beta\sqcup\eta$, $\nu=\alpha\sqcup\eta$. Here $\sqcup$ denotes multiset union and $\eta$ records the covers passing through. Put $A_\alpha=\prod_r m_r(\alpha)!$. In the above convention the contribution of the marked component and those covers is the integral divided by $A_\alpha A_\beta z_\eta$. On the operator side the same summand in \eqref{2.1} is the integral times $\omega_\alpha\omega_{-\beta}/(A_\alpha A_\beta)$. Acting on $p_\mu=\prod_i p_{\mu_i}$ gives the factor $z_\mu/z_\eta$ and state $p_\nu$. Thus multiplying the relative kernel by the incoming gluing factor $z_\mu$ gives exactly the operator matrix. Equivalently, if all ends are labelled, the kernel is multiplied by $A_\mu A_\nu$ and the cut factor is $\prod_i\mu_i/A_\mu$.
+
+Closing the polygon therefore takes a trace. The empty product gives $\sum_n q^n\dim\B_n$. Labelled marks and commutativity give the first equality of \eqref{3.1} upon exponentiating. The second follows from \eqref{2.4}.
+\end{proof}
+
+\subsection{Reconstruction before the Hodge insertion}
+For the full untwisted potential set
+\[
+ U_x(t)=t-\sum_{i\geq0}x_i\,t^i/i!,\qquad v_x(p)=U_x^{\langle-1\rangle}(p).
+\]
+This inversion takes place in the completion at $x=0$. In particular $\partial_{x_0}v_x(p)=\partial_p v_x(p)$. We use the normalized ordinary residue, with $\Res_t t^{-1}\dd t=1$.
+
+\begin{lemma}\label{3}
+The degree-$n$ part of $Z_0$ is a sum over $\lambda\vdash n$ of series
+\begin{equation}\label{3.2}
+ A_\lambda(x,\theta,\bar\theta)\exp\!\left(\sum_k y_k P_k(x;\lambda)\right),
+ \qquad A_\lambda(0,0,0)=1,
+\end{equation}
+whose slopes are independent of the odd variables and satisfy
+\begin{equation}\label{3.3}
+ P_k=-\int_0^{v_x(0)}\frac{t^k}{k!}U_x(t)\,\dd t+
+     \sum_{r\geq0} Q_{r+2}\,r!\,[p^r]\frac{v_x(p)^k}{k!}v_x'(p).
+\end{equation}
+\end{lemma}
+\begin{proof}
+All genus-zero maps to $C$ are constant. The only nonzero products of insertions on the target contain either one point class and units or two odd classes and units. Thus the genus-zero connected potential $\F_0$ is affine in $y$ and its $y$-slopes involve only $x$. For completeness set $A(t)=\sum x_i t^i/i!$ and $w=v_x(0)$. The genus-zero intersection formula gives
+\[
+ \partial_{y_k}\F_0
+ =\sum_{l\geq2}\frac{[t^{l-2-k}]A(t)^l}{k!\,l(l-1)}
+ =-\int_0^w\frac{t^k}{k!}(t-A(t))\,\dd t .
+\]
+For the second equality scale $A$ by a variable $s$, differentiate the integral in $s$ and use Lagrange inversion at $w=sA(w)$, then integrate back from $s=0$. Two derivatives in $x_0$ give $w^k v_x'(0)/k!$.
+
+Write $V=\partial_{x_0}^2\F_0$ and $V_r=\partial_{x_0}^r V$. Buryak's elliptic reconstruction \cite{Bur} gives, after summation over positive genera,
+\begin{equation}\label{3.4}
+ Z_0=\exp(\F_0)\,Z_0^{\rm st}(q,(V_r)_{r\geq0}).
+\end{equation}
+Indeed the divisor equation sums the primary point insertions into $q e^{V_0}$ together with the factor $e^{-V_0/24}$. The remaining stationary connected terms carry the products of $V_r$ with their multiplicity factorials. This also accounts for the unmarked genus-one terms. At genus zero the stationary connected part vanishes. Formula \eqref{3.4} holds with consistent order of the odd times, and an interchange of their sign convention only changes the odd part of the amplitude. Apply \eqref{3.1} at $\ep=0$ and the Schur spectrum \cite{Dub,OP}. The logarithm of each summand is $\F_0+\sum_r Q_{r+2}V_r$. Its coefficient of $y_k$ is precisely \eqref{3.3}. At zero times the exponent vanishes.
+\end{proof}
+
+\subsection{The Hodge flow}
+For odd $d>0$ let $h_d=B_{d+1}\ep^d/(d(d+1))$. The even positive Chern characters of the Hodge bundle vanish \cite{FP}, so that
+\[
+ \Lambda_g(\ep)=\exp\left(\sum_{d>0\ {\rm odd}}(d-1)!\ep^d
+                 \operatorname{ch}_d(\mathbb E)\right).
+\]
+Insert a scalar $\tau$ in this exponent. By Faber--Pandharipande reconstruction \cite{FP}, the derivative of the full disconnected potential with respect to $\tau$ is its image under
+\begin{equation}\label{3.5}
+ \sum_{d>0\ {\rm odd}}h_d
+ \left(\partial_{x_{d+1}}-\sum_{i\geq0}(x_i\partial_{x_{i+d}}+y_i\partial_{y_{i+d}})
+ +\sum_{a+b=d-1}(-1)^a\partial_{x_a}\partial_{y_b}
+ +\mathcal O_d\right).
+\end{equation}
+Here $\mathcal O_d$ consists only of odd variables and derivatives in odd variables. The two even entries of the inverse pairing both pair the unit with the point. They give the same mixed derivative because $a+b$ is even, cancelling the factor $1/2$ in reconstruction.
+
+Apply \eqref{3.5} separately to each summand of \eqref{3.2}. The ansatz persists. In fact $\partial_{y_b}$ multiplies a summand by its slope $P_b$, and $\partial_{x_a}$ then produces at most one factor of $y$. The odd terms only act on the amplitude. Comparing the coefficient linear in $y_k$ in the logarithmic derivative gives
+\begin{equation}\label{3.6}
+ \partial_\tau P_k=
+ \sum_{d>0\ {\rm odd}}h_d
+ \left(\partial_{x_{d+1}}P_k-\sum_{i\geq0}x_i\partial_{x_{i+d}}P_k
+ +\sum_{a+b=d-1}(-1)^a P_b\partial_{x_a}P_k-P_{k+d}\right).
+\end{equation}
+The remaining equation is linear in the amplitude and has no point times. These formal initial value problems are triangular in $\ep$. At fixed $\ep$-order only finitely many values of $d$ enter, and each monomial in the times receives finitely many contributions.
+
+At $\tau=1$ and $x=\theta=\bar\theta=0$ these slopes must equal $E_k(\lambda;\ep)$, and the amplitudes must be one. To prove this, work in fixed degree and restrict to a finite list of point times separating the leading tuples. In the first order of $\ep$ in which the two exponential sums differ termwise, their difference is a sum of distinct leading exponentials times affine polynomials in those times. Such exponentials are independent over the polynomial ring. Restriction to generic lines reduces this assertion to the one-variable case, where powers of $\partial_z-\alpha$ annihilate all terms with exponent $\alpha z$. Comparison with \eqref{3.1} proves equality order by order. Adding any one further point time proves the claim for every slope. This step avoids any simplicity assumption on $\G_1$.
+
+Along the characteristic ending at $x=0$, introduce
+\[
+ \LL(z)=\sum_{i\geq0}(x_i-\delta_{i1})z^i
+             +\sum_{b\geq0}P_b(-z)^{-b-1}.
+\]
+The characteristic velocities are the negatives of the coefficients of $\partial_{x_i}P_k$ in \eqref{3.6}, while $\dot P_k=-\sum_d h_d P_{k+d}$. In terms of $\LL$ these equations read
+\begin{equation}\label{3.7}
+ \dot{\LL}(z)=\sum_{d>0\ {\rm odd}} h_d z^d \LL(z),
+ \qquad \LL(1,z)=-z+\sum_{b\geq0} E_b(-z)^{-b-1}.
+\end{equation}
+For example the nonnegative term of degree $a$ coming from $P_b$ is $-(-1)^a h_d P_b$ when $a+b=d-1$. Thus $\LL(0,z)=\rho(\ep z)\LL(1,z)$. Its nonnegative powers give $U_x=U$ as in \eqref{2.6}. Its negative powers give $P_k=\sum_j(-1)^j\rho_j\ep^j E_{k+j}$ at the initial point. Since $\rho(-z)\rho(z)=1$,
+\[
+ E_k=\sum_{j\geq0}\rho_j\ep^j P_{k+j}.
+\]
+Substituting \eqref{3.3}, the change of variable $p=U(t)$ gives \eqref{2.7}. Residue invariance here is formal even when $U(0)\ne0$. Modulo every power of $\ep$ the constant shift is nilpotent, and the substitution preserves the residue on Laurent monomials by formal differentiation and $\Res U'/U=1$.
+
+
+\section{Polynomiality and the inverse series}
+\subsection{A finite expansion at each order}
+For a partition $\nu$ write $Q_{\nu+1}=\prod_i Q_{\nu_i+1}$ and $l=\ell(\nu)$. We complete the proof of theorem~\ref{1} by giving a rule for every $f_{D,\nu}$. Put $W=U-t$. Each term of $W$ has the shape
+\begin{equation}\label{4.1}
+ w_{B,\mu}\,\ep^{B+|\mu|} t^{B+1-\ell(\mu)} Q_{\mu+1},
+ \qquad B\geq0,\quad B+1\geq\ell(\mu),
+\end{equation}
+with $B\geq1$ when $\mu$ is empty. Indeed $X_1-t$ has this property. If $E_b^{[m]}$ has weight $b+m+2$, a monomial $Q_{\mu+1}$ in it has $|\mu|+\ell(\mu)=b+m+2$. Its contribution to \eqref{2.6} at $t^i$ has $B=i+\ell(\mu)-1$. This is an induction in the $\ep$-order since the right side uses strictly earlier eigenvalue coefficients.
+
+To include the integral in \eqref{2.7}, let $v_s$ invert $t+sW(t)$, and replace $U$ by $t+sW$ in that integral, retaining the minus sign. Write the result as $I(s)$. It has $I(0)=I'(0)=0$. The moving endpoint gives
+\[
+ I''(s)=\frac{X_k(v_s(0))W(v_s(0))^2}{1+sW'(v_s(0))}
+       =\Res_t\frac{X_k(t)W(t)^2\,\dd t}{t+sW(t)} .
+\]
+Expand in $s$ and integrate twice. The term with $j\geq2$ copies of $W$ carries the coefficient $(-1)^j(j-2)!/j!$ multiplying $\Res_t X_k W^j t^{1-j}\dd t$. This is exactly the residue rule obtained by expanding $r!/U^{r+1}$ at nonnegative $r$ and then using $r=-2$ in the resulting factorial ratio.
+
+Choose the term of index $i$ in $X_k$ and $j$ ordered factors of \eqref{4.1} with data $(B_a,\mu_a)$. Set
+\[
+ D=i+\sum_a B_a,\qquad \nu=\bigsqcup_a\mu_a,\qquad r=k+D-l .
+\]
+The power of $t$ gives precisely this $r$ in \eqref{2.7}. With $(x)^{\overline{b}}=x(x+1)\cdots(x+b-1)$ and the empty product one, add to $f_{D,\nu}$ the polynomial
+\begin{equation}\label{4.2}
+ \frac{(-1)^j\rho_i}{j!}\,
+        (k+i+1)^{\overline{D-i+j-l}}\prod_{a=1}^j w_{B_a,\mu_a}.
+\end{equation}
+Indeed $r+j\geq k+i$ since $D-i+j-l$ is the sum of nonnegative exponents in \eqref{4.1}. The rising factorial is $(r+j)!/(k+i)!$ when the term is used. For $r=-2$ one necessarily has $j\geq2$, as required by the integral. The cases $r=-1$ and $r<-2$ give zero by the conventions on $Q$. This proves the expansion and closes the induction, since $(r+2)+|\nu|+l=k+D+|\nu|+2$.
+
+Every factor of $W$ has $B_a+\ell(\mu_a)\geq1$. Hence $j\leq D-i+l$ and the degree in \eqref{4.2} is at most $2(D-i)$. All sums at a fixed order are finite. This proves theorem~\ref{1}. It also proves uniqueness of the polynomials. Fix $m=D+|\nu|$ and take $k$ so large that the distinguished index $k+D+2-l$ exceeds $m+1$. Then the largest factor can be identified unambiguously, leaving $\nu$ and $D$. Algebraic independence determines each polynomial at all large integers.
+
+In particular a rational energy denominator in an alternative calculation of a diagonal coefficient must cancel in the resulting function on partitions. On every fixed Frobenius rank a rational expression agreeing on a Zariski dense set equals the polynomial there as a rational function. This assertion concerns the diagonal spectrum. A similarity sending each Schur function to the corresponding eigenvector can still contain poles.
+
+\subsection{Two arithmetic sequences}
+Suppress $\ep$ in \eqref{2.5} by setting it to one in each fixed homogeneous coefficient. Write
+\begin{equation}\label{4.3}
+ X(t)=\sum_{j\geq0}\rho_j\,\frac{t^{j+1}}{(j+1)!},\qquad
+ X(T(p))=p,\qquad H(p)=\frac1{T'(p)} .
+\end{equation}
+This specialization is valid for the linear and multilinear parts below since a fixed monomial in a fixed $E_k$ has a unique possible order.
+
+\begin{theorem}\label{4}
+Let $a_m=[Q_{m+3}]E_1^{[m]}$ and $g_n=-n![p^n]H(p)$ for $n\geq1$. Then
+\begin{align}
+ a_m&=(m+1)![p^m]T'(p)
+       =(m+1)![t^m]\left(\frac{t}{X(t)}\right)^{m+1},\label{4.4}\\
+ [k^{2D}] f_{D,\nu}(k)
+   &=\frac{1}{24^D D!}\prod_{n\geq1}\frac{g_n^{m_n(\nu)}}{m_n(\nu)!}.
+       \label{4.5}
+\end{align}
+Here $m_n(\nu)$ is the multiplicity of $n$ in $\nu$. In particular, exact degree $2D$ for every pair $(D,\nu)$ is equivalent to $g_n\ne0$ for every $n\geq1$.
+\end{theorem}
+\begin{proof}
+Set all formal generators $Q_s$, $s\geq2$, to zero. The solution then has $U=X$ and $E_k=0$. The integral in \eqref{2.7} starts in degree two in these generators. Thus
+\begin{equation}\label{4.6}
+ [Q_{r+2}]E_k=r![p^r] X_k(T(p)) T'(p)
+\end{equation}
+with $\ep$ suppressed. At $k=1$ the right side is $r![p^r]pT'(p)$, and $r=m+1$. Lagrange inversion gives the second equality in \eqref{4.4}.
+
+The coefficient of $Q_{n+1}$ in $U(0)$ is
+\[
+ (n-1)![p^{n-1}]\,T'(p)
+        \sum_{b\geq0}(-1)^b\rho_{b+1}X_b(T(p))
+  =(n-1)![p^{n-1}]\,T'(p) X''(T(p))=-g_n .
+\]
+For the middle equality, the coefficient of $t^j/j!$ in the sum before composition is $\sum_{b=0}^j(-1)^b\rho_{b+1}\rho_{j-b}=\rho_{j+1}$ by $\rho(z)\rho(-z)=1$. The final equality follows by differentiating $H(p)=X'(T(p))$.
+
+Equality in the degree estimate for \eqref{4.2} requires $i=0$ and $B_a+\ell(\mu_a)=1$ for every factor. The only possibilities in $W$ are the term $-\ep t^2/24$ and the terms $-g_n\ep^nQ_{n+1}$. Their multinomial factor cancels $j!$ up to the factorials in \eqref{4.5}. Taking $\nu=(n)$ and $D=0$ proves the converse for exact degree.
+\end{proof}
+
+For example the two sequences start as follows.
+\[
+\begin{array}{c|rrrrr}
+ m&1&2&3&4&5\\ \hline
+ a_m&1/6&5/96&161/12960&-1169/497664&-88997/17418240\\
+ g_m&1/12&1/288&-109/51840&-967/829440&253/2903040
+\end{array}
+\]
+For one-row partitions $(n)$, $Q_s$ has leading coefficient $1/(s-1)!$ in degree $s-1$. A product of at least two generators of total weight $m+3$ has degree at most $m+1$. Thus \eqref{4.4} gives the independent finite-difference identity
+\[
+ a_m=\sum_{n=0}^{m+2}(-1)^{m+2-n}\binom{m+2}{n} E_1^{[m]}((n)).
+\]
+
+\subsection{All quadratic terms}
+The same inverse series describes the mixed terms. Define a symmetric kernel $K$ by
+\begin{equation}\label{4.7}
+ K(t,u)=\sum_{i,j\geq0}C_{ij}\frac{t^i}{i!}\frac{u^j}{j!},
+ \qquad \sum_{i,j\geq0}C_{ij}x^iy^j=\frac{\rho(x)\rho(y)-1}{x+y}.
+\end{equation}
+The quotient is regular by $\rho(x)\rho(-x)=1$. In particular $K(0,u)=X''(u)$ and $(\partial_t+\partial_u)K=X''(t)X''(u)$. Put
+\[
+ L(p,q)=K(T(p),T(q))T'(p)T'(q).
+\]
+
+\begin{proposition}\label{5}
+For $r,s\geq0$ the quadratic part of the first eigenvalue is given by the Hessian
+\begin{equation}\label{4.8}
+ \left.\partial_{Q_{r+2}}\partial_{Q_{s+2}}E_1^{[r+s+1]}\right|_{Q=0}
+ =-(r+s+2)r!s!\,[p^rq^s] L(p,q).
+\end{equation}
+Consequently $[Q_2^2]E_1^{[1]}=g_1$ and $[Q_2 Q_{s+2}]E_1^{[s+1]}=(s+2)g_{s+1}$ for $s>0$.
+\end{proposition}
+\begin{proof}
+Let $\Phi_U(f)$ denote the right side of \eqref{2.7} with $X_k$ replaced by $f$, at $\ep=1$. Multiplication in \eqref{4.7} gives $C_{ij}=\sum_{b=0}^j(-1)^b\rho_{i+b+1}\rho_{j-b}$. Thus \eqref{2.6} is $U(t)=X(t)+\Phi_U(K(t,\cdot))$. At the origin in the generators its derivative is
+\[
+ U_s(t)=\left.\partial_{Q_{s+2}} U(t)\right|_{Q=0}
+   =s!\,[q^s] K(t,T(q))T'(q).
+\]
+The integral for $E_1=\Phi_U(X)$ has zero second derivative there since $X(0)=0$. Differentiating the residue with explicit factor $Q_{r+2}$ gives
+\[
+ -(r+1)!\Res_t\frac{X(t)U_s(t)\,\dd t}{X(t)^{r+2}}
+       =-(r+1)!s!\,[p^r q^s]L(p,q).
+\]
+Add the term with the two indices exchanged. Finally $L(0,q)=H'(q)$, giving the claimed coefficients with the diagonal factorial taken into account.
+\end{proof}
+
+The kernel itself satisfies $\partial_p(H(p)L)+\partial_q(H(q)L)=H'(p)H'(q)$ by \eqref{4.7}. The cubic order of the first Hamiltonian illustrates the normalization,
+\begin{equation}\label{4.9}
+ E_1^{[3]}=\frac{5Q_2^3-109Q_2Q_4+77Q_3^2+161Q_6}{12960}.
+\end{equation}
+In particular $f_{0,(3)}=-109/51840$. The entry $-1/6912$ in the table of the third arXiv version of \cite{VR} differs from this value. One check independent of the Hodge calculation is to keep the other order-three entries fixed and specialize to the vacuum. Since $Q_2=-1/24$, $Q_4=7/5760$ and $Q_6=-31/967680$, \eqref{4.9} vanishes as required by \eqref{2.2}. Changing $f_{0,(3)}$ alone changes this value by a nonzero multiple of $Q_2Q_4$.
+
+
+\section{Arithmetic of the inverse series}
+\subsection{Binary and ternary criteria}
+The signs of both sequences change. We use a normalization that makes their reductions unusually simple. For $n\geq0$ put
+\[
+ U_n^*=(-12)^n n!\rho_n,\qquad
+ b_n=\frac{(-12)^n n!}{n+1}a_n,\qquad
+ c_n=(-12)^n n!g_n\quad(n>0).
+\]
+In particular $b_0=1$. These numbers are integral at $2$ and $3$. The following proof will also determine both reductions.
+
+\begin{lemma}\label{6}
+For $p=2,3$ one has $U_n^*\equiv1\pmod p$. With $l=\sum_i d_i$ one has
+\begin{equation}\label{5.1}
+ b_n=\sum_{\substack{d_i\geq0,\ i\geq1\\\sum i d_i=n}}(-1)^l
+ \frac{n!(n+l)!}{\prod_i(i!(i+1)!)^{d_i}\prod_i d_i!}
+             \prod_i(U_i^*)^{d_i}.
+\end{equation}
+The factorial ratio is an integer divisible by $\prod_i d_i!$.
+\end{lemma}
+\begin{proof}
+The linear term of $\log\rho(-12z)$ is $z$. For odd $d\geq3$ its coefficient in the basis $z^d/d!$ has valuation at least
+\[
+ d\,v_p(12)+v_p((d-1)!)-1-v_p(d+1)>0
+\]
+by the von Staudt--Clausen theorem \cite{Bern}. The exponential formula for labelled set partitions gives the congruence since only singleton blocks survive. The negative binomial expansion of \eqref{4.4} gives \eqref{5.1}. The two multinomial coefficients with block sizes $i$ and $i+1$ respectively are each divisible by $\prod d_i!$, by forgetting the ordering of equal-sized blocks. This proves the claim for $b_n$. In the basis $e_n=x^n/(n!)^2$ one has
+\begin{equation}\label{5.2}
+ e_i e_j=\binom{i+j}{i}^{\!2} e_{i+j},
+ \qquad \left(\sum_{n\geq0}b_n e_n\right)^{-1}=1-\sum_{n>0}c_n e_n .
+\end{equation}
+This proves integrality for $c_n$.
+\end{proof}
+
+\begin{theorem}\label{7}
+Let $s_2(n)$ denote the binary digit sum. For $n>0$ both $b_n$ and $c_n$ are odd precisely when $n$ is even or $n=2^r-1$ for some $r\geq1$. On these indices
+\begin{equation}\label{5.3}
+ v_2(a_n)=-3n+s_2(n)+v_2(n+1),\qquad
+ v_2(g_n)=-3n+s_2(n).
+\end{equation}
+\end{theorem}
+\begin{proof}
+By lemma~\ref{6} all selected indices in an odd summand are distinct. Both the indices $i$ and their successors $i+1$ must add without binary carries, by the multinomial form of Lucas' congruence, which follows by factoring $(\sum x_i)^N$ digit by digit in characteristic $p$. At most one index is odd and at most one is even. Thus a positive even $n$ admits only the singleton. For odd $n$ write $r=v_2(n+1)$. In a pair the odd member must contain all $r$ trailing ones of $n$. Indeed, incrementing it sets its first zero bit, which cannot be occupied by the even member. Conversely any subset of the higher one-bits may be included, leaving the remaining bits for the even member. The empty remainder denotes the singleton. Thus there are $2^{s_2(n)-r}$ contributions. This proves the first criterion for $b_n$. In \eqref{5.2} the positive-degree ideal has the property that every element squares to zero modulo two, since $\binom{2i}{i}$ is even for $i>0$. The inverse has the same reduction. Legendre's formula gives \eqref{5.3}.
+\end{proof}
+
+Here is a ternary counterpart. All digit conditions refer to finite base-three expansions extended by leading zeros. Define $\sigma(u)=(-1)^{s_3(u)}$ if $u$ contains no digit $2$, and zero otherwise. Define $\delta(u)$ by removing the trailing digits equal to $2$ from $u$ and calling the remaining integer $w$. Set $\delta(u)=-1$ for $w=0$, $1$ for $w=1$ and $0$ otherwise.
+
+\begin{theorem}\label{8}
+For $u\geq0$ the following table gives residues modulo three, omitting $c_0$. In the last entry $w$ is obtained from $u$ as above.
+\[
+\begin{array}{c|ccc}
+ n&3u&3u+1&3u+2\\ \hline
+ b_n&\sigma(u)&-1&\delta(u)\\
+ c_n&-1&-\id_{\{u=0\}}&\id_{\{3\mid w\}}\sigma(w)
+\end{array}
+\]
+In particular $a_{3u+1}\ne0$ for all $u\geq0$ and $g_{3u}\ne0$ for all $u>0$.
+\end{theorem}
+\begin{proof}
+Modulo three the multiplication rule \eqref{5.2} is the carry-free digit rule, since all nonzero squared binomials are one. We can identify $e_n$ with the monomial in $Y,Z_0,Z_1,\ldots$ whose exponents are the successive digits of $n$, with all variables cubing to zero. Write $Z^u$ for the monomial with digits of $u$ starting at $Z_0$. Set
+\[
+ A=\sum_{u\geq0}Z^u=\prod_{i\geq0}(1+Z_i+Z_i^2),
+ \qquad A^{-1}=\prod_{i\geq0}(1-Z_i).
+\]
+All calculations are in the completion by the integer represented by a monomial. In \eqref{5.1} multiplicities at least three vanish. The units digits of the indices and of their successors must each add without a carry.
+
+For $n=3u$, all selected indices are multiples of three. There are at most two. The units digit of the second multinomial gives $l!$, so after division by $\prod d_i!$ the contributions can be counted as ordered lists. The higher digits give the square of a multinomial. Thus the generating series for this case is $1-(A-1)+(A-1)^2=A^{-1}$. For $n=3u+1$ one index ends in $1$ and exhausts the units digit of the second multinomial. This gives only the singleton.
+
+For $n=3u+2$ two indices ending in $1$ are impossible. There is one distinguished index $3a+2$ and at most two others, all of the form $3b$ with $b>0$. Let $B$ be the sum of the $b$'s. As in the first case the ordered lists of these other indices contribute $[Z^B]A^{-1}=\sigma(B)$. Separating them from the distinguished index in both multinomials gives
+\begin{equation}\label{5.4}
+ b_{3u+2}\equiv-\sum_{B=0}^u
+       \binom{u}{B}\binom{u+1}{B}\sigma(B)\pmod 3 .
+\end{equation}
+If $u$ has $h$ trailing twos, the first $h$ digits of $B$ vanish. Above position $h$ any positive digit of $u$ yields a cancelling factor $1-1$. At position $h$ the factor is $1$ for digit zero and $1-2$ for digit one. This proves the formula for $\delta(u)$.
+
+Write $D=\sum_u\delta(u)Z^u=\sum_{h\geq0} Z_0^2\cdots Z_{h-1}^2(-1+Z_h)$. We have proved that the series for $b_n$ is $A^{-1}-YA+Y^2D$. Since $A^3=1$, its inverse is $A+Y+Y^2 A^2(1-D)$. The coefficient series for $c_{3u+2}$ is consequently $A^{-1}(D-1)$. To read it, write $D=-1+Z_0+Z_0^2D_1$, where $D_1$ is $D$ with its indices advanced by one. Then
+\[
+ (1-Z_0)(D-1)=1+Z_0^2(D_1-1)\pmod3.
+\]
+This strips off each trailing two, kills digit one at the next position and gives the higher coefficients of $A^{-1}$ for digit zero. This completes the proof.
+\end{proof}
+
+
+\subsection{Prime shifts and sparse exceptional orders}
+The two sequences are linked by reduction at primes comparable to the order. This gives an unconditional estimate for the number of possible failures of both nonvanishing tests. Put $A_m=a_m/(m+1)$, $g_0=-1$ and define $w_r$ by
+\[
+ W_*(z)=\sum_{r\geq0}w_r z^r/r!,\qquad
+ W_*''=-H^2 H'',\quad w_0=-1,\quad w_1=-1/12 .
+\]
+In particular $\sum A_m z^m/m!=T'(z)$ and $\sum g_m z^m/m!=-H(z)$.
+
+\begin{theorem}\label{9}
+Let $p\geq5$ be prime and $0\leq r<p-2$. Then the scaled left sides are $p$-integral and
+\begin{equation}\label{5.5}
+ 2p A_{p-2+r}\equiv g_r,\qquad
+ 2p g_{p-2+r}\equiv w_r\pmod p.
+\end{equation}
+In particular if $r$ is fixed and even, both coefficients at index $p-2+r$ are nonzero for all sufficiently large primes $p$.
+\end{theorem}
+\begin{proof}
+First we claim
+\begin{equation}\label{5.6}
+ 2p\rho_{p-2+i}\equiv\rho_i\pmod p\qquad(0\leq i<p-2),
+\end{equation}
+and $\rho_i$ is $p$-integral for $i<p-2$. Through degree $2p-5$ the only coefficients of $\log\rho$ with a possible $p$ in the denominator occur at degrees $p-2$ and $p$. If they are denoted by $L_{p-2}$ and $L_p$, then $p L_{p-2}\equiv1/2$ and $p L_p\equiv -1/12$. The first assertion uses $pB_{p-1}\equiv-1$ \cite{Bern}. For the second, in $\sum_{j=0}^{p+1}\binom{p+2}j B_j=0$ the terms $j=0,1$ cancel modulo $p$. The terms at $2,p-1,p+1$ give $1/6-1/3+2B_{p+1}$ and the others vanish. Thus $B_{p+1}\equiv1/12$.
+
+There is one more possible pole upon exponentiation. In $\exp(L_1 z)$ with $L_1=-1/12$, the coefficient of $z^{p+j}$ multiplied by $p$ is congruent to $-L_1 L_1^j/j!$ for $0\leq j\leq p-5$, by Wilson's theorem. This cancels exactly the contribution from $L_p$. Exponentiating the other integral terms introduces no $p$ in a factorial in this range. No product of two pole terms reaches a degree below $2p-4$. This proves \eqref{5.6}.
+
+In the Lagrange expansion
+\begin{equation}\label{5.7}
+ A_n=\sum_{\sum i d_i=n}
+    \frac{(-1)^l(n+l)!}{\prod_i ((i+1)!)^{d_i}\prod_i d_i!}
+                    \prod_i\rho_i^{d_i},\qquad l=\sum_i d_i,
+\end{equation}
+the factorial ratio is an integer by the unordered block interpretation. At $n=p-2+r$, multiplying by $2p$ leaves only the terms with a unique distinguished index $p-2+i$. The other $j=l-1$ indices have sum $r-i$. The part of the factorial ratio from the large index reduces as
+\[
+ \frac{(p-1+r+j)!}{(p-1+i)!}
+  \equiv i(i+1)\cdots(r+j-1)\pmod p.
+\]
+All remaining denominators are units. The case $r=0$ gives $-1$. For $r>0$ the term $i=0$ vanishes. Summing the others gives
+\[
+ 2pA_{p-2+r}\equiv -(r-1)![t^{r-1}]X''(t)(t/X(t))^r
+                = -r![z^r] X'(T(z))=g_r.
+\]
+This also explains why the reciprocal derivative enters.
+
+The factorial convolution of $A$ and $g$ is the constant series $-1$. Recursion therefore shows $p g_{p-2+r}$ is integral, since at most one index in a product can be at least $p-2$. If $w'_r$ denotes its residue after scaling by $2p$, reduction of the convolution gives
+\[
+ \sum_{j=0}^r\binom{r-2}{j}\big(g_{r-j}g_j+w'_{r-j}A_j\big)=0,
+\]
+where the upper entry in the binomial may be negative. This uses $j<p$ and $\binom{p-2+r}{j}\equiv\binom{r-2}{j}$. The first two equations give $w'_0=-1$, $w'_1=-1/12$. For $r\geq2$ the remaining equations are exactly the Taylor coefficients of $H''H+W_*''T'=0$ modulo $p$. This proves \eqref{5.5}.
+
+For positive even $r$, $(-12)^r r!g_r$ is odd by theorem~\ref{7}. The same holds for $w_r$. Indeed, in $W_*''=-H^2H''$ every positive-degree coefficient of $H^2$ in the basis $z^i/((-12)^i(i!)^2)$ is even by \eqref{5.2}. Its contribution to $(-12)^r r!w_r$ is multiplied by $\binom ri\binom{r-2}i$, an integer. The degree-zero term contributes $(-12)^r r!g_r$. Thus both right sides of \eqref{5.5} are nonzero rationals for even $r$, including $r=0$. Only finitely many primes divide their numerators.
+\end{proof}
+
+\begin{theorem}\label{10}
+For real $N\geq2$ one has
+\begin{equation}\label{5.8}
+ \#\{1\leq n\leq N:a_n g_n=0\}
+       =O\big(N^{0.525}\log N\big).
+\end{equation}
+In particular the two sequences are simultaneously nonzero on a set of natural density one.
+\end{theorem}
+\begin{proof}
+We record a height bound. The logarithm of the absolute numerator in lowest terms of each nonzero $g_r$ and $w_r$ is $O((r+1)\log(r+2))$. To see this, for any prime $\ell$ the denominator valuation of $[z^d]\log\rho$ is at most $4d/(\ell-1)$. The Bernoulli denominator contributes at most one and then $\ell-1\leq d+1$, while the factors $d(d+1)$ contribute at most $2d/(\ell-1)$. Exponentiation costs at most $r/(\ell-1)$ more in degree $r$ from the multiplicity factorials. Formula \eqref{5.7} has integral combinatorial coefficients. The inversion defining $g_r$ and the differentiated product defining $w_r$ use only integer binomials. Thus a denominator in degree $r\geq1$ has valuation at most $5r/(\ell-1)$, with no primes beyond $r+2$. These bounds are covered, for instance, by $((3r)!)^{10}$. For the real absolute values, the Taylor expansion of $z/(e^z-1)$ gives $|B_j|\leq C^j j!$ for a constant $C$. Expanding $\rho$ by compositions of $r$ gives $\lvert\rho_r\rvert\leq C_1^r(2r)!$ since products of factorials are bounded by the factorial of the sum. Formula \eqref{5.7} has at most $2^r$ summands, each combinatorial coefficient at most $(2r)!$. The reciprocal exponential generating series for $g_r$ uses at most $2^r$ ordered compositions with multinomials bounded by $r!$, and $w_r$ uses a triple product. These estimates give the stated logarithmic height bound.
+
+Consider $X_0<n\leq 2X_0$ with $X_0$ large. A zero can only be at an odd index by theorem~\ref{7}. Put $\theta=0.525$. The short-interval lower bound of Baker, Harman and Pintz \cite{BHP} gives $\gg X_0^\theta/\log X_0$ primes $p\leq n+2$ with $p\geq n+2-O(X_0^\theta)$. For each such prime the integer $r=n+2-p$ is even and $0\leq r<p-2$. If $a_n g_n=0$, then $p$ divides the numerator of the nonzero rational $g_r w_r$ by theorem~\ref{9}. For fixed even $r=O(X_0^\theta)$ this permits $O(r+1)$ primes of size comparable to $X_0$, by the height bound. Each pair $(r,p)$ gives just one $n$. Counting pairs in both directions gives
+\[
+ \#\{X_0<n\leq2X_0:a_ng_n=0\}\,\frac{X_0^\theta}{\log X_0}
+     \ll \sum_{0\leq r\ll X_0^\theta}(r+1)\ll X_0^{2\theta}.
+\]
+Summing over dyadic intervals proves \eqref{5.8}.
+\end{proof}
+
+The exceptional set in \eqref{5.8} is a set of orders in the dispersion expansion. Its density does not give the density of grades with simple spectrum. A single missing order can obstruct a triangular argument in arbitrarily high grades.
+
+
+\section{Moment separation and simple spectrum}
+Suppose $a_0,\ldots,a_M$ are nonzero. Equality of two branches of $\G_1$ through order $M$ on $\B_n$ then gives
+\begin{equation}\label{6.1}
+ E_1^{[m]}=a_m Q_{m+3}+P_m(Q_2,\ldots,Q_{m+2}),
+ \qquad M_j(\lambda)=M_j(\mu)\quad(0\leq j\leq M+2),
+\end{equation}
+where the second assertion follows by induction and fixed $Q_2$. We give a quantitative estimate on the size of a counterexample to moment separation.
+
+For a partition with Durfee rank $r$, let $x_i=\lambda_i-i+1/2$ and $y_i=-\lambda_i'+i-1/2$ for $1\leq i\leq r$. The occupied positive sites are $x_i$ and the missing negative sites are $y_i$. Consequently
+\[
+ M_j=\sum_{i=1}^r(x_i^j-y_i^j),\qquad
+ \sum_{i=1}^r(|x_i|+|y_i|)=n.
+\]
+If two distinct partitions agree in moments through $D$, cancellation of common sites leaves a nonempty finite set $S\subset\Z+1/2$ with
+\begin{equation}\label{6.2}
+ \sigma_x=\pm1,\qquad \sum_{x\in S}|x|\leq 2n,\qquad
+ \sum_{x\in S}\sigma_x x^j=0\quad (0\leq j\leq D).
+\end{equation}
+If there are $s$ signs of each kind then $s^2\leq 2n$ by filling the $2s$ nearest sites to zero. Newton's identities already give a contradiction when $s\leq D$. The next bound makes additional use of the unit magnitudes of the coefficients.
+
+\begin{lemma}\label{11}
+Let $L=\max_{x\in S}|x|$ and $k=\lfloor D/2\rfloor$ for a nonempty set satisfying \eqref{6.2}. Then
+\begin{equation}\label{6.3}
+ 2L+\tfrac12\ \geq\ (k+1)^2/\log 2 .
+\end{equation}
+If $b=6n/L<D$ and $4L>b$, then
+\begin{equation}\label{6.4}
+ D\log3\leq\log(2L+1)+b\log(4\mathrm e L/b).
+\end{equation}
+In particular $n\gg D^3/\log(D+2)$ as $D\to\infty$.
+\end{lemma}
+\begin{proof}
+Reflect the support if necessary so that $L\in S$. Put $N=2L$ and $y=L-x$. The translated support belongs to $\{0,\ldots,N\}$ and contains zero. We have $D<N$ by interpolation. On this integer interval consider the orthogonal projection of the vector supported at zero, with value one there, onto the polynomials of degree at most $k$ in the counting measure. Denote the projection by $R$ and put $K=R(0)=\sum_{y=0}^N R(y)^2$. Testing \eqref{6.2} with $R(L-x)^2$ gives $K^2\leq K-K^2$, hence $K\leq1/2$.
+
+Here is a direct calculation of $K$. For $\Delta f(y)=f(y+1)-f(y)$ put
+\[
+ q_j(y)=\Delta^j\left(\binom yj\binom{y-N-1}j\right),\qquad 0\leq j\leq k.
+\]
+The expression in parentheses vanishes for $0\leq y<j$ and $N<y\leq N+j$. Summation by parts $j$ times therefore gives orthogonality to lower degrees. The leading coefficient of $q_j$ is $\binom{2j}{j}/j!$. Applying the same summation by parts to $q_j$ and using Vandermonde convolution gives
+\[
+ q_j(0)=(-1)^j\binom Nj,\qquad
+ \sum_{y=0}^N q_j(y)^2=\binom{2j}j
+ \sum_{y=j}^N\binom yj\binom{N+j-y}j
+ =\binom{2j}j\binom{N+j+1}{2j+1}.
+\]
+The projection formula telescopes to
+\[
+ K=\sum_{j=0}^k\frac{q_j(0)^2}{\|q_j\|^2}
+   =1-\prod_{j=0}^k\frac{N-j}{N+j+1}.
+\]
+The logarithm of this product is at most $-(k+1)^2/(N+1/2)$ by $\log((1-t)/(1+t))\leq-2t$. This proves \eqref{6.3}.
+
+Let $Y=\{y\in S\setminus\{L\}: |y|\geq L/3\}$, so $h=|Y|\leq b$. Test the moments with the polynomial
+\[
+ R_*(x)=\left(\frac xL\right)^{D-h}
+          \prod_{y\in Y}\frac{x-y}{L-y}.
+\]
+It takes value one at $L$ and zero at all other exceptional sites. For $|x|<L/3$ the numerator of each factor is at most $4L/3$ in absolute value. The positive integers $L-y$ are distinct. Hence
+\[
+ |R_*(x)|\leq 3^{-D}\frac{(4L)^h}{h!}
+ \leq 3^{-D}\exp\!\big(b\log(4\mathrm e L/b)\big).
+\]
+For the last inequality use $h!\geq(h/\mathrm e)^h$ and monotonicity up to $4L$, with the value at zero defined by continuity. Summation proves \eqref{6.4}. For the asymptotic claim one may assume $n\leq D^3$. Then $L\leq 2n$, \eqref{6.3} gives $L\gg D^2$, and $b=O(n/D^2)$. If $b\geq D$ the assertion follows immediately. Otherwise \eqref{6.4} gives $D=O((1+n/D^2)\log(D+2))$.
+\end{proof}
+
+\begin{proposition}\label{12}
+For $0\leq m\leq 1\,000\,000$ one has $a_m\ne0$, and for $1\leq m\leq 1\,000\,000$ one has $g_m\ne0$.
+\end{proposition}
+\begin{proof}
+We give a finite certificate in prime characteristic. Put $M=1\,000\,000$ and $p=998\,244\,353$. Trial division through $\lfloor\sqrt p\rfloor$ verifies primality. All factorials and ordinary integrations below are defined since $p>M+3$. Compute over $\mathbb F_p$
+\begin{align*}
+ B(z)&=\left(\sum_{i=0}^{M+1}\frac{z^i}{(i+1)!}\right)^{-1}\bmod z^{M+2},\\
+ R(z)&=\exp\left(-\sum_{\substack{1\leq d\leq M\\d\ {\rm odd}}}
+          (d-1)!\,[z^{d+1}]B(z)\,z^d\right)\bmod z^{M+1},\\
+ F(z)&=\sum_{i=0}^M ([z^i]R(z))\,z^i/(i+1)! .
+\end{align*}
+Here $R=\rho$ and $F=X(z)/z$ to the indicated orders. The geometric series and \eqref{4.4} give the constant-term identity
+\begin{equation}\label{6.5}
+ T'(y)=\operatorname{CT}_z\frac{1}{F(z)-y/z}\pmod {y^{M+1}},
+\end{equation}
+where expansion in $y$ precedes extraction in $z$. The following bivariate Graeffe calculation uses the even-part method for series composition \cite{KL}. The notation $[z^{2i}]$ retains the entire polynomial in $y$.
+\begin{verbatim}
+P = 1, Q = F(z) - y/z, d = 1
+while d <= M:
+    A = P(z,y) Q(-z,y)
+    B = Q(z,y) Q(-z,y)
+    r = floor(M/(2*d))
+    P = sum(z^i [z^(2*i)]A for i = -1,...,r)
+    Q = sum(z^i [z^(2*i)]B for i = -1,...,r)
+    d = 2*d
+U = ([z^0]P)/([z^0]Q) mod y^(M+1)
+G = -1/U mod y^(M+1)
+\end{verbatim}
+Multiplication by $Q(-z,y)$ makes the denominator even. The odd part of the numerator then has zero constant term after division. At scale $d$ all monomials $z^iy^j$ have $di+j\geq0$, with $j<d$ in $P$ and $j\leq d$ in $Q$. The weight is additive and $Q$ has constant coefficient one. No monomial of weight greater than $M$ can contribute to the requested coefficients. This proves the truncation rule, including the lower limit $-1$. When $d>M$ the possible term $z^{-1}y^d$ vanishes modulo $y^{M+1}$, so ordinary division of constant terms is valid.
+
+The implementation \texttt{diagonal.py} multiplies bivariate polynomials by encoding a row $z^i y^j$ at position $(i+1)(2d+1)+j$. Product rows thus start at exponent $-2$, and $y$ degrees cannot cause a carry. The number of zeros of $(m+1)![y^m]U$ for $0\leq m\leq M$ is zero. The same count for $m![y^m]G$ for $1\leq m\leq M$ is zero. For a reproducible check, write the three least nonnegative integers $m,a_m\bmod p,g_m\bmod p$ in decimal, separated by single spaces with a line feed after each row, starting at $m=0$ with $g_0=-1$ reduced modulo $p$. The SHA-256 digest is
+\begin{center}
+\small\ttfamily 5ae5190ada946fdace0c7c9b1ee918bb060588ec81208e33de7a6b711172d3b5.
+\end{center}
+The same digest results if the initial pair is replaced by $P=1/F$, $Q=1-y/(zF)$. A further run at $p=1\,000\,000\,007$ also gives no zero in either sequence. The digest records the output of the calculation. The nonzero residues themselves certify the rational nonvanishing.
+\end{proof}
+
+\begin{theorem}\label{13}
+For every $0\leq n\leq1\,800\,000\,000\,000\,000$ the operator $\G_1$ on $\B_n$ has simple spectrum over $\overline{\Q(\ep)}$, and hence for all complex $\ep$ outside a finite set depending on $n$.
+\end{theorem}
+\begin{proof}
+By \eqref{6.1} and proposition~\ref{12}, equal branches give \eqref{6.2} with $D=1\,000\,002$. By \eqref{6.3} and $\log2<0.7$ one has $L>L_0=175\,000\,000\,000$. Set $B_*=10\,800\,000\,000\,000\,000$. Then $b\leq B_*/L<62\,000$. For fixed $L$ the function $b\log(4\mathrm e L/b)$ increases up to $4L$. On the present range $(B_*/L)\log(4\mathrm e L^2/B_*)$ decreases in $L$, as the logarithm exceeds two. Moreover
+\[
+ 4\mathrm e L_0^2/B_*<3^{16},\qquad 2L+1\leq4n+1<3^{34}.
+\]
+Hence \eqref{6.4} would give $D<34+16\cdot62\,000=992\,034$, a contradiction. The discriminant of the polynomial matrix \eqref{2.2} is therefore a nonzero polynomial in $\ep$ in every indicated grade.
+\end{proof}
+
+For all grades without a cutoff the same reasoning proves simplicity conditional on $a_m\ne0$ for every $m$. This sufficient condition does not assert that any vanishing $a_m$ would imply a repeated eigenvalue.
+
+
+
+\section{Consequences and a Hodge deformation}
+\subsection{Stationary integrals}
+The product of any fixed number of eigenvalues has homogeneous coefficients by theorem~\ref{1}. If $\langle f\rangle_q=\sum_\lambda q^{|\lambda|}f(\lambda)/\sum_\lambda q^{|\lambda|}$ denotes the normalized bracket, the Bloch--Okounkov theorem \cite{BO} implies
+\[
+ [\ep^m]\left\langle\prod_{i=1}^l E_{k_i}\right\rangle_q
+ \ \in\ \widetilde M_{m+\sum_i(k_i+2)} ,
+\]
+where $\widetilde M_w$ is the space of quasimodular forms of weight $w$ for the full modular group. This gives the product assertion proposed in \cite{VR}, extending the single-insertion result of \cite{VRq}. By \eqref{3.1} it also describes the normalized stationary Hodge traces. Passing to connected correlators preserves the weight because every set partition uses each insertion once.
+
+The predicted double Hodge formula of \cite{VR} has an exact degree statement which needs no assumption on higher $g_n$.
+\begin{corollary}\label{14}
+For $0\leq s<g$ there are explicit polynomials $p_{r,s}$ such that
+\begin{align}
+ \int_{\overline{\mathcal M}_{g,1}}\lambda_s\lambda_g\psi_1^{2g-2-s}
+   &=(-1)^g\sum_{r=0}^s p_{r,s}(g)\,\beta_{2g-2r},\label{7.1}\\
+ \deg p_{r,s}&=2(s-r),\qquad
+ [g^{2(s-r)}]p_{r,s}(g)=\frac{(-1)^r}{6^{s-r}(s-r)!\,288^r r!}.\nonumber
+\end{align}
+\end{corollary}
+\begin{proof}
+In the vacuum only the empty tuple in \eqref{2.1} survives. Set $k=2g-2-s$ and take the coefficient of $\ep^s$. The genus is fixed by dimension and $\DR_g(0)=(-1)^g\lambda_g$. Since $Q_j(\varnothing)=\beta_j$, only partitions with all parts odd can contribute in \eqref{2.8}. Thus one may take
+\[
+ p_{r,s}(g)=
+ \sum_{\substack{\nu\ \mathrm{with\ odd\ parts}\\|\nu|\leq s,\ |\nu|+\ell(\nu)=2r}}
+ f_{s-|\nu|,\nu}(2g-2-s)\prod_i\beta_{\nu_i+1}.
+\]
+Here $|\nu|\geq r$ and equality singles out $\nu=(1^r)$. Formula \eqref{4.5} with $g_1=1/12$ and $\beta_2=-1/24$ gives the claimed leading coefficient.
+\end{proof}
+
+\subsection{A specialization with all-grade simplicity}
+There is a formal deformation for which both arithmetic questions can be settled at every order. Replace the Hodge insertion in \eqref{2.1} by
+\begin{equation}\label{7.2}
+ \mathcal C_g(\ep)=\exp\left(
+       \sum_{d>0\ {\rm odd}} u_d (d-1)!\ep^d
+                 \operatorname{ch}_d(\mathbb E)\right).
+\end{equation}
+The $u_d$ are scalar parameters and the original insertion has $u_d=1$. This is a rank-one cohomological field theory over the completed coefficient ring. The normalization sequence at the nodes proves multiplicativity and the Hodge bundle pulls back on forgetting a mark. The quantum DR commutativity theorem \cite{BR} applies by taking this theory as input and setting the additional DR Hodge parameter to zero. Coefficientwise the dimension condition in \eqref{2.1} still bounds the genus. Denote the resulting operators by $\G_k^{\boldsymbol u}$.
+
+\begin{theorem}\label{15}
+For \eqref{7.2} the solution of
+\[
+ \G_k^{\boldsymbol u}s_\lambda^{\boldsymbol u}(\ep)
+     = E_k^{\boldsymbol u}(\lambda;\ep)s_\lambda^{\boldsymbol u}(\ep),
+ \qquad s_\lambda^{\boldsymbol u}(0)=s_\lambda ,
+\]
+is given by \eqref{2.6}--\eqref{2.7} with $B_{d+1}$ replaced by $u_d B_{d+1}$ in \eqref{2.5}. The degree bound and the two inverse-series formulas persist with this replacement. For $\mathcal C_g=\exp(\ep\lambda_1)$ every $a_m$ and every $g_n$ with $n>0$ is positive. Thus the index polynomials have exact degree $2D$, and $\G_1^{\boldsymbol u}$ has simple spectrum over the formal Laurent series field in every grade. Nonvanishing and simplicity also hold over the field of independent parameters. For $\mathcal C_g=\Lambda_g(\ep)^u$ they hold whenever $u$ is transcendental.
+\end{theorem}
+\begin{proof}
+In the gluing argument for \eqref{3.1} an unmarked connected positive-degree relative map has dimension $2g-2+\ell(\alpha)+\ell(\beta)$. For the new insertion its degree can exceed $g$, so a separate argument is needed. For $g>0$ its Hodge classes pull back from the moduli of stable curves with just the relative markings. More directly, the invariant with no rigidifying point vanishes by passing from the rigid relative target to the rubber target. We give a proof using an added point, which also resolves the change in the marked component.
+
+The stationary relative-to-rubber identity used in \cite{BB} holds after multiplication by any polynomial in the Hodge classes. Indeed rigidifying the rubber map by the ordinary mark pushes its point insertion to the fundamental rubber class, and the Hodge bundle on both spaces is pulled back from the stabilization of the source. The comparison of the cotangent line at the ordinary mark with its stabilized line in this identity is unchanged after multiplying by a pulled-back class. For an unmarked connected relative invariant of degree $d'>0$ add a primary point. The relative divisor equation multiplies the invariant by $d'$. On the rubber side the DR cycle with this extra zero-weight marking is the pullback of the cycle without it whenever $2g-2+\ell(\alpha)+\ell(\beta)>0$. The other classes are pulled back as well, and integration along the forgotten marking gives zero. The remaining two-point genus-zero cover is unchanged. This proves the trace identity also for \eqref{7.2}. The untwisted input is identical and the only change in \eqref{3.5} is the factor $u_d$ in the $d$th summand. All subsequent formal arguments apply.
+
+For the exponential of $\lambda_1$ we have $u_1=1$ and all higher $u_d=0$. Thus
+\[
+ X(t)=\sum_{j\geq0}\frac{(-1/12)^j t^{j+1}}{j!(j+1)!},
+ \qquad t X''(t)=-X(t)/12 .
+\]
+Put $R=1-tX'/X$. Logarithmic differentiation gives
+\[
+ tR'+R=R^2+t/12,\qquad R(0)=0.
+\]
+$R$ has strictly positive coefficients in positive degrees by induction. Since $t(\log(t/X))'=R$, the Lagrange formula \eqref{4.4} gives $a_m>0$ and $T$ has positive coefficients. Finally
+\[
+ -H'(p)=\frac{pT'(p)}{12T(p)}=\frac{1}{12(1-R(T(p)))} .
+\]
+This gives $g_n>0$ for all $n\geq1$. The triangular induction \eqref{6.1} separates every pair in any fixed grade.
+
+The coefficients $a_m$ and $g_m$ for the general class are polynomials in $u_d$ of weight $m$ when $u_d$ has weight $d$. Their coefficients of $u_1^m$ are precisely the positive numbers just computed. On putting $u_d=u$ for all $d$, these coefficients give their leading terms in $u$. This proves the assertions over the stated fields.
+\end{proof}
+
+The original and exponential insertions first differ in Hodge degree three. One cannot deduce simplicity at the algebraic value $u=1$ from the leading coefficient of a polynomial in $u$.
+
+\section{Independent operator tests}
+A check on the mixed terms must use more than a row or a vacuum calculation. We describe a direct construction of the matrices in \eqref{2.1} from \eqref{2.2}, with no Hodge transport as input. Denote by $g_{k,a}^{[j]}$ the mode $a$ of the DR density at order $\ep^j$. The density recursion \cite{BR,VR} in our convention is
+\begin{equation}\label{8.1}
+ (k+2+j)a\,g_{k+1,a}^{[j]}
+   =[\G_1^{[0]},g_{k,a}^{[j]}]+[\G_1^{[1]},g_{k,a}^{[j-1]}],
+ \qquad g_{-1,a}^{[0]}=\omega_a .
+\end{equation}
+Terms with negative order are zero. This evaluates a nonzero mode on $\B_n$ by matrices between $\B_n$ and $\B_{n+a}$. Extract the missing zero mode by the polynomial
+\[
+ C_{k,j}(a)=\frac1a [\omega_{-a},g_{k+1,a}^{[j]}]\big|_{\B_n}.
+\]
+The commutator marks a slot of frequency $a$, with the other frequencies summing to zero. The DR coefficient is polynomial in $a$ of degree at most $2g$ \cite{BR,JPPZ}. For a term containing $l$ other modes, $2g=k+j+2-l\leq 2k+2$ when $j\leq k$. The constant term is $\G_k^{[j]}$ by the string equation. The remaining orders vanish by dimension and $\lambda_g^2=0$. In the Hall scalar product $C_{k,j}(-a)$ is the adjoint of $C_{k,j}(a)$ by reversal of all signs. We evaluate the even part at $a=1,\ldots,k+3$ and interpolate in $a^2$ at zero. This recovers the scalar terms as well. For $a\leq n$ both products in the commutator must be retained.
+
+The matrices are formed in the power-sum basis, checked for commutativity, and transformed by the ordinary character table computed by the border-strip rule. For a linear combination with distinct leading eigenvalues, write $L(\ep)U(\ep)=U(\ep)D(\ep)$ with $U_0=I$ and $\operatorname{diag}U_m=0$ for $m>0$. At order $m$ set
+\[
+ B_m=\sum_{j=1}^m L_j U_{m-j}-\sum_{j=1}^{m-1}U_{m-j}D_j,\quad
+ D_m=\operatorname{diag} B_m,\quad
+ (U_m)_{rs}=\frac{(B_m)_{rs}}{(D_0)_{ss}-(D_0)_{rr}}\quad(r\ne s).
+\]
+Each individual matrix is then tested on every column before comparing eigenvalues with \eqref{2.7}. In particular we never divide by a vanishing gap of the leading first Hamiltonian. Table~\ref{tab:1} gives exact finite-field counts. The last column counts all orders starting with zero. These tests check normalizations and detect arithmetic errors independently of the proof of theorem~\ref{1}.
+
+\begin{table}[t]
+\centering
+\begin{tabular}{rrrrrrr}
+\toprule
+Prime & Max.\ grade & Max.\ $k$ & Max.\ order & States & Tied & Coefficients\\
+\midrule
+$1\,000\,003$ & 15&4&16&684&373&58\,140\\
+$1\,000\,033$ & 16&6&22&915&548&147\,315\\
+\bottomrule
+\end{tabular}
+\caption{Direct mode-recursion tests. A tied state belongs to a multiple eigenspace of $\G_1(0)$. All comparisons agree.}\label{tab:1}
+\end{table}
+
+As a separate check, the rational recursion \eqref{4.2} gives all monomials of $E_k^{[m]}$ through $k=6$, $m=22$. Direct use of \eqref{4.6} and \eqref{4.8} reproduces all $161$ linear and $132$ quadratic slots tested. A second computation of \eqref{4.4} uses blocks of powers of $1/F$ \cite{Joh}. For $m=h+i$, $h$ a multiple of $240$ and $0\leq i<240$, it takes the scalar product giving $[t^m]F^{-h}F^{-i-1}$, retaining all powers through the final cutoff. Through order $200\,000$ the full lists from this method and \eqref{6.5} have equal digests for each of the two primes in table~\ref{tab:1}. The only zero residue in those lists is $g_{101516}$ at the first prime. The second prime and theorem~\ref{7} independently exclude rational vanishing there. Direct rational reversion through order $400$ verifies both digit criteria and all $22\,116$ instances of the three congruences in \eqref{5.5} and \eqref{5.6} with $p-2+r\leq400$.
+
+\clearpage
+\section{Conclusion}
+The elliptic trace turns diagonal energy denominators into a regular recursion for the slopes of exponentials. It proves homogeneous shifted polynomiality at every order and gives a constructive formula for the index polynomials. The derivative of the inverse series $T$ governs recovery of successively higher moments. Its reciprocal governs the exact degrees and an entire family of mixed terms. A prime-shift congruence links the two sequences and bounds their combined exceptional set by \eqref{5.8}. Both are controlled at all orders in the exponential first-Chern-class deformation. For the original total Hodge class the residue criteria and the finite certificate leave an infinite arithmetic question. Proving nonvanishing of all $a_m$, or finding another way to recover the moments when a leading coefficient vanishes, would remove the grade restriction in theorem~\ref{13}. Additional current and Virasoro terms must be controlled separately in the Wess--Zumino--Novikov--Witten spectral problem.
+
+
+\begin{thebibliography}{99}
+\bibitem{BR}
+A.~Buryak and P.~Rossi,
+Double ramification cycles and quantum integrable systems,
+Lett. Math. Phys. \textbf{106} (2016) 289.
+\arx{1503.03687}
+
+\bibitem{Dub}
+B.~Dubrovin,
+Symplectic field theory of a disk, quantum integrable systems, and Schur polynomials,
+Ann. Henri Poincar\'e \textbf{17} (2016) 1595.
+\arx{1407.5824}
+
+\bibitem{RY}
+G.~Ruzza and D.~Yang,
+On the spectral problem of the quantum KdV hierarchy,
+J. Phys. A \textbf{54} (2021) 374001.
+\arx{2104.01480}
+
+\bibitem{VR}
+J.-W.M.~van Ittersum and G.~Ruzza,
+Quantum KdV hierarchy and shifted symmetric functions,
+Int. Math. Res. Not. \textbf{2025} (2025) rnaf102.
+\href{https://arxiv.org/abs/2407.02266v3}{arXiv:2407.02266v3}
+
+\bibitem{JPPZ}
+F.~Janda, R.~Pandharipande, A.~Pixton and D.~Zvonkine,
+Double ramification cycles on the moduli spaces of curves,
+Publ. Math. Inst. Hautes \'Etudes Sci. \textbf{125} (2017) 221.
+\arx{1602.04705}
+
+\bibitem{Li}
+J.~Li,
+A degeneration formula of GW-invariants,
+J. Differential Geom. \textbf{60} (2002) 199.
+\arx{math/0110113}
+
+\bibitem{OP}
+A.~Okounkov and R.~Pandharipande,
+Gromov--Witten theory, Hurwitz theory, and completed cycles,
+Ann. of Math. \textbf{163} (2006) 517.
+\arx{math/0204305}
+
+\bibitem{BB}
+X.~Blot and A.~Buryak,
+Quantum intersection numbers and the Gromov--Witten invariants of $\mathbb{CP}^1$.
+\arx{2402.16464}
+
+\bibitem{Bur}
+A.~Buryak,
+A formula for the Gromov--Witten potential of an elliptic curve,
+Mosc. Math. J. \textbf{23} (2023) 309.
+\arx{2205.12777}
+
+\bibitem{FP}
+C.~Faber and R.~Pandharipande,
+Hodge integrals and Gromov--Witten theory,
+Invent. Math. \textbf{139} (2000) 173.
+\arx{math/9810173}
+
+\bibitem{Bern}
+K.~Dilcher, Bernoulli and Euler polynomials, in
+\emph{NIST Handbook of Mathematical Functions},
+F.W.J.~Olver et al.\ eds., Cambridge University Press (2010), pg.~587.
+\href{https://dlmf.nist.gov/24.10}{NIST Digital Library of Mathematical Functions}
+
+\bibitem{BHP}
+R.C.~Baker, G.~Harman and J.~Pintz,
+The difference between consecutive primes, II,
+Proc. London Math. Soc. \textbf{83} (2001) 532.
+\href{https://doi.org/10.1112/plms/83.3.532}{doi:10.1112/plms/83.3.532}
+
+\bibitem{KL}
+Y.~Kinoshita and B.~Li,
+Power series composition in near-linear time,
+in \emph{Proceedings of the 65th IEEE Symposium on Foundations of Computer Science},
+IEEE (2024), pg.~2180.
+\arx{2404.05177}
+
+\bibitem{BO}
+S.~Bloch and A.~Okounkov,
+The character of the infinite wedge representation,
+Adv. Math. \textbf{149} (2000) 1.
+\arx{alg-geom/9712009}
+
+\bibitem{VRq}
+J.-W.M.~van Ittersum and G.~Ruzza,
+Quantum KdV hierarchy and quasimodular forms,
+Commun. Number Theory Phys. \textbf{18} (2024) 405.
+\arx{2202.03213}
+
+\bibitem{Joh}
+F.~Johansson,
+A fast algorithm for reversion of power series,
+Math. Comp. \textbf{84} (2015) 475.
+\arx{1108.4772}
+
+\bibitem{WZ70}
+W.~Zeng,
+\href{https://fresent2.github.io/papers/fermionic-kdv/}{\emph{Fermionic normal forms and primitive spectral coefficients of the quantum KdV hierarchy}}, preprint (2026).
+
+\end{thebibliography}
+\end{document}

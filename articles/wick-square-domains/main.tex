@@ -1,0 +1,699 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{jheppub}
+\usepackage{amsthm}
+\usepackage{mathtools}
+\usepackage{microtype}
+\usepackage{mathrsfs}
+\makeatletter
+\renewcommand{\@fpheader}{}
+\makeatother
+\renewcommand{\afterLogoSpace}{}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,pdfborder={0 0 0}}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{1.6em}
+\newtheoremstyle{numbered}{9pt}{7pt}{\itshape}{}{\bfseries}{.}{.55em}{}
+\theoremstyle{numbered}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Dom}{Dom}
+\DeclareMathOperator{\ad}{ad}
+\DeclareMathOperator{\sech}{sech}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doiurl}[1]{\href{https://doi.org/#1}{doi:#1}}
+
+\title{Zeros and Domains of Wick Squares}
+\author{Wentao Zeng}
+\preprint{13 December 2026}
+
+\abstract{We determine the deficiency indices of a real spacetime smear of the Wick square of a generalized free scalar of dimension $h$ in $d\ge3$. For a separated spatial test and a time profile given by a standard bump times a polynomial and a nonvanishing smooth function, the indices are read from the orders and signs of the interior zeros. Each index is zero or infinite. The rule holds on the Fock space and on the orthogonal invariant sector. Every real smooth compact smear is essentially self-adjoint exactly for $2h\le d+1$. Above that threshold some smears have no self-adjoint extension on the same space. The vacuum Hamburger moments are determinate for every such smear exactly for $2h\le d$. Above the latter threshold, even self-adjoint positive-profile smears can have indeterminate moments. For $d<2h<d+2$, indeterminacy is dense and meagre among nonnegative tests in a fixed box. A residual set of single profiles generates the local net by conformal transport.}
+\keywords{Generalized free fields, operator algebras, local observables, moment problem}
+\hypersetup{pdfauthor={Wentao Zeng},
+  pdftitle={Zeros and Domains of Wick Squares}}
+\input{mathchars.tex}
+\begin{document}
+\maketitle
+
+\section{Introduction}
+
+Can changing a zero of the sampling function change whether a quantum field observable admits a self-adjoint extension? For a linear free field every real smooth compact smear is essentially self-adjoint. The analogous question for a quadratic field involves an unbounded one-particle operator in addition to the pair creation and annihilation terms. We investigate how the minimal domain of this operator depends on the time profile.
+
+The construction of renormalized products of generalized free fields and their conformal realizations has a long history \cite{Klein,DR}. Essential self-adjointness of Wick squares in the Hadamard setting is studied in \cite{Sanders}. Here the spectral density on the interior of the future cone can grow as a power of the invariant mass. This growth allows a nonzero boundary form at arbitrarily high timelike energy. We keep the smearing smooth in all spacetime directions. In particular the domain problem does not arise from taking a restriction of the field to a worldline.
+
+Our first result is a classification for the product tests in \eqref{2.1}. Theorem~\ref{1} associates a set of signs to each interior zero. A sign that occurs even once gives an infinite deficiency index of that sign. If one sign alone occurs, the symmetric field has no self-adjoint extension in the given Hilbert space. In the absence of an interior zero the same class always gives essential self-adjointness. The proof identifies the boundary pairing, obtains the complementary upper estimate from the adjoint equation and transfers both statements to the many-particle operator. The invariant vacuum space has the same indices even when the one-particle space has no invariant vector.
+
+There is a second question about the moments of the field in the vacuum. Classical determinacy tests the multiplication operator on the polynomial cyclic space \cite{Simon,DM}. For a field there can be many more vectors in the original domain. Probability laws of smeared quadratic observables have also been investigated through the growth of moments \cite{FFR}. Here theorem~\ref{6} distinguishes the two thresholds by constructing smooth tests for which successive normalized moment vectors form a Riesz sequence. Such tests can be chosen with a strictly positive interior time profile. We also give a sufficient condition involving the growth of time derivatives and use it in reconstructing the net from one sampling profile. Theorem~\ref{10} passes to arbitrary nonnegative spacetime tests in a fixed box. It distinguishes density from Baire genericity in the range where the two answers coexist.
+
+\section{The field and the index rule}\label{sec:2}
+
+Fix $d\ge3$ and $n\ge1$. Let $\phi_1,\ldots,\phi_n$ be independent real generalized free scalars of weight $h\ge(d-2)/2$. Their normalized Euclidean two-point functions are $\delta_{\alpha\beta}|x-y|^{-2h}$. The scalar primary
+\[
+ S(x)=\sum_{\alpha=1}^n {:}\phi_\alpha(x)^2{:}
+\]
+has weight $2h$. Use the vacuum Fock space, or its subspace fixed by the orthogonal group acting on the $n$ copies. On either space write $T_f$ for the closure of $S(f)$ on the smooth domain of the conformal Hamiltonian $D$. The initial domain and the independence of the calculations from a choice of smaller core are specified below. We take the inner product linear in the second variable and use
+\[
+ n_+(T)=\dim\ker(T^*-i),\qquad n_-(T)=\dim\ker(T^*+i).
+\]
+The existence of a self-adjoint extension on the given Hilbert space is equivalent to equality of these two numbers \cite{RS2}.
+
+Consider real compactly supported smooth functions of the form
+\begin{equation}\label{2.1}
+ f(t,\mathbf x)=a(t)\eta(\mathbf x),\qquad
+ a(t)=\begin{cases}
+ p(t)g(t)\exp[-1/(1-t^2)],&|t|<1,\\
+ 0,& |t|\ge1 .
+ \end{cases}
+\end{equation}
+Here $\eta\not\equiv0$ is arbitrary, $p$ is a nonzero real polynomial and $g$ is real, smooth and nowhere zero on a neighborhood of $[-1,1]$. In particular the roots of $p$ outside the open interval can equally be included in $g$ if they avoid the endpoints. Only the finite order zeros in the open interval enter the decision. Set
+\begin{equation}\label{2.2}
+ \nu=h-d/2,\qquad L=\#\{j\in\mathbb Z_{\ge0}:j<\nu-1/2\}
+        =\max\{0,\lceil\nu-1/2\rceil\}.
+\end{equation}
+
+\begin{theorem}\label{1}
+If $L=0$, $T_f$ is self-adjoint for every smooth real compactly supported spacetime test, without the restriction \eqref{2.1}. Suppose $L\ge1$ and use \eqref{2.1}. Start with an empty subset $\Sigma$ of $\{+,-\}$. At each zero $r\in(-1,1)$ of multiplicity $k$, add the following signs to $\Sigma$.
+\begin{enumerate}
+ \item For $k\ge2L$ add none.
+ \item For $k=1$ or $k=2L-1$ add the signs of all nonzero values of
+ $-a^{(k)}(r)\eta(\mathbf x)$.
+ \item For $2\le k\le 2L-2$ add both signs.
+\end{enumerate}
+On both Hilbert spaces the answer is
+\begin{equation}\label{2.3}
+ n_\pm(T_f)=
+ \begin{cases}
+ \infty,&\pm\in\Sigma,\\
+ 0,&\pm\notin\Sigma .
+ \end{cases}
+\end{equation}
+In particular one sign alone gives a maximal symmetric operator with no self-adjoint extension on that space.
+\end{theorem}
+
+The role of the ceiling in \eqref{2.2} is visible at the thresholds. For $p(t)=t^2$, $g=1$ and $\eta\ge0$, the smear is essentially self-adjoint for $2h\le d+3$, and has indices $(\infty,\infty)$ for $2h>d+3$. For $p(t)=t^3$ the same threshold first leads to $(0,\infty)$. At $2h>d+5$ it gives $(\infty,\infty)$. A simple zero of positive slope with nonnegative $\eta$ continues to give $(0,\infty)$ for every $2h>d+1$ if there are no other interior zeros. These tests can be translated and scaled into any prescribed double cone.
+
+\subsection{One-particle realization}
+
+Write $p^0$ for energy, $p^2=(p^0)^2-|\mathbf p|^2$, and $V_+=\{p:p^0>|\mathbf p|\}$. We use
+\[
+ \widehat f(p)=\int e^{i(p^0 t-\mathbf p\cdot\mathbf x)}
+                         f(t,\mathbf x)\,dt\,d\mathbf x .
+\]
+For $\nu>-1$ the one-particle space is $L^2(V_+,dp)$ and a wave is $w\widehat f$, where
+\begin{equation}\label{2.4}
+ w(p)=c_h(p^2)^{\nu/2},\qquad c_h>0 .
+\end{equation}
+The measure $w^2\,dp$ is Lorentz invariant and its Laplace transform on the time axis is a constant times $t^{-d-2\nu}$. Analyticity and the two-point normalization give the stated representation \cite{DR}. At the massless endpoint use the future mass shell with measure proportional to $d^{d-1}\mathbf p/|\mathbf p|$. In the interior case the number-preserving part of $S(f)$ is $d\Gamma(b)$, with
+\begin{equation}\label{2.5}
+ b u(p)=2 w(p)\int_{V_+} \widehat f(p-q) w(q)u(q)\,dq .
+\end{equation}
+This is the same operator on each colour. Use $C_c^\infty(V_+)$ as initial one-particle domain. The other terms create or annihilate two particles, with kernels involving $w(p)w(q)\widehat f(\pm(p+q))$. Their norms between the $m$- and $(m\pm2)$-particle sectors are bounded by $C_f(1+m)$ since the kernels are square integrable. Indeed $p^0+q^0$ controls both momenta, and the weights squared are locally integrable with polynomial volume growth. The same reasoning applies on the mass shell. These are the Wick contraction formulas.
+
+Here are details on domains. The conformal representation can be obtained on the one-particle space from the two-point kernel. In radial coordinates the waves of the point inserted at $|x|<1$ have reproducing kernel $(1-2 x\cdot y+|x|^2|y|^2)^{-h}$. Its Taylor expansion gives levels $h+j$, $j\ge0$, and $P_\mu^*=K_\mu$ by differentiation. On a level of energy $E$ one has
+$\|P_\mu\Pi_E\|^2\le2E+\|P_\mu\Pi_{E-1}\|^2$, and rotations have norm at most $j$ in a coordinate plane on the degree $j$ tensors. The same Lie algebra estimates on finite vectors give analyticity for the group by bounding products of $k$ generators on energies through $E$ by $C^k\prod_{l=1}^k(1+E+l)$ \cite{Nelson,FS}. In the standard Cayley chart the positive flat time generator is $D_1-(P_e+K_e)/2$ up to a fixed choice of axis and length convention, with $D_1$ the one-particle conformal Hamiltonian. This is the parabolic generator in the axis M\"obius group. In particular every power of flat energy is bounded on the corresponding graph space of $1+D_1$. The same holds for total flat energy and $1+D=d\Gamma(D_1)+1$. One can apply the estimates on each factor and use that the number of factors is bounded by $D/h$ on energy levels, allowing a higher fixed graph order for each power. Smooth waves include $C_c^\infty(V_+)$ since dividing by $w$ and extending by zero gives a Schwartz Fourier transform. In fact conformal differentiation of a spacetime Schwartz test uses polynomial coefficients and preserves the Schwartz class.
+
+For $\nu\ge0$, Young's inequality after extension by zero shows that \eqref{2.5} is continuous from $L^2$ weighted by the multiplier $(1+p^0)^{2\nu}$ to $L^2$. For $-1<\nu<0$ the operator is bounded. In the equivalent realization with measure $w^2\,dp$ the kernel is $2\widehat f(p-q)$. The measures of unit cubes are uniformly bounded, since near the boundary at large energy the density is bounded by a constant times $(p^0-|\mathbf p|)^\nu$ and on compact sets it is integrable. The mass-shell measure has the same unit cube bound. Schur's test proves the assertion for both cases. These estimates and the particle number bound show that the formulas act continuously from a fixed sufficiently high conformal graph norm to the Hilbert space. In particular they define the initial symmetric operator on
+\[
+ \mathcal D=\bigcap_{l\ge0}\Dom(1+D)^l .
+\]
+The same estimates show that algebraic symmetrized products of compact smooth momentum waves in the open cone, with finitely many particles, are a graph core in the interior case. Indeed particle truncations converge in the above graph norms. On a fixed sector compact smooth products are dense in all the required fixed polynomially weighted flat norms by spatial truncation inside the open cone and ordinary tensor approximation. Each product belongs to $\mathcal D$. Averaging over the colour group gives the same assertion on the invariant subspace. Thus neither the smooth domain nor the use of the smaller core imposes a boundary condition at infinity by fiat.
+
+\section{The boundary pairing at large timelike momentum}\label{sec:3}
+
+The obstruction comes from modes at $p^0\to+\infty$. First assume $\nu>1/2$. At a zero of order $k$ translate time so that $r=0$ and write $f=t^k\chi$ with $\chi$ smooth and compactly supported. Translation acts by multiplication by a phase on waves, so the one-particle domain and the index calculation are unchanged. Fix $u_0\in C_c^\infty(\mathbb R^{d-1})$ and let $F$ be smooth and real, zero through a sufficiently large positive $M$ and one above $M+1$. We require $M>1+|\mathbf p|$ on the support of $u_0$. For $0\le j<\min\{k,L\}$ define
+\begin{equation}\label{3.1}
+ F_j(s)=s^j F(s),\qquad G_j(p)= F_j(p^0)u_0(\mathbf p),
+ \qquad \xi_j=G_j/w\ \text{on }V_+ .
+\end{equation}
+The squared norm at infinity has power $2j-2\nu<-1$. Equality would give a logarithmic divergence. The zero extension of $G_j$ satisfies
+\[
+ \widehat f*G_j=(-i)^k\widehat\chi*(F_j^{(k)}\otimes u_0),
+\]
+which is Schwartz because $j<k$. Testing on the compact momentum core shows that $\xi_j\in\Dom b^*$ with
+$b^*\xi_j=2w(\widehat f*G_j)|_{V_+}$.
+
+\begin{lemma}\label{2}
+Let $\mathfrak b(u,v)=(\langle u,b^*v\rangle-\langle b^*u,v\rangle)/(2i)$. For $i_1,i_2<\min\{k,L\}$, both nonnegative, the form on \eqref{3.1} vanishes if $i_1+i_2<k-1$. For $i_1+i_2=k-1$ it is
+\begin{equation}\label{3.2}
+ \mathfrak b(\xi_{i_1},\xi_{i_2})
+ =\frac{(-i)^k}{i}(-1)^{i_1} i_1!\,i_2!\,2\pi
+     \int\chi(0,\mathbf x)|\check u_0(\mathbf x)|^2\,d\mathbf x ,
+\end{equation}
+where $\check u_0(\mathbf x)=\int e^{i\mathbf p\cdot\mathbf x} u_0(\mathbf p)\,d\mathbf p$.
+\end{lemma}
+\begin{proof}
+After integrating the spatial variables set
+\[
+ K(\sigma)=\int\overline{u_0(\mathbf p)}
+ \widehat\chi(\sigma,\mathbf p-\mathbf q)u_0(\mathbf q)\,
+ d\mathbf p\,d\mathbf q .
+\]
+Then $\overline{K(-\sigma)}=K(\sigma)$. The remaining integral in the form, after extracting $(-i)^k/i$, is $K(\sigma)$ integrated against
+\[
+ \int_{\mathbb R}\left[
+ F_{i_1}(y+\sigma)F_{i_2}^{(k)}(y)
+ -(-1)^k F_{i_1}^{(k)}(y+\sigma)F_{i_2}(y)\right]\,dy .
+\]
+Each term is integrable because the differentiated function has compact support and $K$ is Schwartz. The integrand is the $y$ derivative of
+\[
+ \sum_{m=0}^{k-1}(-1)^m
+ F_{i_1}^{(m)}(y+\sigma)F_{i_2}^{(k-1-m)}(y).
+\]
+Its primitive vanishes at $-\infty$. At $+\infty$ it vanishes for $i_1+i_2<k-1$ and the only surviving term for equality is $m=i_1$. Integration of $K$ gives the spatial expression in \eqref{3.2}.
+\end{proof}
+
+For a simple root use $j=0$. For $k=2L-1$ use $j=L-1$. In both cases the sign of the diagonal form is the sign of the negative of the integral, since for $k=2j+1$ one has $(-i)^k(-1)^j/i=-1$. The spatial Fourier transforms of the allowed $u_0$ are dense in $L^2$. One can thus select either sign that occurs on an open subset. For $2\le k\le2L-2$ take
+\[
+ i_2=\min(k-1,L-1),\qquad i_1=k-1-i_2 .
+\]
+Then $0\le i_1<i_2<\min(k,L)$. The upper left entry of the $2$ by $2$ form matrix vanishes and the off-diagonal entry can be made nonzero. Its determinant is negative, giving both signs without any sign change of $\eta$.
+
+Each detected sign occurs on subspaces of arbitrarily large finite dimension. For a sign of a spatial weight, approximate finitely many orthonormal functions supported where its absolute value is bounded below away from zero by the Fourier transforms just used. The resulting matrix is definite by stability, and one $M$ works for the finite set. For the off-diagonal case the corresponding off-diagonal block is invertible by the same argument. A Hermitian block matrix with upper left block zero and invertible square off-diagonal block has equal positive and negative inertia, by eliminating the lower diagonal block by congruence. On the decomposition of the adjoint domain into the minimal graph and the two deficiency spaces the form is the difference of their squared norms \cite{RS2}. Thus the detected indices are infinite.
+
+The calculation gives lower bounds only. For a complete classification we need to exclude undetected signs on the full adjoint domain. In particular a test with a simple zero requires a bound of one sign for arbitrary large $\nu$, including momenta approaching the light cone.
+
+\section{Estimates on the adjoint domain}\label{sec:4}
+
+Let $\nu\ge0$, $u\in\Dom b^*$ and extend $G=wu$ by zero to all momenta. As a distribution on the open cone,
+\begin{equation}\label{4.1}
+ b^*u=2w(\widehat f*G).
+\end{equation}
+This follows by testing against compact smooth waves in \eqref{2.5}. The convolution is smooth and of polynomial growth. The known weighted square integrability in \eqref{4.1} is restricted to the cone.
+
+Write $E_p=e^{-\epsilon p^0}$ with $0<\epsilon<1$. For a compact smooth spacetime function $b_0$ put
+\begin{equation}\label{4.2}
+ I_\epsilon(b_0)=
+ \int_{V_+} E_p\,\overline{G(p)}(\widehat b_0*G)(p)\,dp .
+\end{equation}
+For all such functions,
+\begin{equation}\label{4.3}
+ I_\epsilon(b_0)=o(\epsilon^{-2\nu})\quad(\nu>0).
+\end{equation}
+In fact
+\[
+ E_p w(p)w(q)\le C\epsilon^{-2\nu}(1+|p-q|)^\nu
+\]
+on $V_+\times V_+$. Schur's test gives a uniform bound on the scaled form, and its limit on compact momentum waves is zero. Density gives \eqref{4.3}. This argument applies also to kernels bounded in absolute value by
+$C_m\epsilon^{2\nu}(E_p+E_q)(1+|p-q|)^{-m}$ for arbitrarily large $m$, when the kernel is placed between $\overline{G(p)}$ and $G(q)$ and $\nu>0$. Any strictly higher power than $2\nu$ works also at $\nu=0$. The little-oh assertion at equality will matter at half-integer $\nu$.
+
+\subsection{Multipliers in time}
+
+Call a multiplier one-sided if it is a superposition of $e^{ist}$ for $s\ge0$ against a finite complex measure with moments of every order. In our Fourier convention its spectrum has nonpositive time frequencies. We only use smooth multipliers of this form. The following observation uses just the information inside the cone.
+
+\begin{lemma}\label{3}
+For a one-sided multiplier $\psi$,
+\[
+ \|w(\widehat{\psi f}*G)\|_{L^2(V_+)}
+ \le \tfrac12\|\widehat\psi\|_{\rm meas}\|b^*u\|,
+\]
+where the measure norm is that of the representing measure. For a rational function $\psi$ bounded at infinity with real poles where $f$ is flat, one has
+\begin{equation}\label{4.4}
+ \epsilon I_\epsilon(\psi f)\longrightarrow0 .
+\end{equation}
+This holds also for finite sums of the two types.
+\end{lemma}
+\begin{proof}
+The multiplier $e^{ist}$ translates the convolution to $p+s e_0$ with $e_0$ the future time unit. This remains in $V_+$ and $w(p)\le w(p+s e_0)$. Minkowski's inequality proves the first assertion by \eqref{4.1}. The integral is legitimate by polynomial growth of the convolution and the moment assumption.
+
+For an order $m$ pole at a real point $r$, use finite extrapolation from $t+ij\delta$ for $1\le j\le M$, $0<\delta<1$. More precisely put
+\[
+ \psi_\delta(t)=\sum_{j=1}^M c_j\psi(t+ij\delta),\qquad
+ \sum_{j=1}^M c_j j^l=\mathbf1_{\{l=0\}}\quad(0\le l<M).
+\]
+The Vandermonde system is invertible. By partial fractions the representing measure is one-sided and has norm $O(\delta^{-m})$, now taking $m$ to be the largest pole order. Indeed a shifted power $(t-r+ij\delta)^{-l}$ is a constant times $\int_0^\infty s^{l-1}e^{-j\delta s}e^{is(t-r)}ds$. For each fixed Schwartz seminorm the error $(\psi-\psi_\delta)f$ is $O(\delta^M)$. Taylor's remainder along the imaginary displacement and any fixed number of its derivatives cost $\delta^M$ times inverse powers of $|t-r|$. Flatness absorbs these powers. Therefore
+\[
+ \epsilon|I_\epsilon(\psi f)|\le
+ C\epsilon\delta^{-m}\|u\|\|b^*u\|
+ +C\epsilon^{1-2\nu}\delta^M\|u\|^2.
+\]
+Take $\delta=\epsilon^{1/(2m+2)}$ and then $M$ sufficiently large. This proves \eqref{4.4}.
+\end{proof}
+
+A real smooth time multiplier on a neighborhood of $[-1,1]$ can be written there as $2\Re\psi$ for a one-sided multiplier. Extend it smoothly with compact support and split its inverse Fourier integral at frequency zero. We may prescribe the imaginary part of $\psi$ at any finite list of distinct interior points if we also allow the rational functions of lemma~\ref{3}. To do so add $i$ times a real rational function bounded at infinity with its only pole at $t=2$. Polynomial interpolation in $(t-2)^{-1}$ provides such a function. This freedom will be used when matching a derivative at a multiple zero.
+
+\subsection{Dividing by an interior zero}
+
+The next estimate gives a gain beyond \eqref{4.3} even when the divisor has a pole inside the support. Assume $L\ge1$ and let $r$ be a zero of multiplicity $k$. Define
+\[
+ f_j=f/(t-r)^j,\qquad 1\le j\le k,
+\]
+with continuous removal at $r$.
+
+\begin{lemma}\label{4}
+For $1\le j\le k$ the following two sufficient conditions hold independently.
+\begin{align}
+ j\le L,\quad k-j\ge L
+ &\quad\Longrightarrow\quad \epsilon^j I_\epsilon(f_j)\longrightarrow0,\label{4.5}\\
+ m>j,\quad m\ge 2\nu-k+j
+ &\quad\Longrightarrow\quad \epsilon^m I_\epsilon(f_j)\longrightarrow0 .\label{4.6}
+\end{align}
+\end{lemma}
+\begin{proof}
+Translate the root to zero, a unitary change of the momentum phase commuting with the damping. Put $s=p^0$, $H(s,\mathbf p)=(\widehat{f_k}*G)(s,\mathbf p)$ and denote the $s$ derivative by a superscript in parentheses. Up to constant phases the convolution for $f_j$ is $H^{(k-j)}$. We know
+\begin{equation}\label{4.7}
+ wH^{(k)}\in L^2(V_+),\qquad
+ (1+s)^{-\nu}H\in L^2(V_+).
+\end{equation}
+The first assertion is \eqref{4.1}. For the second use $w(q)\le C(q^0)^\nu$ and move the ratio $(1+q^0)^\nu/(1+s)^\nu$ onto the Schwartz convolution kernel.
+
+Suppose the conditions of \eqref{4.5} hold. For almost every fixed $\mathbf p$ and $s>|\mathbf p|$ consider
+\[
+ V_j(s,\mathbf p)=\frac{(-1)^j}{(j-1)!}
+       \int_s^\infty (z-s)^{j-1}H^{(k)}(z,\mathbf p)\,dz .
+\]
+Since $\nu>L-1/2\ge j-1/2$, the integral converges and
+\begin{equation}\label{4.8}
+ w(s,\mathbf p)|V_j(s,\mathbf p)|
+ \le C s^{j-1/2}
+       \left(\int_s^\infty |w(z,\mathbf p)H^{(k)}(z,\mathbf p)|^2 dz\right)^{1/2}.
+\end{equation}
+Indeed $w(s,\mathbf p)/w(z,\mathbf p)\le(s/z)^\nu$ for $z\ge s$. This estimate is uniform up to the cone boundary. At fixed $\mathbf p$ it gives $V_j=o(1)$ as $s\to\infty$. The difference $H^{(k-j)}-V_j$ is a polynomial of degree at most $j-1$ in $s$. A nonzero term of highest degree $l$ gives a nonzero leading term of degree $l+k-j$ in $H$ after integration. The contribution of $V_j$ would be $o(s^{k-j})$. But $l+k-j\ge L\ge\nu-1/2$, contradicting the second assertion of \eqref{4.7}, including equality. Hence the polynomial vanishes. Square \eqref{4.8}, integrate on the cone with $e^{-2\epsilon s}$, and multiply by $\epsilon^{2j}$. The integrals of $\epsilon^{2j} e^{-2\epsilon s}s^{2j-1}$ are uniformly bounded, and the $L^2$ tail of $wH^{(k)}$ tends to zero. Splitting at a large fixed $s$ proves convergence to zero. Pair with $u$ to obtain \eqref{4.5}.
+
+For the other assertion we use a forward estimate. Write $\|\cdot\|_{R_0}$ for the $L^2$ norm on $V_+\cap\{s\le R_0\}$. For $0\le l<k$ and $R_0\ge1$,
+\begin{equation}\label{4.9}
+ \|w H^{(l)}\|_{R_0}
+ \le C\left(R_0^{-l}\|wH\|_{2R_0}
+               +R_0^{k-l}\|wH^{(k)}\|_{2R_0}\right).
+\end{equation}
+Taylor expand $H(s+zR_0,\mathbf p)$ at $s$ through order $k-1$ for $0\le z\le1$. Integrate against a polynomial dual to $z^l/l!$ in the basis $z^i/i!$, $0\le i<k$. The integral remainder and the forward average obey \eqref{4.9} by Minkowski's inequality, since forward shifts only increase $w$. No value outside $V_+$ is used. By \eqref{4.7}, $\|wH\|_{2R_0}=o(R_0^{2\nu})$ by dominated convergence. For $l=k-j$ the right side of \eqref{4.9} is therefore $o(R_0^m)$ under the hypotheses of \eqref{4.6}. This gives $\epsilon^m\|e^{-\epsilon s} w H^{(k-j)}\|_2\to0$ by splitting into $s\le1/\epsilon$ and the succeeding doubled intervals. The exponential supplies a summable majorant. Pairing with $u$ proves \eqref{4.6}.
+\end{proof}
+
+\section{A sign estimate for the heat cutoff}\label{sec:5}
+
+Conjugating the diagonal integral for $\Im\langle E_p u,b^*u\rangle$ gives the kernel
+\begin{equation}\label{5.1}
+ \frac{E_p-E_q}{i}\widehat f(p-q)
+  = 2i\sqrt{E_pE_q}\sinh(z/2)\widehat f(p-q),
+ \qquad z=\epsilon(p^0-q^0),
+\end{equation}
+between $\overline{G(p)}$ and $G(q)$. All damped expressions are absolutely integrable by the bound preceding lemma~\ref{3}. If $0\le\nu\le1/2$, use $|E_p-E_q|\le\epsilon |p^0-q^0|(E_p+E_q)$. The argument of \eqref{4.3} gives zero in the limit. Thus $\Im\langle u,b^*u\rangle=0$ on the full adjoint domain, for any real test. For the other bounded cases $\nu<0$ the conclusion already follows from the one-particle estimates.
+
+Assume $L\ge1$. We work modulo kernels bounded, for each $m$, by
+\begin{equation}\label{5.2}
+ C_m\epsilon^{2L+1}(E_p+E_q)(1+|p-q|)^{-m}.
+\end{equation}
+Their pairings tend to zero, since $2\nu\le2L+1$. Taylor expansions through degree $2L$ after division by $\sqrt{E_pE_q}$ will therefore suffice. In every expansion below the exponential remainder factor is at most $e^{|z|/2}$. Multiplying back by the geometric mean costs at most $E_p+E_q$. Polynomial factors in $p-q$ are absorbed by the Schwartz transforms of the fixed tests.
+
+\subsection{Why the order of the zero matters}
+
+We first record a scalar quadrature identity. For any integer $l\ge0$ there are constants $h_{lj}$, $1\le j\le l$, such that for a real smooth test $f$, writing $k=2l+1$, one has
+\begin{align}
+ 2i\sinh(z/2)\widehat f
+ ={}&\sum_{j=1}^{l}\epsilon^j
+ \left(e^{-z/2}h_{lj}+e^{z/2}\overline{h_{lj}}\right)
+             \widehat{\partial_t^j f} \notag\\
+ &-\frac{\mathrm B(l+1,l+1)}{(2l)!}
+             \epsilon^k\widehat{\partial_t^k f}
+      +O\big(e^{|z|/2}|z|^{k+2}|\widehat f|\big),
+ \label{5.3}
+\end{align}
+where all transforms are evaluated at $p-q$ and $\mathrm B$ denotes the beta integral.
+
+Indeed write $2i\sinh(z/2)=iz\int_0^1 e^{(1/2-x)z}\,dx$. Replace the integrand by the Hermite polynomial of degree $<2l$ matching its derivatives through $l-1$ at zero and one. For $l=0$ use the zero polynomial. The integral of the interpolant is a sum of endpoint derivatives with real coefficients. Reflection $x\mapsto1-x$ introduces the sign $(-1)^m$ on a derivative of order $m$. Multiplying by $iz$ and using $\widehat{\partial_t f}=-i(p^0-q^0)\widehat f$ gives the conjugate coefficients in \eqref{5.3}. The first missed monomial of degree $2l$ differs from its interpolant by $x^l(x-1)^l$. The integral error is even in $z$ by reflection. Its first coefficient is $(-1)^l\mathrm B(l+1,l+1)/(2l)!$. Multiplication by $iz$ and Fourier transformation give the minus sign in the second line of \eqref{5.3}. Taylor's theorem gives the stated remainder for $|z|\le1$, and the same bound for $|z|\ge1$ follows from the finite formula.
+
+Two choices of $l$ will be used. At a zero of order $k_r\ge2L$, take $l=L$ and only the endpoint terms matter through order $2L$. At a zero of order $k_r=2L-1>1$, take $l=L-1$. The additional term involves the derivative of order $k_r$ and has a negative coefficient. In both choices, for $1\le j\le l$ one has $j\le L$ and $k_r-j\ge L$. The singular parts of the endpoint terms are precisely within \eqref{4.5}. The following construction allows these different choices on a single test.
+
+\subsection{Matching all interior zeros}
+
+If any zero has order $2\le k_r\le 2L-2$ both indices were already detected. Exclude this case. Let $\mathcal S$ consist of the simple roots and $\mathcal M$ of the remaining interior roots. For $r\in\mathcal S$ choose a nonnegative smooth time bump $a_r$ supported near $r$, with $a_r(r)=1$. For $r\in\mathcal M$ of order $2L-1$ choose $a_r$ nonnegative, equal to $\operatorname{sign}(a^{(2L-1)}(r))a^{(2L-1)}$ near $r$, supported where this expression is positive. Make all these supports disjoint and away from every other zero and from the endpoints. Denote the set of roots with bumps by $\mathcal A$.
+
+\begin{lemma}\label{5}
+Modulo \eqref{5.2} one has the expansion
+\begin{align}
+ \frac{E_p-E_q}{i}\widehat f
+ ={}&\sum_{n=1}^{2L}\epsilon^n
+     \big(E_p\widehat{g_n\eta}+E_q\widehat{\overline{g_n}\eta}\big)
+      +\sqrt{E_pE_q}\sum_{r\in\mathcal A}c_r(\epsilon)
+                          \widehat{a_r\eta},\label{5.4}
+\end{align}
+where the $g_n$ are smooth compactly supported time functions satisfying
+\begin{equation}\label{5.5}
+ \epsilon^n I_\epsilon(g_n\eta)\longrightarrow0 .
+\end{equation}
+The real polynomials $c_r$ have the leading terms
+\begin{align}
+ c_r(\epsilon)&=-a'(r)\epsilon+O(\epsilon^2)
+                                      &&(r\in\mathcal S),\label{5.6}\\
+ c_r(\epsilon)&=-\frac{\mathrm B(L,L)}{(2L-2)!}
+  \operatorname{sign}(a^{(2L-1)}(r))\,\epsilon^{2L-1}
+                       &&(r\in\mathcal M\cap\mathcal A).\label{5.7}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Divide by $\sqrt{E_pE_q}$ and work with Taylor coefficients of $\epsilon$ in the time variable, suppressing $\eta$. Under inverse Fourier transformation multiplication by $e^{\mp z/2}$ at the level of Taylor coefficients is the formal series for $\exp(\mp i\epsilon\partial_t/2)$. No imaginary translation of a compact test is being made. The coefficient produced at order $n$ by the endpoints of order $m\le n$ is
+\begin{equation}\label{5.8}
+ 2\Re\left[\frac{(-i/2)^{n-m}}{(n-m)!}
+                      g_m^{(n-m)}\right].
+\end{equation}
+All residuals are real. Fix the terms \eqref{5.7} at the outset.
+
+At each $r\in\mathcal M$ let $l_r$ be $L$ if $k_r\ge2L$ and $L-1$ otherwise. Set the local reference functions
+\[
+ b_{rn}=h_{l_r n}a^{(n)}\quad(1\le n\le l_r),\qquad
+ b_{rn}=0\quad(n>l_r).
+\]
+Near $r$, these functions together with the central terms already fixed match the target through degree $2L$ by \eqref{5.3}. We will arrange
+\begin{equation}\label{5.9}
+ g_n-b_{rn}=O\big((t-r)^{\max\{k_r+2-n,0\}}\big)
+                   \qquad (r\in\mathcal M)
+\end{equation}
+as vanishing of smooth jets.
+
+Proceed in increasing order from $n=1$ to $2L$. Subtract the contributions \eqref{5.8} of earlier $g_m$ and the prescribed central terms. At each simple root subtract the current residual value at that root times $a_r$, defining the coefficient of $\epsilon^n$ in $c_r$. The residual at first order before this last subtraction is $-a'$ at the simple roots, proving \eqref{5.6}. Call the remaining time function $R_n$. It is divisible by $a$ at every simple root. At each $r\in\mathcal M$ we have
+\begin{equation}\label{5.10}
+ R_n-2\Re b_{rn}=
+ O\big((t-r)^{\max\{k_r+2-n,0\}}\big),
+\end{equation}
+since each derivative in \eqref{5.8} reduces the previously guaranteed order by at most its own degree. Near $\pm1$ the quotient $R_n/a$ is smooth up to a finite principal part in $t\mp1$. Indeed $a'/a$ has this property and differentiating $a$ times such a multiplier preserves the class. The preceding $g_m$ have this form there, as will also follow from the construction.
+
+We require $2\Re g_n=R_n$. From $R_n/(2a)$ extract the real principal parts at all interior and endpoint singularities. At each $r\in\mathcal M$ also prescribe the imaginary principal part of $g_n/a$ to be that of $b_{rn}/a$. Denote the sum of these complex principal parts by $P_n$. Then $R_n/a-2\Re P_n$ is smooth on $[-1,1]$ and can be represented there as $2\Re\psi_n$ by the construction following lemma~\ref{3}. Take
+\[
+ g_n=a(P_n+\psi_n)
+\]
+on the interval and zero off it. Every interior pole is removable after this multiplication. At $n=1$ choose the free imaginary values of $\psi_1$ at the multiple roots so that the regular imaginary part of $P_1+\psi_1-b_{r1}/a$ vanishes at each such $r$. Thus the imaginary difference in \eqref{5.9} vanishes to order $k_r+1$ at $n=1$ and at least $k_r$ for $n\ge2$. The real difference satisfies \eqref{5.10}. This proves \eqref{5.9} at the new order.
+
+It remains to check that the endpoints we introduced are negligible. The smooth one-sided parts, rational corrections outside the support and endpoint poles are covered by lemma~\ref{3}. At a multiple zero the principal part coming from $b_{rn}/a$ has pole order at most $n$ and only occurs for $n\le l_r$. Hence every one of its terms satisfies \eqref{4.5}. Additional poles, by \eqref{5.10}, have orders $j\le n-2$, with $j\le k_r$. Since $k_r\ge2L-1$ and $2\nu\le2L+1$, one has $n>j$ and $n\ge 2\nu-k_r+j$. These terms satisfy \eqref{4.6}. This proves \eqref{5.5} and completes the finite recursion. The Taylor remainder bound discussed after \eqref{5.2} proves the kernel estimate.
+\end{proof}
+
+Returning to \eqref{5.1}, pair \eqref{5.4} with $\overline{G(p)}$ and $G(q)$. The endpoints sum to twice the real part of the corresponding \eqref{5.5}, and the remaining expression is
+\begin{equation}\label{5.11}
+ \Im\langle E_pu,b^*u\rangle=
+ \sum_{r\in\mathcal A} c_r(\epsilon)
+     \int a_r(t)\eta(\mathbf x)|v_\epsilon(t,\mathbf x)|^2\,dt\,d\mathbf x+o(1),
+\end{equation}
+where $v_\epsilon=\int_{V_+} e^{-i(p^0t-\mathbf p\cdot\mathbf x)}
+ e^{-\epsilon p^0/2}G(p)\,dp$. This follows by ordinary Fourier integration with the stated convention. The left side converges to the full adjoint form. If the sign set in theorem~\ref{1} is empty the sum is absent, so the form vanishes. If it has just one sign, all summands have that sign for small $\epsilon$ by \eqref{5.6} and \eqref{5.7}. We need no uniform bound on the individual $v_\epsilon$. Together with lemma~\ref{2} this proves the index rule for $b$.
+
+\section{Particle sectors and local observables}\label{sec:6}
+
+We finish theorem~\ref{1} by transferring the two kinds of estimate separately. First suppose the adjoint form on one particle has nonpositive imaginary part. Then $\ker(b^*-i)=0$ and the closed range of $\overline b+i$ is the whole space. Consequently $i\overline b$ generates a strongly continuous semigroup of isometries by the contraction generation theorem \cite{EN}. Here $1-i\overline b=-i(\overline b+i)$ and the norm is constant on domain orbits by symmetry. For a nonnegative sign apply this to $-b$, and for a vanishing form use both signs.
+
+On the $m$-particle space take the symmetric tensor power of the semigroup, with identity on the colour factors. Its generator is $i B_m$, where $B_m$ is the closure of the sum of $b$ over the $m$ slots on the finite tensor core. Indeed finite tensors from $\Dom\overline b$ give a dense invariant subspace in the generator domain. Their span is a core since the semigroup Laplace integral for the resolvent can be approximated in graph norm by Riemann sums on this subspace, and the resolvent images of a dense set are graph dense. Approximate each factor in the one-particle graph norm by the original core. Symmetrization and averaging over the orthogonal group commute with the semigroup and preserve the core. For bounded one-particle operators the argument holds directly. In each case $\Im\langle v,B_m^*v\rangle\le0$ on the full sector adjoint domain by the same range criterion and the deficiency decomposition.
+
+Write $C_{mj}$ for the pair terms from sector $j$ to $m$. They vanish unless $|j-m|=2$, have adjoints $C_{jm}$ and obey $\|C_{mj}\|\le C(1+j)$. Testing on the sector cores for $\xi\in\Dom T_f^*$ gives
+\[
+ \xi_m\in\Dom B_m^*,\qquad
+ (T_f^*\xi)_m=B_m^*\xi_m+\sum_j C_{mj}\xi_j .
+\]
+Multiply the diagonal form on sector $m$ by $\theta_N(m)$, one through $N$, linear down to zero at $2N$ and zero thereafter. In the imaginary part the pair terms on each edge enter with a difference of cutoffs. Since $|\theta_N(m)-\theta_N(j)|\le2/N$ on an edge, their sum in modulus is bounded by
+$C\sum_{m\ge N-2}\|\xi_m\|^2\to0$. The diagonal terms are nonpositive. On removing the cutoffs the left side tends to $\Im\langle\xi,T_f^*\xi\rangle$. This proves the exclusion of the positive sign, and replacing $f$ by $-f$ works for the other one. It also proves the first assertion of the theorem for $L=0$.
+
+For the opposite direction each finite-dimensional subspace of detected signs from section~\ref{sec:3} lies in the adjoint domain on the full Fock space, using one particle of a single colour. Pair terms have orthogonal outputs. For the invariant space use a fixed unit $v\in C_c^\infty(V_+)$ with support disjoint from the momentum tails generating the subspace. Send a boundary wave $u$ to
+\begin{equation}\label{6.1}
+ \frac1{\sqrt{2n}}\sum_{\alpha=1}^n
+       (u_\alpha\otimes v_\alpha+v_\alpha\otimes u_\alpha).
+\end{equation}
+This vector has the same norm as $u$. On the two-particle sector the adjoint acts by summing $b^*$ over the two slots, as follows by testing finite tensors in the graph core. All cross terms in the diagonal pairing have a factor $\langle v,u\rangle$ or its conjugate. The $v$ diagonal contributes a real number. The pair terms again have orthogonal outputs. Thus the imaginary form on \eqref{6.1} is exactly the one-particle form. The arbitrarily large sign subspaces prove the claimed infinite indices on both spaces. This completes the proof of theorem~\ref{1}. \hfill$\square$
+
+\subsection{Localization and choice of extension}
+
+The classification concerns a fixed smooth domain. We explain its relation to locality, including for tests without any self-adjoint extension. Let $\mathcal M(O)$ be the Weyl algebra in a double cone $O$ in the vacuum representation, closed in the weak operator topology. On the invariant space use the restriction of its orthogonal group fixed points. The graph of $T_f$ is affiliated with the respective local algebra if the support of $f$ is contained in $O$.
+
+One verification starts on the parent space. A remote Weyl unitary of a real smooth wave preserves $\mathcal D$ and commutes there with $S(f)$. For domain invariance one can conjugate $D$ by the displacement, which adds a linear field in a smooth wave and a scalar. Iterating the creation and annihilation estimates gives preservation of every graph domain. Equivalently use the exponential series on finite smooth tensors, convergent in each fixed graph norm, and pass to the smooth completion by the conjugation estimates. For commutation, the displacement shifts the field by its scalar commutator with the remote linear smear, which vanishes on the support by spacelike separation. This computation on Wick products follows also from \eqref{2.5} and the pair kernels. The graph is preserved by the displacement and its inverse. It therefore reduces the diagonal action of the complementary algebra on the conformal cover. Conformal duality \cite{BGL} proves affiliation. The positive-energy, local and additive hypotheses of the modular theorem hold here for the scalar Weyl net by the two-point representation, the causal commutator and a partition of unity on the real tests. The vacuum is cyclic by positive-frequency uniqueness and the coherent vector construction. The complementary region is taken on the cover, so no periodicity of a nonintegral weight is used. Conformal transport of the graph argument is valid on $\mathcal D$ by smooth group invariance. The graph projection commutes also with the diagonal colour action. Its restriction to invariant vectors is the graph projection of the restricted closure by averaging the original core. This gives the invariant assertion.
+
+In particular when both indices are nonzero there are continuously many distinct affiliated self-adjoint extensions. We recall the operator-algebraic detail. The two local algebras just used are type III factors. In this free representation the modular group of a double cone is geometric \cite{BGL}. The fixed point algebra for colours inherits the modular flow since the compact group average preserves the vacuum state \cite{Takesaki}; its cyclic subspace is the invariant space by averaging. On one particle the double cone flow is a noncompact one-parameter subgroup, conjugate to the time-axis boost. It has matrix elements tending to zero. For example on the axis M\"obius strings of lowest weight $\lambda\ge h>0$ the raising and lowering relations give the disk kernel $(1-z\bar w)^{-2\lambda}$. The boost acts by the real disk automorphism with parameter $\tanh(t/2)$ and its derivative to power $\lambda$. Between fixed monomials the coefficient is $\cosh(t/2)^{-2\lambda}$ times a polynomial in $\tanh(t/2)$. Indeed this follows by Taylor expansion of the weighted composition, with an immaterial rescaling of $t$. Density gives the weak limit zero on each positive tensor power and their sum. Hence only vacuum multiples are fixed, and the centralizer of the faithful vacuum state consists of scalars by separation. This implies factoriality and excludes a semifinite nontrivial factor. In such a factor the density of the state relative to a trace would have all spectral projections in the centralizer and hence be scalar \cite{TOA}. Nontriviality also on invariants follows, for example, by averaging a nonconstant coherent vector over colours, retaining a nonzero two-particle component.
+
+The deficiency projections belong to the local algebra by affiliation. Nonzero projections in a countably decomposable type III factor are mutually equivalent \cite{TOA}. A partial isometry $U$ in the factor onto the negative deficiency space from the positive one gives extension domains
+\begin{equation}\label{6.2}
+ \Dom T_f\ \dotplus\ \{z+e^{i\theta}Uz:z\in\ker(T_f^*-i)\},
+       \qquad 0\le\theta<2\pi ,
+\end{equation}
+with action $T_f^*$. They are distinct by the deficiency decomposition and preserve affiliation by the commutant test. The initial smooth space is a proper subdomain of each extension and is not a core for it. The extensions describe different choices for this single real smear within the same local net.
+
+Finally, whenever $\Sigma$ is nonempty, the vacuum moments of $S(f)$ are indeterminate. A nonzero deficiency projection $P$ is local, so $P\Omega\ne0$ by separation. For the choice of sign perpendicular to its range we have
+\[
+ \inf_{p\ {\rm polynomial}}\|\Omega-(S(f)\pm i)p(S(f))\Omega\|\ge\|P\Omega\|.
+\]
+The field preserves the smooth space, by the estimates in section~\ref{sec:2} applied also to its successive time commutators on the cylinder. The two polynomial infima agree by conjugation of coefficients. The Hamburger criterion on the polynomial cyclic space \cite{Simon} proves the claim. The scalar representing measures on that cyclic space need not come from self-adjoint extensions on the original Hilbert space. The one-sign cases make this distinction explicit.
+
+\section{A different threshold for the vacuum moments}\label{sec:7}
+
+Write $A_f=S(f)|_{\mathcal D}$. The previous section used a one-sided implication from deficiency spaces to the Hamburger moment problem. We now determine when every compact real test gives a determinate problem. The result also applies to tests with a fixed sign and no interior zero. It uses a feature absent from a calculation of growth rates alone. We can separate successive moment vectors in Hilbert space.
+
+\begin{theorem}\label{6}
+For the field $S$, the vacuum Hamburger problem is determinate for every real compact smooth spacetime test exactly when $2h\le d$. For each $2h>d$ there are nonnegative tests \eqref{2.1} with $p=1$, $g>0$, $\eta\ge0$ for which $T_f$ is self-adjoint and the vacuum moments are indeterminate. More precisely, fix any nonzero nonnegative $\eta$ and any smooth strictly positive $g_0$ on $[-1,1]$. Functions $g$ giving this conclusion occur in every $C^\infty([-1,1])$ neighborhood of $g_0$. They may be chosen so that the normalized vectors
+\begin{equation}\label{7.1}
+ \frac{A_f^j\Omega}{\|A_f^j\Omega\|},\qquad j\ge0 ,
+\end{equation}
+form a Riesz sequence, with $\|A_f^j\Omega\|\ge\exp(j^2)$ for all sufficiently large $j$.
+\end{theorem}
+
+The Riesz property means two uniform, positive lower and upper bounds on the squared norm of every finite linear combination divided by the sum of squared coefficients. For $2h\le d$ the one-particle operator is bounded, as shown in section~\ref{sec:2}. All three terms of $A_f$ then have norm at most $C_f(1+m)$ on particle numbers through $m$. Since one application increases the number by at most two,
+$\|A_f^j\Omega\|\le C^j j!$. The classical analytic vector criterion on the polynomial cyclic space proves determinacy \cite{Nelson,Simon}. We prove the converse constructively.
+
+\subsection{A single frequency perturbation}
+
+Suppose $\nu>0$. Let $F$ be a nonzero nonnegative smooth compactly supported test, and let $B$ be real, smooth and compactly supported with $F B^2$ of nonzero integral. We will use $F=\alpha g\eta$, $B=\alpha\eta$, $\alpha(t)=\exp[-1/(1-t^2)]$ on $(-1,1)$ and zero elsewhere. For $R>1$ write
+\[
+ A=A_F,\qquad V_R=A_{B\cos(Rt)},\qquad U_R=V_R\Omega.
+\]
+Use $H_0=1+\sum_i p_i^0$ as a multiplier on each particle sector. The next estimates concern any fixed maximal particle number, with constants allowed to depend on that number.
+
+\begin{lemma}\label{7}
+For fixed $j\ge1$ set $a_j=2\nu j+d/2-\nu$. Then
+\begin{align}
+ (A+R^{-a_j}V_R)^l\Omega&\longrightarrow A^l\Omega
+                        &&(0\le l<j),\label{7.2}\\
+ c_j R^\nu\ \le\ \|(A+R^{-a_j}V_R)^j\Omega\|
+                 &\le C_j R^\nu &&(R\text{ sufficiently large}).\label{7.3}
+\end{align}
+The vectors at order $j$ divided by their norms converge weakly to zero.
+\end{lemma}
+\begin{proof}
+For fixed $s\ge0$, let $\|\xi\|_{s,R}=\|(1+H_0/R)^s\xi\|$. The number-preserving terms of $A$ and $V_R$ satisfy
+\begin{equation}\label{7.4}
+ \|\mathcal B\xi\|_{s,R}\le C_s R^{2\nu}\|\xi\|_{s+2\nu,R}.
+\end{equation}
+In fact their kernels are bounded by $C_m (p^0 q^0)^\nu$ times arbitrarily large negative powers of $1+|p-q-\sigma Re_0|$, $\sigma=0,1,-1$. With $z=p-q-\sigma R e_0$, $p^0\le q^0+R+|z|$. Move the powers of total energy, including the spectator energies, to the input using this inequality and apply Young's inequality in the active variable. The pure pair terms of $A$ act with norm $O_s(1)$ in these scaled norms. The corresponding bound for $V_R$ is $O_s(R^{2\nu+d/2})$. Indeed, up to fixed sector constants the creation kernel norm squared is bounded by
+\[
+ C_m\int_{V_+^2} (p^0 q^0)^{2\nu}
+ \left(1+\frac{p^0+q^0}{R}\right)^{2s}
+ (1+|p+q-\sigma R e_0|)^{-m}dp\,dq.
+\]
+At fixed sum $P=p+q$ the integration in $p$ has volume at most $C(P^0)^d$. Taking $m$ large gives the claimed power. Annihilation drops the two positive energies and uses ordinary Cauchy--Schwarz. A word of length $l$ with $q_1$ occurrences of $V_R$ is therefore bounded on the vacuum by $C_l R^{2\nu l+q_1 d/2}$. In \eqref{7.2} every term with $q_1\ge1$ has exponent at most $-\nu$ after multiplication by $R^{-q_1 a_j}$. At length $j$ every term with $q_1\ge2$ is $o(R^\nu)$.
+
+For a single modulated occurrence at length $j$, any unmodulated action before $V_R$ gives a fixed smooth finite-particle vector with uniformly bounded scaled norms. This saves at least $R^{2\nu}$ compared with the preceding count. The same saving occurs for a pure unmodulated pair term after $V_R$. Thus, with $\mathcal B=d\Gamma(b_F)$,
+\begin{equation}\label{7.5}
+ (A+R^{-a_j}V_R)^j\Omega
+        =R^{-a_j}\mathcal B^{j-1}U_R+o(R^\nu).
+\end{equation}
+
+We verify the size of the leading term without a cancellation assumption. The kernel for $U_R$ is a nonzero fixed multiple, in the colour diagonal, of
+\[
+ w(p)w(q)\big(\widehat B(p+q-Re_0)+\widehat B(p+q+Re_0)\big).
+\]
+The second summand is rapidly decreasing in $R$ in all fixed scaled norms. The first gives
+\begin{equation}\label{7.6}
+ R^{-4\nu-d}\|U_R\|^2\longrightarrow c_1\int B^2,\qquad
+ R^{-6\nu-d}\langle U_R,\mathcal B U_R\rangle\longrightarrow c_2\int F B^2
+\end{equation}
+with $c_1,c_2>0$. Here are details for the second limit. In the term acting on the first leg integrate with $p=R x$, $k=p+q-Re_0$, and $z=p-p'$ for the new first momentum $p'$. The Jacobian is $R^d$. The three squared weights after division by $R^{6\nu}$ tend to
+\[
+ c_h^6 (x^2)^{2\nu}\big((e_0-x)^2\big)^\nu
+     \mathbf1_{\{x,e_0-x\in V_+\}} .
+\]
+The remaining factors are $\overline{\widehat B(k)}\,\widehat F(z)\,\widehat B(k-z)$. The $x$ integral is finite and positive. The $k,z$ integral is a positive convention factor times $\int F B^2$ by Fourier inversion. For domination $|x|\le C(1+|k|)$ on the support, and all rescaled weights grow at most polynomially in $k,z$ since $\nu>0$. The three Schwartz factors give integrability. The other leg gives the same contribution. The norm limit follows with two weights and $|\widehat B(k)|^2$.
+
+Cauchy--Schwarz applied successively to the powers of the symmetric operator $\mathcal B$ gives
+\[
+ \|\mathcal B^{j-1}U_R\|\ge \|U_R\|
+  \left(\frac{\langle U_R,\mathcal B U_R\rangle}{\|U_R\|^2}\right)^{j-1}.
+\]
+Indeed the norms of consecutive powers are log convex and the first ratio is at least the absolute first normalized expectation. All fixed powers exist by \eqref{7.4}. This lower bound and \eqref{7.6} have order $R^{2\nu j+d/2}$, proving \eqref{7.3} with the preceding upper estimates. For $j=1$ the normalized $U_R$ converges weakly to zero by the frequency translation, first against compact momentum vectors. For $j>1$, testing $\mathcal B^{j-1}U_R$ on a fixed smooth finite-particle vector moves the powers to the test and costs only $O(R^{2\nu+d/2})$. Density and \eqref{7.5} prove the last assertion.
+\end{proof}
+
+
+\subsection{Choosing all frequencies on one test}
+
+Take $g_0$ strictly positive on $[-1,1]$ and fix a neighborhood specified by finitely many derivatives through order $b$. Start at an integer $j_0$ so large that $a_j>b$ for $j\ge j_0$ and $a_j\to\infty$. Put
+\begin{equation}\label{7.7}
+ g(t)=g_0(t)+\sum_{j\ge j_0} R_j^{-a_j}\cos(R_jt)
+\end{equation}
+with increasing $R_j$ to be chosen. Denote by $F_j$ the test $\alpha\eta$ times the partial sum through $j$, with $F_{j_0-1}=\alpha\eta g_0$. The frequencies can be taken so large at each step that the new term and its derivatives up to $\lfloor a_j/2\rfloor$ have norms at most $2^{-j}$ and the sum lies in the specified neighborhood with positive $g$. Increase $j_0$ if necessary. The series is then smooth on a neighborhood of the interval.
+
+For each of the finitely many initial orders $l<j_0$ the vectors $A_{F_{j_0-1}}^l\Omega$ are nonzero and they are linearly independent. In fact the top sector at order $l$ is the $l$th symmetric product of the pair creation vector. The latter is nonzero by Fourier uniqueness on the open set of timelike sums for a nonzero compact test. Its symmetric powers are nonzero by contraction against pure tensor powers. Let $c_0>0$ be a lower bound for the norm of combinations of the normalized initial vectors with unit coefficient norm.
+
+Choose $R_j$ inductively. At each new order take the normalized vector of that order for $F_j$ and keep a record of it. Take the norm before normalization greater than $2\exp(j^2)$. Require the overlaps with all previously recorded vectors, including the initial ones, to be at most $\delta 2^{-j-l}$ for their indices $l<j$. Require also
+\[
+ \|A_{F_j}^l\Omega-A_{F_{j-1}}^l\Omega\|<
+                  \delta 2^{-j-l}\qquad (0\le l<j).
+\]
+All these finitely many conditions can be met by lemma~\ref{7}, since $F_{j-1}B^2$ has positive integral for $B=\alpha\eta$. The constant $\delta>0$ can be arbitrarily small. The Gram matrix of the recorded normalized vectors differs from the direct sum of the finite initial Gram matrix and the identity by an operator of norm at most $C\delta$, by the sum of squares of the off-diagonal bounds. Choose $C\delta<\min(1,c_0^2)/2$.
+
+For fixed $l$ the map from the test to the $l$th vacuum vector is continuous in the compact test topology. This follows directly from the estimates for creation, annihilation and convolution at $R=1$, with constants given by finitely many Schwartz seminorms and a telescoping difference of words. Thus the final vectors at every order are the limits just constructed. Their normalized versions differ from the recorded ones in square-sum norm at most $C'\delta$, since the initial norms have a positive finite minimum and all new ones exceed one. Taking $\delta$ smaller if necessary, the two Riesz bounds persist by the triangle inequality for the maps from coefficient space. The claimed norm lower bound for large $j$ persists as well.
+
+Write $f=\alpha g\eta$. For any polynomial $p(z)=\sum d_j z^j$ and any fixed $z$,
+\begin{align*}
+ |p(z)|&\le
+ \left(\sum_{j\ge0}\frac{|z|^{2j}}{\|A_f^j\Omega\|^2}\right)^{1/2}
+ \left(\sum_j|d_j|^2\|A_f^j\Omega\|^2\right)^{1/2}
+ \le C_z\|p(A_f)\Omega\|.
+\end{align*}
+Evaluation at $-i$ is bounded, and the Hamburger problem is indeterminate. All moment vectors are invariant under the colour group. Theorem~\ref{1} gives essential self-adjointness on both spaces since the test has no interior time zero. This proves theorem~\ref{6}. \hfill$\square$
+
+The characteristic feature of \eqref{7.7} is the separation of successive moment vectors. Large moments by themselves would not prove indeterminacy. The conclusion is about a single real smear of the primary $S$, even when $n=1$. It does not require taking a polynomial of several smeared observables.
+
+\section{A positive class and reconstruction from the scalar alone}\label{sec:8}
+
+We give an independent sufficient test for the vacuum moments and explain its consequence for local reconstruction. It applies to a regular subclass of time profiles. It is compatible with the density assertion of theorem~\ref{6}.
+
+\begin{proposition}\label{8}
+Suppose $f=a(t)\eta(\mathbf x)$ is real, compactly supported and smooth, with $a=b^2$ for a real smooth compactly supported time function $b$, and $\eta\ge0$. Suppose that for some $\sigma>1$
+\begin{equation}\label{8.1}
+ \|\partial_t^j a\|_1\le C^{j+1}(j!)^\sigma,\qquad
+ p_*=\max(1,2\nu),\qquad \sigma p_*\le 2 .
+\end{equation}
+The vacuum moment measure of $S(f)$ is then unique. Moreover, for every fixed positive integer $l$,
+\begin{equation}\label{8.2}
+ \inf_{p\ \mathrm{polynomial}}\int |1-(x+i)p(x)|^{2l}\,d\mu_f(x)=0 .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+First $S(f)$ is bounded below on its initial domain. We recall the positive-frequency argument for quantum energy inequalities \cite{Fewster,FB}. At a fixed spatial point use
+\[
+ C_{\alpha,\mathbf x}(\omega)
+      =\int e^{i\omega t} b(t)\phi_\alpha(t,\mathbf x)\,dt .
+\]
+This is well-defined on finite smooth particle waves since the time transform decays rapidly on the positive spectrum. On a compact momentum core the expectation of $S(f)$ on $\xi$ is
+\begin{equation}\label{8.3}
+ \sum_\alpha\int d\mathbf x\,\eta(\mathbf x)
+ \int_0^\infty\frac{d\omega}{\pi}
+ \left(\|C_{\alpha,\mathbf x}(\omega)\xi\|^2
+      -\|\xi\|^2\|C_{\alpha,\mathbf x}(\omega)\Omega\|^2\right).
+\end{equation}
+Indeed after vacuum subtraction the normal product of the two linear fields is symmetric in the time variables. Its integral over the full frequency line with $d\omega/(2\pi)$ is the equal-time Wick square by Fourier inversion. The normal product makes this an identity on finite smooth momentum matrix elements. The vacuum subtraction is integrable on $\omega\ge0$ by rapid decrease of $\widehat b(\omega+p^0)$ and the polynomial volume growth. This proves a lower bound $-C_f$ on the core and hence on the closure.
+
+For the growth estimate we may take $\nu>0$, since the previous analytic bound works otherwise. Use unit bands $P_j$ of
+$\mathcal E=d\Gamma(1+p^0)$, where $j=0,1,\ldots$ and the interval is $[j,j+1)$. We claim
+\begin{equation}\label{8.4}
+ \|P_j A_f P_k\|\le C(1+j+k)^{p_*}
+                    \exp(-c|j-k|^{1/\sigma}).
+\end{equation}
+Integration by parts in \eqref{8.1} with order a small constant times $|\omega|^{1/\sigma}$ gives that decay of $\widehat a(\omega)$. For a pair term the energy change is the sum of the two new or removed energies plus two. Extracting half of the exponential leaves a square integrable kernel. On the bands the particle number cost is at most $C(1+j+k)$. For the number term the difference of band indices differs from $p^0-q^0$ by at most one on the integration region. Again remove half the exponential. The absolute kernel that remains factors as
+$(1+p^0)^\nu K(p,q)(1+q^0)^\nu$ with $K$ a bounded integral operator by Schur's test. In the sector form, take absolute values of the wave functions, apply the kernel norm and sum the slots by Cauchy--Schwarz. On the input the squared factor is bounded by
+\[
+ \sum_i(1+q_i^0)^{2\nu}
+ \le \left(\sum_i (1+q_i^0)\right)^{p_*}
+ \le(1+k)^{p_*}.
+\]
+The output is estimated with $j$. Summing over sectors by orthogonality proves \eqref{8.4}.
+
+For a path of $n$ band transitions starting at zero let $M$ be the sum of absolute index changes. The polynomial factors cost at most $C^n(1+2M)^{n p_*}$. Retain half of the exponential factors for summing the individual changes. The other half is at most $e^{-c M^{1/\sigma}/2}$. Maximizing the product gives
+\begin{equation}\label{8.5}
+ \|A_f^n\Omega\|\le C^n(n!)^{\sigma p_*}.
+\end{equation}
+All these sums are absolutely bounded by the same proof with finite cutoffs and passage to their limits.
+
+Take the Friedrichs extension and shift by $C_f+1$ to get a positive spectral measure supported on $[1,\infty)$. Its vacuum moments are the shifted polynomial moments. By \eqref{8.5} and $\sigma p_*\le2$ they are at most $C^n(n!)^2$ in degree $n$. Thus for the original variable $x$ the measure has a finite exponential moment in $\sqrt{x+C_f+1}$ of some positive rate. Indeed expand the hyperbolic cosine, using $(n!)^2\le(2n)!$. Lift the measure symmetrically to $y=\pm\sqrt{x+C_f+1}$ and include the weight $|x+i|^{2l}$. The resulting measure still has a finite exponential moment at a smaller rate. Polynomials are dense in its $L^{2l}$ space because the Fourier transform of an annihilator times the measure is analytic in a strip with all derivatives zero at the origin. Even symmetrization gives density for polynomials in $x$ on the weighted original measure. Approximate $(x+i)^{-1}$ to get \eqref{8.2}. The case $l=1$ yields Hamburger determinacy by the cyclic range criterion. No choice of extension affects the moments.
+\end{proof}
+
+For every $h<d/2+1$ there are nonnegative profiles satisfying \eqref{8.1}. Take
+\begin{equation}\label{8.6}
+ a(t)=\exp[-1/(1-t^2)^m]\quad(|t|<1),\qquad a=0\quad(|t|\ge1)
+\end{equation}
+for a sufficiently large integer $m$. Its order is at most $1+1/m$. To see this, on a complex circle of radius a small constant times $1-|t|$ around an interior point, the real part of $(1-z^2)^{-m}$ is bounded below by $c_m(1-|t|)^{-m}$. Cauchy's estimate and maximization in the distance to the endpoint give the stated order. The real square root is again smooth. The case $m=1$ covers $2h\le d+1$.
+
+In fact for each $0<\nu<1$ and each such $m$ the determinate and indeterminate profiles are both dense among $a$ of the form \eqref{8.6} times a positive smooth function $g$ on $[-1,1]$, with the smooth topology on $g$ and fixed nonnegative nonzero $\eta$. Determinacy holds on a dense $G_\delta$. For density of determinate profiles, positive polynomial multipliers are dense by uniform approximation of finitely many derivatives, and preserve \eqref{8.1}. Determinacy is a countable intersection of the open conditions that some polynomial with $p(-i)=1$ has squared vacuum norm below $1/l$. Continuity was proved after \eqref{7.7}. For density of the opposite set use exactly \eqref{7.7} with the base bump \eqref{8.6}. All the resulting operators are essentially self-adjoint by the no-root proof of theorem~\ref{1}, which only uses finite principal parts for the derivatives divided by the time profile at its flat endpoints. These properties hold for every integer $m$ in \eqref{8.6}.
+
+
+\subsection{A spectral construction on the cyclic space}
+
+Here is a consequence for the passage from weak locality on a domain to commuting local algebras. Use only the field $S$ on its own vacuum cyclic space, the closed span of the vacuum words in $S$ on the conformal cover. The argument in this subsection uses its Wick distributions and the absolute estimates above. It is independent of the affiliation argument in section~\ref{sec:6}.
+
+\begin{corollary}\label{9}
+Let $h<d/2+1$ and choose a nonzero nonnegative product test as in proposition~\ref{8} with time factor \eqref{8.6}. The spectral projections of all its conformal transports supported in the respective double cones generate an additive local covariant net on the cyclic space of $S$. Every smooth compactly supported smear of $S$ has its canonical closure affiliated with the corresponding algebra. In particular the assertion holds for $(d+1)/2<h<(d+2)/2$, where some other real tests of the same primary have no self-adjoint extension.
+\end{corollary}
+
+\begin{proof}
+The smooth domain on the cyclic space is invariant under $S$, and the words in any nonempty patch applied to the vacuum are dense in its smooth topology. We recall the details of this density assertion. The Hilbert space statement is the positive-energy Reeh--Schlieder argument \cite{SW}. It also follows directly on the cylinder by translating the word with independent small positive-energy time shifts between the factors. The corresponding matrix element has the ordered time tube by the spectral theorem and the polynomial graph estimates. Vanishing on an open set of real shifts forces its holomorphic continuation to vanish there and hence on the tube by boundary uniqueness. To include the angles, at strictly positive imaginary gaps one can localize to point insertions and sum the damped angular blocks. For this field each block has polynomial norm and angular degree at most a constant times one plus the sum of the two energies. Indeed at one-particle level $h+j$ the creation wave is $(P_\omega)^j\phi/j!$, a polynomial of degree $j$ and norm squared $(2h)_j/j!$, by expanding $(1-r)^{-2h}$. The two creation, two annihilation and mixed terms through a common cutoff have only polynomially many such pairs of levels, and the particle number on that cutoff is bounded linearly. Thus each exponentially damped block sum is real analytic in the angles, by continuing a rotation a small complex distance and bounding its growth by the angular degree. One may continue the angular variables and then return to the real time boundary. This proves Hilbert density for the whole cover. For smooth density take a smaller patch and convolve its words with a smooth approximate identity in common cylinder time. The smoothing maps Hilbert vectors continuously into the smooth domain, and the common translates remain in the larger patch. Riemann sums converge in the smooth topology. Finally the approximate identity converges there on every smooth vector. This argument applied to the global word span and continuity of $S$ on the ambient smooth domain also proves invariance of the smooth cyclic space.
+
+Let $A$ be a transported chosen smear on that domain. Its moments obey \eqref{8.2} by vacuum covariance. Take polynomials with residuals $r(x)=1-(x+i)p(x)$ tending to zero in fourth moment. If $W$ is any finite word supported spacelike to $A$, weak commutation on the smooth domain gives
+\[
+ \|r(A)W\Omega\|^2
+ =\langle W^\dagger W\Omega,|r|^2(A)\Omega\rangle
+ \le\|W^\dagger W\Omega\|\left(\int |r|^4\,d\mu_A\right)^{1/2}.
+\]
+Here the dagger is formal adjunction of the word. Only weak commutation of the Wick distributions is used. It follows from the scalar causal commutator in the Wick formula, and passes from compact smooth vectors by the graph estimates. Coefficient conjugation gives the opposite sign. The ranges of $A\pm i$ on the smooth domain are therefore dense, and $A$ is essentially self-adjoint. For any remote smear $B$ and a word vector $\xi=W\Omega$ from a fixed remote patch, use the estimate on both $\xi$ and $B\xi$. It gives
+\[
+ p(A)\xi\longrightarrow(\overline A+i)^{-1}\xi,\qquad
+ Bp(A)\xi=p(A)B\xi\longrightarrow(\overline A+i)^{-1}B\xi .
+\]
+The smooth density makes the span of these vectors a core for the canonical closure of $B$. Its graph is invariant under the diagonal resolvent and its adjoint by closedness. Thus it reduces every spectral projection of $\overline A$. This proves strong commutation for spacelike selected smears.
+
+Define the local algebras by these spectral projections. Covariance and isotony follow by construction. Translations and small positive dilations of the chosen test, with scalar normalization, give an approximate identity in any flat chart. Hence their linear span inside an open patch is dense in real compact tests there by smoothing followed by Riemann sums. The real powers of conformal factors in transporting tests are smooth and nonzero on the local chart. Products of the corresponding fields on the vacuum belong to the closed local vacuum orbit by successive strong differentiation of products of the spectral unitaries at zero. Joint continuity of finite words and density give vacuum cyclicity in each patch. For additivity, a unitary commuting with all projections in a cover commutes on smooth matrix elements with the selected smears in the union. This follows from the test approximation after a partition of unity. In detail, for a real selected smear $A$ in the union the limiting identity is $\langle U\xi,A\zeta\rangle=\langle UA\xi,\zeta\rangle$ on smooth vectors. Since $A^*=\overline A$, this means $\overline A U\xi=UA\xi$. Graph closure and the same argument for $U^*$ give commutation with all its spectral projections. Thus the algebra of the cover contains that of the union. Finally conformal duality \cite{BGL} now applies, and the graph reduction for each remote $B$ proves its affiliation. The same duality gives uniqueness among local nets on this cover containing compatible realizations of the selected smears.
+\end{proof}
+
+\section{Generic positive spacetime tests}\label{sec:9}
+
+There is a consequence for the full space of positive tests, without a product requirement. Fix a closed Euclidean coordinate ball or a closed rectangular box $K$ with nonempty interior in a Minkowski chart. Use the cone
+\[
+ \mathcal P_K=\{f\in C_c^\infty(\mathbb R^d,\mathbb R):
+                        \operatorname{supp} f\subset K,\ f\ge0\}
+\]
+with the smooth topology at fixed support. It is a complete metrizable space. Let $\mathcal R_K$ consist of its nonzero tests satisfying \eqref{8.2} for every positive integer $l$. This condition uses only vacuum moments, since the integrand is a polynomial on the real axis.
+
+\begin{theorem}\label{10}
+For $2h<d+2$, $\mathcal R_K$ is a dense $G_\delta$ in $\mathcal P_K$. Each of its elements can be used individually in place of the chosen profile in corollary~\ref{9}. For $2h>d$ the tests with indeterminate vacuum moments are dense in $\mathcal P_K$. Thus for $d<2h<d+2$ this latter set is dense and meagre, while a residual set of single profiles gives the spectral construction of the net.
+\end{theorem}
+
+\begin{proof}
+For a fixed $l$ the infimum in \eqref{8.2} is upper semicontinuous in $f$. Indeed for each polynomial it is a continuous expression in finitely many vacuum words by the estimates of section~\ref{sec:7}. Taking the intersection over all $l$ and all positive integer accuracy denominators gives the $G_\delta$ assertion, after excluding zero.
+
+For density, choose an integer $m$ with $(1+1/m)p_*\le2$. Consider all finite sums of nonnegative translates and positive rescalings of the product of the time bump \eqref{8.6} with a fixed nonzero nonnegative smooth compact spatial bump. Allow positive coefficients and use only summands supported in the interior of $K$. Each summand satisfies the lower bound from \eqref{8.3}. The bounds add. Each also satisfies \eqref{8.4} for the same $\sigma=1+1/m$ when $\nu>0$, so the sum satisfies it with the smallest of the finitely many positive decay rates. The proof from \eqref{8.5} through \eqref{8.2} applies to the sum itself. For $\nu\le0$ the linear particle bound gives an exponential moment directly, hence the same polynomial approximation by the Fourier argument. These sums are dense. First shrink the support about an interior centre by a dilation tending to one. Convolve with the normalized product bump of sufficiently small support. Positive Riemann sums approximate the convolution in any prescribed finite list of smooth seminorms. All supports stay inside $K$ and the zero test can be approximated by small positive multiples.
+
+Let $f$ be a nonzero element of $\mathcal R_K$. Its integral is strictly positive. The proof of corollary~\ref{9} used the profile only through fourth-power approximation of the resolvent, covariance and a nonzero integral for the approximate identity. Each of these holds here. In particular all its conformal transports are essentially self-adjoint on the smooth cyclic domain. No statement about essential self-adjointness of every test was used in this argument.
+
+For density of indeterminacy fix $2h>d$ and a nonzero $F\in\mathcal P_K$. Choose a real nonzero bump $B$ supported in a small ball on which $F$ has strictly positive minimum. Use
+\[
+             F+\sum_{j\ge j_0} R_j^{-a_j} B\cos(R_jt)
+\]
+with $a_j$ from lemma~\ref{7}. The frequency lemma was proved for arbitrary nonnegative $F$ and real $B$ with $\int FB^2>0$. Keep the total uniform change below half the minimum on the smaller ball. Then the same condition holds at every step. The top-particle independence of the initial finite powers holds for every nonzero compact test. The Gram estimates and smooth convergence in the proof of theorem~\ref{6} now give indeterminacy in the chosen neighborhood. For a neighborhood of zero start with a sufficiently small nonzero test in it. Finally $\mathcal R_K$ is disjoint from the set of indeterminate tests by its $l=1$ condition, proving the category assertion.
+\end{proof}
+
+The last construction concerns approximation of the vacuum resolvent by polynomials. Density of the failure of this test does not imply density of the failure of essential self-adjointness. In particular the distinction persists throughout $d<2h\le d+1$, where all the smeared operators have unique self-adjoint closures.
+
+\section{Conclusion}
+
+The boundary of the minimal domain of the quadratic field is sensitive both to the spectral density and to the vanishing order of the test. A simple interior zero can exclude every self-adjoint extension. Higher multiplicity can remove that obstruction, produce two infinite indices or again leave a single sign. The classification applies to the product tests specified in the theorem. A full rule for a test with an arbitrary spacetime zero set remains open.
+
+The thresholds for the two universal properties differ by one unit of scaling dimension. In the intervening range every real compact smear is essentially self-adjoint, but its vacuum moments need not specify its probability law among all representing measures. For $d<2h<d+2$ the profiles sufficient for spectral reconstruction form a residual set in the nonnegative cone, yet indeterminacy occurs arbitrarily near every such profile. Above both thresholds the local algebra of the underlying free fields is still available. Affiliation of a closed operator there is compatible with unequal deficiency indices.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{6pt plus .2ex minus .05ex}
+\bibitem{Klein}
+A.~Klein, \emph{Renormalized products of the generalized free field and its derivatives}, Pacific J.\ Math.\ \textbf{45} (1973) 275, \doiurl{10.2140/pjm.1973.45.275}.
+\bibitem{DR}
+M.~D\"utsch and K.-H.~Rehren, \emph{Generalized free fields and the AdS-CFT correspondence}, Ann.\ Henri Poincar\'e \textbf{4} (2003) 613, \arxiv{math-ph/0209035}.
+\bibitem{Sanders}
+K.~Sanders, \emph{Essential self-adjointness of Wick squares in quasi-free Hadamard representations on curved spacetimes}, J.\ Math.\ Phys.\ \textbf{53} (2012) 042502, \arxiv{1010.3978}.
+\bibitem{Simon}
+B.~Simon, \emph{The classical moment problem as a self-adjoint finite difference operator}, Adv.\ Math.\ \textbf{137} (1998) 82, \arxiv{math-ph/9906008}.
+\bibitem{DM}
+N.~Drago and V.~Moretti, \emph{The notion of observable and the moment problem for $*$-algebras and their GNS representations}, \arxiv{1903.07496}.
+\bibitem{FFR}
+C.J.~Fewster, L.H.~Ford and T.A.~Roman, \emph{Probability distributions for quantum stress tensors in two and four dimensions}, \arxiv{1409.7516}.
+\bibitem{RS2}
+M.~Reed and B.~Simon, \emph{Methods of Modern Mathematical Physics II. Fourier Analysis, Self-Adjointness}, Academic Press (1975).
+\bibitem{Nelson}
+E.~Nelson, \emph{Analytic vectors}, Ann.\ Math.\ \textbf{70} (1959) 572.
+\bibitem{FS}
+M.~Flato, J.~Simon, H.~Snellman and D.~Sternheimer, \emph{Simple facts about analytic vectors and integrability}, Ann.\ Sci.\ \'Ec.\ Norm.\ Sup\'er.\ \textbf{5} (1972) 423.
+\bibitem{EN}
+K.-J.~Engel and R.~Nagel, \emph{One-Parameter Semigroups for Linear Evolution Equations}, Grad.\ Texts in Math.\ \textbf{194}, Springer (2000).
+\bibitem{BGL}
+R.~Brunetti, D.~Guido and R.~Longo, \emph{Modular Structure and Duality in Conformal Quantum Field Theory}, Commun.\ Math.\ Phys.\ \textbf{156} (1993) 201, \arxiv{funct-an/9302008}.
+\bibitem{Takesaki}
+M.~Takesaki, \emph{Conditional expectations in von Neumann algebras}, J.\ Funct.\ Anal.\ \textbf{9} (1972) 306.
+\bibitem{TOA}
+M.~Takesaki, \emph{Theory of Operator Algebras I, II}, Encyclopaedia of Mathematical Sciences \textbf{124} and \textbf{125}, Springer (2002, 2003).
+\bibitem{Fewster}
+C.J.~Fewster, \emph{A general worldline quantum inequality}, Class.\ Quant.\ Grav.\ \textbf{17} (2000) 1897, \arxiv{gr-qc/9910060}.
+\bibitem{FB}
+C.J.~Fewster, \emph{Lectures on quantum energy inequalities}, \arxiv{1208.5399}.
+\bibitem{SW}
+R.F.~Streater and A.S.~Wightman, \emph{PCT, Spin and Statistics, and All That}, Princeton University Press (2000).
+\end{thebibliography}
+\end{document}

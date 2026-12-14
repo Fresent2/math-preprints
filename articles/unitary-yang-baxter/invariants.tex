@@ -1,0 +1,79 @@
+\section{Recognition and infinitesimal tests}\label{sec:11}
+
+\subsection{What distinguishes local orbits}
+
+The phase in \eqref{3.1} acts on the entire multiset of eigenvalues at once. We retain this multiset modulo one rotation, for example by taking the collection of the lists divided by each possible reference eigenvalue. The elementary symmetric functions then give the characteristic polynomial in that normalization, and the square-free part gives the minimal polynomial. The spectral projector $P_\lambda$ is carried to $(S\otimes S)P_\lambda(S\otimes S)^*$ with eigenvalue $z\lambda$. Hence its rank and the simultaneous similarity class of its two marginals are well-defined after this relabelling. The product eigenvectors for $\lambda$ form the intersection of $\mathbb P(\operatorname{im}P_\lambda)$ with the Segre variety. The two factors of this variety transform by the same $S$. Rank-one membership is tested by the $2$ by $2$ minors of the matrix of coordinates.
+
+In an operator Schmidt decomposition the two Hilbert--Schmidt spaces are both conjugated isometrically by $S$. Thus the singular values, including zeros, of the realignment
+$\mathcal R(R)_{(k,i),(l,j)}=R_{ij}^{kl}$ are invariant. The two coefficient spaces, defined by slicing the other tensor leg against all linear functionals, and their generated unital $*$-algebras are carried by common conjugation. The partial transpose in slot two transforms by
+\[
+ (R')^{\Gamma_2}=z(S\otimes\bar S)R^{\Gamma_2}(S\otimes\bar S)^* .
+\]
+The other slot is analogous. The powers $\Tr_j R^k$ transform by $z^k$ times conjugation. For a braid $b$, $\Tr\rho_{R,n}(b)$ acquires $z^{w(b)}$ for exponent sum $w(b)$. Consequently balanced products of such data, and absolute values, are invariants. Raw traces with nonzero weight are not.
+
+\begin{proposition}\label{28}
+A unitary braid operator is monomial if and only if it normalizes $\mathcal D\otimes\mathcal D$ for some maximal abelian $*$-subalgebra $\mathcal D\subseteq\End(V)$. It is of group type if and only if the left coefficient space of $FR$ generates an abelian $*$-algebra.
+\end{proposition}
+\begin{proof}
+The first assertion follows from the rank-one minimal projections of $\mathcal D$. For the second, an abelian left algebra gives
+\[
+ FR=\sum_a E_a\otimes g_a
+\]
+with distinct unitary matrices $g_a$ and mutually orthogonal projections summing to $I$, merging equal labels. An adapted orthonormal basis gives the group-type formula. Conversely a group-type basis gives a decomposition into simultaneous eigenvectors for the left coefficient space. If $x_j,x_k$ have nonzero inner product, unitarity gives $\langle g_j y,g_k z\rangle=\langle y,z\rangle$ for all $y,z$, so $g_j=g_k$. The eigenspaces for distinct labels are therefore orthogonal. Finally evaluate the braid identity on a vector of degree $a$, a vector of degree $b$ and an arbitrary third vector. Comparing the components of $g_a V_b$ in the degree spaces shows
+\[
+ g_a V_b=V_{g_a g_b g_a^{-1}},
+\]
+where a degree denotes its matrix. The inclusion follows by comparison and equality follows by invertibility and the direct sum. This reconstructs the grading and the acting subgroup $\langle g_a\rangle\subseteq U(V)$ of a Yetter--Drinfeld realization.
+\end{proof}
+
+The reconstruction is intrinsic to a representative. A phase multiplies all degree matrices by that phase and may change the abstract acting group. It leaves the projective degree matrices and conjugation rule unchanged. One cannot recover a chosen larger group acting with kernel. Also the source classes overlap. The ordinary flip is both monomial and of group type, and a cyclic Gaussian may belong to more than one source by theorem~\ref{17}.
+
+The full compact stabilizer is obtained from polynomial equations $S^*S=I$ and $[R,S\otimes S]=0$. Its Lie algebra is the skew-adjoint part of the linear system $[R,X\otimes I+I\otimes X]=0$, by differentiation and exponentiation. Its centre is the nullspace of the adjoint action on that Lie algebra, and the derived algebra is its compact semisimple part. The weight decomposition for a maximal torus gives blocks on pairs of sites with equal sums of weights. For example a maximal torus of dimension $d$ gives precisely the charge selection rule of \cite{MR}. The stabilizer of $F$ is $U(d)$, while the Bell matrix has just two circular components by \eqref{9.5}. These dimensions can detect an obstruction for an individual problem, but they do not partition the sources.
+
+For a simple example of the limitations of spectral data take
+\[
+ R=R_0(1;1,-1),\qquad R'=R_0(1;\ii,\ii).
+\]
+They are unitarily conjugate on $\C^9$ by the spectral theorem. In fact their braid characters agree at every level by the change of basis in section~\ref{sec:12}. Only the second is generated. A degree-two discriminator is $|\Tr(FR)|^2$: the two values are $|1+\sqrt2|^2$ and $|1+\sqrt2+4\ii|^2$, since $\Tr(XZ)=0$. This pairing uses the common basis on the two sites.
+
+\subsection{A terminating orbit test}
+
+For fixed $d$, take $m$ copies of $R$ and $m$ copies of $R^*$ as tensors in $\End(V^{\otimes2})$. Pair the $4m$ output indices with the $4m$ input indices using an arbitrary permutation $\pi$, and sum. Denote the resulting complex polynomial by $I_{m,\pi}$. Invariance follows by cancellation on every contracted index and cancellation of the phase. Conversely the following standard invariant-theoretic argument gives completeness. Complex coordinate polynomials and conjugates are equivalently polynomials in entries of $R$ and $R^*$. Averaging over the phase keeps precisely the balanced bidegrees. Polarization and the tensor form of the first fundamental theorem for the unitary group \cite{Weyl} span the invariants in each bidegree by these contractions. Two different compact orbits are disjoint compact sets. Approximate a continuous function separating them on their union by real coordinate polynomials and average over the group. This produces an invariant polynomial separating the orbits. Equality of all $I_{m,\pi}$ is therefore equivalent to \eqref{3.1}.
+
+Here is a finite algorithm without an asserted useful degree bound. For $M=1,2,\dots$ form the equations of equality of the real and imaginary parts of the contractions through $m=M$. Decide over the reals whether there exist two matrices satisfying these equations but admitting no unitary $S$ and phase $z$ in \eqref{3.1}. This is a first-order sentence with integer coefficients, decidable by real quantifier elimination \cite{BPR}. Stop when the answer is negative. Termination follows by the ascending chain condition for the ideals of differences in the real coordinate ring of the two matrices. Their stabilized vanishing set is the orbit-equivalence relation by the preceding argument. This yields a computable finite separating family, with no claim of efficient generation. For two given algebraic matrices it is simpler to decide the single existential equivalence system directly.
+
+\subsection{Tangent spaces at the Bell examples}
+
+For the braid defect $\mathcal F$ write $J=D\mathcal F_R$. The derivative inserts $H$ in each of the three positions of each signed product. Write $Q_R(H)$ for the sum with two insertions. The equations through degree two for $R+tH+t^2K$ are
+\begin{align}
+ JH=0,\quad R^*H+H^*R&=0,\notag\\
+ JK=-Q_R(H),\quad R^*K+K^*R&=-H^*H.\label{11.1}
+\end{align}
+The involution $L\mapsto(L^*)^{-1}$ preserves invertible braid solutions, also over truncated series with real parameter. At a unitary solution its differential is the conjugate-linear involution $H\mapsto-RH^*R$. Thus the real dimension of the unitary kernel equals the complex dimension of $\ker J$. For a unitary first jet, if the complex equation for $K$ is solvable, average the lifted jet with its inverse adjoint. The constant and linear terms are fixed and the quadratic equation is affine in $K$, so this gives a unitary lift. The trivial real directions are
+\[
+ \ii c R+[X\otimes I+I\otimes X,R],\qquad c\in\mathbb R,\quad X^*=-X.
+\]
+For $F$ the derivative vanishes. For $H=\ii F(X\otimes Z)$ the quadratic defect has entry $2$ in row $0$, column $6$ in zero-based indexing, whereas $\ii F(Z\otimes Z)$ integrates by \eqref{6.2}.
+
+\begin{proposition}\label{29}
+The Bell solution is locally rigid modulo \eqref{3.1}. At the three-dimensional example of theorem~\ref{7} and at the ordinary sum $B\boxplus1$, the solution set is locally a smooth manifold of dimension eleven. All nearby unitary solutions are obtained by local conjugation and independent phases on the four input sectors. In each three-dimensional case there are three independent infinitesimal directions modulo \eqref{3.1}.
+\end{proposition}
+\begin{proof}
+There is a direct local argument. In dimension three the two clusters of the partial trace remain separated with spectral subspaces of dimensions two and one. The subspaces can be returned to the original ones by a small unitary using their orthogonal spectral projections. The plane restriction cannot be monomial near $B$, since the monomial locus is compact. The complete two-dimensional classification then forces a phase times a locally conjugated $B$, which has scalar partial trace. Equations \eqref{9.3} and \eqref{9.5} force scalar mixed matrices near scalar mixed data. In making this assertion one may choose the conjugating basis continuously near $B$ by a local section of the compact orbit. The same compactness argument gives the first assertion in dimension two.
+
+For the tangent assertion we include an exact rank calculation. Use $Y$ instead of $X$ in $B$ by a common rotation fixing $Z$. Form the matrix with columns $J(e_{ij})$ in row-major matrix-unit order. Compute the orbit columns using $\ii R$ and all matrix-unit commutators, then adjoin the four columns $\ii R(E_a\otimes E_b)$ for the plane and line projections. Elimination over $\Q(\sqrt2,\ii)$ gives
+\begin{center}
+\begin{tabular}{lrrrr}
+\hline
+matrix & $\operatorname{rank} J$ & $\dim\ker J$ & orbit & orbit with phases\\
+\hline
+$B$ &12&4&4&4\\
+$R_0(1;1,-1)$ &70&11&8&11\\
+$B\boxplus1$ &70&11&8&11\\
+\hline
+\end{tabular}
+\end{center}
+For reproducibility an equivalent computation uses the real and imaginary parts of $J(RK)$ on $K=\ii e_{jj}, e_{jk}-e_{kj},\ii(e_{jk}+e_{kj})$ for $j>k$ in the last two lists. Exact ranks and pivot columns are provided with the computation. The smooth family has the full tangent dimension, so the real implicit function theorem applied to independent equations also proves local exhaustiveness.
+\end{proof}
+
+In particular the path $R_0(1;1,e^{\ii t})$ through the ordinary sum leaves the generated class for every sufficiently small nonzero $t$ in the local reading, and at roots of unity different from $1$ even in the inclusion reading. The latter assertion follows from proposition~\ref{21}. This is a deformation out of an explicitly specified closure, while the Bell plane itself remains rigid.

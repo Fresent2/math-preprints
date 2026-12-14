@@ -1,0 +1,386 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{jheppub}
+\usepackage{amsthm}
+\usepackage{mathtools}
+\usepackage{microtype}
+\usepackage{mathrsfs}
+\makeatletter
+\renewcommand{\@fpheader}{}
+\makeatother
+\renewcommand{\afterLogoSpace}{}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,pdfborder={0 0 0}}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{1.6em}
+\newtheoremstyle{numbered}{9pt}{7pt}{\itshape}{}{\bfseries}{.}{.55em}{}
+\theoremstyle{numbered}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Dom}{Dom}
+\DeclareMathOperator{\ad}{ad}
+\DeclareMathOperator{\sech}{sech}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doiurl}[1]{\href{https://doi.org/#1}{doi:#1}}
+
+\title{Mixed Moments of Local Observables}
+\author{Wentao Zeng}
+\preprint{13 December 2026}
+
+\abstract{We ask whether determinacy of the vacuum moments of a local observable controls its moments on vectors produced in a spacelike separated region. In the conformal free scalar in $d\ge3$ a polynomial of degree six in two local real smears is essentially self-adjoint and has determinate vacuum moments. A single remote linear insertion makes the moments indeterminate, although the closures strongly commute. We compute the transition by a determinacy criterion for exponentially weighted measures on power sequences. More general spectral functions give an arbitrarily large cost in the fourth moment of any polynomial resolvent approximation, even with prescribed factorial order of the vacuum powers. A simultaneous approximation test instead gives a sufficient criterion for reduction of a closed graph.}
+\keywords{Algebraic quantum field theory, moment problem, local observables}
+\hypersetup{pdfauthor={Wentao Zeng},
+  pdftitle={Mixed Moments of Local Observables}}
+\input{mathchars.tex}
+\begin{document}
+\maketitle
+
+\section{Introduction}
+
+If the moments of a local observable determine its vacuum law, do they still determine its law after a single spacelike separated insertion? The question arises when polynomials in a field are used to approximate its resolvent. Controlling the commutation of two unbounded operators requires an approximation on both entries of a graph. Vacuum approximation alone directly controls only one vector.
+
+For a positive one-variable moment functional the problem is equivalent to a deficiency calculation for multiplication on the polynomial domain \cite{Simon}. Determinacy under changes of a measure has been studied through indices of determinacy and weighted polynomial approximation \cite{BD,BS,Polt}. Related approximation conditions enter the multivariate problem \cite{Marshall}, and the distinction between operator domains and moment functionals has been examined for quantum observables \cite{DM}. In the field-theoretic question the change of measure is constrained. It has to be produced by a genuinely local operation in a prescribed remote region.
+
+We realize such a change inside the vacuum representation of the conformal free scalar. A pair of smears in the first region defines a canonical oscillator with a geometric number law. A single real smear in the second region can change the asymptotic weights of this law by one power of the oscillator number. At an explicit threshold this is sufficient to cross from determinacy to indeterminacy. The observable at that threshold can be taken to be a degree-six polynomial. Both operators retain strongly commuting closures.
+
+Section~\ref{sec:2} gives a sufficient mixed test and describes the fourth-moment cost of replacing it by a vacuum estimate. Section~\ref{sec:3} establishes the discrete interpolation criterion used to locate the transition. Theorem~\ref{5} realizes it in the free field. Theorem~\ref{6} shows that no prescribed unbounded allowance for the fourth moment works for all spectral functions, even if the factorial order of the vector norms has been fixed.
+
+\section{Mixed moments and closed graphs}\label{sec:2}
+
+Let $\mathcal D$ be an invariant dense complex domain containing a unit vector $\Omega$. Let $A$ be symmetric on $\mathcal D$. The operators designated as remote, including their formal adjoints, preserve $\mathcal D$ and commute with $A$ there. They need not commute among themselves. For a finite list $\mathcal W$ of remote words, including the empty word when specified, set
+\begin{equation}\label{2.1}
+ d_m(A,\mathcal W)=
+ \inf_{\deg p\le m}\sum_{W\in\mathcal W}\|r_p(A)W\Omega\|^2,\qquad
+ r_p(x)=1-(x+i)p(x).
+\end{equation}
+All polynomials with $r(-i)=1$ arise in this way when the degree varies. Write $d_\infty=\lim_m d_m$. In the one-variable Hamburger problem the positive functional given by the vacuum moments has a representing measure $\mu$ on $\mathbb R$. The classical criterion \cite{Simon} is
+\begin{equation}\label{2.2}
+ d_\infty(A,\{1\})=0\quad\Longleftrightarrow\quad
+ \mu\text{ is determinate}.
+\end{equation}
+Indeed a strictly positive infimum is equivalent to bounded evaluation at $-i$ in the polynomial norm of $L^2(\mu)$. Its representing vector is a deficiency vector for the multiplication operator on the closure of the polynomials. Conjugation gives the other sign. For finite support one can annihilate the support explicitly. The same argument applies to the sum of the scalar functionals of all vectors in the list.
+
+The finite problem uses only the real numbers $s_k=\sum_{W\in\mathcal W}\langle W\Omega,A^k W\Omega\rangle$ with the inner product linear in the second entry. With $0\le j,k\le m$ put
+\begin{equation}\label{2.3}
+ G_{jk}=s_{j+k+2}+s_{j+k},\qquad z_j=s_{j+1}-i s_j,\qquad
+ d_m=s_0-z^*G^\dagger z .
+\end{equation}
+Here $G^\dagger$ is the Moore--Penrose inverse. In the direct sum over the list the columns of the least squares map are $((A+i)A^j W\Omega)_W$. Their Gram matrix is $G$ and the adjoint applied to the target gives $z$. In particular $z$ lies in the range of $G$, even for a rank-deficient problem. This proves \eqref{2.3}.
+
+\begin{proposition}\label{1}
+Suppose that $\mathcal C$ is spanned by vectors $W\Omega$ in the list of allowed individual remote words and is dense. If $d_\infty=0$ for every such singleton, $A$ is essentially self-adjoint on $\mathcal D$. Suppose also that $\mathcal C$ is a core for the closure of a remote operator $B$ and that
+\[
+ d_\infty(A,\{W,BW\})=0
+\]
+for its indicated spanning vectors. Then the graph of $\overline B$ reduces the diagonal action of all spectral projections of $\overline A$.
+\end{proposition}
+\begin{proof}
+An approximation in \eqref{2.1} places $W\Omega$ in the closure of the range of $A+i$. Conjugating polynomial coefficients gives the same assertion for $A-i$, by symmetry on powers of each fixed vector. Both ranges are dense. Put $S=(\overline A+i)^{-1}$. Simultaneous approximation on $\xi=W\Omega$ and $B\xi$ gives
+\[
+ p_n(A)\xi\longrightarrow S\xi,\qquad
+ Bp_n(A)\xi=p_n(A)B\xi\longrightarrow SB\xi .
+\]
+Closedness, boundedness of $S$ and the core hypothesis show invariance of the graph under $S\oplus S$. The same reasoning works for its adjoint. The spectral theorem gives the conclusion.
+\end{proof}
+
+For a field system a sufficient choice of $\mathcal C$ is the span of single insertions in a small spacelike separated patch, when these span a core for every remote field. In a positive-energy conformal theory with smooth energy domain this core property follows if the insertions are dense in the smooth topology and the fields are continuous there. The proposition identifies the role of the length-two tests. It does not require essential self-adjointness of $B$.
+
+There is a useful attempt to dispense with the mixed moments altogether. For an admissible $r$ put
+\begin{equation}\label{2.4}
+ u=\int |r|^2\,d\mu,\qquad v=\int |r|^4\,d\mu .
+\end{equation}
+Let $Y=W^\dagger W$ now denote the formal adjoint product on the common domain, with the dagger on a word meaning the reversed product of formal adjoints. For $m=2^l$, repeated Cauchy--Schwarz gives
+\begin{equation}\label{2.5}
+ \|r(A)W\Omega\|^2
+ \le u^{1-1/m} v^{1/(2m)} \|Y^m\Omega\|^{1/m}.
+\end{equation}
+Indeed on $\xi=r(A)\Omega$ one successively bounds
+$|\langle \xi,Y^j\xi\rangle|^2$ by $u\langle\xi,Y^{2j}\xi\rangle$. At the last step commute the polynomials to one side and use $\||r|^2(A)\Omega\|=\sqrt v$. For any fixed word with $\|Y^m\Omega\|^{1/m}\le C_W(1+m)^k$, the condition
+\begin{equation}\label{2.6}
+ u\to0,\qquad u\,\big(1+\log(1+v)\big)^k\to0
+\end{equation}
+along the same sequence suffices for the mixed approximation. Take the first power of two at least $1+|\log u|+\log(1+v)$, or use \eqref{2.5} directly if $u=0$. The same sequence works for finite lists when all their growth exponents are covered. Related polynomial approximation criteria occur in the multivariate moment problem \cite{Marshall}. Below we test how much of \eqref{2.6} follows from \eqref{2.2}.
+
+\section{A threshold for exponential weights on power sequences}\label{sec:3}
+
+We need quantitative information on the price in fourth moment of approximating the resolvent in the second moment. We give the interpolation argument, including the converse at the critical exponent. The use of the derivatives of a canonical product is classical in weighted polynomial approximation \cite{BS,Polt}. Multiplication by polynomial weights and the index of determinacy have been studied systematically in \cite{BD}. We keep track of the coefficient at a nonreal point and of the normalizations needed for a local quantum field.
+
+Consider either one of the following node sets, with $s>0$ and $j=0,1,\ldots$,
+\begin{align}
+ x_j&=(j+s)^\rho,\qquad \rho>2,\qquad &&m=\rho ,\label{3.1}\\
+ x_{j,\pm}&=\pm(j+s)^\rho,\qquad \rho>1,\qquad &&m=2\rho .\label{3.2}
+\end{align}
+In formulas with an unspecified sign we write $x$ for a node and $j(x)$ for its index. Define
+\begin{equation}\label{3.3}
+ \begin{aligned}
+ F(z)&=\prod_x(1-z/x), & L_x&=\frac{F(-i)}{(-i-x)F'(x)},\\
+ \kappa&=\pi\cot\frac{\pi}{m}>0,&\gamma&=m(s-1/2)-1 .
+ \end{aligned}
+\end{equation}
+The products converge normally since $\rho>1$. All constants below may depend on $s,\rho$.
+
+\begin{lemma}\label{2}
+For either node set one has
+\begin{equation}\label{3.4}
+ |L_x|\asymp (1+j(x))^\gamma e^{-\kappa j(x)},\qquad
+ p(-i)=\sum_x L_x p(x)
+\end{equation}
+for every polynomial $p$. Suppose a family $d_x$ annihilates the polynomials and satisfies $|d_x|\le C(1+j(x))^C e^{-\kappa j(x)}$. Then $F'(x)d_x$ is the restriction of a polynomial to the nodes.
+\end{lemma}
+
+\begin{proof}
+Write $r=j+s$. In either case $|xF'(x)|$ equals
+\[
+ \prod_{k\ge0,\ k\ne j}|1-(r/(k+s))^m|
+\]
+times $1$ in \eqref{3.1} and $2$ in \eqref{3.2}. For exponent $2$ the product above is exactly
+\[
+ \frac{\Gamma(s)^2\,\Gamma(j+1)(j+s)}{2\Gamma(j+2s)}
+ \asymp (1+j)^{2-2s}.
+\]
+For example this follows by taking the derivative at $r=j+s$ of
+$\Gamma(s)^2/[\Gamma(s+r)\Gamma(s-r)]$, the product with the $j$th factor included. To change the exponent write
+\[
+ g_a(t)=\log |1-t^{-a}|,\qquad f(t)=g_m(t)-g_2(t).
+\]
+The singularity of $f$ at one is removable. After subtracting $-(m-2)\log t$ on $0<t<1$ the function has finite variation and is integrable. Its shifted Riemann sum at $(k+s)/r$, before division by $r$, differs from $r$ times its integral by $O(1)$, by summing the variations on the subintervals and treating the initial segment separately. For the subtracted term Stirling's formula gives
+\[
+ \sum_{k<j}\log\frac{r}{k+s}
+ =j\log r-\log\Gamma(j+s)+\log\Gamma(s)
+ = r+(1/2-s)\log r+O(1).
+\]
+Integration by parts gives $\int_0^\infty g_a(t)\,dt=\pi\cot(\pi/a)$ for $a>1$. Indeed the integral is $-a$ times the principal value of $\int_0^\infty(t^a-1)^{-1}dt$, evaluated by the cotangent partial fractions after splitting at one. The integration boundary terms from the two sides of one cancel. The logarithm of our product is therefore
+\[
+ \kappa r+\big(1+m(1/2-s)\big)\log r+O(1).
+\]
+This proves the first part of \eqref{3.4}. For interpolation at $-i$ use finite products containing all nodes up to index $J$. The absolute values of the finite Lagrange coefficients are at most $|L_x|$. Every omitted factor has modulus at least one at $-i$ and the tail at a retained node has modulus at most one, grouping equal indices in \eqref{3.2}. Dominated convergence gives the identity.
+
+We supply the uniqueness argument since a single interpolation formula gives only one direction of a moment test. Write
+\[
+ D_0(z)=\sum_x d_x\frac{F(z)}{z-x}.
+\]
+This function is entire, with $D_0(x)=d_x F'(x)$. The estimate
+$\prod_x(1+|z|/|x|)\le C\exp(C |z|^{1/\rho})$ follows by comparing the logarithmic sum with its integral. Omitting one factor gives the same bound on $D_0$ after summing $|d_x|/|x|$.
+
+On the positive ray of \eqref{3.1} and on both real rays of \eqref{3.2}, put $r=|z|^{1/\rho}$. For $r$ large we claim the uniform bound
+\begin{equation}\label{3.5}
+ \sup_x\left|\frac{F(z)}{z-x}\right|\le C(1+r)^C e^{\kappa r}.
+\end{equation}
+Remove the index nearest to $r$ in the sequence $k+s$. The sum of $g_m((k+s)/r)$ over the other indices is at most $\kappa r+O(\log r)$. To see the error, on $t<1$ and $t>1$ the function is monotone separately. Compare with its integral by upper and lower rectangles outside the intervals of length $O(1/r)$ at zero and one. Each omitted interval contributes $O(\log r)$ after multiplication by $r$, and the retained neighboring values have size $O(\log r)$. The removed factor is polynomially bounded. Dividing it by the difference from the nearest node cancels its zero and leaves a polynomial bound as well. For all other nodes the absolute distance is bounded below by a positive constant when $r$ is large. This proves \eqref{3.5}, also at the nodes by continuity.
+
+All moments of $d$ vanish. Thus for every positive integer $l$ and $z\ne0$,
+\[
+ D_0(z)=\sum_x d_x(x/z)^l\frac{F(z)}{z-x}.
+\]
+Choose $l=\lfloor\kappa r/\rho\rfloor$. The sum of $|d_x|(|x|/|z|)^l$ is at most $C(1+r)^C e^{-\kappa r}$. In fact, up to fixed factors it is bounded by
+\[
+ r^{-\rho l}\sum_{j\ge0} e^{-\kappa(j+s)}(j+s)^{\rho l+C}.
+\]
+Bound the unimodal sum by its integral and twice its maximum, and use Stirling's formula. Together with \eqref{3.5} this proves polynomial growth of $D_0$ on the specified rays.
+
+In \eqref{3.1} apply the Phragm\'en--Lindel\"of principle on the slit plane of angle $2\pi$, using $1/\rho<1/2$. In \eqref{3.2} apply it in each half-plane, using $1/\rho<1$. Explicitly, outside the unit circle divide by a sufficiently large integer power of $z$ and multiply by $\exp[-\epsilon(e^{-i\theta_0}z)^\beta]$ with $\theta_0$ the central angle of the sector and $1/\rho<\beta<\pi/(\text{sector angle})$. Use the branch centered there. The maximum principle followed by $\epsilon\downarrow0$ gives a polynomial bound on the plane. Cauchy estimates show that $D_0$ is a polynomial.
+\end{proof}
+
+
+\begin{theorem}\label{3}
+Let $\mu$ have positive weights $\mu_x$ on one of \eqref{3.1} and \eqref{3.2}, with no other support. If
+\begin{equation}\label{3.6}
+ \mu_x\asymp (1+j(x))^l e^{-a j(x)},\qquad a>0,\quad l\in\mathbb R ,
+\end{equation}
+then the Hamburger problem is determinate exactly when
+\begin{equation}\label{3.7}
+ a>2\kappa\qquad\text{or}\qquad
+ a=2\kappa\ \text{ and }\ 2\gamma-l\ge-1 .
+\end{equation}
+More generally, suppose $\mu_x/|L_x|^2$ is bounded above and below by powers of $1+j(x)$ times positive constants. Then determinacy is equivalent to
+\begin{equation}\label{3.8}
+ \sum_x |L_x|^2/\mu_x=\infty .
+\end{equation}
+\end{theorem}
+\begin{proof}
+If the sum in \eqref{3.8} is finite, \eqref{3.4} makes evaluation at $-i$ bounded by Cauchy--Schwarz. Conversely if evaluation is bounded, the Hilbert space representation theorem gives $p(-i)=\sum_x b_x p(x)$ with $\sum |b_x|^2/\mu_x<\infty$. Only the critical and faster decreasing weights need to be considered, since the slower ones give a finite sum in \eqref{3.8}. In these cases $d_x=b_x-L_x$ satisfies the hypotheses of lemma~\ref{2}. For a polynomial $P$,
+\[
+ b_x=L_x+\frac{P(x)}{F'(x)}
+     =L_x\left(1+\frac{(-i-x)P(x)}{F(-i)}\right).
+\]
+The polynomial in parentheses is one at $-i$ and its absolute value is bounded below away from zero for large real $|x|$. This contradicts a divergent sum. Now use \eqref{2.2} and \eqref{3.4}.
+\end{proof}
+
+The borderline $a=2\kappa$, $2\gamma-l=-1$ is of particular interest. For every polynomial $r$ with $r(-i)=1$, split the interpolation sum at index $J\ge2$. The first part is bounded by $\sqrt{u}$ times the square root of the partial sum in \eqref{3.8}. For the tail use H\"older's inequality with conjugate exponents $4,4/3$. The dual sum is
+$\sum_{j(x)\ge J}|L_x|^{4/3}\mu_x^{-1/3}\le C e^{-cJ}$. Consequently, for some $c,C>0$,
+\begin{equation}\label{3.9}
+ 1\le C\big(\sqrt{u\log(2+J)}+v^{1/4}e^{-cJ}\big).
+\end{equation}
+Taking $J$ to be the ceiling of a sufficiently large multiple of $1+\log(1+v)$ gives
+\begin{equation}\label{3.10}
+ u\big(1+\log(1+\log(1+v))\big)\ge c'>0 .
+\end{equation}
+The second moment error can tend to zero by theorem~\ref{3}, but \eqref{2.6} fails for every $k>0$. The argument quantifies a loss that is invisible to the yes-or-no question of polynomial density.
+
+\section{A local polynomial in a conformal free field}\label{sec:4}
+
+Consider the real massless scalar in $d\ge3$, of conformal weight $(d-2)/2$, in its vacuum Fock representation. Equivalently one may use the free scalar on the covering Einstein cylinder, restricted to a Minkowski chart. We use the usual positive-frequency realization and the local algebra generated by the smeared Weyl operators \cite{SW,DR}. Write $D=d\Gamma(D_1)$ for the conformal Hamiltonian, where the one-particle energies are $(d-2)/2+j$, $j=0,1,\ldots$. In this section the domain is
+\[
+ \mathcal D=\bigcap_{k\ge0}\Dom(1+D)^k .
+\]
+A smooth compactly supported real smear with one-particle wave $u$ gives $\phi(u)=a^*(u)+a(u)$. Here $a$ is conjugate linear. The wave is smooth for $D_1$ by differentiating the cylinder test. The creation and annihilation estimates on the $n$-particle sector are $(n+1)^{1/2}\|u\|$ and $n^{1/2}\|u\|$, respectively. The particle number is bounded by $2D/(d-2)$. Commuting powers of $D$ past a field replaces $u$ by powers of $D_1$ applied to it, with the sign dictated by creation or annihilation. It follows that the fields and their polynomials preserve $\mathcal D$ and are continuous there. We use the same notation for the one-particle wave and its localization when the test is understood.
+
+\begin{lemma}\label{4}
+Let $O$ be a double cone and $O_1$ a nonempty double cone spacelike to it. For each $0<r<1$ there is a nonnegative local operator $N_c$ in $O$ with spectrum $\{0,1,\ldots\}$, quadratic in two real smears, and a real linear smear $W$ in $O_1$. With $P_k$ the spectral projections of $N_c$ one has
+\begin{align}
+ \|P_k\Omega\|^2&=(1-r)r^k,\label{4.1}\\
+ \|P_k W\Omega\|^2&=(1-r)r^k\big(\eta(2k+1)+\zeta\big),\qquad
+       \eta>0,\quad\zeta\ge0 .\label{4.2}
+\end{align}
+For every real $g$ of polynomial growth on the nonnegative integers, $g(N_c)$ preserves $\mathcal D$ continuously and is essentially self-adjoint there. Its closure is affiliated with the local algebra in $O$ and strongly commutes with the closure of $W$.
+\end{lemma}
+
+\begin{proof}
+For $\delta=(1-r)/(1+r)$ choose real local waves $x,y$ of norm one with
+$\langle x,y\rangle=i\delta$. We detail the choice, in particular for $\delta$ close to one. In a smaller Minkowski double cone take a smooth real bump $f$ with nonzero integral, and modulate it by the cosine and sine of $L p\cdot x_{\rm sp}$, where $x_{\rm sp}$ denotes the spacetime variable and $p$ is a fixed future null vector with time component one. The two frequency translates are restricted to the positive mass shell with measure $d^{d-1}\mathbf k/(2|\mathbf k|)$. The translate centered at $-Lp$ has norm smaller than any power of $L^{-1}$ by rapid decay and $d\ge3$. The squared norm of the other translate is at least $c/L$ by restricting $\mathbf k$ to a small ball about $L\mathbf p$. Thus after normalization, a choice of sign and real orthogonalization, the imaginary inner products tend to one. One can pick a further real local unit wave orthogonal in the complex inner product to both. Indeed the local real space has infinite-dimensional complex span, dense by the one-particle Reeh--Schlieder property. This density also follows by uniqueness of the positive-frequency distribution vanishing on an open set \cite{SW}. A real rotation of the second wave towards the additional one gives the prescribed value exactly.
+
+Put $Q=\phi(x)$, $P=\phi(y)$ and
+\[
+ c=\frac{Q+iP}{2\sqrt\delta},\qquad N_c=c^*c.
+\]
+On $\mathcal D$, $[Q,P]=2i\delta$ and $N_c=(Q^2+P^2-2\delta)/(4\delta)$. The vectors $(x-iy)/(2\sqrt\delta)$ and $(x+iy)/(2\sqrt\delta)$ are orthogonal with squared norms $1/(1-r)$ and $r/(1-r)$. Write $a_1,a_2$ for annihilators of their unit directions. A second mode $d_0$ gives
+\begin{equation}\label{4.3}
+ c=\frac{a_1+\sqrt r\,a_2^*}{\sqrt{1-r}},\qquad
+ d_0=\frac{a_2+\sqrt r\,a_1^*}{\sqrt{1-r}} .
+\end{equation}
+These are two independent canonical modes. The finite-mode Bogoliubov transformation is unitarily implemented by the uniqueness of the regular irreducible Weyl representation in finitely many dimensions \cite{RS2}. Relative to them the old vacuum is
+\begin{equation}\label{4.4}
+ \Omega=(1-r)^{1/2}\sum_{k\ge0}r^{k/2}
+       |k\rangle_c |k\rangle_{d_0}\,\Omega_\perp .
+\end{equation}
+This follows by applying $c-\sqrt r\,d_0^*$ and $d_0-\sqrt r\,c^*$ and normalizing. In particular \eqref{4.1} holds. The local Weyl operators of $Q,P$ generate all bounded operators of the mode $c$, tensored with the identity on the other modes. This proves the affiliation assertion by the spectral calculus.
+
+A real smear in $O_1$ commutes with $Q,P$ by the Weyl relations. In the new variables it has only a term $\alpha d_0+\bar\alpha d_0^*$ and a field on the orthogonal complement. Some such smear has $\alpha\ne0$. Otherwise all its waves would be complex orthogonal to the original two modes, contrary to the density of their complex span for $O_1$. Choose this $W$. Applying $W$ to \eqref{4.4} gives orthogonal contributions with $d_0$ occupation $k-1,k+1$ and with an excited orthogonal complement. This proves \eqref{4.2} with $\eta=|\alpha|^2$ and $\zeta$ the squared norm of the complementary wave. It also shows directly that $N_c$ and $W$ strongly commute.
+
+For clarity we verify the domain assertion beyond polynomials. Let $E$ be the two-dimensional space of the original modes and let $D_1'$ have the same diagonal blocks as $D_1$ in $E\oplus E^\perp$ and zero off-diagonal blocks. It is positive with the same positive lower bound. The difference is bounded of finite rank with smooth range, since $E$ consists of smooth waves. Hence the smooth one-particle spaces agree by repeated application of the difference identity. On Fock space write $D'=d\Gamma(D_1')$. The perturbation $D-D'$ is a finite sum of creation-annihilation pairs on smooth waves. With respect to either Hamiltonian, each such pair maps the graph space of order $l+1$ continuously into that of order $l$ for every integer $l\ge0$, by the creation estimates and commutation with the Hamiltonian. On the common finite-particle smooth core it follows inductively that the graph norms of each integer order for $1+D$ and $1+D'$ dominate each other. This core is dense in both sets of graph norms by particle and one-particle spectral truncations and the equality of the smooth one-particle spaces.
+
+On the factor over $E$, $1+d\Gamma(D_1'|_E)$ is comparable in all powers to $1+n_1+n_2$, the original total mode number plus one. Replacing it by $1+N_c+N_{d_0}$ preserves the smooth topology. Indeed each original mode is a linear combination of new annihilators and creators and conversely. Products of $2l$ of these are bounded by a constant times the graph norm of order $l$ of the corresponding number operator. These comparisons first hold on finite occupation vectors, which are smooth in either representation by \eqref{4.4}, its inverse and finite applications of the modes. Taking graph limits in both directions proves the comparison for all powers. Adding the commuting complementary Hamiltonian preserves it by the binomial formula. Thus $\mathcal D$ is the smooth space for $1+N_c+N_{d_0}+d\Gamma(D_1'|_{E^\perp})$. A polynomially growing diagonal multiplier in $N_c$ acts continuously on this space. Joint truncations in these variables give a core for its maximal spectral domain. This proves essential self-adjointness for real $g$.
+\end{proof}
+
+
+\begin{theorem}\label{5}
+In every dimension $d\ge3$ the local polynomial algebra of the conformal free scalar contains an essentially self-adjoint symmetric polynomial $A$ of degree six in two real smears in a double cone. For a single real linear smear $W$ in any prescribed spacelike separated double cone one has
+\begin{equation}\label{4.5}
+ d_\infty(A,\{1\})=0,\qquad d_\infty(A,\{W\})>0.
+\end{equation}
+The closures strongly commute. All admissible errors $r_p$ for the vacuum measure of $A$ obey \eqref{3.10}.
+
+More generally let $A=(N_c+s)^\rho$, $s>0$, $\rho>2$, and take $r$ as in lemma~\ref{4}. Write $r_*=\exp[-2\pi\cot(\pi/\rho)]$. For $r<r_*$ both moment problems are determinate and for $r>r_*$ both are indeterminate. At $r=r_*$ the two exact determinacy conditions are
+\begin{equation}\label{4.6}
+ \begin{aligned}
+ \text{on }\Omega\quad &s\ge \frac12+\frac{1}{2\rho},\\
+ \text{on }W\Omega\quad &s\ge \frac12+\frac{1}{\rho}.
+ \end{aligned}
+\end{equation}
+\end{theorem}
+\begin{proof}
+The two measures have the nodes \eqref{3.1}, exponent $a=-\log r$ and powers $l=0,1$ in \eqref{3.6}, respectively, by \eqref{4.1} and \eqref{4.2}. Theorem~\ref{3} gives the assertions. In particular take
+\begin{equation}\label{4.7}
+ \rho=3,\qquad s=2/3,\qquad r=e^{-2\pi/\sqrt3}.
+\end{equation}
+Then $\gamma=-1/2$. The vacuum sum in \eqref{3.8} is comparable to the harmonic series, whereas the one for $W\Omega$ is comparable to $\sum_{j\ge0}(1+j)^{-2}$. In fact for the latter measure $\nu$ one has the positive lower bound
+\[
+ d_m(A,\{W\})\ge
+ \left(\sum_x |L_x|^2/\nu_x\right)^{-1}
+\]
+for every $m$, by \eqref{3.4}. Equation \eqref{3.10} applies to the vacuum. By the quadratic formula for $N_c$, $A$ in \eqref{4.7} is a polynomial in the stated smears, with no pointwise product involved.
+\end{proof}
+
+There is a domain distinction in \eqref{4.5}. Essential self-adjointness on $\mathcal D$ gives a unique closure on the physical Hilbert space. On the smaller Hilbert space generated by polynomials in $A$ applied to $W\Omega$, the polynomial domain is not a domain of essential self-adjointness for multiplication by the coordinate. Even the vector $W\Omega$ cannot be approximated by $(A+i)p(A)W\Omega$. Conversely \eqref{4.5} does not prevent the use of other vectors from $\mathcal D$ in the approximation. For $r>r_*$ the same distinction already occurs at the vacuum. Indeterminate moments together with essential self-adjointness for powers of a smeared free field are familiar \cite{DM}. The change of determinacy after one spacelike insertion and the quantitative obstruction \eqref{3.10} are the features of the present choice.
+
+The polynomial in \eqref{4.7} belongs to the local algebra of smeared fields on a common invariant domain. Its factors have independent test variables. We make no identification with a single smear of a primary field or with a local Wick power at coincident points.
+
+\section{No universal fourth moment allowance}\label{sec:5}
+
+We now allow spectral functions of the same local oscillator. This separates two possible sources of the preceding obstruction, namely the particular logarithm in \eqref{2.6} and the growth order of the vacuum moments.
+
+\begin{theorem}\label{6}
+Let $\rho>1$ and let $\Phi:[0,\infty)\to[1,\infty)$ be nondecreasing and unbounded. In the setting of lemma~\ref{4} there exists a real function $g$ with $|g(k)|\le C(1+k)^\rho$ such that $A=g(N_c)$ has the following properties.
+\begin{enumerate}
+ \item Its vacuum law is determinate and
+ \begin{equation}\label{5.1}
+ c^n(n!)^\rho\le\|A^n\Omega\|\le C^n(n!)^\rho\qquad(n\ge1).
+ \end{equation}
+ \item For every polynomial $r$ with $r(-i)=1$ the quantities in \eqref{2.4} satisfy
+ \begin{equation}\label{5.2}
+ u\,\Phi(v)\ge c_\Phi>0 .
+ \end{equation}
+ \item A single remote linear smear $W$ gives $d_\infty(A,\{W\})>0$ although the two closures strongly commute.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Use \eqref{3.2} with $s=1$, so $\gamma=\rho-1$ and $\kappa=\pi\cot(\pi/(2\rho))>0$. We will arrange weights at both nodes of index $j$ comparable to
+\begin{equation}\label{5.3}
+ w_j=(1+j)^{2\rho-1}e^{-2\kappa j} b_j,\qquad 1\le b_j\le1+j .
+\end{equation}
+We require a divergent sum
+\[
+ S(J)=\sum_{j<J}\frac{1}{(1+j)b_j}
+\]
+which grows very slowly. To specify it, choose $0<\epsilon<\kappa/4$ and an increasing sequence of integers $M_i$ with $M_{i+1}>4M_i$. Let $I$ be the union of the integer intervals $[M_i,2M_i]$. Put
+\[
+ b_j=\min\{1+j,\exp(\epsilon\,\operatorname{dist}(j,I))\}.
+\]
+On each interval $I$ contributes a fixed positive amount to $S$. Outside it use
+$1/b_j\le (1+j)^{-1}+\exp(-\epsilon\operatorname{dist}(j,I))$. The sum of the second term over each gap is bounded by a constant, including the gap meeting the endpoint $J$. Consequently
+\begin{equation}\label{5.4}
+ S(J)\le C(1+\#\{i:M_i<J\}),\qquad S(J)\longrightarrow\infty ,
+\end{equation}
+with $C$ independent of the positions of the intervals. Furthermore
+$|\log b_{j+1}-\log b_j|\le \max\{\epsilon,1/(1+j)\}$.
+
+Choose $r$ in lemma~\ref{4} so that $a=-\log r$ is positive and smaller than $\kappa/4$. For large $j$ the integers
+\[
+ k_j=\left\lfloor\frac{2\kappa j-(2\rho-1)\log(1+j)-\log b_j}{a}\right\rfloor
+\]
+have increments at least two and at most a fixed constant. Also $1+k_j\asymp1+j$. Modify finitely many initial integers so that $k_0=0$ and all increments are at least two. This is possible because $k_j/j\to2\kappa/a$. Assign $g(k_j)=(1+j)^\rho$ and $g(k)=-(1+j)^\rho$ for $k_j<k<k_{j+1}$. Formula \eqref{4.1} now gives $\mu_{x_{j,\pm}}\asymp w_j$. All comparability constants and the number of initial modifications can be chosen independently of the $M_i$. The bound on $g$ follows at once. Formula \eqref{5.1} follows by estimating the sum of $(1+j)^{2\rho n}w_j$ above by a gamma integral and its maximal term and below by a term with $j$ nearest to $\rho n/\kappa$.
+
+By \eqref{3.4}, $|L_x|^2/\mu_x\asymp ((1+j)b_j)^{-1}$. Thus \eqref{5.4} and theorem~\ref{3} give determinacy. By \eqref{4.2} the other measure is larger by a factor comparable to $1+j$, so its dual sum converges. The assertions about the physical domains follow from lemma~\ref{4}.
+
+Finally the proof of \eqref{3.9} gives
+\[
+ 1\le C\big(\sqrt{u S(J)}+v^{1/4}e^{-cJ}\big).
+\]
+Here the exponential estimate and its constants are uniform in the $M_i$ by $b_j\ge1$. Fix $C_0$ such that for $J=\lceil C_0(1+\log(1+v))\rceil$ the second term, including its prefactor, is at most $1/2$. We can now choose the $M_i$ so large that
+\[
+ \Phi\big(\exp(M_i/(2C_0))-1\big)\ge i+1,\qquad M_i\ge 2(C_0+1).
+\]
+If $M_i<J$, then $v\ge \exp(M_i/(2C_0))-1$. By \eqref{5.4}, $S(J)\le C\Phi(v)$. The last displayed estimate on the interpolation sum gives \eqref{5.2}.
+\end{proof}
+
+The quantifiers here allow a different observable for each proposed allowance. The theorem does not assert a positive obstruction for every allowance on a single determinate law. The spectral functions used in this section need not be polynomials. They belong to the local spectral calculus and have a common smooth domain. At $\rho=1$ an upper bound of the form \eqref{5.1} gives a finite exponential moment. Polynomials are then dense in $L^4$ of the measure weighted by $|x+i|^4$. Indeed an annihilator has an analytic Fourier transform in a strip by H\"older's inequality and all its derivatives at zero vanish. Approximate $(x+i)^{-1}$ in that norm to obtain $v\to0$. Thus the freedom to take $\rho>1$ arbitrarily close to one is sharp for this growth scale.
+
+\section{Conclusion}
+
+A local change of vector can cross the determinacy threshold while preserving strong commutation. The example needs two smears for the polynomial and one for the remote vector. The oscillator law and its reweighting allow the endpoint of the transition to be computed exactly. Mixed approximation on a graph remains a sufficient condition. It can fail even in a theory with known bounded local algebras.
+
+The arbitrary loss result uses spectral functions of the same oscillator. Whether comparable losses are possible within polynomials of a fixed degree, or for a single primary integrated against one spacetime test, is a separate question.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{6pt plus .2ex minus .05ex}
+\bibitem{Simon}
+B.~Simon, \emph{The classical moment problem as a self-adjoint finite difference operator}, Adv.\ Math.\ \textbf{137} (1998) 82, \arxiv{math-ph/9906008}.
+\bibitem{BD}
+C.~Berg and A.J.~Dur\'an, \emph{Measures with finite index of determinacy or a mathematical model for Dr. Jekyll and Mr. Hyde}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{125} (1997) 523, \doiurl{10.1090/S0002-9939-97-03613-7}.
+\bibitem{BS}
+A.~Borichev and M.~Sodin, \emph{Density of polynomials and the Hamburger moment problem}, C.\ R.\ Acad.\ Sci.\ Paris S\'er.\ I \textbf{327} (1998) 11, \doiurl{10.1016/S0764-4442(98)80095-5}.
+\bibitem{Polt}
+A.~Poltoratski, \emph{Bernstein's problem on weighted polynomial approximation}, \arxiv{1110.2540}.
+\bibitem{Marshall}
+M.~Marshall, \emph{Application of localization to the multivariate moment problem II}, \arxiv{1410.4609}.
+\bibitem{DM}
+N.~Drago and V.~Moretti, \emph{The notion of observable and the moment problem for $*$-algebras and their GNS representations}, \arxiv{1903.07496}.
+\bibitem{SW}
+R.F.~Streater and A.S.~Wightman, \emph{PCT, Spin and Statistics, and All That}, Princeton University Press (2000).
+\bibitem{DR}
+M.~D\"utsch and K.-H.~Rehren, \emph{Generalized free fields and the AdS-CFT correspondence}, Ann.\ Henri Poincar\'e \textbf{4} (2003) 613, \arxiv{math-ph/0209035}.
+\bibitem{RS2}
+M.~Reed and B.~Simon, \emph{Methods of Modern Mathematical Physics II. Fourier Analysis, Self-Adjointness}, Academic Press (1975).
+\end{thebibliography}
+\end{document}

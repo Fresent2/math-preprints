@@ -1,0 +1,860 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{jheppub}
+\usepackage{amsthm}
+\usepackage{mathtools}
+\usepackage{microtype}
+\usepackage{hyperref}
+\makeatletter
+\renewcommand{\@fpheader}{}
+\makeatother
+\renewcommand{\afterLogoSpace}{}
+\renewcommand{\afterProceedingsSpace}{\vspace*{1.1cm}}
+\renewcommand{\afterRuleSpace}{\vspace{24pt}}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,
+ pdfborder={0 0 0},pdfsubject={Conformal field theory and mathematical physics}}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Finite crossing and twist gaps in four dimensions}
+\author{Wentao Zeng}
+\preprint{13 December 2026}
+
+\abstract{We determine when every finite derivative test of a
+four-dimensional scalar crossing equation is feasible although the
+full equation has no positive solution. The allowed twists are all
+even integers above a prescribed minimum $2T$. For each $T$ the
+exceptional external dimensions form a half-odd-integral progression.
+Its first member is determined by a polynomial positivity problem in
+two variables. We compute it for $1\leq T\leq2415$ by exact
+certificates, with no cutoff in the exchanged dimensions or spins.
+The negative certificates include polynomial averages of moving
+spectral tests. We also prove that only finitely many $T$ admit
+a progression starting at or below $(3T+13)/2$. The proof uses
+a first-order comparison between scalar partial waves and positivity
+under independent radial phase rotations.}
+\keywords{Conformal Bootstrap, Conformal Field Theory, Mathematical Physics}
+\hypersetup{pdfauthor={Wentao Zeng},
+  pdftitle={Finite crossing and twist gaps in four dimensions}}
+\input{mathchars.tex}
+\begin{document}
+\maketitle
+
+\section{Introduction}\label{sec:1}
+
+How does a gap in the twist spectrum change the distinction between
+finite and full crossing? We address this question in four dimensions
+on a sequence of discrete spectra. The gap can grow without bound.
+For each gap we obtain a range of exact false positives for the
+hierarchy of all finite derivative problems. Even an exact
+feasibility test at each order, with no numerical error in the
+conformal blocks, faces this obstruction.
+
+Use $u=zw$, $v=(1-z)(1-w)$ and identical real scalars of dimension
+$a\geq1$. The allowed nonidentity spectrum is
+\begin{equation}\label{1.1}
+ S_T=\{(\Delta,\ell)=(2t+\ell,\ell)\mid
+ t\in T+\mathbb Z_{\geq0},\quad \ell\in2\mathbb Z_{\geq0}\},
+ \qquad T=1,2,\ldots\,.
+\end{equation}
+Normalize blocks by $g_{\Delta,\ell}(z,z)\sim z^\Delta$ at the
+origin. Write
+\begin{equation}\label{1.2}
+ G=c+\sum_{S_T}p_{t,\ell}g_{2t+\ell,\ell},\qquad
+ v^a G(u,v)=u^aG(v,u),\qquad p_{t,\ell}\geq0 .
+\end{equation}
+The normalized problem has $c=1$. A homogeneous solution has
+$c=0$ and is nonzero. Even spin gives $G(u/v,1/v)=G(u,v)$.
+A full solution has a normally convergent radial expansion
+and satisfies crossing. At order $N$ we require finite central
+value $G(*)$ at $*=(1/2,1/2)$ in $z,w$, integrable jets and
+the Taylor equations through total degree $N$ there. The spectrum
+may be chosen afresh at each order.
+
+\begin{theorem}\label{1}
+For every positive integer $T$ there is a positive integer $m(T)$
+with $m(T)+T$ odd such that exactly one of the following holds in
+the normalized problem.
+\begin{enumerate}
+\item If $a\in T+\mathbb Z_{\geq0}$, a full solution exists.
+\item If $a\in (3T+m(T))/2+\mathbb Z_{\geq0}$, every finite order
+has a finite positive witness, and no full solution exists.
+The infimum of $G(*)$ tends to infinity.
+\item Otherwise a finite derivative functional strictly excludes
+the spectrum.
+\end{enumerate}
+For $1\leq T\leq2415$, the value of $m(T)$ is given by the table.
+Each interval is read in steps of two.
+\begin{center}
+\begin{tabular}{c|r@{\quad}c|r}
+odd $T$ & $m(T)$ & even $T$ & $m(T)$\\ \hline
+$1$--$5$ &4& $2$--$16$ &5\\
+$7$--$63$&6& $18$--$168$ &7\\
+$65$--$265$&8& $170$--$388$ &9\\
+$267$--$1123$&10& $390$--$2414$ &11\\
+$1125$--$2415$&12&&
+\end{tabular}
+\end{center}
+The rows up to $m(T)=9$ specify the entire level sets over
+all $T$.
+\end{theorem}
+
+For example, at $T=7$ and $a=25/2$ some finite order excludes
+the lattice. At $a=27/2$ all finite orders are feasible, and
+at $a=13$ full crossing is feasible. The arithmetic restriction
+on the twist is essential to these statements. They concern a
+single four-point problem. For $T>1$ the support already excludes
+a spin-two stress tensor of dimension four.
+
+\begin{theorem}\label{2}
+There are only finitely many $T$ with $m(T)\leq13$. Moreover
+\begin{equation}\label{1.3}
+ \lim_{T\to\infty}\frac{m(T)}{T}=\inf_{T\geq1}\frac{m(T)}{T}\leq\frac{21}{2000000}.
+\end{equation}
+\end{theorem}
+
+Finite functional methods \cite{RRTV,Review} admit rigorous
+exclusion certificates \cite{Reehorst}. Strict feasibility in the
+polynomial matrix programs used in numerical implementations
+is studied in \cite{Slater}. Our feasibility question uses the
+true blocks and compares different orders. The polynomial
+parametrization is related to rationality and partial wave
+positivity in global conformal field theory \cite{GCI,NRT}.
+Here the half-odd-integral powers arise from the homogeneous
+equation. The determinant formula \cite{DolanOsborn,DO2} makes
+their positivity problem particularly tractable.
+
+Earlier cases with $T\leq6$ and the central compactness argument
+appear in \cite{Original}. A three-dimensional analysis of the
+first three lattices is given in \cite{Lattice}. We extend the
+reduction to an equivalence for each four-dimensional lattice,
+including homogeneous solutions with missing block coefficients.
+We then give integer certificates for the table and derive a
+separate obstruction at large $T$. Leading asymptotics alone
+allow a nonzero polynomial already at degree ten. The first
+correction and the radial bounds exclude it.
+
+\section{Central mass and permutation polynomials}\label{sec:2}
+
+Write $\rho(z)=(1-\sqrt{1-z})/(1+\sqrt{1-z})$ and
+$Z(r)=4r/(1+r)^2$. In both ordinary and radial coordinates the
+plane expansion of a block has positive coefficients on its
+support \cite{PRER,HR,PQR}. Indeed the level coefficients are
+nonnegative and the normalized Gegenbauer polynomials have
+nonnegative Fourier coefficients. The two exponents are
+$(E\pm j)/2$ at energy $E=\Delta+n$, with $|j|\leq\ell+n$ and
+the spin parity of $\ell+n$. Both exponents are integers at
+least $T$ on $S_T$. Only even radial levels contribute.
+
+\begin{lemma}\label{3}
+If the normalized problem passes all finite tests, there is either
+a full normalized solution or a full homogeneous solution. This holds
+even for approximate tests whose errors after division by the
+central mass tend to zero coefficientwise. If neither full solution
+exists, there is a strict finite derivative exclusion.
+\end{lemma}
+\begin{proof}
+Normalize by the central value and put the central weights of the
+ordinary monomials, including the identity, in a probability measure.
+On $z=w=(1+s)/2$ the monomials of $(4u)^{-a}G$ are proportional
+to $(1+s)^{E-2a}$. The odd coefficients
+$d_j=\int\binom{E-2a}{j}$ tend to zero. For odd $j$,
+\begin{equation}\label{2.1}
+ \int\left|\binom{E-2a}{j}\right|
+ \leq 2(2a)_j/j!+|d_j|.
+\end{equation}
+The negative part is bounded by $(2a)_j/j!$, by comparison of
+factors for $E<2a$. For an upper argument between $0$ and $j-1$
+one can instead split the product at the integer part to get the
+bound one. This proves \eqref{2.1}.
+
+Choosing $j$ larger than any given order gives uniform integrability
+of the corresponding monomial moments along the sequence tail.
+The central weights on primaries are therefore tight as well,
+since $\Delta\leq E$ and there are only finitely many labels in
+a bounded energy interval. Extract a subsequence by convergence of
+each weight. The limit retains mass one and all its jets are the
+limits of the original jets by the same moment bound. For $0<s<1$
+integrate
+\[
+ (1+s)^{E-2a}=(1-s)^{E-2a}
+     +2\sum_{j\ {\rm odd}}\binom{E-2a}{j}s^j .
+\]
+Now \eqref{2.1} with $d_j=0$ gives absolute integrability
+of the series. This proves convergence on the positive diagonal
+below one. Radial positivity gives normal convergence on the radial
+bidisc and the jets imply crossing. A positive limiting identity
+weight can be rescaled to one. Finally, if the closed convex hull
+of the central-value-normalized crossing vectors including the
+identity contains zero at every order, approximate finite convex
+combinations give the same limit. Otherwise strict finite-dimensional
+separation gives a functional positive on all the indicated vectors.
+\end{proof}
+
+\begin{lemma}\label{4}
+A normalized full solution requires $a\in T+\mathbb Z_{\geq0}$.
+A homogeneous full solution requires $M=2a-3T$ to be a nonnegative
+integer and has the form
+\begin{equation}\label{2.2}
+ G=u^T v^{T-a}P(u,v,1)
+   =\left(\frac{u}{\sqrt v}\right)^T v^{-M/2}P(u,v,1)
+\end{equation}
+with $P$ a symmetric homogeneous polynomial of degree $M$ having
+zero pure-power coefficient. In particular $M\geq2$.
+\end{lemma}
+\begin{proof}
+In the normalized case let $w\uparrow1$. By crossing and the gap,
+$(1-w)^aG(z,w)$ tends to $(z/(1-z))^a$ at real $0<z<1$.
+The positive ordinary expansion gives a normal family in $|z|<1$,
+bounded there on compacta by positive real values. In the limit
+all powers below $T$ vanish. Holomorphy at zero gives the claim.
+
+With $c=0$ put $P=u^{-T}v^{a-T}G$. For fixed $0<w<1$ this
+extends holomorphically to the $z$ plane cut from one by radial
+convergence and the zero at the origin. Crossing fills the cut,
+including one. For $\operatorname{Re} z\leq 1/2$ at infinity one has
+$1-|\rho(z)|\asymp |z|^{-1/2}$. Bound $G$ by its value at
+$Z(|\rho(z)|)$ in the first argument. There crossing and the gap
+give $G=O_w(|z|^{a-T})$. Thus $P=O_w(|z|^M)$, with the estimate
+in the other half-plane following by crossing. Interpolation and
+$z,w$ symmetry give a polynomial of individual degrees at most
+$\lfloor M\rfloor$. Pairing monomials and using $z+w=1+u-v$
+gives total degree at most $\lfloor M\rfloor$ in $u,v$. The
+permutations give
+\[
+ P(u,v,1)=P(v,u,1)=v^M P(u/v,1/v,1).
+\]
+As $P\ne0$, $M$ must be integral. Homogenization gives full symmetry.
+
+For the last assertion let $A(r)$ be the angular average at radial
+coordinates $r e^{\pm i\theta}$ with measure
+$2(1-\eta^2)^{1/2}d\eta/\pi$, $\eta=\cos\theta$. Scalar projection
+gives $|A(\mathrm iR)|\leq A(R)$ for $0<R<1$. A monomial with
+exponents $i,j,k$ contributes the average of
+\[
+ (4r)^{2(T+i)}D_-^{2j-H}D_+^{2k-H},\qquad
+ D_\pm=1+r^2\pm2r\eta,\qquad H=T+M .
+\]
+For $r=R$ integration at both endpoints gives
+$O(1+|\log\delta|+\delta^{3-2H})$, $\delta=1-R$. At
+$r=\mathrm iR$ the two factors have equal modulus and the bound
+is $O(\delta^{1-2(T+i)})$. For $i=M$ the phase is constant and
+restricting to $|\eta|\leq\delta$ gives a matching lower bound.
+No other term can cancel it. This excludes the pure power, including
+the constant at $M=0$.
+\end{proof}
+
+\section{A polynomial criterion for partial waves}\label{sec:3}
+
+For the rest of the paper take $M\geq2$ and $H=T+M$ odd.
+These are the remaining cases of nonintegral external dimension.
+Put $x=1/z-1/2$, $y=1/w-1/2$,
+$K_j(x)=z^j{}_2F_1(j,j;2j;z)$, $K_0=1$, and use
+$[f,g]=f(y)g(x)-f(x)g(y)$. The four-dimensional block formula is
+\begin{equation}\label{3.1}
+ (x-y)g_{2t+\ell,\ell}=\frac{[K_{t+\ell},K_{t-1}]}{\ell+1}.
+\end{equation}
+The functions $K_j$ are eigenfunctions of
+$C_x=\partial_x(x^2-1/4)\partial_x$ of eigenvalue $j(j-1)$.
+Their Laurent series at infinity start with $x^{-j}$ and continue
+in steps of two. Write
+\[
+ f_j(x)=(x^2-1/4)^{-j/2},\qquad g_j(x)=x f_j(x)
+\]
+for one-variable functions, distinguished from the two-index
+blocks.
+
+Let $\alpha=\lceil M/2\rceil$, $\beta=\lfloor M/2\rfloor$,
+$p=H-2\alpha$ and $v_0=H-1-2\beta$. Thus $p$ is odd and $v_0$
+even, with $\{p,v_0\}=\{T-1,T\}$. Write $P_{ijk}$ for the
+coefficient of a single ordered monomial and define
+\begin{align}
+ (x-1/2)^j(x+1/2)^k&=E_{jk}(X)+x O_{jk}(X),\qquad X=x^2-1/4,
+ \nonumber\\
+ \Gamma(R,S)&=\sum_{i+j+k=M}P_{ijk}\big[
+ E_{jk}(R)E_{jk}(S)-(R+1/4)O_{jk}(R)O_{jk}(S)\big]\nonumber\\
+ &=\sum_{m=0}^{\alpha}\sum_{n=0}^{\beta}\Gamma_{mn}R^m S^n .
+ \label{3.2}
+\end{align}
+The odd $K$ index will be called $k$ and the even one $l$.
+For either parity define
+\[
+ B_i(k;b,\epsilon)=\prod_{j=0}^{i-1}
+ \frac{4[k(k-1)-(b+2j)(b+2j-1)]}{(b+2j+\epsilon)^2}.
+\]
+Our test polynomial is
+\begin{equation}\label{3.3}
+ R_T(k,l)=\sum_{m,n}\Gamma_{mn}
+ B_{\alpha-m}(k;p,0) B_{\beta-n}(l;v_0,1).
+\end{equation}
+
+\begin{proposition}\label{5}
+A nonzero symmetric $P$ in \eqref{2.2} gives a positive homogeneous
+solution if and only if
+\begin{equation}\label{3.4}
+ \begin{cases}
+ R_T(t+\ell,t-1)\geq0 & t\ {\rm odd},\\
+ -R_T(t-1,t+\ell)\geq0 & t\ {\rm even}
+ \end{cases}
+ \qquad (t\geq T,\ \ell\geq0\ {\rm even}) .
+\end{equation}
+The coefficient $p_{M-1,1,0}^{\rm orb}$ multiplying the sum of
+distinct permutations of the monomial with exponents $(M-1,1,0)$
+must vanish.
+\end{proposition}
+\begin{proof}
+By homogeneity,
+\[
+ G=f_H(x) f_H(y)
+ P\big(1,(x-1/2)(y-1/2),(x+1/2)(y+1/2)\big).
+\]
+The part of $(x-y)G$ odd in $x$ and even in $y$ is
+$x f_H(x) f_H(y)\Gamma(y^2-1/4,x^2-1/4)$. The other part is
+fixed by antisymmetry. Thus the determinant expansion is
+$\sum\Gamma_{mn}[f_{H-2m},g_{H-2n}]$. The identities
+\begin{align*}
+ C_x f_j&=j(j-1) f_j+\tfrac14 j^2 f_{j+2},\\
+ C_x g_j&=(j-1)(j-2)g_j+\tfrac14 j^2 g_{j+2}
+\end{align*}
+give \eqref{3.3} as the coefficient of $[K_k,K_l]$
+relative to that of $[f_p,g_{v_0+1}]$.
+
+For clarity the latter coefficient is strictly positive for all
+odd $k\geq p$ and even $l\geq v_0$. With
+$c_i=4^{-i}\binom{2i}{i}$ the initial coefficients are
+\begin{equation}\label{3.5}
+ 4^{2i}[K_{2i+1}]f_1=\frac{c_i^2}{c_{2i}},\qquad
+ 4^{2i}[K_{2i}]g_1=\frac{4i-1}{2i-1}\frac{c_i^2}{c_{2i}} .
+\end{equation}
+Indeed for $j\geq1$ extract the $x^{-1}$ coefficient after
+multiplication by the Legendre polynomial
+$P_{j-1}^{\rm Leg}(2x)/\binom{2j-2}{j-1}$. Formal self-adjointness
+of $C_x$ and the leading power give this rule on decaying series.
+For $f_1$ use the arcsine average of $1/(x-\xi/2)$ over
+$-1<\xi<1$. The averages of $P_{2i}^{\rm Leg}(\xi)$ and
+$\xi P_{2i-1}^{\rm Leg}(\xi)$ are $c_i^2$ and
+$2i c_i^2/(2i-1)$ by the generating function and the Legendre
+recurrence. The constant of $g_1$ is one. The raising identities
+preserve positivity on the surviving range. Reordering the two
+slots gives exactly \eqref{3.4}. There is no other support.
+For the converse, the formal positive expansion sums to $G$ on
+the positive diagonal by the ordinary power series of \eqref{2.2}.
+Radial positivity then gives normal convergence.
+
+Finally,
+\begin{equation}\label{3.6}
+ \Gamma(R,R)=P(1,-R,-R)
+\end{equation}
+by multiplying the one-variable polynomial at $x$ and at $-x$.
+The pure power is absent by lemma~\ref{4}. In particular
+$\Gamma_{00}=0$. The highest remaining possible power of $t$
+before reordering at spin zero is $2M-2$. Its coefficient is a
+strictly positive multiple of
+$\Gamma_{10}+\Gamma_{01}=-2p_{M-1,1,0}^{\rm orb}$, since the last
+factor removed in each slot has denominator $(H-2)^2$. This
+coefficient is the same at both parities and reordering changes
+the sign. It must vanish.
+\end{proof}
+
+We will use a second identity. Put $R=y^2-1/4$, $S=x^2-1/4$,
+and
+\[
+ U_\pm=(1,(x-1/2)(\pm y-1/2),(x+1/2)(\pm y+1/2)).
+\]
+Taking the even part in $y$ gives
+\begin{equation}\label{3.7}
+ 2x\Gamma(R,S)=(x-y)P(U_+)+(x+y)P(U_-).
+\end{equation}
+
+\section{Equivalence at all derivative orders}\label{sec:4}
+
+Define $m(T)$ to be the least $M\geq2$ with $T+M$ odd such
+that \eqref{3.4} admits a nonzero $P$. We first explain
+why this minimum exists.
+
+\begin{lemma}\label{6}
+Products of two positive expansions of the form \eqref{1.2}
+have positive expansions at the sum of the external dimensions.
+For two homogeneous factors their minimum half-twists add as lower
+bounds. Full normalized generalized free solutions
+$W_j=1+u^j+(u/v)^j$ exist for integral $j\geq1$ on $S_j$.
+Multiplication by $W_j$ preserves any coefficientwise lower bound
+from the first factor.
+\end{lemma}
+\begin{proof}
+For the product of two blocks use tensor products of the scalar
+pair states in the two unitary exchanged modules. At each energy
+take primary complements orthogonal to the translation descendants
+for the diagonal conformal generators. Scalar pair covariance
+determines each primary projection and all its descendants from
+one leading coupling. Adjointness gives the squared coupling times
+the block. This argument applies to the individual pair structures,
+without assuming a local completion of the spectrum. The total
+spin is bounded by the sum of the two constituent spins at that
+energy and the lowest half-twists add. Positivity and the ordinary
+power series enforce integral half-twists. Simultaneous permutation
+enforces even spin. The expansion converges by positivity on the
+diagonal. The same proof applies to sums by monotone convergence.
+For $W_j$ the claim also follows directly from the generalized
+free construction \cite{FKPS}, including the massless case.
+The identity contribution preserves each original coefficient.
+\end{proof}
+
+The positive examples at $T=1,2$ in section~\ref{sec:5}
+suffice for existence of the minimum at every $T$. For $T$ odd
+multiply $T$ copies of the first example. For $T$ even multiply
+one copy of the second by $T-2$ copies of the first. In both
+cases there are an odd number of half-odd-integral dimensions.
+Multiplying further by $W_j$ fills the progression.
+
+\begin{lemma}\label{7}
+On the support of any nonzero homogeneous solution with $T+M$ odd,
+the blocks span the symmetric Taylor jets at $*$ at every finite
+order.
+\end{lemma}
+\begin{proof}
+The polynomial \eqref{3.3} is nonzero since the weighted block
+sum is nonzero. On the sublattice of odd $t$ its arguments are
+affine coordinates of full rank. For each real $\lambda>1$ one
+can choose $t\to\infty$ and $(t+\ell)/t\to\lambda$ on this
+sublattice with nonvanishing coefficient. Indeed only finitely
+many $t$ can make the polynomial in $\ell$ identically zero,
+and the number of forbidden $\ell$ on each remaining row is
+bounded by its degree.
+
+Multiplication by $x-y$ identifies symmetric jets through $N$
+with antisymmetric jets through $N+1$. By \eqref{3.1} one
+can test an annihilator on antisymmetric products of the two
+$K$ functions. For each fixed $i$ the ratio of the $i$-th
+$z$ derivative of $K_j$ to its value at $1/2$ is
+$(2\sqrt2 j)^i+O_i(j^{i-1})$. Indeed
+\[
+ K_j=(4\rho)^j{}_2F_1(1/2,j;j+1/2;\rho^2),
+\]
+whose hypergeometric factor is at least one there and has
+uniformly bounded derivatives on smaller discs. Represent the
+annihilator by an antisymmetric differential operator. Divide
+by the two central $K$ values and by the highest power of $t$.
+Its highest symbol then vanishes at $(1,\lambda)$ for every
+$\lambda>1$. A nonzero homogeneous polynomial cannot have this
+property.
+\end{proof}
+
+For the normalized equation at a fixed order, take a signed
+linear combination on this support cancelling the identity jet.
+Add a sufficiently large multiple of the homogeneous solution
+to make every coefficient nonnegative. The crossing jets still
+vanish. Positive cubature for the central value and the finite
+list of jets \cite{BT} gives a finite spectrum with the same
+properties. Conversely, by lemmas~\ref{3}
+and~\ref{4}, for nonintegral $a$ no other way of passing
+all the tests is possible. A bounded subsequence of central
+values would retain a nonzero identity in the limit, which is
+impossible. For integral $a<T$ even a homogeneous solution is
+excluded, and for integral $a\geq T$ use $W_a$. This proves the
+alternatives of theorem~\ref{1}.
+
+For any fixed $K$ write $T=2nK+r$, $1\leq r\leq 2K$. The product
+of $2n$ minimizing examples at $K$ and one at $r$ gives
+\[
+ m(T)\leq 2n m(K)+m(r).
+\]
+Divide by $T$, take the upper limit and then the infimum over $K$.
+This proves \eqref{1.3}.
+
+\section{Certificates for the thresholds}\label{sec:5}
+
+Use sums over distinct permutations of partitions
+$(i,j,k)$ of $M$ with $i\geq j\geq k\geq0$ and $j+k\geq2$.
+This is exactly the basis left after the two eliminations.
+Order it by increasing $k$ and then by increasing $j$.
+At $M=2$ there are no columns. At $M=3$ the monomial
+$(1,1,1)$ has $\Gamma=RS$. Its contribution to \eqref{3.3}
+has a fixed nonzero sign at both scalar parities for sufficiently
+large $t$, so it is excluded.
+
+\subsection{An elementary threshold}
+
+At $M=4$ write $B,C$ for the coefficients of $(2,2,0)$ and
+$(2,1,1)$. For odd $T$ put $A=k(k-1)$, $D=l(l-1)$,
+$X=4(A-T(T-1))/T^2$ and $Y=4(D-(T-1)(T-2))/T^2$.
+Then \eqref{3.3} becomes
+\[
+ B\left[1+XY\left(2+\frac{4(A-D-2T-2)}{(T+2)^2}\right)\right]
+ +C Y(X-2).
+\]
+The first two scalar tests require $B\geq0$ and $C\geq0$.
+For $T\geq9$ take $t=2T$ and spin zero. Then $X>2$, $Y>0$
+and $2-24T/(T+2)^2>0$. The required sign forces both
+coefficients to vanish. At $T=7$ take $t=10$, giving $X=120/49$,
+$Y=240/49$ and the inner parenthesis $26/81$.
+For $T=1,3,5$ take $(B,C)=(1,1),(1,1),(11,2)$ respectively.
+Both signs are strictly satisfied by the test below.
+
+\subsection{Positive spectra}
+
+Multiply \eqref{3.3} by the common positive denominator
+\begin{equation}\label{5.1}
+ 4^M\prod_{j<\alpha}(p+2j)^2\prod_{j<\beta}(v_0+1+2j)^2 ,
+\end{equation}
+where both products start at $j=0$. This gives integer
+coefficients for integer orbit weights. For $e=0,1$ put
+$t=T+e+2x$, $\ell=2y$ and include the sign in \eqref{3.4}.
+The resulting polynomial $F(x,y)$ has total degree at most
+$D=2M-2$ and degree at most $J=2\alpha$ in $y$.
+
+The certificate supplies one integer vector for each $T$.
+It can be checked by additions and multiplications. Expand in
+$\binom{x}{i}\binom{y}{j}$ using the array of forward differences
+of $F$ at zero, $i\leq D$, $j\leq J$. If all entries are
+nonnegative with strictly positive constant, the quadrant passes.
+Otherwise check $x=0$ first. Its univariate array consists of the
+entries with $i=0$. Check the constant and shift this row one
+step in $y$ until every entry is nonnegative with strictly positive
+constant. The shift replaces each entry by itself plus its successor,
+with zero after the last entry. This verifies the whole row.
+Next shift the original array by one step in $x$ and repeat.
+In this manner a finite calculation covers every integer point,
+including the two unbounded tails.
+
+\begin{center}
+\begin{tabular}{c|rrrrrrrrr}
+$M$&4&5&6&7&8&9&10&11&12\\ \hline
+number of $T$&3&8&29&76&101&110&429&1013&646\\
+largest $x$ shift&0&5&58&234&306&629&2721&7646&622\\
+largest $y$ shift&0&0&0&0&202&268&637&2162&1393
+\end{tabular}
+\end{center}
+
+All these checks are strict. Since the cleared values are integers,
+\eqref{3.5} and the raising identities give, for $h=t+\ell$,
+\begin{equation}\label{5.2}
+ 4^{h+t-2}\frac{p_{t,\ell}}{\ell+1}\ \geq\
+ \frac{c_T}{\sqrt{ht}},\qquad c_T>0 .
+\end{equation}
+Here $T$ and its indicated minimizing example are fixed.
+The bound persists after multiplication by $W_j$. The interpolation
+and mass estimates of \cite{Rates} thus apply throughout the
+second alternative of theorem~\ref{1} in the computed range.
+In particular, for the least central value $b_N$ in the sense of
+an infimum,
+\[
+ \frac{41}{20}\leq\liminf_N b_N^{1/N}
+ \leq\limsup_N b_N^{1/N}\leq 5+2\sqrt6 .
+\]
+The rate for compatible signed interpolation studied there imposes
+additional conditions on the jets.
+
+\subsection{Excluding an entire degree}
+
+Let $r$ be the number of orbit coefficients. For
+$z=(b,L)$ denote by $V_T(z)$ the row vector of the cleared
+inequality at $t=T+b$, $\ell=L$. Given $r+1$ allowed rows
+form the matrix $V$ and compute the signed minors
+\[
+ d_i=(-1)^i\det V_{\widehat i},\qquad 0\leq i\leq r,
+\]
+where the subscript deletes the indicated row. If all $d_i$
+have the same strict sign, $\sum_i d_i V_i=0$ and the rank
+is $r$. A vector nonnegative on all rows must therefore vanish.
+This is also true when a row is a positive average of tests.
+
+We give one construction of moving averages that preserves a
+polynomial dependence on the integer $n$ in $T=T_0+2n$.
+In each row start at $z_i$, choose a vector $a_i$ of nonnegative
+integers and a positive denominator $q$. A single step is
+\begin{equation}\label{5.3}
+ B_i=\left(\left\lfloor\frac{a_{i,1}+U}{q}\right\rfloor,
+           \left\lfloor\frac{a_{i,2}+U}{q}\right\rfloor\right),
+ \qquad U\ \text{uniform on }\{0,\ldots,q-1\}.
+\end{equation}
+Use the same $U$ in both coordinates of a step. For $n$ independent
+steps use the row
+\begin{equation}\label{5.4}
+ \mathbb E\, V_{T_0+2n}\left(z_i+2\sum_{\nu=1}^n B_i^{(\nu)}\right).
+\end{equation}
+All realized tests are allowed and have fixed parity. When $q=1$
+the motion is deterministic.
+
+After clearing by \eqref{5.1}, each entry of a row before
+averaging is polynomial of total degree at most $2M$ in $T,b,L$
+on its parity class. A joint moment of total order $j$ of the
+step sum is polynomial in $n$ of degree at most $j$. Indeed group
+terms according to which step labels coincide and count injections
+of the distinct labels. Thus \eqref{5.4} has degree at most
+$2M$. Multiplying a whole row by $q^{2M+1}$ permits integer sampling
+through $n=2M+1$. Check the last difference is zero and extend
+the row by the same shift as above. The signed minors have degree
+at most $2Mr$. Test their forward differences at zero through
+that order, choosing one common orientation. Nonnegative differences
+and positive constants prove exclusion for all $n\geq0$.
+
+\begin{center}
+\begin{tabular}{c|r|r|r|r|rr}
+$M$ & $r$ & separate $T$ & $T_0$ & $q$ &
+positive differences & zero differences\\ \hline
+5 &3&5&28&1&124&0\\
+6 &5&7&79&1&362&4\\
+7 &6&7&184&1&580&15\\
+8 &8&16&299&299&1154&7\\
+9 &10&59&508&508&1991&0\\
+10&12&646&\multicolumn{4}{c}{finite through $T=2415$}
+\end{tabular}
+\end{center}
+The separate tests start two units beyond the last feasible
+$T$ in the corresponding row of theorem~\ref{1} and advance
+by two. At degree ten there are 41 lists of spectral points,
+each reused on one interval. At degree five, for example, the
+tail has starting rows $(9,0),(36,0),(1,30),(2,242)$ and
+drifts $(1,0),(2,0),(0,2),(0,6)$.
+Together with the positive checks and the two low-degree
+eliminations this proves the table.
+
+\subsection{Reproduction}
+
+The integer vectors, points and drifts are in
+\texttt{lattice4.json}. The independent verifier
+\texttt{verify\_lattice4.py} uses integer elimination with exact
+division for the signed minors. It checks the dependence again
+before testing signs. As an additional test of \eqref{3.2}
+and \eqref{3.3}, it expands $z^{T+i}(1-z)^{j-H/2}$ and its
+quotient by $z$ directly in the hypergeometric series $K_k$ by
+triangular subtraction. The determinant coefficients for every
+orbit, including the eliminated ones, at degrees two through
+thirteen and the first two admissible $T$ of each parity agree
+on both triangular grids $x+y\leq2M$. There are $111176$ rational
+comparisons. The certificate uses no floating-point block estimates.
+
+
+\subsection{An upper bound at large gaps}
+
+Nine additional examples give
+\begin{center}
+\begin{tabular}{r|r|rr}
+$T$ & upper bound on $m(T)$ & first cut & second cut\\ \hline
+$8000$ &13&25&8\\
+$16001$ &14&32&21\\
+$32000$ &15&61&27\\
+$64001$ &16&78&67\\
+$126000$ &17&174&108\\
+$252001$ &18&561&686\\
+$510000$ &19&3228&2472\\
+$1000001$ &20&7638&8588\\
+$2000000$ &21&18493&18250
+\end{tabular}
+\end{center}
+These are sufficient degrees. We make no claim of minimality.
+In particular \eqref{1.3} gives
+\begin{equation}\label{5.5}
+ 0\leq \lim_{T\to\infty}m(T)/T\leq 21/2000000.
+\end{equation}
+
+For a faster check, use the cuts in the two parity classes
+$e=0,1$. For $x$ at or above its cut require each coefficient
+of $\binom{y}{j}$ to be nonnegative, strictly for $j=0$, as a
+polynomial on the integer $x$ interval. For each integer $x$
+below the cut require strict positivity in $y$. These are
+univariate tests. Translate the start to zero. Nonnegative
+power coefficients and the required constant sign suffice on
+the half-line. If needed, split off a finite interval $[0,h]$
+and test the remaining integers starting at $h+1$. On a finite
+interval a sufficient test is nonnegativity of the coefficients
+of
+\[
+ (1+s)^d f(hs/(1+s)),\qquad d=\deg f ,
+\]
+with strict endpoint values when required. Subdivide if necessary,
+down to single integers. The orbit vectors in \texttt{large.json}
+are verified in this way by \texttt{verify\_large.py}. For the
+last line the respective outer tests have 65 and 64 terminal
+intervals and the inner rows use 36990 and 34796. All computations
+use integers.
+
+\section{An obstruction as the gap grows}\label{sec:6}
+
+Suppose there is a sequence of solutions of \eqref{3.4}
+at fixed $M$ with $T\to\infty$. Normalize the Euclidean norm
+of the orbit coefficients to one. After a subsequence the
+polynomials $P_T$ converge coefficientwise to a nonzero $P$.
+Use $\Gamma_P$ to indicate the dependence in \eqref{3.2}.
+For any such polynomial put
+\[
+ \mathcal A_P(s,t)=s^\alpha t^\beta\Gamma_P(1/s,1/t),\qquad
+ D_P(s)=\mathcal A_P(s,s)=s^M P(1,-1/s,-1/s).
+\]
+Here $s,t$ are independent real variables. In this section
+write $b$ for the half-twist label previously denoted by $t$.
+
+\subsection{Two divisibilities}
+
+Taking the scalar inequalities with $b/T\to r>1$ through
+both parities gives $D_P(4r^2-4)=0$. Indeed each factor in
+\eqref{3.3} tends to $4r^2-4$ and the two orientations have
+opposite signs. Hence $P(1,q,q)=0$ for all $q$. Symmetry implies
+that
+\[
+ \mathcal D=(U-V)^2(V-W)^2(W-U)^2
+\]
+divides $P(U,V,W)$. Put $e_1=U+V+W$, $e_2=UV+VW+WU$,
+$e_3=UVW$.
+
+For $0<z,w<1$ reverse the sign of $\rho(w)$ while fixing
+$\rho(z)$. By the radial expansion the absolute value of the
+result is bounded by the original value. Since $w$ changes
+to $-w/(1-w)$ and $u/\sqrt v$ changes sign, \eqref{2.2}
+and homogeneity give, also in the limit,
+\begin{equation}\label{6.1}
+ |P(-zw,1-z,1-w)|\leq P(zw,(1-z)(1-w),1).
+\end{equation}
+The right hand side vanishes to second order along $z+w=1$.
+The arguments on the left satisfy
+\[
+ e_2(-zw,1-z,1-w)=(1-z-w)(1-zw).
+\]
+The points $(-z(1-z),1-z,z)$ sweep an arc of the irreducible
+projective conic $e_2=0$. Vanishing on the arc implies divisibility
+by $e_2$ and the transverse zero of $e_2$ gives divisibility
+a second time. Thus
+\begin{equation}\label{6.2}
+ P=\mathcal D e_2^2 Q,\qquad \deg Q=M-10,
+\end{equation}
+where $Q$ is symmetric. This proves finiteness below degree ten.
+At $M=10$ the choice $Q=1$ has
+\[
+ \mathcal A_P(s,t)=(s-t)\big(st(s+t+3)-1\big)^2,
+\]
+by \eqref{3.7}. This satisfies the leading sign tests with
+$s\ne t$ and has the required diagonal zero.
+
+\subsection{The first correction on the diagonal}
+
+We next bound $T D_{P_T}$ without assuming a rate of convergence
+for $P_T$ itself. Put
+\[
+ s=\frac{4k(k-1)}{T^2}-4,\qquad t=\frac{4l(l-1)}{T^2}-4,\qquad
+ c_1=p-T,\quad c_2=v_0-T.
+\]
+With $x_1=s$, $x_2=t$, $\epsilon_1=0$ and $\epsilon_2=1$ define
+\begin{equation}\label{6.3}
+ \mathcal L=\sum_{i=1}^2\left[
+ \big(4-2(x_i+4)c_i-2\epsilon_i x_i\big)\partial_i
+      -2x_i(x_i+4)\partial_i^2\right].
+\end{equation}
+Uniformly on compact subsets of the $(s,t)$ plane,
+\begin{equation}\label{6.4}
+ R_T(k,l)=\mathcal A_{P_T}(s,t)
+       +T^{-1}\mathcal L\mathcal A_{P_T}(s,t)+O(T^{-2}).
+\end{equation}
+Indeed the factor with index $j$ in slot $i$ is $x_i$ plus
+$T^{-1}[4-2(x_i+4)(c_i+2j)-2\epsilon_i x_i]+O(T^{-2})$.
+Summing $j$ gives the second derivative term.
+
+At spin zero put $r=(b-1)/T$, $x=4r^2-4$. The two arguments are
+$x\pm4r/T,x\mp4r/T$, with upper signs for odd $b$.
+Choose $b$ of either parity within a bounded distance of
+$1+T\sqrt{1+x_0/4}$ for any fixed $x_0>0$. Coefficient boundedness
+and \eqref{6.4} give $D_{P_T}(x_0)=O_{x_0}(T^{-1})$ by the
+two signs. Interpolate at $M+1$ distinct points to obtain
+coefficientwise boundedness. After a further subsequence let
+$D=\lim T D_{P_T}$. Returning to the two scalar inequalities
+now gives, with $A=\mathcal A_P$,
+\begin{equation}\label{6.5}
+ \left|D(x)+(\mathcal L A)(x,x)\right|
+ \leq4\sqrt{1+x/4}\,(\partial_1-\partial_2)A(x,x)
+ \qquad (x>0).
+\end{equation}
+
+Write $Q=e_3^j Q_0$ with $j$ maximal. We claim
+\begin{equation}\label{6.6}
+ \deg D\leq M-4-2j .
+\end{equation}
+To see this, examine \eqref{3.7} for small $R,S$ with
+$x,y$ near $1/2$. The third elementary symmetric polynomial of
+either triple is $RS$. At $U_+$ the other arguments after the
+first are $O(RS)$ and $1+R+S+O_2$, where $O_d$ denotes order
+at least $d$ at the origin. At $U_-$ they are $-S+O_2$ and
+$-R+O_2$. Therefore
+\begin{equation}\label{6.7}
+ \Gamma_P(R,S)=(RS)^j
+ \big[(S-R)(R+S)^2 Q_0(1,0,1)+O_4\big].
+\end{equation}
+The negative sheet has a factor of order at least four from
+$\mathcal D e_2^2$. Put $d=M-4-2j$. The polynomial $A$ is
+$(s-t)B$ with $\deg B\leq d$. Its degree $d$ part in $B$ is
+\[
+ Q_0(1,0,1)s^{\alpha-3-j}t^{\beta-3-j}(s+t)^2 .
+\]
+Consequently, with $e=\alpha-\beta$,
+$(\partial_1-\partial_2)B(x,x)= e B(x,x)/x+O(x^{d-2})$
+at infinity. The difference of the two first-derivative
+coefficients in \eqref{6.3} on the diagonal is $4ex+O(1)$.
+In $\mathcal L A$ there is also the term
+$-4x(x+4)(\partial_1-\partial_2)B(x,x)$. The degree $d+1$
+terms cancel. The right hand side of \eqref{6.5} is
+$O(x^{d+1/2})$, which proves \eqref{6.6}.
+
+\subsection{A radial lower bound}
+
+In the same subsequence
+\[
+ H_0(u)=\lim T P_T(1,u,u)=(-u)^M D(-1/u)
+\]
+is a polynomial. By \eqref{6.6} it is $O(u^{4+2j})$ near zero.
+We show that this requires
+\begin{equation}\label{6.8}
+ Q_0(1,u,u)=O(u^2).
+\end{equation}
+Fix small real $z>0$, $w=1-z$ and put $u=zw$, $r=\rho(z)$.
+Move only the first radius to $r e^{\mathrm i\theta}$ where
+$\theta=1/(r\sqrt T)$. Denote the resulting $z,u,v$ by
+$z',u',v'$. Independent phase positivity and \eqref{2.2} imply
+\begin{equation}\label{6.9}
+ |P_T(1,u',v')|\leq
+ \left|\frac{1-r^2 e^{2\mathrm i\theta}}{1-r^2}\right|^T
+ \left|\frac{v'}{u}\right|^{M/2} P_T(1,u,u).
+\end{equation}
+Here we used $Z(r)/\sqrt{1-Z(r)}=4r/(1-r^2)$.
+For fixed $z$ the factor on the right tends to
+$\exp(2/(1-r^2)^2)$, bounded as $z\downarrow0$.
+
+Set $\delta=z'-z=\mathrm i Z'(r)/\sqrt T+O_z(T^{-1})$.
+Then $(u',v')=(u+w\delta,u-z\delta)$. The first derivative
+of $P_T(1,u+w\delta,u-z\delta)$ in $\delta$ at zero is
+$O_z(T^{-1})$ by symmetry and the coefficient bound for
+$T P_T(1,u,u)$. The coefficient of $\delta^2$ tends by
+\eqref{6.2} to
+\[
+ (1-u)^4 u^2(2+u)^2 u^{2j}Q_0(1,u,u).
+\]
+Multiply \eqref{6.9} by $T$ and take the limit. The
+absolute value of this coefficient times $Z'(r)^2$ is bounded
+by $\big(1+\exp(2/(1-r^2)^2)\big)H_0(u)$. Since $Z'(0)=4$,
+the asserted estimate \eqref{6.8} follows. The limit in
+$T$ was taken before the limit in $z$.
+
+For $M\leq13$ the degree $h$ of $Q_0$ is at most three.
+Modulo $e_3$ a symmetric homogeneous polynomial of that degree
+is a combination of $e_1^h$ and, for $h\geq2$, $e_1^{h-2}e_2$.
+On $(1,u,u)$ the first term has nonzero constant and the second
+has a simple zero. By \eqref{6.8} both coefficients must
+vanish, contradicting maximality of $j$. This completes the
+proof of theorem~\ref{2}.
+
+\section{Conclusion}\label{sec:7}
+
+On the even-twist lattice the obstruction to finite separation
+has a precise form. A nonzero homogeneous spectrum can absorb
+a signed correction at each finite order, even if some block
+coefficients vanish. The central mass must then grow. The
+computed thresholds show large jumps when the minimum twist is
+raised by two. At a fixed polynomial degree the first-order
+asymptotics can impose stronger conditions than the entire
+leading sign problem. It remains open whether $m(T)$ stays bounded,
+whether its limiting ratio in \eqref{1.3} vanishes and how
+the thresholds change under relaxation of the arithmetic
+restriction. None of these examples supplies a construction of a
+full set of local operator products.
+\input{references.tex}
+\end{document}

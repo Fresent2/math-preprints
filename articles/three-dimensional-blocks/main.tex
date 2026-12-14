@@ -1,0 +1,720 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{jheppub}
+\usepackage{amsthm}
+\usepackage{mathtools}
+\usepackage{microtype}
+\usepackage{hyperref}
+\makeatletter
+\renewcommand{\@fpheader}{}
+\makeatother
+\renewcommand{\afterLogoSpace}{}
+\renewcommand{\afterProceedingsSpace}{\vspace*{1.1cm}}
+\renewcommand{\afterRuleSpace}{\vspace{24pt}}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,
+ pdfborder={0 0 0},pdfsubject={Conformal field theory and mathematical physics}}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Positive block expansions in three dimensions}
+\author{Wentao Zeng}
+\preprint{13 December 2026}
+
+\abstract{We classify finite and full scalar crossing feasibility in
+three dimensions on the three even-twist lattices with lowest twists
+two, four and six. For a half-odd-integral external dimension the
+first cases of feasibility at every finite derivative order are
+respectively $5/2$, $9/2$ and $11/2$. None has an identity-normalized
+solution of the full equation. The key step is a sign theorem for
+the three-dimensional conformal block decomposition of two functions
+whose four-dimensional decompositions have infinitely many negative
+coefficients. We give a coefficient formula for restriction from
+four dimensions, prove positivity by weighted summation, and derive
+a sharp obstruction on the higher odd lattices at the same polynomial
+degree. The examples use positive finite sums of actual blocks at every
+order. Their divergent central values distinguish this failure of
+compactness from loss of mass at fixed normalization.}
+\keywords{Conformal Bootstrap, Conformal Field Theory, Mathematical Physics}
+\hypersetup{pdfauthor={Wentao Zeng},
+  pdftitle={Positive block expansions in three dimensions}}
+\input{mathchars.tex}
+\begin{document}
+\maketitle
+
+\section{Introduction}\label{sec:1}
+
+Can all finite derivative tests accept a spectrum that the full crossing
+equation forbids? In this question the spectral coefficients can change
+with the derivative order, as they do in a feasibility problem.
+The derivative method \cite{RRTV,Review} and rigorous certificates for
+exclusion \cite{Reehorst} make it useful to decide both questions for
+the same closed restriction on the entire spectrum. We do so here on
+three lattices in dimension three.
+
+Write $u=zw$, $v=(1-z)(1-w)$ and use the reduced four-point function
+of identical real scalars of dimension $a\geq1/2$. Fix an integer
+$T\geq1$. We consider the spectrum
+\begin{equation}\label{1.1}
+ S_T=\{(\Delta,\ell)=(2t+\ell,\ell)\mid t\in T+\mathbb Z_{\geq0},
+ \quad\ell\in2\mathbb Z_{\geq0}\}
+\end{equation}
+and functions
+\begin{equation}\label{1.2}
+ G=c+\sum_{t,\ell}p_{t,\ell}g^{(3)}_{2t+\ell,\ell},\qquad
+ p_{t,\ell}\geq0,\qquad G(v,u)=(v/u)^aG(u,v).
+\end{equation}
+The diagonal normalization is $g^{(d)}_{\Delta,\ell}(z,z)\sim
+z^\Delta$ at zero. Even spins impose $G(u/v,1/v)=G(u,v)$.
+A full solution has a normally convergent radial expansion and satisfies
+crossing. At finite order $N$ we impose vanishing of the crossing
+difference through total Taylor degree $N$ at $z=w=1/2$, with finite
+central mass $G(1/2,1/2)$ in the $z,w$ variables and integrable jets.
+The normalized problem has $c=1$. A homogeneous solution has $c=0$ and
+is required to be nonzero.
+
+\begin{theorem}\label{1}
+Let $T=1,2,3$. For the normalized problem the following alternatives
+are exhaustive.
+\begin{enumerate}
+\item For $a\in T+\mathbb Z_{\geq0}$ a full solution exists.
+\item For $a\in a_T+\mathbb Z_{\geq0}$, where
+\begin{equation}\label{1.3}
+ (a_1,a_2,a_3)=(5/2,9/2,11/2),
+\end{equation}
+each finite order admits a finite positive spectrum, and no full solution
+exists. The infimum of the central mass tends to infinity.
+\item In every other case there is a strict finite derivative exclusion.
+\end{enumerate}
+\end{theorem}
+
+A homogeneous solution can absorb a signed correction to any finite jet
+if it supplies enough strictly positive coefficients. We will prove the
+following positivity statement. Put $X=u/\sqrt v$.
+\begin{theorem}\label{2}
+For $T=1,3$ define
+\begin{equation}\label{1.4}
+ Q_T=X^T(1+u+u/v).
+\end{equation}
+For $T=2$ put
+\begin{equation}\label{1.5}
+ Q_2=X^3(7/9+u+1/u+v+1/v+u/v+v/u).
+\end{equation}
+Each $Q_T$ has strictly positive three-dimensional block coefficients
+at every point of $S_T$, with no other blocks. For any odd $T\geq5$,
+there is no positive homogeneous solution at $a=(3T+2)/2$ on $S_T$.
+\end{theorem}
+
+Permutation symmetry in \eqref{1.2} follows immediately for these
+functions at the dimensions \eqref{1.3}. Positivity is more subtle.
+The four-dimensional expansion \cite{DolanOsborn,DO2} of
+\eqref{1.4} has negative coefficients at arbitrarily large dimension
+and spin. The restriction of a four-dimensional block is positive.
+For the needed cancellations we derive a precise version of the
+dimensional reduction formula of Hogervorst \cite{Hogervorst} on our
+lattice. This also supplies a direct proof in this case of a formula
+proposed there on the basis of series checks. Other methods to simplify
+three-dimensional blocks include the fractional transforms of
+\cite{Song}. Our estimates concern the signs of the full sum over
+the two branching indices.
+
+The spectral assumption is deliberately restrictive. In particular it
+omits a conserved stress tensor in three dimensions. The question is
+one of four-point positivity in the scalar bootstrap, without the Ward
+identity of a local theory. Even in this setting the distinction between
+a finite and a full solution is essential.
+
+\section{Reduction to a homogeneous problem}\label{sec:2}
+
+We include the compactness argument to specify the finite-to-full
+implication used below. Write $\rho(z)=(1-\sqrt{1-z})/(1+\sqrt{1-z})$,
+$Z(r)=4r/(1+r)^2$ and $*=(1/2,1/2)$. In either the ordinary or
+radial expansion of a block the exponents are $(E\pm m)/2$ with
+$E=\Delta+j$ at level $j$ and $|m|\leq\ell+j$. All coefficients
+are nonnegative by radial quantization and positivity of the Fourier
+coefficients of the normalized Gegenbauer polynomials
+\cite{PRER,HR,PQR}. On $S_T$ both exponents are integers at least
+$T$. Only even radial levels occur.
+
+\begin{lemma}\label{3}
+Suppose that nonnegative spectra, with $c\geq0$, have central mass
+one, and each fixed Taylor coefficient of the crossing difference
+tends to zero. Then a subsequence converges to a full solution of
+mass one, possibly homogeneous. If neither type of full solution
+exists, there is a finite derivative functional strictly positive on
+the identity and all allowed crossing vectors.
+\end{lemma}
+\begin{proof}
+Put the central values of all ordinary monomials, including the
+constant, in a probability measure on exponents. On the diagonal
+$z=w=(1+s)/2$ the normalized monomials of $(4u)^{-a}G$ become
+$(1+s)^{E-2a}$. Thus $d_j=\int\binom{E-2a}{j}$ tends to zero for
+each odd $j$. The negative part of this binomial is bounded by
+$(2a)_j/j!$. Indeed the estimate on $E<2a$ is termwise. Between
+$0$ and $j-1$ in the upper argument the product of the absolute
+factors is at most $j!$, by splitting at the integer part. Hence
+\begin{equation}\label{2.1}
+ \int\left|\binom{E-2a}{j}\right|\leq2(2a)_j/j!+|d_j|.
+\end{equation}
+For any fixed order $k$, an odd $j>k$ therefore gives uniform
+integrability of $(1+E)^k$ along the tail of the sequence. This also
+applies to the mass distribution on primaries, since $\Delta\leq E$.
+Extract a diagonal subsequence of the central primary weights.
+There are only finitely many labels at bounded $\Delta$. No mass
+is lost and every jet passes to the limit, by the same energy
+estimate on its monomials. This reasoning only uses coefficients
+when the corresponding test has entered the truncation.
+
+In the limit, \eqref{2.1} with $d_j=0$ permits integration of
+\[
+ (1+s)^{E-2a}=(1-s)^{E-2a}
+        +2\sum_{j\ {\rm odd}}\binom{E-2a}{j}s^j,\qquad 0<s<1.
+\]
+The ordinary expansion converges everywhere on the positive diagonal
+below one. Blockwise equality there and radial positivity give normal
+convergence on the radial bidisc. The jets now imply analytic crossing.
+Finally, if at every finite order the origin is in the closed convex
+hull of the central-value-normalized crossing vectors including the
+identity, approximations to it satisfy the hypothesis. Otherwise
+finite-dimensional separation gives the claimed functional.
+\end{proof}
+
+\begin{lemma}\label{4}
+A normalized full solution requires $a\in T+\mathbb Z_{\geq0}$.
+For a homogeneous solution $M=2a-3T$ is a nonnegative integer and
+\begin{equation}\label{2.2}
+ G=u^T v^{T-a} P(u,v,1),
+\end{equation}
+where $P$ is symmetric and homogeneous of degree $M$ and its
+pure-power coefficient vanishes. In particular $M\geq2$.
+\end{lemma}
+\begin{proof}
+With $c=1$, the functions $(1-w)^aG(z,w)$ as $w\uparrow1$ have
+pointwise limit $(z/(1-z))^a$ for real $0<z<1$, by crossing and
+the gap. Positivity majorizes them locally uniformly in the $z$
+unit disc by values on the positive radius. The limit is therefore
+holomorphic there, with a zero of order at least $T$ at zero.
+
+For $c=0$ set $P=u^{-T}v^{a-T}G$. For fixed $0<w<1$ it extends to
+the $z$ plane cut from one, by the radial expansion including the
+gap at zero. Crossing fills that cut, including one. In
+$\operatorname{Re} z\leq1/2$, $1-|\rho(z)|$ is comparable to
+$|z|^{-1/2}$ at infinity. At the majorizing point $Z(|\rho(z)|)$
+real crossing and the gap bound $G$ by $O_w(|z|^{a-T})$.
+Consequently $P=O_w(|z|^{2a-3T})$ there and by crossing on the
+other half-plane. By interpolation and $z,w$ symmetry, $P$ is a
+polynomial of individual degrees at most $\lfloor M\rfloor$.
+It is a polynomial of total degree at most $\lfloor M\rfloor$ in
+$u,v$, by pairing monomials and using $z+w=1+u-v$. The two
+permutations give
+\[
+ P(u,v,1)=P(v,u,1)=v^M P(u/v,1/v,1).
+\]
+The last equality forces integral $M$ and gives full symmetry after
+homogenization. This restriction is related to rationality arguments
+for global conformal invariance \cite{GCI,NRT}.
+
+To eliminate the pure power, take the normalized angular average
+$A(r)$ at radii $r e^{\pm i\theta}$ with $\eta=\cos\theta$. It is
+an integral with measure $d\eta/2$ and $\lvert A(iR)\rvert\leq A(R)$
+for $0<R<1$, by positivity of the scalar radial coefficients. The
+monomial with exponents $i,j,k$ in $P$ contributes the average of
+\[
+ (4r)^{2(T+i)}D_-^{2j-(T+M)}D_+^{2k-(T+M)},\qquad
+ D_\pm=1+r^2\pm2r\eta .
+\]
+At $r=R$, with $\delta=1-R$, the integral is
+$O(1+|\log\delta|+\delta^{2-2(T+M)})$. At $r=\mathrm iR$ the
+two factors have identical modulus, giving
+$O(\delta^{1-2(T+i)})$. For $i=M$ there is constant phase and
+a matching lower bound from $|\eta|\leq\delta$. This term cannot
+be present. For $M=0$ the same argument eliminates the constant.
+\end{proof}
+
+In particular at $M=2$ the only possibility up to a scalar is
+\eqref{1.4}, with a positive multiplier by the lowest coefficient.
+Our exclusion for larger odd $T$ will use this fact.
+
+\section{A branching formula}\label{sec:3}
+
+Set $x=1/z-1/2$, $y=1/w-1/2$ and write
+\begin{equation}\label{3.1}
+ K_i(x)=z^i\,{}_2F_1(i,i;2i;z),\qquad
+ K_0=1,\qquad [F,U]=F(y)U(x)-F(x)U(y).
+\end{equation}
+These functions start with $x^{-i}$ at infinity and continue in
+steps of two. Expand $(x-y)G$ in the tensor basis $K_i(x)K_j(y)$
+and denote the coefficient at $(i,j)=(U-1,H)$ by $d_{H,U}$,
+$H\geq U$. Here and below we omit any identity. Equivalently,
+by the four-dimensional determinant formula
+\cite{DolanOsborn,DO2},
+\begin{equation}\label{3.2}
+ (x-y)g^{(4)}_{H+U,H-U}=\frac{[K_H,K_{U-1}]}{H-U+1},
+ \qquad p^{(4)}_{U,H-U}=(H-U+1)d_{H,U}.
+\end{equation}
+We need only formal expansions initially. For symmetric functions
+with the identical-field permutation and ordinary powers at least
+one in each variable, only even spins occur. This also follows by
+triangular subtraction at the leading homogeneous degree and using
+the sign under $(x,y)\mapsto(-x,-y)$.
+
+Put
+\[
+ c_j=4^{-j}\binom{2j}{j},\qquad N_j=j c_j,\qquad
+ \gamma_j=\frac{j^2}{4(4j^2-1)} .
+\]
+For a target $t,\ell$ set $h=t+\ell$, $\Delta=t+h$ and define
+\begin{align}
+ Z_s&=\frac{(2\ell+1)c_\ell c_s}{(2\ell+2s+1)c_{\ell+s}},
+ &w_0&=1,\qquad
+ \frac{w_b}{w_{b-1}}=16\gamma_{h-b}
+ \frac{(2b-1)(\Delta-1-b)}{b(2\Delta-3-2b)}, \label{3.3}\\
+ m_{b,s}&=\frac{N_{J+s}N_{n-1-s}}{N_J N_{n-1}}
+       \frac{N_h N_{t-1}}{N_{h+s}N_{t-1-s}},
+ &n&=t-b,\qquad J=n+\ell . \label{3.4}
+\end{align}
+On either axis set $m_{b,s}=1$ by cancellation. Off the axes it
+vanishes when $n-1-s=0$.
+
+\begin{lemma}\label{5}
+The three-dimensional coefficients are
+\begin{equation}\label{3.5}
+ c_\ell p_{t,\ell}=
+ \sum_{\substack{b,s\geq0\\b+s\leq t-1}}
+ B_{b,s}\,d_{h-b+s,t-b-s},\qquad
+ B_{b,s}=16^{-b}w_b Z_s m_{b,s}.
+\end{equation}
+All entries of this transformation are nonnegative.
+\end{lemma}
+
+\begin{proof}
+With $D_x=(x^2-1/4)\partial_x$ and $C_x=\partial_x D_x$, the
+hypergeometric series gives
+\begin{align}
+ C_xK_i&=i(i-1)K_i,\qquad
+ xK_i=K_{i-1}+\gamma_iK_{i+1},\nonumber\\
+ D_xK_i&=-i K_{i-1}+(i-1)\gamma_iK_{i+1}. \label{3.6}
+\end{align}
+The shifts are used at $i\geq1$. In these variables the
+three-dimensional quadratic Casimir is
+\[
+ \mathcal C=C_x+C_y+\frac{D_x-D_y}{x-y},\qquad
+ \chi=h(h-1)+t(t-2)
+\]
+with the indicated eigenvalue on the target block.
+
+Let the right side of \eqref{3.5} act on
+$(x-y)(\mathcal C-\chi)G$, meaning that the coefficients are
+taken directly in this antisymmetric expression. It gives zero.
+Indeed for the input $K_i(x)K_j(y)$ in $G$, set
+$i=t-b-s$, $j=h-b+s$ and $L=i(i-1)+j(j-1)-\chi$. The required
+cancellation is
+\begin{align}
+ 0={}&(L-i) B_{b,s}+(L+i-1)\gamma_i B_{b-1,s-1}\nonumber\\
+    &-(L-j)B_{b,s-1}-(L+j-1)\gamma_j B_{b-1,s}. \label{3.7}
+\end{align}
+Negative indices mean zero. Only these inputs can contribute,
+by the shifts in \eqref{3.6} and the ordering of the two
+slots. For an explicit verification put $R(x)=(x+1/2)/x$,
+$g(b)=b(2b-2\Delta+3)$, $f(s)=s(2s+2\ell+1)$. The four linear
+factors in order are $g(b)+f(s)$, $g(b-1/2)+f(s-1/2)$,
+$g(b)+f(s-1/2)$ and $g(b-1/2)+f(s)$. Divide by $B_{b,s}$
+before taking boundary limits. The two single-step ratios are
+\begin{align*}
+ S_{b,s}&=\frac{B_{b,s-1}}{B_{b,s}}=
+ \frac{s(\ell+s+1/2)}{(s-1/2)(\ell+s)}
+ \frac{R(i-1)R(j+b-1)}{R(j-1)R(i+b-1)},\\
+ A_{b,s}&=\frac{B_{b-1,s}}{B_{b,s}}=
+ \frac{b(2\Delta-3-2b)}{\gamma_J(2b-1)(\Delta-1-b)}
+ \frac{R(j)R(i-1)}{R(J)R(n-1)}.
+\end{align*}
+Substitution gives
+\[
+ L-i-(L-j)S_{b,s}=(L+j-1)\gamma_j A_{b,s}
+ -(L+i-1)\gamma_i S_{b,s} A_{b,s-1}
+\]
+by clearing factors. On the axes the surviving two terms cancel
+directly by \eqref{3.3}, and at the origin $L=i$.
+
+To justify division and separate accidental Casimir degeneracies,
+first shift both input powers and all half-twists by the same
+small generic positive $\epsilon$. Continue $c_j$ by the gamma
+quotient. The summation range still uses the original integral
+$t$. The eigenvalue difference for distinct dimensions has
+nonzero slope in $\epsilon$ and at fixed dimension the spins are
+separated. Hence the functional kills every other block. On the
+target, terms with $b>0$ have too low a degree and those with
+$b=0$, $s>0$ exceed its highest angular frequency. The leading
+Legendre polynomial has outer Fourier coefficient $c_\ell$,
+as required. At every fixed order the block expansions are
+continuous as $\epsilon\downarrow0$ by the ordinary positive-level
+Casimir recursion \cite{HR} strictly above the three-dimensional
+unitarity bounds. The ratios in \eqref{3.4} have precisely the
+stated limits. This proves \eqref{3.5}.
+\end{proof}
+
+In particular, restriction of each block in \eqref{3.2} with
+$U\geq T$ gives a positive sum supported on $S_T$. For this
+conclusion and all the explicit functions below, once every
+formal coefficient is nonnegative, convergence follows from
+ordinary positivity. The diagonal series of the original function
+converges up to $z=w<1$. Regrouping the nonnegative ordinary powers
+then gives normal convergence on the radial bidisc.
+
+\section{The signed four-dimensional expansion}\label{sec:4}
+
+For odd $T$ write
+\[
+ F_T=(x^2-1/4)^{-T/2},\qquad U_T=x F_T,\qquad
+ \widehat f_T(k)=4^{k-1}[K_k]F_T,\quad
+ \widehat g_T(k)=4^k[K_k]U_T .
+\]
+The first function has odd indices and the second has even indices.
+The coefficients at $T=1$ are
+\begin{equation}\label{4.1}
+ \widehat f_1(2i+1)=c_i^2/c_{2i},\qquad
+ \widehat g_1(2i)=\frac{4i-1}{2i-1}\frac{c_i^2}{c_{2i}}
+ \qquad (i\geq0).
+\end{equation}
+Indeed for $k\geq1$ the coefficient at $K_k$ is extracted by taking
+the $x^{-1}$ coefficient after multiplication by
+$P_{k-1}(2x)/\binom{2k-2}{k-1}$, where $P_j$ is the Legendre
+polynomial. This follows by formal self-adjointness of $C_x$ and
+the leading power. For $F_1$ use the arcsine average of
+$1/(x-\xi/2)$ over $-1<\xi<1$. The averages of $P_{2i}(\xi)$
+and $\xi P_{2i-1}(\xi)$ are $c_i^2$ and
+$2i c_i^2/(2i-1)$, respectively, by factoring the Legendre
+generating function and using the three-term recurrence.
+The constant of $U_1$ is one. To raise $T$ use
+\begin{align}
+ C_x F_T&=T(T-1)F_T+\tfrac14 T^2 F_{T+2},\nonumber\\
+ C_x U_T&=(T-1)(T-2) U_T+\tfrac14 T^2 U_{T+2}.\label{4.2}
+\end{align}
+
+For \eqref{1.4} a direct calculation gives
+\[
+ (x-y)Q_T=[F_T,U_T-2U_{T+2}].
+\]
+Thus, with $q_T=2\widehat g_{T+2}-\widehat g_T$, define
+\begin{equation}\label{4.3}
+ D(H,U)=4^{H+U-2}d_{H,U}=
+ \begin{cases}
+ -\widehat f_T(H)q_T(U-1),&H\text{ odd},\\
+ q_T(H)\widehat f_T(U-1),&H\text{ even}.
+ \end{cases}
+\end{equation}
+For $T=1,3$ this is positive for $U=T$ and for every even $U>T$,
+and negative for each odd $U>T$. Indeed the multiplier of
+$\widehat g_T(k)$ in $q_T(k)$ at even $k\geq T-1$ is
+$8\big(k(k-1)-(T-1)(T-2)\big)/T^2-1$.
+All entries with $U<T$ vanish.
+
+It suffices to prove positivity for $Q_1,Q_3$.
+For $Q_2$ one has
+\begin{equation}\label{4.4}
+ (x-y)Q_2=(7/9+2)[F_3,U_3]+[F_5,U_3]-3[F_3,U_5]-2[F_1,U_3].
+\end{equation}
+In $(x-y)(Q_2-Q_3)$, consider the coefficient of $[K_k,K_l]$
+before ordering, with odd $k\geq3$ and even $l\geq2$. Dividing
+by the positive coefficient in $[F_3,U_3]$ gives, by
+\eqref{4.2},
+\[
+ \tfrac49(A-B)-\frac1{2A},\qquad A=k(k-1),\qquad B=l(l-1).
+\]
+This has the sign of $k-l$. The term with $k=1$ comes from the
+last summand of \eqref{4.4} and has negative sign for every
+even $l\geq2$. Reordering therefore gives a strictly positive
+four-dimensional expansion on $S_2$. By lemma~\ref{5}
+the same is true in three dimensions.
+
+For $T=1,3$, \eqref{3.5} becomes
+\begin{equation}\label{4.5}
+ 4^{\Delta-2}c_\ell p_{t,\ell}
+ =\sum_{b=0}^{t-T}w_b\,\mathcal A_b,\qquad
+ \mathcal A_b=\sum_{s=0}^{n-T}Z_s m_{b,s}D(J+s,n-s).
+\end{equation}
+We first bound the inner sum and then deal with a residual negative
+scalar contribution by pairing two adjacent values of $b$.
+
+\section{Positivity of the angular sums}\label{sec:5}
+
+In this section the only exceptional case for the lower bound is
+$T=3$, $\ell=0$, $n\geq5$ odd. To treat the tails of the inner sum
+in \eqref{4.5}, first omit its nonnegative endpoint $s=n-T$.
+When $n=T$ keep just that endpoint, which is strictly positive.
+For $n>T$ replace $m_{b,s}$ on the remaining interval by
+\begin{equation}\label{5.1}
+ m_{\infty,s}=\frac{N_{J+s}N_{n-1-s}}{N_J N_{n-1}} .
+\end{equation}
+The ratio of the actual weight to this comparison weight starts at
+one and is nondecreasing in $s$, since $N_{j+1}/N_j=(j+1/2)/j$
+decreases. Summation by parts expresses the actual sum as the
+comparison sum plus nonnegative multiples of proper tails of the
+comparison sum. We will prove that all proper tails are nonnegative.
+The full comparison sum will also be positive except possibly in
+the indicated scalar case.
+
+Define
+\[
+ P_i=N_{2i+1}\widehat f_T(2i+1),\quad
+ V(i)=N_{2i}q_T(2i)/P_{i-1},\qquad
+ p_i^0=(2i+1/2)c_i^2,\quad H(i)=i(i+1/2).
+\]
+Here $V(i)$ is used for $i\geq(T+1)/2$. From
+\eqref{4.1} and \eqref{4.2} one finds
+\begin{align}
+ T=1:\qquad P_i&=p_i^0,&
+ V(i)&=64i^2-32i+6+\frac{20}{3(4i-3)}+\frac{1}{3i},
+ \label{5.2}\\
+ T=3:\qquad P_i&=16p_i^0 H(i),&
+ 9V(i)&=64i^2+32i-10+\frac{76}{4i-3}-\frac{27}{i-1}.
+ \label{5.3}
+\end{align}
+In both cases $V$ is positive and increasing. The sequence $p_i^0$
+increases from $1/2$ to $2/\pi$ with decreasing consecutive ratios,
+as seen from $c_{i+1}/c_i=(i+1/2)/(i+1)$ and Stirling's formula.
+
+A tail starting at a positive entry can be bounded by keeping that
+entry and estimating the rest. For a tail starting at a negative entry
+$s_0$ write
+\[
+ n=s_0+2B+T,\qquad d=(T-1)/2,\qquad
+ D_0=s_0+\ell/2,\qquad A=B+d+D_0 .
+\]
+Here $B$ is a positive integer. Pair $s=s_0+2j$ with $s+1$,
+$0\leq j<B$, and put $\alpha=A+j$, $\beta=B+d-j$.
+The negative source has $J+s=2\alpha+1$ and $n-s-1=2\beta$.
+Multiplying the pair by $N_JN_{n-1}$ gives exactly
+\begin{equation}\label{5.4}
+ P_\alpha P_{\beta-1}\big\{ Z_{s+1}\big(V(\alpha+1)-V(\beta)\big)
+                  -(Z_s-Z_{s+1}) V(\beta)\big\}.
+\end{equation}
+The consecutive ratio
+\begin{equation}\label{5.5}
+ \frac{Z_{s+1}}{Z_s}=\frac{s+1/2}{s+1}
+                  \frac{\ell+s+1}{\ell+s+3/2}
+\end{equation}
+is less than one and increases with $s$ and with $\ell$.
+
+\subsection{Lowest twist two}
+
+For $T=1$, divide the brace in \eqref{5.4} by $Z_s$.
+By monotonicity it is at least
+\[
+ r_j=\frac{4j+1}{4j+3}V(B+j+1)-V(B-j).
+\]
+The sequence $r_j$ is increasing, with at most one sign change.
+The factors $Z_s(4j+1)P_\alpha$ are nondecreasing by
+\eqref{5.5}. Thus it suffices to prove
+\begin{equation}\label{5.6}
+ \sum_{j=0}^{B-1}p^0_{B-1-j}
+ \left(\frac{V(B+j+1)}{4j+3}-\frac{V(B-j)}{4j+1}\right)>0 .
+\end{equation}
+Indeed one may compare the removed factors to their value at the
+first nonnegative term.
+
+For the loss from the change of denominator use $V(B)\leq64B^2$,
+$p_i^0\leq2/\pi$ and the alternating arctangent series. The loss is
+at most $32B^2$. The gain from the change of argument uses
+$V(B+j+1)-V(B-j)\geq128B(2j+1)$ by \eqref{5.2}, since the
+positive fractional remainder is at most seven. For $B\geq2$ use
+$p^0_i\geq5/8$ for $i\geq1$ and omit the last gain. The result
+is at least
+\[
+ 80 B\left(\frac13+\frac{3(B-2)}7\right).
+\]
+This exceeds $32B^2$ for $B\geq19$. Direct rational summation of
+\eqref{5.6} for $1\leq B\leq18$ gives positive values throughout.
+This proves strict positivity in \eqref{4.5} for $T=1$.
+
+\subsection{Lowest twist six}
+
+For $T=3$ divide the sum of \eqref{5.4} by the absolute value
+of its first negative contribution,
+$Z_{s_0}P_A P_B V(B+1)$. Call the sums of the two nonnegative
+quantities inside this difference the gain and the loss, including
+all weights and this normalization. The loss is at most one since
+$P_{A+j}P_{B-j}\leq P_A P_B$ by log concavity and $V$ increases.
+If $s_0=0$ it is at most $1-Z_1+Z_2\leq7/8$, by the alternating
+sum and \eqref{5.5}. If also $\ell=0$ it is at most
+$\pi/4<11/14$ since $Z_s=1/(2s+1)$.
+
+For the gain use $p_{B-j}^0/p_B^0\geq5\pi/16>49/50$ and
+\eqref{5.3}, whose fractional remainder increases. A lower
+bound is
+\begin{align}
+ L_{D_0}(B)\sum_{j=0}^{B-1} H_j(D_0)
+            (2j+1+D_0)\frac{Z_{s_0+2j+1}}{Z_{s_0}},\qquad
+ L_e(B)&=\frac{49}{50}\frac{64(2B+e+7/2)}{9V(B+1)},\nonumber\\
+ H_j(e)&=\frac{H(B+1+e+j)H(B-j)}{H(B+1+e)H(B)}.
+ \label{5.7}
+\end{align}
+For $D_0\geq1$ we may replace $D_0$ by one everywhere outside
+the $Z$ ratio. In fact
+\[
+ (2B+D_0+7/2)(2j+1+D_0)=(\alpha+5/4)^2-(\beta+1/4)^2.
+\]
+The logarithmic derivative of the product including $H_j(D_0)$
+is at least $2/(\alpha+5/4)-2j/(\alpha A)>0$.
+
+If $s_0\geq1$, then $(2j+2)Z_{s_0+2j+1}/Z_{s_0}$ is at least
+$3(2j+2)/(4j+5)\geq6/5$, using $\ell=0$, $s_0=1$ in the ratio.
+If $s_0=0$ and $\ell\geq2$ it is at least $6/7$, using $\ell=2$
+in \eqref{3.3}. To check the resulting bounds let
+$S_e(B)=\sum_{j=0}^{B-1} H_j(e)$. Direct summation gives
+\begin{align*}
+ S_1(B)&=\frac{(B+1)(2B+3)(32B^2+90B+67)}
+                  {30(B+2)(2B+1)(2B+5)},\\
+ S_0(B)&=\frac{16B^2+36B+23}{15(2B+3)}.
+\end{align*}
+The inequality
+\begin{equation}\label{5.8}
+ \tfrac67 L_1(B) S_1(B)>\tfrac78
+\end{equation}
+holds for $B\geq1$ by clearing denominators and expanding in
+$B-1$ with positive coefficients. Replacing $6/7$ by $6/5$
+makes this lower bound greater than one. All these tails are
+therefore positive.
+
+For $D_0=0$ the last factor including $2j+1$ in \eqref{5.7}
+is $r_j=(2j+1)/(4j+3)$. Use $H_j(0)\leq1$ to obtain, for $B\geq32$,
+\begin{equation}\label{5.9}
+ L_0(B)\left(r_{12} S_0(B)-\sum_{j=0}^{11}(r_{12}-r_j)\right)
+ >\frac{11}{14}-\frac3{10}.
+\end{equation}
+Again the numerator after clearing positive denominators has
+positive coefficients in $B-32$. For $1\leq B\leq31$ direct
+rational summation of \eqref{5.4} gives a normalized value
+greater than $-3/10$. Thus all proper comparison tails are positive,
+and in the exceptional case summation by parts gives
+\begin{equation}\label{5.10}
+ \mathcal A_b>-\tfrac3{10}|D(n,n)|,\qquad
+ \ell=0,\quad n\geq5\ \text{odd}.
+\end{equation}
+
+\subsection{Pairing adjacent levels}
+
+For each exceptional $b$ use $b+1$, where the first angular entry
+is positive and the remaining tail is nonnegative. The pairs are
+disjoint. From \eqref{3.3} and \eqref{4.2},
+\begin{align}
+ \frac{w_{b+1}}{w_b}
+ &=16\gamma_{n-1}\frac{(2b+1)(2n+b-2)}{(b+1)(4n+2b-5)}
+ >\frac{2b+1}{2(b+1)},\nonumber\\
+ R_n=\frac{D(n-1,n-1)}{|D(n,n)|}
+ &=\frac{\widehat f_3(n-2)}{\widehat f_3(n)}
+ =\frac{(n-3)(2n-5)(2n-3)}{4n(n-2)^2}.
+ \label{5.11}
+\end{align}
+For $n\geq9$ the ratio $R_n>3/5$, which suffices by
+\eqref{5.10}. For the remaining two values write $E_n$ for
+the full comparison sum divided by $|D(n,n)|$, omitting the endpoint
+as before, and $A_n$ for the actual $\mathcal A_0/|D(n,n)|$
+including the endpoint at $t=n$. The required small sums are
+\[
+\begin{array}{c|ccc}
+ n&R_n&E_n&A_n\\\hline
+ 5&7/18&-21389/80514&-39608/189783\\
+ 7&99/175&-4228091/15372500&-630132992/2821203125
+\end{array}
+\]
+For $b\geq1$ use $E_n+3R_n/4>0$. At $b=0$ use
+$A_n+w_1 R_n>0$, which at $n=5$ gives $632/316305$.
+This proves strict positivity for all spins and levels of $Q_3$.
+Together with \eqref{4.4} this proves the positive part of
+theorem~\ref{2}.
+
+\section{Exclusions and exact finite witnesses}\label{sec:6}
+
+For odd $T\geq5$ and $M=2$, lemma~\ref{4} reduces
+the question to $Q_T$. For $T\geq49$ the scalar angular average
+after division by $(16r^2)^T$ has coefficient $32-2T/3<0$ at
+$r^2$. Indeed $X=16r^2/(D_-D_+)$ and the angular mean of
+$\eta^2$ is $1/3$. For the remaining 22 odd integers it suffices
+to evaluate a single primary coefficient. The result is
+\begin{equation}\label{6.1}
+ p_{T+6,0}<0\qquad (T=5,7,\ldots,47).
+\end{equation}
+For reproducibility here is the entire finite sign test in terms of
+the functions above. Initialize the two arrays in \eqref{4.1}
+on indices through $T+6$. For $j=1,3,\ldots,T-2$ multiply the odd
+entry at $k$ by $4(k(k-1)-j(j-1))/j^2$ and the even entry at $k$
+by $4(k(k-1)-(j-1)(j-2))/j^2$. Multiply each final even entry by
+$8(k(k-1)-(T-1)(T-2))/T^2-1$. Insert the signed products
+\eqref{4.3} in \eqref{4.5} at $t=T+6$, $\ell=0$, using
+$0\leq b\leq6$, $0\leq s\leq6-b$. All 22 rational sums are
+strictly negative. This completes theorem~\ref{2}.
+
+\begin{lemma}\label{6}
+At each finite order the three-dimensional blocks on $S_T$ span
+all symmetric Taylor jets at $*$.
+\end{lemma}
+\begin{proof}
+By lemma~\ref{5} and convergence it suffices to use the
+four-dimensional blocks. Multiplication by $x-y$ identifies
+symmetric jets through $N$ with antisymmetric jets through $N+1$.
+For fixed $i$ the $i$-th derivative in $z$ of $K_k$ at $1/2$,
+divided by its value there, is
+$(2\sqrt2 k)^i+O_i(k^{i-1})$ as $k\to\infty$. Indeed
+\[
+ K_k=(4\rho)^k{}_2F_1(1/2,k;k+1/2;\rho^2)
+\]
+has a hypergeometric factor at least one there, with uniformly
+bounded derivatives on compact subdiscs. An annihilator of all
+the determinants in \eqref{3.2} has a highest nonzero
+antisymmetric symbol. Divide by the two central values and take
+$U\to\infty$, $H/U\to v>1$ with $H-U$ even. After division by the
+highest power of $U$, the symbol must vanish at $(1,v)$ for
+every $v>1$, which is impossible.
+\end{proof}
+
+\begin{proof}[Proof of theorem~\ref{1}]
+For integral $a\geq T$ use $W_a=1+u^a+(u/v)^a$, the generalized
+free scalar solution \cite{FKPS}. Its spectrum is supported on
+$S_T$. Lemma~\ref{4} excludes every other normalized
+full solution in the sense of external dimensions. At $a=a_T$
+use $Q_T$ from theorem~\ref{2} as a homogeneous solution.
+At $a=a_T+j$, $j$ a positive integer, multiply by $W_j$.
+This preserves each strictly positive coefficient through the
+identity in $W_j$.
+
+For the product assertion one may take tensor products of the two
+scalar pair states in each pair of exchanged unitary modules.
+At each energy decompose orthogonally into translation descendants
+and primary complements for the diagonal conformal generators.
+Scalar pair covariance fixes the projection into each primary
+module up to its leading coupling. Adjointness gives the squared
+coupling times the corresponding block, hence nonnegativity.
+The spins are bounded by the sum of constituent spins at that
+energy. The identical-field permutation preserves even spin, and
+the ordinary powers add, so positivity precludes any new exponents
+off the lattice. Normal convergence follows on the diagonal.
+
+By lemma~\ref{6} a finite signed sum can cancel the full
+identity jet through $N$. Add a sufficiently large multiple of
+the homogeneous solution to absorb its negative coefficients.
+This does not change the crossing equations. Positive cubature
+\cite{BT} applied to the central mass and finitely many jets gives
+a finite positive witness on the same spectrum. If a sequence had
+bounded central mass as $N\to\infty$, division by that mass and
+lemma~\ref{3} would give a full solution with nonzero identity
+coefficient. Thus the infimum diverges. In the remaining cases
+$M$ is either nonintegral or below two. Lemmas~\ref{3}
+and~\ref{4} give strict exclusion.
+\end{proof}
+
+\section{Conclusion}\label{sec:7}
+
+The three-dimensional sign problem requires two cancellations.
+For positive spin the redistribution over angular momenta suffices.
+For a scalar on the third lattice one also needs the neighboring
+radial contribution. Keeping these effects resolves the finite
+and full feasibility problems separately. The exact finite witnesses
+can keep the primary labels on a fixed closed discrete set, with
+unbounded central mass. The classification at higher minimum twist
+requires further sign results for the higher-degree permutation
+polynomials. An independent question is how quickly the least mass
+can grow, since the absorption argument alone gives no rate.
+\input{references.tex}
+\end{document}

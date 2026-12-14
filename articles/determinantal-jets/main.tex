@@ -1,0 +1,1129 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{jheppub}
+\usepackage{amsthm,mathtools,booktabs,microtype}
+\usepackage{hyperref}
+\makeatletter
+\renewcommand{\@fpheader}{}
+\makeatother
+\renewcommand{\afterLogoSpace}{}
+\toccontinuoustrue
+\renewcommand{\beforetochook}{\vspace{2em}\thispagestyle{empty}}
+\renewcommand{\afterTocRuleSpace}{\clearpage}
+\setcounter{tocdepth}{1}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,
+ pdfborder={0 0 0}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\La}{\Lambda}
+\newcommand{\T}{^{\mathsf t}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\slh}{\widehat{\mathfrak{sl}}_2}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\bmC}{\boldsymbol{\nu}}
+\newcommand{\xx}{\mathbf x}
+\newcommand{\yy}{\mathbf y}
+\newcommand{\ZZ}{\mathbf Z}
+\newcommand{\YY}{\mathbf Y}
+\newcommand{\vv}{\mathbf v}
+\newcommand{\ct}{\operatorname{ct}}
+\newcommand{\ep}{\varepsilon}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1.1em}
+\raggedbottom
+\title{Determinantal jets and reflection equations}
+\author{Wentao Zeng}
+\preprint{13 December 2026}
+
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Hilb}{\operatorname{Hilb}}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\bS}{\overline S}
+\newcommand{\sfg}{\mathsf g}
+\abstract{We determine the ideal of a matrix orbit over a truncated
+polynomial ring by bounding the pole orders of all minors. The proof
+contracts the equations of a nilpotent orbit closure with two free
+matrices. A single determinant identity controls both the tensor
+relations and the contractions of the orbit equations. In particular,
+the ordinary jets of a maximal-minor scheme have rational
+singularities. We use the result to prove freeness over the scalar
+parameters for all even truncations of a two-dimensional reflection
+equation. In arbitrary dimension we prove flatness along dense open
+subsets of all components of the zero fibre. The exact obstruction
+to the predicted character is a module supported away from those
+subsets.}
+\keywords{Jet schemes, nilpotent orbits, invariant theory, reflection algebras}
+\hypersetup{pdfauthor={Wentao Zeng},
+  pdftitle={Determinantal jets and reflection equations}}
+\input{mathchars.tex}
+\begin{document}
+\maketitle
+
+\section{Introduction}
+
+Let $x$ be a formal parameter, put $t=x^2$ and write
+$\overline S=S(-x)$. The first $2\ell$ coefficients of the equation
+\begin{equation}\label{1.1}
+ S(x)\overline S-h\,\frac{S(x)-\overline S}{x}=w(t)\id
+\end{equation}
+define an affine scheme over the space of $h,w_0,\ldots,w_{\ell-1}$.
+Here $S$ is an $m$ by $m$ matrix and $w(t)=\sum_{i=0}^{\ell-1}w_it^i$.
+The scalar $h$ permits elimination of all odd-indexed coefficients
+of $S$ on the open set $h\ne0$. The fibre $h=0$ occurs in a
+commutative comparison for singular rational reflection algebras
+\cite{PBW,Range}. In its further fibre $w=0$ even the trace of
+$S(0)$ is nilpotent. Keeping all coefficients of the given equations
+is essential to the comparison.
+
+For $m=2$ the traceless part of \eqref{1.1} consists of the
+maximal minors of a $2$ by $4$ matrix over $\C[t]/t^\ell$.
+This observation leads to our first question. Which equations
+generate the ideal of the closure of a matrix orbit over a truncated
+polynomial ring? Elementary divisors give conditions on the orders
+of minors. We show that all relations follow from the corresponding
+coefficient equations.
+
+Let $\lambda$ be a partition of $n>0$, let $L\ge\lambda_1$ and put
+$s_q=\sum_{i=1}^q\lambda_i$, with missing parts equal to zero.
+Take independent $a$ by $b$ matrices $M_i$ and set
+\begin{equation}\label{1.2}
+ M(z)=\sum_{i=0}^{L-1}M_i z^{-1-i},\qquad
+ I_\lambda=\big([z^{-d}]\La^qM(z):d>s_q,\
+                       1\le q\le\min(a,b)\big).
+\end{equation}
+We use $\La^q$ for the matrix of all minors of order $q$. Denote by
+$X_\lambda$ the reduced orbit closure of a nilpotent endomorphism of
+Jordan type $\lambda$ in $\End(\C^n)$.
+
+\begin{theorem}\label{1}
+Let $P,Q$ be independent matrices of sizes $a$ by $n$ and $n$ by $b$.
+The map $M_i\mapsto PT^iQ$ gives an isomorphism
+\begin{equation}\label{1.3}
+ \C[M_i]/I_\lambda\ \simeq\
+ \big(\C[X_\lambda]\otimes\C[P,Q]\big)^{\GL_n}.
+\end{equation}
+The group acts by simultaneous change of basis on the middle space.
+The ring is a normal Cohen--Macaulay domain with rational
+singularities. When $\lambda$ has at most $\min(a,b)$ parts it is
+the coordinate ring of the closure of the left and right orbit of
+$\diag(z^{L-\lambda_i})$ for $z^LM(z)$ modulo $z^L$.
+In ordinary degree $\deg M_i=1$ its graded character under row
+and column operations is the product of the graded characters of the
+classical matrix varieties of ranks at most $\lambda'_i$, for
+$1\le i\le\lambda_1$.
+\end{theorem}
+
+For $\lambda=(L^r)$ this gives the principal component of the jets
+of the locus of rank at most $r$. For $r=\min(a,b)-1$ the displayed
+generators are precisely the original equations for the jets.
+Orbit descriptions of matrix arcs, equations on closed points and
+Hilbert series of principal components appear in
+\cite{Docampo,CZ,XZ}. In particular, the ordinary Hilbert series in
+the rectangular case is the product formula of \cite{XZ}.
+The issue in \eqref{1.3} is the kernel of the substitution, including
+relations supported on the boundary of the orbit. We use the orbit
+ideal theorem of \cite{Weyman,Huang} and the two fundamental theorems
+of invariant theory in tensor form \cite{Weyl,Procesi}. The proof
+works directly in the quotient by \eqref{1.2}.
+
+Write $\cD_{m,\ell}$ for the coordinate ring of \eqref{1.1} modulo
+$x^{2\ell}$, with $S$ of degree less than $2\ell$, and put
+\begin{equation}\label{1.4}
+ \cP_\ell=\C[h,w_0,\ldots,w_{\ell-1}],\quad
+ \cB_{m,\ell}=\cD_{m,\ell}/(w),\quad
+ \cZ_{m,\ell}=\cB_{m,\ell}/(h).
+\end{equation}
+The mode degrees of $S_i,w_j,h$ are $i+1,2j+2,0$, respectively.
+Let $\cF_{m,\ell}$ be the polynomial ring on $\ell$ independent
+matrices in mode degrees $1,3,\ldots,2\ell-1$, with conjugation by
+$\GL_m$.
+
+\begin{theorem}\label{2}
+For $m\le2$ and every $\ell\ge1$, $\cD_{m,\ell}$ is free over
+$\cP_\ell$ and $\cZ_{m,\ell}$ has the graded character of
+$\cF_{m,\ell}$. For all $m$ the reduced zero fibre is equidimensional
+of dimension $\ell m^2$. The family is flat over $\cP_\ell$ at
+the generic point of every component of the zero fibre. In mode
+degree, with or without the conjugation action,
+\begin{equation}\label{1.5}
+ \operatorname{ch}\cZ_{m,\ell}
+   =\operatorname{ch}\cF_{m,\ell}
+     +\operatorname{ch}(0:_{\cB_{m,\ell}} h).
+\end{equation}
+The last summand is supported in dimension at most $\ell m^2-1$.
+It vanishes if and only if $\cB_{m,\ell}$ satisfies Serre's
+condition $S_1$.
+\end{theorem}
+
+In the first truncation $\cZ_{m,1}$ is the ring defined by
+$K^2=0$ and $[K,J]=0$. Already here the reduced components
+have a common dimension while their scheme structures carry
+different multiplicities. We determine the generic lengths of all
+components for arbitrary $\ell$ in section~6.
+
+\section{Equations on the middle space}
+
+We work in characteristic zero. For a matrix over any coefficient
+ring, saying that its poles have order at most $d$ means that
+multiplication by $z^d$ gives a power series. In particular, a
+determinant bound always refers to equations on coefficients.
+
+\begin{lemma}\label{3}
+For an $n$ by $n$ matrix $T$, the equations of $X_\lambda$ are
+generated by
+\begin{equation}\label{2.1}
+ \det(z-T)=z^n,\qquad
+ [z^{-d}]\La^p(z-T)^{-1}=0\quad(d>s_p,\ 1\le p\le n).
+\end{equation}
+The resolvent is expanded in $z^{-1}$.
+\end{lemma}
+
+\begin{proof}
+A Jordan block of size $u$ has one nonunit elementary divisor
+$z^u$ for $z-T$. Thus the orbit satisfies the equations. Conversely
+use the orbit ideal theorem of \cite{Weyman}, in the form recalled
+in \cite{Huang}. Besides characteristic coefficients
+we need, for $d=s_i-i+1$ and $i\le\min(d,n-d)$, the irreducible
+summand of highest weight $(1^i,0^{n-2i},(-1)^i)$ in the span of
+the $d$-minors of $T$. Up to a choice of Borel its highest vector is
+\begin{equation}\label{2.2}
+ \sum_{|K|=d-i}\det T_{(I,K),(J,K)}
+\end{equation}
+for the first and last $i$ indices $I,J$. The lists in the
+subscripts are concatenated, with $K$ increasing and disjoint from
+$I$ and $J$. This is the partial contraction of the matrix of
+$d$-minors. It is nonzero since a monomial pairing $I$ with $J$ and
+fixing $K$ determines that summand.
+
+By complementary minors,
+$\det(z-T)\det((z-T)^{-1}_{I,J})$ is, up to sign, the minor with
+rows $J^c$ and columns $I^c$ of $z-T$. Its coefficient of
+$z^{n-i-d}$ is \eqref{2.2} up to an overall sign. Indeed the
+retained diagonal $z$ entries are precisely the complement of
+$I\cup J\cup K$, and simultaneous permutations of the middle
+indices in the two lists have positive sign. Modulo the first
+equation of \eqref{2.1} this coefficient comes from the pole
+$i+d=s_i+1$. Conjugation generates the entire required summand.
+\end{proof}
+
+For use in contractions introduce a formal evaluation rule. An open
+path with ends given by row $\alpha$ of $P$ and column $\beta$ of
+$Q$, and with $i$ copies of $T$ along it, has value
+$(M_i)_{\alpha\beta}$. Put $M_i=0$ for $i\ge L$. A closed path
+$\tr T^i$ has value zero for $i>0$ and $n$ for $i=0$. Paths multiply.
+We use these rules in
+\[
+ A_\lambda=\C[M_0,\ldots,M_{L-1}]/I_\lambda .
+\]
+In this notation a prime on $P$ or $Q$ permits a list of arbitrary
+rows $P_\alpha T^e$ or columns $T^fQ_\beta$, respectively. There
+may be repetitions and the shifts may vary from one end to the next.
+
+\begin{lemma}\label{4}
+Suppose $R(T)=(s-T)U(T)$ in a formal power series ring with $s$
+in the maximal ideal and $U$ a unit. For $q$ primed rows and
+columns, the expression
+\begin{equation}\label{2.3}
+ s^{s_q}\det(P'R(T)^{-1}Q')
+\end{equation}
+is regular under the open path rule whenever $s$ is a formal
+coordinate. The same holds over a power series extension of
+$A_\lambda$.
+\end{lemma}
+
+\begin{proof}
+In each entry only powers $T^i$ with $i<L$ matter. Use
+\[
+ \frac{T^r}{s-T}=\frac{s^r}{s-T}-
+                   \sum_{i=0}^{r-1}s^{r-1-i}T^i .
+\]
+The matrix inside the determinant is a sum of a regular matrix
+and a matrix obtained from $M(s)$ by regular row and column maps,
+including the common factor $U(s)^{-1}$. One may first truncate
+$U(T)^{-1}$ at $T^{L}$ in this calculation. Expanding in minors of
+the two summands and using Cauchy--Binet gives the bound, since
+$s_j\le s_q$ for $j\le q$. We put $s_0=0$ and use the determinant
+one in size zero.
+\end{proof}
+
+\section{Contraction of all relations}
+
+We give the kernel argument in detail. For a free $T$ the invariant
+ring is generated by the positive traces and open paths by the
+first fundamental theorem. In any multidegree, label and polarize
+all copies of the three matrices. Invariant tensors are spanned by
+pairings of dual slots with vector slots. Two pairings giving the
+same disjoint words are identified after symmetrizing the identical
+letters. The second fundamental theorem gives all linear
+dependencies by alternating the pairings of $n+1$ slots
+\cite{Weyl,Procesi}. One can see this last assertion by decomposing
+tensor space under the symmetric group. The excluded partitions
+are exactly those with a column of length at least $n+1$.
+Polarization and restitution are exact in characteristic zero.
+
+Passing to $X_\lambda$ adds contractions of the equations
+\eqref{2.1}. In fact the ideal is the image of the sum of the
+coefficient tensor spaces of those equations tensored with the
+free polynomial algebra. Taking invariants preserves the image.
+Each tensor in the domain can again be contracted by pairings.
+The characteristic generators vanish under the closed path rule
+by Newton's identities. We are left with two kinds of alternation,
+one on $n+1$ copies of the identity and one on $p$ copies of
+$(z-T)^{-1}$ followed by coefficient extraction.
+
+\subsection{A common determinant}
+
+Cut out the alternating tensor of order $p$. Discard factors
+disjoint from it. The other paths end in $q$ primed rows and $q$
+primed columns, and $p-q$ paths join two slots of the omitted
+tensor. The latter paths are $T^{e_1},\ldots,T^{e_{p-q}}$ with
+$e_i\ge0$. Put
+\[
+ H(T)=\sum_{i=1}^{p-q} u_i T^{e_i},\qquad
+ [\mathbf u]=[u_1\cdots u_{p-q}].
+\]
+For an alternating tensor built from $G$ the answer, up to a common
+sign, is
+\begin{equation}\label{3.1}
+ [\mathbf u]\,
+ \exp\!\left(\tr\log(1+GH(T))\right)
+ \det\!\left(P'G(1+H(T)G)^{-1}Q'\right).
+\end{equation}
+The identity holds at the level of formal paths, before imposing
+any tensor relations. Indeed a cycle of $k$ labelled internal paths
+has sign $(-1)^{k-1}$ and the factor $1/k$ in the logarithm accounts
+for cyclic order. Unordered collections of cycles give the
+exponential. An open path with $k$ internal labels gives the sign
+$(-1)^k$ in the inverse. The permutation of the external ends gives
+the sign in the determinant. Extracting the square-free coefficient
+uses each internal label once. This argument also covers $q=0$
+and paths of length zero.
+
+\subsection{The dimension relation}
+
+Set $p=n+1$ and $G=1$. By the closed path rule the exponential
+in \eqref{3.1} is $(1+H(0))^n$. We first treat the coefficients of
+a polynomial $R(T)=r_0+r_1T+\cdots+r_DT^D$ as independent,
+taking $D\ge1$ sufficiently large. The expression
+\begin{equation}\label{3.2}
+ r_0^n \det(P'R(T)^{-1}Q')
+\end{equation}
+lies in $A_\lambda[r_0,\ldots,r_D,r_0^{-1}]$ and is homogeneous
+of degree $n-q$ in the $r_i$. We claim that there are no negative
+powers of $r_0$.
+
+Invert the indeterminate $r_1$ and complete in $r_0$. There is a
+unique small root $s$ of $R$, associated to $r_0$, and
+$R(T)=(s-T)U(T)$ with $U$ a unit at the origin. Lemma~\ref{4}
+applies because $s$ has invertible linear term in $r_0$. Since
+$s_q\le n$, \eqref{3.2} is regular. The localization in $r_1$ is
+injective on coefficients, even in the presence of nilpotents.
+This proves the claim. Substitution $R=1+H$ now gives a polynomial
+of degree at most $n-q$ in the $u_i$, or zero for $q>n$. The
+coefficient of degree $n+1-q$ in \eqref{3.1} vanishes.
+
+\subsection{The orbit equations}
+
+Set $G=(z-T)^{-1}$ and $R(T)=z-T+H(T)$. The closed path rule
+turns \eqref{3.1} into
+\begin{equation}\label{3.3}
+ [\mathbf u]\,
+   \frac{(z+H(0))^n}{z^n}\det(P'R(T)^{-1}Q').
+\end{equation}
+In the completion at $(z,\mathbf u)=0$ the root $s$ is associated
+to $z+H(0)$, since the coefficient of $T$ is a unit. By
+lemma~\ref{4} the expression inside the coefficient extraction
+belongs to
+\[
+ z^{-n}(z+H(0))^{n-s_q} A_\lambda[[z,\mathbf u]] .
+\]
+Hence the pole order after extraction is at most
+$\min(n,s_q+p-q)$. This is at most $s_p$. Indeed until the partial
+sums reach $n$ each new part contributes at least one.
+All the forbidden coefficients of \eqref{2.1} therefore vanish
+under every contraction.
+
+The orbit satisfies $T^L=0$. The first fundamental theorem proves
+surjectivity in \eqref{1.3}, and Cauchy--Binet with
+lemma~\ref{3} proves that the proposed equations hold. The preceding
+contractions show that the formal path rules descend to an inverse.
+This proves the ring assertion of theorem~\ref{1}.
+
+
+\section{Orbit closures and determinantal jets}
+
+Multiplying $M(z)$ by $z^L$ identifies its coefficients with an
+ordinary length-$L$ matrix jet. The bounds are stable under left
+and right multiplication by invertible matrix jets. Indeed changing
+a lift adds a regular matrix to $M(z)$, and expansion in minors
+uses $s_j\le s_q$ for $j\le q$. Suppose first that the number of
+parts is at most $\min(a,b)$. Take $T$ in Jordan form and pair the
+two ends of each block with one row and one column. This gives
+$\diag(z^{-\lambda_i})$ in \eqref{1.2}. The locus attaining the
+bounds for $q$ up to the number of parts is open and nonempty.
+Over the discrete valuation ring the minimum valuation of the
+$q$-minors is the sum of the $q$ smallest elementary-divisor
+valuations. Consequently the indicated open set is a single orbit
+modulo $z^L$, with zero elementary divisors in the remaining slots
+of the truncated matrix. Irreducibility follows from \eqref{1.3}.
+Longer partitions can be shortened by dropping all parts beyond
+$\min(a,b)$ without changing the pole equations.
+
+For completeness we explain the geometric properties and the
+character calculation in theorem~\ref{1}. The normality theorem
+of \cite{KP} applies to $X_\lambda$. Put $c_i=\lambda'_i$ and
+$k=\lambda_1$. The flag variety of successive quotient dimensions
+$c_1,\ldots,c_k$ has cotangent bundle
+\[
+ \widetilde X_0=\{(F,T): TF_i\subset F_{i-1}\}.
+\]
+Projection to $X_\lambda$ is a resolution. On the orbit,
+$F_i=\ker T^i$, and the orbit has dimension $n^2-\sum c_i^2$,
+twice the dimension of the flag variety. The canonical bundle of
+the cotangent bundle is trivial. Grauert--Riemenschneider vanishing
+\cite{GR} gives rational singularities. Taking the product with
+the two matrix spaces and applying the quotient theorem of
+\cite{Boutot} proves the assertions for \eqref{1.3}.
+
+Choose distinct constants $\xi_i$ and use the following family over
+a line with coordinate $v$,
+\begin{equation}\label{4.1}
+ \widetilde X=\{(F,T,v):(T-v\xi_i)F_i\subset F_{i-1},\
+                                     1\le i\le k\}.
+\end{equation}
+It is a vector bundle on the flag variety, graded by simultaneous
+scaling of $T,v$. All higher cohomology of its structure sheaf
+vanishes. Indeed this holds on the fibre $v=0$ by the preceding
+paragraph, so multiplication by $v$ on each higher cohomology group
+is surjective. The grading is bounded below. Global sections thus
+specialize to the functions on the fibres at zero and at one.
+At zero the ring is $\C[X_\lambda]$ by normality. At one the space
+is $\GL_n/\prod_i\GL_{c_i}$, since the flag is recovered by taking
+successive sums of the eigenspaces.
+
+Every irreducible $\GL_n$-module has finite multiplicity at zero
+by restriction to the dense orbit. On each isotypic piece lift a
+homogeneous basis at zero. The lifts generate over $\C[v]$ by
+induction on degree and are independent by cancellation of $v$.
+Hence the two fibres have equal ungraded $\GL_n$-characters.
+Tensor with functions of bidegree $(d,d)$ on $P,Q$ and take
+invariants. This gives degree $d$ on the left of \eqref{1.3}.
+At one it gives the invariants of the product of general linear
+groups acting on the paired row and column blocks. The two
+fundamental theorems identify each factor with the ring of matrices
+of rank at most $c_i$. Degrees add over the blocks. This proves
+the character assertion and completes theorem~\ref{1}.
+
+\begin{corollary}\label{5}
+For $1\le r<\min(a,b)$ the principal component of the length-$L$
+jets of the rank-$r$ determinantal variety has ideal generated by
+\begin{equation}\label{4.2}
+ [z^i]\La^q M_{\rm jet}(z),\qquad
+      q>r,\qquad 0\le i<L(q-r),\qquad M_{\rm jet}=z^LM(z).
+\end{equation}
+For $r=\min(a,b)-1$ the full jet scheme is integral, normal and
+Cohen--Macaulay with rational singularities.
+\end{corollary}
+\begin{proof}
+Use the partition $(L^r)$. Over the locus of constant rank $r$,
+elimination with an invertible $r$-minor over the truncated ring
+identifies the jets with the orbit in theorem~\ref{1}. Its closure
+is the principal component. In the maximal-minor case the only
+order in \eqref{4.2} is $q=r+1$.
+\end{proof}
+
+Higher minors in \eqref{4.2} can be essential. For $L=2$ and
+$r=1$ the jet $z\id_3$ satisfies the equations of the $2$-minors
+modulo $z^2$, while its determinant has order $3<4$.
+
+\section{Even truncations of the reflection equation}
+
+In this section we write $\ell\ge1$, $N=m^2$, and omit the
+subscripts $m,\ell$ when there is no ambiguity. Separate the
+coefficients of $S(x)=A(t)+xB(t)$ by parity. Equation \eqref{1.1}
+modulo $x^{2\ell}$ reads
+\begin{equation}\label{5.1}
+ [A,B]=0,\qquad A^2-tB^2-2hB=w(t)\id
+                  \pmod {t^\ell}.
+\end{equation}
+Inverting $h$ leaves precisely the variables $A,w,h^{\pm1}$.
+The successive coefficients of $B$ are uniquely determined by
+$B=(A^2-w\id-tB^2)/(2h)$, and iteration in $t$ shows that $B$
+commutes with $A$. Each fixed mode of $\cB$ is a finite
+$\C[h]$-module with free rank prescribed by $\cF$. The only
+torsion is killed by a power of $h$. Each summand
+$\C[h]/h^e$ contributes once both to the increase in the special
+fibre and to the kernel of $h$. This proves \eqref{1.5}, by
+isotypic pieces as well.
+
+We will use a second grading, called length, with $S_i,h$ of
+length one and $w_j$ of length two. If multiplication by $h$ on
+$\cB$ is injective, choose a bihomogeneous linear section
+$\cZ\to\cD$. Multiplication gives a surjection
+\begin{equation}\label{5.2}
+ \cP_\ell\otimes\cZ\longrightarrow\cD
+\end{equation}
+by induction on length. In each mode both sides have equal finite
+rank over $\C[h]$ by \eqref{1.5} and elimination after inverting
+$h$. The source is free, so the map is an isomorphism.
+
+\subsection{The zero fibre}
+
+Work for the moment on closed points of $\Spec\cZ$. The operator
+$d(v)=S(x)\overline v$ is semilinear over $\C[x]/x^{2\ell}$ and
+$d^2=0$. Suppose $\rank S_0=r$. Choose $r$ constant vectors $e_B$
+and put $e_A=d(e_B)$, using lists of columns. Complete their
+reductions to a basis by $m-2r$ constant vectors $e_Q$. In the
+frame $(e_A,e_Q,e_B)$ the matrix is
+\begin{equation}\label{5.3}
+ \begin{pmatrix}
+ 0&U&\id_r\\
+ 0&R&0\\
+ 0&-\overline U R&0
+ \end{pmatrix},
+ \qquad R\overline R=0.
+\end{equation}
+Indeed the first two block rows of the square give exactly the
+displayed restrictions and imply the last row. The columns $e_A$
+and the entries of $U$ are free series, subject to the open basis
+condition. Replacing $e_Q$ by $e_Q-e_B\overline U$ splits off the
+free pairs. Thus the rank condition requires $R_0=0$. Writing
+$R=xR'$ leaves a length-$2\ell-2$ equation on $R'$ and a free
+last coefficient.
+
+Iteration gives strata indexed by nonnegative integers
+\begin{equation}\label{5.4}
+ (r_0,\ldots,r_{\ell-1}),\qquad 2\sum r_i\le m.
+\end{equation}
+They are intrinsic. The ranks over $\C$ of $d$ modulo $x^i$ for
+$1\le i\le\ell$ are $\sum_j(i-j)_+r_j$. The successive charts
+show irreducibility by induction, since translates of one chart
+by the connected constant group cover the stratum. The dimension
+at the first step is
+\[
+ 2\ell\,[mr+r(m-2r)]+\ell(m-2r)^2=\ell m^2 .
+\]
+We use the point as the length-zero or size-zero scheme.
+The strata are locally closed, disjoint, and have equal dimension.
+Their closures are exactly the reduced components.
+
+\subsection{The first two sizes}
+
+In size one the equations eliminate $w$, so $\cD$ is polynomial.
+In size two put $A=a\id+U$ and $B=b\id+V$, where $U,V$ are
+traceless. Fix any basis of the traceless subspace. The bracket
+identifies its exterior square with that subspace. The traceless
+part of the second equation of \eqref{5.1} is
+$aU-(tb+h)V=0$, and the scalar part eliminates $w$. Consequently
+$\cD$ is the length-$\ell$ jet ring of the maximal minors of
+\begin{equation}\label{5.5}
+ \begin{pmatrix}
+ tb+h&U_1&U_2&U_3\\
+ a&V_1&V_2&V_3
+ \end{pmatrix}
+\end{equation}
+with the additional free variable $b_{\ell-1}$. All coefficients
+of the displayed entries are independent before imposing the
+minors. By corollary~\ref{5} the ring is Cohen--Macaulay of
+dimension $5\ell+1$. In either size the $\ell+1$ parameters
+$h,w_0,\ldots,w_{\ell-1}$ have the expected codimension by
+\eqref{5.4}. They are a regular sequence in any order at the
+homogeneous maximal ideal, hence also globally by the positive
+length grading. Equations \eqref{1.5} and \eqref{5.2} give the
+first assertion of theorem~\ref{2}.
+
+
+\subsection{Separation by the first unused coefficient}
+
+For a lift of $S$ to a power series set
+\begin{equation}\label{5.6}
+ P_h=h\id+xS,\qquad
+ W=x^{-2\ell}\left(S\overline S-
+          h\,\frac{S-\overline S}{x}-w\id\right).
+\end{equation}
+Then
+\begin{equation}\label{5.7}
+ P_h\overline P_h=(h^2-x^2w)\id-x^{2\ell+2}W,
+ \qquad P_h\overline W=WP_h .
+\end{equation}
+Here $W$ is regular by the equations. The value $W(0)$ may depend
+on the lift. We will require separation for one choice.
+
+\begin{lemma}\label{6}
+At a direct sum of solutions with common scalar parameters, suppose
+there are block lifts such that the spectra of $W(0)$ on different
+blocks are disjoint. The map from the fibre product of the smaller
+families times $\GL_m(\C[x]/x^{2\ell+1})$ to the full family,
+given by direct sum and $P_h\mapsto gP_h\overline g^{-1}$, is smooth
+at that point with $g=1$.
+\end{lemma}
+
+\begin{proof}
+The transformation preserves the equations by \eqref{5.7}.
+Changing $P_h$ in order $2\ell+1$ cannot affect the product
+through that order since the new leading cross terms cancel.
+For the infinitesimal lifting criterion consider a small extension
+of local Artin rings. Lift the given $g$ arbitrarily and undo its
+action. Modulo the kernel we have the given blocks. Choose the
+unused coefficients in \eqref{5.6} blockwise with the prescribed
+residues. The off-diagonal entries of $W$ now lie in the kernel.
+We can conjugate $W$ to block form by a matrix congruent to the
+identity over the smaller ring. In each off-diagonal block we
+solve a Sylvester equation over power series, with invertible
+constant operator by spectral separation. In the corresponding
+semilinear frame the second equality of \eqref{5.7} forces all
+off-diagonal blocks of $P_h$ to vanish, by the same invertibility.
+Truncating gives the required lift. This is a morphism of finite
+type, so the criterion applies.
+\end{proof}
+
+In the stratum \eqref{5.4} take $r_j$ blocks
+\begin{equation}\label{5.8}
+ S=\begin{pmatrix}0&x^j\\
+             (-1)^j\beta x^{2\ell-j}&0\end{pmatrix}
+\end{equation}
+and the remaining scalar blocks $\gamma x^\ell$. For $j=0$ the
+bottom entry belongs to the lift. The value of $W(0)$ is $\beta$
+on the two-dimensional block and $(-1)^\ell\gamma^2$ on the
+one-dimensional block. Choose these scalars pairwise distinct.
+At each point so obtained the product in lemma~\ref{6} is flat
+over $\cP_\ell$ by the first two sizes. Local faithful flatness of
+the smooth map gives flatness of the target there, hence at the
+generic points of the components.
+
+After setting $w=0$ the open set $h\ne0$ is integral. Its closure
+contains the generic points of all components over $h=0$ by the
+flatness just proved. Thus $\Spec\cB$ is irreducible and generically
+reduced. Its nilradical is exactly its $h$-power torsion. The
+kernel of $h$ vanishes if and only if this ring is reduced, which
+is equivalent here to $S_1$. The support assertion follows from
+generic flatness on each component. This completes the proof of
+theorem~\ref{2}.
+
+For example the ordinary mode Hilbert series satisfies
+\begin{equation}\label{5.9}
+ \lim_{u\to1}(1-u)^{\ell N}\Hilb_{\cZ}(u)
+          =\prod_{i=0}^{\ell-1}(2i+1)^{-N}.
+\end{equation}
+The error term in \eqref{1.5} drops out of this limit. The following
+section examines the nilpotents that contribute to the leading term.
+
+
+\section{Multiplicities of the zero fibre}
+
+For a component of an affine scheme its generic length is the
+length of the local ring at its generic point. This length is
+preserved by a smooth map at a component dominating the given
+one, since after passing to the generic points the residual fibre
+is reduced. In products over $\C$ the generic lengths multiply,
+as one sees by filtering the local Artin rings by their residue
+fields.
+
+\begin{theorem}\label{7}
+The generic length of the component \eqref{5.4} of
+$\Spec\cZ_{m,\ell}$ is
+\begin{equation}\label{6.1}
+ 2^{\,\ell(m-2\sum_j r_j)}
+ \prod_{j=0}^{\ell-1}
+ \left(\sum_{i=0}^{j}(j+1-i)\binom{2\ell}{i}\right)^{r_j}.
+\end{equation}
+\end{theorem}
+
+We first give the local calculation which accounts for the second
+factor. The involution on the curve $uv=s$ interchanges $u,v$.
+Put $1\le p\le\ell$, $q=2\ell-p$, $C=2^{-2\ell}$, and let
+$c$ be a general nonzero scalar, $d=C/c$. Consider
+\begin{equation}\label{6.2}
+ F=c u^p+d v^q+a_0+\sum_{i=1}^{p-1}a_i u^i+
+                                   \sum_{i=1}^{q-1}b_i v^i .
+\end{equation}
+Use $s$ and the $2\ell-1$ lower coefficients as variables.
+
+\begin{lemma}\label{8}
+The origin is an isolated complete intersection for
+\begin{equation}\label{6.3}
+ F(u,v)F(v,u)=C(u-v)^{2\ell},\qquad uv=s .
+\end{equation}
+Its length is $\sum_{k>q}(k-q)\binom{2\ell}{k}$.
+\end{lemma}
+
+\begin{proof}
+Use the basis of the node algebra consisting of $1,u^i,v^i$ for
+$i>0$. The top coefficient $cd=C$ is fixed. The symmetric
+coefficients of orders $0$ through $2\ell-1$ give $2\ell$ equations.
+For $s=0$, restriction to one axis gives a product of polynomials
+of degrees $p,q$ equal to $C u^{2\ell}$. Both are monomials.
+For $s\ne0$, write
+\begin{equation}\label{6.4}
+ F(u,s/u)=c u^{-q}\prod_{\nu=1}^{2\ell}(u-r_\nu),\qquad
+                    \prod_\nu r_\nu=(d/c)s^q .
+\end{equation}
+All roots must then be $\pm\sqrt{s}$. This forces
+$s^{q-\ell}=\pm c/d$, excluding any branch with $s\ne0$ through
+the origin. For $q=\ell$ choose $d/c$ different from $\pm1$.
+The origin is therefore isolated and the equations form a regular
+sequence there.
+
+Replace the right hand side of \eqref{6.3} by
+\begin{equation}\label{6.5}
+ C\prod_{i=1}^{\ell}\big((u-v)^2-4T^2\alpha_i^2\big)
+\end{equation}
+for distinct general nonzero $\alpha_i$ with distinct squares.
+The completed local deformation is finite and flat over $\C[[T]]$.
+Indeed its special fibre has finite length, and the equations
+together with $T$ are a system of parameters in a regular local
+ring. We count geometric solutions over Puiseux series specializing
+to the given point. None has $s=0$. On the axes the two factors
+would partition the $2\ell$ roots $\pm2T\alpha_i$ with constant
+terms equal. Their orders are $p$ and $q$, and in case of equal
+orders finitely many values of $d/c$ are excluded.
+
+Set $s=T^2 w$ and $r_\nu=T\rho_\nu$. For each $i$ the four
+possible roots in $u/T$ form two pairs under
+$\rho\mapsto w/\rho$, obtained from
+\[
+ \rho=\pm\alpha_i\pm\sqrt{\alpha_i^2+w}.
+\]
+For simple roots choose one from each pair. This gives all the
+solutions of the norm equation subject to the one constraint
+\begin{equation}\label{6.6}
+ \prod_\nu\rho_\nu=(d/c)\,T^{2(q-\ell)}w^q .
+\end{equation}
+Indeed the complementary roots occur in $F(v,u)$, and
+\eqref{6.4} fixes the leading coefficients. At a repeated root the
+same necessary constraint holds with multiplicities.
+
+Suppose first $q>\ell$. For $s$ tending to zero, $w$ must tend
+to zero as well. At finite nonzero $w$ the product on the left of
+\eqref{6.6} is a unit. At infinity the quotient of the product
+by $w^\ell$ tends to a nonzero constant, whereas the right hand
+side divided by $w^\ell$ tends to zero. Near zero each pair has
+one simple small root of order one in $w$ and one unit. For a
+choice of $k$ small roots the left hand side has order $k$.
+There are solutions tending to zero exactly for $k>q$, and there
+are $k-q$ simple solutions in that case, by extracting the root of
+a unit. The number of such choices is $\binom{2\ell}{k}$.
+
+For $q=\ell$ take the finite covering of the $w$-line which lists
+these choices over the simple-root locus, and normalize its
+completion. On this possibly disconnected curve the function
+$\prod_\nu\rho_\nu/w^\ell$ has poles only over zero. The covering
+is unramified there, with $\binom{2\ell}{k}$ choices of order
+$k-\ell$. A general value $d/c$ has
+$\sum_{k<\ell}(\ell-k)\binom{2\ell}{k}$ preimages, by the degree
+of the polar divisor. Constant components contribute none.
+Choosing the value away from the images of the exceptional fibres
+and the critical values gives simple solutions, all with finite
+nonzero $w$. By symmetry this is the asserted count.
+
+In both cases all $r_\nu$ and $s/r_\nu$ tend to zero. Applying
+\eqref{6.4} first to $F(u,v)$ and then to $F(v,u)$ proves that
+all the lower coefficients tend to zero. At the points counted,
+the two root sets are disjoint and have simple roots. Factoring
+into the two prescribed sets is locally unique also over
+infinitesimal extensions by coprimeness. Thus simplicity in
+\eqref{6.6} gives reduced points of the deformed system.
+Flatness proves the length formula.
+\end{proof}
+
+\subsection{From a cyclic residual matrix to the node}
+
+We explain why this finite calculation gives the actual length
+of a component of a jet scheme. In size two choose a lift of a jet
+and put $W=x^{-2\ell}S\overline S$. Both coefficients of its
+characteristic polynomial are even by cyclicity and
+multiplicativity. At a point where $W(0)$ has one nonzero
+eigenvalue and is cyclic, suppose that
+\begin{equation}\label{6.7}
+ b=\tfrac12\tr W,\qquad \Delta=b^2-\det W,\qquad
+                  \Delta(0)=0,\quad \Delta'(0)\ne0
+\end{equation}
+with derivative in $t$. Over a local Artin deformation write
+$\Delta(t)=a(t)^2(t+s)$, where $a$ is a unit and $s$ reduces to
+zero. This follows from the simple root and a choice of square
+root of a unit. The traceless matrix $(W-b\id)/a$ is cyclic. With
+a cyclic vector and its image as frame, in the order image then
+vector, it becomes
+\begin{equation}\label{6.8}
+ Y=\begin{pmatrix}0&1\\ x^2+s&0\end{pmatrix}.
+\end{equation}
+In this frame $W=b\id+aY$ is even. The transformed $S$ commutes
+with it by \eqref{5.7} and cancellation of $x$. The centralizer
+of $Y$ is the algebra of $1,Y$ with $Y^2=(x^2+s)\id$.
+Choose a square root of $W$ there, possible since the residual
+eigenvalue is nonzero. Dividing $S$ by this square root gives an
+element of the scalar algebra
+\[
+ y^2=x^2+s,\qquad u=y+x,\quad v=y-x
+\]
+with norm $x^{2\ell}$. Reflection in $x$ interchanges $u$ and $v$.
+
+Conversely start at $s=0$ with $F_0=c u^p+d v^q$ and
+$W=b\id+aY$, $a(0)b(0)\ne0$. Evaluation at $y=Y$ gives
+\begin{equation}\label{6.9}
+ S=g W^{1/2} \exp\big(H(u)-H(v)\big) F(u,v)\overline g^{-1},
+\end{equation}
+where $g$ is an invertible matrix series, $H$ is a scalar series
+without constant term and $F$ satisfies \eqref{6.3}. At $g=1,H=0$
+the first nonzero order of $S$ is $p-1$ and the initial matrix
+has rank one. In fact
+$(Y\pm x)^i=(\pm2x)^{i-1}(Y\pm x)$ for $s=0$, $i>0$.
+For $p=q$ take $c$ general to avoid cancellation. The point thus
+lies in the stratum with one pair at $j=p-1$.
+
+Here is a smoothness verification for the use of \eqref{6.9}.
+Allow $c$ to vary near the chosen point. The completed ring of
+\eqref{6.3} is finite free over the completed $c$-line by the
+parameter argument of lemma~\ref{8}. Its reduced germ is the
+section $s=a_i=b_i=0$ by \eqref{6.4} and the axis calculation.
+In particular $s$ is nilpotent in this germ. Formula \eqref{6.9}
+truncated to order $2\ell$ uses only finitely many coefficients
+of the free series. For the powers of $Y$ this follows from
+$Y^2=x^2+s$, and for a square root one can expand at the chosen
+unit, or take the corresponding \'etale branch. This defines a
+map of Noetherian formal germs.
+
+For a small extension and any lifted jet in the target, choose
+its unused tail so that it reduces to the full expression
+\eqref{6.9} over the smaller ring. Recover $a,b,s$ as in
+\eqref{6.7}--\eqref{6.8} and lift the prescribed frame by lifting
+its cyclic vector. Divide out the square root and the exponential
+for an arbitrary lift of the old $H$. The remaining scalar series
+still has norm $x^{2\ell}$. Its excess terms of degrees $>p$ on
+the $u$ side and $>q$ on the $v$ side have coefficients in the
+small kernel. Changing $H$ by $h_1$ with coefficients in that
+kernel changes the product, to first order, by
+\[
+ c u^p h_1(u)-d v^q h_1(v).
+\]
+Thus we can remove all excess $u$ terms. The coefficients of the
+norm above $p+q$ then force all excess $v$ terms to vanish. Indeed
+at order $p+q+i$ the two excess coefficients occur with multipliers
+$d,c$, respectively, and the polynomial part contributes nothing.
+The top coefficient gives $cd=C$ again. This lifts all the data
+in \eqref{6.9}. The procedure uses the arbitrary tail only to
+construct a lift. Truncating the lifted parameters gives the
+required lifting property for the finite formal germs.
+
+The map is therefore formally smooth. Equivalently the source
+completion is a power series extension of the target completion,
+with common residue field $\C$. The reduced source is smooth and
+has a single component, so the same holds for the reduced target
+germ. The generic lengths agree. Here one can also use that
+completion of a local ring of finite type over $\C$ has
+geometrically regular formal fibres. By lemma~\ref{8} this length
+is $\sum_{i=0}^j(j+1-i)\binom{2\ell}{i}$.
+
+\subsection{Assembly of the blocks}
+
+At a scalar point with order $\ell$ write the lift of $S$ by
+Weierstrass preparation as a unit times a monic polynomial $f$ of
+degree $\ell$ reducing to $x^\ell$. The finite condition is
+$f(x)f(-x)=(-1)^\ell x^{2\ell}$. Its only closed solution is
+$x^\ell$, and the equations are a regular sequence of weights
+$2,4,\ldots,2\ell$ in variables of weights $1,\ldots,\ell$.
+The length is $2^\ell$ by the complete-intersection Hilbert series.
+The unit gives smooth parameters by uniqueness of preparation
+after lifting the unused coefficients.
+
+Choose the residual eigenvalues of these blocks and of the
+two-dimensional blocks in \eqref{6.9} to be mutually distinct.
+Lemma~\ref{6} on the zero fibre gives a smooth map from their
+product with the change-of-frame group. The ranks in
+\eqref{5.4} give the stated component. Multiplication of generic
+lengths proves theorem~\ref{7}.
+
+For instance, the three components in size two at $\ell=2$
+have lengths $1,6,16$. At $\ell=3$ the pair at $j=2$ has length
+$30$. The nilpotents measured by \eqref{6.1} occur even when
+the defect in \eqref{1.5} is zero.
+
+
+\section{A criterion for the mode comparison}
+
+Let $\cU_m$ denote the full coefficient ring of
+$S\overline S=w\id$ and let $\cZ_m=\cU_m/(w)$, with all $i\ge0$
+allowed in $S_i,w_i$. Put $\cP=\C[w_i:i\ge0]$. In a fixed mode
+$D\le 2\ell$ the two rings are computed by $\cD_{m,\ell}/(h)$
+and $\cZ_{m,\ell}$. The first absent variable has mode
+$2\ell+1$ and the first absent product equation has mode
+$2\ell+2$. We impose no equations of higher index on truncated
+polynomials.
+
+\begin{corollary}\label{9}
+Suppose for a fixed $m$ that $\cB_{m,\ell}$ satisfies $S_1$
+for an unbounded sequence of $\ell$. Then every bihomogeneous
+linear section of $\cU_m\to\cZ_m$ gives an isomorphism of
+$\cP$-modules $\cP\otimes\cZ_m\to\cU_m$.
+For the rational reflection algebra of a square-zero matrix of
+rank $p>0$ in dimension $2p+m$, the mode comparison is an
+isomorphism, including the two comparisons for the first central
+specialization. In particular these conclusions hold for $m\le2$.
+\end{corollary}
+
+\begin{proof}
+Apply \eqref{5.2} and pass to each fixed mode. To spell out the
+application, take $r(u)=u\id+P_{12}$ for the flip $P_{12}$ and
+let $\cA$ have the coefficients of
+\[
+ r(u-v)T_1(u)r(u+v)T_2(v)=T_2(v)r(u+v)T_1(u)r(u-v),\qquad
+ T(u)=G+\sum_{i>0} T^{(i)}u^{-i},
+\]
+where $G^2=0$ and $\rank G=p$. Use mode degree $i$ on $T^{(i)}$.
+Write $T(u)T(-u)=z(x)\id$ with $x=u^{-1}$, and let $R_G$ be
+the commutative coefficient ring of the product equation with
+the same constant term and free even scalar coefficients. The
+frame splitting and localized comparisons of \cite{PBW,Range}
+give a polynomial extension of $\cU_m$ for $R_G$, with
+$w_i=-z_{2i+2}$, and surjections
+\begin{equation}\label{7.1}
+ R_G\longrightarrow\gr\cA,\qquad
+ R_G/(z_2)\longrightarrow(\gr\cA)/(\sigma_2 z_2)
+                        \longrightarrow\gr(\cA/(z_2)).
+\end{equation}
+The first kernel is elementwise killed by powers of $w_0$,
+and the kernel of the composite starting at $R_G/(z_2)$ by
+powers of $w_1$. Freeness over $\cP$ excludes both kernels,
+since it persists over $\cP/(w_0)$ after the indicated base
+change. This keeps the algebra specialization separate from the
+quotient by the symbol.
+\end{proof}
+
+The all-degree comparison in sizes at most three was obtained
+by a different argument in \cite{PBW}. The finite families in
+theorem~\ref{2} retain the full set of scalar parameters. Here is
+a complementary criterion which can also be used without finite
+truncations. Put $F=S\overline S$, and write $F_i=[x^i]F$.
+
+\begin{proposition}\label{10}
+Suppose all first syzygies among the entries of the $F_i$ in the
+full polynomial ring are generated by Koszul syzygies and
+coefficients of
+\begin{equation}\label{7.2}
+ \tr(F-\overline F)=0,\qquad FS-S\overline F=0.
+\end{equation}
+Then the module and comparison assertions of corollary~\ref{9}
+hold. The same hypothesis for the first $2\ell$ coefficient
+matrices, with identities taken through order $2\ell-1$, implies
+freeness of $\cD_{m,\ell}$ over $\cP_\ell$.
+\end{proposition}
+\begin{proof}
+Put $F^*=F-h(S-\overline S)/x-w\id$. The relations lift to
+the trace identity and
+\begin{equation}\label{7.3}
+ F^* S-S\overline {F^*}+h(F^*-\overline {F^*})/x=0
+\end{equation}
+with the sign as verified by expansion. Indeed
+$(S-\overline S)S-S(S-\overline S)=F-\overline F$.
+In finite length the potential term one index beyond the last
+coefficient in the third summand has even index, so it cancels.
+Koszul syzygies lift directly.
+
+For clarity take the ideal of the scalar parameters, including
+$h$, as a filtration. In a combination of the lifted entries
+whose lowest parameter terms cancel, the coefficients at that
+order, for each parameter monomial, give a syzygy of the $F_i$.
+Subtract lifts of those syzygies to raise the minimum order of
+the multiplying polynomials. At fixed length this process ends,
+since every parameter has positive length. Thus the associated
+graded for this ideal is the zero fibre tensored with the
+polynomial ring on the parameters. The same finite filtration
+in each length proves freeness by lifting any homogeneous basis.
+Set $h=0$ for the infinite assertion and apply the argument of
+corollary~\ref{9}.
+\end{proof}
+
+The identity of characters in \eqref{1.5} reduces the general
+finite question to an embedded-component problem for one
+parameter. The generic lengths in theorem~\ref{7} determine the
+top cycle of the zero fibre. They do not rule out a kernel of
+$h$ supported on a proper closed subset of that fibre.
+
+\subsection{A determinant calculation in the first truncation}
+
+The length-two jet permits another check without any restriction
+on $m$. Let $B$ be a commutative algebra, $V=\C^m$ and $R$ the
+coordinate ring of its scheme of $m$-dimensional representations.
+The invariant part of $R$ is described by symmetric tensors
+\cite{Vaccarino}. We use a version with $m$ free indices.
+
+\begin{lemma}\label{11}
+As a module for permutations of the free indices,
+\begin{equation}\label{7.4}
+ (R\otimes V^{\otimes m}\otimes\det(V)^{-1})^{\GL(V)}
+          \simeq B^{\otimes m}\otimes{\rm sgn}.
+\end{equation}
+The same assertion holds over a commutative $\C$-algebra of
+scalars with tensor products relative to that base.
+\end{lemma}
+\begin{proof}
+Let $\rho$ be the universal representation. Apply
+$\rho(b_1)\otimes\cdots\otimes\rho(b_m)$ to the alternating tensor
+in $V^{\otimes m}\otimes\det(V)^{-1}$. These tensors span the
+left side by the first fundamental theorem and exactness of
+invariants. Indeed any contraction has $m$ paths from the
+alternating tensor to the free ends and possibly some traces.
+A trace $\tr\rho(b)$ can be removed by applying $\rho(b)$ in
+turn to each input of the alternating tensor and summing, which
+gives just this trace acting on the determinant. Path products
+are single elements of $B$. Evaluate at the diagonal representation
+with $i$th entry $b$ in tensor position $i$ of $B^{\otimes m}$.
+The coefficient of the ordered basis tensor recovers
+$b_1\otimes\cdots\otimes b_m$. This uses commutativity of $B$,
+including on nilpotent elements. The alternating tensor gives
+the sign twist.
+\end{proof}
+
+\begin{corollary}\label{12}
+For $\ell=1$ in every size the freeness and character assertions
+of theorem~\ref{2} hold on each conjugation type with highest weight
+$\lambda$ such that $\lambda_m\ge-1$ or $\lambda_1\le1$.
+\end{corollary}
+\begin{proof}
+Use \eqref{7.4} over $\C[h,w_0]$ with the algebra
+\[
+ B=\C[h,w_0,j,k]/(k^2-2hj-w_0).
+\]
+Its representation scheme is exactly \eqref{5.1} at $\ell=1$.
+The basis $j^a,kj^a$ for $a\ge0$ has one vector in each
+nonnegative mode, as for a polynomial algebra on one generator
+of degree one. The symmetric-group modules in \eqref{7.4} thus
+give the same multiplicities as for one free matrix, with free
+scalar coefficients. Schur--Weyl duality on the left reads these
+multiplicities for the duals of all constituents of
+$V^{\otimes m}\otimes\det(V)^{-1}$. The constituents have weights
+of sum zero with smallest coordinate at least $-1$. Transposing
+both commuting matrices interchanges the two weight ranges.
+\end{proof}
+
+\subsection{Certificates for two further sizes}
+
+\begin{proposition}\label{13}
+For $\ell=1$ and $m=3,4$ the ring $\cD_{m,1}$ is free over
+$\C[h,w_0]$, with $\operatorname{ch}\cZ_{m,1}=\operatorname{ch}\cF_{m,1}$
+in all modes.
+\end{proposition}
+\begin{proof}
+We give an exact computation with a short independent verifier.
+Order the entries of $K=S_0$ and then those of $J=S_1$, in each
+case by increasing cyclic difference of column and row modulo $m$,
+then by row. Work over $\mathbb F_2$ with the reductions of
+$K^2,[K,J]$. Within a fixed ordinary length the leading monomial
+has lexicographically least list of variable indices when listed in
+decreasing order. This is a graded reverse lexicographic order.
+
+The file \texttt{data/leading.json} specifies a sequence of
+polynomials by their source rows. A singleton refers to a nonzero
+entry equation in coefficient, row and column order, starting
+at zero. A pair gives the two preceding polynomials from which to
+form the $S$-polynomial. For either source, divide by the earlier
+rows, reducing the leading term with the first available divisor
+and retaining indivisible terms in the remainder. Keep this
+remainder as the new row. Each row belongs to the given ideal.
+The script \texttt{code/leading.py} performs the divisions and
+checks the leading terms. The counts by ordinary length are
+\[
+\begin{array}{c|rrrrrrrr|r}
+ m\ \backslash\ \text{length}&2&3&4&5&6&7&8&9&\text{total}\\ \hline
+ 3&17&10&0&0&0&0&0&0&27\\
+ 4&31&39&66&60&16&13&4&2&231
+\end{array}
+\]
+For the ideal $I$ of these leading monomials compute the
+mode Hilbert numerator relative to the ambient polynomial ring.
+For a variable $y$ of weight $b$ the recursion is
+\begin{equation}\label{7.5}
+ N_I=(1-u^b)N_{I|_{y=0}}+u^b N_{I:y},
+\end{equation}
+using the smaller polynomial ring for the first numerator.
+This partitions monomials by divisibility by $y$. Disjoint
+generators $M_i$ give $\prod_i(1-u^{\deg M_i})$.
+The resulting numerator is $(1-u^2)^{m^2}$ in both cases.
+
+In every mode reduction modulo two can only increase the quotient
+dimension, since the equations and their multiples are integral.
+The monomial quotient supplies a further upper bound, by inclusion
+of $I$ in the initial ideal. Its series is $(1-u)^{-m^2}$ by
+\eqref{7.5}. This coincides with the lower bound in \eqref{1.5},
+so the defect is zero in every mode. The conclusion follows from
+\eqref{5.2}. The calculation requires only membership of the
+listed polynomials and the indicated numerator.
+\end{proof}
+
+\section{Conclusion}
+Bounds on the poles of minors give equations for the truncated matrix orbit. They also control the multiplicities needed for the reflection equation. In size two the even truncations are free over the scalar parameters. In higher size the argument proves flatness on dense open subsets of the components of the zero fibre. The possible character defect is supported on the complement, where a global calculation is still needed.
+
+\begin{thebibliography}{99}
+\bibitem{PBW}
+W.~Zeng,
+\href{https://fresent2.github.io/papers/singular-pbw-comparison/}{\emph{A PBW comparison for singular reflection algebras}}, preprint (2026).
+
+\bibitem{Range}
+W.~Zeng,
+\href{https://fresent2.github.io/papers/stable-pbw-range/}{\emph{Matrix series and a stable PBW range}}, preprint (2026).
+
+\bibitem{Docampo}
+R.~Docampo, \emph{Arcs on determinantal varieties},
+Trans. Amer. Math. Soc. \textbf{365} (2013) 2241--2269,
+\arx{1011.1930}.
+\bibitem{CZ}
+Y.~Chen and H.~Zuo, \emph{On jet schemes of determinantal varieties},
+Izv. Math. \textbf{90} (2026) 432--464, \arx{2506.22898}.
+\bibitem{XZ}
+Y.~Xu and H.~Zuo, \emph{Hilbert series of jet schemes of
+determinantal varieties}, \arx{2611.40141}.
+\bibitem{Weyman}
+J.~Weyman, \emph{The equations of conjugacy classes of nilpotent
+matrices}, Invent. Math. \textbf{98} (1989) 229--245.
+\bibitem{Huang}
+H.~Huang, \emph{Minimal set of generators of ideals defining
+nilpotent orbit closures}, Proc. Amer. Math. Soc.,
+\href{https://doi.org/10.1090/proc/16112}{doi:10.1090/proc/16112},
+\arx{2008.03166}.
+\bibitem{Weyl}
+H.~Weyl, \emph{The Classical Groups. Their Invariants and
+Representations}, Princeton University Press, Princeton (1946).
+\bibitem{Procesi}
+C.~Procesi, \emph{Tensor fundamental theorems of invariant theory},
+Contemp. Math. \textbf{800} (2024) 239--270, \arx{2011.10820}.
+\bibitem{KP}
+H.~Kraft and C.~Procesi, \emph{Closures of conjugacy classes of
+matrices are normal}, Invent. Math. \textbf{53} (1979) 227--247.
+\bibitem{GR}
+H.~Grauert and O.~Riemenschneider, \emph{Verschwindungss\"atze
+f\"ur analytische Kohomologiegruppen auf komplexen R\"aumen},
+Invent. Math. \textbf{11} (1970) 263--292.
+\bibitem{Boutot}
+J.-F.~Boutot, \emph{Singularit\'es rationnelles et quotients par les
+groupes r\'eductifs}, Invent. Math. \textbf{88} (1987) 65--68.
+\bibitem{Vaccarino}
+F.~Vaccarino, \emph{Linear representations, symmetric products and
+the commuting scheme}, J. Algebra \textbf{317} (2007) 634--641,
+\arx{math/0602660}.
+\end{thebibliography}
+\end{document}

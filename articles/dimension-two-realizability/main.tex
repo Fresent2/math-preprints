@@ -1,0 +1,1121 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{jheppub}
+\usepackage{amsthm}
+\usepackage{mathtools}
+\usepackage{microtype}
+\usepackage{hyperref}
+\makeatletter
+\renewcommand{\@fpheader}{}
+\makeatother
+\renewcommand{\afterLogoSpace}{}
+\renewcommand{\afterProceedingsSpace}{\vspace*{1.1cm}}
+\renewcommand{\afterRuleSpace}{\vspace{24pt}}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,
+ pdfborder={0 0 0},pdfsubject={Conformal field theory and mathematical physics}}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Local realizability of dimension-two scalar data}
+\author{Wentao Zeng}
+\preprint{13 December 2026}
+
+\abstract{We determine which three- and four-point data of a
+real scalar of dimension two in four dimensions have a local
+completion when its pair spectrum has positive even twists.
+Four-point crossing with block positivity leaves a two-dimensional
+region of coefficients. Wightman positivity and locality reduce
+it to an explicit smaller region bounded by signed power sums.
+To prove necessity we obtain Huygens locality in the generated
+sector from the four-point function and use the classification
+of globally conformal dimension-two fields by Nikolov, Rehren
+and Todorov. Conversely, at each positive four-point parameter
+$q$ every admissible pair of coefficients is realized by at most
+$\lceil 1/q\rceil+1$ real massless fields. We give an interval
+test at fixed stress tensor normalization. With a unique
+conserved spin-two primary the generated theories form a
+discrete series. We describe the compactification in terms of
+a probability measure and show how a generalized free sector
+can appear in the limit. A cap $K$ on the stress normalization
+in free scalar units gives a sharp recovery order $K+2$.
+We also construct exact correlators for which the minimum
+normalization matching through order $M\geq4$ is $M-1$,
+with two inequivalent marked realizations at the minimum.}
+\keywords{Conformal Bootstrap, Conformal Field Theory, Mathematical Physics}
+\hypersetup{pdfauthor={Wentao Zeng},
+  pdftitle={Local realizability of dimension-two scalar data}}
+\input{mathchars.tex}
+\begin{document}
+\maketitle
+
+\section{Introduction}\label{sec:1}
+
+Can low-point conformal bootstrap data decide whether a
+positive four-point function has a local realization? We ask
+this for a Hermitian scalar $H$ of dimension two in four
+spacetime dimensions. Normalize its two-point function to
+$D_{12}^2$ with $D_{ij}=|x_i-x_j|^{-2}$ at Euclidean points.
+Require the nonidentity spectrum visible to $HH$ to have
+twists in $2,4,6,\ldots$. There is no such restriction on
+other pairs. We use $u=zw$, $v=(1-z)(1-w)$ and write
+\begin{align}
+ \langle H_1H_2H_3\rangle&=2\sqrt2\,r\,D_{12}D_{23}D_{31},
+      \nonumber\\
+ \langle H_1H_2H_3H_4\rangle&=D_{12}^2D_{34}^2\,G_q(u,v),
+      \nonumber\\
+ G_q&=1+u^2+(u/v)^2+4q\left(u+u/v+u^2/v\right).
+ \label{1.1}
+\end{align}
+The two cross-ratios in position space are
+$u=D_{13}D_{24}/(D_{12}D_{34})$ and
+$v=D_{13}D_{24}/(D_{14}D_{23})$.
+We will derive this four-point form from the pair spectrum.
+
+By a local realization we mean a positive-metric conformally
+covariant Wightman theory, with tempered fields, the spectrum
+condition, a cyclic vacuum and a unique translation-invariant
+vacuum ray. We require that the separated Euclidean functions
+are the analytic continuations of its vacuum functions. We
+impose ordinary spacelike locality. In statements involving
+the stress tensor and primary multiplicities we use the radial
+state--field correspondence and convergent operator products
+for the fields in question, including their primary projections.
+A stress tensor is a local field of finite positive two-point
+normalization with the translation Ward identity.
+A marked theory is generated if we restrict to the cyclic
+theory of $H$, including its OPE fields. Equivalence preserves
+the vacuum, conformal action and marked field. Without the
+mark it preserves the local OPE theory.
+We count all conserved symmetric traceless spin-two primaries,
+including those transforming under internal symmetries.
+
+Rational conformal correlations and the quantization of the
+bilocal central parameter have a long history
+\cite{GCI,NST,NRT,BNRT}. In particular the form of the
+four-point function in \eqref{1.1}, the integer constraint
+in the single-field algebra and the free-field construction
+are known in the setting of global conformal invariance.
+Nikolov, Rehren and Todorov classified systems of globally
+conformal dimension-two scalars \cite{NRTclass}. Their
+representation by quadratic and generalized free fields
+is the structural input to our argument. We first explain
+how a restriction on just one pair leads to their setting,
+even if the ambient theory is only locally conformally
+covariant. We then solve the inverse problem for the two
+displayed coefficients, allowing arbitrary degeneracies.
+
+For $0<q\leq1$ put $n=\lfloor1/q\rfloor$ and
+\begin{align}
+ L&=\frac{1+\sqrt{((n+1)q-1)/n}}{n+1},\qquad
+ S=1-nL,\nonumber\\
+ R_+(q)&=n L^{3/2}+S^{3/2},\nonumber\\
+ R_-(q)&=\begin{cases}
+ 0 & 0<q\leq1/2,\\
+ L^{3/2}-S^{3/2} & 1/2<q\leq1 .
+ \end{cases}\label{1.2}
+\end{align}
+
+\begin{theorem}\label{1}
+The following regions are exact.
+\begin{enumerate}
+\item Positive scalar four-point crossing with a common
+marked three-point coefficient gives precisely
+\eqref{1.1} with
+\begin{equation}\label{1.3}
+      0\leq q\leq1,\qquad |r|\leq\sqrt q .
+\end{equation}
+\item Local realizability is equivalent to $(q,r)=(0,0)$
+or
+\begin{equation}\label{1.4}
+  0<q\leq1,\qquad R_-(q)\leq |r|\leq R_+(q).
+\end{equation}
+If a stress tensor is required, exactly \eqref{1.4}
+remains. Every point there has a generated realization using
+at most $\lceil1/q\rceil+1$ massless real fields.
+\item If there must be exactly one conserved spin-two
+primary, the region is
+\begin{equation}\label{1.5}
+ (q,r)=(1/K,\ \pm1/\sqrt K),\qquad K=1,2,\ldots .
+\end{equation}
+For each marked point the generated realization is unique.
+\end{enumerate}
+\end{theorem}
+
+For example, $q=3/4$ and $r=0$ pass the first test with
+a vanishing marked cubic. They fail the lower inequality
+in \eqref{1.4}, even with arbitrary extra scalar
+multiplicity. Taking $|r|=\sqrt{3/4}$ instead fails the
+upper inequality. Both failures are already exact at the
+level of the analytic four-point function. They are
+independent of numerical errors and spin cutoffs.
+
+The upper edge is related to the extremal probability
+vectors in bounds on pairs of entropies \cite{Berry,Joint}.
+The signed image, the finite construction with no missing
+norm, and the dependence on the stress normalization require
+additional arguments. Section~\ref{sec:6} gives a finite
+decision procedure when the normalized stress coefficient
+of the generated theory is specified. In
+sections~\ref{sec:7} and \ref{sec:8} we treat
+limits and the recovery of higher correlators. The
+last example, theorem~\ref{9}, separates all finite
+orders of local realizability with a stress tensor from
+simultaneous realizability with such a tensor. The
+classification is for this particular pair spectrum and
+spacetime dimension. In particular it does not rely on a
+general higher-spin theorem for arbitrary conformal
+theories.
+
+\section{Even twists and four-point positivity}\label{sec:2}
+
+We take a four-point solution to have a positive block
+expansion normally convergent inside the radial bidisk, with
+one identity of coefficient one. Set
+\begin{equation}\label{2.1}
+ W=1+u^2+(u/v)^2,\qquad P=\frac{v}{u}(G-W).
+\end{equation}
+In $\rho(z)=z/(1+\sqrt{1-z})^2$ and $\rho(w)$ each block has
+nonnegative expansion coefficients \cite{PRER,HR}, as can be
+seen by projecting descendants onto plane rotation
+eigenstates. Both exponents start at least at half the twist,
+and are integers here. Consequently $P$ is holomorphic for
+$z,w$ off the cut $[1,\infty)$, including the axes.
+Crossing gives $P(u,v)=P(v,u)$.
+
+Fix $0<w<1$. Reflection $z\mapsto1-z$, $w\mapsto1-w$
+removes the cut, so $P$ is entire in $z$. When
+$\operatorname{Re} z\leq 1/2$ and $|z|$ is large, set
+$R=|\rho(z)|$, $x=4R/(1+R)^2$. In plane coordinates
+positivity gives
+\begin{equation}\label{2.2}
+ |G(z,w)-W(z,w)|\leq G(x,w)-1+W(x,w)-1 .
+\end{equation}
+Crossing bounds the right hand side by $O_w((1-x)^{-2})$
+since both crossed correlators are bounded at $(1-x,1-w)$.
+Now $1-x=(1-R)^2/(1+R)^2$ is comparable to $1/|z|$ in
+this half-plane. Indeed $1-R^2=4\operatorname{Re}\sqrt{1-z}/
+|1+\sqrt{1-z}|^2$. Reflection gives the other half-plane.
+Thus $P$ is polynomial of degree at most two in $z$. By
+symmetry and interpolation at three fixed values the same
+holds jointly with degree at most two in each variable.
+A symmetric polynomial in $z,w$ is polynomial in $u,v$.
+Bose exchange implies
+\begin{equation}\label{2.3}
+ P(u,v)=vP(u/v,1/v).
+\end{equation}
+A homogeneous piece of degree $j>1$ would give $v^{1-j}$
+times a polynomial in $u$ and must vanish. The two symmetries
+then give $P=4q(1+u+v)$.
+
+For the first inequalities in theorem~\ref{1} put
+\[
+ K_h(z)=z^h\,{}_2F_1(h,h;2h;z),\quad K_0=1,\quad
+ C_j=\binom{2j}{j},\quad T_j=j(j+1).
+\]
+In the four-dimensional block formula \cite{DolanOsborn,DO2},
+multiplication by $(z-w)/(zw)$ turns the contribution of
+dimension $\Delta$ and spin $\ell$ into a positive multiple of
+$K_{(\Delta+\ell)/2}\wedge K_{(\Delta-\ell)/2-1}$, with
+$f\wedge g=f(z)g(w)-g(z)f(w)$. The multiplier for a unit
+block normalized on the diagonal is $1/(\ell+1)$. For
+$m=n+1+\ell$ and even $\ell$ the coefficient in this basis
+is
+\begin{align}
+ K_{\ell+1}\wedge1:\quad &8q/C_\ell,\nonumber\\
+ K_{m+1}\wedge K_{n+1}:\quad &
+ \frac{2}{C_m C_n}\left[T_m-T_n+4q(-1)^n\right],\qquad n\geq0 .
+ \label{2.4}
+\end{align}
+Here the identity was subtracted before multiplication.
+For example, the coefficients of $K_{j+1}$ in $z$,
+$z/(1-z)$ and $z^2$ are respectively
+$(-1)^j/C_j$, $1/C_j$ and $(-1)^{j+1}T_j/C_j$.
+These finite Taylor identities follow by extracting the
+residue against $z^{-2}K_{-j}(z)$ with the hypergeometric
+series terminated at order $j$. Orthogonality follows from
+formal self-adjointness of
+$z^2\partial_z(1-z)\partial_z$ in that pairing and the
+leading term at equal eigenvalue. Substitution, with
+$z\mapsto z/(z-1)$ for the reflected powers, gives
+\eqref{2.4}.
+
+The dimension-two scalar has weight $8q$ and its marked
+component has weight $8r^2$. The scalar at dimension six
+requires $q\leq1$. Conversely $G_q$ is the convex
+combination of a generalized free correlator and the
+correlator of a normalized square of a free scalar.
+Any marked component of length squared at most $8q$ fits
+in the scalar projection, by adjoining an orthogonal
+direction if necessary. This gives the precise four-point
+claim, including the common scalar cubic.
+
+\section{Local completions and quadratic fields}\label{sec:3}
+
+The local hypothesis can be used before one has any control
+over the spectrum in the higher products of $H$.
+
+\begin{lemma}\label{2}
+Let a finite collection of Hermitian dimension-two scalars
+in a conformal Wightman theory have four-point functions
+of all orderings that are polynomials in the $D_{ij}$ at
+separated Euclidean points. Then the generated Wightman
+functions of these scalars are globally conformal and
+rational.
+\end{lemma}
+
+\begin{proof}
+First consider $C=[H_a(f),H_b(g)]$ for compact test
+functions whose supports have all mutual separations
+non-null. The four-point boundary values determining
+$\|C\Omega\|^2$ are fixed by the ordered Euclidean
+continuations. In each term the $D_{ij}$ become reciprocal
+squared distances with the Wightman prescription of the
+specified order. Swapping adjacent fields changes only the
+prescription for this pair. On the stated supports the
+factor for that pair is smooth and unchanged. The remaining
+product has the same boundary value, including when other
+pairs become null. Indeed, after dropping all factors for
+the swapped pair, the inequalities for imaginary differences
+on the remaining oriented edges have a common open convex
+cone for the two orders. The product has polynomial boundary
+growth there and the same distributional limit from either
+ordering. Equivalently the two multiplied distributions
+coincide after clearing the denominator of the swapped pair.
+Consequently $C\Omega=0$.
+
+There is a nonempty open region spacelike to both supports.
+Commuting $C$ through arbitrary field polynomials localized
+there shows that $C$ vanishes on a dense set by
+Reeh--Schlieder \cite{Witten}. Pairing against its adjoint
+on the common polynomial domain gives the operator identity
+on that domain. This proves Huygens locality, including at
+timelike separation.
+
+We recall how the rationality argument of \cite{GCI}
+applies. In an $n$-point function the difference under
+adjacent transposition, with the corresponding species
+permuted, is supported on the light cone of that pair.
+Temperedness gives finite distributional order. A sufficiently
+high power of the squared distance therefore annihilates
+the difference, also at the cone vertex. Choose the largest
+such power $M$ for this $n$ and the finitely many permutations
+and indices. Multiply by
+$\prod_{i<j}((x_i-x_j)^2)^M$ in Minkowski signature.
+The result is symmetric under simultaneous permutations.
+Polynomial multiplication preserves the spectrum support.
+The partial momentum sums belong to opposite closed energy
+cones for the forward and reverse orderings, by translation
+invariance. Thus the Fourier transform is supported at zero
+and the multiplied distribution is a polynomial.
+
+Returning to the ordered tubes gives the rational functions
+with the specified boundary prescriptions. The local
+conformal covariance equations are rational identities,
+since the fields have dimension two. Continuation in the
+connected conformal group gives the identities wherever
+the rational transformations are defined. Covariance at the
+distributional boundary follows from the covariance of the
+ordered products of two-point denominators \cite{GCI}, with
+smooth numerators. This proves the claim in the cyclic
+theory without imposing global conformal invariance on the
+ambient fields.
+\end{proof}
+
+For \eqref{1.1} the hypothesis holds, since each connected
+term is the product of four propagators around a cycle. We can
+now invoke the classification of dimension-two fields in
+\cite{NRTclass}. A single such field is a sum of an independent
+generalized free field and a Wick quadratic form with real
+symmetric Hilbert--Schmidt matrix. The spectral theorem gives
+\begin{equation}\label{3.1}
+ H=\sqrt\beta\,Y+B(t),\qquad
+ B(t)=\frac{1}{\sqrt2}\sum_i t_i\,:\!\phi_i^2\!:,\qquad
+ \beta+\sum_i t_i^2=1,\quad \beta\geq0 .
+\end{equation}
+Here $Y$ is a normalized generalized free field of dimension
+two and $\langle\phi_i\phi_j\rangle=\delta_{ij}D$.
+Discard zero entries in $t$. The equivalence is of vacuum
+functions, hence of cyclic Wightman theories. We will not
+assume that the individual $\phi_i$ occur in the original
+theory.
+
+Write $p_k=\sum_i t_i^k$ for $k\geq3$. Wick contraction gives
+\begin{align}
+ \langle H_1\cdots H_k\rangle_{\rm conn}
+   &=2^{k/2}p_k\sum_{\mathcal C}
+                   \prod_{ij\in\mathcal C}D_{ij},\qquad k\geq3 ,
+       \label{3.2}\\
+ r&=p_3,\qquad q=p_4.\label{3.3}
+\end{align}
+The sum is over unoriented cycles on all $k$ labeled vertices.
+For each cycle there are two assignments of the two legs at
+every vertex. In the sum only equal species contract.
+Conversely every \eqref{3.1} defines a local theory.
+For a countable sum, truncate and put the omitted two-point
+norm in $Y$. At each order the coefficients in
+\eqref{3.2} converge absolutely. The corresponding
+ordered Wightman distributions are finite linear combinations
+of fixed distributions at this order, so positivity, covariance,
+locality and the spectrum condition pass to the limit.
+The cluster property follows termwise by the propagators
+between separated groups. Wightman reconstruction gives a
+unique vacuum ray in the cyclic theory. This argument also
+explains why a local completion in theorem~\ref{1}
+need not have a stress tensor.
+
+\section{Stress tensors in the generated theory}\label{sec:4}
+
+Use the normalization $c=C_T/C_T^{\rm scalar}$, with one
+real free massless scalar as the unit. We distinguish $c$
+of a translation stress tensor in an extension from the
+normalization in the cyclic theory.
+
+\begin{proposition}\label{3}
+If a completion admits a finite-norm stress tensor, then
+$\beta=0$ and there are finitely many entries $K$ in $t$,
+with $K\leq c$. Conversely for such $t$ the generated theory
+has $c=K$. The number of independent conserved spin-two
+primaries in it equals the number of distinct nonzero
+values of $t_i$, counting opposite signs as distinct.
+\end{proposition}
+
+\begin{proof}
+In \eqref{3.1} the dimension-two scalar projection
+of $B(s)B(t)$ is $2\sqrt2\,B(st)$ with componentwise
+multiplication. Neither $YY$ nor $YB(t)$ contributes to this
+projection. Starting with $HH$ we therefore obtain the
+fields $B(t^j)$ for all $j\geq2$. These statements can be
+read from the cyclic correlators by successive scalar OPE
+projections. They apply also to an ambient completion,
+irrespective of degeneracies outside that cyclic subspace.
+
+Consider any normalized real scalar $V=aY+B(s)$ of dimension
+two obtained by finite linear combinations of these fields
+and $H$. The total weight in $VV$ at dimension four and spin
+two is $p_4(s)$ times the corresponding weight for one
+normalized free square. For instance this follows from
+\eqref{2.4} with $q=\sum_i s_i^4$. The Ward identity
+requires the squared projection onto the normalized ambient
+stress tensor to be $1/c$ times that same free weight.
+Cauchy--Schwarz gives
+\begin{equation}\label{4.1}
+            1/c\leq\sum_i s_i^4 .
+\end{equation}
+Only finite linear combinations of projected fields will
+be used in this inequality.
+
+The vector $t$ is approximated in $\ell^2$ by
+$t[1-(1-t^2)^j]$. Subtract the corresponding field from
+$H$ and normalize. If $\beta>0$, the quadratic part tends
+to zero in $\ell^2$, contradicting \eqref{4.1}.
+Each nonzero eigenvalue of $t$ is isolated and has finite
+multiplicity. The indicator vector of any finite union of
+its nonzero eigenspaces is also approximable in $\ell^2$
+by $t^2P(t)$ with real polynomials $P$. Indeed, divide the
+indicator by $t^2$ on the nonzero spectrum, assign value
+zero at zero, and approximate continuously on the compact
+spectrum. The $\ell^2$ error is bounded by $\|t^2\|_2$
+times the uniform error. For $M$ entries in the union,
+normalization in \eqref{4.1} gives $c\geq M$ in the
+limit. Thus $K$ is finite and $c\geq K$.
+
+For finite $t$ and $\beta=0$, let the distinct values be
+$\lambda_b$ with multiplicities $k_b$. Polynomial
+interpolation gives each group sum
+\begin{equation}\label{4.2}
+ U_b=\frac1{\sqrt2}\sum_{i:t_i=\lambda_b}:\!\phi_i^2\!:,\qquad
+ H=\sum_b \lambda_b U_b .
+\end{equation}
+Their cyclic sectors are independent and generate the full
+cyclic theory together. All their products are invariant
+under $\prod_b O(k_b)$. A spin-two primary of dimension four
+in the free Fock space must be bilinear, since two derivatives
+are necessary and at most two fields can then occur. At the
+bilinear level there is just one primary for the symmetric
+species trace of each group, as follows by subtracting the
+level-two scalar descendant from the two independent
+traceless tensors with derivative partitions $(0,2)$ and
+$(1,1)$. Each group stress tensor occurs in $U_b U_b$
+by the free Ward identity. Their sum generates translations
+and has $c=\sum_b k_b=K$. This also proves the stated count.
+\end{proof}
+
+The last assertion of theorem~\ref{1} follows at
+once. With one spin-two primary there is one group,
+$H=\pm U_1/\sqrt K$. Conversely this choice gives exactly
+one such primary in the cyclic sector. Even without the
+one-current assumption, if $q>0$ and $r^2=q$, equality in
+\[
+ \left(\sum_i t_i^3\right)^2\leq
+ \sum_i t_i^2\sum_i t_i^4\leq q
+\]
+requires $\beta=0$ and a single nonzero eigenvalue. This
+recovers the integer series familiar from \cite{NST,BNRT}.
+If an extension has exactly one stress primary, the
+generated stress already occupies that ray. Its Ward
+normalization on $H$ fixes the coefficient on the ray.
+No uniqueness of the ambient extension is implied.
+
+\begin{corollary}\label{4}
+At fixed finite $c=K$ in the generated theory, the unmarked
+equivalence classes are indexed by the integer partitions of
+$K$. At bounded $c$ there are finitely many such classes.
+\end{corollary}
+
+\begin{proof}
+In the cyclic theory the dimension-two fields are exactly
+the span of the $U_b$ by group invariance. Divide their
+scalar projection product by $2\sqrt2$. It becomes
+componentwise multiplication with primitive idempotents
+$U_b$ of squared norms $k_b$. Any unmarked OPE equivalence
+preserves this algebra and its metric. Conversely, for
+identical unordered lists of $k_b$ the group construction
+gives isomorphic cyclic products, independent of the
+distinct nonzero $\lambda_b$. Any partition occurs by
+choosing distinct $\lambda_b$ and normalizing $H$.
+\end{proof}
+
+\section{The signed range of the cubic}\label{sec:5}
+
+Set $x_i=t_i^2$. If $q=0$, all $x_i$ vanish and we obtain
+the pure generalized free point. For $q>0$ first maximize
+\begin{equation}\label{5.1}
+ \sum_i x_i^{3/2},\qquad
+        x_i\geq0,\qquad \sum_i x_i\leq1,\qquad\sum_i x_i^2=q .
+\end{equation}
+It suffices to bound finite vectors of sum one. In a
+truncation, fill any missing mass by $M$ equal entries. As
+both cutoffs go to infinity this changes the two power sums
+from their target values by quantities tending to zero.
+The candidate upper bound in \eqref{1.2} is continuous,
+including at reciprocal integers. This reduction also covers
+a generalized free component.
+
+Here is the finite argument, related to the entropy
+extrema in \cite{Berry,Joint}. Restrict a maximizer to its
+positive face. If its entries are unequal the two
+constraints have independent gradients. The equation
+\[
+                  f'(x)=\lambda+2\mu x,\qquad f(x)=x^{3/2}
+\]
+has at most two positive roots, since $f'$ is strictly
+concave. If $l<L$ are both present, then
+$f''(l)>2\mu$. Two entries equal to $l$ would give a
+tangent vector with opposite unit components and strictly
+positive constrained second variation. Thus the smaller
+entry occurs once. With $j$ larger entries, $1/(j+1)<q<1/j$,
+so $j=n$ and the two roots are exactly $L,S$ in
+\eqref{1.2}. Equal entries give the reciprocal
+endpoints, with $S=0$. This proves the upper bound on $|r|$.
+
+If $q>1/2$, the largest entry $x$ satisfies $x\geq q$ and
+$q\leq x^2+(1-x)^2$. Hence $x\geq L$. All other entries
+together contribute at most $(1-x)^{3/2}$ to the magnitude
+of the cubic. This proves the lower bound on $|r|$.
+
+It remains to construct all intermediate values with no
+generalized free part. We give the path explicitly, as it
+will also determine what happens at fixed $c$. In the
+simplex of $K$ entries at $\sum_i x_i^2=q$, pick a largest
+coordinate $x_1=d$. For $1/K<q<1$ let
+\begin{align}
+ A&=\frac{1+\sqrt{(K-1)(Kq-1)}}{K},\qquad
+ a(y)=\frac{1-y}{K-1},\nonumber\\
+ E(y)&=q-y^2-\frac{(1-y)^2}{K-1} .
+ \label{5.2}
+\end{align}
+Then $q\leq d\leq A$. If $d<A$, take
+\begin{equation}\label{5.3}
+ x_1(y)=y,\qquad
+ x_i(y)=a(y)+\sqrt{E(y)/E(d)}\,\big(x_i-a(d)\big),
+ \qquad d\leq y\leq A,\quad i\ne1.
+\end{equation}
+Both constraints hold throughout. The ratio
+$E(y)/(1-y)^2$ decreases strictly after $d$ because the
+derivative of $(q-y^2)/(1-y)^2$ is $2(q-y)/(1-y)^3$.
+Thus the other coordinates divided by $a(y)$ move towards
+one. They are positive for $y>d$ and stay below the first
+coordinate there. At $A$ all of them coincide. If $d=A$ we
+are already at this point.
+
+Let $N=\lceil1/q\rceil$. For $q<1$, start at the maximizing
+vector on $N$ positive entries, adjoining one zero to make
+$K=N+1$. The path to the point with equal remaining entries
+and its reverse with two of those entries permuted allow us
+to exchange any nonleading entry with the zero. We may follow
+the exchange back after changing the sign of a square root
+at zero. In the space of $t_i$ this is a continuous path
+returning to the same squared coordinates with that single
+sign reversed.
+
+For $q\leq1/2$ the maximizing vector has at least two largest
+entries. Each sign can be changed by keeping a different
+largest entry as the first coordinate. This joins the
+positive maximum to the negative maximum. For $q>1/2$,
+changing the sign of the smaller entry reaches the positive
+lower endpoint. Reversing all signs gives the negative
+interval. The case $q=1$ requires only one field.
+Continuity of the cubic completes theorem~\ref{1}.
+The extra field in the bound is sometimes necessary. At
+$q=1/N$ a stress realization with only $N$ entries has
+$x_i=1/N$ by equality in Cauchy--Schwarz and hence only
+finitely many possible cubics. The region for $N\geq2$
+contains an interval.
+
+\section{The exact range at fixed stress normalization}\label{sec:6}
+
+The bound on the number of fields admits a refinement. For
+each $q$ one can give every possible value of the generated
+$c$ at once. This requires keeping track of entries which
+reach zero in \eqref{5.3}. Such entries disappear from
+the generated theory.
+
+\begin{theorem}\label{5}
+Take $0<q<1$ and $N=\lceil1/q\rceil$. The generated stress
+normalization is an integer $K\geq N$.
+\begin{enumerate}
+\item For every $K>N$ the range of $r$ is precisely the
+interior in $\mathbb R$ of \eqref{1.4} at that $q$,
+with zero deleted when $q=1/2$.
+\item For $K=N$ and $q=1/N$, the range consists of
+$(2j-N)/N^{3/2}$ for $0\leq j\leq N$.
+For $K=N=2$ and $q>1/2$ the possible magnitudes are exactly
+$R_-$ and $R_+$.
+\item Suppose $K=N\geq3$ and $1/K<q<1/(K-1)$. Put
+\begin{align}
+ X_j^\pm&=\frac{1\pm\sqrt{(K-j)(Kq-1)/j}}{K},\qquad
+ Y_j^\pm=\frac{1-jX_j^\pm}{K-j},\nonumber\\
+ B_j^\pm&=j(X_j^\pm)^{3/2}-(K-j)(Y_j^\pm)^{3/2},
+       \qquad 1\leq j<K,\nonumber\\
+ B&=(X_1^+)^{3/2}+(K-1)(Y_1^+)^{3/2} .
+ \label{6.1}
+\end{align}
+The exact range is
+\begin{equation}\label{6.2}
+ [-R_+,-B]\ \cup\
+ \bigcup_{j=1}^{K-1}[B_j^-,B_j^+]\ \cup\ [B,R_+] .
+\end{equation}
+\end{enumerate}
+At $q=1$ only $K=1$ occurs.
+\end{theorem}
+
+\begin{proof}
+By proposition~\ref{3}, we need vectors with exactly
+$K$ nonzero entries, $\sum x_i=1$ and $\sum x_i^2=q$.
+Cauchy--Schwarz gives $K\geq N$ and the equality case at
+$q=1/N$. The two-coordinate case follows by solving a
+quadratic.
+
+For $K=N\geq3$ in part three, the entire sphere cut out by
+these two equations lies in the open simplex. Indeed a zero
+coordinate requires $q\geq1/(K-1)$, and each coordinate is
+bounded below by $X_1^->0$. The sphere is connected.
+For fixed signs the image is a closed interval. At each
+extremum Lagrange multipliers in the $t_i$ variables give
+\[
+                   3t_i^2=2\lambda t_i+4\mu t_i^3 .
+\]
+With mixed signs the two nonzero roots must be of opposite
+sign. If $j$ entries are positive, their squares must equal
+one $X_j^\pm$, with the other squares equal to the
+corresponding $Y_j^\pm$. Both choices occur, with the
+positive cubic increasing as $X_j$ increases and the
+negative contribution decreasing in magnitude. For all
+positive signs, the second variation argument of
+section~\ref{sec:5} applied to a minimum forbids two
+copies of the larger value, since $f''(L)<2\mu$ in the
+$x$ multipliers. This gives the minimum $B$. Reflection
+gives the remaining interval.
+
+Now let $K>N$. Equality at $R_+$ would require exactly $N$
+positive squared entries by the maximum argument. For
+$q\geq1/2$ a vector with more than two nonzero entries has
+largest coordinate strictly larger than
+$(1+\sqrt{2q-1})/2$. Indeed the sum of squares of the
+remainder is strictly less than the square of its sum.
+Hence $|r|>R_-$, also at $q=1/2$. Conversely take the
+two-entry maximizing vector with zeros appended and hold
+the leading sign positive. Give one of the other coordinates
+a positive sign and another a negative sign. Using
+\eqref{5.3} from the two assignments of the smaller
+entry to these two coordinates reaches the same signed
+vector at $A$. Except for the two starting points all
+coordinates are nonzero along the joined path. This fills
+the open interval and the other sign follows by reflection.
+
+For $q<1/2$ the positive part of the squared-coordinate
+sphere is path connected. Each point joins an axis point
+$(A,a(A),\ldots,a(A))$, up to permutation, by
+\eqref{5.3}. Any two such axis points can be joined
+using a positive vector with a tie for the two largest
+coordinates. For that vector take the point of squared
+norm $q$ along the segment from the uniform vector to
+$(1/2,1/2,0,\ldots,0)$ in the chosen coordinates. It is
+strictly positive. Also, every nonnegative vector on
+the sphere lies in the closure of the positive part by
+\eqref{5.3}. For fixed signs the image of the positive
+part is thus an interval whose closure contains every
+boundary value for those signs.
+
+Start with the maximizing vector on $N$ entries and zeros
+elsewhere. Change signs one at a time from all positive
+to all negative, first and last changing two different
+largest entries. Each pair of consecutive cubic values
+lies in the closure of one such interval, since a zero
+coordinate can take the displaced sign by permutation.
+For clarity, for a given step fix the signs of the other
+$N-1$ nonzero entries. Give the entry to be changed and
+a spare zero opposite signs, and exchange their squared
+values. Thus every value strictly between consecutive
+ones is attained in the positive part. At an intermediate
+junction at least two equal largest entries have opposite
+sign. The junction value itself is interior to the image
+for a fixed choice of signs, for the following reason.
+
+If the nonzero entries are unequal in magnitude, on their
+face both constraint gradients are independent. The
+direction in $x$ that adds to one of the two tied largest
+entries and subtracts from the other is tangent to the
+constraint surface and has nonzero cubic derivative. It
+gives values on both sides in the closure. For uniform
+nonzero entries, $d=q=1/N$. Use \eqref{5.3} with
+first one, then the other tied entry as the leading
+coordinate. At $y=d$ the initially zero coordinates have
+derivative zero, by the derivative of $E(y)/(1-y)^2$.
+The other $N-1$ nonzero coordinates have derivative
+$-1/(N-1)$. Hence the signed cubic derivative is
+$\tfrac32\sqrt d$ times the leading sign minus the
+average remaining nonzero sign, with the same prefactor
+on both terms. There are both signs, so again the two
+values straddle the junction. This covers every interior
+point and proves the theorem.
+\end{proof}
+
+The extreme points have an additional uniqueness property
+even if a stress tensor was not assumed. For $q>0$ an
+attained positive maximum $r=R_+$ requires all nonzero
+$t_i$ positive. If $\sum x_i<1$, add an entry $\delta$
+and reduce one positive $x_i$ to $\sqrt{x_i^2-\delta^2}$.
+The gain $\delta^{3/2}$ exceeds the loss $O(\delta^2)$.
+If infinitely many entries remain, select three distinct
+positive values and vary just those three at fixed sum
+and sum of squares. The multiplier equation rules out
+stationarity. Thus the finite maximizing vector is forced.
+The negative maximum in magnitude follows by reflection.
+For $1/2\leq q<1$ equality at $R_-$ forces exactly the
+two entries of opposite sign by the strict remainder
+inequality. These boundary values uniquely determine the
+marked generated theory, up to permuting species.
+
+\section{Compactness and loss of fields}\label{sec:7}
+
+For normalized generated theories define the probability
+measure
+\begin{equation}\label{7.1}
+ \pi=\beta\delta_0+\sum_i t_i^2\delta_{t_i}
+              \quad\text{on }[-1,1] .
+\end{equation}
+It uses the eigenvalues of the quadratic field. It is a
+different measure from the conformal block measure.
+Its moments of order $j\geq1$ are $p_{j+2}$.
+
+\begin{theorem}\label{6}
+The marked cyclic Wightman theories in
+theorem~\ref{1} are in bijection with the
+probability measures on $[-1,1]$ which off zero are purely
+atomic with each atom of mass an integer multiple of the
+square of its location. This set is compact for weak
+convergence, which is equivalent to convergence of all
+separated Euclidean $H$ correlators or all ordered $H$
+vacuum distributions. Theories admitting a stress tensor
+are dense. Those with generated $c\leq K$ and a stress
+tensor form a compact subset.
+\end{theorem}
+
+\begin{proof}
+The necessity and the realization follow from
+\eqref{3.1} and \eqref{7.1}. All moments
+determine a probability on a compact interval. Each moment
+of positive order is recovered from a connected function
+in \eqref{3.2} at a single configuration of distinct
+Euclidean points, where the cycle sum is positive.
+Alternatively one can test against any Schwartz function
+giving a nonzero value on the corresponding ordered
+cycle sum. The connected distributions are obtained by
+subtracting products in disjoint sets of variables.
+Conversely weak convergence gives convergence of every
+coefficient of the fixed propagator products, hence both
+forms of convergence. Wightman reconstruction supplies the
+marked equivalence.
+
+To see closedness, order a sequence of lists by decreasing
+absolute value, padding by zeros. In each list
+$|t_i|\leq1/\sqrt i$. Extract a coordinatewise convergent
+subsequence with limits $t_i^*$. Fatou gives
+$\sum (t_i^*)^2\leq1$. For continuous $f$ use
+\[
+ \int f\,d\pi=f(0)+\sum_i t_i^2\big(f(t_i)-f(0)\big).
+\]
+The tail beyond $M$ is bounded uniformly by the oscillation
+of $f$ on $[-1/\sqrt M,1/\sqrt M]$. The subsequential
+limit therefore has the required form with the missing
+norm at zero. For a cap $K$ and no generalized free part,
+the same argument uses only $K$ coordinates and preserves
+the full norm. Finally any measure can be approximated by
+retaining a finite list and dividing the remaining squared
+norm into many equal small squares. These finite lists
+have stress tensors by proposition~\ref{3}.
+\end{proof}
+
+This topology only observes the marked field and its
+iterated correlations. For example the lists
+$(\sqrt{1-\delta^2},\delta)$ approach one free square as
+$\delta$ decreases to zero. The second stress tensor is
+lost in the limit. Even distinct nonzero entries can
+coalesce, reducing the number of independent sector
+tensors while keeping $c$ fixed. In the other direction,
+$K$ equal positive entries $1/\sqrt K$ give theories
+with exactly one conserved spin-two primary and with
+$\pi=\delta_{1/\sqrt K}$. As $K$ tends to infinity the
+limit is the generalized free field with measure
+$\delta_0$. Its four-point function has no dimension-four
+spin-two exchange. A normalized stress tensor has lost its
+coupling to the generator. Thus a compactification by
+marked correlators need not preserve either the current
+multiplicity or a finite stress normalization.
+
+\section{How many correlators determine the theory?}\label{sec:8}
+
+The inverse problem now involves power sums. Recovery from
+selected powers and the geometry of their images have been
+studied in \cite{MSW,ABDR}. Here the variables can have either
+sign, the first power is missing, and the second power is the
+fixed two-point norm when a stress tensor exists.
+
+\begin{theorem}\label{7}
+Among generated theories with a stress tensor and $c\leq K$,
+the moments $p_3,\ldots,p_{K+2}$ determine the marked theory.
+For every $K$ the order $K+2$ is necessary in general, even
+at $c=K$. Pad both real lists by zeros to length $K$ and
+sort increasingly. For $K\geq2$ the uniform estimate
+\begin{equation}\label{8.1}
+ \|t-t'\|_\infty\leq C_K
+ \left(\max_{3\leq j\leq K+2}|p_j-p'_j|\right)^{1/(K+1)}
+\end{equation}
+holds, and the exponent cannot be improved.
+\end{theorem}
+
+\begin{proof}
+Write $D(x)=\#\{i:t_i\leq x\}-\#\{i:t'_i\leq x\}$.
+Its total variation is at most $2K$, and it begins and ends
+at zero. Ignoring intervals of zero, it has $m\leq K-1$
+sign changes, since each nonzero sign run costs at least
+two units of variation including the passage through zero.
+If it is nonzero, choose a polynomial $P$ with leading
+coefficient $\pm1$ and one root in $[-1,1]$ at each change,
+anywhere in the separating zero interval when present,
+so that $PD\geq0$. By integration by parts
+\begin{equation}\label{8.2}
+ 0< \int_{-1}^1 x^2P(x)D(x)\,dx\leq 2^{K-1}\epsilon,\qquad
+ \epsilon=\max_{3\leq j\leq K+2}|p_j-p'_j|.
+\end{equation}
+Indeed $\int x^{j-1}D(x)\,dx=(p'_j-p_j)/j$ on this
+interval, and the sum of absolute coefficients of $P$
+is at most $2^m$. This proves uniqueness. One finite
+recovery procedure is to set the unknown first power to
+$z$, use $p_2=1$ and compute the elementary symmetric
+functions by Newton's identities. The equation
+$e_{K+1}(z)=0$ has leading term $z^{K+1}/(K+1)!$.
+For its real roots keep the degree-$K$ characteristic
+polynomial only if all its roots are real and their power
+sums agree through order $K+2$. This also decides existence
+in the class for the proposed moments.
+
+For stability put $\delta=\|t-t'\|_\infty>0$. Between
+the two entries attaining that distance lies an interval
+$I$ of length $\delta$ on which $|D|\geq1$ almost everywhere,
+by the sorting. Remove from $I$ neighborhoods of radius
+$h=\delta/[4(K+1)]$ of all roots of $x^2P$. At least
+$\delta/2$ in length remains. There $|x^2P|\geq h^K$
+if $m\leq K-2$. If $m=K-1$ we claim one of the $K+1$
+factors can be bounded below by
+$b_K=1/[16(K+1)\sqrt K]$. For $\delta\geq1/(4\sqrt K)$
+this follows from $h\geq b_K$. For smaller $\delta$, if
+$I$ meets $|x|\geq1/(2\sqrt K)$, the factor $|x|$ suffices.
+
+In the remaining case $I$ is close to zero. Equality in
+the variation count with $K$ sign runs forces exactly $K$
+unit excursions of alternating signs. Each consists of a
+single interval of constant value $1$ or $-1$, allowing
+two consecutive excursions to share an endpoint. There
+are no cancelled jumps. This follows by splitting every
+jump into unit steps and noting that reaching each sign
+and leaving it exhausts the $2K$ steps. Some entry has
+absolute value at least $1/\sqrt K$ by normalization.
+The corresponding outermost excursion on that side has
+length at most $\delta$. In fact with $K$ excursions the
+ordered endpoints of each excursion pair one $t_i$ with
+one $t'_i$ of the same index. Choose the nearest separating
+root at the inner endpoint of this outer excursion.
+It is at distance at least $1/(4\sqrt K)$ from $I$.
+This establishes the claim. Combining the estimates in
+\eqref{8.2} gives
+\[
+       2^{K-1}\epsilon\geq b_K\,\delta h^K/2 ,
+\]
+which yields \eqref{8.1}.
+
+To prove necessity of the last order, let $K\geq2$, start
+with $K-1$ distinct positive entries $a_i$ of squared norm
+one, and adjoin a last entry $u$ near zero. Vary the
+$a_i(u)$ analytically to hold $p_2,\ldots,p_K$ fixed.
+The Jacobian $(j a_i^{j-1})_{2\leq j\leq K}$ is invertible
+by Vandermonde, and all $a_i'(0)=0$. Choose a polynomial
+$F$ with $F(0)=0$ and
+\[
+             F'(x)=(K+1)x\prod_{i=1}^{K-1}(x-a_i).
+\]
+Its leading term is $x^{K+1}$ and its linear term vanishes.
+Thus $F(u)+\sum_i F(a_i(u))$ differs from $p_{K+1}(u)$
+by a constant. Its derivative vanishes at zero and its
+second derivative is $F''(0)\ne0$. On opposite sides of
+zero we obtain two distinct lists with every entry nonzero
+and with identical powers through $K+1$. For $K=1$ use
+the entries $1$ and $-1$.
+
+Finally apply this construction to lists of length $K-1$.
+Scale both lists by $\eta>0$ and append the common entry
+$\sqrt{1-\eta^2}$. The two sorted lists differ by order
+$\eta$, while their moments through $K+2$ differ by at
+most order $\eta^{K+1}$. This proves sharpness.
+\end{proof}
+
+In particular, the inverse bound controls ordered
+eigenvalues even through collisions. For fixed distinct
+nonzero entries one has local Lipschitz recovery from
+$p_2,\ldots,p_{K+1}$ by the same Vandermonde argument.
+In contrast, near $K\geq4$ distinct nonzero entries the
+map to $p_2,p_3,p_4$ has rank three. The level set through
+the point is a smooth $(K-3)$-dimensional family of marked
+theories and $p_5$ varies on it. The freedom here is in
+the choice of generator within a fixed unmarked theory.
+
+Even the unmarked classification can be ambiguous at
+fixed $q,r,K$. Let $A=(9/2)^{1/3}$ and take
+\begin{equation}\label{8.3}
+ t=\frac{(A,A,-1,-2)}{\sqrt{2A^2+5}},\qquad
+ q=\frac{2A^4+17}{(2A^2+5)^2},\qquad r=0 .
+\end{equation}
+We have $1/4<q<1/2$. The list $(x,-x,y,-y)$ with
+$x^2,y^2=(1\pm\sqrt{4q-1})/4$ and $x,y>0$ has the same
+data. The first theory has three group tensors, the
+second has four. They are inequivalent by
+corollary~\ref{4}. Neither has a unique spin-two
+primary.
+
+
+Without a stress cap, two further statements delineate
+what low orders can tell us.
+
+\begin{proposition}\label{8}
+Let $m_0=1$ and $m_j=p_{j+2}$ for $j>0$.
+\begin{enumerate}
+\item If a Hankel matrix $(m_{i+j})_{0\leq i,j\leq h}$ is
+singular, the prescribed data through $m_{2h}$ have at
+most one marked local realization. Existence is decided by
+a finite support and integer mass test.
+\item Every finite initial list of moments of a local
+realization can be matched with only finitely many nonzero
+$t_i$ and possibly a generalized free field. If the
+original list of nonzero $t_i$ is infinite one may require
+a stress tensor in the matching theory.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For the first part take any nonzero real kernel polynomial
+$Q$ of the Hankel matrix. Its square has integral zero.
+The support must be among the real zeros in $[-1,1]$.
+Solve for the masses there by the Vandermonde system,
+check nonnegativity and all supplied moments, and require
+the nonzero-location masses divided by the squared
+locations to be integers. These conditions suffice by
+theorem~\ref{6}.
+
+For the second part only the infinite case needs proof.
+For moments through $p_M$ select $M-1$ distinct nonzero
+entries. The Jacobian of their powers $2,\ldots,M$ is
+invertible. Keep those entries in a growing truncation,
+and split the remaining squared norm, including any
+generalized free contribution, into increasingly many
+equal squares. The sum of squares is one and all desired
+higher powers converge. For large enough truncations the
+inverse function theorem adjusts just the selected entries
+to restore all these sums exactly, including the second.
+The new entries remain nonzero. This gives the stress
+realization by proposition~\ref{3}.
+\end{proof}
+
+Consequently finite local tests are complete in a
+nonconstructive sense for all prescribed cyclic moments.
+If every prefix is realizable, take the nested closed
+subsets of the compact space in theorem~\ref{6}.
+Their intersection gives the unique complete theory.
+Even a stress realization at each finite stage need not
+give one in the intersection.
+
+\begin{theorem}\label{9}
+There are exact $H$ correlators for which the possible
+generated stress normalizations matching through order
+$M\geq4$ are precisely
+\begin{equation}\label{8.4}
+                       c=M-1,M,M+1,\ldots .
+\end{equation}
+At the minimum there are exactly two marked realizations.
+The full data have a unique marked local realization, with
+no finite-norm translation stress tensor in any extension.
+\end{theorem}
+
+\begin{proof}
+Take $a_i=\sqrt{15}\,4^{-i}$, $i\geq1$. Use
+\eqref{3.2} with
+\begin{equation}\label{8.5}
+        p_j=\frac{15^{j/2}}{4^j-1},\qquad j\geq2 .
+\end{equation}
+Here $p_2=1$ denotes the ordinary second power since
+$\beta=0$. In particular $q=15/17$. The assertion at
+infinite order follows from theorem~\ref{6} and
+proposition~\ref{3}.
+
+For the lower bound, let $y$ be any finite list without
+zero entries matching the powers through $M$. Put
+\begin{equation}\label{8.6}
+ D(x)=
+ \begin{cases}
+ -\#\{i:y_i\leq x\},&x<0,\\
+ \#\{i:y_i>x\}-\#\{i:a_i>x\},&x>0 .
+ \end{cases}
+\end{equation}
+Then $\int x^{j-1}D(x)\,dx=(p_j(y)-p_j(a))/j$ for
+$j\geq2$, with absolute convergence by square summability.
+Thus $xD(x)$ is orthogonal to all polynomials through
+degree $M-2$. It is nonnegative on the negative half-line
+and strictly negative immediately to the right of zero.
+On $x>0$ it can change sign at most as many times as
+there are positive $y_i$. Indeed $D$ starts negative,
+ends at zero and has unit downward steps only at the
+positive $y_i$, counted with multiplicity. Each complete
+positive excursion followed by a negative value costs at
+least two downward steps, and a final positive excursion
+costs at least one. At zero a sign change costs at least
+one negative entry. A sign polynomial as in
+\eqref{8.2} shows that at least $M-1$ changes
+are necessary. This proves the lower bound, and at
+$K=M-1$ there is at most one negative entry.
+
+Two matching lists with $K$ entries and equal negative
+counts must agree. Use the difference of their counting
+functions. On each half-line with $l>0$ entries per
+list there are at most $l-1$ sign changes by the variation
+argument, since the counts agree at zero. After
+multiplication by $x$ there can be one more change between
+the half-lines if both contribute. Thus there are at most
+$K-1$ in total. Orthogonality through degree $K-1$ forces
+the difference to vanish. It remains to construct one
+list of each kind.
+
+We use a continuation parameter $0\leq s\leq1$. If
+$K$ distinct nonzero nodes $z_i(s)$ match the powers
+$2,\ldots,K+1$ of a fixed initial segment of the $a_i$
+together with the scaled tail $(s a_j)_{j\geq b}$,
+differentiation and polynomial interpolation give
+\begin{equation}\label{8.7}
+ z_i z_i'=s\sum_{j\geq b}a_j^2 L_i(s a_j),\qquad
+ L_i(v)=\prod_{l\ne i}\frac{v-z_l}{z_i-z_l}.
+\end{equation}
+The Jacobian in the nodes is invertible throughout such
+a branch. For a positive initial segment with
+$|z_i/a_i-1|\leq1/4$ the ratio of successive nodes is
+at most $5/12$. For $0\leq v$ below all these nodes,
+the product for a positive node, taken just over this
+segment, has absolute value at most
+\begin{equation}\label{8.8}
+ \prod_{j\geq1}\frac1{1-(5/12)^j}\leq
+ \frac1{1-\sum_{j\geq1}(5/12)^j}=\frac72 .
+\end{equation}
+The factors from smaller positive nodes are bounded by
+$(5/12)^j/(1-(5/12)^j)\leq1$ and the displayed product
+bounds those from the larger ones.
+
+First start at $(a_1,\ldots,a_K)$ with $b=K+1$.
+The scaled tail is smaller than all nodes in the stated
+box. Since $\sum_{j\geq b}a_j^2=a_{b-1}^2/15$, integration
+of \eqref{8.7} within the box gives
+\begin{equation}\label{8.9}
+ |z_i-a_i|\leq
+ \frac{7/2}{2\cdot(3/4)\cdot15}\frac{a_{b-1}^2}{a_i}
+    \leq \frac7{45}a_i .
+\end{equation}
+This is strictly inside the box, so continuation reaches
+$s=1$.
+
+For the other solution start the first $K-1$ nodes at
+$a_i$ and set $z_K=-s w(s)$, with $b=K$. A local branch
+exists with $w(0)=(\sum_{j\geq K}a_j^2)^{1/2}$.
+Indeed substitute $z_i=a_i+s^2u_i$ for $i<K$, subtract
+the initial powers and divide by $s^2$. At zero the
+equations of powers $3,\ldots,K+1$ have invertible linear
+part $(j a_i^{j-1})$ in the $u_i$ and set them to zero.
+The second power then determines $w(0)>0$ with nonzero
+derivative in $w$. Apply the implicit function theorem.
+
+As long as the first $K-1$ nodes stay in their boxes and
+$z_K<0$, the extra factor in each positive $L_i(s a_j)$
+is between zero and one. Hence \eqref{8.9} holds
+for those nodes. Also
+\[
+  0<L_K(v)=\prod_{i<K}\frac{z_i-v}{z_i+|z_K|}\leq1,
+                   \qquad 0\leq v\leq s a_K.
+\]
+By \eqref{8.7}, $z_K^2$ increases and is bounded by
+$s^2\sum_{j\geq K}a_j^2$. It cannot return to zero. Thus
+the negative branch also continues to one. In both cases
+the Jacobian at one is invertible. One can append any
+finite number of sufficiently small nonzero entries and
+correct the original $K$ nodes to preserve all specified
+powers. This proves \eqref{8.4} with both endpoint
+realizations accounted for.
+\end{proof}
+
+This example concerns entire position-dependent correlators
+at every included order. No truncation in derivatives, spin
+or exchanged dimension is involved. The two minimal
+realizations differ already at order $M+1$ by
+theorem~\ref{7}.
+
+\section{Conclusion}
+
+For the four-dimensional pair spectrum specified here,
+block positivity, local realizability, and realizability
+with one conserved spin-two primary give successively
+smaller regions. Rationality of the four-point function
+places the generated Wightman theory within the
+dimension-two classification. Its signed spectral moments
+then give sharp bounds and explicit local constructions.
+Fixing the generated stress normalization gives a finite
+union of cubic intervals, a partition classification
+after forgetting the generator, and a sharp order for
+recovery from higher correlators. Compactness of the
+marked correlations allows the stress tensor to disappear.
+Even exact local completions through increasing orders can
+require linearly growing stress normalization. A uniform
+cap turns this failure into a finite recovery problem with
+a sharp modulus of continuity.
+The gap between these conclusions and a general local
+bootstrap classification concerns both the pair spectrum
+and the possible ambient extensions. No restriction on
+the latter can be inferred from cyclic equivalence alone.
+\input{references.tex}
+\end{document}

@@ -1,0 +1,1264 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{jheppub}
+\usepackage{amsthm,mathtools,booktabs,microtype,array}
+\usepackage{hyperref}
+\makeatletter
+\renewcommand{\@fpheader}{}
+\makeatother
+\renewcommand{\afterLogoSpace}{}
+\toccontinuoustrue
+\renewcommand{\beforetochook}{\vspace{2.2em}\thispagestyle{empty}}
+\renewcommand{\afterTocRuleSpace}{\clearpage}
+\setcounter{tocdepth}{1}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,
+pdfborder={0 0 0}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\n}{\mathfrak n}
+\newcommand{\slg}{\mathfrak{sl}_3}
+\newcommand{\glg}{\mathfrak{gl}_3}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\calC}{\mathcal C}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\calJ}{\mathcal J}
+\newcommand{\calK}{\mathcal K}
+\newcommand{\calM}{\mathcal M}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\vv}[2]{V_{#1,#2}}
+\newcommand{\word}[1]{\mathsf{#1}}
+\newcommand{\pp}{{+}}
+\newcommand{\mm}{{-}}
+\newcommand{\ri}{\mathrm i}
+\newcommand{\rE}{\mathrm E}
+\newcommand{\bmat}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\qa}{\mathsf a}
+\newcommand{\qb}{\mathsf b}
+\newcommand{\qe}{\mathsf e}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\newcommand{\OO}{\mathbf 1}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\dd}{\partial}
+\newcommand{\ds}{\mathsf d}
+\newcommand{\TT}{\mathsf T}
+\newcommand{\zz}{\mathsf z}
+\title{A square grid of Yangian extensions}
+\author{Wentao Zeng}
+\preprint{12 December 2026}
+\abstract{Why can a second extension acquire a second independent
+path when the spectral parameter changes by one? We study the
+simple factors complementary to the scalar in resonant products of
+a symmetric power and a contragredient evaluation module for the
+type $A$ Yangian. In the category of finite-dimensional modules with
+fixed scalar quantum determinant, the second extension between
+two such factors has dimension one for $n\geq4$. For $n=3$ the
+factors form square grids. A face is a simple module admitting
+arrows to and from its four corners. For two distinct corners of a
+face the paths through the common faces form a basis, and their sum
+is the path through the scalar. Translation of the spectral parameter
+kills exactly the constant functions on this basis. We prove the
+upper bounds by identities among the Yangian relations and construct
+the arrows by harmonic projection.}
+\keywords{Yangians, second extensions, symmetric powers, harmonic tensors}
+\hypersetup{pdfauthor={Wentao Zeng},
+  pdftitle={A square grid of Yangian extensions}}
+\input{mathchars.tex}
+\begin{document}
+\maketitle
+\section{Introduction}
+
+What makes two paths through different simple modules represent
+independent extensions? Even the adjoint tensor square for
+$\mathfrak{sl}_3$ exhibits both possibilities. Its rational
+intertwiner mixes the two adjoint summands
+\cite{Stronks,DM}. At a reducibility point, five simple factors
+survive. In one pair of corners there are three two-step paths
+and only one relation between them \cite{VI,E}. The question is
+whether one can predict such a phenomenon from the modules at
+the ends of the paths.
+
+We work over $\C$ with $n\geq3$ and with the whole quantum
+determinant fixed to act by a scalar series. Write $\calC$ for
+the finite-dimensional category. We use scalar twists to identify
+it with the category at determinant one. The indexing set is
+\[
+     (m,\epsilon,t)\in\mathbb Z_{>0}\times\{+1,-1\}\times\C .
+\]
+Put $E_m=\Sym^m\C^n$. In the tensor product of $E_m(a)$ and
+the evaluation at $b$ of its ordinary dual, take
+\begin{equation}\label{1.1}
+ a-b=m-1+\frac{1+\epsilon}{2}n,\qquad t=a+b-\frac n2 .
+\end{equation}
+There are two constituents, the trivial module $\OO$ and a
+simple $S_m^\epsilon(t)$ with underlying Lie module
+$\bigoplus_{p=1}^m V_{p\theta}$, where $\theta$ is the highest
+root. These are the two branches of the collision studied in
+\cite{C}. A simultaneous shift of the evaluations by $h$ changes
+$t$ by $2h$.
+
+\begin{theorem}\label{1}
+For $S=S_m^\epsilon(t)$, $T=S_K^\eta(u)$, put $z=u-t$. Then
+\begin{equation}\label{1.2}
+ \dim\Ext^2_{\calC}(S,T)=1+
+ \begin{cases}
+  1 & n=3,\ \eta=-\epsilon,\
+       (K-m,z)\in\{(1,0),(-1,0)\},\\
+  1 & n=3,\ \eta=-\epsilon,\ K=m\geq2,\ z\in\{1,-1\},\\
+  0 & \text{otherwise}.
+ \end{cases}
+\end{equation}
+For distinct endpoints the product through $\OO$ is nonzero.
+On the diagonal it has a simple zero under relative translation.
+The value after division generates the self-extension.
+\end{theorem}
+
+Here is the geometry of the exceptional term. Fix a coset of
+$\mathbb Z$ in $\C$, represented by $t_0$. Plot the vertices at
+$(t-t_0,m)$. Use one grid for each value of
+$\epsilon(-1)^{t-t_0+m}$. Each unit square has a module at
+its centre. The module $Z_r^+(g)$ has corners
+\begin{equation}\label{1.3}
+ S_{r+1}^{\epsilon}(g+\epsilon/2),\qquad
+ S_{r+2}^{\epsilon}(g-\epsilon/2),\qquad \epsilon=\pm1.
+\end{equation}
+For $Z_r^-(g)$ reverse the signs in the arguments. These two
+squares belong to different grids. We construct their modules
+in section~\ref{sec:5}. Write $\calF(S,T)$ for the set of common
+faces. We use composition order for the Yoneda product.
+
+\begin{theorem}\label{2}
+For $n=3$ the first extensions between a vertex and a face
+are one-dimensional in both directions precisely at the four
+incidences. They vanish elsewhere. The arrows can be normalized
+simultaneously with the arrows to and from $\OO$ so that, for
+distinct vertices on a common face,
+\begin{equation}\label{1.4}
+ \C^{\calF(S,T)}\ \xrightarrow{\ \sim\ }\ \Ext^2_{\calC}(S,T),
+ \qquad e_Z\longmapsto x_{TZ}x_{ZS},\qquad
+ \sum_{Z\in\calF(S,T)}x_{TZ}x_{ZS}=x_{T\OO}x_{\OO S}.
+\end{equation}
+All four products from $\OO$ to a given face through its corners
+are equal and nonzero. The reverse products have the same property.
+If $\tau_T$ denotes infinitesimal spectral translation, then
+left multiplication by $\tau_T$ on \eqref{1.4} has kernel the
+constant functions.
+\end{theorem}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.65cm,y=1.34cm,thick]
+\foreach \i in {0,1,2,3}{\draw[thin] (\i,0)--(\i,2);}
+\foreach \j in {0,1,2}{\draw[thin] (0,\j)--(3,\j);}
+\foreach \i in {0,1,2}{
+\foreach \j in {0,1}{
+  \draw[dashed,thin] (\i,\j)--(\i+1,\j+1) (\i,\j+1)--(\i+1,\j);
+  \pgfmathtruncatemacro{\sign}{mod(\i+\j,2)}
+  \node[draw,fill=white,inner sep=2pt] at (\i+.5,\j+.5)
+  {$\ifnum\sign=0 Z^-\else Z^+\fi$};}}
+\foreach \i in {0,1,2,3}{
+\foreach \j in {0,1,2}{
+  \pgfmathtruncatemacro{\sign}{mod(\i+\j,2)}
+  \node[draw,circle,fill=white,inner sep=.85pt] at (\i,\j)
+  {$\ifnum\sign=0 +\else -\fi$};}}
+\draw[very thick] (1,.14)--(1,.86);
+\node[left] at (-.2,0) {$1$};
+\node[left] at (-.2,1) {$2$};
+\node[left] at (-.2,2) {$3$};
+\node[above] at (-.36,2.17) {$m$};
+\node[right] at (3.23,0) {$t-t_0$};
+\node[align=left,anchor=west] at (3.4,1.58) {\small two faces on the\\[-1pt]\small marked edge};
+\end{tikzpicture}
+\caption{One of the two grids over a spectral coset. A circle
+records the sign of a vertex. Dashed segments carry the arrows
+in both directions. The solid lines locate the corners. The bottom
+edge of a square in the first row has just one incident face.}
+\label{fig:1}
+\end{figure}
+
+The two proofs use different parts of the Yangian presentation.
+The upper bound is controlled by a Jacobi identity in higher rank
+and a pair of fourth-order identities in rank three. For the lower
+bound we construct maps between traceless tensors and evaluate their
+products on two functionals. This will also give the coefficients
+in \eqref{1.4}. In particular, the simple intermediate modules
+suffice off the diagonal even when the dimension jumps. The
+self-extension has a different origin.
+
+\section{Harmonic tensors and extension cochains}\label{sec:2}
+
+Use $r(x)=xI+P$, $X_{ij}=T_{ji}$, with
+$\Delta X_{ij}=\sum_p X_{pj}\otimes X_{ip}$. Evaluation has
+$X_{ij}(w)=\delta_{ij}+E_{ij}/(w-a)$.
+Write $G=(X^{(1)})^\circ$ and
+$J=(2X^{(2)}-G^2)^\circ$ at determinant one, where a circle
+subtracts the auxiliary trace divided by $n$. In the square
+model the first coefficient already has trace zero before the
+scalar twist. For a general evaluation product we shall specify
+the common shift of $J$ explicitly. The first coefficient of a
+scalar twist adds a multiple of $G$ to $J$. Equivalently, if
+the initial first trace is $d$, the correction to
+$2X^{(2)}-G^2$ is $-2dG/n$.
+
+\subsection{The action on the layers}
+
+Let $x_i,\xi_i$ be the coordinates of a standard and a dual
+column in the symmetric algebra. Set
+\[
+ R=x\cdot\xi,\quad \Delta_0=\sum_i\dd_{x_i}\dd_{\xi_i},
+ \quad L_{ij}=x_i\dd_{x_j},\quad B_{ij}=\xi_j\dd_{\xi_i}.
+\]
+We use $\HH_{p,q}=\ker\Delta_0$ in bidegree $(p,q)$,
+also realized by reducing modulo $R$. Indeed $R$ is adjoint to
+$\Delta_0$ under the Fischer pairing (monomials are orthogonal
+with squared norm the product of the factorials), and
+$[\Delta_0,R]$ is the total degree plus $n$. Removing traces
+gives the irreducible with highest vector $x_1^p\xi_n^q$.
+This follows also by subtracting the dimension of bidegree
+$(p-1,q-1)$ in the Weyl dimension formula.
+
+In bidegree $(m,m)$ the first two matrices before normalization
+are $L-B$ and $aL-bB-R\dd_{\xi_i}\dd_{x_j}$, componentwise.
+Expanding their combination gives
+\begin{equation}\label{2.1}
+ J_{ij}\equiv tG_{ij}+(\nu-n/2)(L_{ij}+B_{ij})
+        +[L_{ij},R\Delta_0]\pmod{\delta_{ij}},
+ \qquad \nu=a-b-m+1 .
+\end{equation}
+Throughout, a congruence modulo $\delta_{ij}$ permits a common
+diagonal term. We use only off-diagonals and diagonal differences.
+
+In $R^{m-p}\HH_{p,p}$ the last operator $R\Delta_0$ has
+eigenvalue $(m-p)(m+p+n-1)$. In the map from layer $p$ to $p+1$
+the coefficient of $L$ in the multiplication convention is
+$m-p$. On the diagonal the trace-free part of $L+B$ is
+$(2m+n)/(2p+n)$ times the harmonic projection of
+$x_i\dd_{x_j}+\xi_j\dd_{\xi_i}$. To see the second assertion apply
+$\Delta_0$ once to $x_i\xi_j f$ for harmonic $f$. For the
+downward coefficient of $L$ one can use adjointness with the
+upward coefficient. The norm multiplier of $R^{m-p}$ is
+$(m-p)!\,(2p+n)^{\overline{m-p}}$, with the bar denoting a
+rising factorial. This gives $(m+p+n-1)/((2p+n-2)(2p+n-1))$.
+Thus the coefficients across the edge $p,p+1$ have the factors
+$\nu+p$ and $\nu-n-p$ respectively. The positive layers are
+connected in both directions for $\nu=0,n$. The edge from the
+scalar has precisely one direction left. This proves the
+composition assertion following \eqref{1.1}.
+
+Choose the scale of each positive layer recursively to give
+coefficient one in every upward map. For $n=3$ the three parts
+of $J$ on the positive layers, in order of increasing output
+index, are
+\begin{align}
+ &w_p(m)\,\dd_{\xi_i}\dd_{x_j},\qquad
+ tG_{ij}+\frac{V}{2p+3}\,\Pi(L_{ij}+B_{ij}),\qquad
+ \Pi x_i\xi_j, \label{2.2}\\
+ &w_p(m)=\frac{-4(p-1)(p+2)(m-p+1)(m+p+2)}
+                    {(2p+1)(2p+2)},\qquad
+ V=\frac{3\epsilon(2m+3)}2 . \label{2.3}
+\end{align}
+Here $\Pi$ projects to the indicated harmonic space and the
+first operator acts on a harmonic lift. A map beyond the range
+of layers is zero. The downward factor in \eqref{2.3} is the
+product across one edge before rescaling. We use $U$ in place
+of $V$ for the target parameters $K,\eta$. These formulas give a
+symmetric contravariant form for the transpose $G_{ij}\mapsto
+G_{ji}, J_{ij}\mapsto J_{ji}$. Multiply the Fischer form on
+layer $p$ by $N_p$, with $N_1=1$ and $N_p/N_{p-1}=w_p(m)$ for
+$p\geq2$. In all ranks the same construction works with the
+corresponding products across the edges. Consequently transpose
+duality lets us assume $K\geq m$.
+
+\subsection{Relations and covariants}
+
+We recall the part of the relative presentation needed below
+\cite{MNO,GWX,C}. With the Lie action fixed, the variable
+matrix $J$ is an adjoint covariant. Put
+\[
+ a_0=E_{1,n-1},\quad b_0=E_{2n},\quad e=E_{1n},\quad
+ Q=(G^2)^\circ .
+\]
+For $n=3$ we abbreviate $a_0,b_0$ to $a,b$ in words.
+Use $J_{E_{ij}}=J_{ij}$ and similarly for $G,Q$.
+The relation space $\cR$ consists of the Lie descendants of
+\begin{equation}\label{2.4}
+ r_0=[J_{a_0},J_e]-[Q_{a_0},Q_e],\qquad
+ r_1=[J_e,J_{b_0}]-[Q_e,Q_{b_0}].
+\end{equation}
+Indeed the two expressions vanish by the first RTT recursions.
+In the filtration by the number of $J$'s the two symbols generate
+the kernel of $\bigwedge^2\g\to\g$, $\g=\mathfrak{sl}_n$.
+The positive current algebra is generated by $\g t$ with these
+quadratic relations for $n\geq3$. One proof is to take the
+degree-two homology in the current resolution \cite{GL,A}.
+The two summands of $H_2$ have energy two and highest weights
+$2\theta-\alpha_1,2\theta-\alpha_{n-1}$. In a connected graded
+enveloping algebra $H_2$ is the space of minimal relations, by
+taking the first two steps of a graded free resolution.
+The RTT PBW theorem now lifts the presentation. The use of
+determinant one removes the scalar current in every degree.
+
+The cochain spaces used for the bound are
+\begin{equation}\label{2.5}
+ C^i=\Hom_{\g}(D_i,\Hom(S,T)),\qquad
+         D_0=\C,\quad D_1=\g,\quad D_2=\cR .
+\end{equation}
+Here $d^0$ is the infinitesimal change of splitting, and $d^1$
+linearizes \eqref{2.4}. In a product of two degree-one cochains
+replace a commutator $[J_l,J_s]$ by $y_l x_s-y_s x_l$.
+These conventions follow by multiplying upper triangular matrices.
+For a general two-extension, choose Lie splittings of the two
+short exact sequences. The product just described, with the
+intermediate image in the middle, is its obstruction to completing
+a three-step action. A change of the missing corner changes the
+obstruction by $d^1$. This is the usual connecting map for the
+short exact sequence of the two left terms \cite{Weibel,Stacks}.
+Its class modulo $\im d^1$ is natural under a map of extensions
+and additive under the Baer sum. More explicitly, a map of middle
+images moves one factor by pushout and the other by pullback, which
+gives the same matrix product. Changing a splitting adds the
+linearization at a corner product. If the obstruction vanishes the
+completed action is a finite lift of the right short extension,
+so the two-extension vanishes. Hence an upper bound is obtained
+by taking all cochains satisfying the identities among the
+relations, modulo $\im d^1$. A free identity applied to the
+three-step action with blank corner has only a corner error in
+each relation. Its outer words act on $T$ and $S$.
+
+Use $x,\xi$ for target variables and $y,v$ for the dual of the
+source. A kernel $F(x,\xi;y,v)$ acts by replacing $v,y$ by
+derivatives in the source standard and dual columns and then
+evaluating at zero. Harmonic lifts on both sides give the same
+map as taking the indicated quotients. Put
+\[
+ A=x\cdot v,\quad B=y\cdot\xi,\quad
+ D=x_1y_2-x_2y_1,\quad Z=\xi_{n-1}v_n-\xi_nv_{n-1}.
+\]
+The use of $B$ as a contraction will be distinguished from the
+operator $B_{ij}$ by its lack of indices. From source layer $q$
+to target layer $p$, put $d=p-q$. A basis of the two relation
+components, in order, is
+\begin{align}
+ F_0(p,q)&=x_1^{1+d}y_1^{1-d}Z A^{q-1} B^{p-1},
+ \label{2.6}\\
+ F_1(p,q)&=\xi_n^{1+d}v_n^{1-d}D A^{p-1} B^{q-1}.
+ \label{2.7}
+\end{align}
+Each occurs exactly for $|d|\leq1$. One way to check completeness
+is to polarize and use Schur--Weyl duality \cite{FH}. Each
+uncontracted highest tensor of the first kind has two symmetric
+upper indices and two alternating lower indices. A pairing of
+two free test indices is killed by tracelessness. After quotienting
+by the two internal traces, only $A,B$ can contract the remaining
+variables. The alternating pair must use both columns. Counting
+the four degrees gives \eqref{2.6}. The other choice gives
+\eqref{2.7}. This argument works for $\mathrm{GL}_n$ with the
+indicated weights of total zero, including $n=3$.
+
+For the adjoint there are two maps on each diagonal layer,
+given by the projections of $L$ and $B_{ij}$, and one on each
+neighbouring pair. There are no others, by the same contraction
+argument. Write $\delta=[K>m]$. It follows that
+\begin{equation}\label{2.8}
+  (\dim C^0,\dim C^1,\dim C^2)
+    =(m,4m-2+\delta,6m-4+2\delta).
+\end{equation}
+The two-parameter top calculation of \cite{C} gives $\dim\Ext^1=1$
+at equal endpoints and zero at distinct endpoints of the same
+length. In that calculation the two ratios on the top determine
+commuting parameters $a,b$ and the deleted scalar forces
+$\nu(\nu-n)=0$, leaving just the common translation. A
+homomorphism between distinct simples vanishes. Thus for $K=m$
+the rank of $d^1$ is $3m-2$.
+
+For $K>m$ consider the part raising the target index by one.
+For an input on $p=q$ proportional to
+$h\Pi L_{ij}+k\Pi B_{ij}$, the first relation has leading
+operator
+\[
+       h x_1^2(\xi_{n-1}\dd_{x_n}-\xi_n\dd_{x_{n-1}}).
+\]
+The second picks out $k$ by the corresponding dual formula.
+For $p=q-1$ the kernel with free indices is
+$y_i v_j A^{q-1}B^{q-1}$. Its raising term gives both
+\eqref{2.6} and \eqref{2.7} with coefficient one at $(q,q)$.
+Taking the highest target index of a linear combination shows
+independence of all $2m+(m-1)$ columns. This is the maximum
+allowed by $d^0$. We have proved
+\begin{equation}\label{2.9}
+ \rk d^1=3m-2+\delta,\qquad
+      \dim\Ext^1(S,T)=[S\simeq T].
+\end{equation}
+The path through $\OO$ is supported at $(1,1)$ with both
+coefficients one, after choosing the inclusion kernel $x_i\xi_j$
+and its transpose. It cannot be a boundary when $K>m$, since
+every nonzero linear combination of the chosen columns has a
+component of target index at least two. For $K=m$ the statement
+about the scalar path and its diagonal derivative follows from
+the two-branch calculation of \cite{C}.
+
+\section{The bound in higher rank}\label{sec:3}
+
+Suppose that $n\geq4$. Now $a_0,b_0,e$ commute in $\g$.
+Write $\mathsf D,\mathsf C$ for the lowering actions of
+$E_{21},E_{n,n-1}$ on a covariant. There is a free identity
+\begin{equation}\label{3.1}
+ [J_{a_0},r_1]+[J_{b_0},r_0]
+       -\tfrac12[J_e,\mathsf D r_0-\mathsf C r_1]=0 .
+\end{equation}
+Indeed the difference of the two lowered leading terms is
+$2[J_{a_0},J_{b_0}]$. The three-current part cancels by Jacobi.
+The remainder maps to zero in the Yangian and has at most one
+current. PBW is injective on that subspace of the relative free
+algebra. This proves \eqref{3.1} before imposing the relations.
+
+In the obstruction test the part increasing $p$ by one comes
+from multiplication by $x_i\xi_j$ on the left. On the kernels
+\eqref{2.6} and \eqref{2.7} it is respectively
+\begin{align*}
+ &-\tfrac{1-d}{2}ZD\,\xi_n x_1^{1+d}y_1^{-d}
+                         A^{q-1}B^{p-1},\\
+ &\phantom{-}\tfrac{1-d}{2}ZD\,x_1 \xi_n^{1+d}v_n^{-d}
+                         A^{p-1}B^{q-1}
+\end{align*}
+for $d=-1,0$. This follows by differentiating the free
+columns, since the contractions are invariant. For $d=-1$
+the two outputs are independent. For example fix $x=e_1$,
+$\xi=e_n^*$, $y_n=v_1=1$, and vary $y_1,v_n$. One can keep
+$D,Z$ nonzero and $y\cdot v=0$ using the two distinct positions
+$2,n-1$. For $d=0$ take the first column only.
+
+For each $p=1,\ldots,m-1$ take the two columns at $q=p+1$
+and the one at $q=p$. When $K>m$ take also the diagonal column
+at $p=m$. Sorting by decreasing target index gives rank at
+least $3m-3+\delta$. Subtract this and \eqref{2.9} from
+$\dim C^2$ in \eqref{2.8}. The upper bound is one, which agrees
+with the lower bound for all endpoints.
+
+\section{The two identities in rank three}\label{sec:4}
+
+For $n=3$ the bracket $[a,b]=e$ prevents the use of
+\eqref{3.1}. We give the higher identities and the small
+minors which replace it. All constants refer to $J$, including
+the factor two in its definition.
+
+\subsection{A pair of tests}
+
+Use letters $a,b,e$ for $12,23,13$ and $h,k$ for the two
+simple coroots. A suffix $D,C$ lowers by $21,32$, in written
+order. For a pair of marks $v=(v_0,v_1)$ a lower-case word
+$xy$ acts by $\ad J_x\ad J_y$, an upper-case word $XY$ by
+right multiplication by $G_xG_y$. A single letter has the
+corresponding interpretation. Add the entries in the following
+table to obtain $\mathcal L_+(v)$.
+\begin{equation}\label{4.1}
+ \begin{array}{c|l|l}
+ \text{mark}&\text{adjoint operators}&\text{right factors}\\ \hline
+ 0 & -7\word{ab}+\word{ba}+4\word{eh}+7\word{ek}
+       -2\word{he}-3\word{ke}
+     &-9\word{AB}-18\word{EH}-9\word{EK}-72\word E\\
+ 0D&2\word{ae}&-6\word{AE}\\
+ 0DC&2\word{ee}&-9\word{EE}\\
+ 1&-6\word{aa}&9\word{AA}\\
+ 1C&-3\word{ae}-\word{ea}&3\word{AE}\\
+ 1CC&-\word{ee}&0
+ \end{array}
+\end{equation}
+For $\mathcal L_-$ interchange $0,1$, $a,b$, $D,C$, and
+$h,k$. Negate $e$, also in upper case. The two tests are the
+identities used in the five-factor calculation \cite{E}.
+Here is a direct check. Substitute the two commutator differences
+\eqref{2.4}. Lower by commutators with $G$. Replace a lower-case
+pair acting on $v$ by
+$J_xJ_yv-J_xvJ_y-J_yvJ_x+vJ_yJ_x$. Move every Lie letter
+to the right by $G_xJ_y=J_yG_x+J_{[x,y]}$ and order the Lie
+letters by $G_xG_y=G_yG_x+G_{[x,y]}$ for an inversion. Use
+the order $12,23,32,21,13,31,h,k$ and write the diagonal
+of $G$ as $(2h+k,-h+k,-h-2k)/3$ in Lie letters. For
+reproducibility the following recursion collects the coefficients.
+For each word take the first offending pair $uv$ and return the
+sum of the arrays for the word with $vu$ and for the word with
+$[u,v]$ in its place. An ordered word returns its own unit
+array. The counts for either sign are
+\[
+ \begin{array}{c|ccc}
+ \text{distinct marked terms}&
+ \multicolumn{3}{c}{\text{nonzero coefficients at current lengths }4,2,0}\\
+ 45&0&0&0
+ \end{array}
+\]
+with no interchange of two current letters. Thus
+$\mathcal L_\pm(r)=0$ in the relative free algebra. The same
+recursion, or expansion of \eqref{4.1}, is sufficient for the
+following upper bounds. We need no assumption of exactness at
+the next term.
+
+\subsection{The top rows}
+
+After a common translation take the source centre to be zero.
+Write the two outputs in order $+,-$. Evaluate them at
+\begin{equation}\label{4.2}
+ \begin{split}
+ &x=e_1,\quad \xi=e_3^*,\\
+ &(y,v)=((0,1,1),(1,-1,1)),\qquad
+       ((1,1,1),(1,-1,0)).
+ \end{split}
+\end{equation}
+Order the four values first by point, then by sign. We specify
+all operations needed to check the minors. At layer $j$ let
+$M_{il}=x_i\xi_l$ denote multiplication. The operators for the
+diagonal sum and for differentiation on the harmonic lift,
+reduced modulo $R$, are
+\begin{align}
+ D_{il}&=\frac{L_{il}+B_{il}
+                -2M_{il}\Delta_0/(2j+1)}{2j+3},\label{4.3}\\
+ P_{il}&=\dd_{\xi_i}\dd_{x_l}
+ -\frac{\delta_{il}+L_{il}+B_{il}}{2j+1}\Delta_0
+ +\frac{M_{il}}{2j(2j+1)}\Delta_0^2 .\label{4.4}
+\end{align}
+They follow from the first three terms of the harmonic lift
+$f-R\Delta_0 f/(2j+1)+R^2\Delta_0^2f/(4j(2j+1))$.
+For each adjoint action use the following rules, with the layer
+updated after every operation.
+\[
+\begin{array}{c|ccc}
+ & +1&0&-1\\ \hline
+ \text{target index }p&M&UD+zG&w_p(K)P\\
+ \text{source index }q&-w_{q+1}(m)M&-VD&-P
+\end{array}
+\]
+The bottom row uses $y,v$ for $x,\xi$. A capital letter on the
+right acts as $-(y_i\dd_{y_j}-v_j\dd_{v_i})$ and a pair is
+applied in reversed operator order. For a lowering suffix apply
+the simultaneous Lie action on the two pairs of columns.
+
+Two left multiplications from $p$ to $p+2$ give, at the first
+point of \eqref{4.2}, coefficient $2$ in the plus test on
+$F_0(p,p)$ and the matrix
+\begin{equation}\label{4.5}
+       \bmat{0&-6\\-2&4}
+\end{equation}
+on the two columns at $(p,p+1)$. For instance only $ee$
+survives as a product of two left multiplications at this point,
+so the first row uses $2v_{0DC}-v_{1CC}$.
+For $K\geq m+2$ this yields $m+2(m-1)=3m-2$ independent
+tests from the diagonal first columns and both columns just
+above the diagonal. The rank argument of section~\ref{sec:3}
+gives dimension one.
+
+For $K=m+1$ the same selection gives $3m-3$ tests. At output
+$(m+1,m)$ consider the two columns of $(m-1,m)$ and the first
+column of $(m,m)$. The first two have four rows
+$(0,-6),(-2,4),(4,-2),(-6,0)$. Project away these columns by
+the two rows of
+\[
+ \bmat{1&2&1&0\\-2&-3&0&1}.
+\]
+Set $b_* = U/(2m+5)+V/(2m+3)$. The remaining two entries are
+\begin{equation}\label{4.6}
+    8\big(b_*-(2m+1)z,\ (2m+1)z-3b_*\big)^{\rm t}.
+\end{equation}
+For $m=1$ omit the first two columns and take the second and
+third rows of the last one. These are
+$8(b_*-z),-8(b_*+z)$. Consequently we gain one more test unless
+the signs are opposite and $z=0$. The loss is at most one and
+the two polynomials have a simple common zero there.
+
+For clarity, \eqref{4.6} can be checked before specializing the
+signs. Write $a_j=2m+j$, $P_*=a_1a_3a_5$. For the last
+column multiply the four entries by $P_*$. The first two are
+\[
+ 2(m-1)(a_1a_3U-a_5a_7V+P_*z),\qquad
+ -8m(-3a_3U-3a_5V+P_*z).
+\]
+The third and fourth are determined by \eqref{4.6} and the
+projection, or obtained from the same operations in
+\eqref{4.3}--\eqref{4.4}. For example the last is
+$-4(m-1)(-a_3a_7U+a_1a_5V+P_*z)$.
+
+
+\subsection{Equal lengths}
+
+Let $K=m\geq3$. Use the rows at $(m,m-1)$ and $(m,m)$.
+Take both columns at $(m-2,m-1)$ and $(m-1,m)$, then
+$F_0(m,m)$. Denote the resulting matrix by
+$\left(\begin{smallmatrix}F&b\\G&c\end{smallmatrix}\right)$
+with $F$ of size four. Directly from the two left multiplications
+and the two mixed placements one finds
+\begin{equation}\label{4.7}
+ F=\bmat{0&-6&f_1&f_2\\-2&4&f_3&f_4\\
+               4&-2&f_4&f_3\\-6&0&f_2&f_1},\qquad
+ \det F=9216\frac{2m-1}{2m+1},
+\end{equation}
+where, with $a_j=2m+j$,
+\begin{align*}
+ f_1&=\frac{2(m-2)(m-1)a_3}{ma_1},&
+ f_2&=\frac{4(m-2)(6m^2+7m-1)}{a_1},\\
+ f_3&=\frac{4(m-1)(2m^3-3m^2-7m+2)}{ma_1},&
+ f_4&=\frac{-2(m-1)(8m^3+6m^2-13m+2)}{ma_1}.
+\end{align*}
+The automorphism $J\mapsto-J$, followed by alternating signs
+on successive layers, reverses $U,V,z$. We may therefore take
+$U=3a_3/2$. The Schur complement is
+\begin{equation}\label{4.8}
+ c-GF^{-1}b=\frac{2(m-1)^2a_3}{a_1}
+     \bmat{0\\f(z)\\-f(-z)\\0},
+\end{equation}
+where
+\[
+ f(z)=
+ \begin{cases}
+ (m+2)z^2-6(m^2+m+2)z+16a_1&V=U,\\
+ (m+2)(z^2-1)&V=-U.
+ \end{cases}
+\]
+
+Here are details for reproducing the polynomial calculation in
+\eqref{4.7}--\eqref{4.8}. They avoid expanding harmonic tensors
+of order $m$. In each output keep the desired final pair of
+indices only. For shifts from a given input, take the ordered
+pairs of operations from the two rows following \eqref{4.4}
+whose increments sum to the required shift. Add the capitals in
+\eqref{4.1} only for shift zero. Each operation is a sum of terms
+$h X^\alpha\dd^\beta$ in the twelve variables $X=(x,\xi,y,v)$.
+To evaluate a derivative of order $\gamma$ of such a term applied
+to the remaining word $W$, use
+\[
+ h\!\!\sum_{\delta\leq\alpha,\gamma}
+ \binom{\gamma}{\delta}\alpha^{\underline\delta}
+ X^{\alpha-\delta}
+       \dd^{\gamma-\delta+\beta}W .
+\]
+The underline means falling factorial. Start with $\gamma=0$.
+At the input separate the monomial factors by the same rule.
+For $A^iB^j$ use $A=B=1$ at both points and, whenever the
+chosen derivative is in $x_l$, use
+\[
+ \dd^{\gamma+e_{x_l}}(A^iB^j)=
+ i\left(v_l\dd^\gamma(A^{i-1}B^j)
+   +\gamma_{v_l}\dd^{\gamma-e_{v_l}}(A^{i-1}B^j)\right).
+\]
+The other three derivatives interchange the paired variables.
+The order decreases at every step. Thus all operations are
+rational in $m$. For an intermediate check, at $U=V=3a_3/2$,
+$z=0$, the last column of the upper block is
+\[
+ b=\frac{48m(m-1)(m+2)}{a_1^2}
+         \bmat{m-2\\-3(m-1)\\3(m-1)\\2-m}.
+\]
+The second row of $(G,c)$ at this specialization is
+\[
+ \left(0,0,\frac{24(m-1)}{a_1},
+ -\frac{24(5m+1)}{a_1},
+ -\frac{16(m-1)(2m^4+3m^3-6m^2+22m+6)}{a_1^2}\right).
+\]
+For a shorter verification of the last subtraction in general,
+multiply that row by $( -\operatorname{adj}(F)b,\det F)^{\rm t}$
+in block notation. Collecting in $z$ gives coefficients in
+ascending order
+\[
+ \frac{18432(m-1)^2(2m-1)a_3}{a_1^2}
+ \begin{cases}
+ (16a_1,-6(m^2+m+2),m+2)&V=U,\\
+ (-m-2,0,m+2)&V=-U .
+ \end{cases}
+\]
+The third row negates this result and reverses $z$. This
+computation uses only the two output rows in question.
+For $m=2$ take rows two and three of each block, and omit the
+first two columns. The leading matrix is
+$-\frac{16}{5}\left(\begin{smallmatrix}1&4\\4&1\end{smallmatrix}\right)$.
+The middle two entries in \eqref{4.8} are unchanged. At equal
+signs and $z=0$ the resulting three-row minor using the second
+row of the lower block is $-172032/5$.
+
+The selected remaining columns are the diagonal first columns
+with $q\leq m-2$ and the columns at $(q-1,q)$ with
+$2\leq q\leq m-2$. They have zero in the top test just used.
+Their independence follows from \eqref{4.5} in decreasing order
+of target index. Thus the rank is at least $3m-3$ unless
+$V=-U,\ z=\pm1$, when the bound drops by one. Both losses
+are simple in the parameter. For $m=1$ the first two
+differentials already give the upper bound one.
+Together with \eqref{4.6}, this proves all the required upper
+bounds. The next two sections supply the finite extensions in
+the exceptional cases.
+
+\section{Simple modules at the centres of the squares}\label{sec:5}
+
+Write $n=3$. Use $Z_r^+(g)$ for the tensor product of
+$E_{r+3}(a)$ and the evaluation at $b$ of the ordinary dual of
+$E_r$, normalized to determinant one, where
+\begin{equation}\label{5.1}
+ a-b=r+2,\qquad a+b=g+3,\qquad r\geq0 .
+\end{equation}
+Its layers are $\HH_{p+3,p}$, $0\leq p\leq r$.
+To verify the spectral convention, in bidegree $(K,M)$
+the square of the uncorrected Lie matrix has, up to a common
+diagonal, terms
+\[
+ (K+2)L_{ij}+(M-1)B_{ij}
+      -x_i\xi_j\Delta_0-R\dd_{\xi_i}\dd_{x_j}.
+\]
+Replacing that matrix by its traceless part in the square adds
+$2(K-M)G/3$ to the shifted current. The determinant twist
+subtracts precisely the same amount. Thus the coefficient of
+$G$ is $a+b-(3+K-M)/2$ and that of $L+B$ is
+$a-b-M+1-(3+K-M)/2$. For \eqref{5.1} the latter vanishes.
+If one retains the original second matrix while making the
+first traceless, the evaluations must both be decreased by one
+to obtain the same $J$.
+
+The commutator in \eqref{2.1} and the norm argument there now
+give upward multiplication, diagonal $gG$, and downward
+differentiation with coefficient
+\begin{equation}\label{5.2}
+ w^Z_p(r)=\frac{-4(p+2)^2(r-p+1)(r+p+5)}
+                        {(2p+4)(2p+5)} .
+\end{equation}
+All interior edges are invertible on their multiplicity lines.
+Every submodule is a sum of layers, hence $Z_r^+(g)$ is simple.
+Use the transpose form with $N^Z_0=1$ and
+$N^Z_p/N^Z_{p-1}=w^Z_p(r)$. The diagram automorphism
+$(G_{ij},J_{ij})\mapsto(-G_{4-j,4-i},-J_{4-j,4-i})$ gives
+$Z_r^-(g)$. On a square layer it exchanges the two columns in
+reverse coordinate order. Restoring the upward coefficients
+by $(-1)^p$ exchanges the signs of the vertices and fixes their
+centres. This accounts for the two incidence rules.
+
+\subsection{The incident arrows}
+
+We prove the first assertion of theorem~\ref{2}. Work from
+$S_m^\epsilon(t)$ to $Z_r^+(g)$ and set $h=g-t$.
+There are no common Lie summands. In $C^1$ the total
+$\mathfrak{gl}_3$ weight is $(2,1,0)$ at the highest vector.
+The two possibilities have $p=q-1,q-2$. Put
+$D=(x_2y_3-x_3y_2,x_3y_1-x_1y_3,x_1y_2-x_2y_1)$ in this
+paragraph and write $D_j$ for its components. Up to scalar the
+two kernels on the free indices $i,j$ are
+\begin{equation}\label{5.3}
+ X_{ij}(q)=x_iD_j A^qB^{q-1},\qquad
+ Y_{ij}(q)=y_iD_j A^qB^{q-2}.
+\end{equation}
+This list follows by contracting the three upper indices as
+in \eqref{2.6}. The three-index shape requires one alternating
+pair. In $C^2$ the absolute weights are $(3,0,0)$ and
+$(2,2,-1)$. The first gives
+$x_1^{3+d}y_1^{-d} A^q B^p$ for $-3\leq d\leq0$.
+The second gives $D_3^2\xi_3$ or $D_3^2 v_3$ times the
+unique contractions of the remaining degrees, respectively for
+$d=-1,-2$ when the exponents permit. Thus a value on one
+generic pair of columns per component suffices.
+
+Write a general arrow in the form
+\[
+     \frac{a_q X(q)+b_qY(q)}{q!(q+1)!}
+\]
+and omit nonexisting blocks. The $d=0$ equation reads
+$a_q=a_{q+1}$ for $1\leq q\leq\min(m,r)$, with $a_{m+1}=0$.
+For $r\geq m$ this kills all $a_q$ and then the $d=-1$
+equation kills all $b_q$ in descending order. For $r<m$
+write $a_q=c$ up to $q=r+1$. We claim
+\begin{equation}\label{5.4}
+     b_q=c f_q,\qquad
+     f_q=-(q-1)\big(V/3+(2q+1)h\big).
+\end{equation}
+In fact, the first component at $d=-1$ reads
+\[
+ b_q-\frac{2q+1}{2q+3}b_{q+1}
+       =c\left(\frac V{2q+3}+(2q+1)h\right).
+\]
+It starts at $q=1$ with $b_1=0$. The second, when present,
+has left side $b_q-2(q-1)b_{q+1}/(2q+3)$ and right side
+$-c(q-1)(V/(2q+3)+h)$. Substitution proves \eqref{5.4}
+for both, including the requirement $c f_{m+1}=0$ if $r=m-1$.
+
+For completeness the other equations, after division by $c$
+when it is nonzero, have the following left sides. Write
+$w=w_q(m)$, $l=w^Z_{q-1}(r)$.
+\begin{align}
+ &-l\,\frac{q(q-1)(q+3)}{q+1}+wq(q+1)
+      +f_q\left(-\frac{2Vq}{(2q+1)(2q+3)}-2qh\right),\notag\\
+ &-l\,\frac{q(q-1)(2q+3)}{2(q+1)}+wq(q+1)
+      +f_q\left(-\frac{Vq}{2q+1}+qh\right),\label{5.5}\\
+ &-w^Z_{q-2}(r)(q-2)(q+2) f_q+wq(q+1) f_{q-1} .\notag
+\end{align}
+They come from $d=-2,-2,-3$. For example, in the first
+component substitute $J_a X_e-J_e X_a+X_a J_e-X_e J_a$.
+The lowering term on $X(q)$ is the coefficient of $l$ in the
+first line. The right multiplication on $X(q-1)$ gives
+$wq(q+1)$ after the factorials are removed. Diagonal operators
+on $Y(q)$ give the third term. The other two lines follow
+by using the pair $e,b$ and then lowering $Y(q)$. These
+entries can also be evaluated by \eqref{4.3}--\eqref{4.4}
+with $j=p+3/2$ on the target. At an endpoint each summand
+with an absent input block is set to zero.
+
+For $r<m-2$, the row $p=r,q=r+3$ forces $b_{r+2}=0$ by
+the last equation. Then the first at $p=r,q=r+2$ forces
+$c=0$. If $r=m-1$ the last condition of \eqref{5.4} forces
+$h=-\epsilon/2$. If $r=m-2$ take the first two rows of
+\eqref{5.5} at $q=2$. On replacing $h$ by $\epsilon H$
+and dividing by $H-1/2$, their resultant in $H$ is
+$480(2m+3)/7$. Thus $h=\epsilon/2$ is necessary.
+For either permitted choice put $r=m-j$, $j=1,2$, and
+$h=\epsilon(2j-3)/2$. Then \eqref{5.5} vanishes by substitution.
+For example at $\epsilon=1$ the last line factors as
+\[
+ \frac{q(2m+3)(q-2)(q-1)(q+2)}{2q+1}
+ \begin{cases}
+ -(2h+1)(m+q+2)& j=1,\\
+ (2h-1)(-m+q-1)& j=2 .
+ \end{cases}
+\]
+The two preceding lines have the same linear factor.
+This proves necessity and sufficiency, with a unique arrow
+up to scale. Duality supplies the reverse arrow.
+
+
+\section{The product through a face}\label{sec:6}
+
+We take $c=1$ in \eqref{5.4}, and transpose for the return
+arrow. Let $P_0$ be the product through $\OO$ with both entries
+one at $(1,1)$. Write $P_+$ and $P_-$ for the unscaled
+products through the two types of faces, whenever they exist.
+The normalizations for $Z^-$ are obtained by the diagram
+symmetry. Changing both signs and negating the centres by
+$J\mapsto-J$ preserves these products after the layer changes.
+Indeed the coefficient on $X$ acquires a sign from $J$ and a
+sign from the difference of the layer indices. On $Y$ only
+the former occurs, as required by \eqref{5.4}.
+
+\subsection{Two functionals}
+
+For a two-cochain $g$, write $g_{p,q}$ for its two coefficients
+in \eqref{2.6}--\eqref{2.7}. Put
+\[
+ E_q=\frac{g_{q,q,0}-g_{q,q,1}}{2q},\quad
+ A_q=\frac{g_{q,q,0}+g_{q,q,1}}{2},\quad W_q=g_{q+1,q}.
+\]
+Continue to use $K\geq m$. We need only $K=m,m+1$ and set
+entries outside the layers to zero. Define
+\begin{align}
+ L_q(x)&=\frac{U-V}{2q+3}(x_0-x_1)-z(x_0+x_1),\notag\\
+ I_q(g)&=E_q-L_q(W_q)
+       -\frac{q(q+1)(2q+5)}{2q+3}E_{q+1},
+        \qquad 1\leq q\leq K-1,\label{6.1}\\
+ H_q&=\frac{3(q-1)!^2(q+1)}{2(2q+1)},\qquad
+ B_q=\frac{q^2(q+3)(2q+1)}{9(q+1)(2q+3)},\notag\\
+ \mathcal A(g)&=\sum_{q=1}^m H_q
+       \{A_q+(U+V) B_q(W_{q,0}+W_{q,1})\}.
+       \label{6.2}
+\end{align}
+We use $\mathcal A$ for $K=m+1$ or for $K=m$ with opposite
+signs. In particular $I_q(P_0)=0$, $\mathcal A(P_0)=1$.
+
+\begin{lemma}\label{3}
+The functionals in \eqref{6.1} and \eqref{6.2}, in the stated
+ranges, annihilate $\im d^1$.
+\end{lemma}
+\begin{proof}
+Modulo $d^0$ we can remove all $d=1$ components of a
+one-cochain. In the upward normalization the necessary entries
+are consecutive differences of scalars, with the last scalar
+zero outside the source. On the $d=0$ part use the kernels
+\[
+ x_i v_j A^{q-1}B^q,\qquad y_i\xi_j A^q B^{q-1}
+\]
+with traces removed and coefficient vector $x(q)$. Use the
+kernel $y_i v_j A^{q-1} B^{q-1}$ on $d=-1$ with coefficient
+$c_q$, where $c_1=c_{m+1}=0$. Applying the linearization of
+\eqref{2.4} gives
+\begin{align}
+ E_q&=L_q(x(q)),\qquad W_q=x(q)-M_{q+1}x(q+1),\notag\\
+ A_q&=c_q-\frac{H_{q+1}}{H_q}c_{q+1}
+      -\frac{2q(U+V)}{(2q+1)(2q+3)}
+                 (x_0(q)+x_1(q)),\label{6.3}\\
+ M_j&=\frac{j(j-1)}{2j+1}\bmat{2j+2&1\\1&2j+2}.\notag
+\end{align}
+The formula for $W_q$ is used when that block exists. Here
+and below $x(m+1)=0$. For example left multiplication gives
+the identity on the two diagonal kernels in $W_q$, whereas
+the two entries from the right differentiation of the first
+kernel are $-2j(j-1)(j+1)/(2j+1),-j(j-1)/(2j+1)$.
+For the mean and difference at $(q,q)$ the diagonal
+contribution to the first entry is
+\[
+  q\{(c(U,V)-z)x_0(q)+(c(V,U)-z)x_1(q)\},\quad
+  c(U,V)=\frac{U}{2q+3}\frac{2q-1}{2q+1}-\frac{V}{2q+1}.
+\]
+The second exchanges $x_0,x_1$ and changes $z$ to $-z$.
+The kernel on $d=-1$ contributes $(1,1)c_q$ by left
+multiplication. Right differentiation at $j=q+1$ contributes
+$-(1,1)c_j (j-1)^2(j+1)(2j-1)/(j(2j+1))$. This proves
+\eqref{6.3} using \eqref{4.4}.
+The two eigenvalues of $M_j$ on the sum and difference are
+$j(j-1)(2j+3)/(2j+1)$ and $j(j-1)$. This proves
+\eqref{6.1} vanishes on the boundary. For \eqref{6.2} use
+\[
+ B_q-\frac{H_{q-1}}{H_q}
+       \frac{q(q-1)(2q+3)}{2q+1}B_{q-1}
+       =\frac{2q}{(2q+1)(2q+3)}
+\]
+starting with $B_1=2/15$. The $c_q$ terms telescope, and
+the possible missing $W_m$ term for $K=m$ has coefficient
+$U+V=0$.
+\end{proof}
+
+\subsection{Pairing the arrow kernels}
+
+Take the intermediate layer $p$ in $Z_r^+$. The layer indices
+in target and source are respectively $p+i,p+j$ with $i,j=1,2$.
+Let $f^{S}_{q,1}=1$, $f^{S}_{q,2}=f_q$ from \eqref{5.4},
+and use the corresponding target convention. Write
+$D_q=q!(q+1)!$. The two coefficients of the product are
+obtained by summing the entries in the next table multiplied by
+\begin{equation}\label{6.4}
+  \frac{N^Z_p}{N^T_{p+i}}\,
+  \frac{(p+3)!\,p!}{D_{p+i}D_{p+j}}\,
+             f^T_{p+i,i} f^S_{p+j,j}.
+\end{equation}
+An absent layer contributes zero. The table gives ordered pairs.
+\begin{equation}\label{6.5}
+\begin{array}{c|c}
+(i,j)& \text{pair after removal of \eqref{6.4}}\\ \hline
+(1,1)&\displaystyle\frac{(p+1)(p+4)(2p+3)}
+                     {2(p+2)^2(p+3)}(1,1)\\[2pt]
+(2,2)&\displaystyle-\frac{p+2}{p+3}(1,1)\\[2pt]
+(2,1)&\displaystyle\frac1{p+3}(-p-1,p+4)\\[2pt]
+(1,2)&\displaystyle\frac1{p+3}(p+4,-p-1)
+\end{array}
+\end{equation}
+
+We give the contraction for \eqref{6.5}. Evaluate at
+$x=e_1,\xi=e_3^*, y=(1,1,1),v=(1,-2,1)$ so that
+$F_0,F_1$ have values $2,1$ on their respective marks.
+Use $w,\lambda$ as the middle variables.
+The kernel from the source contains
+$(w\cdot v)^{p+j}(\lambda\cdot y)^p$. Its extra factor for
+the letter $kl$ is $(w\times y)_l$ times $w_k$ for $j=1$
+or $y_k$ for $j=2$. The transposed kernel for $ab$ has
+$(w\cdot x)^{p+i}(\lambda\cdot\xi)^p$ with extra factor
+$(w\times\xi)_a$ times $w_b$ or $\xi_b$. Pair these with
+the Fischer form. The second trace on either kernel is zero
+because $y\cdot v=\xi\cdot x=0$ and the alternating factor
+is killed by the corresponding directional derivative.
+The trace correction therefore subtracts the pairing of first
+traces divided by $2p+4$ only when $i=j=1$.
+The direct $\lambda$ pairing gives $p!$. In the correction it
+gives $p^2(p-1)!$ with the two free $w$ factors replaced by
+$y_k,\xi_b$.
+
+For an explicit evaluation of the remaining coefficient,
+set $w_1=1$. For each term $w_2^a w_3^b$ on the transpose side
+read the same coefficient on the source side, multiplying by
+$a!b!/(p+3)^{\underline{a+b}}$. Use $p+2$ in place of $p+3$
+in the trace correction, and multiply that correction by
+$p/((2p+4)(p+3))$. Only $a+b\leq2$ occurs. For instance
+the product with $(i,j)=(2,1)$ uses $w_2\xi_b$ and $-\xi_b$
+for first row indices $1$ and $2$ on the transpose side.
+The two commutator differences give $-2(p+1)/(p+3)$ and
+$(p+4)/(p+3)$ before dividing by $2,1$. This yields the
+third row. Using $w_b$ instead of $\xi_b$ gives the
+first row after the stated correction. This also proves the
+normalization in \eqref{6.4}.
+
+It follows that $E_q=0$ for the product. For $q=K-1$,
+$W_q$ in the exceptional cases is the nonzero factor
+\eqref{6.4} with $p=q-1,i=2,j=1$, times
+$(-q,q+3)/(q+2)$. The factor $f^T_K$ is nonzero for
+$K\geq2$. The value of $L_q$ on the last pair is
+$(-U+V-3z)/(q+2)$, also nonzero. Thus the product through
+$Z_r^+$ is independent of $P_0$ whenever two faces are present.
+For $K=m+1$ take $r=m-1$. For $K=m$ with source sign positive
+and target sign negative take $r=m-2$ at $z=1$ and $r=m-1$
+at $z=-1$. The other orientations follow by symmetry.
+This proves the lower bounds and finishes theorem~\ref{1}.
+
+\section{The simultaneous normalization}\label{sec:7}
+
+It remains to find the relation among the three paths.
+Put the positive sign at the source and take the negative
+sign at the target. In the following table the two coordinates
+are $(m!)^2 I_{K-1}$ and $\mathcal A$. The first coordinate
+is used only when $K\geq2$.
+\begin{equation}\label{7.1}
+\begin{array}{c|cc}
+ (K-m,z)&(m!)^2 I_{K-1}(P_+)&\mathcal A(P_+)\\ \hline
+ (1,0)&\dfrac{45}{2m(m+1)(m+3)}&\dfrac{15}{16}\\[4pt]
+ (0,1)&\dfrac{45m}{2(m-1)(m+2)}&\dfrac{15m}{16(m+2)}\\[4pt]
+ (0,-1)&\dfrac{45m}{2(m+1)(m+4)}&
+          \dfrac{15m(m+7)}{16(m+1)(m+4)}
+\end{array}
+\end{equation}
+The second row requires $m\geq2$. The third gives $3/4$ in
+the last column at $m=1$.
+
+To see the cancellation, the norm ratio obtained by multiplying
+\eqref{2.3} and \eqref{5.2} is
+\[
+ \frac{N^Z_{q-1}}{N^T_q}
+ =\frac{15q(q+1)}{2(q+2)(2q+3)}
+ \begin{cases}
+ (K-q)/(K-1)&K=r+2,\\
+ (K+q+3)/(K+4)&K=r+1.
+ \end{cases}
+\]
+Indeed its value at $q=1$ is one and the quotient at successive
+integers is $w^Z_q(r)/w_{q+1}(K)$. Now use the third entry
+of \eqref{6.5} in \eqref{6.1}. The result gives the middle
+column of \eqref{7.1}. For the last column, the summand of
+\eqref{6.2} is $G(q+1)-G(q)$, with the three primitives in
+table order
+\begin{align*}
+ -\frac{45(m+2q^3+3q^2+1)}{8m q(q+1)(2q+1)},\qquad
+ -\frac{45(m+4q^3+4q^2+1)}{8(m-1)q(q+1)(2q+1)},\\
+ \frac{45(-m+4q^3+4q^2-2)}{8(m+4)q(q+1)(2q+1)} .
+\end{align*}
+For example in the first row, after factoring out $45/(8m)$,
+the two diagonal terms and the $W$ term are
+\[
+ \frac{(q+3)(m-q+1)}{q(q+1)(q+2)(2q+3)},\quad
+ -\frac{(q-1)(m-q+1)}{q(q+1)(q+2)(2q+1)},\quad
+ \frac{1}{(q+1)(q+2)(2q+3)}.
+\]
+Their sum is the indicated difference with the same factor
+removed. In the second and third rows the $W$ term is zero.
+Evaluation at $m+1,1$ proves the table.
+For an incident diagonal of the square the signs are equal
+and $K=m+1$. For $Z^+$ take $z=-1$ with both vertex signs
+positive. The second summand in the last display changes sign
+and the third is multiplied by $2(m+2)$. A primitive including
+the factor is
+\[
+       \frac{45}{8m}
+        \left(\frac{2(m+2)}{q+1}
+                      -\frac{2(2m+3)}{2q+1}\right).
+\]
+This yields $\mathcal A(P_+)=15/8$.
+
+For $Z^-$ take the product for the reversed difference $-z$
+and apply $J\mapsto-J$ and the diagram symmetry. The alternating
+layer factors cancel. The diagram symmetry exchanges the
+relation marks with a minus sign and exchanges
+\eqref{2.6}--\eqref{2.7} with a minus sign. Hence the two
+coordinates of a cochain in each block are exchanged. In the
+table this preserves the last coordinate and negates the first
+at the reversed difference. Since $P_0$ has coordinates $(0,1)$,
+we obtain
+\begin{align}
+ P_++P_-&=\tfrac{15}{8}P_0 &&(K=m+1,\ z=0),\notag\\
+ (m-1)(m+2)P_++(m+1)(m+4)P_-
+       &=\tfrac{15m(m+3)}8 P_0 &&(K=m,\ z=1).\label{7.2}
+\end{align}
+At $z=-1$ exchange the two paths. A term with an absent
+face is omitted at $m=1$. Transposition gives the opposite
+arrows. The signs from negating $J$ on a single arrow are
+independent of the endpoint parameters, and the two-arrow
+formulas are invariant under this operation.
+
+Put $d_m=m(m+3)$. Multiply both arrows between $S_m$ and
+$\OO$ by $\sqrt{d_m}$. For $S_m$ incident to $Z_r^\pm$
+multiply both arrows by
+\begin{equation}\label{7.3}
+  \sqrt{8d_{m'}/15},\qquad
+       \{m,m'\}=\{r+1,r+2\}.
+\end{equation}
+For a vertical edge the product of these two factors is
+$8\sqrt{d_m d_{m+1}}/15$. For a horizontal edge the two
+factors on the paths give $8d_{m-1}/15,8d_{m+1}/15$.
+This proves the sum formula in \eqref{1.4}, including the
+bottom edge and the diagonals. The two columns of \eqref{7.1}
+prove independence for a pair of faces. In the one-face case
+the product is nonzero because $P_0$ is nonzero.
+
+The same choice works for paths starting at $\OO$. At $q=1$
+only the $X(1)$ kernel in \eqref{5.3} occurs, with coefficient
+$1/2$. Pairing it with $x_i\xi_j$ gives the same nonzero
+multiple of $x_1^3$ on the first relation for every corner.
+For example the difference on the pair $12,13$ uses
+$\dd_{y_3}D_2=-x_1$ and $\dd_{y_2}D_3=x_1$.
+There is no adjoint summand in $Z_r^+$, hence no boundary.
+The scaling is $\sqrt{8d_{r+1}d_{r+2}/15}$ in every case.
+The diagram symmetry and transpose give the remaining claims.
+
+\subsection{Translation and a comparison criterion}
+
+An infinitesimal shift defines a natural extension $\tau_M$ of
+any finite module $M$. For a class $b$ of degree $j$ from $M$
+to $N$, naturality gives
+$\tau_N b=(-1)^j b\tau_M$. This follows by applying the shift
+over the dual numbers to a representing sequence and taking
+the boundary of the resulting two-row exact diagram.
+In the complex obtained by shifting the target, this boundary
+is the derivative of the differential on a lifted cocycle,
+up to the nonzero scale between a centre shift and a shift of the
+evaluations. In particular $\tau_{\OO}=0$ and
+$\tau_T P_0=0$.
+
+At an exceptional edge a maximal minor of the obstruction test
+has precisely a simple zero. In fact the pivots in
+\eqref{4.5}--\eqref{4.8} are nonzero constants except for the
+single residual entry. The rank of $d^1$ is constant there.
+If the translation boundary of a second class vanishes, the
+class lifts to an extension with target thickened to first order.
+One can see the implication on cochains without choosing a
+third differential. Use Lie splittings of this finite lift,
+take its corner obstruction, and reduce modulo the parameter.
+The result lifts a representative into the kernel of the same
+test over the dual numbers. A discrepancy by a boundary can
+be lifted as a boundary. On the other hand at a simple rank
+drop one new direction of this kernel cannot lift. Indeed
+constant unit pivots leave a scalar with a simple zero, so
+reduction of the kernel over the dual numbers loses one
+dimension. The equality of our upper and lower bounds makes
+this true in the extension group. This proves the kernel
+assertion of theorem~\ref{2}.
+
+Thus the subspace of third extensions obtained by translating
+the paths has a description independent of coordinates,
+\[
+     \C^{\calF(S,T)}/\C\id
+       =\widetilde H^0(\calF(S,T),\C)
+\]
+for the discrete set of common faces. This asserts no
+exhaustion of the third group. There is also a distinction
+between translation and changing the separation inside a face.
+For $r>0$ those two first-order deformations of $Z_r^+$ are
+independent. The latter takes the nonzero path from $\OO$
+to $Z_r^+$ to a nonzero third class. Indeed the mixed symmetric
+power calculation \cite{B} gives the first scalar differential
+on that path proportional to $\nu(\nu-3)$, where
+$\nu=a-b-(r-1)$, at $\nu=3$. Common translation kills it.
+Conversely, translation of any incident arrow is nonzero
+by completing the path on a vertical edge. Thus composition
+with the arrow distinguishes the two directions. The two
+adjacent highest ratios on $Z_r^+$ bound its first self-extension
+space by two, by the highest-line argument of \cite{C}. In fact,
+a split action on that line gives a highest lift whose cyclic
+submodule meets no second top line. When $r=0$ there is one
+ratio and only the translation.
+
+\begin{corollary}\label{4}
+Take the Serre subcategory generated by $\OO$ and any selected
+vertices $S_m^\epsilon(t)$. Its inclusion induces isomorphisms
+through degree two on all its objects if and only if $n\geq4$
+or, for $n=3$, the selection contains no edge with two incident
+faces.
+\end{corollary}
+\begin{proof}
+The star presentation in \cite{C} gives one second class
+between every two leaves, none with a scalar endpoint, and
+zero third extensions. The classes map to the scalar paths or
+their collision derivatives. With a scalar endpoint the large
+second groups vanish as well, by \eqref{2.5}. Apply
+theorem~\ref{1}. To pass to arbitrary finite lengths, use the
+two long exact sequences with isomorphisms through degree
+two and injectivity in degree three. The latter is automatic
+from the vanishing in the subcategory. Induct first on the
+length of the target with source simple, then on the length
+of the source.
+\end{proof}
+
+\section{Conclusion}\label{sec:8}
+
+Between different vertices, a single scalar path always
+survives. In rank three the choice of a common face refines
+this path into a basis. Its constant component is the scalar
+path and its difference component is detected in the next
+degree by translation. For the original adjoint resonance one
+can take $m=1$, $K=2$, $t=u=3/2$ with signs $+,-$. The two
+centres are $Z_0^+(1)$ and $Z_0^-(2)$. The three paths
+span two dimensions. In contrast, on either diagonal the scalar
+path vanishes and its divided value gives the missing line.
+This separates the two mechanisms already in the smallest
+example.
+
+\begin{thebibliography}{99}
+
+\bibitem{Stronks}
+L.~Stronks, J.~van de Leur and D.~Schuricht,
+On rational $R$-matrices with adjoint $SU(n)$ symmetry,
+J. Phys. A \textbf{49} (2016) 444001. \arx{1606.02516}.
+
+\bibitem{DM}
+K.~Dahiya and E.~Mukhin,
+Intertwiners of representations of untwisted quantum affine algebras
+and Yangians revisited,
+J. Math. Phys. \textbf{66} (2025) 051701. \arx{2503.09845}.
+
+\bibitem{VI}
+W.~Zeng,
+\href{https://fresent2.github.io/papers/yangian-resonances/}{\emph{Extensions at Yangian resonances}}, preprint (2026).
+
+\bibitem{E}
+W.~Zeng,
+\href{https://fresent2.github.io/papers/second-yangian-extensions/}{\emph{Second extensions at a Yangian resonance}}, preprint (2026).
+
+\bibitem{C}
+W.~Zeng,
+\href{https://fresent2.github.io/papers/yangian-cubic-relation/}{\emph{A cubic relation at Yangian resonances}}, preprint (2026).
+
+\bibitem{MNO}
+A.~Molev, M.~Nazarov and G.~Olshanski,
+Yangians and classical Lie algebras,
+Russian Math. Surveys \textbf{51} (1996) 205. \arx{hep-th/9409025}.
+
+\bibitem{GWX}
+S.~Gautam, C.~Wendlandt and S.~Xu, On the uniqueness of Yangians,
+to appear in Algebr. Represent. Theory. \arx{2506.21904}.
+
+\bibitem{GL}
+H.~Garland and J.~Lepowsky,
+Lie algebra homology and the Macdonald--Kac formulas,
+Invent. Math. \textbf{34} (1976) 37.
+
+\bibitem{A}
+W.~Zeng,
+\href{https://fresent2.github.io/papers/finite-yangian-extensions/}{\emph{Finite extensions of Yangian modules}}, preprint (2026).
+
+\bibitem{Weibel}
+C.A.~Weibel, \emph{An Introduction to Homological Algebra},
+Cambridge Stud. Adv. Math. \textbf{38},
+Cambridge University Press (1994).
+
+\bibitem{Stacks}
+The Stacks Project Authors, \emph{The Stacks Project},
+\href{https://stacks.math.columbia.edu/tag/06XP}{Ext groups}.
+
+\bibitem{FH}
+W.~Fulton and J.~Harris, \emph{Representation Theory. A First Course},
+Grad. Texts Math. \textbf{129}, Springer (1991).
+
+\bibitem{B}
+W.~Zeng,
+\href{https://fresent2.github.io/papers/yangian-r-matrix/}{\emph{Yangian extensions and the \texorpdfstring{$R$}{R}-matrix}}, preprint (2026).
+
+\end{thebibliography}
+\end{document}

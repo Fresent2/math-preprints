@@ -1,0 +1,1276 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{jheppub}
+\usepackage{amsthm,mathtools,booktabs,microtype}
+\usepackage{hyperref}
+\makeatletter
+\renewcommand{\@fpheader}{}
+\makeatother
+\renewcommand{\afterLogoSpace}{}
+\toccontinuoustrue
+\renewcommand{\beforetochook}{\vspace{2.1em}\thispagestyle{empty}}
+\renewcommand{\afterTocRuleSpace}{\clearpage}
+\setcounter{tocdepth}{1}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,
+ pdfborder={0 0 0}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\La}{\Lambda}
+\newcommand{\gl}{\mathfrak{gl}}
+\newcommand{\sll}{\mathfrak{sl}}
+\newcommand{\n}{\mathfrak n}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\spec}{\operatorname{Spec}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\bA}{\bar A}
+\newcommand{\bB}{\bar B}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1.3em}
+\raggedbottom
+\title{Ranks of mixed reflection partners}
+\author{Wentao Zeng}
+\preprint{12 December 2026}
+\abstract{We determine how the ranks of solutions to a mixed reflection
+equation change at a singular evaluation parameter. The fixed vector
+boundary is square-zero and the other representation is an arbitrary
+Schur module. All solutions annihilate a common subspace on the
+lowest weight layer. A dimension jump is equivalent to the existence
+of a rank above the maximum of regular families at that point.
+With lower degrees fixed, the attainable ranks form an arithmetic
+progression determined by three matrix ranks. Independent scalings
+by contents reduce the rank-two problem in dimensions four and five
+to at most seven fixed sums besides the top space. We also give a
+one-factor recursion for the elementary divisors of the colour
+exchange and exact methods for unrestricted coefficients.}
+\keywords{Reflection equations, Yangian intertwiners, Smith form, skew Howe duality}
+\hypersetup{pdfauthor={Wentao Zeng},
+  pdftitle={Ranks of mixed reflection partners}}
+\input{mathchars.tex}
+\begin{document}
+\maketitle
+
+\section{Introduction}
+
+Does an increase of the solution space of a mixed reflection
+equation force an increase of rank? There are two comparisons
+one can make. At the given parameter, the largest rank of a
+regular family is exceeded at every dimension jump. The largest
+rank at nearby ordinary points can be much higher. We exhibit
+a family where the ratio of the exceptional maximum to the
+ordinary maximum tends to zero.
+
+Fix a square-zero matrix on the vector representation and use
+an irreducible polynomial evaluation on the other leg.
+We use the rational Yangian and its fusion conventions
+\cite{MNO,Poulain,MolevFusion}. The fixed-fibre reduction of
+\cite{V} separates the top shift of the occupation number from
+lower shifts. Only the top extends across the point. Its
+description depends on an exchange Hom at all parameters
+\cite{VI}. The companion paper \cite{Arcs} gives a decomposition
+of each lower shift by matched paths of box additions. We use
+that decomposition to identify a common kernel and a family of
+rank-preserving changes of scale. Explicit lists of the jumps
+for two columns and for rectangles are in \cite{Shapes}.
+
+Theorems~\ref{3} and \ref{4} are the main rank statements.
+The simple image of an exchange between the outer colours controls
+both ends of any solution. Once the lower part is fixed, the
+remaining choice is a map between two multiplicity spaces of this
+simple module. This yields an arithmetic progression and removes
+all highest coefficients. Independently, the contents on the two
+sides of a transfer can be rescaled. When the label poset has
+at most two elements this removes every nonzero invariant
+coefficient up to its support.
+
+Proposition~\ref{6} computes the Smith factors of the outer
+exchange by descending through weight spaces in one of the two
+colour modules. We then give a second construction of the lower
+spaces using exterior duality \cite{KNP,Dalipi}. It bounds the
+arithmetic cost of counting dimensions for fixed width. The final
+sections give an exact procedure for simultaneous rank conditions
+over $\C$ and examples with several independent lower coefficients.
+We only impose the equation with the fixed vector leg.
+
+The reduction to arithmetic progressions here keeps the lower-degree part fixed. The subsequent calculation in~\cite{WZ17} treats simultaneous variation of all degrees.
+
+\section{The fixed fibre and its highest degree}
+Use $\C$ as base field. Write $V=A\oplus Q\oplus B$, where
+$J:B\to A$ identifies two bases of size $r>0$, and $J$ vanishes
+on $A\oplus Q$. Put $m=N-2r$. Any seed of rank $r$ with $J^2=0$
+has this form up to conjugation. When $r=0$ the mixed equation is
+empty, every rank from zero to $\dim F$ occurs, and there is no jump.
+Pad $\lambda$ to $N$ rows and write
+\begin{equation}\label{2.1}
+ \lambda=(\alpha,\mu,\beta),\quad F=L_\lambda(V),\quad
+ W=L_\mu(Q),\quad q=\dim W,\qquad h=|\alpha|-|\beta|.
+\end{equation}
+The block lengths are $r,m,r$ and an empty factor is one-dimensional.
+For the Lie action $\rho$ set $C=\sum E_{ij}\otimes\rho(E_{ji})$.
+The two auxiliary actions are
+\begin{equation}\label{2.2}
+ L^+(z;-v)=1+C/(z+v),\qquad L^-(z;v)=L^+(-z;-v)^{-1}.
+\end{equation}
+Inversion at the negative argument preserves RTT and reverses product
+order. An unbraided vector crossing is $s+P$ with $s$ the second
+centre minus the first. The actual interchange includes the flip.
+For a tableau with contents $c_i$ (column minus row) the incoming
+centres are $-v-c_i$, and the outgoing ones are $v+c_i$ in reverse
+order. On the Young image the product of $x+c_i+P_{0i}$ in increasing
+order from the left is $(x+C)\prod_{i>1}(x+c_i)$. This follows
+inductively from $P_{0i}P_{0j}=P_{0j}P_{ij}$ and the content
+eigenvalue of $\sum_{i<j}P_{ij}$ for the $j$th box
+\cite{Poulain,MolevFusion}. With the labels returned to their original
+sites the two crossings in the mixed equation are therefore
+\[
+ R(x)=\Big(\prod_{c}(x-c)\Big)(x-C)^{-1},\qquad G(y)=y+C ,
+\]
+where the inverse occurs only once, after the scalar product over the
+distinct addable contents in $N$ rows. Indeed reversing the first
+crossing gives the inverse vector product. The eigenvalue of $C$
+on $L_{\lambda+\epsilon_i}$ is $\lambda_i+1-i$ by Pieri and the
+quadratic Casimir \cite{FH}. Strip common scalar factors before
+specialization, including a scalar $G$ if necessary.
+
+With $J,T$ acting in separate legs impose
+$R(u-v)JG(u+v)T=TG(u+v)JR(u-v)$. For each fixed $v$ we may
+multiply on both sides by $u-S$ over $\C(u)$, where $S=C+v$.
+The equality becomes $J(u+S)T(u-S)=(u-S)T(u+S)J$.
+Its coefficients give the full fibre
+\begin{equation}\label{2.3}
+ \cH(v)=\{T\in\End F:[JC+CJ,T]=0,\ [J,STS]=0\}.
+\end{equation}
+There is no loss at any value of $v$. Since a full column adds one
+to $C$, it shifts every spectral statement by $-1$.
+
+The first condition says that $T$ commutes with $\Delta\gl_r$ on
+$A,B$ and all strictly upper block transfers $\n$. This follows by
+taking auxiliary entries. Denote this first space by $\cP$ and its
+part increasing $A$ occupation by $j$ by $\cP_j$. Such a map lowers
+$B$ occupation by $j$. Scaling $A$ rescales $J$, so the solutions
+split by $j$. Define $\cH_j(v)=\cP_j\cap\cH(v)$.
+If $\End F=\bigoplus_\gamma m_\gamma L_\gamma$ under conjugation,
+then, as a $\GL(Q)$-module,
+\begin{equation}\label{2.4}
+ \cP_j\simeq\bigoplus_{\substack{\gamma=(\delta,\eta,-w_0\delta)\\
+                                    |\delta|=j}} m_\gamma L_\eta(Q).
+\end{equation}
+Here $w_0$ reverses a list. Taking $\n$-invariants retains the
+highest Levi module because its Levi highest vectors must be highest
+for the full algebra. The diagonal invariants pair dual outer
+modules once. Total weight zero gives $|\eta|=0$, so $\delta_r\ge0$.
+All multiplicities in \eqref{2.4} are ordinary tensor multiplicities
+after a determinant twist. The largest possible shift is $h$.
+
+\begin{lemma}\label{1}
+On $\cP$ it suffices to equate $(STS)_{a_1a_1}$ and
+$(STS)_{b_1b_1}$. At degree $j<h$ the pencil in \eqref{2.3} is
+injective at infinity and all its finite elementary divisors are linear.
+Every finite root lies in
+\begin{equation}\label{2.5}
+ \mathcal Z_1=-\tfrac12\big[(\Sigma_B+\Sigma_{\bB})\cup
+                              (\Sigma_{\bA}+\Sigma_A)\big],
+ \qquad \bB=A\oplus Q,\quad\bA=Q\oplus B ,
+\end{equation}
+where $\Sigma_D$ consists of addable contents on restriction to $\GL(D)$.
+\end{lemma}
+\begin{proof}
+Put $M=STS$. For every generator $e$ of the first condition,
+$[\rho(e),M]=-[e,M]$ in auxiliary notation. The conjugates of
+$E_{11}$ span all matrices, so the single equality gives $M_{AA}=M_{BB}$.
+Commuting with $Q\to A$ and $B\to Q$ gives $M_{QA}=M_{BQ}=0$.
+A transfer $B\to A$ with matrix $U$ gives $UM_{BA}+M_{BA}U=0$,
+hence $M_{BA}=0$. These are precisely the remaining blocks.
+
+For $X=C_{B\bB}T=TC_{B\bB}$ the equation $M_{B\bB}=0$ becomes
+\begin{equation}\label{2.6}
+ (C_{BB}+v)X+X(C_{\bB\bB}+v)=0 .
+\end{equation}
+The same formula holds with $(B,\bB)$ replaced by $(\bA,A)$
+and $X$ by $X'$. Both Sylvester operators are diagonalizable by
+Pieri. Simultaneous vanishing of $X,X'$ means $T$ kills $\n F$
+and takes values in $F^\n$. By the two extreme Levi modules this
+requires degree $h$. Conversely degree $h$ forces both occupation
+extrema and has this support. Thus the map to $(X,X')$ is injective
+below $h$. At $t$ a nonzero solution with a first order lift would
+give a nonzero element in both the image and kernel of the shifted
+Sylvester operator. This excludes higher powers in Smith form and
+also proves the asserted bound on the roots.
+\end{proof}
+
+Set $D_\sigma=L_\sigma(\C^r)$, $D=D_\alpha\otimes D_\beta$.
+The top and bottom Levi spaces have outer labels $(\alpha,\beta)$ and
+$(\beta,\alpha)$, respectively. Use $J$ to order both as $D\otimes W$
+and let $i,\pi$ be inclusion at the top and projection at the bottom.
+Write $X=v+C_\alpha$, $Y=v+C_\beta$ with the same auxiliary
+space $\C^r$.
+
+\begin{theorem}\label{2}
+At every $t\in\C$ the highest degree is
+\begin{equation}\label{2.7}
+ \cH_h(t)=i\,[Z(t)\otimes\End W]\,\pi,\qquad \dim\cH_h(t)=q^2 ,
+\end{equation}
+where $Z$ is the primitive unbraided interchange of the incoming
+$\alpha$ and reflected $\beta$ at $v$. The ranks here are
+$\rk Z(t)\cdot k$ for $0\le k\le q$. A fixed solution extends to
+a regular mixed family precisely when it belongs to \eqref{2.7}.
+\end{theorem}
+\begin{proof}
+On the extreme support the cross terms in $M_{BB}$ vanish to the
+left of $T$ and those in $M_{AA}$ to its right. Hence each matrix
+entry $Z$ in $W$ must satisfy
+\[
+ [X+Y,Z]=0,\qquad YZX=XZY .
+\]
+These are the coefficients of $(z-Y)Z(z+X)=(z+X)Z(z-Y)$.
+Multiplication by the two inverses gives
+\begin{equation}\label{2.8}
+ Z(z+X)(z-Y)^{-1}=(z-Y)^{-1}(z+X)Z .
+\end{equation}
+Restoring $(z-v)/(z+v)$ and applying the flip identifies the Hom
+from $U\otimes D'$ to $D'\otimes U$, with $U=D_\alpha^+(-v)$
+an irreducible evaluation and $D'=D_\beta^-(v)$ simple already
+under its first Lie coefficient. Both ordered products have the
+same full quantum determinant since it is group-like \cite{MNO}.
+For $r=1$ all colour spaces are lines.
+
+Here are details of the all-parameter argument of \cite{VI}. A vector
+evaluation of variable centre $b$ crosses a module $L$ on its right by
+the inverse of its auxiliary matrix at $b$, followed by the flip.
+RTT proves the interchange identity. For the first factor $U(b)$
+take the product of the inverse matrices at $b-c_i$ in tableau
+order. It preserves the Young image. Indeed inverse RTT moves the
+longest reversal word from the right to the left, and its consecutive
+content evaluation is a nonzero multiple of the Young idempotent
+\cite{Poulain}. All inverse matrices are regular for generic $b$.
+This gives a map natural in $L$, with the tensor identity furnished
+by inversion of a product. The modules used here are rational, so
+leading coefficients exist. The interchange of $U(b)$ with $U$ at its
+own centre has scalar nonzero leading braided coefficient since the
+equal evaluation square is simple by the noncrossing criterion
+\cite{MolevIrred}. The two shifted weight sets coincide in that criterion.
+
+Write $R_0$ for the first nonzero braided coefficient against $D'$.
+For any interchange $f$ at the fixed centres, naturality on
+$U(b)\otimes U\otimes D'$ at the sum of the two leading orders gives
+\[
+ (f\otimes1)(1\otimes R_0)=(R_0\otimes1)(1\otimes f).
+\]
+Expanding in a basis of $\End U$ gives $f_i R_j=R_i f_j$ on $D'$.
+The $D'$ coefficients of $\im R_0$ span $D'$ and
+$\{d:U\otimes d\subset\ker R_0\}=0$. Both spaces are submodules,
+as is seen by induction on the RTT mode, whose mixed coproduct
+terms use lower modes. Thus $L(\sum R_jd_j)=\sum f_jd_j$ is
+well-defined, since every $R_i$ kills an ambiguity. The equality
+$f=(L\otimes1)R_0$ and the same induction on the span of image
+coefficients show that $L$ commutes with every mode. Simplicity
+makes it scalar. This proves uniqueness without requiring the
+product to be simple at resonance.
+
+Clearing denominators and removing the gcd gives a polynomial $Z$
+nonzero at every point. Thus the upper degree is a free line times
+$\End W$. Outside \eqref{2.5} it is the whole fibre. Lower components
+of a meromorphic solution vanish identically, and a nonzero entry
+of $Z(t)$ recovers a regular middle matrix locally. Constant middle
+matrices realize all values and ranks asserted.
+\end{proof}
+
+For a general pair of colours put
+$\mathcal Z_2=-\tfrac12\spec(C_\alpha+C_\beta)$.
+Outside this finite set, $(X+Y)ZX=XZ(X+Y)$ implies that
+$\ker Z$ is stable under every entry of $X$ and under the diagonal
+Lie algebra. The product Lie algebra acts irreducibly, so $Z$
+is invertible. At any candidate one may solve \eqref{2.8} on the
+diagonal tensor multiplicities and sum the ranks of the resulting
+blocks weighted by their dimensions.
+
+\section{The common kernel and the ranks over a lower solution}
+
+The bottom and top of $F$ refer here to the two extremes of
+$H_0=\rho(1_A-1_B)$, with eigenvalues $-h,h$. Denote the bottom
+by $B_-$ and the top by $B_+$. Write $D=\n F$, so that
+$F=B_-\oplus D$. This follows from generation by the positive
+transfers and Levi operators. The top is the common transfer
+kernel. Put $S=C+t$, $Z=Z_{\alpha,\beta}(t)$, $z=\rk Z$,
+and use the convention of theorem~\ref{2} at the two ends.
+
+\begin{theorem}\label{3}
+For every fixed solution $T$ one has
+\begin{equation}\label{3.1}
+ (\ker Z)\otimes W\subseteq \ker(T|_{B_-}),\qquad
+       \operatorname{pr}_{B_+} T(F)\subseteq (\im Z)\otimes W .
+\end{equation}
+If $T$ is nonzero and $\GL(Q)$-invariant both inclusions are
+equalities. For each contributing label of degree $j<h$ there
+is a solution of rank at least
+\begin{equation}\label{3.2}
+                      2qz+h-j-1 .
+\end{equation}
+In particular a point is a dimension jump if and only if it
+admits a solution of rank strictly greater than the maximum rank
+$qz$ of a regular family at that point.
+\end{theorem}
+\begin{proof}
+We give the fusion argument for the first inclusion. We use the
+following results of \cite{Arcs}, in the same $v$ coordinate.
+In a label of degree $j$ there is an outer endpoint $\gamma$
+obtained by $h-j$ additions to $\beta$. Only its first $p$ rows
+can change, where
+\[
+ p=\#\{s:\max_{i+b=r+s}(\alpha_i+\beta_b)-s\ge -2t\}.
+\]
+The count is used at integral $-2t$ for the lower labels.
+For a weight $\delta$ between $\beta$ and $\gamma$, the raw
+column-tableau exchange $\widehat Z_{\alpha,\delta}$ has common
+order at $t$ equal to
+\[
+ p-\#\{b:-2t+b-1-\delta_b<0\}.
+\]
+Indeed the first count is unchanged along the whole path.
+In the prefix expression
+$\max(0,\max_i(\#\{b:-2t+b-1-\delta_b<\alpha_i+r-i\}-r+i))$
+the points move to the left, and any increased count of positions
+is at most $p$. No count attaining $p$ can decrease.
+
+For a one-box step $\delta\to\epsilon$ of content $g$ let
+$I:D_\epsilon\to\C^r\otimes D_\delta$ be the Pieri inclusion.
+With tensor positions returned to their labels the raw fusion
+identity reads
+\begin{equation}\label{3.3}
+ (2v+g) I\,\widehat Z_{\alpha,\epsilon}(v)=
+ (1\otimes\widehat Z_{\alpha,\delta}(v))
+                  (2v+g+C_\alpha)I .
+\end{equation}
+To check it, split each factor of the incoming column product
+using $(x+C_\delta)(x+g+P)$ on the added-box inclusion.
+It is $(x+g)(x+C_\epsilon)$ there, since the cross term
+$C_\delta P$ acts as $gP$ on that inclusion. The factors on
+distinct vector sites belonging to distinct quantum legs commute.
+After collecting the new vector factors, their fused product on
+the $\alpha$ tableau is $2v+g+C_\alpha$ times the product of
+$2v+g+c$ over all its boxes except the first one. Cancelling
+scalars gives \eqref{3.3}. The lower case has $|\alpha|>0$.
+In the difference of the two common orders the additional
+contribution is exactly the zero of $2v+g$ on the left, because
+the moving point $-2t-g$ goes down by one. Hence after removing
+the order of $\widehat Z_{\alpha,\delta}$ the scalar multiplying
+the primitive exchange on the left is nonzero. Transpose in real
+orthogonal coordinates. The primitive exchanges are symmetric
+by simultaneous transpose in the auxiliary equations and the
+scalar leading term. It follows that
+\[
+ Z_{\alpha,\epsilon}(t)I^\dagger
+    =c\, I^\dagger(2t+g+C_\alpha)(1\otimes Z_{\alpha,\delta}(t))
+                  \qquad (c\ne0).
+\]
+Iteration shows that $Z_{\alpha,\gamma}(t)$ after any path
+projection from $A^{\otimes(h-j)}\otimes D_\beta$ annihilates
+the vectors with original colour component in $\ker Z$.
+
+Here is why this factorization controls the entire bottom
+restriction. Test it against all products of positive transfers
+followed by projection to $B_+$. These coefficients separate
+vectors, since a nonzero transfer submodule meets the common
+kernel. Order the products with transfers out of $B$ on the
+left and those from $Q$ to $A$ on the right, using the Lie
+bracket. Move the right group through $T$ to the input.
+The first transfer coefficient in \cite{Arcs} now projects the
+$A\oplus Q$ inputs to $L_\nu$, with $D_\alpha$ a spectator.
+For the output to be at the top, only the block of the second
+coefficient ending at its top is needed. On the source of this
+block choose a Levi-equivariant section of the surjection from
+the transfer powers on its bottom. The input of the resulting
+$Z_{\alpha,\gamma}$ on the $A$ side is obtained by a
+$\GL(A)$-equivariant map out of
+$A^{\otimes(h-j)}\otimes D_\beta$. In fact exactly $h-j$
+transfers enter $A$, the $Q$ slots carry no $A$ index, and
+the $D_\alpha$ input is still untouched. Resolving this map by
+successive Pieri gives exactly the path projections just tested.
+This proves the kernel assertion on each label. For the image
+assertion transpose $T$ and reverse $A,B$. Simultaneous transpose
+in the auxiliary space changes the seed to $J^{\mathsf t}$ and
+preserves the system. The extreme identifications are exchanged
+and $Z$ is symmetric. This proves both inclusions.
+
+We give the argument for equality since it also explains the
+rank increments below. The rational equation before coefficient
+extraction is equivalent to
+\begin{equation}\label{3.4}
+     T(u+S)J(u-S)^{-1}=(u-S)^{-1}J(u+S)T .
+\end{equation}
+The $AB$ entries of the two auxiliary operators preserve the
+three occupations. On the incoming bottom and the outgoing top
+they are respectively
+\begin{equation}\label{3.5}
+    (u+X_\beta)(u-X_\alpha)^{-1},\qquad
+    (u-X_\alpha)^{-1}(u+X_\beta),\qquad X_\delta=t+C_\delta .
+\end{equation}
+In the first resolvent the $B$ column has no off-block entries
+on the bottom, as the reverse transfers kill it. In the second
+the analogous assertion uses the $A$ column on the top.
+The scalar normalization common to the two matrices is immaterial.
+With the colours ordered accordingly these are the two Yangian
+products from theorem~\ref{2}, with $\beta$ incoming and $\alpha$
+reflected. Their interchange is the same $Z$, since exchanging
+the labels in the two colour equations preserves them.
+
+On one colour copy the kernel of $Z$ is the unique maximal
+submodule of the input, and its image is simple. To recall
+the argument, move a variable copy of the first simple evaluation
+across any nonzero submodule of the output. Naturality and the
+scalar self-interchange at equal parameters put the entire image
+of the leading exchange in that submodule. The coefficients in
+the other leg span that simple leg by the RTT mode induction of
+theorem~\ref{2}. Thus the image is simple. Transposing the
+auxiliary and module actions gives the opposite ordered products
+and preserves the exchange. Equivalently take annihilators under
+this contravariant duality to obtain the unique-maximal-submodule
+assertion. This is the image argument of \cite{VI,Arcs}.
+
+By \eqref{3.4} the bottom kernel is a submodule for the first
+matrix of \eqref{3.5}. By the already proved inclusion it factors
+to a submodule of $\im Z\otimes W$. Such a submodule is necessarily
+$\im Z\otimes W'$ since $\im Z$ is simple. If $T$ is
+$\GL(Q)$-invariant then $W'$ is zero or all of $W$. The latter
+would kill the whole bottom and hence all of $F$ by generation.
+Duality gives the other equality.
+
+Every contributing label has a nonzero invariant direction
+by \cite{Arcs}. For that homogeneous $T$ its lowest and highest
+output blocks are distinct and both have rank $qz$. The image
+is stable under positive transfers. A nonzero vector in its
+lowest block can be raised into the top by a product of transfers,
+and each step raises $H_0$ by at most two. The distance between
+these blocks is $2(h-j)$. Hence at least $h-j-1$ intermediate
+weight spaces are nonzero. This proves \eqref{3.2}. The converse
+follows from theorem~\ref{2}.
+\end{proof}
+
+For an arbitrary sum $U$ of lower solutions define
+$H=(\im Z)\otimes W\subset B_+$ and
+\[
+ S_0=H\cap U(D),\qquad
+ P=\{x\in B_-: Ux\in H+U(D)\}.
+\]
+Define integers
+\begin{equation}\label{3.6}
+ R=\dim U(D)+\dim B_- -\dim P,\qquad
+ a=\frac{\dim (Z\otimes1)P}{z},\qquad b=\frac{\dim H-\dim S_0}{z}.
+\end{equation}
+
+\begin{theorem}\label{4}
+Keeping $U$ fixed, the complete set of ranks obtained by adding
+the highest degree is
+\begin{equation}\label{3.7}
+            \{R+zk:0\le k\le \min(a,b)\}.
+\end{equation}
+If the lowest nonzero component of $U$ is $\GL(Q)$-invariant,
+this set consists of $\rk U$ alone. In particular this holds for
+any nonzero lower solution if $q=1$.
+\end{theorem}
+\begin{proof}
+Eliminate the columns on $D$. Modulo $U(D)$ and further modulo
+$H$, the remaining map from $B_-$ has kernel $P$. This accounts
+for $R$ independent pivots. The residual map has source $P$
+and target $H/S_0$. The incoming and outgoing $AB$ operators
+in \eqref{3.4} preserve the required spaces and intertwine these
+residual maps. In particular $S_0$ and $(Z\otimes1)P$ are
+submodules of the copies of the simple image in \eqref{3.5}.
+By \eqref{3.1} the residual map factors through $(Z\otimes1)P$.
+It is therefore the identity on the simple module tensored with
+a map from a space of dimension $a$ to one of dimension $b$.
+Adding a highest term with coefficient $X\in\End W$ adds an
+arbitrary map between these two spaces, since a map on a subspace
+to a quotient can always be lifted and extended. This proves
+\eqref{3.7}, including integrality in \eqref{3.6}.
+
+If the least nonzero degree is $j<h$, the output of $U$ at weight
+$-h+2j$ can only come from the bottom by the degree $j$ part.
+Hence $P$ lies in the bottom kernel of that part. In the invariant
+case this kernel is $(\ker Z)\otimes W$ and $a=0$. If $q=1$ there
+is no need for invariance. The space $(Z\otimes1)P$ is zero
+or the entire simple head. In the latter case, as $P$ contains
+the kernel, it is all of the bottom, contradicting nonvanishing
+of the first component there.
+\end{proof}
+
+For a single homogeneous lower term $U$ this gives $R=\rk U$,
+$a=q-\rk(U|_{B_-})/z$ and
+$b=q-\rk(\operatorname{pr}_{B_+}U)/z$. These identities use the
+separation of the two end weights. They also show why an
+additional highest pivot can occur for a non-invariant direction.
+
+There is a convenient form of \eqref{3.7} for all middle dimensions.
+Let $L$ be the rank after deleting the bottom input columns of $U$,
+$M$ the rank after deleting those columns and the top output rows,
+and $N'$ the rank after deleting just those rows. By \eqref{3.1}
+the three ranks are $\dim U(D)$, $\dim(U(D)+H)-\dim H$ and
+$\dim(U(F)+H)-\dim H$, respectively. In particular
+\begin{equation}\label{3.8}
+ \{\rk(U+\text{top})\}
+    =[\,L+N'-M,\ qz+\min(L,N')\,]\ \cap\ (L+N'-M+z\Z).
+\end{equation}
+Thus $q^2$ top coefficients disappear even for several colliding
+lower degrees. The notation on the left means the set as the
+whole top space varies.
+
+\subsection{Independent rescalings from the contents}
+
+The two endpoint types in the construction of \cite{Arcs} give
+more rank-preserving operations than the occupation grading alone.
+We give the argument, since it applies even with several invariant
+lines of the same degree. Use the cut $X=A\oplus Q$, $Y=B$.
+Put $\xi=(\mu,\beta)$. Denote the highest space of the cut by
+$P[0]$ and its bottom by $E[0]$. A term of degree $h-d$ has
+a symmetric coefficient on $d$ transfers $Y\to X$ with values
+in $\Hom(E[0],P[0])$. It identifies paths from $\xi$ to a type
+$\nu$ in $X$ with paths from $\beta$ to a type $\gamma$ in
+$Y$ using the opposite reversed contents at $u=-2t$.
+
+For a split $a+b=d$, generate the source by $a$ transfers from
+$E[0]$ and test the output by $b$ more transfers to $P[0]$.
+The part on source $X$ type $\tau$ and output $Y$ type
+$\sigma$ can be nonzero only if
+\begin{equation}\label{3.9}
+ c(\tau/\xi)\ \sqcup\ \big(u-c(\sigma/\beta)\big)=c(\nu/\xi),
+\end{equation}
+where $c$ is the multiset of contents. In fact at the split
+the first $a$ vector sites of the $X$ path give $\tau$, and
+the last $b$ sites on the opposite path give $\sigma$. The
+source generation and output test preserve the respective types
+and are onto and injective. This proves \eqref{3.9} on the
+actual matrix. In particular different labels have disjoint
+sets of pairs of types, since the content multiset together with
+$\xi$ determines $\nu$.
+
+Choose an independent nonzero scalar $x_c$ for each content.
+Precompose by the map scaling the whole input type $\tau$ by
+$\prod_{c\in c(\tau/\xi)}x_c$ and postcompose by the map scaling
+the output type $\sigma$ by
+$\prod_{c\in c(\sigma/\beta)}x_{u-c}$. Both are invertible.
+The resulting operator has each label scaled by the monomial on
+the right of \eqref{3.9}. In the lattice of \cite{Arcs}, switching
+an arc $[l,r']$ contributes one copy of each integer in
+$(l,r']$. To see this, count particles crossing each unit cut.
+The content vector of a label is the sum of these vectors for
+the elements in its ideal. The element vectors have a unimodular
+minor. Order the elements by the least left endpoint of their
+arcs, and for each of them take the coordinate one unit beyond
+that endpoint. The resulting matrix is triangular with diagonal
+one. Thus for any sum of solutions $T_I$ in the summands indexed
+by the ideals $I$, and arbitrary nonzero $z_e$, one has
+\begin{equation}\label{3.10}
+    \rk\sum_I T_I=\rk\sum_I\left(\prod_{e\in I}z_e\right)T_I .
+\end{equation}
+One may prescribe the $z_e$ successively by back substitution.
+The operation scales all matrix coefficients of one summand
+equally and leaves the highest summand unchanged.
+
+\begin{corollary}\label{5}
+For $N=4,5$ and $r=2$ all attainable ranks at any parameter
+are given by the highest ranks and the ranks of at most seven
+fixed sums of invariant lower solutions. The same rule works
+in any dimension for sums with invariant lower components and
+arbitrary highest component whenever $a(u)\le2$. More generally
+one sum per nonempty lower support suffices if the incidence
+vectors of the nonempty ideals are affinely independent.
+\end{corollary}
+\begin{proof}
+Obtain one nonzero matrix per nonempty ideal by the projected
+coefficient formula of \cite{Arcs}. Overall multiplication and
+\eqref{3.10} can set every nonzero coefficient on the stated
+supports to one. Indeed the augmented incidence vectors are
+linearly independent, so one can solve the scaling equations
+after taking complex logarithms of the desired multipliers.
+If $a(u)\le2$ the nonempty ideals are among
+$\{1\},\{2\},\{1,2\}$, which are affinely independent.
+There are at most $2^3-1$ nonempty supports.
+Theorem~\ref{4} removes the highest term whenever a lower
+component is nonzero. For $r=2$ we have $a(u)\le2$ and
+for $m\le1$ every middle space is a line.
+\end{proof}
+
+For example, at $N=5$, $r=2$, $\lambda=(3,3,2,1)$ and $t=-1/2$
+there are two incomparable elements. The two one-element ideals
+give degree-four solutions of ranks $7$ and $9$. Their sum has
+rank $12$. The full ideal gives degree three, and each of the
+four sums using this ideal has rank $32$. The highest rank is
+$2$ in degree five. Hence all ranks are
+$\{0,2,7,9,12,32\}$. We describe an independent polynomial
+verification below.
+
+A family illustrates the choice of comparison rank in
+theorem~\ref{3}. Set $N=4$, $r=2$ and
+$\lambda=(3a+1,2a+1,a,0)$ for any $a\ge1$. At $t=-a$ the
+two thresholds of \cite{Arcs} are $3a,2a-1$ and $-2t=2a$.
+Only the first reflected row can move. The unique arc is
+$[a-1,a]$, giving one solution in degree $h-1$.
+On removing determinant factors the two colours are both
+$\Sym^a\C^2$ and $2t+\alpha_2+\beta_2=1$. The symmetric-power
+colour formula of \cite{Shapes} leaves only the highest summand,
+of dimension $2a+1$. Equivalently on a vector with $p$ occurrences
+of the first letter on the second colour the highest entry of
+the first colour is $(p+1)(p+2)\cdots(p+a)$ by vector fusion.
+It is proportional to the highest entry of the full
+symmetrizer, since the latter is
+$\binom{a}{p}/\binom{2a}{a+p}$ on that vector.
+These entries determine the diagonal intertwiner by raising on
+the first factor. There is no occupied weight strictly between
+the two end blocks of this lower operator, because $m=0$ and
+the transfers change $H_0$ by two. Theorems~\ref{3} and \ref{4}
+therefore give the complete rank set
+\begin{equation}\label{3.11}
+                       \{0,\,2a+1,\,4a+2\}.
+\end{equation}
+The dimension has doubled. The ratio of the largest rank to
+the nearby generic rank $(a+1)^2$ tends to zero.
+
+\section{Colour ranks from the second factor}
+
+We give an exact calculation of the remaining integer $z$ in
+theorem~\ref{4}. It also determines the elementary divisors of
+the highest colour matrix. It does not require construction of
+$D_\alpha\otimes D_\beta$. In this section let $x=2v$.
+
+Use a real orthogonal form for the compact group and write
+$e$ for a unit highest vector of $D_\alpha$. In the Gelfand--Tsetlin
+basis \cite{GT} of $D_\beta$, form the diagonal polynomial matrix
+\begin{equation}\label{4.1}
+ H_G(x)=\prod_{h=1}^r\prod_{\alpha_{h+1}<j\le\alpha_h}
+                \prod_{i=1}^h(x+j-i+G_i^{(h)}),\qquad
+                \alpha_{r+1}=0 .
+\end{equation}
+Divide these polynomials by their common monic gcd.
+Let $H_\lambda$ denote the resulting operator on
+$D_\beta[\lambda-\alpha]$, with brackets here denoting a weight
+space. The normalized matrix is the entry of $Z$ between
+$e$ and $e$, up to an overall constant \cite{Arcs}. To recall
+the reason, place the vector sites of $D_\alpha$ in column order.
+Column $j$ of height $h$ between its two highest exterior vectors
+gives the principal quantum determinant for the first $h$ indices
+at argument $x+j-1$. Its eigenvalue is the corresponding product
+in \eqref{4.1}. Moreover a diagonal Lie intertwiner with zero
+highest entry is zero. Commuting positive roots on the first
+output through the intertwiner recovers its whole column on
+$e\otimes D_\beta$, and the diagonal lowering operators generate
+from that column. This applies coefficient by coefficient at a
+common zero, proving the gcd assertion.
+
+Take the dominant weights $\lambda=\alpha+\delta$ for weights
+$\delta$ of $D_\beta$, in decreasing dominance order, using any
+linear extension. For $\tau>\lambda$ choose words $F_i$ in simple
+lowering operators such that $F_i v_\tau$ form a basis of the
+weight $\lambda$ in $L_\tau$, with $\|v_\tau\|=1$. Denote their
+Gram matrix by $G_{\tau,\lambda}$. Empty bases make no contribution.
+On the right of the following recursion the same words act on
+$D_\beta$, and $F_j^\dagger$ is the reversed word of raising
+operators. Compute
+\begin{equation}\label{4.2}
+ B_\lambda=H_\lambda-
+    \sum_{\tau>\lambda}\sum_{i,j}
+       (G_{\tau,\lambda}^{-1})_{ij}\,
+       F_i B_\tau F_j^\dagger .
+\end{equation}
+
+\begin{proposition}\label{6}
+The nonzero Smith factors of each $B_\lambda$, counted
+$\dim L_\lambda$ times, give, after taking local orders and
+combining these lists, all the elementary divisors of $Z$.
+In particular
+\begin{equation}\label{4.3}
+                 z(t)=\sum_\lambda\dim L_\lambda\,\rk B_\lambda(2t).
+\end{equation}
+The number of nonzero polynomial factors before repetition in
+each block is its full tensor multiplicity.
+\end{proposition}
+\begin{proof}
+For the proof only, decompose the product unitarily into
+$\bigoplus_\tau L_\tau\otimes M_\tau$. Let $Z_\tau$ act on
+$M_\tau$, and let $P_\tau:M_\tau\to D_\beta[\tau-\alpha]$
+project $v_\tau\otimes M_\tau$ onto the coefficient of $e$ in
+the first factor. This map is injective. For a highest vector
+its coefficients against all descendants of $e$ are recovered
+from this one by moving the positive roots onto the second
+factor with a minus sign. This also proves that every
+$\tau$ occurs among the weights visited.
+
+On the weight $\lambda$ of the $\tau$ summand insert the
+resolution of the identity in the chosen basis, using the
+inverse Gram matrix. Under projection to $e$ the diagonal
+word $F_i$ acts by the same word on the second factor alone,
+since lowering the first factor cannot contribute. Its adjoint
+works on the input. The contribution to $H_\lambda$ is
+therefore the corresponding term in \eqref{4.2} with
+$B_\tau=P_\tau Z_\tau P_\tau^\dagger$.
+For $\tau=\lambda$ the word is empty and its norm one.
+Descending induction gives $B_\lambda=P_\lambda Z_\lambda
+P_\lambda^\dagger$. Both outside maps split by constant linear
+algebra. The only additional factors of the compression are
+identically zero, proving the assertions.
+\end{proof}
+
+All Gram entries can be obtained without realizing $L_\tau$.
+For a word starting with $f_i$ in the first argument move its
+adjoint $e_i$ through the second word. At each occurrence of
+$f_i$ delete that occurrence with coefficient the value of
+$E_{ii}-E_{i+1,i+1}$ on the suffix applied to $v_\tau$.
+This follows from $[e_i,f_j]=\delta_{ij}h_i$ and $e_i v_\tau=0$.
+Beginning with the empty word, take the independent columns of
+these Gram matrices in increasing total root height. Only the
+finite ranges between the stated pairs of weights are needed.
+In a rational, non-orthonormal realization of $D_\beta$ the
+reversed raising word still implements the invariant adjoint.
+The procedure thus uses rational operations and a single
+polynomial variable even at multiple zeros.
+
+For instance take $\alpha=(4,4,2,2)$ and $\beta=(2,2,0,0)$.
+The colour product has dimension $400$. At $t=0$ it has rank
+$105$, with $294$ first powers and one second power. At $t=-2$
+it has rank one, with $294$ first powers and $105$ second
+powers. This can also be checked by an independent six-dimensional
+calculation. On the tensor product the six highest weights are
+\[
+ (6,6,2,2),\ (6,5,3,2),\ (6,4,4,2),\
+ (5,5,3,3),\ (5,4,4,3),\ (4,4,4,4)
+\]
+by the Littlewood--Richardson rule, with pairwise distinct
+quadratic Casimirs. Substitute a polynomial of degree at most
+five in the cross Casimir into the two colour equations, then
+evaluate that polynomial at the six eigenvalues. The resulting
+primitive channel factors in order are
+\[
+ \begin{array}{ll}
+ (x+3)(x+4)^2(x+5), & x(x+3)(x+4)(x+5),\\
+ x(x+1)(x+4)(x+5), & x(x-1)(x+3)(x+4),\\
+ x(x-1)(x+1)(x+4), & x^2(x-1)(x+1).
+ \end{array}
+\]
+These elementary divisors concern a map spanning a line.
+The finite elementary divisors of the lower mixed pencils are
+all simple by lemma~\ref{1}.
+
+\section{A multiplicity formula for arbitrary diagrams}
+We give a construction using exterior coordinates, independent of the path decomposition. Let $w=\lambda_1$ after
+subtracting full columns, and translate $t$ accordingly. For $w=0$
+the answer is the scalar top line. For $w>0$ the following recursion
+uses exterior monomials, partitions and rational arithmetic. We give
+the compression explicitly, as finding the first multiplicities alone
+does not determine how the mixed constraint couples them.
+
+Take $2w$ species in two ordered sets $L,R$ of size $w$ on each
+of the $N$ sites. In the exterior algebra of $V\otimes\C^{2w}$
+let $c_{ix}^*,c_{ix}$ be exterior multiplication and contraction.
+Use the following operators and weights
+\begin{align}
+ F^i_{xy}&=c_{ix}^*c_{iy},\qquad F_{xy}=\sum_i F^i_{xy},
+ & D_i&=\sum_{x\in L}F^i_{xx}-\sum_{y\in R}F^i_{yy},\nonumber\\
+ \lambda^\vee&=(w-\lambda_N,\ldots,w-\lambda_1),
+ & \omega&=(\lambda',(\lambda^\vee)').
+ \label{5.1}
+\end{align}
+Both transposes are padded to length $w$. By exterior Cauchy
+duality \cite{FH,Dalipi}, taking species highest weight $\omega$
+for $\GL_w\times\GL_w$ gives
+$F\otimes L_{\lambda^\vee}\simeq\End F\otimes\det^w$.
+Here and below highest weight means that all the corresponding
+simple raising operators vanish. For an exterior monomial a
+matrix unit replaces one occupied species by another, with the
+sign of reordering, or gives zero.
+
+For each $\gamma=(\delta,\eta,-w_0\delta)$ from \eqref{2.4},
+allow $0\le\delta_i\le w$ and $|\eta|=0$. Construct one seed as
+follows. On the $A$ sites take the exterior monomial of the first
+$w+\delta_i$ species on site $i$ and generate its $\GL_r$ span by
+simple site lowerings. Pair this module with its Hodge dual on $B$,
+reversing the species there. More explicitly, in an orthogonal real
+basis $v_k$ of that span the outer factor is
+\begin{equation}\label{5.2}
+ \sum_k v_k\otimes\operatorname{rev}(*v_k)/\langle v_k,v_k\rangle .
+\end{equation}
+The Hodge operation is the signed exterior complement extended
+linearly. Include on site $i$ of $Q$ the prefix of length $w+\eta_i$.
+Use one fixed site order throughout. Equivalently one can transport
+between site orders by the exterior permutation, including its sign.
+
+Apply simple lowerings $F_{x+1,x}$ of the full $\gl_{2w}$ from
+this seed to weight $\omega$, keeping a basis at each weight.
+From a weight $\xi$ use only the moves for which the partial
+sums of $\xi-\omega$ remain nonnegative. At the target take the
+common kernel of $F_{x,x+1}$ for $x\ne w$. Denote the resulting
+independent columns by $u_{\delta,\eta,k}$. For each $j,\eta$
+concatenate all columns with $|\delta|=j$ into $U_{j\eta}$ and
+let $c_{j\eta}$ be their number. Define
+\begin{align}
+ P_i(t)&=(w+t)D_i+\sum_{x\in L,\ y\in R}F^i_{yx}F_{xy},
+ \nonumber\\
+ A_{j\eta}+tB_{j\eta}
+   &=(P_{a_1}(t)-P_{b_1}(t))U_{j\eta}.
+ \label{5.3}
+\end{align}
+In \eqref{5.3} take a constant row basis of the horizontal
+concatenation of the two coefficients, so at most $2c_{j\eta}$
+rows are needed. Only the coordinate actions in \eqref{5.1} are
+required.
+
+\begin{theorem}\label{7}
+For all diagrams and all $j<h$ the extra dimension is
+\begin{equation}\label{5.4}
+ \Delta_j(t)=\sum_\eta \dim L_\eta(Q)
+       \big(c_{j\eta}-\rk(A_{j\eta}+tB_{j\eta})\big).
+\end{equation}
+The jump set is the union of the zeros of the nonconstant Smith
+factors of these matrices. A summand is absent at every point
+exactly when the maximal minors have constant gcd, with the empty
+matrix understood to contribute zero. Lifting a basis of the small
+kernel by $U_{j\eta}$ and taking middle lowerings gives the entire
+solution in that degree. At fixed $w$ the arithmetic cost of the
+dimension formula is polynomial in $N$, uniformly in $r$.
+\end{theorem}
+\begin{proof}
+The prefix monomial with site occupations $\gamma+(w^N)$
+is simultaneously highest for sites and species. Its species weight
+is $(\gamma+(w^N))'$. Acting on the sites within outer blocks
+preserves the species highest property and the strictly upper
+block invariance. In \eqref{5.2} the species reversal restores the
+prefixes after complementation. The diagonal action on the pairing
+is $\det^{2w}$, which is trivial after undoing the total twist.
+Thus this seed is exactly the line obtained by coupling the extreme
+Levi modules and taking a middle highest vector. In particular it
+is nonzero. By exterior Cauchy duality it generates a copy of
+$L_{(\gamma+(w^N))'}(\C^{2w})$ under species operators. Simple
+lowerings span it, and any path to the target can only decrease
+the relevant partial sums. The final species highest kernel has
+dimension $m_\gamma$ by comparing the two decompositions of the
+exterior algebra. This proves that every copy in \eqref{2.4} occurs
+once. Distinct $\delta$ must still be tested together.
+
+Let $C_L,C_R$ denote the two site Lie matrices for the two groups
+of species. Left multiplication by $C$ corresponds to $C_L$ and
+right multiplication to $w-C_R$, by the dual determinant twist.
+Hence $M$ corresponds to $(C_L+t)(w+t-C_R)$. For a fixed site $i$,
+anticommutation gives
+\[
+ -(C_L C_R)_{ii}
+ =\sum_{x\in L,y\in R} c^*_{iy} F_{xy} c_{ix}
+ =\sum_{x\in L,y\in R} F^i_{yx} F_{xy}
+                     -w\sum_{y\in R}F^i_{yy}.
+\]
+Up to the common $t(w+t)$ the diagonal entry is exactly $P_i(t)$.
+Lemma~\ref{1} now proves \eqref{5.4} on highest vectors. The test
+commutes with $\GL(Q)$, so its kernel is reconstructed by complete
+reducibility. In particular the difference can be tested at each
+candidate by intersecting the first space with the eigenspaces of
+\eqref{2.6} and its companion, followed by the diagonal test. Since
+that test implies both Sylvester equations it needs no additional
+rows. The Smith assertions follow from lemma~\ref{1}. To reconstruct
+an actual endomorphism one uses the exterior pairing with the
+complementary diagram, or the equivalent dual basis after the
+determinant twist.
+
+Here is an explicit size bound. Group equal-length middle prefixes
+of length $k$ and multiplicity $m_k$ in
+$\Sym^{m_k}(\La^k\C^{2w})$. All global species operations preserve
+the symmetry of these ordinary tensor factors. Their monomials can
+be sorted, summing equal terms. For fixed $r$ the exterior rows
+of $A,B$ can simply be kept, as in \eqref{5.2}. To allow $r$ to grow
+as well, reorder the outer sites by pairs and combine their species
+into $4w$ species. The simultaneous $\det^{2w}$ space on these
+$r$ sites is the $\GL_{4w}$ module of shape $(r^{2w})$, inside
+$\Sym^r(\La^{2w}\C^{4w})$. It is generated from the repeated
+prefix of length $2w$ by species lowerings. Under the two sets of
+$2w$ species for $A$ and $B$, take the highest line of weights
+\[
+ ((w+\delta_1,\ldots,w+\delta_r)',\
+      (w-\delta_r,\ldots,w-\delta_1)').
+\]
+Its multiplicity is one, since the two $\GL_r$ modules must pair to
+$\det^{2w}$. This gives \eqref{5.2} without expanding the paired
+sites. For the local operator in \eqref{5.3} split off one pair
+by polarization, sending a symmetric monomial to the average over
+the choices of the distinguished factor. The map is injective by
+multiplication back. The remaining $r-1$ factors stay symmetric.
+
+Before this last split an ambient dimension bound is
+\begin{equation}\label{5.5}
+ \binom{r+\binom{4w}{2w}-1}{r}
+ \prod_{k=0}^{2w}\binom{m_k+\binom{2w}k-1}{m_k}.
+\end{equation}
+Splitting costs at most a factor $\binom{4w}{2w}$. The number of
+bounded-entry partitions is polynomial at fixed $w$. Each lowering
+path has length at most the total number of particles times the
+number of species. All steps are therefore polynomially many
+rational operations, including the tests at the $O(N+w)$ possible
+half-integers. This is an arithmetic bound for dimensions. Listing
+every matrix entry of every solution can cost much more. Already
+a column of height $\lfloor N/2\rfloor$ has exponentially many
+coordinates in the original module.
+\end{proof}
+
+For instance with $N=4$, $r=2$, $\lambda=(2,1)$, degree two
+in the ordered outer basis $(2,0),(1,1)$ gives
+\[
+ \begin{pmatrix}1&-1\\0&0\\0&0\end{pmatrix}
+ +v\begin{pmatrix}2&2\\1&3\\0&1\end{pmatrix}.
+\]
+At zero the kernel is $(1,1)^{\mathsf t}\C$. Dropping either
+label loses the solution. Degree one has two copies of the same
+outer label $(1,0)$, with pencil
+$\left(\begin{smallmatrix}1&3\\0&1\end{smallmatrix}\right)
+ +v\left(\begin{smallmatrix}2&12\\0&-2\end{smallmatrix}\right)$.
+The two roots belong to a single nonunit invariant factor.
+
+\section{Recovering the lower maps and all rank strata}
+
+We give two further details on computing ranks. The first replaces
+an endomorphism on the Schur module by its cells between extreme
+spaces. The second treats the rank conditions on a common set of
+coefficients, including nonlinear conditions.
+
+\subsection{Transfer matrices and bottom restrictions}
+For the cut $X=A\oplus Q$, $Y=B$ put $\mathfrak u=\Hom(Y,X)$
+and denote a transfer by $R_x$. Count the $X$ occupation up from
+its minimum on the input $E[a]$ and down from its maximum on the
+output $P[b]$. As both module spaces are $F$, these two counts
+sum to $h$ on any one occupation layer. The transfers commute.
+For any solution $T=\sum_j T_j$ take the coefficient
+\[
+ s_d(x_1,\ldots,x_d)=
+ R_{x_d}\cdots R_{x_1}T_{h-d}|_{E[0]}:E[0]\to P[0] .
+\]
+For $a+b=d$ let $s_{a,b}$ group the first $a$ variables with
+the source and the last $b$ with the target. There are no
+binomial factors in this convention. Set it to zero for $d>h$.
+Then
+\begin{equation}\label{6.1}
+ \rk T=\rk\left(s_{a,b}\right)_{0\le b,a\le h},
+ \qquad
+ s_{a,b}:\Sym^a\mathfrak u\otimes E[0]\to
+             (\Sym^b\mathfrak u)^*\otimes P[0].
+\end{equation}
+Indeed multiplication on the source factors maps onto $E[a]$
+since the positive roots generate from the bottom and can be
+ordered with the transfers first. The dual test by $b$ transfers
+is injective on $P[b]$. Their direct sums therefore preserve rank
+under precomposition and postcomposition. The resulting blocks
+are exactly the displayed coefficients, by commutation. This
+also proves that one can reconstruct every block by fixed
+sections and left inverses. Equation \eqref{6.1} can have more
+rows than the original operator. Its advantage is that the
+matched symbols of \cite{Arcs} are already the required input.
+
+For an alternative computation, choose a lowest vector $v_-$ of
+$F$, with weight $\bar\lambda=w_0\lambda$. A highest operator of
+weight $\gamma$ in $\End F$ is specified by a vector
+\begin{equation}\label{6.2}
+ y\in F[\bar\lambda+\gamma],\qquad
+ E_{i,i+1}^{1+\bar\lambda_{i+1}-\bar\lambda_i}y=0
+                                   \quad(1\le i<N).
+\end{equation}
+In fact $T v_-=y$, and commutation with the positive simple
+operators forces $T(Pv_-)=Py$ for every positive-root polynomial
+$P$. The lowest weight presentation of $F$ over the positive
+nilpotent algebra has the simple powers in \eqref{6.2} as defining
+relations \cite{Khare}. Hence this recipe is well-defined and
+exhaustive. Retain all such vectors for each $\gamma$ in
+\eqref{2.4}. First restrict to the bottom $B_-$ by using only Levi
+operators in $P$. Couple the two outer blocks to the invariant
+line by projection. One can use the quadratic Casimir of the
+diagonal $\gl_r$, taking the polynomial equal to one at zero
+and zero at the other eigenvalues. The total weight on this
+diagonal has sum zero. The Casimir on a highest weight $\delta'$
+of that sum is $\sum_i\delta'_i(\delta'_i+r+1-2i)$, positive
+for every nonzero dominant $\delta'$. The extremal tensor has
+nonzero projection because the two outer highest vectors are
+paired in opposite basis orders.
+
+It suffices to test the second commutator on $V\otimes B_-$
+after coupling. On the right of $T$ a reverse transfer kills the
+bottom, a Levi operator preserves it, and a positive transfer
+commutes through $T$. Thus these columns are computable solely
+from the restricted map. For a positive transfer $e$, the
+second commutator intertwines the simultaneous action
+$e\otimes1+1\otimes\rho(e)$ since $[e,J]=0$ and $T$ satisfies the
+first condition. The simultaneous action generates $V\otimes F$
+from $V\otimes B_-$, by subtracting the action on the auxiliary
+factor at each step. This proves sufficiency. After taking the
+kernel, apply the middle lowerings and extend from the bottom
+by all positive transfers. In particular the computation retains
+the full multiplicities and imposes every auxiliary entry.
+
+\subsection{A joint rank calculation}
+
+Use the three lower matrices of \eqref{3.8} as functions of the
+same tuple of lower coefficients. Each may first be split by
+connected components of the bipartite graph of its nonzero entries,
+with a row set and a column set. The total rank is the sum over
+components. One can also work on a diagonal multiplicity space
+and count its rank with the dimension of the corresponding
+irreducible as coefficient. We describe a finite recursion for
+all three ranks jointly.
+
+On a closed set defined by an ideal $I$ over $\mathbb Q$, compute
+a Gr\"obner basis, discarding the unit ideal. For each matrix use
+the largest size of a minor nonzero modulo $I$, and choose such
+a minor $f_i$ of that size, with the empty minor one. All larger
+minors vanish on this set. One can begin by taking the rank over
+the rational function field after reduction, checking an actual
+minor modulo $I$ and descending in size if needed. There is a point where all the chosen minors are nonzero exactly
+when the ideal
+\begin{equation}\label{6.3}
+                 (I,\,1-z\prod_i f_i)
+\end{equation}
+is proper, where $z$ is a new variable. At such a point all
+upper bounds are attained. Other points with the same
+ranks may still occur on the remaining branches. The assertion
+is the weak Nullstellensatz \cite{CLO}. Equivalently use
+successive saturations by the $f_i$. If the open set is nonempty,
+record that tuple.
+
+Recurse also on every $I+(f_i)$ with nonconstant $f_i$, splitting
+factors if desired. Every point omitted by the open test belongs
+to one of these sets. Each such ideal strictly contains $I$
+since the chosen remainder is nonzero. The ascending chain
+condition and finite branching give termination. The reasoning
+works even if the ideal being processed is not prime.
+If the reduced equations simply solve for variables, a product
+of nonzero reduced polynomials in the remaining free variables
+already defines a nonempty open set. Finally apply \eqref{3.8}
+to every recorded tuple and take the union. This procedure is
+exact over $\C$. We make no polynomial complexity assertion for
+general rank strata.
+
+\section{Attainable ranks}
+There is a finite rank formula for the general recursion which uses
+one set of coefficients across all diagonal colour types. Decompose
+$F=\bigoplus_\xi D_\xi\otimes P_\xi$ for the diagonal $\GL_r$,
+and write a general element of the computed fibre as
+$\bigoplus_\xi 1\otimes Y_\xi(\mathbf x)$. The $Y_\xi$ are obtained by
+restricting the recovered maps to the diagonal highest spaces. Put
+$u_\xi=\dim P_\xi$. The complete rank set consists of
+\begin{equation}\label{7.1}
+ \sum_\xi\dim D_\xi\, k_\xi,\qquad 0\le k_\xi\le u_\xi ,
+\end{equation}
+for which the following polynomial equations generate a proper ideal,
+simultaneously for all $\xi$.
+\[
+ Y_\xi(\mathbf x)=U_\xi V_\xi,\qquad
+ L_\xi U_\xi=1_{k_\xi},\qquad V_\xi R_\xi=1_{k_\xi}.
+\]
+Here $U_\xi$ is $u_\xi$ by $k_\xi$ and $V_\xi$ is $k_\xi$ by $u_\xi$.
+Zero sizes impose $Y_\xi=0$. This follows from rank factorization
+and the weak Nullstellensatz. The bounded-degree equations remove
+the need to enumerate all maximal minors of the original operator.
+The shared $\mathbf x$ is essential. We give no polynomial cost
+bound for this ideal test.
+
+A simpler calculation often suffices. Grade by the eigenvalues of
+$\rho(1_A-1_B)$ from $-h$ to $h$. For one homogeneous lower map
+$U$ let $U_0$ be its restriction to the bottom and $U_*$ its block
+into the top. For a top map $V_0$ one has \cite{V}
+\begin{equation}\label{7.2}
+ \rk(U+V_0)=\rk U+
+ \rk\big(\ker U_0\xrightarrow{V_0}\operatorname{coker}U_*\big).
+\end{equation}
+The lower map raises the weight by $2j$, so elimination of the
+two end blocks leaves precisely the displayed compression. A
+nonzero degree-zero component makes the whole operator invertible.
+If several positive degrees are present and the lowest is injective
+on the bottom, the kernel of the sum is unchanged by $V_0$.
+Indeed its lowest possible output forces the bottom input to vanish.
+For two nonzero lower lines both coefficients can be scaled to one
+by an overall scalar and dilation of $A$ when their degrees are distinct. For invariant lines one may also use \eqref{3.10}.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}cclll@{}}
+\toprule
+$N$&$\lambda$&$q^2$&$2t:\text{degrees}$&Nonzero ranks at this point\\
+\midrule
+4&21&1&$-1:1,\ 1:1$&$2,12$\\
+ &&&$0:2$&$2,4$\\
+4&22&1&$-1:2,\ 1:2$&$1,6$\\
+ &&&$0:0,3$&$1,2,20$\\
+4&31&1&$-2:1$&$3,30$\\
+ &&&$-1:2,\ 1:2$&$3,18$\\
+ &&&$0:3$&$3,6$\\
+4&211&1&$2:1$&$4,8$\\
+\midrule
+6&211&4&$-1:2$&$2,4,15$\\
+ &&&$1:2$&$2,4,16$\\
+ &&&$2:1$&$2,4,40$\\
+6&221&4&$-1:3$&$1,2,12$\\
+ &&&$0:1$&$1,2,114$\\
+ &&&$1:3$&$1,2,8$\\
+ &&&$2:2$&$1,2,20$\\
+6&222&9&$0:2$&$1,2,3,44$\\
+ &&&$1:0,3^{[4]}$&$1,2,3,8,9,14,175$\\
+ &&&$2:2^{[4]}$&$1,2,3,20,21,38$\\
+\bottomrule
+\end{tabular}
+\caption{All dimension jumps in the indicated examples for $r=2$.
+A bracket counts copies in that degree. Two parameter entries on
+one line have identical rank lists. The zero map is always allowed.
+At $N=4$ the diagram $211$ also has colour losses at $2t=0,-2$
+without a jump.}\label{tab:1}
+\end{table}
+
+For clarity we give the rank verification underlying
+table~\ref{tab:1}. Independently of \eqref{5.3}, use the rational
+Gelfand--Tsetlin basis \cite{GT} and keep every matrix unit
+preserving the paired Cartan weights. Eliminate all transfers and
+diagonal simple generators and compute the Smith form from every
+auxiliary entry of the second commutator. This gives the same
+graded dimensions. For all single lower lines in the table the
+bottom rank equals the bottom dimension, as computed on the
+resulting rational generators. For the four-dimensional sectors
+of $222$, the rectangle formula of \cite{Shapes} gives
+$\End(\C^2)$ under conjugation. It suffices to take the zero
+weight plane and, separately, the invariant line plus one fixed
+nonzero positive root vector. This is precisely the diagonal and
+the nondiagonal Jordan alternatives. The two end ranks are equal
+in these cases. In degree three at $2t=1$ the pairs
+$(\rk U,\rk U_0)$ for $U\ne0$ are $(8,2),(14,3)$, and in
+degree two at $2t=2$ they are $(20,2),(38,3)$.
+
+One can reproduce the last step by separating the support of each
+matrix into connected row and column sets. In the diagonal plane
+write $x_0,x_1$ for the two free Cartan coordinates in the supplied
+rational bases. The nonconstant factors of the selected maximal
+pivot minors over the rational function field, taken in union, are
+\[
+ \begin{array}{c|l}
+ 2t=1 & x_0,\ x_1,\ x_0+2x_1,\ x_0+8x_1\\
+ 2t=2 & x_0,\ x_1,\ x_0+3x_1,\ x_0+x_1/3 .
+ \end{array}
+\]
+In the nondiagonal case only the scalar coordinate occurs.
+Restricting to each vanishing line and checking the origin exhausts
+all smaller ranks, since the generic pivot minors persist on the
+complement. The bottom and top each have dimension three, and
+the highest space is the full matrix space between them. Thus
+\eqref{7.2} permits exactly one further pivot for each smaller
+nonzero rank. This proves the lists including the rank from the
+identity. The exact matrices, basis order and verification programs
+are included with the computational results.
+
+As a separate example $N=4$, $r=2$, $\lambda=(2,1,1)$ gives
+$Z=(2t+1)1+P$. The highest line drops from rank four to three
+at zero and to one at $-1$. Its only dimension jump is at $1$.
+These are three different fibres. The pointwise ranks concern the
+mixed equation alone.
+
+The collision at $(N,r,\lambda,t)=(5,2,(3,3,2,1),-1/2)$ admits
+a second verification. Keep the full Cartan basis just used.
+In the two degree-four coordinates let $V,W$ be the two reduced
+kernel vectors, and let $U$ span degree three. For $V+xW$ the
+generic rank is twelve and all five nonconstant Smith factors
+are $x$. At infinity $W$ has rank nine. Thus the possible positive
+ranks in degree four are $7,9,12$. The pencil $U+V+xW$ has
+constant rank $32$ with all nonzero Smith factors units, and
+$U+W$ and $U$ have rank $32$ as well. These slices cover the
+projective choices because the relative coefficient of two
+different degrees can be changed by dilation of $A$. Theorem~\ref{4}
+handles the top. This agrees with the seven supports in
+corollary~\ref{5}.
+
+For a higher seed rank, take $N=6$, $r=3$,
+$\lambda=(3,3,2,1,1)$ and $t=-1$. The outer colour rank is three
+instead of the generic nine. There is one invariant lower line
+of degree $h-1=5$. Since $m=0$ its two end blocks exhaust its
+image. Thus the complete ranks are $0,3,6$. This example also
+has a colour loss and a jump at the same point.
+
+\section{Conclusion}
+
+At a dimension jump the largest rank among regular values at the
+point is always exceeded. The common colour kernel on the bottom
+and its counterpart at the top explain the step size in
+\eqref{3.8}. They also allow a comparison with the largest rank
+off the exceptional set, which can be much larger than every
+rank at the point. Contents on opposite sides of a transfer
+yield independent rescalings, even within a single occupation
+degree.
+
+For arbitrary modules the remaining rank problem depends on
+three simultaneous ranks on the lower space. Their exact
+algebraic calculation can be costly. A formula for all those
+strata purely in terms of diagrams, without polynomial
+elimination, remains open. The fixed support calculation for
+rank two and a middle space of dimension at most one avoids
+that step entirely.
+
+\begin{thebibliography}{99}
+\bibitem{MNO}
+A.~Molev, M.~Nazarov and G.~Olshanski, Yangians and classical Lie algebras,
+Russian Math. Surveys \textbf{51} (1996) 205. \arx{hep-th/9409025}.
+\bibitem{Poulain}
+L.~Poulain d'Andecy, Fusion formulas and fusion procedure for the
+Yang--Baxter equation, Algebr. Represent. Theory \textbf{20} (2017) 1379.
+\arx{1307.6808}.
+\bibitem{MolevFusion}
+A.~Molev, Representations of the super Yangians of types A and C,
+Algebr. Represent. Theory \textbf{26} (2023) 1007. \arx{2110.12784}.
+\bibitem{V}
+W.~Zeng,
+\href{https://fresent2.github.io/papers/young-reflection-partners/}{\emph{Reflection partners for Young diagrams}}, preprint (2026).
+
+\bibitem{VI}
+W.~Zeng,
+\href{https://fresent2.github.io/papers/yangian-resonances/}{\emph{Extensions at Yangian resonances}}, preprint (2026).
+
+\bibitem{Arcs}
+W.~Zeng,
+\href{https://fresent2.github.io/papers/mixed-reflection-forests/}{\emph{Forests in mixed reflection equations}}, preprint (2026).
+
+\bibitem{Shapes}
+W.~Zeng,
+\href{https://fresent2.github.io/papers/column-rectangle-jumps/}{\emph{Spectral jumps for columns and rectangles}}, preprint (2026).
+
+\bibitem{KNP}
+S.~Khoroshkin, M.~Nazarov and P.~Papi, Irreducible representations
+of Yangians, J. Algebra \textbf{346} (2011) 189. \arx{1105.5777}.
+\bibitem{Dalipi}
+R.~Dalipi and G.~Felder, Howe duality and dynamical Weyl group,
+with an appendix by A.~Gurenkova, Transform. Groups \textbf{31}
+(2026) 1295. \arx{2208.13055}.
+\bibitem{FH}
+W.~Fulton and J.~Harris, \emph{Representation Theory. A First Course},
+Grad. Texts in Math. \textbf{129}, Springer (1991).
+\bibitem{MolevIrred}
+A.~Molev, Irreducibility criterion for tensor products of Yangian
+evaluation modules, Duke Math. J. \textbf{112} (2002) 307.
+\arx{math/0009183}.
+\bibitem{GT}
+A.I.~Molev, Gelfand--Tsetlin bases for classical Lie algebras,
+in \emph{Handbook of Algebra}, M.~Hazewinkel ed., vol.~4,
+Elsevier (2006), pp.~109--170. \arx{math/0211289}.
+\bibitem{Khare}
+A.~Khare, Faces and maximizer subsets of highest weight modules,
+J. Algebra \textbf{455} (2016) 32. \arx{1301.1140}.
+\bibitem{CLO}
+D.A.~Cox, J.~Little and D.~O'Shea, \emph{Ideals, Varieties, and
+Algorithms}, 4th ed., Undergraduate Texts in Mathematics, Springer
+(2015). \href{https://doi.org/10.1007/978-3-319-16721-3}{doi:10.1007/978-3-319-16721-3}.
+
+\bibitem{WZ17}
+W.~Zeng,
+\href{https://fresent2.github.io/papers/exact-mixed-ranks/}{\emph{Exact ranks in mixed reflection equations}}, preprint (2026).
+
+\end{thebibliography}
+\end{document}

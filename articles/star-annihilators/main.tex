@@ -1,0 +1,1368 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{jheppub}
+\usepackage{amsthm,mathtools,booktabs,microtype}
+\usepackage{hyperref}
+\makeatletter
+\renewcommand{\@fpheader}{}
+\makeatother
+\renewcommand{\afterLogoSpace}{}
+\toccontinuoustrue
+\renewcommand{\beforetochook}{\vspace{2em}\thispagestyle{empty}}
+\renewcommand{\afterTocRuleSpace}{\clearpage}
+\setcounter{tocdepth}{1}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,
+ pdfborder={0 0 0}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\La}{\Lambda}
+\newcommand{\T}{^{\mathsf t}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\slh}{\widehat{\mathfrak{sl}}_2}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\bmC}{\boldsymbol{\nu}}
+\newcommand{\xx}{\mathbf x}
+\newcommand{\yy}{\mathbf y}
+\newcommand{\ZZ}{\mathbf Z}
+\newcommand{\YY}{\mathbf Y}
+\newcommand{\vv}{\mathbf v}
+\newcommand{\ct}{\operatorname{ct}}
+\newcommand{\ep}{\varepsilon}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1.1em}
+\raggedbottom
+\title{Star slices and annihilator ideals}
+\author{Wentao Zeng}
+\preprint{13 December 2026}
+
+\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cB}{\mathcal B}
+\abstract{A quadratic function supported at the vertex of an exterior
+reflection slice determines annihilator ideals in a rational reflection
+algebra. We prove the two annihilator identities for every even
+truncation of a two-dimensional matrix series, including the fibre
+on which the product vanishes. A determinantal chart reduces the
+calculation to a change of three equations in a complete intersection.
+In the quantum algebra the quadratic function reappears as each
+successive residual matrix is set to zero. Its ordered products are
+central and identify the quotients by the initial residual matrices
+with their two-sided annihilators. The identifications are strict
+for mode degree and are compatible with further central
+specializations. In size three a cubic class gives the same
+construction. Convex weights on the residual matrices give
+a presentation of the full normal cone in sizes two and three.
+For the filtration by powers of the first
+matrix ideal we give explicit nonzero kernels of base change
+in every normal degree from four onwards.}
+\keywords{Reflection algebras, nilpotent schemes, annihilator ideals, jet schemes}
+\hypersetup{pdfauthor={Wentao Zeng},
+  pdftitle={Star slices and annihilator ideals}}
+\input{mathchars.tex}
+\begin{document}
+\maketitle
+
+\section{Introduction}
+
+Consider the rank-one map on $\La^2\C^6$ sending
+$e_4\wedge e_5$ to $e_1\wedge e_2$ and killing the other
+basis vectors. In a transverse slice of the constant reflection
+equation a quadratic polynomial $\Theta$ survives at the common
+vertex of the reduced components \cite{Star}. Its restriction
+to a fixed subscheme is the square of the trace of a square-zero
+matrix \cite{Cone}. We show that this function detects an entire
+sequence of quotients of a quantum reflection algebra.
+
+Take $p\ge1$ and order three spaces $A,Q,B$ of dimensions
+$p,2,p$. Let $G$ have the sole nonzero block $G_{AB}=\id_p$.
+Write $P$ for the flip. The algebra $\cA$ has the coefficient
+presentation
+\begin{align}
+ r(u-v)T_1(u)r(u+v)T_2(v)&=T_2(v)r(u+v)T_1(u)r(u-v),
+       \qquad r(u)=u\id+P,\label{1.1}\\
+ T(u)&=G+\sum_{i>0}T^{(i)}u^{-i}.\notag
+\end{align}
+Use $x=u^{-1}$ to write the series in $x$. Its product with
+its reflection is $z(x)\id$, where $z(x)=\sum_{i>0}z_{2i}x^{2i}$
+is central \cite{PBW}. We use the mode filtration in which
+$T^{(i)}$ has degree $i$. The block $T_{AB}$ has unit constant
+term. Define
+\begin{equation}\label{1.2}
+ D=T_{QQ}-T_{QB}T_{AB}^{-1}T_{AQ}
+       =\sum_{j\ge1}x^j K_j,\qquad \theta_j=\tr K_j.
+\end{equation}
+For any set $\Sigma$ of positive integers let
+$\cA_\Sigma=\cA/(z_{2i}:i\in\Sigma)$. Write $I_s$ for the
+two-sided ideal of the entries of $K_1,\ldots,K_s$ in the ring
+under consideration, with $I_0=0$. In the noncommutative setting
+$\Ann$ denotes the common left and right annihilator when they
+coincide.
+
+\begin{theorem}\label{1}
+Let $s\ge1$ and $\{1,\ldots,s\}\subset\Sigma$. In
+$\cA_\Sigma/I_{j-1}$ the matrix $K_j$ for $1\le j\le s$ gives
+a central copy of the square-zero matrix scheme's coordinate
+ring. Under the fixed-slice map $\Theta$ has image $\theta_j^2$.
+The ordered product
+\begin{equation}\label{1.3}
+              \Phi_s=\theta_1^2\theta_2^2\cdots\theta_s^2
+\end{equation}
+is a nonzero central element of $\cA_\Sigma$, independent of
+the lifts of these successive classes. One has
+\begin{equation}\label{1.4}
+ \Ann(I_s)=(\Phi_s),\qquad \Ann(\Phi_s)=I_s,\qquad
+ (\Phi_s)^2=0 .
+\end{equation}
+Multiplication by $\Phi_s$ is a strict isomorphism of filtered
+bimodules
+\begin{equation}\label{1.5}
+ \cA_\Sigma/I_s\ \xrightarrow{\ \sim\ }\ \Ann(I_s)
+\end{equation}
+with mode shift $s(s+1)$. The same formulas hold in the
+commutative product ring and in the mode graded rings, whether
+the specified central coefficients are set to zero before
+or after passage to the associated graded.
+\end{theorem}
+
+Even at $s=1$ there are two issues. The comparison at
+$z_2=0$ in \cite{Cone} proves $\Ann(\theta_1^2)=I_1$ with all
+higher central parameters free. Here we also compute the reverse
+annihilator and allow arbitrary further zero specializations.
+In particular the assertion applies when $z(x)$ vanishes
+identically. The second issue is that the higher $K_j$ in
+\eqref{1.2} acquire centrality only after the preceding matrices
+are removed. We will need the precise order of the lifting in
+\eqref{1.3}.
+
+A second result concerns filtrations by convex weights on
+the successive matrices. In sizes two and three the associated
+graded ring is a tensor product of finite matrix polynomial
+rings and one quantum quotient, with common endpoints
+identified (theorem~\ref{8}). It determines the full normal
+cone of the first matrix ideal without localizing at $z_4$.
+Theorem~\ref{10} shows how setting $z_4$ to zero changes
+this cone, by a nonzero map between consecutive normal
+degrees. In section~10 we return to the mode comparison in
+arbitrary size, give a sufficient condition involving
+one annihilator inclusion on a subspace and prove the
+size-three analogue of theorem~\ref{1} in corollary~\ref{12}.
+
+The proof starts with two commutative results. The first is
+a local determinant calculation. The second is an extension
+argument for a finite matrix jet, where we can control depth at
+the boundary. We then pass to each mode of a full series and
+use the mode comparison of \cite{PBW}.
+
+\section{A determinant and two annihilators}
+
+We record the change-of-equations argument. All rings in the
+local statement are commutative.
+
+\begin{lemma}\label{2}
+In a Noetherian local ring $R$ let $f=(f_1,\ldots,f_d)^{\mathsf t}$
+and $g=(g_1,\ldots,g_d)^{\mathsf t}$ be regular sequences with
+$f=Cg$. In $L=R/(f)$ one has
+\begin{equation}\label{2.1}
+ (0:_L(g))=(\det C),\qquad (0:_L\det C)=(g)L .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The adjugate kills all $g_i$ after multiplication by $\det C$
+in $L$. For the assertion that this gives the full kernel,
+use the natural isomorphism
+\[
+ \operatorname{Ext}^d_R(R/(g),R)
+       \simeq \operatorname{Hom}_{L}(R/(g),L).
+\]
+It follows by first taking $\operatorname{Ext}_R(L,R)$ using
+the Koszul resolution on $f$, whose only cohomology is $L$
+in degree $d$. Under the same isomorphism for $L$ the map
+induced by $L\to R/(g)$ is evaluation at one, an injection with
+image $(0:_L(g))$. The map of the two Koszul resolutions on
+the top exterior powers is multiplication by $\det C$.
+Computing the source by the resolution on $g$ identifies it
+with $R/(g)$ and proves both equalities.
+\end{proof}
+
+A useful extension principle is the following. If $L$ and $L/J$
+are equidimensional Cohen--Macaulay algebras of the same dimension
+over $\C$ and $uJ=0$, suppose the map $L/J\to(0:_L J)$ given by
+$u$ is an isomorphism away from a closed subset of codimension
+at least two in $\Spec(L/J)$. It is an isomorphism everywhere.
+The kernel vanishes by absence of embedded primes of $L/J$.
+If the cokernel were nonzero, at a minimal prime of its support
+it would be of finite length. The source there has depth at
+least two and the target has depth at least one as a submodule
+of $L$. The depth lemma excludes such a cokernel.
+
+\section{The finite zero product}
+
+Fix $\ell\ge1$. Use $2$ by $2$ matrices $S_i$ and define
+\begin{equation}\label{3.1}
+ Z_\ell=\C[S_0,\ldots,S_{2\ell-1}]/
+        \big([x^i]S(x)S(-x):0\le i<2\ell\big),
+ \qquad S(x)=\sum_{i<2\ell}S_i x^i .
+\end{equation}
+Thus the unused higher coefficients of the equation are discarded.
+Write $K=S_0$, $\theta=\tr K$, $J=S_1$ and $Z_0=\C$.
+Since $K^2=0$ one has
+\begin{equation}\label{3.2}
+          \theta^2=2\det K,\qquad K\theta^2=0.
+\end{equation}
+These follow by expanding $\det(1+tK)=\exp(t\theta)$ and its
+adjugate.
+
+\begin{theorem}\label{3}
+For all $\ell\ge1$ one has
+\begin{equation}\label{3.3}
+ (0:_{Z_\ell}K)=(\theta^2),\qquad
+ (0:_{Z_\ell}\theta^2)=(K).
+\end{equation}
+Here the first ideal is the common annihilator of the four
+entries. Multiplication by $\theta^2$ gives an isomorphism
+$Z_\ell/(K)\simeq(\theta^2)$.
+\end{theorem}
+
+\subsection{The two-row chart}
+
+Set $t=x^2$, $S=A(t)+xB(t)$, $A=a\id+U$, $B=b\id+V$ with
+$U,V$ traceless. Choose the same basis of the traceless space
+for both matrices and denote the coordinate rows by $U,V$ as
+well. For a traceless matrix write $U^2=Q(U)\id$. Introduce one
+extra scalar $h$ and the matrix
+\begin{equation}\label{3.4}
+ M(t)=\begin{pmatrix}h+tb&U\\a&V\end{pmatrix}
+                           \pmod {t^\ell}.
+\end{equation}
+The coefficients of its entries are independent, with
+$b_{\ell-1}$ as an additional free variable. Impose its
+$2$-minors modulo $t^\ell$. The ring so obtained is
+Cohen--Macaulay of dimension $5\ell+1$ by the maximal-minor
+jet theorem of \cite{Jets}. The commutator identifies the
+exterior square of the traceless space with that space.
+Consequently the minor equations are precisely
+$[A,B]=0$, $aU=(h+tb)V$. Put
+\begin{equation}\label{3.5}
+ w(t)=a^2+Q(U)-t(b^2+Q(V))-2hb\pmod {t^\ell}.
+\end{equation}
+Setting $h=w_0=\cdots=w_{\ell-1}=0$ gives exactly \eqref{3.1}.
+The dimensions in \cite{Jets} show that these scalars form a
+regular sequence. Thus $Z_\ell$ is equidimensional
+Cohen--Macaulay of dimension $4\ell$, and so is
+\begin{equation}\label{3.6}
+              Z_\ell/(K)=Z_{\ell-1}[S_{2\ell-1}]
+\end{equation}
+after shifting down the remaining indices by one.
+
+Suppose two of the last three columns of $M$ give a matrix $P(t)$
+admitting a lift with $\det P$ of order exactly $\ell$.
+On this locus take these two columns freely subject to
+$\det P=0\bmod t^\ell$ and write each other column as $P$ times
+a free two-vector modulo $t^\ell$. The extra variable
+$b_{\ell-1}$ is retained.
+
+
+This gives a smooth cover of the indicated open set. In fact,
+fix coefficients of $P$ in degree $\ell$ so that the leading
+determinant is a unit times $t^\ell$ and restrict to this open.
+For any other column $L$, Cramer's rule gives
+$P^{-1}L\in\C[[t]]^2$ since both numerators vanish modulo
+$t^\ell$. For a small extension of local Artin rings take
+the prescribed lifted $P$. Lift $L$ to a full series whose
+reduction over the old ring is the product of the old $P$ with
+a lift of the old multiplier. This is possible since the new
+column is prescribed only up to $t^\ell$. The same division
+works over the extension, and reduction of the quotient is
+the old multiplier up to $t^\ell$. This proves the lifting
+criterion for smoothness. Varying the chosen degree-$\ell$
+coefficients covers all the required points.
+
+Before imposing $h,w$ the source is cut out by the $\ell$
+coefficients of $\det P$ in an affine space of dimension
+$8\ell+1$. They are a regular sequence. Indeed where one entry
+is a unit we can solve for the opposite entry. If the minimum
+order of all entries is $d$, the codimension of the stratum
+is $4d+\max(\ell-2d,0)$ by first removing $t^d$ and applying
+the unit argument. The zero matrix has codimension $4\ell$.
+We can therefore work on a complete intersection where
+$h,w_0,\ldots,w_{\ell-1}$ are still a regular sequence by
+smooth base change. The relative dimension of the cover is
+$2\ell$.
+
+Write the rows of $P(0)$ as $r=(r_1,r_2)$ and $s=(s_1,s_2)$,
+and the constant multiplier of the first column of $M$ as
+$c=(c_1,c_2)\T$. Thus $h=rc$ and $a_0=sc$. On the cover,
+$(K)=(r_1,r_2,a_0)$ as ideals in the pullback of $Z_\ell$.
+Omit the equations $\det P(0),h,w_0$ for a moment, retaining
+the positive coefficients of the determinant and of $w$.
+In this intermediate local ring at any point over $K=0$
+we have two regular sequences of length three. One consists
+of the omitted equations, the other of $r_1,r_2,a_0$.
+Indeed both final quotients have the same dimension by
+\eqref{3.6} and smoothness. The local rings before these
+last equations are Cohen--Macaulay. Since $Q(U_0)\in(r_1,r_2)$,
+we have
+\begin{equation}\label{3.7}
+ \begin{pmatrix}\det P(0)\\h\\w_0+2hb_0\end{pmatrix}
+   =\begin{pmatrix}
+      s_2&-s_1&0\\ c_1&c_2&0\\ *&*&a_0
+     \end{pmatrix}\begin{pmatrix}r_1\\r_2\\a_0\end{pmatrix}.
+\end{equation}
+The determinant of this change is $a_0^2=\theta^2/4$.
+Lemma~\ref{2} and faithfully flat descent give the two
+annihilators on the open set.
+
+\subsection{The boundary}
+
+We check that the missed set has codimension at least two
+in $K=0$. At a closed point there with $V_0\ne0$, some
+choice of $U_\ell$ makes the coefficient of $t^\ell$ in
+$U\wedge V$ nonzero. If $\ell=1$, the remaining case
+$V_0=0$ has codimension three. Let $\ell\ge2$. Since
+$S_1^2=0$ at $K=0$, a scalar $S_1$ vanishes at a closed point.
+
+Stratify $S_0=S_1=0$ by the first index $j<\ell$ with
+$S_j\ne0$, using $j=\ell$ for the remaining linear space.
+For $2\le j<\ell$, write $S=x^j S_*$. This leaves a point
+of $Z_{\ell-j}$ with nonzero constant matrix $H$ and $j$
+free tail matrices. The dimension is $4\ell$. The same
+dimension holds for $j=\ell$. The missed points must satisfy
+\begin{equation}\label{3.8}
+                    [x^{2\ell+1}]S(x)S(-x)=0 ,
+\end{equation}
+since the odd part is $x[V,U]$. In this range of $j$ the
+coefficient is independent of any lift of $S$.
+For $j<\ell$ it involves the free tail matrix
+$[x^{2(\ell-j)+1}]S_*$ by its commutator with $H$ up to
+a sign. A nonzero square-zero matrix of size two has a
+two-dimensional centralizer, so this imposes at least two
+conditions. For $j=\ell$ the coefficient is up to sign
+$[S_\ell,S_{\ell+1}]$. Its vanishing has codimension two
+off the scalar locus of $S_\ell$, which itself has
+codimension three. This proves the bound.
+
+\begin{proof}[Proof of theorem~\ref{3}]
+The map from the quotient by $K$ to the annihilator of $K$
+is defined everywhere by \eqref{3.2}. Apply the extension
+principle of section~2 to the chart calculation
+\eqref{3.7} and the bound just proved.
+\end{proof}
+
+\section{Scalar coefficients and shifts}
+
+Adjoin scalars $w_i$ for $i\ge0$ and consider the ring
+\begin{equation}\label{4.1}
+ \cU=\C[S_i,w_i:i\ge0]\big/
+ \left(S(x)S(-x)-w(x^2)\id\right),\qquad
+ w(t)=\sum_{i\ge0}w_i t^i .
+\end{equation}
+Parentheses containing a series denote all its coefficients.
+We allow a shift $d\ge1$ and set $\deg S_i=d+i$,
+$\deg w_i=2d+2i$. The following statement concerns these
+positive degrees.
+
+\begin{proposition}\label{4}
+Let $L$ be the quotient of $\cU$ by any subset of the $w_i$
+containing $w_0$. With $K=S_0$ and $\theta=\tr K$ one has
+\begin{equation}\label{4.2}
+          (0:_L K)=(\theta^2),\qquad(0:_L\theta^2)=(K).
+\end{equation}
+Every such multiplication map from $L/(K)$ to $L$ raises
+the degree of a nonzero homogeneous class by $2d$.
+\end{proposition}
+\begin{proof}
+At finite length $2\ell$, retain the equations modulo $x^{2\ell}$
+and scalars $w_0,\ldots,w_{\ell-1}$. This ring is free over
+these scalars. Indeed it is the ring of \eqref{3.4} with
+$h=0$, with $w$ given by \eqref{3.5}. Regularity of the
+sequence and positive grading prove freeness by lifting a
+homogeneous vector space basis modulo all the scalars and
+comparing Hilbert series. In $L/(K)$ write $S=xS_*$.
+The remaining product for $S_*$ has scalars $-w_{i+1}$
+and shift $d+1$. Its finite version has the additional
+free last matrix as in \eqref{3.6}. In particular both $L$
+and $L/(K)$ are free over the remaining parameters at
+finite length.
+
+Filter both rings by powers of the ideal generated by these
+parameters. The associated graded rings are the all-zero fibres
+tensored with the polynomial ring in the parameters. In each
+fixed degree the filtrations terminate. On the associated
+graded the kernel of simultaneous multiplication by the four
+entries of $K$ is exactly the image of multiplication by
+$\theta^2$ from the quotient, and that multiplication is
+injective by theorem~\ref{3}. If an element is killed by $K$,
+subtract the image of a lift of its first nonzero symbol and
+repeat in the next filtration step. This proves surjectivity
+onto the annihilator and the same symbol argument gives
+injectivity. The maps are defined by the identities
+\eqref{3.2} throughout.
+
+For any fixed degree, all generators and relations of that
+degree or lower are present at sufficiently large $\ell$.
+Taking the bound large enough also for the products by $K$
+and $\theta^2$ proves \eqref{4.2} for full series. The same
+stabilization proves regularity of any finite sequence of
+the remaining scalars and freeness over the whole remaining
+polynomial ring by the homogeneous basis argument.
+\end{proof}
+
+Write $R_G$ for the commutative coefficient ring of $T\bar T=z\id$
+with constant term $G$ and free even scalars. The bar denotes
+reflection of the argument. There is an explicit polynomial
+extension of \eqref{4.1} giving $R_G$. To record the coordinates,
+temporarily write
+\[
+ H=T_{AB},\quad X_0=T_{BB}H^{-1},\quad Y=T_{QB}H^{-1},
+ \quad V=H^{-1}T_{AQ}.
+\]
+Use $e_A,e_Q,e_B$ for the coordinate inclusions. Then
+\begin{align}
+ T={}&\begin{pmatrix}\id\\Y\\X_0\end{pmatrix}
+      H\,(-\bar X_0-V\bar Y,V,\id)
+    +\begin{pmatrix}0\\\id\\-\bar V\end{pmatrix}
+      D\,(-\bar Y,\id,0)+ e_B z\bar H^{-1} e_A\T ,
+         \label{4.3}\\
+             D\bar D={}&z\id.\label{4.4}
+\end{align}
+These equations work in the same order in $\cA$ \cite{Cone}.
+For a verification, $T\bar T e_B=ze_B$ determines the
+first block of the top row, and determines columns $A$ in
+terms of the other two. The first block row of $\bar T T$
+determines row $B$. This gives \eqref{4.3}. Multiplying
+out shows that the sole remaining condition is \eqref{4.4}.
+Thus in the commutative ring the positive modes of
+$H,X_0,Y,V$ are free. In the quotient by $I_{j-1}$ take
+\begin{equation}\label{4.5}
+ S=x^{-j}D,\qquad w(x^2)=(-1)^j x^{-2j}z(x),\qquad d=j .
+\end{equation}
+The first $j-1$ scalars $z_{2i}$ vanish in this quotient.
+The next scalar $z_{2j}$ vanishes when $j\in\Sigma$, so that
+proposition~\ref{4} applies to $K=K_j$. Finally, setting all
+positive coefficients of $S$ and all the $w_i$ to zero gives
+a retraction to
+\begin{equation}\label{4.6}
+              \cS_2^0=\C[L_{ab}:1\le a,b\le2]/(L^2),
+                         \qquad L\longmapsto K_j .
+\end{equation}
+It remains valid with the frame coefficients present by
+setting them to zero.
+
+\section{The quantum annihilators}
+
+For clarity, the only PBW input for the annihilator theorem is the isomorphism
+$R_G\to\gr\cA$ for $\dim Q=2$ from \cite{PBW}. It is the
+original mode comparison, including the scheme structure.
+The entry formula of \eqref{1.1} is, with
+$a=1/(u-v)$, $b=1/(u+v)$ and $T_v=T(v)$,
+\begin{align}
+ [T_{ij}(u),T_{kl}(v)]={}&
+ a\big((T_v)_{kj}(T_u)_{il}-(T_u)_{kj}(T_v)_{il}\big)\notag\\
+ &+b\big(\delta_{il}(T_vT_u)_{kj}-\delta_{kj}(T_uT_v)_{il}\big)
+       +ab\,\delta_{ij}(T_vT_u-T_uT_v)_{kl}.
+ \label{5.1}
+\end{align}
+It follows from multiplying by the two flips and dividing by
+$(u-v)(u+v)$.
+
+\begin{lemma}\label{5}
+In $\cA_\Sigma/I_{j-1}$ all entries of $K_j$ are central and
+$K_j^2=(-1)^jz_{2j}\id$.
+\end{lemma}
+\begin{proof}
+For any element $f$, direct differentiation of \eqref{1.2}
+by its inner derivation gives
+\[
+ [f,D]=P_0[f,T]Q_1,\qquad
+ P_0=e_Q\T-Y e_A\T,\quad Q_1=e_Q-e_B V .
+\]
+In \eqref{5.1} apply $P_0(v)$ and $Q_1(v)$ to the second
+leg. Every word has its $v$ factor at an end where it is
+multiplied by the adjacent projection. But
+\[
+ P_0T=D(-\bar Y,\id,0),\qquad
+ TQ_1=\begin{pmatrix}0\\\id\\-\bar V\end{pmatrix}D.
+\]
+The resulting words have order at least $j$ at $v=\infty$.
+Expansion of the prefactors there increases the order at
+least once. Thus $[T_{il}(u),K_j]=0$ for every entry.
+The square follows from \eqref{4.4}.
+\end{proof}
+
+\begin{proposition}\label{6}
+For $0\le j\le s$ under the hypotheses of theorem~\ref{1},
+there are natural isomorphisms
+\begin{equation}\label{5.2}
+  R_G/((z_{2i}:i\in\Sigma)+I_j)
+      \ \simeq\ (\gr\cA)/(\sigma_{2i}z_{2i}:i\in\Sigma,
+                       \sigma K_1,\ldots,\sigma K_j)
+      \ \simeq\ \gr(\cA_\Sigma/I_j).
+\end{equation}
+Here $\sigma K_i$ uses degree $i$. In $\cA_\Sigma/I_{j-1}$
+for $1\le j\le s$ one has
+\begin{equation}\label{5.3}
+ \Ann(K_j)=(\theta_j^2),\qquad\Ann(\theta_j^2)=(K_j)
+\end{equation}
+on each side. Multiplication by $\theta_j^2$ is strict from
+the quotient by $K_j$ with mode shift $2j$.
+\end{proposition}
+\begin{proof}
+For $j=0$ use the PBW input and the regularity of any finite
+sequence of the indicated scalars in $R_G$, proved in
+section~4. For a central element with regular symbol,
+multiplication raises degree by exactly its symbol degree,
+so the graded ideal of its multiples is the ideal of that
+symbol. Iterate this argument. For an infinite set of scalars
+take the directed union of ideals, using that any individual
+ideal expression is finite.
+
+Assume the comparison for $j-1$. In this quotient $K_j$ gives
+a central map from \eqref{4.6} by lemma~\ref{5}. It is a strict
+inclusion, with matrix degree weighted by $j$, by the graded
+retraction in section~4. In particular \eqref{3.2} gives
+$\theta_j^2(K_j)=0$. It follows that
+\[
+  (\sigma K_j)\ \subseteq\ \gr((K_j))\
+          \subseteq\ \Ann\big((\sigma\theta_j)^2\big)
+          =(\sigma K_j).
+\]
+The equality on the right is proposition~\ref{4} with the
+free frame variables. Thus the next quotient has precisely
+the comparison \eqref{5.2}. For a nonzero class modulo
+$(K_j)$ take a representative of least filtered degree.
+Its symbol is nonzero in that quotient, and its product by
+$(\sigma\theta_j)^2$ is nonzero by the same annihilator
+identity. This proves the second equality of \eqref{5.3}
+and strictness. If an element kills every entry of $K_j$,
+its symbol is a multiple of $(\sigma\theta_j)^2$ by the
+other equality in \eqref{4.2}. Subtract a lift of the multiple
+and descend in degree. This proves the first equality and
+finishes the induction.
+\end{proof}
+
+\begin{proof}[Proof of theorem~\ref{1}, apart from the slice identification]
+Suppose $\Phi_{j-1}$ is central and multiplication identifies
+$\cA_\Sigma/I_{j-1}$ strictly with $\Ann(I_{j-1})$. Start
+with $\Phi_0=1$. Multiplying any lift of $\theta_j^2$ by
+$\Phi_{j-1}$ gives the same element, which is central since
+the class in the quotient is central. Composing the two
+strict maps gives an injection of $\cA_\Sigma/I_j$ with
+shift $2+4+\cdots+2j$. By \eqref{5.3} the image consists
+of precisely those elements of $\Ann(I_{j-1})$ also killed by
+$K_j$. This proves both annihilator identities, on the left
+and on the right. In particular $\Phi_j$ is nonzero and
+belongs to $I_j$, so its square vanishes. The same composition
+in the graded ring gives the asserted graded identifications.
+\end{proof}
+
+\section{Two trace formulas}
+
+Write
+\begin{equation}\label{6.1}
+ S(x)=D(x)/x,\qquad
+ \widehat\eta_i=[x^{2i}]\tr\big(S'(x) S(-x)\big)
+                  \quad(i\ge0).
+\end{equation}
+The even powers single out a series that occurs on the
+commutative zero-product fibre \cite{Currents}. The following
+are identities in the quantum algebra itself.
+
+\begin{proposition}\label{7}
+For the respective values of $s$ in theorem~\ref{1},
+\begin{align}
+ \Phi_{2r}&=2^r
+     \widehat\eta_0^2\widehat\eta_2^2\cdots
+                        \widehat\eta_{2r-2}^2,\label{6.2}\\
+ \Phi_{2r+1}&=2^r\theta_1^2
+     \widehat\eta_1^2\widehat\eta_3^2\cdots
+                        \widehat\eta_{2r-1}^2.\label{6.3}
+\end{align}
+The factors have increasing indices. No centrality of the
+individual higher coefficients in \eqref{6.1} is required.
+\end{proposition}
+\begin{proof}
+Work modulo $I_i$, with $i+2\le s$, and write
+$K=K_{i+1}$, $J=K_{i+2}$. Since $K$ has central entries,
+\begin{equation}\label{6.4}
+  \widehat\eta_i=(-1)^i\big((i+1)\tr(JK)-i\tr(KJ)\big)
+                  =(-1)^i\tr(KJ).
+\end{equation}
+The product equation gives $K^2=0$ and $[K,J]=0$ as matrices.
+By the unshifted Schur complement equation in \cite{Cone}, $D$ itself satisfies \eqref{1.1}. Multiplying it
+by $x^{-i-1}$ preserves the equation. Its first-mode
+commutator is
+\begin{equation}\label{6.5}
+ [J_{ab},J_{cd}]=J_{cb}K_{ad}-K_{cb}J_{ad}
+            +\delta_{ad}(KJ)_{cb}-\delta_{cb}(KJ)_{ad}.
+\end{equation}
+Multiplying the two row indices by $K$ makes every term zero
+by $K^2=0$ and $KJ=JK$. Thus $KJ$ has commuting entries and
+square zero. Its determinant is $\det K$ times the determinant
+of $J$ with factors in column order, by direct expansion using
+centrality of $K$. The factor $\det K=\theta_{i+1}^2/2$
+kills the entries of $K$. Modulo these entries $J$ has
+commuting entries and square zero since $i+2\in\Sigma$.
+Using \eqref{3.2} twice proves
+\[
+       2\widehat\eta_i^2=\theta_{i+1}^2\theta_{i+2}^2
+                                      \pmod{I_i}.
+\]
+Multiplication on the left by $\Phi_i$ removes the ambiguity.
+This proves \eqref{6.2} and \eqref{6.3} by induction.
+\end{proof}
+
+\section{The exterior fixed subscheme}
+
+We give the identification used in theorem~\ref{1}.
+For the exterior equation take a space of dimension six
+written as the sum of three planes with end bases
+$a_1,a_2$ and $b_1,b_2$. Its bulk operator on two copies of
+the exterior square is
+\[
+       R(t)=t(t+2)\id+(t+2)P-tj\mu ,
+\]
+where $\mu$ is exterior multiplication and $j$ is the signed
+sum over the six ordered $(2,2)$ shuffles. The coefficient
+ideal is formed from all entries and both parameters of
+$R(t)L_1 R(v)L_2-L_2 R(v)L_1 R(t)$. At the map
+$b_1\wedge b_2\mapsto a_1\wedge a_2$ with all other images
+zero, a pivot chart separates thirteen smooth coordinates
+\cite{Star}. In its slice the mixed map is
+$b_j\wedge v\mapsto\sum_i a_i\wedge P_{ij}v$ on the middle
+plane. The four matrices $P_{ij}$ are subject to
+\begin{align}
+ P_{1z}v\wedge P_{2z}v&=0,\qquad
+ P_{z1}\T f\wedge P_{z2}\T f=0,\label{7.1}\\
+ P_{ij}P_{kl}&=c_{ij,kl}\id,\qquad
+ c_{ij,kl}=c_{kj,il}=c_{il,kj},\label{7.2}
+\end{align}
+where an index $z$ denotes linear combination and the relations
+are coefficient identities in $z,v,f$. The scalars are the
+normalized traces of the products. Put
+\begin{equation}\label{7.3}
+                  \Theta=\det(\tr P_{ij})_{1\le i,j\le2}.
+\end{equation}
+
+\begin{proof}[Completion of the proof of theorem~\ref{1}]
+Identify the end planes. Their simultaneous $\GL_2$ fixes
+exactly $P_{ij}=\delta_{ij}L$ as a subscheme, by the
+diagonal and elementary matrices. The wedge relations then
+hold identically and $P_{11}P_{22}=P_{21}P_{12}$ gives
+$L^2=0$. These equations also suffice over any coefficient
+ring. Hence the fixed scheme has coordinate ring
+\eqref{4.6} and $\Theta$ restricts to $(\tr L)^2$.
+This class is nonzero already at
+$L=\diag(\epsilon_1,\epsilon_2)$ in
+$\C[\epsilon_1,\epsilon_2]/(\epsilon_1^2,\epsilon_2^2)$.
+Composing with the strict central inclusion in
+proposition~\ref{6} proves the slice assertion.
+\end{proof}
+
+At a direct exterior square on three pairs in dimension eight
+the same ring \eqref{4.6} is the whole transverse ring
+\cite{Exterior}. In dimension six the fixed-scheme quotient
+is essential. In the vector algebra its first occurrence can
+also be read from a commutator. Choose a paired index
+$\alpha$ in $A,B$ and set
+\[
+ C_{ij}=[(T^{(1)}_{QB})_{i\alpha},
+                  (T^{(1)}_{AQ})_{\alpha j}].
+\]
+By \eqref{5.1}, $C_{ij}=\delta_{ij}(T^{(1)}_{AA})_{\alpha\alpha}
+-(K_1)_{ij}$. With $C^\circ=C-\tfrac12\tr(C)\id$, this yields
+\begin{equation}\label{7.4}
+                   \Phi_1=-2\tr((C^\circ)^2).
+\end{equation}
+A homomorphism to a commutative ring kills $C^\circ$ and
+therefore cannot retract this central inclusion. The
+classical retraction used in the proof has a different role.
+It detects the symbols before multiplication by the higher
+trace factors. The resulting maps \eqref{1.5} apply to all
+coefficients, including elements involving the frame variables.
+
+\section{Convex weights and the global normal cone}
+
+We next allow $\dim Q=m$ with $1\le m\le3$. Write
+$S=D/x=\sum_{i\ge0}S_i x^i$, so $S_i=K_{i+1}$. Use
+$R=\cA$ or $\cA/(z_2)$, and use $R^{\rm cl}$ for the
+corresponding commutative product ring. The filtration in
+this section is decreasing. It is additional to the mode
+filtration, which remains increasing.
+
+Give the positive frame coefficients of $H,X_0,Y,V$ in
+\eqref{4.3} weight zero. Give $S_i$ a nonnegative integer
+weight $\nu_i$ with
+\begin{equation}\label{8.1}
+ \nu_0\ge\nu_1\ge\cdots,\qquad
+ \nu_i-\nu_{i+1}\ge\nu_{i+1}-\nu_{i+2},\qquad
+ \nu_i=0\quad(i\gg0).
+\end{equation}
+Take $\nu_0>0$. The subspace $\mathfrak F_q R$ is spanned
+by words of weight at least $q$. The generators suffice by
+\eqref{4.3}, since the scalar series can be recovered from
+$D\bar D$. In particular the displayed subspaces are
+two-sided ideals. Let $0=t_0<t_1<\cdots<t_h=s$ be the
+endpoints of the maximal intervals of strictly negative
+constant slope of the polygon through $(i,\nu_i)$.
+Thus $s$ is the first index with $\nu_s=0$.
+
+For $a<b$ define the commutative ring $P[a,b]$ on
+$S_a,\ldots,S_b$ by the polynomial product equation
+\begin{equation}\label{8.2}
+ P(x)=\sum_{i=a}^b x^{i-a}S_i,\qquad
+               P(x)P(-x)=\text{an even scalar polynomial times }\id .
+\end{equation}
+All coefficients through $2(b-a)$ are imposed. In a first
+interval starting at zero impose also $S_0^2=0$ when using
+$R=\cA/(z_2)$. Each endpoint has a scalar square. Use
+\[
+    \cH_m=\C[X,c]/(X^2-c\id),\qquad
+    \cS_m^0=\cH_m/(c)
+\]
+for the endpoint algebras. In the tensor products below
+identify the right endpoint of each interval with the left
+endpoint of the next, using the same entries of $X$ over
+$\cH_m$ at that join. At the last join use $X=S_s$ in
+$R/I_s$, where it is central by lemma~\ref{5}, whose proof
+works in all sizes.
+
+\begin{theorem}\label{8}
+For $1\le m\le3$ and either choice of $R$, the natural map
+\begin{equation}\label{8.3}
+ P[t_0,t_1]\otimes_{\cH_m}P[t_1,t_2]
+      \otimes_{\cH_m}\cdots\otimes_{\cH_m}P[t_{h-1},s]
+      \otimes_{\cH_m} (R/I_s)
+          \ \longrightarrow\ \gr_{\mathfrak F} R
+\end{equation}
+is an isomorphism, with one polynomial factor per interval.
+It is strict for mode degree. Taking mode symbols before
+or after this associated graded gives the same ring, with
+$R$ replaced by $R^{\rm cl}$ in \eqref{8.3}. In particular
+the following formulas hold without inverting $z_4$.
+\begin{align}
+ \gr_{(K_1)}\cA
+   &=\big(\cH_m\otimes_\C(\cA/I_1)\big)/([X,K_2]),\label{8.4}\\
+ \gr_{(K_1)}(\cA/(z_2))
+   &=\big(\cS_m^0\otimes_\C(\cA/I_1)\big)/([X,K_2]).\label{8.5}
+\end{align}
+The commutators in these two formulas are matrix products
+in the two orders subtracted from each other.
+\end{theorem}
+
+The localized versions of \eqref{8.4} and \eqref{8.5} hold
+in every size by \cite{Cone}. For $\nu_i=(s-i)_+$ there is
+just one polynomial factor, of degree $s$. In particular
+the finite factor in \eqref{8.3} keeps equations above
+the index of its last variable. This convention differs
+from \eqref{3.1}.
+
+\subsection{A simultaneous basis}
+
+We specify the two inputs of \cite{PBW}. First the mode
+symbol of $R$ is $R^{\rm cl}$. Second, in the commutative
+residual ring with unrestricted even scalar product, eliminate
+the scalars. Taking lowest weights for $\deg_* S_i=i^2$
+gives the chain ring on matrices $B_i$ with equations
+\begin{equation}\label{8.6}
+           B_i^2\text{ scalar},\qquad
+           [B_i,B_{i+1}]=0,\qquad i\ge0 .
+\end{equation}
+These are the mode comparison and the chain calculation
+of \cite{PBW}.
+In size one the second assertion is immediate. In sizes two
+and three the chain calculation uses separation by chains
+of invertible matrices in every multidegree. In particular
+the first scalar square is regular. Consequently for
+$R=\cA/(z_2)$ the second input gives \eqref{8.6} with
+$B_0^2=0$. Indeed the initial ideal of multiples of a
+regular homogeneous symbol is generated by that symbol.
+The auxiliary weights are bounded on each mode, so the
+lowest-weight argument is finite there. We need the
+separation result only for the unrestricted chain.
+
+Choose a monomial basis of \eqref{8.6} in each multidegree
+of the sites, with the indicated initial condition if
+needed. Multiply by arbitrary frame monomials and lift in
+some fixed order. These are a vector space basis of $R$ by
+the two inputs. We claim that for every $\nu$ satisfying
+\eqref{8.1}, the subset of weight at least $q$ is a basis
+of $\mathfrak F_q R$. It is important here to control
+the reductions in the quantum algebra, since the weight
+bound alone on the symbols does not imply the claim.
+
+First, the entry commutators of generators reduce the mode
+strictly and can be written without decreasing weight.
+For a pair $S_i,S_j$ with $i\le j$, use \eqref{5.1} for
+$S$ and expand first at $u=\infty$. The scalar factor
+$x^{-1}$ converting $D$ to $S$ leaves the reflection
+equation unchanged. Every term has two subscripts of the
+form
+\[
+          (i-1-d,j+d)\quad\text{or}\quad(i-2-d,j+d)
+                    \qquad(d\ge0),
+\]
+up to order, with negative subscripts omitted. By
+\eqref{8.1} the sum of the two weights is at least
+$\nu_i+\nu_j$, and is strictly larger if $i\le s$
+and a term occurs.
+
+For a frame generator against $S_j$, first compute
+$[T_{ab}(u),D(v)]$ by the two projections of lemma~\ref{5}.
+Expand first at $v=\infty$. Every term contains $D_v$
+at the projected end and hence in degree $v^{-j-1}$ it
+uses a residual subscript strictly less than $j$ because
+of the prefactors in \eqref{5.1}. The other factors have
+nonnegative weight. The product rule and the derivative
+of $H^{-1}$ give the same conclusion for the frame
+coordinates. This increases weight strictly if $j\le s$
+and a term occurs. For two frame coefficients all weights
+are nonnegative. Throughout, \eqref{5.1} loses at least one
+unit of mode, and products, formal inverses with constant
+identity and \eqref{4.3} preserve the resulting bound.
+These computations prove the assertion about commutators.
+
+Second, straighten a word in its commutative mode symbol by
+the chain basis. Every reduction at a fixed lowest auxiliary
+weight can be made in the multidegree of each site, since
+the chain ideal is generated by multihomogeneous equations.
+Lift its generators to the coefficients of $S\bar S$
+with the scalar part removed at even indices and with the
+whole square at zero for $z_2=0$. At fixed sum of two
+indices, the balanced pair minimizes the sum of their squares.
+It also minimizes the sum of their $\nu$-weights by convexity.
+Thus all terms of the lifted equation have weight at least
+that of the chain generator. The terms outside the balanced
+pair have larger auxiliary weight. If an ordering of a
+lifted product has to be changed, the first part of the
+argument applies to the commutators introduced. Iteration
+terminates by the mode decrease and the bound on auxiliary
+weights within one mode. The resulting basis expression
+has no terms of smaller $\nu$-weight. This proves the claim.
+
+In particular $\mathfrak F_1 R=I_s$ and the basis with all
+sites $i<s$ absent gives the mode comparison for $R/I_s$.
+Indeed the restriction of the chain to the remaining sites
+has exactly their relations, by multihomogeneity. The
+commutative quotient is obtained simply by starting with
+$x^{-s}S$ as the new residual series. The same simultaneous
+basis identifies the two orders of taking graded vector
+spaces for mode and $\mathfrak F$. The products agree
+because for both orders one takes the same coefficient
+of the two degrees in a product of basis elements.
+
+\subsection{The product presentation}
+
+\begin{proof}[Proof of theorem~\ref{8}]
+All entries of $S_i$ for $i\le s$ become central by the
+strict weight increase above. In the coefficient of
+$x^r$ of the product, the pairs $i+j=r$ of minimum weight
+are precisely the pairs in a common affine interval
+containing $r/2$. At a strict break the sole such pair
+consists of two copies of the break index. This follows
+by summing the consecutive differences in \eqref{8.1}.
+For a negative-slope interval these minimum terms give
+exactly \eqref{8.2}, including the two endpoint squares.
+The flat final interval starts with $S_s$ and its
+degree-zero algebra is $R/I_s$. This gives the natural
+surjection \eqref{8.3}.
+
+To bound the source take mode symbols, using the quotient
+filtration on the tensor product. Since the tail has the
+mode comparison just proved, the resulting ring is a
+quotient of the corresponding commutative tensor product.
+Eliminate repeated endpoint variables. Taking lowest
+auxiliary weights gives at least the equations
+\eqref{8.6}, because every neighbouring pair is still
+contained in some interval or in the tail. The free frame
+is unchanged. Thus in each mode and weight the dimension
+is bounded above by the number of simultaneous basis
+elements of those degrees. The target attains that bound.
+The map is surjective also with the filtration bound, by
+the explicit representatives in the basis. Equality
+therefore proves the isomorphism and strictness. Finally
+choose $\nu_0=1$ and $\nu_i=0$ for $i>0$. Then
+$\mathfrak F_q R=(K_1)^q$, and a degree-one polynomial
+factor imposes only the endpoint squares and their
+commutation. This proves \eqref{8.4} and \eqref{8.5}.
+\end{proof}
+
+\section{A failure of base change for the normal cone}
+
+The mode comparison in proposition~\ref{6} permits arbitrary
+further zero specializations. The behaviour of the filtration
+by powers of the constant matrix ideal is different. We exhibit
+two elements explaining the discrepancy.
+
+\subsection{The commutative calculation}
+
+Use the commutative ring $R=\cU/(w_0)$ from \eqref{4.1}
+and $\mathfrak k=(K)$. In $S=K+xJ+x^2L+x^3H+\cdots$ write
+\[
+ K=a\id+U,\qquad J=b\id+V,\qquad
+ L=c\id+W,\qquad H=f\id+R_3
+\]
+with traceless remainders. Use $u=U_{12}$ and $v=V_{12}$.
+Normal degree means degree in $\gr_{\mathfrak k}$, so that
+$u$ has normal degree one and $b,c,v,w_1$ have degree zero.
+We retain these letters for the indicated classes.
+
+\begin{proposition}\label{9}
+The scalar $w_1$ is regular in $R$ but kills the nonzero
+element $u^3v$ in $\gr_{\mathfrak k} R$. The natural map
+\begin{equation}\label{9.1}
+       (\gr_{\mathfrak k} R)/(w_1)\longrightarrow
+                   \gr_{\mathfrak k}(R/(w_1))
+\end{equation}
+has the nonzero class $u^4bc$ in its kernel. The same class
+witnesses the failure when all $w_i$, $i>0$, are set to zero.
+\end{proposition}
+\begin{proof}
+Regularity is part of section~4. From the coefficients through
+order three, using the exterior product of traceless vectors,
+\begin{align}
+ aU=0,\qquad Q(U)&=-a^2,\qquad U\wedge V=0,\notag\\
+ bV=aW+cU,\qquad
+ b^2+Q(V)&=2ac+\tr(UW)-w_1,\qquad V\wedge W=U\wedge R_3 .
+ \label{9.2}
+\end{align}
+Consequently $uV=vU$ and $u^3 Q(V)=0$. Multiplication
+of $bv=aW_{12}+cu$ by $u^3 b$ gives
+$u^4bc=u^3v(\tr(UW)-w_1)$. Contract the last wedge identity
+of \eqref{9.2} with $U$ and take its $(1,2)$ coordinate.
+This gives
+\[
+ \tr(UV)W_{12}-v\tr(UW)=\tr(U^2)(R_3)_{12}-u\tr(UR_3).
+\]
+After multiplying by $u^3$ the two first terms on the respective
+sides vanish. We obtain the exact identity in $R$
+\begin{equation}\label{9.3}
+          u^4bc=u^4\tr(UR_3)-w_1u^3v .
+\end{equation}
+In normal degree three this gives $w_1u^3v=0$.
+The arc $S=(t+x)E_{12}$ detects $u^3v$ by taking the
+coefficient of $t^3$. In $R/(w_1)$ the right hand side
+of \eqref{9.3} lies in $\mathfrak k^5$, so $u^4bc$ dies
+in normal degree four.
+
+To see its survival in the source, take independent $b,c$
+and first invert $b$. Consider the arc
+\begin{equation}\label{9.4}
+          S_t=tE_{12}+x(b\id+t(c/b)E_{12})+x^2c\id .
+\end{equation}
+Its product is $(-b^2x^2+c^2x^4)\id$. On a class of normal
+degree $q$, take the coefficient of $t^q$. This defines a
+homomorphism on the normal graded ring because
+$\mathfrak k^q$ maps into $(t^q)$. The values on the
+degree-zero generators and the four degree-one generators
+all belong to $\C[b,c]$. Thus the homomorphism lands in that
+polynomial ring before any specialization. It sends $u$ to
+one and $u^4bc$ to $bc$. Reduce its target modulo $(b^2,c^2)$.
+All scalar coefficients vanish and $bc$ remains nonzero.
+\end{proof}
+
+By \eqref{4.3} the same example applies with the free frame
+adjoined, where $w_1=-z_4$. The calculation keeps the original
+coefficient ring. A reduced-point test of the last homomorphism
+would lose the witness.
+
+\subsection{The quantum calculation}
+
+The failure occurs in the filtered algebra itself. Now put
+$R=\cA/(z_2)$, $S=D/x$ and $w_i=-z_{2i+2}$. Use the same
+letters $K,J,L,H$ for its four leading matrices and
+$\mathfrak k=(K)$. Thus $u$ is central. The order of $b,c,v$
+in the formulas will be retained even though $b$ is central
+modulo $\mathfrak k$.
+
+\begin{theorem}\label{10}
+For this $R$ the map \eqref{9.1} has a nonzero kernel
+in every normal degree $q+1$ with $q\ge3$. The element
+$u^qv$ is nonzero in $\gr_{\mathfrak k}^q R$ and is killed by
+$w_1$. Lifting it to $\mathfrak k^q$, multiplying by $w_1$,
+and taking normal degree $q+1$ modulo $w_1$ gives
+\begin{equation}\label{9.5}
+                     u^qv\longmapsto -u^{q+1}bc .
+\end{equation}
+This class is nonzero even after further reduction by all
+$w_i$ with $i>1$ in the source of \eqref{9.1}.
+The same assertions hold for the commutative product ring.
+\end{theorem}
+\begin{proof}
+In general the operation on the left of \eqref{9.5} is
+defined on the kernel of $w_1$ in normal degree $q$ with
+values in degree $q+1$ modulo $w_1$. Changing a lift
+changes the result by $w_1$ times a class of degree $q+1$.
+Its image maps to zero after specialization before taking
+normal degrees.
+
+The equations $K^2=0$ and $[K,J]=0$ still give $aU=0$,
+$U^2=-a^2\id$ and $uV=vU$, since $K$ has central entries.
+In particular $u^3 V^2=0$. By \eqref{6.5} we have
+$[b,J_{ij}]=0$, by summing the first and second indices
+of the first entry along the diagonal. Take the trace and
+the upper right entry of
+$u^3(KL+LK-J^2)=u^3w_1\id$. They give
+\[
+ u^3 b^2=u^3(\tr(UW)-w_1),\qquad u^3 b v=u^4 c .
+\]
+The matrix equation $[J,L]=[K,H]$ now gives
+$V\wedge W=0$ modulo $\mathfrak k$ by lemma~\ref{5}.
+Contracting with the central $U$ shows that
+$\tr(UV)W_{12}-v\tr(UW)$ lies in $\mathfrak k^2$.
+Since $u\tr(UV)=v\tr(U^2)$, multiplication by $u^3$ gives
+$u^3 v\tr(UW)\in\mathfrak k^5$. Moving $v$ through
+$\tr(UW)$ changes this expression by an element of the
+same ideal, again by lemma~\ref{5}. Consequently
+\begin{equation}\label{9.6}
+ u^4bc=u^3 b^2v=-w_1u^3v\pmod{\mathfrak k^5}.
+\end{equation}
+This proves the formula for every $q\ge3$ by multiplying
+by $u^{q-3}$. It remains to show that its right hand class
+is nonzero.
+
+Consider $D_0=R/\mathfrak k$ and $D_1=D_0/(V)$.
+We claim that $D_1$ has the mode comparison with the
+classical quotient given by $K=0$, $J=b\id$, and that
+$b$ is regular in it. Indeed $D_0$ has the comparison
+by proposition~\ref{6}. In the corresponding commutative
+ring the residual series is $J+xL+\cdots$ with scalar
+product and free scalar coefficients. When $J$ is scalar,
+\eqref{3.4} with $h=0$ has top row divisible by $t$.
+Divide this whole row by $t$ in the full series equations.
+This replaces the matrix by one with eight independent
+entries as series in $t$. The vanishing of all $2$-minor
+coefficients is equivalent before and after division, and
+the scalar coefficients are eliminated by \eqref{3.5}.
+The resulting full jet ring is a domain by \cite{Jets},
+theorem~1. To see the passage to full series, the finite
+jet rings are domains and every two nonzero classes in
+the direct limit remain nonzero at all sufficiently large
+finite stages. In particular $b$ is regular in the
+commutative scalar quotient, and it is nonzero by constant
+scalar substitution.
+
+In $D_0$ the entries of $J$ are central with $J^2=-w_1\id$,
+so $bV=0$. In the graded ring the annihilator of $b$ is
+precisely $(V)$ by regularity after quotienting. As in
+proposition~\ref{6} this proves $\gr((V))=(\sigma V)$
+and the claim about $D_1$. In $D_1$ one has $w_1=-b^2$.
+After killing $b$, the classes $w_i$, $i\ge2$, form a
+regular sequence in every finite subset, by the comparison
+for $K=J=0$ and proposition~\ref{4}. Modulo $b$ and all
+these scalars, $c$ is still nonzero by \eqref{4.6} applied
+to $L$. In the mode graded ring one can permute any
+finite list starting with $b$ and followed by distinct
+$w_i$ with $i\ge2$, by positive grading and regularity.
+Lifting back by regular symbols and taking the directed
+union shows that $b$ is regular modulo all the latter
+scalars in $D_1$. Hence
+\begin{equation}\label{9.7}
+                    bc\ne0\quad\text{in}\quad
+                 D_1/(b^2,w_i:i\ge2).
+\end{equation}
+
+Now apply \eqref{8.5}. Evaluation of $X$ at $E_{12}$
+followed by the quotient $J=b\id$ gives a homomorphism
+from $\gr_{\mathfrak k} R$ to $D_1$, since the matrix
+commutation equation holds there. This map sends $u^{q+1}bc$ to $bc$, so \eqref{9.7} proves
+survival. In particular the input of \eqref{9.5} cannot
+vanish. The commutative assertion follows also from
+\eqref{9.3} and \eqref{9.4}.
+\end{proof}
+
+Thus even a scalar whose mode symbol is regular can acquire
+torsion on the normal cone. The shift by one normal degree
+in \eqref{9.5} explains why passing to a quotient by that
+symbol loses an equation.
+
+\section{A sufficient condition in arbitrary size}
+
+Let $Z(m)$ denote the full series ring of the zero product
+in size $m$ and write $K=S_0$, $\theta=\tr K$ again. Denote
+its length and index by assigning $(1,i)$ to $S_i$.
+In this ring
+\begin{equation}\label{10.1}
+ \theta^m=m!\det K,\qquad K\theta^m=0 .
+\end{equation}
+The proof by determinant and adjugate in \eqref{3.2} works
+in every size. For $m=1$ the analogue of theorem~\ref{3}
+holds as well. The $\ell$ even scalar equations at finite
+length $2\ell$ form a regular sequence since the zero locus
+is the linear space of series divisible by $x^\ell$.
+Replacing $K^2$ by $K$ gives the same codimension and
+lemma~\ref{2} applies.
+
+The two annihilators are generically determined in any size
+at finite length. More precisely, let $Z(m,\ell)$ be
+\eqref{3.1} in size $m$. At every minimal prime of
+$Z(m,\ell)/(K)$ the map
+\begin{equation}\label{10.2}
+ Z(m,\ell)/(K)\longrightarrow(0:_{Z(m,\ell)}K),
+             \qquad f\longmapsto\theta^m f
+\end{equation}
+is an isomorphism after localization. To see this, use
+the rank strata and the separation lemma of \cite{Jets},
+section~5. Each component of $K=0$ contains a direct sum
+of blocks
+\[
+ \begin{pmatrix}0&x^j\\(-1)^j\beta x^{2\ell-j}&0\end{pmatrix}
+       \quad(1\le j<\ell),\qquad (\gamma x^\ell)
+\]
+with the $\beta$ and $(-1)^\ell\gamma^2$ all distinct from
+one another. Indeed the indices count the successive ranks
+after removing pairs and dividing by $x$, starting at rank
+zero. At such a point direct sum and the change
+$S\mapsto g(x)S\bar g^{-1}$ give a smooth cover locally.
+On the cover $K=0$ means that every constant block vanishes.
+The common annihilator of the block ideals in the tensor
+product over $\C$ is the tensor product of their annihilators,
+by exactness over the field. The top power in \eqref{10.1}
+is their product up to a nonzero scalar. The cases of size
+one and two, flat base change for the finite list of
+multiplications, and local faithful flatness prove the
+assertion. This argument gives no depth estimate at the
+complement.
+
+Here is an infinite-series criterion that only requires one
+inclusion on a restricted subspace. Let $\mathfrak d_m$ denote
+the derivations of $Z(m)$ given by
+\begin{equation}\label{10.3}
+ \delta S=x^q(AS-(-1)^q SA),\qquad
+ \delta S=x^q S,\qquad
+ \delta S=x^{2q+1}S'(x),\qquad q\ge1 ,
+\end{equation}
+where $A$ runs through constant matrices. Each formula means
+the induced operation on the coefficients. They preserve the
+product ideal, lower index and fix $K$.
+
+\begin{theorem}\label{11}
+Fix $m$. Assume for every $l=m,m-2,m-4,\ldots$ with $l>2$
+that in $Z(l)$
+\begin{equation}\label{10.4}
+  (0:K)\cap\bigcap_{\delta\in\mathfrak d_l}\ker\delta
+                     \ \subseteq\ (\theta^l).
+\end{equation}
+Then in size $m$ the following assertions hold.
+\begin{enumerate}
+\item Direct sums of the universal size-one and size-two
+zero-product series with independent entries in different
+blocks, followed by arbitrary $g(x)S\bar g^{-1}$, separate
+$Z(m)$. Moreover $(0:\theta^m)=(K)$.
+\item The commutative ring of $S\bar S=w\id$ is free over
+$\C[w_i:i\ge0]$. The original mode comparison and the two
+comparisons for $z_2=0$ are isomorphisms for every $p>0$
+in size $2p+m$. The mode comparison also commutes with
+setting any subset of the scalar coefficients to zero.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Let $J_m$ be the joint kernel of the tests in the first assertion.
+For each ordered block type one can take a universal series $g$
+with invertible constant term, with coordinate algebra polynomial
+in the coefficient entries localized at $\det g(0)$. Thus $J_m$
+is bihomogeneous by rescaling the parameter and the matrix series.
+It is stable under \eqref{10.3}. The first operation changes the
+frame infinitesimally, the second rescales the blocks by a scalar
+unit, and the third changes the argument by an odd series.
+These changes are defined on the test algebras, including over
+the dual numbers.
+
+Assume separation in size $m-2$, starting with the two elementary
+sizes. Off $K=0$, choose a constant vector $v$ such that $Kv,v$
+are independent at the point in question. In a neighbourhood
+complete $S(x)v,v$ to a frame with constant middle vectors.
+For $d(u)=S(x)\bar u$ one has $d^2=0$ and the matrix in that
+frame takes the form
+\begin{equation}\label{10.5}
+       \begin{pmatrix}0&U&1\\0&T&0\\0&-\bar U T&0\end{pmatrix},
+                       \qquad T\bar T=0 .
+\end{equation}
+In fact the first and last columns follow from the choice
+of frame. Squaring determines the last row and the residual
+product. Subtracting $v\bar U$ from the middle frame splits
+off the pair. As in \eqref{4.3} this works over the localized
+ring, with the entries of $S(x)v$ and $U$ free up to the
+open condition. Separation of $T$ after adjoining these
+entries and inverting the frame determinant follows by
+flatness, or by comparing coefficients. Composing the two
+frame changes shows that $J_m$ localizes to zero there.
+It follows that each element of $J_m$ is killed by a power
+of $(K)$, since that ideal is finitely generated. For
+example, every prime in the support of its cyclic module
+contains the entries of $K$.
+
+If $J_m\ne0$, choose a nonzero bihomogeneous element of
+least index. Multiply by entries of $K$ until a nonzero
+element $f$ killed by all of them is reached. This does
+not change the index. Minimality implies $\delta f=0$ for
+all \eqref{10.3}. By \eqref{10.4} and \eqref{10.1} we may write
+\begin{equation}\label{10.6}
+                   f=\theta^m F(S_1,S_2,\ldots),
+\end{equation}
+where the shifted polynomial is bihomogeneous. On each test
+the top trace power is a nonzero scalar times the product
+of the top powers for the blocks. Its annihilator there
+is exactly the ideal of all the constant blocks, by
+theorem~\ref{3}, its size-one version and the tensor
+product argument for \eqref{10.2}. Thus the test value of $F$
+vanishes after setting the constant blocks to zero. Divide
+every block by $x$. The resulting series are again universal
+zero-product blocks, and the same arbitrary frame acts on
+them. Hence $F(S_0,S_1,\ldots)$ belongs to $J_m$. A nonzero
+constant cannot belong to the kernel. In positive length
+the unshifted index is strictly smaller, giving the
+contradiction. This proves separation. The same argument
+starting with $\theta^m F=0$ and now using separation proves
+$(0:\theta^m)=(K)$.
+
+Lift each test by allowing the same scalar series $w$ on
+all its blocks. Their tensor product over the scalar ring
+is free over that ring by section~4 and the scalar case.
+Adjoining the frame is scalar extension by a vector space
+over $\C$. Lift any bihomogeneous vector space basis of
+$Z(m)$ to the full product ring. These lifts span over
+the scalar ring by induction on length. In a possible
+dependence take terms of least total scalar degree and
+pass in each test to that quotient of the scalar-ideal
+filtration. Freeness separates each scalar monomial.
+The original tests on $Z(m)$ then force every coefficient
+at that order to vanish. This proves freeness. Finally,
+the kernel bounds of \cite{PBW,Range} for the mode
+comparison and the composite comparison at $z_2=0$ are
+torsion for $w_0$ and $w_1$, respectively, after extension
+by the free frame. Both vanish. For the further scalar
+specializations use regularity and the argument of
+proposition~\ref{6} at $j=0$.
+\end{proof}
+
+Condition \eqref{10.4} is proved for $l=3$ below and remains open in larger sizes. The point
+of the criterion is that an obstruction must already be
+present among elements killed by the constant matrix and
+by all the index-lowering operations \eqref{10.3}.
+The proof of theorem~\ref{3} gives more in size two, and
+it is the reverse annihilator in that theorem that makes
+the induction possible.
+
+\subsection{Residual size three}
+
+In size three the comparison and the two annihilators on
+the commutative all-zero fibre have a different proof.
+We record the consequence for the quantum tower. In this
+statement $S_1$ as an orbit name denotes the exterior
+rank-one star, and $K_j$ always denotes a residual matrix.
+Take the two end planes in section~7 with a middle space
+of dimension three. The analogue of \eqref{7.1} and
+\eqref{7.2} from \cite{Star} again has fixed subscheme
+$\Spec\cS_3^0$. On it the vertex class of \cite{Star,Cone}
+has restriction
+\begin{equation}\label{10.7}
+         \Theta\,\tr P_{11}\ \longmapsto\ (\tr L)^3 .
+\end{equation}
+
+\begin{corollary}\label{12}
+Let $\dim Q=3$ and use $s,\Sigma$ as in theorem~\ref{1}.
+All conclusions there hold for $\cS_3^0$ and the class
+\eqref{10.7}, with
+\begin{equation}\label{10.8}
+ \Phi_s=\theta_1^3\cdots\theta_s^3,\qquad
+           \text{mode shift}=3s(s+1)/2 .
+\end{equation}
+In $\cA_\Sigma/I_{j-1}$ one has also
+\begin{equation}\label{10.9}
+    \Ann\big(\theta_j,(K_j)_{33}\big)
+                   =\Ann(K_j)=(\theta_j^3) \qquad(1\le j\le s).
+\end{equation}
+Formulas \eqref{6.2} and \eqref{6.3} hold with $2^r$
+replaced by $6^r$, each trace power changed to the third
+power, and an extra sign $(-1)^r$ on the right of
+\eqref{6.3}.
+\end{corollary}
+\begin{proof}
+The all-scalar freeness and mode comparisons are
+proved in \cite{Free}. By the annihilator computation
+there, on the full series ring with the constant scalar
+and any further scalars set to zero, the annihilator of
+$\theta^3=6\det K$ is $(K)$, and the annihilator of
+$\tr K,K_{33}$ is $(\theta^3)$. The entry identities
+\eqref{4.3}--\eqref{4.5} and lemma~\ref{5} are unchanged.
+Thus the induction in proposition~\ref{6} gives the graded
+comparison for every successive quotient. An element
+killing the two indicated central entries has symbol
+a multiple of the third power, and the same downward
+induction proves \eqref{10.9}. Composition now gives
+\eqref{10.8}. The fixed-scheme argument in section~7
+gives \eqref{10.7} in this size as well.
+
+For the last assertion the proof of \eqref{6.5} gives
+commuting entries of $KJ$ and $(KJ)^2=0$ also in size
+three. The determinant with column order gives
+\[
+              \theta_{i+1}^3\theta_{i+2}^3
+                   =6(-1)^i\widehat\eta_i^3\pmod{I_i}.
+\]
+Indeed $6\det M=(\tr M)^3$ for a square-zero matrix of
+size three with commuting entries. After extracting
+$\det K$ the remaining determinant may again be computed
+modulo $K$. Even indices contribute positive signs and odd
+indices contribute negative signs.
+\end{proof}
+
+\section{Conclusion}
+In residual sizes two and three, the quadratic and cubic classes identify the successive quotients with two-sided annihilators. These identifications respect the mode filtration and further central specializations. The choice of filtration matters for the normal cone. Convex weights give a presentation in both sizes, whereas powers of the first matrix ideal admit nonzero base-change kernels from normal degree four onwards.
+
+\begin{thebibliography}{99}
+\bibitem{Free}
+W.~Zeng,
+\href{https://fresent2.github.io/papers/classical-freeness/}{\emph{Reflection equations and classical freeness}}, preprint (2026).
+
+\bibitem{Range}
+W.~Zeng,
+\href{https://fresent2.github.io/papers/stable-pbw-range/}{\emph{Matrix series and a stable PBW range}}, preprint (2026).
+
+\bibitem{Star}
+W.~Zeng,
+\href{https://fresent2.github.io/papers/exterior-star-orbits/}{\emph{Star orbits of the exterior reflection scheme}}, preprint (2026).
+
+\bibitem{Cone}
+W.~Zeng,
+\href{https://fresent2.github.io/papers/quantum-normal-cones/}{\emph{Star slices and quantum normal cones}}, preprint (2026).
+
+\bibitem{PBW}
+W.~Zeng,
+\href{https://fresent2.github.io/papers/singular-pbw-comparison/}{\emph{A PBW comparison for singular reflection algebras}}, preprint (2026).
+
+\bibitem{Jets}
+W.~Zeng,
+\href{https://fresent2.github.io/papers/determinantal-jets/}{\emph{Determinantal jets and reflection equations}}, preprint (2026).
+
+\bibitem{Currents}
+W.~Zeng,
+\href{https://fresent2.github.io/papers/square-zero-traces/}{\emph{Trace currents on the square-zero matrix scheme}}, preprint (2026).
+
+\bibitem{Exterior}
+\emph{Constant reflections on exterior squares},
+earlier manuscript.
+\end{thebibliography}
+\end{document}

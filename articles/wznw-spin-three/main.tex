@@ -1,0 +1,869 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{jheppub}
+\usepackage{amsfonts,amssymb,amsthm,mathtools,booktabs}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\makeatletter
+\renewcommand{\@fpheader}{}
+\makeatother
+\renewcommand{\afterLogoSpace}{}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,pdfborder={0 0 0}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ep}{\epsilon}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\coef}[1]{\left[#1\right]}
+\newcommand{\arx}[1]{\href{https://doi.org/10.48550/arXiv.#1}{arXiv:#1}}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.5em}
+
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\Ncal}{\mathcal N}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\W}{\mathcal W}
+\newcommand{\G}{\mathcal G}
+\newcommand{\D}{\mathcal D}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\title{Spectral separation for the WZNW spin-three integral}
+\author{Wentao Zeng}
+\preprint{14 December 2026}
+% The author will supply the byline, affiliations and e-mail addresses.
+\abstract{Does one local integral distinguish the states of the $SU(2)$ WZNW model at fixed grade and horizontal spin? We construct formal commuting operators that label the eigenvalues by a charged word and a neutral partition even at a multiple critical eigenvalue. For each charged word, the spin-three integral itself separates all neutral partitions. The proof recovers their odd moments from the first correction at the critical level. Locality bounds the degrees of the response polynomials, and a positive measure ensures that none of their leading coefficients vanish. For different charged words we derive a rational scattering formula and a second independent obstruction. An exact finite calculation then separates every branch of charged grade $d$ and relative charge $q$ with $d-|q|\le 42$, with no bound on the neutral grade or on $|q|$. The general question of separation between different charged words remains open.}
+\keywords{Affine Lie algebras, conformal field theory, integrable hierarchies, spectral theory}
+\hypersetup{pdfauthor={Wentao Zeng},
+  pdftitle={Spectral separation for the WZNW spin-three integral}}
+\input{mathchars.tex}
+\begin{document}
+\maketitle
+\flushbottom
+\section{Introduction}
+Can a single local integral of motion distinguish all states of a Verma module after the energy, the horizontal spin and its third component have been specified?
+Lacroix and Molines posed this question for the spin-three integral $I^{(3)}$ of the $SU(2)$ Wess--Zumino--Novikov--Witten model \cite{LM}. They obtained the integral by imposing commutativity on invariant densities and studied its action at low grades. Their example of a multiplicity invisible to the Virasoro charges illustrates the role of the current term in $I^{(3)}$.
+
+We use the level and the highest weight as two independent variables. Near the critical level the three free currents split into one neutral mode and two charged modes. The zeroth-order eigenvalue depends on the neutral partition through just its size and its sum of cubes. In the charged sector one must diagonalize a linear pencil. Several eigenvalues of this pencil might agree identically or differ by a constant that cancels the difference of two neutral cube sums. Either possibility is an obstruction to nondegenerate perturbation theory.
+
+A local commutator calculation resolves the ambiguity in the choice of leading vectors. We exhibit a second integral and solve both commutator equations simultaneously in the algebra of local densities. Every quadratic frequency moment has a formal extension. In each finite block a combination of these extensions provides a basis of lines in which to read the eigenvalues of the original integral. The extensions also produce a local solution to the equation for the response of a charged state to a neutral oscillator. This gives a triangular moment problem. Strict positivity of the diagonal coefficients follows from a uniform bound for the charged pencil and the Herglotz representation of a matrix resolvent.
+
+Theorem~\ref{2} separates all neutral partitions within every fixed charged word. For different charged words, the coefficient of the inverse highest weight has an explicit formula with a cancellation among three distinct frequencies. A second constraint comes from a transition to a different charged grade. Theorem~\ref{13} uses these formulas to prove simplicity on an infinite family of branches by a finite calculation. The calculation allows arbitrarily many neutral excitations and arbitrarily many copies of a charged mode of frequency one. Its cutoff concerns the remaining charged modes. None of the arguments assume completeness of Bethe vectors or an ODE/IM spectral identification.
+
+The response calculation for a simple charged branch was developed in~\cite{WZ65}. We retain the moment argument and the positivity estimate, and use formal commuting operators to treat multiple critical eigenvalues. A different large-weight expansion is given in~\cite{WZ71}.
+
+\section{The critical pencil}
+\subsection{The spectral problem}
+Write $e_a,h_a,f_a$ for the modes of $\widehat{\mathfrak{sl}}_2$ with
+\begin{align}
+ [h_a,e_b]&=2e_{a+b}, & [h_a,f_b]&=-2f_{a+b},\nonumber\\
+ [e_a,f_b]&=h_{a+b}+ka\delta_{a+b,0},&
+ [h_a,h_b]&=2ka\delta_{a+b,0}.
+\end{align}
+All unlisted brackets follow by skew symmetry or vanish. The Verma highest vector has $h_0=2\ell$ and is annihilated by $e_0$ and all positive modes. Denote by $\HH_{n,q}$ the subspace of affine grade $n$ with $h_0=2(\ell+q)$ and $e_0=0$. We set
+\begin{equation}\label{2.2}
+ K=k+2,\qquad u^2=2K,\qquad H=2\ell+1.
+\end{equation}
+The parameters $K,H$ are independent. Generic simplicity on a finite space means that the discriminant over $\C(K,H)$ does not vanish identically. At generic weights, different horizontal spins in a grade have different Casimir values and each horizontal weight line in a single spin module has multiplicity one. Thus it suffices to work on the $\HH_{n,q}$. A simultaneous statement over all grades allows a countable union of exceptional loci.
+
+For the Sugawara modes $L_a$ put
+\begin{align}
+ V&=\sum_{a>0}L_{-a}L_a,\nonumber\\
+ \D&=\sum_{a>0}a^2\left(\frac14 h_{-a}h_a+
+                \frac12(e_{-a}f_a+f_{-a}e_a)\right).
+\end{align}
+After removing the scalar depending on $L_0$ and the central charge, the integral of \cite{LM} is $2V+4\D/(3K)$. We use the family
+\begin{equation}\label{2.4}
+ B=3u^2 V+4\D .
+\end{equation}
+For $u\ne0$ simplicity is unchanged. At $u=0$ we study the limit of a polynomial representative of \eqref{2.4}.
+
+\subsection{Oscillators}
+Introduce three currents $b,x,z$ with only the following nonzero commutators and their skew counterparts,
+\begin{equation}
+ [b_i,b_l]=[x_i,z_l]=i\delta_{i+l,0}.
+\end{equation}
+Here and below mode indices are integers. Zero modes are omitted. Negative modes act by multiplication and positive modes annihilate the vacuum. The Hall inner product has $b_i^*=b_{-i}$ and $x_i^*=z_{-i}$. In the monomial basis the squared norm is the product of $r^m m!$ over each species and frequency $r>0$ of multiplicity $m$. Normal ordering places negative modes on the left. Define
+\begin{align}
+ Q_a&=\tfrac12\sum_{i+l=a}:b_i b_l:,\qquad
+ T_a=\sum_{i+l=a}:x_i z_l:,\nonumber\\
+ V_T&=\sum_{r>0}T_{-r}T_r,\qquad
+ V_Q=\sum_{r>0}Q_{-r}Q_r .
+\end{align}
+Write $n_r,m_r^+,m_r^-$ for the populations of $b_{-r},x_{-r},z_{-r}$ respectively. We use the same letters for diagonal operators and their values. Put
+\begin{align}
+ j&=\sum_{r>0}r n_r,\qquad J=\sum_{r>0}r^3 n_r,\qquad
+ q=\sum_{r>0}(m_r^+-m_r^-),\nonumber\\
+ d&=\sum_{r>0}r(m_r^++m_r^-),\quad
+ S=\sum_{r>0}r^2(m_r^+-m_r^-),\quad
+ C=\sum_{r>0}r^3(m_r^++m_r^-).
+\end{align}
+The neutral and charged spaces are $\Ncal_j$ and $\CC_{d,q}$, with $j+d=n$.
+Our charged pencil and transition modes are
+\begin{align}
+ D(H)&=-HS+D',\qquad D'=(d-C)/3-d^2-2V_T,\label{2.8}\\
+ M_r&=\sum_{i+l=-r}(3H+i-l):x_i z_l: .\label{2.9}
+\end{align}
+A positive subscript on $M_r$ raises the charged grade, so $M_r^*=M_{-r}$ for real $H$. Write $D_{d,q}$ for the restriction and put
+\[
+ F_2=\sum_{a,b>0}\big(b_{-a}b_{-b}b_{a+b}+b_{-a-b}b_ab_b\big).
+\]
+
+
+\begin{proposition}\label{1}
+On $\bigoplus_{j+d=n}\Ncal_j\otimes\CC_{d,q}$ the following polynomial pencil represents \eqref{2.4} at generic parameters,
+\begin{align}
+ B&=B_0+uB_1+u^2 B_2,\nonumber\\
+ B_0&=3(H^2j-J)+2D(H),\nonumber\\
+ B_1&=\frac{9H}{2}F_2+\sum_{r\ne0} b_r M_r,\label{2.10}\\
+ B_2&=3\sum_{r>0}(Q_{-r}+T_{-r})(Q_r+T_r)+J+C.\nonumber
+\end{align}
+The coefficients are self-adjoint for the Hall inner product at real $H$.
+\end{proposition}
+
+\begin{proof}
+Use the Wakimoto realization \cite{Wak,Fre}. In plane coordinates let $x,c$ have weights one and zero with $[x_i,c_l]=\delta_{i+l,0}$. Let $A$ have modes $A_i=u b_i$ for $i\ne0$ and $A_0=H-1$. The currents are
+\[
+ e=x,\qquad h=A-2:cx:,\qquad
+ f=:cA:-:c^2x:+k\partial c .
+\]
+The vacuum convention puts $c_0$ among creators and $x_0$ among annihilators. The kernel of $e_0$ has no $c_0$. Write $z_l=-l c_l$ there. To see the generic isomorphism directly take $H=\gamma K$ and rescale $x\mapsto\sqrt K x$, $c\mapsto c/\sqrt K$. As $K$ tends to infinity the negative current modes divided by $\sqrt K$ tend on any fixed grade and weight to $x_{-r},\sqrt2 b_{-r},(\gamma+r)c_{-r}$. The horizontal lowering mode divided by $\sqrt K$ tends to $\gamma c_0$. This gives an invertible leading map on every Poincar\'e--Birkhoff--Witt space for generic $\gamma$. The kernel of $e_0$ therefore has the asserted basis.
+
+The Sugawara substitution for $a\ne0$ gives
+\begin{equation}
+ L_a=\frac{H+a}{u}b_a+Q_a+T_a . \label{2.11}
+\end{equation}
+Indeed the scalar current contributes $\frac1{2u^2}:AA:-\frac1{u^2}\partial A$, and the first order system contributes $:x\partial c:$. In the mixed cubic term of $3u^2V$ the coefficient of $b_r T_{-r}$ is $3u(H+r)$. In the purely neutral cubic the sum of the three signed frequencies vanishes, giving $9uH F_2/2$.
+
+We record the normal ordering of $4\D$ since the sign of the transition in \eqref{2.9} matters. Put $U=\sum_{i+j'+l+m=0}:x_i x_{j'} z_l z_m:$, with all indices nonzero. The terms linear in a nonzero $A_a$ and bilinear in $x_i,c_l$ have coefficient $2(i^2-a^2)$ for $a+i+l=0$. Hence they give $2u(i-a)b_a x_i z_l$. Symmetrizing the coefficient of $x_i x_{j'}c_l c_m$ gives
+\[
+ \tfrac12\big((i+l)^2+(i+m)^2+(j'+l)^2+(j'+m)^2\big)
+       -i^2-(j')^2=-2lm .
+\]
+In particular no $c_0$ survives in this term. The quadratic contribution per charged quantum of sign $\sigma=\pm1$ and frequency $s$ is
+\[
+ 2\left(ks^3-\sigma(H-1)s^2+2\sum_{r=1}^{s-1}r^2+(1-\sigma)s^2\right).
+\]
+The sum comes from one contraction of the two $:cx:$ factors. The endpoint $r=s$ occurs only on $c_{-s}$, where the intermediate creator is $c_0$. Collecting terms yields
+\begin{equation}
+ 4\D=u^2(J+C)-2HS+\tfrac23(d-4C)-2U
+       +2u\sum_{a+i+l=0}(i-a)b_a x_i z_l .\label{2.12}
+\end{equation}
+Finally $d^2+2V_T=U+C$. The single contractions in $d^2$ and $2V_T$ contribute $s^2$ and $s^2(s-1)$ per quantum. Equations \eqref{2.11} and \eqref{2.12} now give \eqref{2.10}, including $3(H+r)+2(i-r)=3H+i-l$.
+\end{proof}
+
+\subsection{Labels and the separation theorem}
+Set $\eta=H^{-1}$.
+A charged word $w$ is a multiset of nonzero integers with $m_{r}=m_r^+$,
+$m_{-r}=m_r^-$ for $r>0$. Let $|w\ra$ and $|\nu\ra$ denote the normalized
+charged and neutral monomials. Our field of coefficients is $\mathbb F=\mathbb R((\eta))$.
+We expand first in $u$ with coefficients in $\mathbb F$. Keeping this order of the two expansions is important.
+
+\begin{theorem}\label{2}
+In every $\HH_{n,q}$ there is an orthonormal basis of formal eigenvectors of $B$ over $\mathbb F[[u]]$, indexed by $(w,\nu)$ with $d+j=n$ and charge $q$. They satisfy
+\begin{align}
+ B\Psi_{w,\nu}&=E_{w,\nu}\Psi_{w,\nu},&
+ \Psi_{w,\nu}(0)&=|\nu\ra\otimes v_w,\nonumber\\
+ Dv_w&=X_wv_w,&v_w&=|w\ra+O(\eta),\label{2.13}\\
+ E_{w,\nu}&=3(H^2j-J)+2X_w+u^2 Z(v_w,\nu)+O(u^4).\nonumber
+\end{align}
+For fixed $w$ all the $E_{w,\nu}$ are distinct. No multiplicity or isolation condition on $X_w$ is needed.
+\end{theorem}
+Here $Z$ admits a resolvent formula. With $X=X_w$ and $v=v_w$, for a signed nonzero integer $r$ put
+
+\begin{equation}\label{2.14}
+ f_r(H)=\la v,M_{-r}\big(2X+3r(H^2-r^2)-2D_{d+r,q}\big)^{-1}M_r v\ra .
+\end{equation}
+Use zero for a missing space. The inverse exists at infinity since the charged matrices are linear in $H$. Define a neutral occupation vector $\nu=(n_1,n_2,\ldots)$ with finite support and set
+\begin{align}
+ Z(v,\nu)&=\la v,(C+3V_T)v\ra+3j^2+\tfrac52J
+             -\tfrac94\sum_{r>0}r^2n_r(n_r+1)\nonumber\\
+ &\quad+\tfrac94 H^2\left(\sum_{r>0}n_r(n_r+1)-2j\right)
+       +\sum_{r>0}r\big(n_r f_r+(n_r+1)f_{-r}\big).
+       \label{2.15}
+\end{align}
+All sums here are finite, including the term independent of $n_r$ in the last sum.
+
+\begin{corollary}\label{3}
+A sufficient condition for simplicity on $\HH_{n,q}$ is that each nonempty $D_{d,q}$, $d\le n$, have squarefree characteristic polynomial over $\mathbb C(H)$, coprime to its translates by nonzero multiples of nine.
+\end{corollary}
+\begin{proof}
+Different $j$ give different coefficients of $H^2$. At equal $j$, $J-J'$ is divisible by six since $r^3-r\in 6\Z$. Thus a difference of charged eigenvalues cancelled at $u=0$ would be in $9\Z$. The stated hypotheses leave only equal charged words. In this case theorem~\ref{2} applies. The map from rational functions in $H,u$ to the iterated Laurent series field (with complex scalars if needed) is injective, so distinct formal roots certify a nonzero discriminant.
+\end{proof}
+
+The two polynomial tests are sufficient. The characteristic polynomial need not be irreducible. For instance, in $\CC_{4,0}$ it is
+\[
+ (z+36)\left(z^3+120z^2+3984z+39168-64H^2(z+24)\right).
+\]
+We will use only a few expansion coefficients to exclude coincidences between many charged words, without requiring either test.
+
+\section{Formal local integrals}
+\subsection{The local algebra}
+
+For each of the three currents $a=x,z,b$ use the field $\sum_{l\in\Z}a_l e^{-ls}$ in a cylinder coordinate $s$, and put $\partial=\dd/\dd s$. We use brackets $[P]_r$ for the coefficient of $e^{rs}$ in a field and call $[P]_0$ its integral. A juxtaposition of differentiated elementary fields at one point denotes the fully normally ordered product. Thus $[xz]_r=T_{-r}$. The real field adjoint is determined by $[P^*]_r=[P]_{-r}^*$, so it exchanges $x,z$, preserves $b$ and negates $\partial$.
+
+A local field here is a finite linear combination of these monomials. We give a differentiated field of order $a$ weight $a+1$ and use weight at most $w$ as a filtration. The nonzero elementary contractions in either order have kernel
+\begin{equation}
+ \kappa(y)=\frac{e^y}{(e^y-1)^2}
+          =\frac{1}{y^2}-\frac1{12}+\frac{y^2}{240}+\cdots .
+\end{equation}
+In particular $[[P]_0,A]$ is the residue of $P(s+y)A(s)$ at $y=0$. For nonzero modes one uses
+\begin{equation}\label{3.2}
+ [[P]_a,[A]_b]=
+ \left[\Res_{y=0} e^{-ay}P(s+y)A(s)\,\dd y\right]_{a+b}.
+\end{equation}
+This follows by subtracting the two orders of the Laurent expansions of the contraction kernels. A coefficient of $a^t$ on the right has weight at most $\wt(P)+\wt(A)-1-t$. The zero-mode action of an integral on a field has no scalar term. After taking its integral the vacuum matrix element is the expectation of a commutator of two zero modes, hence zero. Every nonconstant normally ordered monomial has zero vacuum expectation.
+
+We work with real, charge-preserving integrals $[P]_0$ and omit constants. Let $\mathcal A$ be their vector space. It is closed under commutators. A finite weight bound is required for each single coefficient of a series with values in $\mathcal A$. No uniform bound in the order of the series is imposed.
+
+A monomial involving $p$ pairs $x,z$ and $m$ copies of $b$ has a kernel polynomial in frequencies $a_1,\ldots,a_p$, $-c_1,\ldots,-c_p$ and $t_1,\ldots,t_m$, symmetric within each list. These are the grade changes of the individual modes. A derivative multiplies by the corresponding grade change. The integral means restriction to
+\begin{equation}\label{3.3}
+ \sum a_i-\sum c_i+R=0,\qquad R=\sum t_i.
+\end{equation}
+Every separately symmetric polynomial on this hyperplane is obtained from a density by symmetrizing monomials of derivatives. For $2p+m\ge2$ the description is faithful. In the normal symbol, independent creation and annihilation variables give independent coefficients, as seen by testing against exponentials in finitely many creation variables. All nonzero integer frequencies satisfying \eqref{3.3} are Zariski dense there, by eliminating one variable and omitting finitely many proper hyperplanes. Thus the only relations come from the total frequency, which represents a total derivative. A linear neutral integral vanishes since the neutral zero mode is fixed at zero. The real adjoint exchanges $a,c$ and negates the $t_i$. In particular every real quadratic integral is self-adjoint.
+
+For later use, let $P_l$ and $J_l$ denote the quadratic integrals with values
+\begin{equation}\label{3.4}
+ P_l(w)=\sum_{a\ne0}\operatorname{sgn}(a)a^l m_a,\qquad
+ J_l(\nu)=\sum_{r>0}r^l n_r .
+\end{equation}
+The charged integrals are $[(\partial^{l-1}x)z]_0$ for $l\ge1$, and the neutral ones are $\tfrac12[b\,\partial^{l-1}b]_0$ for odd $l\ge1$. Their adjoint actions multiply the kernels by $\Delta_l=\sum a_i^l-\sum c_i^l$ and $p_l(t)=\sum t_i^l$, respectively. Thus $P_1=d$, $P_2=S$, $P_3=C$, $J_1=j$ and $J_3=J$. We also use $P_0=q$ as a label.
+
+\subsection{A second integral}
+On a fixed grade add $\tfrac32 u^2 n^2$ to $B$ and call the result $\widehat B$. This gives a local representative with
+\begin{align}
+ B_0&=3H^2j-3J-2HS+\tfrac23d-\tfrac83 C-2[x^2z^2]_0,\nonumber\\
+ B_1&=\left[\tfrac32 H b^3+b(3Hxz+x\partial z-(\partial x)z)\right]_0,\label{3.5}\\
+ \widehat B_2&=\tfrac32[(b^2/2+xz)^2]_0+\tfrac52(J+C).\nonumber
+\end{align}
+Indeed $n^2+2\sum_{r>0}(Q_{-r}+T_{-r})(Q_r+T_r)$ is the fourth-degree integral in this display without its prefactor, plus $J+C$. In each species a mode of frequency $s$ contributes $s^2$ from normal ordering the square of the zero mode and $2s\sum_{l=1}^{s-1}l$ from the nonzero modes. There are no contractions between different sectors. Since $n$ commutes with every integral, the commutators of $\widehat B$ and $B$ with local integrals agree.
+
+\begin{lemma}\label{4}
+The integral $\mathcal U=\sum_{i=0}^4u^i\mathcal U_i$ given in appendix~\ref{app:A} is self-adjoint and commutes with $\widehat B$. Its constant term is
+\begin{equation}\label{3.6}
+ \mathcal U_0=H^4 j+H^2(\tfrac8{15}C-\tfrac83J)+H L_1+L_0^{\rm ch}+\tfrac53 J_5 ,
+\end{equation}
+where $L_1,L_0^{\rm ch}$ involve charged fields only.
+\end{lemma}
+\begin{proof}
+The appendix gives an explicit finite polynomial identity check in signed mode variables. It also specifies the full coefficients of the two charged terms in \eqref{3.6}. We will only need the properties in the statement.
+\end{proof}
+
+The neutral cubic term $F_2$ also occurs in the first Hamiltonian structure of quantum KdV \cite{VR}. The auxiliary integral is specified by this certificate. We do not need to identify it with a particular normalization of any higher integral in \cite{LM}.
+
+\subsection{Simultaneous commutator equations}
+Put
+\begin{align}
+ A&=B_0/(3H^2)=j-\tfrac23\eta S+\eta^2(\tfrac23 D'-J),\nonumber\\
+ E&=\mathcal U_0/H^4=j+\eta^2(\tfrac8{15}C-\tfrac83J)
+              +\eta^3 L_1+\eta^4(L_0^{\rm ch}+\tfrac53 J_5).\label{3.7}
+\end{align}
+We use the decomposition into purely charged, purely neutral and mixed terms. Both adjoint actions preserve it. For example, a charged integral acting by commutator on a charged field has no scalar part, and neutral factors are spectators.
+
+\begin{lemma}\label{5}
+Let $X,Y$ be skew-adjoint elements of $\mathcal A((\eta))$ with $[E,X]=[A,Y]$. There is a self-adjoint $P\in\mathcal A((\eta))$ satisfying
+\begin{equation}\label{3.8}
+ [A,P]=X,\qquad [E,P]=Y .
+\end{equation}
+Its quadratic part may be prescribed arbitrarily and then $P$ is unique. A skew-adjoint element commuting with $A$ vanishes.
+\end{lemma}
+\begin{proof}
+Subtract the image of the prescribed quadratic part first. The new pair is compatible by the Jacobi identity. We solve with zero quadratic part. Each sector can be treated separately.
+
+In the charged sector rescale the two derivations by $-3/(2\eta)$ and $15/(8\eta^2)$, and rescale $X,Y$ in the same way. The leading derivations multiply by $\Delta_2,\Delta_3$. Take any common lower order for the two residuals, writing $x,y$ for their coefficients there. No skew quadratic terms occur. For $p\ge2$ the equation is $\Delta_3 x=\Delta_2 y$ on $\sum a_i=\sum c_i$. The coordinate ring of separately symmetric polynomials here is a polynomial ring in the common sum and the elementary symmetric functions of orders two through $p$ in each list. For $p=2$ the skew polynomial $x$ is divisible by the difference of the two second elementary symmetric functions, hence by $\Delta_2$. For $p\ge3$, writing $\delta e_i=e_i(a)-e_i(c)$, we have
+\[
+ \Delta_2=-2\delta e_2,\qquad \Delta_3=-3e_1(a)\delta e_2+3\delta e_3 .
+\]
+The two multipliers are coprime, so divisibility follows again. The quotient $x/\Delta_2$ is self-adjoint and solves both equations at this order. Subtracting its image raises the common lower order. This gives the desired formal recursion.
+
+On pure neutral integrals $j$ acts trivially by commutator. Rescaling the first equation gives the derivation of $J$. Subtracting the corresponding multiple of this equation from the second one and rescaling gives the derivation of $J_5$. On $e_1(t)=0$ the multipliers are $3e_3$ and $5(e_5-e_2e_3)$. They are coprime for $m\ge5$. For $m=3,4$ the only odd-index elementary generator is $e_3$, so negation-odd polynomials are divisible by $e_3$. This settles the neutral equations in the same way.
+
+For the mixed sector let the residuals vanish below order $l$ and write $x=X_l$, $y=Y_l$. The leading multiplier $R$ is a nonzero divisor on \eqref{3.3}, so $x=y$. Reduce the order $l+1$ equation modulo $R$. This gives $\Delta_2 x=0$ there. If $p\ge2$, the quotient ring is a domain and $\Delta_2$ is nonzero in it, so $x$ vanishes modulo $R$.
+
+For $p=1$ the multiplier $\Delta_2$ vanishes modulo $R$. Take the coefficient of order $l+2$, restrict to $R=0$, and project to one charged pair. The terms containing $j$ vanish. So do the term $\ad_S Y_{l+1}$ and the one-pair part of $\ad_C x$. To see why $\ad_{D'}y$ causes no difficulty, first note that this commutator acts on the charged field alone. It preserves multiples of $R$, even if the number of pairs changes. Thus the parts with $p\ge2$ already shown divisible by $R$ contribute zero. At $R=0$ the one-pair part is a charged quadratic integral with neutral coefficients. It is diagonal. Its commutator with a normally ordered charged quartic has exactly two pairs, since commutation with the quadratic multiplies each mode monomial by its energy difference. This proves that the one-pair projection of the term in question is zero. We obtain
+\[
+ (-\tfrac83+1)\,p_3(t)x=0\pmod R\qquad (p=1).
+\]
+For $m\ge3$ this multiplier is nonzero in the quotient. For $m=1,2$ on $R=0$ the two charged variables coincide and the neutral multiset is invariant under negation. Skew-adjointness forces the same vanishing. When $m=1$ this restriction is an evaluation of a polynomial identity. It does not require a physical neutral oscillator of frequency zero.
+
+In every mixed case $x/R$ gives a self-adjoint simultaneous correction. Division by $R$ preserves separate symmetry. The recursion produces finite densities at each order, since every step uses finitely many monomials. For uniqueness take a first nonzero coefficient of a solution of the homogeneous first equation with vanishing quadratic part. In the three sectors the first nontrivial multipliers are $\Delta_2,p_3,R$, respectively, with no kernel in the indicated degrees. The same argument proves the last assertion since a real skew-adjoint integral has no quadratic part.
+\end{proof}
+
+\begin{theorem}\label{6}
+Every prescribed series of quadratic integrals in $\mathcal A((\eta))[[u]]$ is the quadratic part of a unique self-adjoint local series commuting with $B$ and $\mathcal U$. All such series commute pairwise.
+\end{theorem}
+\begin{proof}
+Use $\widehat B/(3H^2)$ and $\mathcal U/H^4$. For a partial solution $P$ through order $u^{k-1}$ let $X,Y$ be the negatives of the order $u^k$ commutator coefficients. The Jacobi identity and lemma~\ref{4} give $[E,X]=[A,Y]$. Lemma~\ref{5} supplies the coefficient at $u^k$ including its prescribed quadratic part. At $k=0$ this argument starts with $X=Y=0$. A commutator of two completed series is skew-adjoint and commutes with $B$. If it has a first nonzero coefficient in $u$, that coefficient commutes with $A$, contrary to lemma~\ref{5}.
+\end{proof}
+
+\section{The eigenlines and the neutral response}
+\subsection{A basis through multiple eigenvalues}
+On the finite set of words at grade $n$, the charged moments separate the signed occupations by interpolation at the distinct nonzero signed frequencies. The odd neutral moments do the same at their squares. Choose a real linear combination of finitely many such quadratic moments with distinct values on all pairs $(w,\nu)$ in the block. This avoids just finitely many proper hyperplanes. Extend it by theorem~\ref{6}, with no higher quadratic terms, to an integral $P$. At $u=0$ it is a sum of a purely charged series with the chosen charged leading term and the original neutral quadratic integral. This follows directly from the pure-sector recursions. No negative powers of $\eta$ enter this initial solution, since the rescaled charged equations start with $\ad_S,\ad_C$.
+
+First diagonalize $P|_{u=0}$ over $\mathbb R[[\eta]]$, then $P$ over $\mathbb F[[u]]$. In either step one solves coefficient by coefficient on the complement of each leading line by dividing by the nonzero differences of its leading eigenvalue and the other ones. The formal norm with constant term one has a unique square root with that leading term. Self-adjointness gives orthogonality. Since $B$ commutes with $P$, every resulting line is invariant under $B$. At $u=0$ the lines are the products in \eqref{2.13}. They can be chosen consistently as the neutral partition varies because the charged part of $P|_{u=0}$ is independent of it. Any other separating combination gives the same lines, by mutual commutativity and the leading labels. The substitution $b\mapsto-b,\ u\mapsto-u$ preserves $B$ and $\mathcal U$, as seen from the coefficients, and also $P$ by uniqueness. It fixes all the leading lines. Hence $E_{w,\nu}$ is even in $u$.
+
+This construction only requires formal series. In particular, it makes no convergence assertion for an infinite family of physical integrals.
+
+\subsection{The coefficient of the shifted level}
+Let $\Pi$ be the full eigenspace projection of $B_0$ at $\lambda=3(H^2j-J)+2X_w$ over $\mathbb F$. A mixed term of $B_1$ changes $j$. A split $a+b\to a,b$ in its neutral term changes $J$ by $-3ab(a+b)$ and preserves the charged vector. Thus $\Pi B_1\Pi=0$, also when other charged labels occur in $\Pi$. For $\psi=|\nu\ra\otimes v_w$ the eigenvector equation at order $u$ determines $(1-\Pi)[u]\Psi_{w,\nu}$. Taking its order-two equation against $\psi$ gives
+\begin{equation}\label{4.1}
+ [u^2] E_{w,\nu}=\la\psi,\big(B_2+B_1(1-\Pi)
+ (\lambda-B_0)^{-1}(1-\Pi)B_1\big)\psi\ra,
+\end{equation}
+where the inverse acts on the complement. The component $\Pi[u]\Psi_{w,\nu}$ drops out. The existence of the simultaneous lines was used before taking this diagonal matrix element.
+
+A pair of mixed transitions must have opposite frequencies. The two oscillator factors give $r n_r$ and $r(n_r+1)$, with the resolvents of \eqref{2.14}. A single mixed transition cannot contribute. In $B_2$ the charged part gives $\la v_w,(C+3V_T)v_w\ra$.
+
+The diagonal of $V_Q$ is
+\[
+ \sum_{s<t}st\big((n_s+1)n_t+n_sn_t\big)
+        +\frac14\sum_s s^2 n_s(n_s-1).
+\]
+Using $j^2$ for the square of the total frequency gives the terms of \eqref{2.15} independent of $H$ and of the charged sector after adding $J$ and multiplying the displayed expression by three. For the two cubic vertices the gap has magnitude $9ab(a+b)$. After taking out $9H^2/4$ the contribution is
+\begin{align*}
+ &4\sum_{a<b}\big(n_a n_b-n_{a+b}(n_a+n_b+1)\big)\\
+ &\hspace{1cm}+\sum_a\big(n_a(n_a-1)-(4n_a+2)n_{2a}\big)
+   =\sum_r n_r(n_r+1)-2j .
+\end{align*}
+Indeed each $n_r n_s$ with $r<s$ cancels against the split $s=r+(s-r)$, with the equal split included in the second sum.
+Together these terms give exactly \eqref{2.15}.
+
+\subsection{From a conserved integral to a response polynomial}
+Let $M=3Hxz+x\partial z-(\partial x)z$, so $[M]_r=M_r$, and define
+\[
+ \G=3H^2\partial-3\partial^3-2\ad_D.
+\]
+A particular extension from theorem~\ref{6} is enough to remove all the frequency denominators from the expansion we need.
+
+\begin{proposition}\label{7}
+There is a self-adjoint charged field series $\mathcal R=\sum_{k\ge1}H^{-k}\mathcal R_k$ without scalar terms such that
+\begin{equation}\label{4.2}
+ \G\mathcal R=\partial M,\qquad \wt(\mathcal R_k)\le k+1 .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Extend $j$ to $\mathcal J$ with all higher quadratic parts zero. Its value at $u=0$ is $j$ itself. In $[u]\mathcal J$, the part with one neutral factor and at least one charged pair can be written uniquely as $[b\mathcal R]_0$ by moving derivatives of $b$ to the other fields. Indeed \eqref{3.3} eliminates the frequency of $b$ and leaves every charged variable free. The adjoint of the integral therefore implies self-adjointness of $\mathcal R$ as a field. Project the equation $[B_0,[u]\mathcal J]+[B_1,j]=0$ to this sector. The coefficients of $b_r$ in its two terms are $-[\G\mathcal R]_r$ and $r M_r$. This proves the field identity by faithfulness. In particular no hypothesis on a physical $b_0$ enters.
+
+Since $\partial$ is injective on the fields without a scalar term, the lowest power of $\eta$ must be one and $\mathcal R_1=xz$. Write $M=3H xz+M^{(0)}$. For $k\ge2$ one obtains, with $\mathcal R_0=0$,
+\[
+ 3\partial\mathcal R_k=
+ \id_{\{k=2\}}\partial M^{(0)}
+ -2[S,\mathcal R_{k-1}]+(3\partial^3+2\ad_{D'})\mathcal R_{k-2}.
+\]
+The right side has weight at most $k+2$ by \eqref{3.2}, since $S,D'$ have weights at most three and four. A nonconstant homogeneous differential polynomial increases its weight by exactly one upon differentiation. Induction gives the claimed bound.
+\end{proof}
+
+\subsection{The moment polynomials}
+\begin{proposition}\label{8}
+For $r>0$ the Laurent coefficient $[H^{-l}](f_r+f_{-r})$ is a polynomial in $r^2$ of degree at most $\lfloor(l+2)/2\rfloor$ for $l\ge0$. For $l=2m$ the coefficient of $r^{2m+2}$ is a number $c_m$ independent of $d,q$ and $v$. These assertions apply to any normalized real eigenvector with a formal power series in $1/H$.
+\end{proposition}
+\begin{proof}
+For $r\ne0$, acting on $v$ in \eqref{4.2} gives
+\[
+ [\mathcal R]_r v=r\big(3r(H^2-r^2)+2X-2D_{d+r,q}\big)^{-1} M_r v .
+\]
+The same equality at $-r$ and adjunction imply
+\begin{equation}\label{4.3}
+ f_r+f_{-r}=\frac1r\la v,[M_{-r},[\mathcal R]_r]v\ra .
+\end{equation}
+The coefficient at order $H^{-a}$ of $M/H$ has weight at most $a+2$. The coefficient at order $H^{-b}$ of $H\mathcal R$ has weight at most $b+2$. By \eqref{3.2} their commutator at opposite modes is polynomial in $r$ of degree at most $a+b+3$, and the coefficient of this highest possible power is scalar. Terms from the Taylor expansion of the eigenvector cannot change this scalar since $\la v,v\ra=1$. After division by $r$ the only possible negative power is $r^{-1}$. Equation \eqref{4.3} holds at all positive and negative integers and is even, so that power and all odd powers vanish. For $l=2m$ the leading scalar is obtained by taking the charged vacuum.
+\end{proof}
+
+
+\section{Strict positivity of the leading coefficients}
+Let $f_r^{\rm vac}$ denote \eqref{2.14} on the empty charged word. Then $f_{-r}^{\rm vac}=0$ for $r>0$. The exchange of $x$ and $z$ sends $H$ to $-H$ and changes the sign of $M$ with this substitution. Thus the vacuum response is even in $H$. We prove
+\begin{theorem}\label{9}
+The universal coefficients of proposition~\ref{8} satisfy
+\begin{equation}
+ c_0=\tfrac12,\qquad c_1=\tfrac15,\qquad
+ 6^m c_m-6^{m-1}c_{m-1}\ge \tfrac4{35}\quad (m\ge2).
+ \label{5.1}
+\end{equation}
+\end{theorem}
+
+\subsection{A bound uniform in the grade}
+\begin{lemma}\label{10}
+On every $\CC_{r,q}$, $r>0$, one has $-2D'\le \frac{10}{3}r^3\id$.
+\end{lemma}
+\begin{proof}
+The matrix of $-2D'=2r^2+2(C-r)/3+4V_T$ in the monomial basis has nonnegative entries. Let $p=1/3$ and take the strictly positive vector whose coordinate on a word $w$ is
+\[
+ b(w)=\prod_{\sigma=\pm}\prod_{l\ge1}
+        \frac{(\sqrt p/l)^{m_l^\sigma}}{m_l^\sigma!}.
+\]
+Write $a,b$ for the total frequencies of the positive and negative species, $a+b=r$, and $U_\pm=\sum_l l^2 m_l^\pm$, $U=U_++U_-$. We use $b(w)$ only with its argument to avoid confusion with the number $b$.
+
+Acting by $T_s$ on this vector gives $r-s+(s-1)p$ times the same vector of grade $r-s$. Indeed a frequency shift contributes the sum of the frequencies in the destination word, and each of the $s-1$ possible pair annihilations contributes $p$. For $T_{-s}$ the quotient of an output coordinate by $b(w)$ is
+\[
+ \sum_{l>s}l(m_l^++m_l^-)+\frac1p\sum_{i+j'=s}i j' m_i^+m_{j'}^- .
+\]
+Multiplying and summing in $s$ gives the coordinate ratio for $-2D'$,
+\begin{align*}
+ &2r^2+\tfrac23(C-r)+4(r-p)(U-r)+2(p-1)(C-U)\\
+ &\qquad+\tfrac4p\big((r-p)ab+(p-1)(bU_++aU_-)\big).
+\end{align*}
+At the chosen $p$ this is
+\[
+ -\tfrac23 C+4(a-b)(U_+-U_-)+12r ab-2r^2+\tfrac23r-4ab .
+\]
+Suppose $a\ge b$, exchanging species if necessary. Set $x=a/r$, $y=U_+/r^2$. Then $0\le y\le x^2$ and $C/r^3\ge y^2/x$ by Cauchy--Schwarz. After division by $r^3$ the ratio is bounded by
+\[
+ -2y^2/(3x)+4(2x-1)y+12x(1-x).
+\]
+For $1/2\le x\le3/5$ the unrestricted maximum in $y$ is $3+3(2x-1)^3$. For $3/5\le x\le1$ the constrained maximum is at $y=x^2$ and equals $22x^3/3-16x^2+12x$. This polynomial is increasing and takes value $10/3$ at one. The positive vector bound on the spectral radius, or the maximum row sum after diagonal similarity by $b(w)$, proves the claim.
+\end{proof}
+
+\subsection{A positive measure for the vacuum response}
+Choose an orthonormal real basis of $\CC_{r,0}$, $r\ge2$. Define
+\begin{align}
+ A&=\id+\frac{2D'}{3r^3},\qquad B_c=-\frac{2S}{3r^2},\nonumber\\
+ v_0&=\frac{3T_{-r}|0\ra}{\sqrt{3r^3}},\qquad
+ w_0=\frac{(M_r-3HT_{-r})|0\ra}{r\sqrt{3r^3}} .
+\end{align}
+The charged pencil is still linear in $H$, but the resolvent in \eqref{2.14} is quadratic. With $\zeta=H/r$ it takes the form
+\begin{equation}\label{5.3}
+ \frac{f_r^{\rm vac}(r\zeta)}{r^2\zeta}
+  =(v_0+w_0/\zeta)^t(\zeta\id-B_c-A/\zeta)^{-1}(v_0+w_0/\zeta).
+\end{equation}
+By lemma~\ref{10}, $A\ge-\id/9$. The pair $x_{-i}z_{-(r-i)}$ has squared norm $i(r-i)$. Summing these norms, and then their products with $(r-2i)^2$, gives
+\begin{equation}
+ \|v_0\|^2=\frac{r^2-1}{2r^2}\le\tfrac12,\qquad
+ \|w_0\|^2=\frac{(r^2-1)(r^2-4)}{90r^4}\le\tfrac1{90}.
+\end{equation}
+
+Put $\delta=1/6$, $\tau=1/5$ and set
+\[
+ g(\zeta)=\frac{f_r^{\rm vac}(r\zeta)}{r^2\zeta}+\frac{\tau}{\zeta}.
+\]
+For $\mathrm{Im}\,\xi>0$ take $\zeta$ solving $\xi=\zeta+\delta/\zeta$ with $|\zeta|>\sqrt\delta$. This branch lies in the upper half-plane and is asymptotic to $\xi$ at infinity. Consider the matrix
+\[
+ \mathcal P(\zeta)=
+ \begin{pmatrix}
+ -\tau/\zeta &(v_0+w_0/\zeta)^t\\
+ v_0+w_0/\zeta &\zeta\id-B_c-A/\zeta
+ \end{pmatrix}.
+\]
+Multiplying its Hermitian imaginary part by $|\zeta|^2/\mathrm{Im}\,\zeta$ gives
+\[
+ \begin{pmatrix}
+ \tau&-w_0^t\\-w_0&|\zeta|^2\id+A
+ \end{pmatrix}>0
+\]
+because $\tau(\delta-1/9)=1/90$. The lower block of $\mathcal P$ is invertible. Testing on a vector with first coordinate one and lower coordinates chosen to cancel the lower row shows that the Schur complement $-g(\zeta)$ has positive imaginary part. Hence by the Herglotz representation theorem \cite{GT}
+\begin{equation}\label{5.5}
+ g(\zeta)=\int_{\mathbb R}\frac{\dd\mu_r(t)}{\xi-t},
+ \qquad \mu_r\ge0,\qquad
+ \mu_r(\mathbb R)=\tau+\|v_0\|^2\le\tfrac7{10}.
+\end{equation}
+The function is real analytic on the real axis outside a compact interval, so the measure is supported on a compact set by the inversion formula. The expansion at infinity has no constant or linear term and gives the stated mass.
+
+\subsection{Propagation from two coefficients}
+Write $h_m(r)=[\zeta^{-2m-1}]g(\zeta)$. With $U_l^{\rm Ch}$ and $T_l^{\rm Ch}$ the Chebyshev polynomials of the second and first kind respectively, the generating series in \eqref{5.5} gives
+\[
+ \delta^{-m}h_m(r)=\int U_{2m}^{\rm Ch}(t/(2\sqrt\delta))\,\dd\mu_r(t).
+\]
+Subtract the preceding equation at $m-1$ and use $U_l^{\rm Ch}-U_{l-2}^{\rm Ch}=2T_l^{\rm Ch}$. For $m\ge2$ one has $T_{2m}^{\rm Ch}(x)\ge T_4^{\rm Ch}(x)-2$ on $\mathbb R$. On $[-1,1]$ this follows from the cosine formula, and outside that interval the even orders are increasing by the hyperbolic cosine formula. We obtain
+\begin{equation}\label{5.6}
+ 6^m h_m(r)-6^{m-1}h_{m-1}(r)
+     \ge36h_2(r)-6h_1(r)-4\mu_r(\mathbb R).
+\end{equation}
+
+\begin{proof}[Proof of theorem~\ref{9}]
+For each $m\ge1$, proposition~\ref{8} implies
+\[
+ h_m(r)=r^{-2m-2}[H^{-2m}]f_r^{\rm vac}(H)\longrightarrow c_m .
+\]
+The leading constant $c_0=1/2$ follows from $\|v_0\|^2$. For the next two coefficients we need only the charged spaces of grades one to four, of dimensions $0,1,2,4$. Directly from \eqref{2.8}--\eqref{2.14}, with $s=H^2$, the four responses are
+\begin{align*}
+ 0,\quad \frac{3s}{2(s-2)},\quad
+ \frac{4(3s^2-18s-1)}{3s^2-30s+59},\quad
+ \frac{3(5s^3-106s^2+496s+64)}{2(s-10)(s^2-18s+48)} .
+\end{align*}
+For example the grade-four basis consists of $x_{-i}z_{i-4}$ for $1\le i\le3$ and $x_{-1}^2z_{-1}^2$, with the vacuum suppressed. Interpolating in $r^2$ is exact by proposition~\ref{8}, giving
+\[
+ [H^{-2}]f_r^{\rm vac}=(r^4-1)/5,\qquad
+ [H^{-4}]f_r^{\rm vac}=4r^6/35-2r^2/5+2/7 .
+\]
+Thus $36c_2-6c_1=102/35$. Passing to the limit in \eqref{5.6} with the uniform mass bound gives $102/35-14/5=4/35$. This proves \eqref{5.1}.
+\end{proof}
+
+
+\subsection{Recovery of the neutral partition}
+\begin{proof}[Completion of the proof of theorem~\ref{2}]
+Suppose two vectors $\nu,\nu'$ have the same $j,J$ and the same function \eqref{2.15} for a fixed $v$. Put
+\[
+ \Delta_k=\sum_{r>0}r^{2k+1}(n_r-n'_r).
+\]
+The hypotheses give $\Delta_0=\Delta_1=0$. Take $[H^{-2m}]$ in the difference of \eqref{2.15}, for $m\ge1$. All purely neutral terms disappear, as do all terms independent of the occupation vector. Proposition~\ref{8} gives
+\[
+ c_m\Delta_{m+1}+\sum_{k=0}^m b_{mk}(v)\Delta_k=0 .
+\]
+The coefficient $c_m$ is positive by theorem~\ref{9}, so every $\Delta_k$ vanishes. The numbers $r^2$ are distinct on the finite support of the difference. Inverting the corresponding Vandermonde matrix gives $r(n_r-n'_r)=0$ there. The eigenline construction and the calculation of the shifted-level coefficient above give the stated expansion.
+\end{proof}
+
+\subsection{An example with a neutral resonance}
+Consider the two multisets of positive frequencies
+\[
+ \{1,5,8,12\},\qquad \{2,3,10,11\}.
+\]
+Both have sum $26$ and sum of cubes $2366$. They have equal sums of squares, and all occupied frequencies have population one. Thus the explicit purely neutral terms of \eqref{2.15} agree. The first difference in their charged transition terms at negative powers of $H$ is $(284726-261326)H^{-2}/5=4680H^{-2}$. This illustrates how a contribution through charged intermediate states resolves a neutral resonance.
+
+\section{Comparison of different charged words}
+\subsection{Constraints from the first two level coefficients}
+Use $P_l,J_l$ from \eqref{3.4} and set
+\begin{equation}
+ B_l(w)=\sum_{a\ne0}a^l m_a(m_a+1),\qquad
+ N_l(\nu)=\sum_{r>0} r^l n_r(n_r+1).
+\end{equation}
+To avoid a clash with the coefficients of the pencil, in this section $B_l(w)$ always carries a word argument. For two labels a prefixed $\Delta$ denotes the first value minus the second.
+
+\begin{proposition}\label{11}
+If the single eigenvalues in \eqref{2.13} coincide identically, then $j,d,S$ agree and
+\begin{align}
+ 2\Delta B_2(w)-\tfrac83\Delta C-3\Delta J&=0,& \Delta N_0&=0,\nonumber\\
+ \Delta C+3\Delta J-\tfrac94\Delta N_2&=0,&
+ \Delta\big(5P_4-6 B_3(w)\big)&=0 . \label{6.2}
+\end{align}
+In addition all strictly negative powers of $H$ have the same coefficients in $X_w$ and $X_{w'}$.
+\end{proposition}
+\begin{proof}
+The diagonal of $[x^2z^2]_0$ at $w$ is $2d^2-B_2(w)$. Distinct signed frequencies contribute $4|ab|m_a m_b$ per unordered pair and equal frequencies contribute $a^2 m_a(m_a-1)$. Hence
+\begin{equation}\label{6.3}
+ X_w=-HS+x_0+\eta\tau_1+\eta^2\tau_2+O(\eta^3),\qquad
+ x_0=(d-4C)/3-2d^2+B_2(w).
+\end{equation}
+Comparison at $u=0$ gives the restrictions at order zero in $u$ and equality of the negative-power coefficients.
+
+The more informative expansion at order $u^2$ is
+\begin{align}
+ Z(v_w,\nu)
+ &=\tfrac94 H^2(N_0-2j)+C+3j^2+3J-\tfrac94 N_2+6dj-\tfrac12 j\nonumber\\
+ &\quad+\eta\left((4d+\tfrac23-24j)S+\tfrac{10}3P_4-4B_3(w)\right)+O(\eta^2).
+ \label{6.4}
+\end{align}
+We give the details of the inverse-weight term. Put $T^\uparrow=T_{-r}$, $T^\downarrow=T_r$ for $r>0$. Let $A_r^\uparrow,A_r^\downarrow$ denote the sums over the corresponding transitions from the normalized word $w$, each squared matrix element of $T^\uparrow,T^\downarrow$ multiplied by $(S_{\rm out}-S_w)/r$. The mode identity
+\[
+ M_{\pm r}=3H T_{\mp r}\mp [S,T_{\mp r}]/r
+\]
+follows on each pair of frequencies. Expanding the inverse in \eqref{2.14} gives
+\begin{align*}
+ r f_r&= 3\la v_w,T_rT_{-r}v_w\ra-4\eta A_r^\uparrow+O(\eta^2),\\
+ r f_{-r}&=-3\la v_w,T_{-r}T_r v_w\ra-4\eta A_r^\downarrow+O(\eta^2).
+\end{align*}
+In each correction the two vertices together supply half of the coefficient and the resolvent supplies the other half. Keeping the full vector in the leading terms cancels $3\la V_T\ra$ in \eqref{2.15}. The difference of the two leading products is the scalar $2rd+(r^3-r)/6$ on grade $d$, by the oscillators. Also $\la v_w,Cv_w\ra=C(w)+O(\eta^2)$ by normalization.
+
+The sum $A_r^\uparrow+A_r^\downarrow$ is the normalized diagonal of $[T_r,[S,T_{-r}]]/r$, which equals $6r S$. For a positive charged frequency $a$, the one-particle coefficient is
+\[
+ a(a+r)(2a+r)-a(a-r)(2a-r)=6ra^2.
+\]
+For $a<r$ the second term comes from pair creation. Exchanging the species negates it together with the first term, and the vacuum contribution vanishes by exchange symmetry. Finally
+\begin{align*}
+ \sum_{r>0} A_r^\downarrow
+ &=-\sum_{a<b}(a+b)|ab|m_am_b
+   -\sum_{a}\operatorname{sgn}(a)|a|m_a\sum_{i=1}^{|a|-1}i(|a|+i)\\
+ &=-d S+B_3(w)-\tfrac56P_4-\tfrac16S .
+\end{align*}
+The first sum includes a downward shift to an occupied lower frequency of the same sign and annihilation of a pair of opposite signs. The second sum counts the remaining part of each downward shift. Using these identities in \eqref{2.15} yields \eqref{6.4}. Comparison proves \eqref{6.2}.
+\end{proof}
+
+\subsection{Scattering in the charged pencil}
+Let $V=D'$ in the normalized charged basis. In the next formulas $w$ denotes the normalized basis vector when used as an argument of an operator. Define
+\[
+ y_z=\begin{cases}
+ V_{zw}/(S_z-S_w),&S_z\ne S_w,\\
+ 0,&S_z=S_w.
+ \end{cases}
+\]
+Then
+\begin{equation}\label{6.5}
+ \tau_1=\la w,Vy\ra,\qquad \tau_2=\la y,(V-x_0)y\ra .
+\end{equation}
+To justify the second expression at a multiple slope, project onto the entire eigenspace of $S$ at $S_w$, with projection $P$. A nontrivial move of the quartic corresponds to two pairs of signed integers with equal sums but unequal sums of squares. Indeed equality of both fixes the unordered pair. Thus $PVP$ is diagonal. Normalize the leading $w$ coordinate of the eigenvector to one. Its first correction is $y+z$ with $Pz=z$ and $z_w=0$. In the equation for $\eta D=-S+\eta V$, at order two we have
+\[
+ (PVP-x_0)z+PVy=\tau_1 w.
+\]
+The component of the second vector correction outside $P$ is $(S-S_w)^{-1}(1-P)(V-x_0)(y+z)$. The third-order eigenvalue therefore equals $\la y,(V-x_0)y\ra+\la y,Vz\ra$. In fact the last term vanishes. We now use locality of the auxiliary integrals to prove this.
+
+In the charged sector choose the separating combination at $u=0$ used for \eqref{2.13}, denoting it by $P^{(0)}+\eta P^{(1)}+\cdots$ with a quadratic leading term. By commutativity with $D$,
+\[
+ [S,P^{(1)}]=[D',P^{(0)}].
+\]
+The right side is quartic. The commutator with $S$ is injective on each local sector of at least two pairs. Thus $P^{(1)}$ is at most quartic, and its restriction to equal slopes is diagonal by the two-pair argument. The distinct eigenvalues of $P^{(0)}$ now give $z=0$ by the first-order eigenvector equation. This proves \eqref{6.5} without a simplicity assumption.
+
+\begin{theorem}\label{12}
+Put $L_a=\sum_{i=1}^{|a|-1}i^{-2}$ for $a\ne0$. Define
+\begin{align*}
+ F(a)&=4\operatorname{sgn}(a)a^2\left(a^2 L_a-(|a|-1)(5|a|+2)/3\right),\\
+ G(a,a)&=4\operatorname{sgn}(a)a^2\left(a^2 L_a-|a|+1\right),\\
+ T(a,b)&=\frac{4a^2|b|(2a-b)}{(a-b)^2},\qquad a\ne b,\\
+ G(a,b)&=T(a,b)+T(b,a)-8|ab|(a+b),\qquad a\ne b.
+\end{align*}
+Then
+\begin{align}
+ \tau_1(w)={}&\sum_a \left(m_aF(a)+\binom{m_a}2G(a,a)\right)
+ +\sum_{a<b}m_am_bG(a,b)\nonumber\\
+ &+\sum_{a\ne b}\binom{m_a}2m_bT(a,b).\label{6.6}
+\end{align}
+\end{theorem}
+\begin{proof}
+Use $X_a=x_{-a}$ and $Z_a=z_a$, so $[Z_a,X_b]=a\delta_{ab}$. In the quartic each transition is $X_cX_eZ_aZ_b$ with $a+b=c+e$, up to normal ordering. Exclude $\{a,b\}=\{c,e\}$. The two lists are then disjoint and the slope difference is $2(c-a)(c-b)$. Distinct unordered transitions from one occupation word lead to distinct outputs, since the change in each occupation determines the exponent of $X$ or $Z$ there.
+
+Average the polynomial in the occupations in the first formula of \eqref{6.5} over independent geometric variables of means $s_a$, with only finitely many nonzero means. This is an invertible operation on polynomials, since $\binom{m_a}{l}$ has mean $s_a^l$. Equivalently one can use it coefficientwise as a formal generating function. Put
+\[
+ p_a=\max(a,0)+|a|s_a,\qquad q_a=\max(-a,0)+|a|s_a .
+\]
+The mean squared action of $X_a^l$ is $l!p_a^l$ and that of $Z_a^l$ is $l!q_a^l$, by the factorial moments of a geometric variable. The number of orderings of the two lists is $4/((1+\delta_{ab})(1+\delta_{ce}))$. Squaring this multiplicity, applying the factorial moments and passing back to ordered indices gives
+\begin{equation}\label{6.7}
+ \mathbb E\tau_1=
+ 2\sum_{\substack{a+b=c+e\\\{a,b\}\ne\{c,e\}}}
+       \frac{q_a q_b p_c p_e}{(c-a)(c-b)} .
+\end{equation}
+Terms with an index zero vanish. In any fixed coefficient, the indices not carrying an $s$ variable are bounded by conservation, since they enter as negative inputs or positive outputs. Thus the sums are finite.
+
+The fourth-degree terms cancel on exchanging the two lists. At degree three the same exchange uses $p_e-q_e=e$, giving
+\[
+ 4\sum_{a,b,c:\ c\ne a,b}
+ |abc|s_as_bs_c\frac{a+b-c}{(c-a)(c-b)} .
+\]
+Here $a,b$ are ordered. For distinct $a,b,c$ the cyclic sum vanishes by interpolation of the linear polynomial $a+b+c-2x$ on three points. The repeated case gives $T(a,c)$ and a triple repetition is excluded.
+
+For the coefficient of $s_a$ with $a>0$ the sum is
+\[
+ -4a\sum_{i,j\ge1,\ i+j<a}\frac{(a-i-j)ij}{(a-i)(a-j)}=F(a).
+\]
+For clarity, substitute $l=a-i$, $k=a-j$. On $1\le l,k<a$, $l+k>a$ let $H_*=\sum_{l<a}1/l$ with positive lower limit. The sums of $1/l$, $k/l$ and $1/(lk)$ over the triangle are respectively
+\[
+ a-1-H_*,\qquad a(a-1-H_*)-a(a-1)/4,\qquad L_a-2H_*/a .
+\]
+The last identity follows by subtracting $\sum_{l+k\le a}1/(lk)=2\sum_{s=2}^a s^{-1}\sum_{i=1}^{s-1}1/i$ from $H_*^2$. Expansion of $(l+k-a)(a/l-1)(a/k-1)$ and $\sum(l+k-a)=\binom a3$ give the stated result. The coefficient of $s_a^2$ is
+\[
+ 2a^2\sum_{1\le i<2a,\ i\ne a}\frac{i(2a-i)}{(i-a)^2}=G(a,a).
+\]
+All coefficients change sign under simultaneous reversal of the charged frequencies.
+
+For distinct $a>b$ it therefore suffices to treat $P=a+b>0$, as the answer at $P=0$ vanishes by symmetry. Write $D_*=a-b$. The coefficient of $s_as_b$ divided by $4|ab|$ is
+\[
+ \sum_{\substack{1\le i<P\\i\ne a,b}}
+ \left(-1+\frac{ab}{(i-a)(i-b)}\right)
+ -\frac2{D_*}\sum_{\substack{1\le j<D_*\\j\ne-b}}
+ \left(a-j-\frac{ab}{b+j}\right).
+\]
+These terms have the two selected slots on the same and on opposite sides, respectively. Use
+$1/((i-a)(i-b))=(1/(i-a)-1/(i-b))/D_*$. The harmonic sums cancel except for endpoints. For $b>0$ the first sum is
+$3-P+2ab(-H_{a-1}+H_{b-1}+1/D_*)/D_*$,
+where $H_l=\sum_{i=1}^l 1/i$.
+For $b<0$ it is
+$1-P+2ab(-H_{a-1}+H_{-b})/D_*$.
+Including the second sum gives, respectively,
+\[
+ -2P+2+2ab/D_*^2,\qquad -2P+2P/D_* .
+\]
+Both expressions equal $G(a,b)/(4|ab|)$. The constant term of \eqref{6.7} vanishes by conservation. Undoing the geometric average proves \eqref{6.6}.
+\end{proof}
+
+\subsection{A bound on the excess charged grade}
+\begin{theorem}\label{13}
+For arbitrary $n,q$ every branch of $B$ with $d-|q|\le 42$ is generically simple and distinct from all other branches of the block. In particular the full $\HH_{n,q}$ has generically simple spectrum for $n-|q|\le42$.
+\end{theorem}
+\begin{proof}
+We give a finite integer and rational computation, including the elimination of the unbounded parameter. The unitary substitution $x\leftrightarrow z$, $b\mapsto-b$ sends $H$ to $-H$ in the pencil and reverses $q$. It suffices to take $q\ge0$. Put $h=d-q$. Remove all copies of $+1$ from the charged word. The remaining multiset $x$ has
+\[
+ \sum_{a\in x}(|a|-\operatorname{sgn}(a))=h,\qquad
+ e=e_x=\sum_{a\in x}|a|.
+\]
+At cost $i$ there is one positive mode $i+1$ and, for $i\ge2$, one negative mode $1-i$. All such multisets are finite in number. The original word is $x$ augmented by $d-e$ copies of $+1$, where $d\ge \max(e,h)$ is an integer. Define
+\begin{align*}
+ s&=P_2(x)-e,\quad c=P_3(x)-e,\quad b=B_2(x)+e^2-e,\\
+ a_*&=5(P_4(x)-e)+6(B_2(x)-B_3(x)).
+\end{align*}
+On restoring the omitted copies the values of $S,C,B_2(w)$ and $5P_4-6B_3(w)$ become
+\begin{equation}\label{6.8}
+ d+s,\quad d+c,\quad d^2+d-2ed+b,\quad
+ -6d^2-d+12ed+a_*-6b .
+\end{equation}
+Here $a_*$ is the restored value of $5(P_4-d)+6(B_2-B_3)$.
+
+In a collision, $\Delta J$ and $\Delta C$ are multiples of six. The third relation of \eqref{6.2} forces $9\mid\Delta C$, hence $18\mid\Delta C$. The first then gives $12\mid\Delta J$ since $\Delta B_2(w)$ is even. The last implies $\Delta a_*=6\Delta B_2(w)$, so $\Delta a_*-8\Delta c=9\Delta J$. Two such words therefore agree in the following three quantities
+\begin{equation}\label{6.9}
+ (s,\ c\bmod18,\ (a_*-8c)\bmod108).
+\end{equation}
+For two distinct multisets with this key we require
+\begin{equation}\label{6.10}
+ 12\Delta e\,d=6\Delta b-\Delta a_*,\qquad d\ge\max(h,e_x,e_{x'}).
+\end{equation}
+This gives no solution, one integer, or all integers above the lower endpoint.
+
+Formula \eqref{6.6} on the restored word is a polynomial in $d$ of degree at most two. Explicitly, with $m=d-e$ and the other occupations those of $x$, it equals
+\begin{equation}\label{6.11}
+ \tau_1(x)+m\sum_{a\in x}^{\rm distinct}
+  \left(m_aG(1,a)+\binom{m_a}2 T(a,1)\right)
+ +\binom m2\sum_{a\in x}^{\rm distinct} m_a T(1,a) .
+\end{equation}
+The absence of a contribution entirely from the omitted copies follows also from the lack of a downward transition on such a word.
+
+We specify the enumeration in detail. In each row of table~\ref{tab:1} we include a multiset once, by visiting increasing costs, positive before negative at a given cost, and choosing multiplicities between zero and the remaining budget divided by the cost, rounded down. We compare all unordered pairs of distinct multisets in each class \eqref{6.9} at fixed $h$. The singletons and families are the surviving cases of \eqref{6.10}. For a singleton we evaluate the difference of \eqref{6.11} at its integer. For a family we clear denominators and find all integer roots above the endpoint. For $A d^2+B d+C$ with $A\ne0$ test whether $B^2-4AC$ is a nonnegative square and whether each numerator $-B\pm\sqrt{B^2-4AC}$ is divisible by $2A$. For $A=0$ test linear divisibility or the two constant cases. No family gave the zero polynomial. We obtain $35\,311$ residual pairs with an assigned grade. All have $q=0$ and both words invariant under simultaneous reversal of their signs.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{rrrrrr}
+\toprule
+$h$ & Multisets & Pairs in \eqref{6.9} & Singletons & Families & Equal $\tau_1$\\
+\midrule
+0--15 & $3\,956$ & $897$ & $348$ & $10$ & $16$\\
+16--25 & $125\,556$ & $382\,452$ & $103\,865$ & $1\,313$ & $306$\\
+26--30 & $459\,616$ & $5\,241\,578$ & $1\,240\,088$ & $7\,635$ & $1\,404$\\
+31--35 & $1\,819\,530$ & $64\,833\,134$ & $13\,865\,978$ & $40\,101$ & $3\,229$\\
+36--39 & $4\,570\,072$ & $414\,730\,395$ & $82\,808\,657$ & $126\,932$ & $8\,754$\\
+40--42 & $8\,039\,570$ & $1\,478\,912\,435$ & $282\,104\,179$ & $264\,961$ & $21\,602$\\
+\midrule
+Total & $15\,018\,300$ & $1\,964\,100\,891$ & $380\,123\,115$ & $440\,952$ & $35\,311$\\
+\bottomrule
+\end{tabular}
+\caption{Charged enumeration. The last column counts pairs with their integer grades after the root test. No pair in that column has equal $\tau_2$.}
+\label{tab:1}
+\end{table}
+
+The integer workload can be reduced by testing \eqref{6.11} first modulo $1\,000\,003$, prime by trial division. All frequencies are of absolute value at most $43$, so every denominator in \eqref{6.11} is a unit there. For families one can discard a nonsquare discriminant or a nonzero constant reduction. These tests only reject. In particular a polynomial vanishing identically modulo the prime passes to the rational test. This leaves $27\,624$ singleton and $224\,841$ family tests over $\Q$.
+
+For the last comparison we use \eqref{6.5}. Here are complete evaluation rules that do not require a full matrix. In the unnormalized monomial basis let $g_w$ be the squared norm. For $r>0$, $T_r$ replaces a letter $a$ with $|a|>r$ by $a-\operatorname{sgn}(a)r$ with coefficient $|a|m_a$ or removes a pair $a>0>b$, $a-b=r$, with coefficient $|ab|m_am_b$. Sum over all choices of distinct values. Use the adjoint for $T_{-r}$. Form the column
+\[
+ Vw=\big((d-C)/3-d^2\big)w-2\sum_{r>0} T_{-r}T_rw ,
+\]
+with $w$ now an unnormalized monomial. Set $y_z=(Vw)_z/(S_z-S_w)$ away from the diagonal and zero on it, omitting zero entries. Compute
+\[
+ \tau_2(w)=\frac{1}{g_w}
+ \left(\sum_z g_z y_z^2\big((d-C_z)/3-d^2-x_0\big)
+       -2\sum_{r>0}\sum_z g_z\big((T_r y)_z\big)^2\right).
+\]
+The $3\,438$ distinct words in the final comparisons give zero equalities among the indicated pairs. As checks, the same columns recover \eqref{6.6} exactly, and the first three differences in absolute value, at $h=8$, are
+\[
+ \frac{13324}{27},\qquad \frac{20006}{27},\qquad \frac{6682}{27} .
+\]
+Every operation of this finite proof is now specified by the cost recursion, the grouping test and the displayed arithmetic. Thus distinct charged words in the range cannot yield equal eigenvalues. For equal words apply theorem~\ref{2}. Different charged grades were already separated at order $H^2$.
+\end{proof}
+
+\section{Conclusion}
+The critical pencil admits a formal commuting family whose quadratic data can be chosen freely. This gives a choice of eigenlines through multiple critical roots. The first correction of the original spin-three integral on each such line resolves the neutral sector by a positive triangular moment calculation. Between different charged words, the first inverse-weight correction contains single-frequency and pair contributions, with a cubic term supported only on repeated frequencies. Together with the next correction it gives the separation range in theorem~\ref{13}.
+
+The unrestricted conjecture still requires ruling out identical values of the original integral for two different charged words of arbitrary excess grade. A degeneracy of the charged pencil alone would not disprove the conjecture. Higher powers of the shifted level can separate branches with coincident critical values. Conversely, the ability to distinguish the words by additional formal integrals does not imply that the spin-three integral generates those integrals.
+
+\appendix
+\section{A finite commutator certificate}\label{app:A}
+We specify the full coefficients and an evaluation rule over $\Q$. An entry
+$(h;I,J,K;c)$ in the block indexed by $i$ represents
+\[
+ c\,u^i H^h\left[
+ \prod_{\alpha\in I}\partial^\alpha x
+ \prod_{\beta\in J}\partial^\beta z
+ \prod_{\gamma\in K}\partial^\gamma b\right]_0 .
+\]
+Each digit in a list is one derivative order, including each occurrence of zero. A dash means the empty list. All products are fully normally ordered. The integral $\mathcal U$ is the sum of all the entries.
+
+Table~\ref{tab:2} lists the terms. Take a left term of \eqref{3.5} and a right entry of the table. Form every nonempty matching between labelled slots on the two sides pairing $x$ with $z$ or $b$ with $b$. Ignore matchings exhausting either list of fields, since a zero mode with only positive or only negative indices is impossible. Let $s$ be the sum of the signed grade changes of the unmatched left slots. For each matched pair with derivative orders $(l_i,r_i)$ put $d_i=1+l_i+r_i$. Define
+\begin{equation}\label{A.1}
+ C(s)=\sum_{\substack{p_1+\cdots+p_k=s\\p_i\ge1}}\prod_i p_i^{d_i}
+ \quad(s\ge0),\qquad D_*=\sum_i(d_i+1)-1 .
+\end{equation}
+This is a polynomial of degree at most $D_*$. Indeed its generating function is the product over $i$ of $(z\partial_z)^{d_i} z/(1-z)$. The numerator has degree at most $D_*$ over $(1-z)^{D_*+1}$. Coefficient extraction by binomial polynomials is valid down to $s=0$. Also $C(-s)=(-1)^{D_*}C(s)$. To see this, replacing $z$ by $1/z$ multiplies the product by $(-1)^{D_*+1}$, since all $d_i>0$. For any polynomial $C$ with $C(0)=0$, the expansion at infinity of $\sum_{s>0}C(s)z^s$ is $-\sum_{s>0}C(-s)z^{-s}$ by differentiating the geometric series.
+
+For $s>0$ the contraction in the left-right product gives $(-1)^{\sum l_i} C(s)$. For $s<0$ the reversed product enters the commutator with a minus sign and gives the very same polynomial by parity. Multiply by the derivatives of the unmatched slots, that is by their signed frequencies raised to their indicated orders, and by the coefficients of the two input terms. Average over all permutations of the external variables in each species. Substitute the last signed frequency by the negative sum of the others. Collect equal monomials including powers of $u$ and $H$. The rule follows directly from the oscillator commutators and is independent of any choice of representatives modulo derivatives.
+
+For reproducibility, interpolate \eqref{A.1} on $0,\ldots,D_*$ with forward differences and expand powers of $s$ by the multinomial theorem. The counts of labelled matchings of sizes one, two and three are $4638,4494,2590$. If one first collects the sorted derivative lists before imposing total frequency zero, the counts of nonzero terms in degrees $0,\ldots,6$ of $u$ are
+\[
+ (111,191,307,292,322,247,182).
+\]
+After the substitution the counts are $(0,0,0,0,0,0,0)$. Applying the same permutation average and substitution to the table minus its adjoint also gives zero. In the latter test the adjoint exchanges $I,J$ and multiplies by $(-1)^{\sum I+\sum J+\sum K}$. This verifies lemma~\ref{4}.
+\begin{table}[p]
+\centering\small
+\setlength{\tabcolsep}{2.6pt}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{@{}rrcccr@{\quad}rrcccr@{\quad}rrcccr@{}}
+\toprule
+$i$&$h$&$I$&$J$&$K$&$c$&$i$&$h$&$I$&$J$&$K$&$c$&$i$&$h$&$I$&$J$&$K$&$c$\\
+\cmidrule(r){1-6}\cmidrule(r){7-12}\cmidrule{13-18}
+0&4&--&--&00&$1/2$&1&0&00&00&1&$-2/5$&3&1&0&0&000&$5/2$\\
+0&2&--&--&11&$4/3$&1&0&00&01&0&$-8/5$&3&0&0&0&001&$3/2$\\
+0&0&--&--&22&$5/6$&2&0&--&--&00&$7/540$&3&0&0&0&1&$7/36$\\
+0&0&0&0&--&$76/375$&2&2&--&--&0000&$11/8$&3&1&0&0&2&$49/12$\\
+0&1&0&1&--&$4/15$&2&0&--&--&0011&$25/12$&3&0&0&0&3&$7/6$\\
+0&0&0&2&--&$-52/75$&2&0&--&--&11&$161/360$&3&0&0&1&0&$7/18$\\
+0&2&0&2&--&$8/15$&2&2&--&--&11&$-55/24$&3&0&0&1&000&$1$\\
+0&1&0&3&--&$-128/75$&2&0&--&--&22&$-1519/900$&3&1&0&1&1&$7/2$\\
+0&0&0&4&--&$524/375$&2&0&0&0&00&$1/3$&3&0&0&1&2&$7/2$\\
+0&0&00&00&--&$-4/5$&2&2&0&0&00&$3$&3&1&0&2&0&$7/2$\\
+0&1&00&01&--&$-8/5$&2&1&0&0&01&$3$&3&0&0&2&1&$7/2$\\
+0&0&00&02&--&$104/25$&2&0&0&0&02&$-43/15$&3&0&0&3&0&$7/3$\\
+0&0&00&11&--&$48/25$&2&0&0&0&11&$-47/30$&3&1&00&00&0&$5/2$\\
+0&0&000&000&--&$16/15$&2&1&0&1&--&$7/18$&3&0&00&00&1&$1/2$\\
+0&0&11&00&--&$-56/25$&2&1&0&1&00&$3$&3&0&00&01&0&$2$\\
+1&3&--&--&000&$4/3$&2&0&0&1&01&$-8/5$&4&0&--&--&000000&$5/48$\\
+1&1&--&--&011&$25/6$&2&0&0&2&--&$77/540$&4&0&--&--&0011&$-35/12$\\
+1&1&0&0&0&$2/3$&2&2&0&2&--&$1/2$&4&0&--&--&11&$-7/32$\\
+1&3&0&0&0&$1$&2&0&0&2&00&$-4/5$&4&0&--&--&22&$1169/1440$\\
+1&0&0&0&1&$2/15$&2&1&0&3&--&$7/3$&4&0&0&0&0000&$5/8$\\
+1&2&0&0&1&$1$&2&0&0&4&--&$-2723/900$&4&0&0&0&02&$49/12$\\
+1&1&0&0&2&$-43/15$&2&0&00&00&--&$11/18$&4&0&0&0&11&$7/3$\\
+1&0&0&0&3&$-67/75$&2&2&00&00&--&$1/2$&4&0&0&1&01&$7/2$\\
+1&0&0&1&0&$4/15$&2&0&00&00&00&$-1$&4&0&0&2&--&$7/16$\\
+1&2&0&1&0&$2$&2&1&00&01&--&$2$&4&0&0&2&00&$7/4$\\
+1&1&0&1&1&$-8/5$&2&0&00&02&--&$-247/30$&4&0&0&4&--&$1169/720$\\
+1&0&0&1&2&$-66/25$&2&0&00&11&--&$-19/5$&4&0&00&00&00&$5/4$\\
+1&1&0&2&0&$-8/5$&2&0&000&000&--&$-2$&4&0&00&02&--&$91/24$\\
+1&0&0&2&1&$-64/25$&2&0&11&00&--&$133/30$&4&0&00&11&--&$7/4$\\
+1&0&0&3&0&$-128/75$&3&1&--&--&00000&$5/8$&4&0&000&000&--&$5/6$\\
+1&1&00&00&0&$-2$&3&1&--&--&011&$-35/6$&4&0&11&00&--&$-49/24$\\
+\bottomrule
+\end{tabular}
+\caption{Coefficients of $\mathcal U$. The three column groups are read vertically.}
+\label{tab:2}
+\end{table}
+\clearpage
+
+\begin{thebibliography}{9}
+\bibitem{LM}
+S.~Lacroix and A.~Molines,
+On the integrable structure of the $SU(2)$ Wess--Zumino--Novikov--Witten model,
+JHEP \textbf{06} (2026) 173.
+\arx{2601.20960}
+
+\bibitem{VR}
+J.-W.M.~van Ittersum and G.~Ruzza,
+Quantum KdV hierarchy and shifted symmetric functions,
+Int. Math. Res. Not. \textbf{2025} (2025) rnaf102.
+\arx{2407.02266}
+
+\bibitem{Wak}
+M.~Wakimoto,
+Fock representations of the affine Lie algebra $A_1^{(1)}$,
+Commun. Math. Phys. \textbf{104} (1986) 605.
+
+\bibitem{Fre}
+E.~Frenkel,
+Wakimoto modules, opers and the center at the critical level,
+Adv. Math. \textbf{195} (2005) 297.
+\arx{math/0210029}
+
+\bibitem{GT}
+F.~Gesztesy and E.~Tsekanovskii,
+On matrix-valued Herglotz functions,
+Math. Nachr. \textbf{218} (2000) 61.
+\arx{funct-an/9712004}
+
+\bibitem{WZ65}
+W.~Zeng,
+\href{https://fresent2.github.io/papers/neutral-wznw/}{\emph{Neutral spectral separation in the WZNW model}}, preprint (2026).
+
+\bibitem{WZ71}
+W.~Zeng,
+\href{https://fresent2.github.io/papers/wznw-spectral-splitting/}{\emph{Exact local--nonlocal commutativity and nonabelian spectral splitting in the quantum \texorpdfstring{$SU(2)$}{SU(2)} WZNW model}}, preprint (2026).
+
+\end{thebibliography}
+\end{document}

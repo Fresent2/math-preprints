@@ -1,0 +1,3276 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{jheppub}
+\usepackage{amsthm}
+\usepackage{mathtools}
+\usepackage{microtype}
+\usepackage{hyperref}
+\makeatletter
+\renewcommand{\@fpheader}{}
+\makeatother
+\renewcommand{\afterLogoSpace}{}
+\renewcommand{\afterProceedingsSpace}{\vspace*{1.1cm}}
+\renewcommand{\afterRuleSpace}{\vspace{24pt}}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,
+ pdfborder={0 0 0},pdfsubject={Existence, positive measures and finite crossing tests}}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Compactness and rigidity in the conformal bootstrap}
+\author{Wentao Zeng}
+\preprint{13 December 2026}
+\abstract{Does feasibility at every finite derivative order imply existence
+of a positive solution of the scalar crossing equation? We prove it does
+for closed spectral restrictions compatible with shortening, provided
+the block mass at the symmetric point stays bounded. Odd diagonal
+derivatives give uniform moment tails and reconstruct a normally
+convergent operator product expansion. Absence of a positive homogeneous
+solution is equivalent to a finite derivative bound on the mass.
+In three and four dimensions we construct a closed discrete counterexample
+at external dimension $15/2$. Every finite order is feasible on even
+twists starting at six, yet no full solution exists. The least
+central mass grows exponentially with the derivative order. We classify the
+finite and full feasibility problems on six twist lattices
+in four dimensions. The failure at $15/2$ persists
+for equal-dimension mixed fields with a prescribed stress Ward
+matrix. We also prove Wick
+rigidity if twists below twice the external dimension are absent at
+all sufficiently large spins, and in three dimensions below external
+dimension one a single prescribed even spin suffices. In that range
+we bound the twist deficit at each spin in terms of crossed exchanges.
+Exact polynomial
+certificates give compactness for a mixed three-dimensional scalar
+system with Ward data and require an additional relevant $S_3$
+doublet for external dimensions from $1/2$ to $7/10$.
+A negative six-point Gram determinant shows why
+positive mixed four-point data can still fail to extend.}
+\keywords{Conformal Bootstrap, Conformal Field Theory, Mathematical Physics}
+\hypersetup{pdfauthor={Wentao Zeng},
+  pdftitle={Compactness and rigidity in the conformal bootstrap}}
+\input{mathchars.tex}
+\begin{document}
+\maketitle
+
+\section{Introduction}\label{sec:1}
+
+Suppose that, for every $N$, a positive spectrum satisfies crossing
+through derivative order $N$. Must one spectrum satisfy the entire
+equation? The answer depends on whether the spectral mass can be
+controlled where the derivatives are taken. Even a fixed discrete
+list of unitary representations and an identity coefficient equal
+to one do not by themselves give this control.
+
+The numerical conformal bootstrap uses positivity to exclude
+spectra \cite{RRTV,Review}. Recent work certifies exclusions for
+continuous parameter regions with errors on the blocks and all
+spins included \cite{Reehorst}. Strict feasibility for polynomial
+matrix programs has its own theory \cite{Slater}. On the other
+side of the problem, extremal functionals and flows reconstruct
+candidate spectra from saturating constraints \cite{EFM,Flows,NewFlows}.
+In one dimension analytic functionals give exact extremal results
+and complete equations \cite{MP1,MP2}. Her\v cek and Levine
+\cite{HL} prove primal attainment for a feasible gapped
+one-dimensional OPE maximization problem and establish zero
+duality gap in a Bergman space formulation. They raise the question
+of convergence of the derivative truncations, as well as extensions
+to higher dimensions and mixed correlators.
+
+A positive primary measure suggests a generalized moment problem.
+Projective limits and moment relaxations have powerful convergence
+theorems under tightness, consistency or compact semialgebraic
+hypotheses \cite{IKKM,GM,HMS}. In the bootstrap the crossing
+coordinates are differences, the label space is unbounded, and
+the spectra used at successive orders need have no relation.
+The usual OPE convergence theorems \cite{PRER,HR} concern a given
+correlator. Here one has to recover that correlator from a sequence
+that can diverge even at nearby Euclidean points.
+
+Our main positive result is theorem~\ref{3}. A diagonal
+odd jet is a falling factorial moment with a bounded negative
+part. Its positive part controls all lower jets, including angular
+derivatives. In the limit the odd moments also recover exponential
+integrability. We give a positive cutoff construction with a
+residual estimate in proposition~\ref{4}. Under the
+homogeneous criterion of theorem~\ref{6}, optimal
+values of finite derivative problems converge, and finite
+functionals approximate the exact dual value. Attainment of
+that value by a finite functional can fail.
+
+The main counterexample, theorem~\ref{16}, uses ordinary
+unitary blocks in dimensions three and four. Its permitted twists
+are $6,8,10,\ldots$ and its external dimension is $15/2$.
+A strictly positive homogeneous solution absorbs every finite
+inhomogeneous test after a finite change of weights. The identity
+nevertheless forces a lightcone limit incompatible with the
+permitted powers. Proposition~\ref{18} gives two-sided exponential
+bounds on the cost of finite feasibility, by comparing two bidiscs
+of analyticity and constructing an explicit radial interpolation.
+Corollary~\ref{20} allows
+several external fields and a fixed common stress Ward matrix.
+Theorem~\ref{21} gives a complete classification
+for the four-dimensional lattices of even twists starting at
+$2,4,\ldots,12$. Other failures occur through open
+spectral conditions or a missing limit at a shortening pole.
+Sections~\ref{sec:4} and \ref{sec:5} analyze these
+examples using a rigidity theorem at the generalized free twist
+threshold. We use the double discontinuity of \cite{CH} together
+with positivity on the first sheet. We distinguish this argument
+from inversion and dispersive proposals for extremal twist bounds
+\cite{PSZ,CHMRS}.
+In three dimensions for $a<1$ we obtain a quantitative twist
+bound from one positive crossed exchange of twist $\tau_0$
+away from the double-discontinuity zeros. The deficit of the
+lower twist edge from $2a$ at even spin $J$ is at least a
+positive constant times $J^{-\tau_0}$. The proof applies also
+to measures and gives the Nachtmann inequalities for their
+support edges in this range.
+
+Section~\ref{sec:7} applies the compactness argument to an
+Ising-type mixed scalar system. Its hypotheses include an input
+range of external dimensions and an isolation assumption in spin
+two. It leaves open whether the finite systems are all feasible.
+Even a solution at all orders for selected pairs would leave
+a further question. Does it admit positive radial factorization
+for more insertions? Section~\ref{sec:8} gives an explicit
+obstruction for another pair of fields. Section~\ref{sec:9}
+describes the separate requirements for quantitative local
+inversion and for compactness of a full hierarchy.
+
+The limits of mass-normalized finite solutions and their rates of convergence are studied further in~\cite{WZ60}.
+
+\section{Compactness from odd derivatives}\label{sec:2}
+
+\subsection{The measure at the symmetric point}
+
+Take integer $d\geq3$, $\nu=(d-2)/2$, a real identical scalar of
+dimension $a\geq\nu$, and $q=2a$. Use independent variables $z,w$,
+with $u=zw$, $v=(1-z)(1-w)$. We normalize the primary block
+$g_\lambda$, $\lambda=(\Delta,\ell)$, to start with
+$(zw)^{\Delta/2}$ times the Gegenbauer polynomial of degree $\ell$
+at $(z+w)/(2\sqrt{zw})$, divided by its value at one. Write
+\begin{align}
+ z&=(1+s+t)/2,\qquad w=(1+s-t)/2,\qquad *= (1/2,1/2),\nonumber\\
+ G&=c+\int_S g_\lambda\,d\mu(\lambda),\qquad
+ H=(4zw)^{-a}G . \label{2.1}
+\end{align}
+Usually $c=1$. We use $c=0$ for the homogeneous problem. The measure
+is positive and Borel. The allowed set $S$ has scalars $\Delta>\nu$
+and even spins $\ell\geq2$ with $\Delta\geq\ell+2\nu$.
+A scalar exactly at $\nu$ has a null Laplacian and cannot have a
+nonzero three-point coefficient with two identical scalars. Indeed
+acting with the Laplacian on the corresponding power law with one
+external point at infinity gives a nonzero multiple of
+$\nu(\nu-2\nu)$. Conserved blocks are taken in the unitary quotient.
+
+Define $J_N(G)$ to consist of the Taylor coefficients of $H$ of odd
+total degree at most $N$ in $s,t$. One may omit odd powers of $t$.
+Equivalently these are jets of the crossing difference up to a factor
+of two. Write $J$ for all these coordinates. A finite test always
+uses absolutely integrable block actions and finite central mass.
+In particular the hypotheses below can be tested with finite spectra.
+A full solution has normal OPE convergence in the interior radial
+domain and satisfies $H(s,t)=H(-s,-t)$ on the common Euclidean
+domain. Even spins impose the other identical-field permutation.
+All analytic continuations use the branches from positive real
+cross-ratios.
+
+Put
+\begin{equation}\label{2.2}
+ \rho(z)=\frac{1-\sqrt{1-z}}{1+\sqrt{1-z}},\qquad
+ Z(r)=\frac{4r}{(1+r)^2},\qquad r_*=\rho(1/2)=3-2\sqrt2 .
+\end{equation}
+Our basic variables are
+\[
+ W_r(\lambda)=g_\lambda(Z(r),Z(r)),\qquad W=W_{r_*},\qquad
+ \widehat g_\lambda=g_\lambda/W(\lambda).
+\]
+Write $d\omega=W\,d\mu$ and $M=c+\omega(S)$.
+In this convention $W_r\geq (4r)^\Delta$. Its dependence on
+descendants, especially at shortening, matters.
+
+We recall two facts about unitary scalar blocks
+\cite{DO2,HR,PRER,PQR}. In both the ordinary and the $\rho$ expansion,
+a state at level $n$ has energy $E=\Delta+n$ and spin
+$j\leq\ell+n$. The normalized angular polynomial is a positive
+Fourier sum with modes $m=-j,-j+2,\ldots,j$, as follows by factoring
+the Gegenbauer generating function. Thus the ordinary expansion is
+a positive sum of
+\begin{equation}\label{2.3}
+ z^{(E+m)/2} w^{(E-m)/2}.
+\end{equation}
+In the radial expansion the corresponding powers are of $\rho(z)$
+and $\rho(w)$, and only even levels occur. In either case
+$E-|m|\geq\Delta-\ell$. Positivity follows by taking the squared
+norms of projections of the two-field state in the respective frames.
+It is a property of each unitary block, with no assumption of a CFT
+realizing the input measure. Diagonal convergence at a larger radius
+dominates absolute values and differentiated series on smaller
+compact sets, away from branch points.
+
+We require $S$ to be relatively closed in the indicated label space.
+If the scalar labels approach $\nu$, adjoin an endpoint $e$ and call
+the enlarged space $\widehat S$. For results giving a solution on $S$
+we impose the additional condition
+\begin{equation}\label{2.4}
+ (\nu,0)\in\overline S\quad\Longrightarrow\quad (\nu+2,0)\in S .
+\end{equation}
+If there is no such approach set $\widehat S=S$. The topology is the
+usual one in dimension and discrete in spin.
+
+\begin{lemma}\label{1}
+Every fixed jet of $\widehat g$ is continuous on $\widehat S$ when
+$\widehat g_e=\widehat g_{(\nu+2,0)}$. The statement also holds for the
+ordinary series with any fixed polynomial energy weight at $*$.
+\end{lemma}
+
+\begin{proof}
+For later use allow external differences
+$u_1=\Delta_2-\Delta_1$, $u_2=\Delta_3-\Delta_4$ in the standard
+reduced block. The ordinary Casimir recursion
+\cite{DO2,HR,Poles} starts with $A_{0,\ell}=1$. A state $(E,j)$
+feeds $(E+1,j\pm1)$ with multipliers
+\begin{align}
+ \gamma^+&=\frac{j+2\nu}{2(j+\nu)}
+       (E+j+u_1)(E+j+u_2),\nonumber\\
+ \gamma^-&=\frac{j}{2(j+\nu)}
+       (E-j-2\nu+u_1)(E-j-2\nu+u_2),\label{2.5}
+\end{align}
+divided by $C(E+1,j\pm1)-C(\Delta,\ell)$, where
+$C(E,j)=E(E-d)+j(j+2\nu)$. Sum over incoming paths.
+These factors follow by applying the degree-raising part of the
+quadratic Casimir to the normalized angular polynomial. In particular
+the extra terms relative to equal dimensions are
+$(u_1+u_2)(z^2\partial_z+w^2\partial_w)+u_1u_2(z+w)/2$
+in the raising operator with positive sign.
+
+For $u_i=0$ the first downward step at the spinning bound has a
+double zero over a simple zero and disappears. For a scalar
+\begin{equation}\label{2.6}
+ A_{2,0}=\frac{\Delta(\Delta-2\nu)^2}
+                  {16(\nu+1)(\Delta-\nu)} .
+\end{equation}
+At $\Delta=\nu$ the only resonant positive level for a scalar is
+$(2,0)$, since the denominator is $n(n-2)+j(j+2\nu)$.
+For a spinning primary at its bound the minimum at $n\leq\ell$
+occurs at $j=\ell-n$, giving $2n(n-1)$, and the minimum is positive
+for $n>\ell$. The pole in \eqref{2.6} propagates precisely by the
+recursion for $(\nu+2,0)$, which has the same Casimir.
+
+For uniformity, on a compact set of labels and external dimensions
+the sum of the absolute outgoing ratios at large $n$ is at most
+$1+C_0/n$. Indeed the denominators are $n^2+j^2+O(n)$ uniformly
+for $j\leq n+\ell$, and the weighted sum of the two squared leading
+factors in \eqref{2.5} is $E^2+j^2+2\nu Ej/(j+\nu)$.
+Bounded shifts change this by $O(n)$. Thus after removing the
+simple pole the absolute level sums grow at most polynomially,
+uniformly on compact parameter sets. The ordinary series converges
+locally normally for $|z|,|w|<1$ with any fixed polynomial weight.
+Division by the positive central value gives the assertion.
+\end{proof}
+
+A measure on $\widehat S$ is read on $S$ by moving its $\omega$-mass
+at $e$ to $(\nu+2,0)$ before division by $W$. We call this operation
+folding. A continuous test on the original labels that takes different
+limiting values on these two copies need not survive this operation.
+
+\subsection{Tail inequalities and analytic reconstruction}
+
+At $*$ put the mass of each ordinary monomial of $G$ at $(E,m)$,
+including $c$ at $(0,0)$. Denote the resulting measure by $P$. Its
+total mass is $M$. The contribution of that monomial to $H$, divided
+by its central value, is
+\begin{equation}\label{2.7}
+ (1+s+t)^{(E+m-q)/2}(1+s-t)^{(E-m-q)/2}.
+\end{equation}
+Write $d_n$ for the coefficient of $s^n$ at $t=0$. Thus
+$d_n=\int \binom{E-q}{n}\,dP$. This notation uses the formal
+integrated coefficient at a finite level.
+
+\begin{lemma}\label{2}
+For odd $n$ and $0\leq k<n$, let $B_n=\max(1,(q)_n/n!)$. For
+$T>q+n-1$,
+\begin{align}
+ \int \left|\binom{E-q}{n}\right|\,dP
+     &\leq 2B_n M+|d_n|,\label{2.8}\\
+ \int_{E\geq T}(1+E)^k\,dP
+     &\leq\frac{(1+T)^k n!}{(T-q-n+1)^n}(B_n M+|d_n|).
+       \label{2.9}
+\end{align}
+The second bound holds also with $P,E$ on the left replaced by
+$\omega,\Delta$.
+\end{lemma}
+
+\begin{proof}
+For $-q\leq x\leq0$, $|\binom{x}{n}|\leq(q)_n/n!$.
+For $0\leq x<n-1$, splitting the product at $l=\lfloor x\rfloor$
+bounds its absolute numerator by $(l+1)!(n-l-1)!$.
+For $x\geq n-1$ the binomial is nonnegative and at least
+$(x-n+1)^n/n!$. Thus its negative part costs at most $B_n M$,
+and its positive part at most $B_n M+|d_n|$. The ratio
+$(1+E)^k/(E-q-n+1)^n$ decreases on the specified tail. Finally
+$E\geq\Delta$ in each block.
+\end{proof}
+
+\begin{theorem}\label{3}
+Assume \eqref{2.4}. Let $c_i\geq0$ tend to $c$ and let
+$N_i\to\infty$. Suppose that $M_i$ is bounded, and that for each
+fixed coordinate the integrated jets $J_{N_i}(G_i)$ tend to zero.
+Then a subsequence of $\omega_i$ converges weakly on $\widehat S$
+with all polynomial moments in $\Delta$. Its limit, after folding,
+gives a full solution with identity coefficient $c$. All fixed
+block jets pass to this limit. For full solutions of bounded central
+mass the convergence also holds locally normally in the radial
+domain. Conversely a full solution admits positive finite spectra
+on its allowed labels matching any finite list of integrable actions,
+including $M$ and the indicated jets.
+\end{theorem}
+
+\begin{proof}
+For any fixed $k$, choose an odd $n>k$ and discard the initial
+indices before that test is used. Lemma~\ref{2} gives uniform
+integrability at infinity for the $k$-th power. At finite truncation
+with measures of infinite support, finiteness of the integrated
+diagonal action is sufficient here. Its negative part is bounded
+blockwise by $B_n W$, so Tonelli's theorem applies to the positive
+part separately. The sets $\Delta\leq T$ are compact on $\widehat S$
+by unitarity. Prokhorov's theorem \cite{Bill} now gives weak
+convergence along a subsequence, with convergence of every fixed
+polynomial moment. Each degree $k$ coefficient in \eqref{2.7} is
+bounded by $C_{a,k}(1+E)^k$. Cut off in $\Delta$ by a continuous
+function. The compact part passes by lemma~\ref{1}. For the
+rest use \eqref{2.9} in $E$, including on the limit by lower
+semicontinuity of the nonnegative conditional moments. This proves
+all the jet identities. The limit has mass $M=\lim M_i$, after
+passing to the same subsequence.
+
+It remains to construct analytic functions. In the limit $d_n=0$
+for every odd $n$. For $0<r<1$ the series
+$\sum_{n\ {\rm odd}}r^n B_n$ converges. Use the identity
+\begin{equation}\label{2.10}
+ (1+r)^{E-q}=(1-r)^{E-q}
+   +2\sum_{n\ {\rm odd}}r^n\binom{E-q}{n}
+\end{equation}
+and \eqref{2.8}. The first term is at most $(1-r)^{-q}$
+and the series is absolutely integrable. Consequently
+$\int(1+r)^E\,dP<\infty$ uniformly for full solutions of bounded
+$M$ at each such $r$. The ordinary OPE therefore converges at every
+real $z=w<1$ in $(0,1)$. Positivity and equality of the two
+expansions of each block imply
+\begin{equation}\label{2.11}
+ c+\int W_R\,d\mu=G(Z(R),Z(R))<\infty\qquad(0<R<1).
+\end{equation}
+This gives normal radial convergence. The integrated jets are genuine
+derivatives, so analytic uniqueness gives crossing, first at $*$
+and then throughout the connected common domain on the Euclidean
+sheet. The remaining permutation follows blockwise.
+
+For a family of full solutions the bound in \eqref{2.11} is
+uniform at every fixed $R<1$. Diagonal radial positivity gives
+$W_r/W_R\leq(r/R)^\Delta$ for $r<R$. On compact label sets,
+continuity at larger radii follows also by normal families from the
+ordinary series on the positive diagonal and radial domination.
+This proves the asserted local convergence. It also bounds
+$\int (4R)^\Delta d\mu$ for each fixed $R<1$. The central mass alone
+does not give this last estimate.
+
+For the converse, take the vector of integrable actions divided by
+$W$ and apply finite-dimensional positive cubature
+\cite{BT} to $\omega$. The barycentre of an integrable vector lies
+in the convex hull of its essential range of actual values. Indeed
+a supporting hyperplane at a relative boundary point forces the
+vector into that hyperplane almost surely, reducing dimension.
+A relative interior point already lies in the convex hull.
+Carath\'eodory's theorem finishes the argument. Any desired finite
+set of atoms may be set aside and left unchanged in the cubature.
+\end{proof}
+
+The weak convergence here tests bounded continuous functions against
+$\omega$, including the constant. Vague convergence on the original
+open label space could lose both the pole and the tail. Even weak
+convergence of $\omega$ by itself would be insufficient for the
+unbounded jets. Equations \eqref{2.8} and \eqref{2.9}
+supply the extra moment control.
+
+\subsection{A constructive cutoff of finite witnesses}
+
+One can recover convergent correlators even when the original finite
+witnesses diverge off the symmetric point. The following estimate uses
+whole primary blocks. It is useful when one wants the positive
+spectral interpretation at each stage.
+
+\begin{proposition}\label{4}
+Let the first $N$ degrees of crossing hold exactly and $M\leq M_0$.
+Fix $1/2<\zeta<1$, put $r=2\zeta-1$, and retain only primaries with
+$\Delta\leq T$. Denote the resulting functions by $G_T,H_T$, keeping
+the identity. If
+\begin{equation}\label{2.12}
+ N-1\geq\frac{32d}{1-\zeta},\qquad
+ T\leq(1-\zeta)(N-1)/8 ,
+\end{equation}
+then
+\begin{equation}\label{2.13}
+ G_T(\zeta,\zeta)\leq
+ D_\zeta:=\frac{2M_0(1+r)^q}{1-\zeta}
+ \left((1-r)^{-q}+4\sum_{n\ {\rm odd}} B_n r^n\right).
+\end{equation}
+For $0<r'<r$, in $|2z-1|,|2w-1|\leq r'$ the crossing difference
+$H_T(s,t)-H_T(-s,-t)$ has absolute value at most
+\begin{equation}\label{2.14}
+ \frac{2 (K+1)(T+q+K)^K n!\, B_n M_0}
+           {K!(T-q-n+1)^n}
+ +2D_\zeta(1-r)^{-q}\sum_{i>K}(i+1)(r'/r)^i ,
+\end{equation}
+for integers $0\leq K<n\leq N$, $n$ odd and $T>q+n-1$.
+For $T\to\infty$ both terms decay exponentially in $T$ if
+$K=\lfloor T/128\rfloor$ and $n$ is the largest odd integer
+$\leq T/3$. A single choice such as $T=\sqrt N$ gives normal
+subsequential convergence on the whole interior radial domain.
+\end{proposition}
+
+\begin{proof}
+Apply \eqref{2.10} only to $E\leq N$. Odd terms through $N$
+use \eqref{2.8}, and later terms obey
+$|\binom{E-q}{n}|\leq B_n$ on this set. This bounds the ordinary
+partial sum at $\zeta$ by the right side of \eqref{2.13} without
+the factor $2/(1-\zeta)$. To restore all descendants of a retained
+primary, let $E$ be the last level energy at most $N$, or any larger
+level energy. With $U=E^2+j^2$, the outgoing sum in
+\eqref{2.5} has numerator at most $U+dE$. Each allowed
+denominator is at least $U-2d(E+1)-2\Delta^2$, by expanding the
+Casimirs and using $j\leq E$, $\ell\leq\Delta$.
+By \eqref{2.12} the sum of ratios times $\zeta$ is at most
+$(1+\zeta)/2$. Summing the geometric tail proves \eqref{2.13}.
+
+Put $x=2z-1$, $y=2w-1$. At energy $E$ the sum of absolute Taylor
+coefficients of total degree $i$ of \eqref{2.7} in $x,y$ is at
+most $(E+q)_i/i!$ by the binomial product formula. On $E>T$ the
+sum through degree $K$ is at most $(K+1)(E+q+K)^K/K!$.
+The ratio of this bound to $(E-q-n+1)^n/n!$ decreases in $E$.
+Apply the positive-part estimate in lemma~\ref{2} to the
+discarded primaries. Their odd jets exactly cancel the retained
+ones. All higher coefficients of the retained function are bounded
+by Cauchy's estimate on the bidisc of radius $r$, using
+\eqref{2.13}. This proves \eqref{2.14}.
+The exponential assertion follows for example from $n!\leq n^n$,
+$K!\geq (K/e)^K$ and polynomial growth of $B_n$. Finally use
+\eqref{2.13} at successively larger fixed radii and radial
+positivity. The discarded central masses tend to zero by
+\eqref{2.9}, so the limiting primary measure is the one from
+theorem~\ref{3}.
+\end{proof}
+
+\subsection{Identifiability and discreteness}
+
+\begin{proposition}\label{5}
+A full scalar correlator in this class determines its primary
+measure, after folding. A collection of reduced correlators
+determines its matrix entries under the corresponding absolute
+diagonal convergence assumptions. If a converging family of atomic
+primary measures has a uniform bound on the number of labels
+below each finite energy, then the limiting measure is locally
+finite and atomic in support.
+\end{proposition}
+
+\begin{proof}
+Project the ordinary expansion on each normalized Gegenbauer
+polynomial, dividing by its squared norm. The result is the
+Laplace transform in $-\log|z|$ of a locally finite energy measure
+at angular spin $j$. It is unique. Indeed multiply the measure by
+$2^{-E}$ and push it to $x=2^{-E}\in[0,1]$. All moments of the
+finite measure are known and polynomials are uniformly dense.
+The same proof applies to entries of finite variation after
+weighting. These energy measures contain the primary contribution
+at spin $j$ with coefficient one, plus known kernels shifting
+lower primary energies by positive integers. Remove the identity
+and proceed up half-open unit energy intervals starting at $\nu$.
+This triangular inversion proves identifiability also for
+continuous spectra. Finally any excess of distinct support points
+strictly below a finite cutoff gives disjoint open sets of positive
+limit mass. Each must have positive mass eventually, a contradiction
+after enlarging the cutoff slightly. Folding may merge labels.
+\end{proof}
+
+Thus discreteness needs extra input. A uniform bound on
+$\operatorname{Tr}\exp(-\beta D)$ for even one $\beta>0$ in a
+state-space realization implies the counting bound, including
+multiplicities, by comparison with $\exp(-\beta T)$ below $T$.
+No such trace can be reconstructed just from one squared OPE
+coefficient at each visible label.
+
+\section{Mass bounds and duality}\label{sec:3}
+
+\subsection{The homogeneous problem}
+
+Let $y=-J(1)$. A finite functional is a real linear combination of
+the coordinates of $J$. We write $\alpha J(g)$ for its action.
+In this section $S$ obeys \eqref{2.4}. The first issue is to
+get a bound on $M$ without assuming one.
+
+\begin{theorem}\label{6}
+The following two conditions are equivalent.
+\begin{enumerate}
+\item There is no nonzero positive full solution on $S$ with $c=0$.
+\item Some finite functional satisfies
+$\alpha J(g_\lambda)\geq W(\lambda)$ on $S$.
+\end{enumerate}
+When they hold, exactly one of the following is true. There is a
+normalized full solution, or there is a finite functional $\beta$
+with $\beta J(g_\lambda)\geq0$ on $S$ and $\beta y<0$.
+In particular feasibility to every finite order, even with residuals
+tending to zero in each fixed coordinate, is sufficient for a full
+solution. The set of full solutions is compact in the sense of
+theorem~\ref{3}, retaining the two endpoint copies if present.
+\end{theorem}
+
+\begin{proof}
+Consider the convex hull of $J(\widehat g_\lambda)$ in the countable
+product of real lines, with the product topology. If its closure
+contains zero, take finite probabilities whose first $i$ coordinates
+have absolute values below $1/i$. Apply theorem~\ref{3}
+with $c=0$, $M_i=1$. The resulting homogeneous solution is nonzero.
+Otherwise strict separation of the point uses finitely many
+coordinates and gives the second condition by rescaling. Conversely
+integrating this inequality rules out a nonzero homogeneous solution.
+
+Under the second condition any positive measure whose first
+coordinates are close to $y$ has bounded central mass, since
+\begin{equation}\label{3.1}
+ M-1\leq\alpha y+\alpha J(G)\qquad(c=1).
+\end{equation}
+If $y$ belongs to the closure of the conical hull of $J(g_\lambda)$,
+finite positive sums approximate it and theorem~\ref{3}
+applies. Otherwise separation from the closed cone gives $\beta$.
+The same bound and theorem give compactness, using metrizability of
+weak convergence with countably many moment conditions.
+\end{proof}
+
+If normalized solutions exist and the first condition fails, adding
+arbitrary multiples of a homogeneous solution gives unbounded mass.
+Conversely an unbounded sequence of approximate solutions has a
+subsequence whose division by $M_i\to\infty$ gives a mass-one
+homogeneous solution. The alternative concerns uniform control.
+It does not assert that every allowed support with a homogeneous
+solution fails to have a normalized solution.
+
+For example suppose $\Delta\geq g>\sqrt2\,a$ for all primaries.
+Along the diagonal $\partial_s\log \rho((1+s)/2)|_0=\sqrt2$.
+Hence $\partial_s H$ gives
+\begin{equation}\label{3.2}
+ M-1\leq\frac{q}{\sqrt2\,g-q}
+\end{equation}
+already at the first exact test. At equality $g=\sqrt2\,a$ a
+positive lower bound for the action divided by $W$ still holds.
+It is immediate at large $\Delta$, and on a compact label set the
+action is strictly positive because there are positive descendants
+of higher energy. For instance the extreme plane component of
+\eqref{4.3} below has a positive second radial coefficient by
+\eqref{4.5}. The folded endpoint, if present, has higher
+energy as well. Continuity gives the bound. The same proof works
+on the line with blocks $k_{2\Delta}$ and $\Delta>0$, dropping $t$
+and the spin label. A fixed additional positive source with a
+convergent OPE may be included in $G$ and moved to the right side
+in the linear tests. Its first action is a fixed number and its
+central mass is added to $M$. This gives finite-derivative convergence
+in the gapped setting of \cite{HL}. Section~\ref{sec:7} obtains
+a mass bound even without a scalar gap above unitarity in part of
+the three-dimensional problem.
+
+\subsection{Optima and spectra}
+
+Let $f$ be a primary observable such that $h=f/W$ is nonnegative,
+upper semicontinuous on $\widehat S$ and bounded by a polynomial
+in $\Delta$. Its endpoint value is taken after folding. For example
+$\int f\,d\mu$ can be the weight of an individual specified atom,
+counting all contributions at the label. Let $p_N$ be its supremum
+at order $N$ and $p$ its supremum for full solutions.
+
+\begin{theorem}\label{7}
+Suppose the conditions of theorem~\ref{6} hold and
+there is a normalized full solution. Then $p$ is finite, is attained,
+and
+\begin{equation}\label{3.3}
+ \lim_{N\to\infty}p_N=p=
+ \inf_{\alpha\ {\rm finite}}
+ \left\{\alpha y:\ \alpha J(g_\lambda)\geq f(\lambda)
+                       \ \text{for all }\lambda\in S\right\}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+A high enough odd test bounds the polynomial moment uniformly by
+\eqref{2.9} and \eqref{3.1}. The upper bound in the
+Portmanteau theorem, first on compact sets with continuous cutoffs
+and then using uniform integrability, gives upper semicontinuity of
+the integral in the limit. Apply this to a sequence approaching
+the decreasing limit of $p_N$. This proves attainment and the
+first equality. The same values are obtained with finite spectra
+in each finite problem by cubature once the observable is integrable.
+
+Now take the cone of pairs $(J(\int g\,d\mu),b)$ for finite positive
+sums and $b\leq\int f\,d\mu$. For $\epsilon>0$ its closure misses
+$(y,p+\epsilon)$, by precisely the same compactness and upper
+semicontinuity argument. A separating inequality has the form
+$\alpha x-\eta b\geq0$ on the cone, with a strictly negative value
+at this point. Here $\eta\geq0$ by downward closure, and $\eta=0$
+is impossible by primal feasibility and cubature. Divide by $\eta$
+to obtain a finite majorant with objective below $p+\epsilon$.
+Every majorant integrates to an upper bound. This proves
+\eqref{3.3}.
+\end{proof}
+
+Closed lower gap constraints can be optimized as well. Start from
+a feasible class with a common mass bound. Suppose the allowed
+sets for increasing gap $g$ are nested, are closed on the enlarged
+space, and the intersection for $g_i\uparrow g$ is the allowed set
+at $g$, including the endpoint rule. Approximate the decreasing
+limit of the finite gap suprema by feasible witnesses. For every
+strictly smaller threshold the weak limit is supported on the
+corresponding closed set, hence also on the intersection. Thus a
+finite limiting optimum is attained, and equals the full one. An
+infinite threshold is interpreted by intersection over all finite
+thresholds. This applies for example to lower scalar gaps bounded
+away from $\nu$, with the other labels fixed.
+
+The zero set argument requires more than equality of values. A
+possibly infinite functional $\alpha_*$ may be used if its action
+on crossing commutes with the spectral integral
+\cite{Swapping,MP1,MP2}. One sufficient condition is convergence
+of finite actions on the target and pointwise on the blocks, with
+a common integrable majorant for the relevant solutions. If the
+majorization and the optimal value are attained, then
+\begin{equation}\label{3.4}
+ \int_S (\alpha_* J(g_\lambda)-f(\lambda))\,d\mu=0 .
+\end{equation}
+Hence an optimizer is carried by the zero set. For an analytic
+slack on each spin interval, nonzero as a function on every
+component, the zeros are isolated. Local finiteness also needs
+control at the endpoints, for example analytic continuation of
+the normalized slack through them, with finitely many intervals
+per compact set. Unitarity bounds the number of spins there.
+A nonnegative slack bounded below by $\delta W$ off a neighborhood
+of the zeros bounds the central mass there by the objective deficit
+divided by $\delta$. For a matrix inequality the corresponding
+statement puts the range of the density in the kernel of the
+slack matrix, since positive matrices of zero trace pairing have
+orthogonal ranges.
+
+On a locally finite zero set with weights $p_i$, uniqueness for a
+given optimizer is equivalent to absence of a nonzero signed sequence
+$b_i$ with $p_i+b_i\geq0$, $\sum b_i J(g_i)=0$ and
+$\sum |b_i|W_R(i)<\infty$ for every $R<1$. Here the functional must
+swap on every such competitor. Indeed the perturbed weights have
+normal convergence and all crossing jets, and saturation makes them
+optimal. An alternative useful sufficient test is density of the
+span of the normalized actions $J(g_i)/W_R(i)$ in the continuous
+functions vanishing at infinity on this discrete set, for one
+$R>r_*$. A signed difference times $W_R$ would annihilate that
+space. None of these criteria determines invisible multiplicities.
+Section~\ref{sec:5} gives a case of unique primary weights
+with no attaining finite functional.
+
+\section{Rigidity at large spin}\label{sec:4}
+
+Let $a\geq\nu=(d-2)/2$ and let
+\begin{equation}\label{4.1}
+ G_{\rm W}(z,w)=1+(zw)^a+
+ \left(\frac{zw}{(1-z)(1-w)}\right)^a .
+\end{equation}
+Here and below $w$ denotes the independent second cross-ratio, often written
+$\bar z$. The subscript refers to Wick contraction. We use the standard
+unitary generalized free scalar representation, including its free limit
+\cite{DolanOsborn,Heemskerk,HV,Moriwaki}. Its nonidentity spectrum has twists
+$2a+2n$ and even spins. At $a>\nu$ all these coefficients are strictly
+positive. At $a=\nu$ only $n=0$ remains.
+
+\begin{theorem}\label{8}
+Let $d\geq3$ be an integer. Suppose a normalized positive scalar four-point
+solution has, for some finite $L$, no spectral mass on
+\begin{equation}\label{4.2}
+ \ell>L,\qquad \tau=\Delta-\ell<2a .
+\end{equation}
+Then $G=G_{\rm W}$ and its positive primary measure is the Wick measure.
+In particular any different solution has positive mass below $2a$ at
+arbitrarily large spins.
+\end{theorem}
+
+The threshold $2a$ and the proposed extremality of mean field theory
+are familiar from the lightcone and dispersive bootstrap
+\cite{FKPS,KZ,CH,PSZ,CHMRS,PQR,vR}. We give a contour argument for
+measures. It does not assume a Regge trajectory or a meromorphic
+inversion coefficient. The freedom to discard any bounded set of spins
+will be useful. We first explain the subtraction that makes this possible.
+
+\subsection{A subtraction with vanishing real discontinuity}
+
+Put $Z(s)=4s/(1+s)^2$. For $0<b<1/4$ take the two radial variables
+to be $s$ and $b/s$. Write $x=Z(s)$ and $y=Z(b/s)$. A subscript
+$\mathrm I$ on the real axis $s>1$ means evaluation at the principal
+radii $1/s,b/s$. A subscript $+$ means continuation from $0<s<1$
+above $s=1$. These two evaluations have the same cross-ratios.
+
+The restriction of one unitary block to a plane gives a positive sum
+of products
+\begin{equation}\label{4.3}
+ k_{2h}(x) k_{2\bar h}(y),\qquad
+ k_{2h}(x)=x^h\,{}_2F_1(h,h;2h;x),\qquad
+ h+\bar h=\Delta+n,\quad |h-\bar h|\leq\ell .
+\end{equation}
+The bar on $\bar h$ is a label. In these products $h,\bar h\geq\nu/2$
+and $h-\bar h$ is even. We recall why the branching properties
+\cite{Hogervorst,PQR} suffice without any closed branching formula.
+In the positive-energy module, remove null vectors and at each level take
+the orthogonal complement of the two in-plane translations of the
+preceding level. By adjointness this is the space of plane primaries.
+Modulo these translation images the level is spanned by transverse
+translations acting on the original primary. Those translations have
+zero plane spin, proving the spin bound. Orthogonal decomposition into
+the two commuting global conformal algebras gives squares of plane
+three-point coefficients. The two translation strings have descendant
+coefficients $(h)_k^2/(k!(2h)_k)$ and their barred counterparts,
+by the $SL(2)$ raising and lowering relations. This gives
+\eqref{4.3} level by level. Bose symmetry selects even plane
+spins. Equivalently, radial positivity and the even angular expansion
+forbid any odd plane spin. The ordinary positive series also gives
+$h,\bar h\in\tau/2+\mathbb Z_{\geq0}$, by comparison of leading
+powers. The diagonal sum converges by positivity at every radius below
+one. These arguments apply separately to each exchanged representation.
+All the integrals below may equivalently be read as integrals against
+the resulting positive plane measure. The coefficients are Borel
+functions, for example by the triangular subtraction of lower plane
+levels.
+
+\begin{lemma}\label{9}
+Let $B$ be the integral of blocks over any part of the spectrum with
+$\ell\leq L$. In the upper half $s$-plane, $|s|>b$, its continuation
+satisfies
+\begin{equation}\label{4.4}
+ B_{\mathrm I}(s)=\operatorname{Re} B_+(s)\quad(s>1),
+ \qquad B(s)=O_b(|s|^L)\quad (|s|\to\infty).
+\end{equation}
+For fixed $b$ the singularity at $s=1$ from above is at most
+logarithmic. The same bound holds at $-1$.
+\end{lemma}
+
+\begin{proof}
+The quadratic transformation and the Euler integral give
+\begin{align}
+ k_{2h}(Z(s))&=(4s)^h f_h(s^2),\nonumber\\
+ f_h(u)&=\frac{\Gamma(h+1/2)}{\sqrt\pi\,\Gamma(h)}
+ \int_0^1\frac{v^{h-1}\,dv}{\sqrt{1-v}\sqrt{1-uv}} .
+ \label{4.5}
+\end{align}
+Use principal square roots and the product branch
+$s^h(b/s)^{\bar h}=b^{\bar h}s^{h-\bar h}$. For real $s>1$ only the
+portion $v<1/s^2$ contributes to the real part. Substitution of
+$v=t/s^2$ gives $\operatorname{Re} f_h(s^2+i0)=s^{-2h}f_h(s^{-2})$.
+This proves the first equality in \eqref{4.4} termwise.
+
+Here are the estimates justifying continuation and integration.
+The gamma ratio is bounded by $C_\nu(1+h)^{1/2}$. Replacing
+$v^{h-1}$ by $v^{\nu/2-1}$ and $|1-s^2v|$ by
+$|1-|s|^2v|$ gives a bounded integral for $|s|\geq 2$.
+Indeed one splits at $2/|s|^2$ and scales the first piece by
+$|s|^2$. Near $|s|=1$ the possible growth is
+$O_\nu(1+|\log |1-|s|^2||)$ by integration at $v=1$.
+For a bound also on the unit semicircle, set $t=1-v$ and
+$\delta=|1-1/s^2|$. The last half of the integral is bounded by
+a constant times $\int_0^{1/2}(t|t-\delta|)^{-1/2}dt$,
+which is $O(1+|\log\delta|)$ for small $\delta$.
+On compact sets away from $s=\pm1$ the moving square-root
+singularity is locally integrable uniformly up to either bank.
+The second Euler factor stays bounded on $|s|\geq1/2$.
+With $D=h+\bar h$, the remaining factors are bounded there by
+\[
+ C_{b,L}\,(1+D)^{1/2}(4\sqrt b)^D\max(1,|s|^L).
+\]
+This is summable against the plane coefficients by diagonal convergence
+at any radius between $\sqrt b$ and one. The original radial expansion
+handles $b<|s|<1$. Dominated convergence now proves the lemma.
+\end{proof}
+
+\subsection{The contour and the logarithm}
+
+Let $F=G-G_{\rm W}$ and let $B$ contain precisely the terms of $G$
+with $\tau<2a$. The identity is excluded from $B$. By hypothesis $B$
+has bounded spin. Set $U=F-B$. Both sums making up $U$ have radial
+powers at least $a$ in each variable. In particular
+\begin{equation}\label{4.6}
+ \sup_{|s|=1/2}|U(s)|\leq C b^a .
+\end{equation}
+Here $b$ may be restricted to $0<b<1/8$. In estimates on the principal
+real axis define $t_s=\min(s,1/s)$. Positivity and comparison of the
+second radial variable with $1/2$ give, for $s\geq1/2$, $s\ne1$,
+\begin{equation}\label{4.7}
+ |U_{\mathrm I}(s)|\leq C(b/s)^a(1-t_s)^{-2a}.
+\end{equation}
+Indeed the majorizing sums at $t_s,1/2$ are bounded by the two
+full correlators there. Crossing in the first variable together with
+the reflection of the second sends $Z(t_s)$ to
+$(1-t_s)^2/(1+t_s)^2$ and the other cross-ratio to a fixed interior
+point. The remaining correlators are bounded by radial positivity.
+For $s<1$ the symbol $\mathrm I$ just denotes the ordinary value.
+
+For clarity, continuation of the \emph{full} correlator to the upper
+half-plane follows directly from crossed-channel convergence. The
+crossed radii are
+\begin{equation}\label{4.8}
+ T(s)=\left(\frac{1-\sqrt s}{1+\sqrt s}\right)^2,\qquad T(b/s).
+\end{equation}
+Both have modulus less than one and are nonzero in the open upper
+half-plane. Choose logarithms by continuation from $b<s<1$.
+With the prefactor $(xy/[(1-x)(1-y)])^a$ this defines the desired
+holomorphic function by crossing. In the inner annulus its radial
+expansion has only even integer powers of $s$, with real coefficients.
+Hence $U(-\overline s)=\overline{U(s)}$ throughout the upper exterior
+domain by reflection and uniqueness. For $\operatorname{Re}s\geq0$
+and large $|s|$, both $1-|T(s)|$ and $1-|T(b/s)|$ are bounded below
+by $c_b|s|^{-1/2}$. Radial domination and real crossing bound the
+crossed sum by $O_b(|s|^{2a})$, while the prefactor is
+$O_b(|s|^{-2a})$. Thus $F=O_b(1)$ at infinity on the whole semicircle.
+Near $s=1$ the crossed sum is bounded for fixed $b$, so
+$F=O_b(|1-s|^{-2a})$ suffices. Reflection handles $-1$.
+
+Choose integers $m>a$ and $k$ with $2k>4m+L+1$, increasing $L$ to
+zero if necessary. The even kernel
+\begin{equation}\label{4.9}
+ K(s)=\frac{(s^2-1)^{2m}}{s^{2k}}
+\end{equation}
+is positive on $s>1$. Integrate $K U$ over the upper half-annulus
+with inner radius $1/2$, indenting at $\pm1$. Lemma~\ref{9}
+and the bounds just proved remove the large arc and the indentations
+for each fixed $b$. The two straight pieces add to twice a real part.
+Equation~\eqref{4.6} therefore gives
+\[
+ \left|\int_{1/2}^\infty K(s)\operatorname{Re} U_+(s)\,ds\right|
+ \leq C b^a .
+\]
+On the other hand \eqref{4.7} gives the same estimate for the
+integral of $K|U_{\mathrm I}|$. The two branches agree on $(1/2,1)$.
+By \eqref{4.4} the subtraction $B$ drops out of their real
+difference. We have proved
+\begin{equation}\label{4.10}
+  \left|\int_1^\infty K(s)
+ \big(F_{\mathrm I}(s)-\operatorname{Re} F_+(s)\big)\,ds\right|
+ \leq C b^a .
+\end{equation}
+The constant here is independent of $b$. No estimate uniform in $b$
+was needed on the arc at infinity.
+
+For $s>1$ the factor $1-x$ winds once about zero, whereas $1-y$
+does not wind. The crossed identity cancels in $F$. All the
+nonidentity Wick terms have trivial monodromy after the crossing
+prefactor is included. The real difference is consequently
+\begin{equation}\label{4.11}
+ F_{\mathrm I}-\operatorname{Re} F_+
+ =2\left(\frac{xy}{(1-x)(1-y)}\right)^a
+ \int \sin^2\!\big(\pi(\tau/2-a)\big)
+       g_\lambda(1-x,1-y)\,d\mu(\lambda).
+\end{equation}
+Every term is nonnegative. The winding can also be read from
+$T(s)$ in \eqref{4.8}, whose zero at one has order two.
+This is the double discontinuity mechanism of \cite{CH,CHMRS}.
+
+At each fixed $2<s<3$ the prefactor divided by $b^a$ has a strictly
+positive limit. Every nonidentity block on the right grows at least as
+$c_{\lambda,s}\log(1/b)$ for some $c_{\lambda,s}>0$.
+Indeed one nonzero term in \eqref{4.3} suffices, since
+$k_{2h}(1-y)/\log(1/y)\to\Gamma(2h)/\Gamma(h)^2>0$ for $h>0$.
+Divide \eqref{4.10} by $b^a\log(1/b)$ and apply Fatou's lemma
+on $(2,3)$ times the primary space. We conclude that
+\begin{equation}\label{4.12}
+ \tau/2-a\in\mathbb Z\qquad \mu\text{-almost everywhere}.
+\end{equation}
+
+\subsection{Removing poles and fixing the weights}
+
+We finish the proof of theorem~\ref{8}. Put
+$R=(zw)^{-a}(G-G_{\rm W})$. In view of \eqref{4.12}, the
+powers of $z,w$ in this difference are integers bounded below by
+$-M$ for some fixed integer $M\geq0$. The radial series with its
+prefactor removed has the same property. It follows by normal
+convergence that at fixed $0<w<1$, $R$ is holomorphic off $[1,\infty)$
+apart from a possible pole of order at most $M$ at zero. Crossing
+$R(z,w)=R(1-z,1-w)$ fills the cut apart from a possible pole at one.
+In the half-plane $\operatorname{Re}z\leq1/2$,
+$1-|\rho(z)|\gtrsim |z|^{-1/2}$ for large $|z|$, directly from the
+square root formula. Radial domination followed by real crossing
+then gives $|G(z,w)|=O_w(|z|^a)$, also for the Wick solution.
+The other half-plane follows by crossing. Thus $R$ is bounded at
+infinity. It belongs in each variable to the finite-dimensional span
+of $1,z^{-j},(1-z)^{-j}$, $1\leq j\leq M$. Evaluating at a basis
+of real interpolation points in one variable shows that the
+coefficients in the other variable are rational as well.
+
+If a negative shift occurs, choose the most negative one, $-p$.
+Only finitely many spins contribute to it by \eqref{4.2}.
+The coefficient of $z^{-p}$ is a nonempty positive finite combination
+of $w^{-a}k_{\Delta+\ell}(w)$ at $\Delta-\ell=2a-2p$.
+For instance in \eqref{4.3}, the minimum first exponent requires
+$n=0$ and the extreme plane spin, whose coefficient is positive by
+the leading Gegenbauer polynomial. These functions have a logarithm
+with the same sign at $w=1$. This contradicts rationality.
+There are no negative shifts. Consequently $R$ is constant, and the
+exchange of the first two identical fields sends $(u,v)$ to
+$(u/v,1/v)$. A constant times $u^a$ in $G-G_{\rm W}$ respects that
+symmetry only if the constant vanishes. Finally the dimensions on
+the remaining lattice are locally finite. Comparing successive lowest
+powers in the ordinary radial expansion and using the linear
+independence of the leading Gegenbauer polynomials gives equality of
+the primary weights. This proves the theorem. \hfill$\square$
+
+\subsection{A single prescribed spin in three dimensions}
+
+There is a stronger result when the external dimension is small
+enough for one power of the endpoint zero to suffice. Write
+$\mu_J$ for the primary measure at spin $J$.
+
+\begin{theorem}\label{10}
+For $d=3$ and $1/2\leq a<1$, let $J\geq2$ be any even integer.
+If $\mu_J\{\Delta<J+2a\}=0$, then $G=G_{\rm W}$.
+In particular any different solution has positive mass strictly
+below $2a$ in twist at \emph{every} even spin $J\geq2$.
+\end{theorem}
+
+\begin{proof}
+Keep the variable $b$ and the contour above, now for $G$ itself.
+Use
+\[
+ K_J(s)=s^{-J}(1-s^{-2}).
+\]
+The small arcs at $\pm1$ vanish since $1-2a>-1$, and the large arc
+vanishes since $J\geq2$. Write $\Gamma$ for the clockwise inner
+semicircle from $-1/2$ to $1/2$. For any individual plane product
+or the full sum define the first-sheet expression
+\begin{equation}\label{4.13}
+ I_J(Q)=\int_{1/2}^\infty K_J(s) Q_{\mathrm I}(s)\,ds+
+       \tfrac12\operatorname{Re}\int_\Gamma K_J(s)Q(s)\,ds .
+\end{equation}
+Contour deformation gives
+$I_J(G)=\int_1^\infty K_J(G_{\mathrm I}-\operatorname{Re}G_+)\,ds$.
+The integrand is nonnegative by \eqref{4.11} with $G$ in
+place of $F$ and with the crossed identity restored. The expression
+\eqref{4.13} can be summed absolutely over plane products by radial
+positivity on the inner circle and integrability of
+$|K_J|G_{\mathrm I}$ on the real line. This order of operations
+avoids summing individual continuations on the outer arc.
+
+Consider one product $Q=k_{2h}(x)k_{2t}(y)$ with $p=h-t$ even.
+Its first-sheet real difference vanishes by lemma~\ref{9}.
+Hence $I_J(Q)$ equals minus one half the real part of its outer arc
+integral in the limit. It vanishes for $p<J$, including the
+separate constant identity contribution. For $p=J+2r$, $r\geq0$,
+the result is
+\begin{align}
+ I_J(Q)&=\frac{\pi}{2}4^{h+t} b^t A_h
+     [X^r](1-X)\,D_h(X) f_t(b^2X),\label{4.14}\\
+ A_h&=\frac{\Gamma(h+1/2)\Gamma(h-1/2)}{\Gamma(h)^2},
+ \quad D_h(X)=\sum_{i=0}^r
+ \frac{(1/2)_i(1-h)_i}{i!\,(3/2-h)_i}X^i .\nonumber
+\end{align}
+Indeed the hypergeometric connection at infinity \cite{DLMF}
+in \eqref{4.5} gives the leading branch
+$i A_h s^{-1}D_h(s^{-2})$ for $f_h(s^2)$ through the needed order.
+The second branch is of order $s^{-2h}$, with possible logarithms
+at resonance. Since $r<h-1/2$ the displayed coefficients precede
+any resonance and are unchanged there, by the Frobenius expansion.
+For $p<J$ the Euler bound suffices. For $p\geq J$ the terms
+preceding $i/s$ in the arc integrand have positive odd powers and
+integrate to zero on the semicircle. The $i/s$ term integrates to
+$-\pi$, giving \eqref{4.14}.
+
+The coefficients $d_i$ of $D_h$ are positive and decreasing through
+$r$, since
+\[
+ \frac{d_i}{d_{i-1}}=\frac{(i-1/2)(h-i)}{i(h-i-1/2)}<1
+ \qquad(1\leq i\leq r,\ h>2i).
+\]
+All positive-degree coefficients of $(1-X)D_h$ through $r$ are
+therefore nonpositive. The coefficients of $f_t$ lie in $[0,1]$.
+Thus the coefficient in \eqref{4.14} is at most $b^{2r}$.
+Since $A_h$ is bounded for $h\geq2$, the resulting upper bound is
+\[
+ I_J(Q)\leq C\,4^{h+t} b^{t+2r}
+              \leq C\,4^{h+t} b^{(h+t-J)/2}.
+\]
+If $p\geq J$, its parent has $\ell\geq J$. When $\ell=J$ the
+hypothesis gives $h+t\geq J+2a$, and when $\ell\geq J+2$ this
+follows from unitarity. Summing by comparison at a fixed small
+$b_0>b$ gives $0\leq I_J(G)\leq C_J b^a$, since
+$\sum 4^{h+t} b_0^{(h+t)/2}$ with plane weights is bounded by
+diagonal convergence. Restriction to $2<s<3$ and the same logarithm
+and Fatou argument as before now give \eqref{4.12}. Since
+$a<1$ no negative shift is possible. The rationality argument finishes
+the proof.
+\end{proof}
+
+This proof gives the single-spin conclusion discussed in
+\cite{CHMRS} in the stated range. It uses a positive moment related
+to those in \cite{Kundu}. The integrability in \eqref{4.13} is
+essential to the proof. With this kernel it fails in general at
+$a=1$.
+
+\subsection{Twist edges for measures}
+
+The same projection gives a version of the Nachtmann inequalities
+\cite{KZ,CH,Kundu} in this range. It also bounds the size of the
+deficit from $2a$ without assuming a family of isolated poles or
+an expansion in inverse spin. The power of spin in this bound is
+suggested by the usual lightcone correction
+\cite{FKPS,KZ,CH}. We only bound a spectral edge on one side.
+
+\begin{theorem}\label{11}
+Let $d=3$, $1/2\leq a<1$, and let $G$ be a normalized full positive
+solution. For even $J\geq2$ define
+\[
+ \theta_J=\tfrac12\inf_{\Delta\in\operatorname{supp}\mu_J}(\Delta-J).
+\]
+Every such support is nonempty. The sequence $\theta_J$ is
+nondecreasing, obeys $2\theta_{J+2}\geq\theta_J+\theta_{J+4}$,
+and is bounded above by $a$. If an exchanged primary of twist
+$\tau_0$ has positive atomic weight and $\tau_0/2-a\notin\mathbb Z$,
+there is a constant $c_0>0$ such that
+\begin{equation}\label{4.15}
+ a-\theta_J\geq c_0 J^{-\tau_0}\qquad (J=2,4,\ldots).
+\end{equation}
+One can replace the atom by any positive measure on a compact
+set of labels of twist at most $\tau_0$ separated from the zeros
+of the sine in \eqref{4.11}.
+\end{theorem}
+
+\begin{proof}
+Nonemptiness and $\theta_J\leq a$ follow from theorem~\ref{10}
+and the Wick spectrum. In \eqref{4.14} write $d_i=[X^i]D_h$
+and $\delta_i=d_{i-1}-d_i$ for $1\leq i\leq r$. Since $h\geq2r+2$,
+\begin{equation}\label{4.16}
+ \delta_i=d_{i-1}\frac{h-2i}{2i(h-i-1/2)}
+       \geq \frac{1}{5 i^3} .
+\end{equation}
+Indeed $d_{i-1}\geq\binom{2i-2}{i-1}4^{1-i}\geq1/(2i-1)$
+and the fraction is smallest at $h=2i+2$. The $\delta_i$ are
+decreasing through $r$, by monotonicity of the three factors
+$d_{i-1}$, $h-2i$ and $1/(i(h-i-1/2))$. Put $u_i=b^{2i}[X^i]f_t(X)$
+and take $0<b\leq1/64$. For $r\geq1$ the coefficient in
+\eqref{4.14} is $-\beta_r$, where
+\[
+ \beta_r=\sum_{i=1}^r\delta_i u_{r-i}-u_r>0 .
+\]
+Here $u_r\leq b^{2r}\leq1/(10r^3)$, so $\beta_r\geq u_r$.
+For $r\geq2$ separate the $i=1$ term and use
+$\delta_i\leq\delta_{i-1}$ on the others. It follows that
+$\beta_r\leq\beta_{r-1}+2u_{r-1}\leq3\beta_{r-1}$, with $h,t$
+kept fixed. Also $1/3\leq\beta_1\leq1$ since $h\geq4$.
+
+Write $I_J(G)=P_J-N_J$ with $P_J$ the sum for $p=h-t=J$,
+and $N_J$ the absolute sum for $p>J$. Thus
+\[
+ P_J=\tfrac{\pi}{2}\int_{h-t=J} 4^{h+t}A_h b^t\,d\pi(h,t)
+\]
+where $d\pi$ is the positive plane measure in \eqref{4.3}.
+These integrals are finite by the absolute convergence in
+\eqref{4.13}. The comparisons just proved imply
+\[
+ P_{J+2}/3\leq N_J\leq P_{J+2}+3N_{J+2}\leq4P_{J+2},
+ \qquad 0\leq N_J\leq P_J .
+\]
+The logarithmic exponent $\lim_{b\downarrow0}\log P_J/\log b$
+is $\theta_J$. In fact parents of spin $J$ have $t\geq\theta_J$
+and give a positive extreme component at $t=\tau/2$.
+Parents of higher spin have $t\geq3/2$ when $p=J$.
+The assertion follows by comparing at a fixed $b$ for an upper
+bound and restricting to $t<\theta_J+\epsilon$ for a lower bound.
+
+Now $P_{J+2}\leq3P_J$ proves monotonicity of the exponents.
+The double discontinuity is one positive measure whose moments
+give all $I_J$, so $I_{J+2}^2\leq I_J I_{J+4}$. Consequently
+\[
+ P_{J+2}\leq \sqrt{P_JP_{J+4}}+4P_{J+4}
+             \leq13\sqrt{P_JP_{J+4}} .
+\]
+Taking logarithmic exponents proves the concavity statement.
+
+To retain the power of spin in \eqref{4.15}, use a positive
+combination of these moments with kernel
+\begin{equation}\label{4.17}
+ K^{[J]}(s)=s^{-J}(1-s^{-2})\left(\sum_{i=0}^{J-1}s^{-2i}\right)^2
+     =s^{-J}\frac{(1-s^{-2J})^2}{1-s^{-2}} .
+\end{equation}
+Call its integral against $G_{\mathrm I}-\operatorname{Re}G_+$
+on $s>1$ the number $I^{[J]}$. Only $J\leq p<5J$ can give
+positive terms in its first-sheet evaluation. For smaller $p$
+all projections vanish and at $p\geq5J$ they are nonpositive.
+For $p=J+2r$ in this band replace the coefficient in
+\eqref{4.14} by
+\[
+ [X^r](1-X^J)(1+\cdots+X^{J-1})D_h(X) f_t(b^2X).
+\]
+Dropping $-X^J$ gives an upper bound. Through $r$ we have
+$d_i\leq2/\sqrt{i+1}$, since
+$\binom{2i}i4^{-i}\leq1/\sqrt{i+1}$ by induction and
+$\prod_{l=1}^i(h-l)/(h-l-1/2)\leq\exp(i/(2h-2i-1))<2$.
+Thus a sum of at most $J$ consecutive $d_i$ is at most $4\sqrt J$.
+Use $\sum u_i\leq 2$ and $A_h\leq2$ for $h\geq2$ by log convexity
+of the gamma function. This gives
+\begin{equation}\label{4.18}
+ I^{[J]}\leq 32\sqrt J\int_{J\leq p<5J}4^{h+t}b^t\,d\pi(h,t).
+\end{equation}
+
+Set $b_0=1/5$, $R=1-1/(4J)$ and $R'=b_0/R$. On the band,
+$t\geq\theta_J$ by monotonicity and the parent spin bound. Also
+$R^p\geq(3/4)^5>1/5$ by Bernoulli's inequality and
+$f_h(R^2)\geq\sqrt J/8$. Indeed in its first $J$ positive-degree
+terms $R^{2i}\geq1/2$, $(h)_i/(h+1/2)_i\geq e^{-i/(2h)}\geq1/2$
+and $\binom{2i}i4^{-i}\geq1/(2\sqrt i)$. Comparing with the
+positive plane expansion at $R,R'$ gives
+\[
+ \int_{J\leq p<5J}4^{h+t} b^t\,d\pi(h,t)
+ \leq (5b)^{\theta_J}\frac{40}{\sqrt J}\,G(Z(R),Z(R')) .
+\]
+Both crossed arguments are at most $1/2$. Since $R'\leq8/35$,
+the crossing prefactor is at most $(100 J^2)^a$.
+We obtain
+\begin{equation}\label{4.19}
+ I^{[J]}\leq 1280\,M\,100^a\,5^{\theta_J} J^{2a} b^{\theta_J}.
+\end{equation}
+
+For the lower bound integrate over $1+1/J\leq s\leq1+2/J$.
+There $K^{[J]}\geq J/64$ since $s^J\leq e^2<9$,
+$s^{2J}\geq4$ and $1-s^{-2}\leq4/J$. Also
+\[
+ \frac{xy}{(1-x)(1-y)}\geq bJ^2,\qquad
+ 1-x\geq\frac1{9J^2},\qquad y\leq4b .
+\]
+Keep only the stated crossed contribution and its extreme plane
+component with the smaller exponent on $1-x$. Its first factor
+is at least $(9J^2)^{-\tau_0/2}$ and the other is bounded below
+by a positive multiple of $\log(1/b)$ for all small $b$.
+The latter bound is uniform for the second exponent in any
+compact subinterval of $(0,\infty)$ by the Euler integral for
+$k$, integrating from $1/2$ to $1-y$. Extreme angular coefficients
+are strictly positive and bounded below on the indicated compact
+label set. Equation \eqref{4.11} with identity restored
+therefore gives
+\[
+ I^{[J]}\geq c_1 J^{2a-\tau_0}b^a\log(1/b).
+\]
+Take $b=\exp(-C J^{\tau_0})$ with $C$ a sufficiently large constant.
+Comparing with \eqref{4.19} forces
+$\exp(C J^{\tau_0}(a-\theta_J))\geq e$, as required.
+\end{proof}
+
+The estimate concerns the infimum of the visible support.
+It does not assert that a pole is isolated at this infimum or
+that the leading twists approach $2a$. A lighter family could
+lie below the trajectory associated with the crossed identity.
+
+\section{Finite feasibility without a full solution}\label{sec:5}
+
+For orientation, a probability on the positive integers can obey
+$\mu\{j\}=0$ for $1\leq j\leq N$ by putting all its mass at $N+1$.
+There is no probability obeying every constraint. The scalar block
+problem has a different structure. With a mass bound the estimate
+\eqref{2.9} forbids this type of escape of central mass.
+We now exhibit failures using actual four-dimensional blocks.
+
+\subsection{Interior points of finite moment cones}
+
+In four dimensions the Wick labels are
+$\Delta=2a+2n+\ell$, $n\geq0$, $\ell$ even. In our convention their
+weights for $a>1$ are \cite{Heemskerk,HV}
+\begin{equation}\label{5.1}
+ p_{n,\ell}=
+ \frac{2(\ell+1)(a-1)_n^2(a)_{\ell+n}^2}
+ {\ell!\,n!\,(2+\ell)_n(2a+n-3)_n
+   (2a+2n+\ell-1)_\ell(2a+n+\ell-2)_n}.
+\end{equation}
+The factor $\ell+1$ converts a unit leading lightcone coefficient
+to a unit diagonal one. In particular $p_{0,0}=2$.
+
+\begin{lemma}\label{12}
+For every finite degree $N$ and every lower cutoff on $n,\ell$,
+the Wick blocks above both cutoffs span all symmetric Taylor jets
+through $N$ at $*$. Consequently there is a positive finite
+spectrum matching the Wick jet, containing any prescribed finite
+subset of its atoms with their exact weights, and allowing small
+arbitrary symmetric jet corrections by changes of other strictly
+positive weights.
+\end{lemma}
+
+\begin{proof}
+Use the four-dimensional formula \cite{DolanOsborn,DO2}
+\begin{equation}\label{5.2}
+ g_{\Delta,\ell}=\frac{zw}{(\ell+1)(z-w)}
+ \left(k_{\Delta+\ell}(z)k_{\Delta-\ell-2}(w)
+       -k_{\Delta+\ell}(w)k_{\Delta-\ell-2}(z)\right).
+\end{equation}
+Multiplication by $(z-w)/(zw)$ is an isomorphism from symmetric
+jets through $N$ to antisymmetric jets through $N+1$.
+For fixed $i$, as $\beta\to+\infty$,
+\begin{equation}\label{5.3}
+ \frac{k_\beta^{(i)}(1/2)}{k_\beta(1/2)}
+       =(\sqrt2\,\beta)^i+O_i(\beta^{i-1}) .
+\end{equation}
+Indeed in \eqref{4.5} the factor $f_{\beta/2}$ has uniformly
+bounded derivatives on compact subdiscs, by its coefficients, and
+is at least one at $r_*^2$. The leading power comes from
+$(\log\rho)'(1/2)=2\sqrt2$.
+
+If a nonzero functional annihilated all the determinants, extend it
+antisymmetrically and let $P$ be its highest order symbol, a nonzero
+homogeneous antisymmetric polynomial. Divide by the two positive
+central factors and take $n,\ell$ to infinity along rays with
+$\ell/n\to t>0$. By \eqref{5.3}, dividing by the highest
+power of $n$ gives $P(2+2t,2)=0$ up to a nonzero common factor.
+Homogeneity gives a contradiction. Select a finite basis avoiding
+the prescribed atoms. Preserve it and those atoms and compress the
+remaining Wick measure by cubature on the other labels.
+Strict positivity on the basis and continuity of the inverse of
+its jet matrix allow the stated corrections.
+\end{proof}
+
+\begin{theorem}\label{13}
+Let $d=4$, $a=3/2$. Each of the following allowed sets admits finite
+positive spectra with $c=1$ solving $J_N=0$ for every finite $N$.
+Neither admits a full positive solution.
+\begin{enumerate}
+\item All even spins, including zero, with $\Delta-\ell>3$.
+\item Scalars in $(1,5/4]\cup[5,\infty)$, and even spins
+$\ell\geq2$ with $\Delta-\ell\geq3$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Use lemma~\ref{12}, reserving a basis with $n\geq1$ and
+preserving $(3,0)$. In the first problem increase the dimensions
+of all finitely many retained $n=0$ atoms by a common sufficiently
+small positive number. In the second replace $(3,0)$ by
+$(1+\epsilon,0)$ of the same central mass. Its ordinary weight is
+$2W(3,0)/W(1+\epsilon,0)$. By lemma~\ref{1} the new jet tends
+to the old one. In both cases correct by the reserved basis. All
+weights remain positive, even with the entire jet of $G$ fixed.
+In contrast theorem~\ref{8} forces every full solution to
+have weight two at $(3,0)$.
+\end{proof}
+
+The first constraint is pointwise strict. It supplies no common
+positive offset from three. With a fixed positive offset some
+finite test must fail, by theorems~\ref{6}
+and \ref{8}. Indeed a positive homogeneous solution with
+the large-spin restriction could be added to $G_{\rm W}$,
+contradicting rigidity. In the second example the support is
+relatively closed in the long-label space. On adjoining the
+normalized endpoint one must allow $(3,0)$, which violates the
+original restriction. In fact every sequence solving successively
+more tests in the second example has central mass tending to the
+Wick mass, with mass $2W(3,0)$ converging to that endpoint. To see
+this, apply the mass bound on the enlarged allowed set containing
+$(3,0)$, then compactness and rigidity. The ordinary copy of $(3,0)$
+is isolated from the original allowed set and receives no mass
+before folding.
+
+For the closed problem $\tau\geq3$ the maximum weight at $(3,0)$
+is two. At every finite order it is strictly larger. Increase the
+preserved weight slightly and compensate by the basis of
+lemma~\ref{12}. By theorem~\ref{7} the finite bounds
+converge, yet no finite derivative majorant attains the exact
+value. This provides both a calibration of infinite-dimensional
+duality and an obstruction to exact finite exposure.
+
+
+\subsection{What can escape}
+
+Even on the closed Wick support one cannot replace the cutoff in
+proposition~\ref{4} by an assertion about the original
+finite witnesses. Let $r_N\downarrow r_*$ from above. Choose a
+Wick label with $n=0$ and arbitrarily large even $\ell$, and add
+weight
+\begin{equation}\label{5.4}
+ \frac{\exp(-\sqrt{\Delta})}{W_{r_N}(\Delta,\ell)}.
+\end{equation}
+For fixed $N$ its entire jet through $N$ tends to zero as
+$\ell\to\infty$. This follows by the Cauchy bound on a small
+bidisc around $*$ whose radial moduli are below $r_N$. Use
+lemma~\ref{12} to correct the jet and keep positivity.
+Choose the label beyond the finite support used for the correction
+and with $\Delta>N$. For any fixed $r>r_*$ the added term alone
+contributes at least
+$\exp(-\sqrt{\Delta})(r/r_N)^\Delta\to\infty$ at $Z(r)$.
+The central mass is fixed and all fixed central moments converge
+to those of the unique solution. What escapes is control in a
+stronger exponential weight. The closed problem itself is feasible.
+
+There is a different failure of discreteness. Take $a>2\nu$ and
+vary $b$ in a nontrivial compact interval in $(\nu,a/2)$. The
+product of independent unitary generalized free fields of dimensions
+$b$ and $a-b$ has reduced correlator $G_{{\rm W},b}G_{{\rm W},a-b}$.
+Every such product is a positive discrete solution. This follows
+also by decomposing the tensor product of its two positive-energy
+modules at successively higher energies. There are finitely many
+levels and finite multiplicities below each fixed cutoff. A scalar
+of dimension $2b$ occurs with weight two. Average with normalized
+Lebesgue measure in $b$. Positivity and bounded diagonal values
+justify the integral and the OPE, and the primary measure contains
+a nonzero absolutely continuous scalar part. Finite Riemann sums
+give full discrete solutions converging to this example. The
+nonidentity twist is bounded below by $2\min(b,a-b)>2\nu$
+uniformly, so there is no stress exchange. No stress or discrete
+spectrum was required of the limit. The uniform lower bound on
+twist follows by adding energies and bounding the spin of a tensor
+product by the sum of the spins, also for derivatives.
+
+\subsection{A test of a proposed homogeneous solution}
+
+It is important to check positivity in $d$ dimensions before using an
+identity-free function as a recession direction. Consider the
+candidate in \cite{PZ}, in the convention \eqref{2.1} for $G$,
+\begin{equation}\label{5.5}
+ G_C=u^{a/2}+(u/v)^{a/2}+u^a v^{-a/2}.
+\end{equation}
+This is the connected combination from a Wick square, up to an
+overall positive normalization. It is crossing symmetric.
+
+\begin{proposition}\label{14}
+For integer $d\geq3$ and $a\geq d-2$, \eqref{5.5} admits no
+positive unitary block measure with normal interior convergence.
+\end{proposition}
+
+\begin{proof}
+Set the radial variables to $r e^{\pm i\theta}$,
+$\eta=\cos\theta$, and average over $\eta$ with the normalized
+weight $(1-\eta^2)^{(d-3)/2}$. For a positive solution this
+average $A(r)$ is a positive sum or integral of $r^E$, since it
+selects just the spin-zero radial states. Analytic continuation
+from positive $r$ into the first quadrant therefore requires
+$|A(iR)|\leq A(R)$ for $0<R<1$.
+
+With $D_\pm=1+r^2\pm2r\eta$, the expression to be averaged is
+\[
+ (4r)^a(D_+^{-a}+D_-^{-a})+
+                  (4r)^{2a}(D_+D_-)^{-a}.
+\]
+The factors have no zeros inside the disc, with branches from
+$r=0$. At $r=R\uparrow1$ the only singularities are at opposite
+endpoints. Writing $\delta=1-R$, comparison with
+$\int_0^1 t^{(d-3)/2}(\delta^2+t)^{-a}dt$ gives
+$A(R)=O(1+|\log\delta|+\delta^{d-1-2a})$.
+At $r=iR$ the last term has a common phase and
+$D_+D_-=(1-R^2)^2+4R^2\eta^2$. Integration over
+$|\eta|\leq\delta$ alone gives magnitude at least
+$c_0\delta^{1-2a}$ for its average. The first two terms have
+absolute averages of order at most
+$1+|\log\delta|+\delta^{1-a}$ by integration near zero.
+Since $d>2$ and $a\geq1$, the last term dominates all these
+bounds, contradicting the required inequality.
+\end{proof}
+
+This test concerns the isolated connected combination. The full
+Wick square has additional contractions. The proposition by itself
+makes no claim about other homogeneous solutions at the same
+external dimension.
+
+
+\subsection{A positive homogeneous family}
+
+There do exist positive recession directions. In four dimensions
+the positive structure $J_0$ of \cite{NRT}, after multiplication
+by $u/v^3$, is exactly the $p=3$ instance below. We extend that
+case to continuous powers and restrict to three dimensions.
+
+\begin{theorem}\label{15}
+In $d=3,4$, let $p\geq5/2$ and $a=p+1$. Then
+\begin{equation}\label{5.6}
+ G_{\rm h}=u+u/v+u^p+(u/v)^p+u^{p+1}/v+u^{p+1}/v^p
+\end{equation}
+is a nonzero positive full solution with $c=0$. In particular the
+central mass is unbounded in the unrestricted normalized problem
+for all $a\geq7/2$ in these dimensions.
+\end{theorem}
+
+\begin{proof}
+This is $G_{{\rm W},1}G_{{\rm W},p}-G_{{\rm W},p+1}$, so it has
+the required crossing. Subtraction calls for a proof of positivity.
+Work first in four dimensions. The first two terms are the
+nonidentity free scalar exchange. For the remaining terms start
+with $u^p+u^{p+1}/v$. On multiplying by $(z-w)/(zw)$, this is
+\begin{equation}\label{5.7}
+ \Phi\wedge(\Psi-T),\qquad
+ \Phi=z^p,\quad\Psi=z^{p-1},\quad T=\frac{z^p}{1-z},
+\end{equation}
+where $f\wedge g=f(z)g(w)-f(w)g(z)$. Adding the other two terms
+symmetrizes the first pair, doubling even-spin coefficients and
+removing odd spins.
+
+Write $K_h=k_{2h}$. The coefficient of $K_{p+m}$ in $\Phi$ is
+\begin{equation}\label{5.8}
+ A_m(p)=\frac{(-1)^m(p)_m^2}{m!(2p+m-1)_m},\qquad m\geq0 .
+\end{equation}
+For example, apply $z^2((1-z)\partial_z^2-\partial_z)$ to $z^p$
+and use its eigenvalue $h(h-1)$ on $K_h$. This gives
+$A_m(p)=-p^2 A_{m-1}(p+1)/(m(2p+m-1))$ for $m\geq1$, proving
+the formula by triangularity. The expansion of $\Psi$ starts with
+$K_{p-1}$. At $K_{p+m}$ the coefficients of $\Psi$ and $T$,
+respectively, divided by $A_m(p)$, are
+\begin{align}
+ -L_m&=-\frac{(p-1)^2}{(m+1)(2p+m-2)},\nonumber\\
+ R_m&=\sum_{j=0}^m\frac{(-m)_j(2p+m-1)_j}{(p)_j^2}
+   =(p-1)\int_0^1(1-x)^{p-2} P_m^{p-1,p-1}(x)\,dx . \label{5.9}
+\end{align}
+Here $P_m^{\alpha,\beta}(x)={}_2F_1(-m,m+\alpha+\beta+1;
+\alpha+1;x)$ is the shifted Jacobi polynomial normalized at zero.
+For $T$ expand the geometric series, apply \eqref{5.8} and
+integrate each monomial using the beta integral. The symmetric
+Jacobi polynomial has absolute value at most one by its Gegenbauer
+Fourier series, so $|R_m|\leq1$.
+
+We show that $R_m$ decreases. Subtract consecutive symmetric
+polynomials using
+\[
+ P_m^{p-1,p-1}-P_{m+1}^{p-1,p-1}
+   =\frac{2(m+p)}p\,x P_m^{p,p-1},
+\]
+which follows by comparing coefficients. Rodrigues' formula and
+$m$ integrations by parts show that $R_m-R_{m+1}$ has the sign of
+\begin{equation}\label{5.10}
+ \int_0^1 x^{m+p}(1-x)^{m+p-1}(-1)^m
+ \frac{d^m}{dx^m}\left(\frac{x^{1-p}}{1-x}\right)dx .
+\end{equation}
+Boundary terms vanish by the endpoint powers. For even $m$ the
+derivative is positive. Indeed the function differentiated is a
+positive integral of $\exp(-s x-t(1-x))$ with weight
+$s^{p-2}ds\,dt/\Gamma(p-1)$ on the positive quadrant.
+For odd $m$, Leibniz' rule and the beta integral reduce
+\eqref{5.10}, up to a positive factor, to
+\[
+ \sum_{j=0}^m (-1)^j\,(j+1)!\,\frac{(p-1)_{m-j}^2}{(m-j)!}.
+\]
+Put $V_l=(p-1)_l^2/(l!(l+1)!)$. This sequence is increasing since
+$V_{l+1}/V_l=(l+p-1)^2/((l+1)(l+2))>1$ for $p\geq5/2$.
+Pairing $j$ and $m-j$ gives alternating terms of magnitudes
+\[
+ (j+1)!(m-j+1)!\,(V_{m-j}-V_j),
+ \qquad 0\leq j\leq(m-1)/2.
+\]
+These are positive and decreasing, which proves the claim.
+
+For even spin $\ell$ the coefficient of
+$K_{p+n+\ell}\wedge K_{p+n-1}$ in \eqref{5.7} is positive.
+For $n=0$ it equals $A_\ell(p)$. For $n\geq1$, setting
+$i=n-1$, $m=n+\ell$, it is
+\[
+ A_m(p) A_i(p)\big(L_m+R_m-L_i-R_i\big)>0
+\]
+by opposite parity and strict decrease of $L_m+R_m$.
+Equation \eqref{5.2} contributes only a positive normalization.
+The exchanges have $\Delta=2p+2n+\ell$, above unitarity.
+The series manipulations converge normally by \eqref{4.5},
+$|R_m|\leq1$ and the bound $|A_m(p)|\leq C_p\,4^{-m}(1+m)^{C_p}$
+from Stirling's formula. The apparent pole at $z=w$ is removable
+by antisymmetry, with convergence there by Cauchy estimates.
+
+Finally restrict to three dimensions. Restriction of each unitary
+four-dimensional module to a hyperplane decomposes by the same
+orthogonal-complement argument as in \eqref{4.3}. It gives
+nonnegative squared projections onto three-dimensional primaries,
+with no identity created. Diagonal positivity gives convergence of
+the restricted sum. Adding arbitrary positive multiples to
+$G_{{\rm W},a}$ proves the last assertion.
+\end{proof}
+
+\section{A closed discrete counterexample}\label{sec:6}
+
+Failure of existence is possible even with no missing endpoints.
+
+\begin{theorem}\label{16}
+Let $d=3$ or $4$, $a=15/2$, and impose exactly the allowed set
+\begin{equation}\label{6.1}
+ \ell=0,2,4,\ldots,\qquad \Delta-\ell=6,8,10,\ldots .
+\end{equation}
+Every finite derivative problem with identity coefficient one
+has a positive finite solution. There is no full positive
+solution, even allowing arbitrary Borel measures. For any sequence
+of witnesses with orders tending to infinity the central mass
+tends to infinity. The latter conclusion still holds for residuals
+tending to zero in each fixed coordinate.
+\end{theorem}
+
+The obstruction to a full solution is elementary. It is also a
+special case of the lightcone requirement of twist near $2a$
+\cite{FKPS,KZ,PQR,vR}. For $0<w<1$ consider the functions
+$(1-w)^a G(z,w)$ of $z$. By \eqref{6.1} and \eqref{2.3}
+these have nonnegative integer-power series in the unit disc.
+For $0<z<1$ crossing gives, as $w\uparrow1$,
+\begin{equation}\label{6.2}
+ (1-w)^a G(z,w)
+ =\left(\frac{zw}{1-z}\right)^a G(1-z,1-w)
+ \longrightarrow \left(\frac{z}{1-z}\right)^{15/2}.
+\end{equation}
+The crossed nonidentity part vanishes by the gap in each power
+and diagonal domination. The real bounds control absolute values
+on compact subdiscs by positivity. A subsequential holomorphic
+limit at zero cannot agree with the right hand side. Theorem
+\ref{3} now excludes any bounded subsequence of the
+central masses. It remains to show feasibility to every finite order.
+
+\subsection{A homogeneous solution on the required lattice}
+
+For $i,j\in\{0,2,4\}$, $i\ne j$, define
+\begin{equation}\label{6.3}
+ Q_{ij}=u^{i+j+1}v^{-i-1/2},\qquad
+ Q=\sum_{i\ne j}Q_{ij}.
+\end{equation}
+The six terms are the permutations of three powers $1/2,5/2,9/2$
+on the three pairings of four points. In particular $u^{-a}Q$
+is symmetric in $u,v$, and $Q$ is invariant under the other
+pair exchange. There is no constant term.
+
+\begin{lemma}\label{17}
+In four dimensions $Q$ has a normally convergent block expansion
+with strictly positive weights at every label in \eqref{6.1}
+and none elsewhere.
+\end{lemma}
+
+\begin{proof}
+We give the details of the coefficient computation. Let $P_k$ be
+the usual Legendre polynomial with $P_k(1)=1$ and
+$C_k=\binom{2k}{k}$. For a power series $f$ vanishing at zero,
+the coefficient of $k_{2(k+1)}$ is
+\begin{equation}\label{6.4}
+ \frac1{C_k}\operatorname*{Res}_{z=0}
+    z^{-2}P_k(2/z-1) f(z)\,dz .
+\end{equation}
+Indeed the Casimir $z^2\partial_z(1-z)\partial_z$ is symmetric
+for this residue pairing, and the polynomial in $2/z-1$ has
+eigenvalue $k(k+1)$. Distinct eigenvalues are orthogonal.
+Its leading term at zero fixes the normalization.
+
+Use the Legendre variable $X'=2/z-1$ in the one-variable
+calculation. Here $[X'^{-1}]_\infty$ denotes the
+Laurent coefficient at large $X'$, with no residue sign. Define
+\begin{equation}\label{6.5}
+ M_{ij}(k)=[X'^{-1}]_\infty P_k(X')
+   (X'-1)^{-i-1/2}(X'+1)^{-j-1/2}.
+\end{equation}
+In particular for $f=z^{i+j+1}(1-z)^{-i-1/2}$ the result of
+\eqref{6.4} is $2^{i+j}M_{ij}(k)/C_k$.
+Set $T_k=k(k+1)$ and
+\[
+ b_k=\begin{cases}
+  \displaystyle\int_{-1}^1\frac{P_k(x)}{\pi\sqrt{1-x^2}}\,dx,
+       &k\ \text{even},\\[4pt]
+  \displaystyle\int_{-1}^1\frac{P'_k(x)}{\pi\sqrt{1-x^2}}\,dx,
+       &k\ \text{odd}.
+ \end{cases}
+\]
+Both values are strictly positive by the constant Fourier
+coefficient of an even Gegenbauer polynomial, using $P'_k=C_{k-1}^{3/2}$
+in the odd case. Both are polynomially bounded in $k$.
+
+For $e=k\bmod2$, write $M_{ij}(k)=b_k F^e_{ij}(T_k)$. All
+polynomials needed here are given by
+\begin{align}
+ F^0_{00}&=1,\quad F^1_{00}=0,\quad F^0_{10}=T,\quad F^1_{10}=1,
+       \nonumber\\
+ F^e_{ij}&=(-1)^{i+j+e}F^e_{ji}\quad(i<j),\nonumber\\
+ F^e_{ij}&=(F^e_{i,j-1}-F^e_{i-1,j})/2\quad(i\geq j\geq1),
+       \label{6.6}\\
+ 2(i-1/2)^2 F^e_{i0}
+  &=(T-i(i-1)) F^e_{i-1,0}+\tfrac12 F^e_{i-1,1}
+                \quad(i\geq2).\nonumber
+\end{align}
+To verify the first line, $[X'^{-1}]_\infty$ against
+$(X'^2-1)^{-1/2}$ is the arcsine average, by its binomial
+series. For odd $k$ only the numerator $X'$ in
+$(X'+1)(X'^2-1)^{-3/2}$ contributes to $M_{10}$, and integration by
+parts in the Laurent coefficient gives $b_k$. For even $k$,
+use the Legendre operator $\partial_x((x^2-1)\partial_x)$.
+On $f=(x-1)^{-q}(x+1)^{-r}$ it acts as multiplication by
+\[
+ (q+r)(q+r-1)+\frac{2q^2}{x-1}-\frac{2r^2}{x+1}.
+\]
+It is symmetric for the Laurent coefficient pairing, giving
+$M_{10}=T_k b_k$ for even $k$ at $q=r=1/2$ and the last line
+of \eqref{6.6} in general. The other lines are parity at
+infinity and partial fractions.
+
+
+For $\lambda$ in \eqref{6.1} put $n=(\Delta-\ell-4)/2\geq1$,
+$m=n+\ell+1$, $e=m\bmod2$. Define
+\begin{align}
+ B_e(X,Y)=\sum_{(i,j)=(4,2),(4,0),(2,0)}4^{i+j}
+ \big(& F^e_{ij}(X) F^{1-e}_{i-1,j}(Y)\nonumber\\
+       &- F^e_{i-1,j}(X)F^{1-e}_{ij}(Y)\big).\label{6.7}
+\end{align}
+The block weight is
+\begin{equation}\label{6.8}
+ p_{m,n}=(\ell+1)\frac{b_m b_n}{C_m C_n}
+                      B_e(T_m,T_n).
+\end{equation}
+Indeed multiplication by $(z-w)/(zw)$ inserts the difference
+of the two Legendre variables divided by two, with the $w$
+variable first. Multiplication by $X'$ in \eqref{6.5} gives
+$M_{ij}+M_{i-1,j}$. Antisymmetrization cancels the first term.
+Swapping $i,j$ doubles the coefficient for opposite parities of
+$m,n$ and cancels it for equal parities. This proves
+\eqref{6.8} by \eqref{5.2}. The minimum power in either
+variable after multiplication is two, so no lower $n$ occurs.
+
+Here is a short finite sign test. Put $n=1+e+2x$,
+$m=n+1+2y$, and $D_e(x,y)=B_e(T_m,T_n)$.
+For $i\geq j$ the degrees in \eqref{6.6} are at most
+$i$ for even parity and $i-1$ for odd parity, with the zero
+polynomial allowed. Hence $D_e$ has total degree at most twelve.
+In the Newton basis $\binom{x}{r}\binom{y}{s}$ its coefficients
+are
+\begin{equation}\label{6.9}
+ d^e_{rs}=\sum_{u=0}^r\sum_{v=0}^s
+ (-1)^{r+s-u-v}\binom ru\binom sv D_e(u,v),
+ \qquad r+s\leq12 .
+\end{equation}
+Rational evaluation of \eqref{6.6}--\eqref{6.9} gives
+\[
+ \begin{array}{c|r|rrr}
+ e&d^e_{00}&\text{positive}&\text{zero}&\text{negative}\\\hline
+ 0&96&76&15&0\\
+ 1&352/3&65&26&0
+ \end{array}
+\]
+Appendix~\ref{sec:A} gives an independent check. Since
+$x,y$ are nonnegative integers this proves strict positivity.
+The binomial factors $C_m C_n$ grow as $4^{m+n}$ up to powers.
+Equations \eqref{4.5} and \eqref{6.8} imply normal
+convergence at every smaller radial modulus, also on the
+removable diagonal. The formal expansion is thus the desired
+analytic one.
+\end{proof}
+
+\subsection{Solving the finite tests}
+
+The lattice in \eqref{6.1} is the Wick lattice for external
+dimension three. Lemma~\ref{12} is a statement about the
+blocks themselves, independent of the external dimension used
+to form $J_N$. Multiplication by the analytic nonzero prefactor
+at $*$ is invertible on symmetric jets. Thus for every $N$ one
+can select finitely many labels and real coefficients $a_i$ such
+that
+\[
+ J_N\left(1+\sum_i a_i g_i\right)=0 .
+\]
+Add $L Q$ with $L>0$ so large that $a_i+L p_i>0$ at each of the
+selected labels. All other coefficients are positive by
+lemma~\ref{17}. The added function solves homogeneous crossing
+exactly. Cubature now gives a positive finite spectrum. In three
+dimensions restrict these functions from four dimensions before
+cubature. The restricted blocks have a positive decomposition as
+in theorem~\ref{15}. Their ordinary powers in both variables
+are integers at least three. Positivity of \eqref{2.3}
+prevents any new primary with a noninteger or smaller leading
+exponent, and Bose symmetry selects even spins. Thus the same
+allowed set works in three dimensions. Together with
+\eqref{6.2} this proves theorem~\ref{16}.
+\hfill$\square$
+
+The example separates cone membership from membership in the
+closure of its finite projections. No finite derivative exclusion
+is possible, although a full solution is ruled out by a
+one-variable analytic limit. The mass divergence occurs on an
+allowed set that is already closed and locally finite, far from
+any shortening pole.
+
+\subsection{Exponential cost of exact finite feasibility}
+
+Write $m_N$ for the infimum of $M$ among normalized exact witnesses
+through order $N$ on a specified support, with value $+\infty$ if
+there are none. The next bounds concern the derivative order,
+not the number of equations.
+
+\begin{proposition}\label{18}
+In any integer $d\geq3$, if $a$ is nonintegral and all allowed
+twists are positive even integers, then for all large $N$
+\begin{equation}\label{6.10}
+ m_N\geq c_a N^{-3a-1} 2^{N/8}.
+\end{equation}
+In the examples of theorem~\ref{16}, in both dimensions,
+\begin{equation}\label{6.11}
+ 2^{1/8}\leq\liminf_{N\to\infty}m_N^{1/N}
+ \leq\limsup_{N\to\infty}m_N^{1/N}\leq r_*^{-2}=17+12\sqrt2 .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The lower bound uses the ordinary positive expansion. Let $U$
+be its polynomial through energy $N$, including the identity.
+All other monomials have strictly positive integer powers in
+both variables. The first step of the proof of
+proposition~\ref{4}, before restoring descendants, gives
+\[
+ \sup_{|z|,|w|\leq1-1/(3N)}|U(z,w)|\leq C_a M N^q .
+\]
+Indeed $B_j=(q)_j/j!$ since $q=2a\geq1$, and the binomial
+generating function bounds the sum in \eqref{2.13}.
+No cutoff on primaries is used here.
+
+Choose coordinates in which the two channels have interchanged
+radii of analyticity. Put
+\begin{equation}\label{6.12}
+ L(x)=\frac{2(1+x)}{4+x},\quad
+ A(x,y)=(1-L(x))^a L(y)^a U(L(x),1-L(y)),\quad
+ a_{ij}=[x^iy^j]A .
+\end{equation}
+For $b=1-1/N$ the bidisc $|x|\leq2b$, $|y|\leq b$ maps into
+the preceding domain. In fact the two moduli are at most
+$2(1+2b)/(4+2b)$ and $(2+b)/(4-b)$, respectively, by
+maximization on the circles. The prefactors have holomorphic
+branches on the bidisc and bounded modulus. Thus
+\[
+ |a_{ij}|\leq C_a M N^q(2b)^{-i}b^{-j}.
+\]
+With the complete formal jets in place of $U$ the coefficients
+would be symmetric through total order $N$, by crossing and
+$z,w$ symmetry. We claim that for $n=\lfloor N/8\rfloor$,
+\begin{equation}\label{6.13}
+ \max_{0\leq i\leq n}|a_{in}-a_{ni}|
+ \leq C_a M N^{q+1}\left(\frac{(4e)^{1/4}}{2}\right)^N .
+\end{equation}
+Here $e$ is Euler's number. To prove the claim let $h$ be the
+largest odd integer at most $(N-\lceil q\rceil)/2$. On $E>N$,
+\[
+ \binom{E-q}{h}\geq (E/N)^h\binom{N-\lceil q\rceil}{h}
+       \geq c_a(E/N)^h\,2^N/N .
+\]
+The first comparison is factor by factor, and the second uses
+a central binomial coefficient or its neighbor. For each
+omitted monomial, per unit central mass, apply Cauchy's estimate
+on the bidisc of radius $\eta=N/(4E)$. Both $|2L(x)|$ and
+$|2(1-L(y))|$ are at most $1+\eta$ there. Including the prefactor,
+every coefficient through degree $2n$ is bounded by
+$C_a e^{N/4}(4E/N)^{N/4}$. Since $h\geq N/4$ for large $N$,
+the positive-part estimate of lemma~\ref{2} proves
+\eqref{6.13}. The integration requires only finite moments.
+In particular it does not presume convergence of the uncut
+witness anywhere off center.
+
+Now $A(-1,y)=L(y)^a$ exactly, by the powers in $U$. In the sum
+$\sum_i(-1)^i a_{in}$ use the direct bound for $i>n$, and replace
+$a_{in}$ by $a_{ni}$ for $i\leq n$. Both geometric sums are at
+most $C_a M N^q\,2^{-n}b^{-2n}$. The factor $b^{-2n}$ stays
+bounded, and the error summed over $i$ is absorbed since
+$((4e)^{1/4}/2)^8=e^2/16<1/2$. We conclude that
+\[
+ |[y^n]L(y)^a|\leq C_a M N^q\,2^{-n}.
+\]
+On the other hand this coefficient is asymptotic to
+$(-1)^n(2/3)^a n^{-a-1}/\Gamma(-a)$. Expand $(1+y)^a$
+by the binomial formula and use the gamma ratio asymptotic.
+Convolution with $(2/(4+y))^a$ multiplies the leading term by
+its value at $-1$, since its coefficients decay exponentially.
+For example one may split the convolution at $n/2$ and apply
+dominated convergence to the first part. Nonintegrality makes
+the constant nonzero. This proves \eqref{6.10}.
+
+For the upper bound we give an explicit interpolation in radial
+variables. The following argument works whenever the homogeneous
+solution $Q$ in four dimensions has, for some fixed integer $T$,
+the lower bound
+\begin{equation}\label{6.14}
+ p_{m,n}\geq c\,\frac{(\ell+1)4^{-m-n}}{\sqrt{(m+1)(n+1)}},
+ \qquad n\geq\max(0,T-2),\quad \ell\ \text{even}
+\end{equation}
+on the permitted lattice, with $n=(\Delta-\ell-4)/2$ and
+$m=n+\ell+1$ as before. This holds for \eqref{6.3} with
+$T=3$. Indeed $B_e$ is bounded below by its strictly positive
+constant in the Newton basis. With $C_j=\binom{2j}j$ one has
+$C_j\asymp4^j/\sqrt{j+1}$, $b_{2j}\asymp1/(j+1)$ and
+$b_{2j+1}\asymp j+1$ by the formulas in
+appendix~\ref{sec:A}.
+
+Write $r=\rho(z)$, $s=\rho(w)$, $p=r_*^2$ and
+$B(r)=(r^2-p)/(1-pr^2)$. Fix an integer $k$ with $2k\geq\max(2,T)$.
+Let $P_N(X,Y)$ be the Taylor polynomial of total degree $N$
+of
+\[
+ -\left(\frac{1+pX}{p+X}\frac{1+pY}{p+Y}\right)^k
+\]
+at zero. Then $V_N=(rs)^{2k}P_N(B(r),B(s))$ is symmetric and
+even in each radius. Since $r^2=(p+B(r))/(1+pB(r))$,
+$1+V_N$ vanishes through degree $N$ at the center. For any
+$0<\sigma<p$ and $\epsilon>0$, on a sufficiently small fixed
+enlargement of the closed unit bidisc,
+\[
+ |V_N|\leq C_{\sigma,\epsilon,k}(N+1)^2
+             ((1+\epsilon)/\sigma)^N .
+\]
+Indeed $|B|\leq1$ in the unit disc and one uses Cauchy's estimate
+at radius $\sigma$ in the two Taylor variables. The same bound
+up to a constant holds for $(1/w-1/z)V_N$, since
+$1/z=(r^{-1}+2+r)/4$ and the poles are canceled.
+The latter function has only powers $r^i s^j$ with $i,j\geq2k-1$
+and $i+j$ odd. The sum of the absolute coefficients weighted
+by $\sqrt{ij}$ satisfies the same bound by Cauchy's estimate
+on the enlarged bidisc.
+
+For clarity, the coefficient of $k_{2(m+1)}$ in $r^i$, $i\geq1$,
+has absolute value at most $C4^{-m}\sqrt{i/(m+1)}$.
+By \eqref{6.4} it equals
+\[
+ 4^{-m-1}[r^{m+1-i}](1-r^2)
+       \sum_{j=0}^{m}\frac{C_j C_{m-j}}{C_m}\,r^{2j}.
+\]
+This follows by factoring the Legendre generating function at
+$(r+r^{-1})/2$. Only $j\leq m/2$ can contribute and
+$C_j C_{m-j}/C_m\leq C/\sqrt{j+1}$. For either contributing
+index, $(j+1)i\geq c(m+1)$, giving the bound.
+Consequently the determinant formula \eqref{5.2} expands $V_N$
+with the spins and twists in \eqref{6.14} and with signed
+weights bounded in absolute value by
+$C_{\sigma,\epsilon,k}(N+1)^2((1+\epsilon)/\sigma)^N p_{m,n}$.
+Indeed the expansion preserves parity, and the minimum power
+requires $n+1\geq2k-1$. The coefficient bound also proves normal
+convergence by comparison with $Q$, so the formal expansion
+represents $V_N$.
+
+Adding that multiple of $Q$ to $1+V_N$ gives a positive witness.
+Its central mass comes entirely from the multiple of $Q$.
+Cubature preserving $M$, and restriction before cubature in
+three dimensions, give finite witnesses. Letting $\sigma\uparrow p$
+and $\epsilon\downarrow0$ proves \eqref{6.11}.
+\end{proof}
+
+The two exponential bases need not be optimal. The lower bound
+uses the nonanalytic power imposed by the identity, while the
+interpolant in the upper bound cancels the entire finite jet
+before the homogeneous contribution is added. Neither rate is claimed for arbitrary
+coordinatewise errors tending to zero.
+
+
+\subsection{A finite-dimensional restriction on homogeneous limits}
+
+There is a useful explanation for the choice of external dimension.
+The polynomial structure is related to rational conformal
+correlators \cite{GCI,NRT}. We impose the lattice directly on a
+four-point measure and allow nonintegral external dimension.
+Let $T\geq1$ be an integer and restrict to twists in
+$2T+2\mathbb Z_{\geq0}$, still imposing unitarity.
+
+\begin{proposition}\label{19}
+If a nonzero positive homogeneous solution exists on this lattice,
+then $M'=2a-3T$ is a nonnegative integer and
+\begin{equation}\label{6.15}
+ G=u^T v^{T-a}\,\mathcal P(u,v,1)
+\end{equation}
+for a symmetric homogeneous polynomial of degree $M'$ in three
+variables. In particular for \eqref{6.1} at $a=15/2$ all
+normalized subsequential limits after division by the central mass
+belong to a space of dimension at most seven.
+\end{proposition}
+
+\begin{proof}
+With no identity present, both ordinary powers are integers at
+least $T$. For fixed $0<w<1$, $P=u^{-T}v^{a-T}G$ is therefore
+holomorphic at zero, and the radial expansion fills the plane
+cut at $[1,\infty)$. Crossing for $P$ fills the other cut and
+the point one. To estimate growth use
+$\operatorname{Re}z\leq1/2$ as in the proof of
+theorem~\ref{8}. At the majorizing first radius
+$r=|\rho(z)|$ and fixed second radius, real crossing gives
+$O((1-r)^{-2(a-T)})$ for $G$, since the first crossed power is
+at least $T$. Here $1-r$ is comparable to $|z|^{-1/2}$ at
+infinity in that half-plane. Thus $P=O_w(|z|^{2a-3T})$.
+Crossing gives the same bound on the other half-plane.
+Polynomial growth and interpolation in $w$ show that $P$ is a
+symmetric polynomial in $z,w$ of individual degree at most
+$\lfloor M'\rfloor$, or zero if $M'<0$.
+
+Every such polynomial is a polynomial of total degree at most
+$\lfloor M'\rfloor$ in $u,v$. Indeed pair the monomials as
+$(zw)^j(z^k+w^k)$ with $j+k\leq\lfloor M'\rfloor$ and use
+$z+w=1+u-v$. The two permutations say
+$P(u,v)=P(v,u)=v^{M'}P(u/v,1/v)$, with the second equality
+read as invariance of $P(u,v)$ under the weighted exchange.
+For nonzero $P$ the powers require integral $M'$. Homogenizing
+now gives the stated symmetry. At $M'=6$ there are seven
+partitions of six into at most three parts. The assertion about
+limits follows by theorem~\ref{3} after rescaling.
+\end{proof}
+
+The polynomial restriction leaves block positivity to be checked.
+For example the polynomial in \eqref{6.3} is the orbit sum of
+the monomial with exponents $4,2,0$. If $a$ is neither integral
+nor half-integral, \eqref{6.2} with exponent $a$ rules out
+a normalized solution on any such closed lattice, and
+proposition~\ref{19} rules out a homogeneous one. In that
+case a finite derivative exclusion necessarily exists.
+
+
+\subsection{Prescribed low exchanges and a common Ward matrix}
+
+There is a version in which removing the stress tensor cannot
+account for the obstruction.
+
+\begin{corollary}\label{20}
+Take any finite number $k\geq1$ of orthonormal real external
+scalars, all of dimension $15/2$ in $d=3$ or $4$. Allow a common
+positive matrix measure on \eqref{6.1}, together with the
+identity and a single isolated exchange at $(d,2)$. Fix their
+pair vectors to be $\delta_{ij}$ and $t\delta_{ij}$ respectively,
+for any prescribed $t>0$. Thus all external scalars have the same
+stress Ward normalization. All finite mixed four-point derivative
+tests have positive finite solutions. No full solution exists.
+The infimum $m_N$ of the largest diagonal central mass among
+these witnesses satisfies \eqref{6.11}.
+\end{corollary}
+
+\begin{proof}
+The tensor
+\[
+ C_{ij,kl}=\delta_{ij}\delta_{kl}+
+           \delta_{ik}\delta_{jl}+\delta_{il}\delta_{jk}
+\]
+is fully symmetric. On symmetric pair matrices $X$ it has
+quadratic form $(\operatorname{tr}X)^2+2\operatorname{tr}(X^2)$.
+Thus $C Q$ solves homogeneous mixed crossing and is positive
+definite on symmetric pairs at each four-dimensional lattice
+label. The antisymmetric channel is zero, as allowed here.
+
+For each $N$, apply lemma~\ref{12} to match the entire
+symmetric jet through $N$ of $-1-t^2g^{(d)}_{d,2}$ by a signed
+finite sum $P_N$ of four-dimensional lattice blocks. This is a
+statement about analytic functions of two variables and works
+also for the three-dimensional target jet. Put
+\[
+ G_{ijkl}=\delta_{ij}\delta_{kl}
+     \big(1+t^2g^{(d)}_{d,2}+P_N\big)+L C_{ij,kl}Q .
+\]
+The parenthesis vanishes through order $N$, including after
+multiplication by any regular crossing prefactor and exchange
+$z,w\mapsto1-z,1-w$. Pair reversal is automatic. Choose $L$
+large enough for all the finitely perturbed lattice matrices to
+be positive. For $d=3$ restrict the positive lattice part only.
+The earlier restriction argument applies also to matrix weights.
+Compress that part by cubature on labels and unit coupling
+directions. The identity and stress tensor are unchanged.
+For example one may impose separate sign changes of the external
+fields by keeping the corresponding pair sectors separate.
+
+For a full solution take any one diagonal four-point function.
+A fixed spinning block at fixed $0<z<1$ grows at most
+logarithmically as $w\uparrow1$. This follows from
+\eqref{4.3} and \eqref{4.5} by summability at a
+diagonal radius above $\sqrt{\rho(z)}$ and the bounded plane
+spin. Its contribution to the left of \eqref{6.2}
+therefore vanishes pointwise. In the crossed channel it vanishes
+by its strictly positive twist. Subtract the prescribed stress
+term from the direct side before applying the normal family
+argument. The remaining nonnegative integer powers still have
+the impossible limit \eqref{6.2}.
+
+The upper bound follows by using the interpolation in
+proposition~\ref{18} instead of the finite signed correction.
+In the function whose Taylor polynomial is taken, multiply by
+$1+t^2g^{(d)}_{d,2}(Z(r),Z(s))$, with
+$r^2=(p+X)/(1+pX)$ and similarly for $s$. The square roots
+positive at the center are regular on $|X|,|Y|<p$ and have
+modulus below one. Thus the same Cauchy estimates apply.
+The interpolant still has only even radial powers and the
+weight bound is unchanged up to constants. The matrix $C$
+dominates the outer product of the trace vector. Hence the same
+exponential upper bound works for the mixed correction, preserving
+the central entries in cubature. In four dimensions the lower
+bound follows directly from \eqref{6.10} on each
+diagonal, since the added twist is two.
+
+In three dimensions the added twist is one. We give the extra
+argument needed for the lower bound. On any diagonal keep the
+stress block separate, writing
+\[
+ D(x,y)=t^2(1-L(x))^aL(y)^a
+           g^{(3)}_{3,2}(L(x),1-L(y)),\qquad d_{ij}=[x^iy^j]D .
+\]
+Use \eqref{6.12} for the identity and lattice only.
+Its coefficient bounds still hold, by positivity of this subset.
+For $i+j\leq N/4$ the estimate \eqref{6.13} now holds
+for $a_{ij}+d_{ij}-a_{ji}-d_{ji}$, since only lattice terms
+of energy above $N$ have been removed. In particular
+\[
+ |d_{ij}-d_{ji}|\leq C M N^{q+1}2^{-\min(i,j)} .
+\]
+We show that the left side can be only polynomially small when
+$j/i$ tends to a fixed number greater than one.
+
+Put $X=1+x$, $Y=1+y$. In a neighborhood of this corner with
+$|\arg X|,|\arg Y|\leq3\pi/4$, the plane expansion gives
+\[
+ D=c X^{1/2}Y^a\log(1/Y)
+ +O\left(|X|^{1/2}|Y|^a
+       (1+(|X|+|Y|)|\log |Y||)\right),\qquad c>0 .
+\]
+Indeed the only plane product with first exponent $1/2$ has
+second exponent $5/2$ by the spin bound and lowest energy.
+It has positive coefficient. Use the zero-balanced
+hypergeometric logarithm of its second factor \cite{DLMF}.
+All other first exponents are at least $3/2$.
+For the sum of the remainders, $|\rho(L(x))|\leq C|X|$
+and $1-|\rho(1-L(y))|\geq c'|Y|^{1/2}$.
+In \eqref{4.5} the second hypergeometric factor after
+removing its radial power is bounded by
+$C(1+h+\bar h)^{1/2}(1+|\log |Y||)$ by the Euler integral.
+After factoring out $|X|^{3/2}$, diagonal convergence absorbs
+this polynomial loss by $|h-\bar h|\leq2$ and the remaining
+geometric decay in $h$.
+
+Here are details of coefficient extraction. Each variable ranges
+over a disc of radius $1+\delta$ about zero indented at $-1$
+by the indicated angle, for sufficiently small $\delta>0$.
+The two radial maps and the logarithms are regular throughout
+this product by the explicit fractional linear maps.
+Deform each coefficient circle to the outer boundary and the two
+rays of the indentation joined at distance $1/i$ or $1/j$
+from its tip. On a ray at distance $u$ the modulus of the
+coefficient kernel is at most $C e^{-c' i u}$ in the first
+variable, and similarly in the second. Parts away from either tip
+are exponentially suppressed. The other variable there costs at
+most polynomial growth, by radial domination with its partner in
+a compact subdisc and the same plane spin bound. Hence for
+comparable $i,j$ the error above contributes
+$O(i^{-3/2}j^{-a-1})$, by rescaling the two distances.
+The main term separates. The binomial formula and its exponent
+derivative give
+\[
+ d_{ij}=\frac{c(-1)^{i+j}i^{-3/2}j^{-a-1}}
+                   {\Gamma(-1/2)\Gamma(-a)}
+          \big(\log j+O(1)\big).
+\]
+For $j/i\to\lambda>1$ the leading logarithms do not cancel in
+the difference since $\lambda^{-a-1}\ne\lambda^{-3/2}$.
+Take $i=\lfloor N/(4(1+\lambda))\rfloor$ and
+$j=\lfloor\lambda i\rfloor$. The preceding bound on the
+difference forces $\liminf m_N^{1/N}\geq2^{1/(4(1+\lambda))}$.
+Let $\lambda\downarrow1$. This proves the mixed lower bound.
+\end{proof}
+
+The spectral gap above this stress exchange is genuine. The
+finite feasibility and nonexistence arguments also permit
+finitely many additional fixed even-spin exchanges
+of positive twist with pair matrices on the symmetric sector,
+disjoint from the lattice and consistent with the assigned
+external triples. The corollary imposes the scalar Ward matrix
+visible to these pairs. It imposes no crossing equations with an
+external stress tensor and no Ward action on the whole spectrum.
+
+\subsection{Classification for six twist lattices}
+
+The preceding example is part of a larger family. We can decide
+the finite-to-full question on several entire lattices, including
+the one starting at the four-dimensional current bound. Write
+$S_T$ for all even spins with twists $2T+2\mathbb Z_{\geq0}$.
+
+\begin{theorem}\label{21}
+Let $d=4$, $1\leq T\leq6$ integral, and $a\geq1$. For normalized
+positive scalar crossing on $S_T$ the following list is exhaustive.
+\begin{enumerate}
+\item If $a$ is an integer at least $T$, a full solution exists.
+\item If $a\in\mathbb Z+1/2$ and $2a-3T\geq4$, every finite
+order is feasible and no full solution exists. The minimum cost
+in the sense of the infimum $m_N$ satisfies \eqref{6.11}.
+\item In all other cases some finite derivative functional excludes
+the target.
+\end{enumerate}
+The first two statements also hold in three dimensions.
+In each of $d=3,4$ and for every integer $T\geq1$ there are
+examples with the behavior in the second statement, with $a$
+chosen sufficiently large in $\mathbb Z+1/2$.
+\end{theorem}
+
+\begin{proof}
+For a full solution the normal family argument of \eqref{6.2}
+requires integral $a$. Its limiting function vanishes to order at
+least $T$ at zero, since the direct identity disappears in this
+limit. Thus $a\geq T$. Conversely the Wick spectrum works.
+
+First rule out a nonzero positive homogeneous solution in the
+remaining cases of item 3. By proposition~\ref{19}
+we need only consider $M'=2a-3T$ in $\{0,1,2,3\}$.
+In fact the coefficient of $u^{M'}$ in $\mathcal P(u,v,1)$
+must vanish. To see this, use the angular average in
+proposition~\ref{14}. For $i+j+k=M'$ the contribution of
+the monomial with these exponents is
+\[
+ (4r)^{2(T+i)}D_-^{2j-(T+M')} D_+^{2k-(T+M')}.
+\]
+At $r=R\uparrow1$ the absolute integral is
+$O(1+|\log\delta|+\delta^{d-1-2(T+M')})$, $\delta=1-R$,
+since at most one denominator is small. At $iR$ the term
+with $i=M'$ has constant phase and magnitude after averaging
+at least $c\delta^{1-2(T+M')}$. Every term with $i<M'$ is
+$O(\delta^{1-2(T+i)})$, by the common modulus of $D_\pm$.
+Thus $|A(iR)|\leq A(R)$ forces the asserted vanishing.
+This argument also works in $d=3$.
+
+For $M'=0,1$ this finishes the exclusion. For $M'=2$, only
+$B\,\mathrm{sym}(1,1,0)$ remains, where $\mathrm{sym}$ sums
+\emph{distinct} permutations of a monomial in three variables.
+Here $T=1,3,5$. The leading scalar coefficient is $B$ and the
+scalar coefficient at dimension $2T+4$ is
+\[
+ B\frac{T^2(T^2-32T+16)}{64(2T-1)(2T+1)} .
+\]
+They have opposite signs unless $B=0$.
+For $M'=3$ the polynomial is
+$B\,\mathrm{sym}(2,1,0)+C\,\mathrm{sym}(1,1,1)$.
+At dimension $2T$ the scalar coefficient is $2B$.
+Nonnegativity of the scalar coefficients at $2T+4$ and $2T+10$
+respectively gives $C\leq U B$ and $C\geq V B$ with
+\[
+\begin{array}{c|ccc}
+ T&2&4&6\\ \hline
+ U&137/12&4873/700&10641/2156\\
+ V&1625/84&2391/220&1835/252
+\end{array}
+\]
+so $B=C=0$. All these finite coefficients can be computed by
+triangular inversion. For one monomial use
+$f=z^{T+i}(1-z)^{T-a+j}$, $g=f/z$. Expand $f,g$ as
+$\sum c_h k_{2h}$ starting at their lowest powers, with $k_0=1$.
+At $h\geq1$ subtract $c_h(h)_l^2/((2h)_l l!)$ from the
+remaining coefficients at powers $h+l$, $l\geq1$.
+The scalar contribution at $2T+2r$ is
+$f_{T+r}g_{T+r-1}-g_{T+r}f_{T+r-1}$ in those coefficients.
+This gives the signs above by \eqref{5.2}.
+Theorem~\ref{6} now proves item 3.
+
+We construct positive homogeneous solutions for item 2 at
+the smallest permitted half-integer $a_T$ for each $T$.
+For a triple $(i,j,k)$ let $\mathcal O_{ijk}$ be the sum of
+$u^{i+j+1}v^{-i-1/2}$ over all six permutations of its three
+positions, now \emph{including} repetitions. It has the required
+symmetries at external dimension $3/2+i+j+k$.
+The following combinations have strictly positive coefficients
+on the entire four-dimensional lattice $S_T$.
+\begin{equation}\label{6.16}
+\begin{array}{c|c|l|r|rr}
+ T&a_T&\text{combination}&D& n=n_0+2x&n=n_0+1+2x\\\hline
+ 1&7/2 &\mathcal O_{200}+\mathcal O_{110}&8&22&24\\
+ 2&11/2&\mathcal O_{310}+\mathcal O_{211}&12&30&37\\
+ 3&13/2&\mathcal O_{311}+\mathcal O_{221}&12&37&32\\
+ 4&17/2&\mathcal O_{421}+\mathcal O_{322}&16&65&76\\
+ 5&19/2&11\mathcal O_{422}+2\mathcal O_{332}&16&76&67\\
+ 6&23/2&\mathcal O_{532}+\mathcal O_{433}&20&112&127
+\end{array}
+\end{equation}
+
+Here are the details for checking the table. Use the three
+unordered pairs of positions in each descending triple as the
+three pairs in \eqref{6.7}, retaining multiplicities and
+adding the indicated combinations. The determinant derivation
+still applies when entries coincide. There are no powers below
+the stated minimum. Write $n_0=\max(0,T-2)$ and
+$m=n+1+2y$. For $T=1$ one extra pair $(0,0)$ requires
+\[
+ F^0_{-1,0}(X)=-1,\qquad F^1_{-1,0}(X)=1/X .
+\]
+Indeed $M_{-1,0}$ is the arcsine average of $(x-1)P_k(x)$.
+The Legendre three-term relation and the values of $b_k$
+in appendix~\ref{sec:A} give the formula.
+Clear the denominator by multiplying the resulting polynomial
+expression by $T_l=l(l+1)$ for the odd one $l$ of $m,n$
+in this case only. The separate twist-two contribution at $n=-1$
+has weight $2(\ell+1)b_\ell/C_\ell$, directly from
+\eqref{6.4} on the lowest power, since the factor $k_0$ is one.
+
+For the two progressions of $n$ in \eqref{6.16} the resulting
+polynomials in $x,y$ have total degree at most the displayed $D$.
+In fact if $b$ is the largest entry in a triple, the combined
+degree before substituting the quadratic eigenvalues is at most
+$2b-1$, plus one for the cleared denominator if present, by
+\eqref{6.6}. The last two columns count the strictly positive
+coefficients in \eqref{6.9} with $r+s\leq D$.
+In each column the constant is positive and all other uncounted
+coefficients vanish. An independent check computes the
+determinants by the preceding triangular inversion on the nodes
+$x+y\leq D$, then divides out the known positive normalization
+in \eqref{6.8} and compares the polynomials. The degree
+bound makes this a finite identity test. Normal convergence
+follows as in lemma~\ref{17}.
+
+One may multiply any of these solutions by the Wick function
+of a positive integer external dimension. This increases the
+external dimension by that integer while retaining positivity at
+every old label, from the identity in the multiplier.
+For completeness, products of the block sums used here are
+positive by tensoring the two radial pair states. On the tensor
+product use the diagonal conformal generators. Each level splits
+orthogonally into translation images and primary complements.
+Projecting the tensor product of the pair intertwiners onto
+such a primary gives the scalar-scalar-primary three-point
+structure for the sum of the external dimensions, by covariance.
+Its contribution is the squared coefficient times the block,
+by adjointness. Equivalently one can do this separately on each
+pair of exchanged modules before summing. Energies add and
+rotational spin is at most the sum of the constituent spins.
+The ordinary powers also add and positivity precludes new powers
+off the lattice. Convergence follows by the diagonal comparison.
+
+Apply lemma~\ref{12} using, for instance, only the sublattice
+of twists starting at $2(T+1)$. The correction, compression and
+restriction argument after \eqref{6.9} gives exact finite
+witnesses, also in $d=3$. For arbitrary $T$ use the $T$-th power
+of the first combination in \eqref{6.16}. Each desired label
+is present already at the lowest level in the product of one
+twist-$2+2n$ primary of the desired spin and $T-1$ scalars of
+dimension two. This gives minimum twist $2T$. If $T$ is even,
+use $T-1$ copies and multiply by \eqref{5.6} at $p=3$
+instead of the last copy, keeping the total external dimension
+half-odd-integral. This last multiplier has a scalar at dimension
+two and integer powers, and the same argument applies.
+
+The lower bound \eqref{6.10} applies throughout.
+For the upper bound, all six rows satisfy \eqref{6.14}
+by their positive Newton constants. For $T=1$ the extra divisor
+$l(l+1)$ for the odd index is absorbed by $b_l/C_l\asymp
+4^{-l}(l+1)^{3/2}$. Multiplying by a Wick function keeps this
+estimate. In the products for arbitrary $T$ one may use just the
+lowest-level projection described above. The single spinning
+factor has the prescribed spin and both indices shifted down by
+$T-1$. The normalized leading angular polynomial is unchanged by
+the other scalar factors, whose lowest weights are fixed and
+positive. This gives \eqref{6.14} for all sufficiently
+large $n$, which suffices by increasing $k$ in the interpolation.
+Proposition~\ref{18} proves the upper bound in both dimensions.
+\end{proof}
+
+The four-dimensional classification uses the small-degree sign
+exclusions as well as the positive constructions. Restriction
+to three dimensions transfers the constructions. The signs
+excluding a four-dimensional decomposition do not in general
+exclude a three-dimensional one.
+
+\section{Three-dimensional certificates and a mixed system}\label{sec:7}
+
+\subsection{Mass without a gap above scalar unitarity}
+
+The first derivative need not control a low scalar. To see why a
+few more derivatives can suffice, work in three dimensions and
+consider the functional on $H$
+\begin{equation}\label{7.1}
+ \mathcal L=-4\partial_s+4\partial_s^3-5\partial_s\partial_t^2
+ \quad\text{at }s=t=0.
+\end{equation}
+For a radial state of energy $E$ and spin $j$ put
+\[
+ A=\sqrt2 E-q,\quad B=q-\sqrt2 E/2,\quad
+ C=7\sqrt2 E/4-2q,\quad J_j=j(j+1)/2 .
+\]
+The first three are diagonal log derivatives and $J_j$ is the
+mean square Fourier mode. The action per unit central mass is
+\begin{equation}\label{7.2}
+ P(E,j)=-4A+4(A^3+3AB+C)-5(AB+C+2(A-1)J_j).
+\end{equation}
+Indeed each mode is obtained by multiplying the two one-variable
+factors in \eqref{7.10} below, at $x=s+t$ and $s-t$, with
+exponents $(E\pm m)/2$. Differentiating and averaging gives
+\eqref{7.2}.
+
+\begin{theorem}\label{22}
+In $d=3$ for $1/2\leq a\leq2/3$, every allowed nonidentity block
+satisfies $\mathcal L((4zw)^{-a}g_\lambda)\geq W(\lambda)/5$.
+Consequently any normalized spectrum obeying the cubic tests has
+\begin{equation}\label{7.3}
+ M-1\leq5q(4q^2+7q-6).
+\end{equation}
+For any closed restrictions as in \eqref{2.4}, feasibility
+at every finite derivative order implies existence of a positive
+full four-point solution.
+\end{theorem}
+
+\begin{proof}
+For a scalar of dimension $D>1/2$ group its ground state with both
+level-two states of spin zero and two. Their central masses relative
+to the ground state are \cite{HR}
+\begin{equation}\label{7.4}
+ U_D=\frac{r_*^2 D}{6(D-1/2)},\qquad
+ V_D=\frac{4r_*^2 D}{3(D+1)}.
+\end{equation}
+The weighted average of $P(D,0),P(D+2,0),P(D+2,2)$ with weights
+$1,U_D,V_D$ is at least $1/5$. The same lower bound holds separately
+on the remaining regions
+\[
+ (j=0,\ E\geq9/2),\qquad (j=2,\ E\geq3),\qquad
+ (j\geq4,\ E\geq j+1/2).
+\]
+These polynomial inequalities over $1\leq q\leq4/3$ are verified
+in appendix~\ref{sec:A}. They cover all states by even
+levels, spin addition and unitarity. The identity action is
+$-q(4q^2+7q-6)$. Summation proves \eqref{7.3}, and
+theorem~\ref{3} applies.
+\end{proof}
+
+\subsection{A two-scalar system}
+
+Take real unit-normalized scalars $\sigma,\epsilon$ of internal
+$\mathbb Z_2$ parity odd and even. Use
+\begin{equation}\label{7.5}
+ 1/2<a=\Delta_\sigma\leq11/20,\qquad
+ 6/5\leq b=\Delta_\epsilon\leq8/5 .
+\end{equation}
+The box is chosen to illustrate the limit problem near the Ising
+region studied in \cite{KPS,Chang,Reehorst,Rychkov}. We specify the
+inputs since varying the set of common coefficients changes the
+problem.
+
+The even pair space has basis $\sigma\sigma,\epsilon\epsilon$.
+Take a real positive semidefinite $2\times2$ matrix measure there.
+The identity has vector $(1,1)$. The two distinguished exchanges
+have matrices
+\begin{equation}\label{7.6}
+ (b,0):\ (c,d_0)(c,d_0)^{\rm T},\qquad
+ (3,2):\ t_0^2 (1,b/a)(1,b/a)^{\rm T},
+\end{equation}
+where vectors in outer products are regarded as columns. The
+second ratio is the scalar stress tensor Ward ratio. There are no
+other contributions at these labels. Other scalars have
+$\Delta\geq3$, other spin two has $\Delta\geq19/4$, and even spins
+$\ell\geq4$ obey $\Delta\geq\ell+1$. The odd pair
+$\sigma\epsilon$ has a positive scalar measure with weight $c^2$
+at $(a,0)$, other scalars of dimension at least three and all
+integer spins $\ell\geq1$ with $\Delta>\ell+1$. Conservation
+forbids a nonzero coupling of a conserved spinning current to
+unequal scalar dimensions. We allow $t_0,c$ to vanish initially.
+We impose no rank constraints away from the marked labels.
+
+With the conventional scalar prefactor, the correlator in the
+frame $0,z,1,\infty$ is $u^{-(\Delta_i+\Delta_j)/2}G_{ijkl}$.
+We include all permutations of the four-point equations, in
+particular
+\begin{equation}\label{7.7}
+ \frac{G_{ijkl}(u,v)}{u^{(\Delta_i+\Delta_j)/2}}
+ =\frac{G_{kjil}(v,u)}{v^{(\Delta_k+\Delta_j)/2}} .
+\end{equation}
+Use the reflected order for the second pair, so that $ijji$ has
+positive coefficients. Reversing a pair gives $(-1)^\ell$.
+Finite tests take all Taylor coefficients through order $N$ at
+$*$ of these differences. They include the identical tests above.
+
+\begin{theorem}\label{23}
+For this system, feasibility at every finite order is equivalent
+to existence of full, normally convergent mixed four-point data
+with the same constraints. The parameters may vary with the order.
+Exact witnesses through order five already satisfy, with
+$m_a=G_{\sigma\sigma\sigma\sigma}(*)-1$,
+$m_b=G_{\epsilon\epsilon\epsilon\epsilon}(*)-1$,
+\begin{align}
+ m_a&<2,\qquad m_b<4053,\qquad
+ a-1/2>1/4000000,\label{7.8}\\
+ c^2(4r_*)^b&\geq7/45,\qquad
+ t_0^2(4r_*)^3\geq1/90 . \label{7.9}
+\end{align}
+The full solutions are sequentially compact with the endpoint
+convention described below. In particular both marked matrices
+retain rank one.
+\end{theorem}
+
+
+\begin{proof}
+First \eqref{3.2} with $g=b$ gives $m_a<2$.
+For the remaining bounds let the columns of an identical-scalar
+functional be the coefficients of $H$ in $x=2z-1$, $y=2w-1$, in
+the order
+\[
+ (1,0),\ (3,0),\ (2,1),\ (5,0),\ (4,1),\ (3,2).
+\]
+In particular there is no additional factorial. For external
+dimension $e$ write
+\begin{equation}\label{7.10}
+ C_i(h,e)=[x^i](1+x)^{-e}
+   \left(\frac{\rho((1+x)/2)}{r_*}\right)^h .
+\end{equation}
+A column $(i,k)$ per unit central mass at $(E,j)$ is the angular
+average of $C_i((E+m)/2,e)C_k((E-m)/2,e)$.
+Use the two rows
+\begin{align}
+ L_b&=(26,-414,396,159,-312,219),\nonumber\\
+ L_a&=(23,-70,-33,32,32,32).\label{7.11}
+\end{align}
+Their exact bounds are proved in appendix~\ref{sec:A}.
+For $L_b$ the identity action is at least $-550$ and the stress
+ground state action at least $-170$. The average over the
+$b$-scalar group in \eqref{7.4} is at least one. All remaining
+states have action at least one, using $E\geq3$ for spin zero,
+$E\geq19/4$ for spin two and $E\geq j+1$ for $j\geq4$. Hence
+\begin{equation}\label{7.12}
+ m_b\leq550+171(b/a)^2 t_0^2(4r_*)^3
+      \leq550+171(b/a)^2 m_a<4053.
+\end{equation}
+For $L_a$ the identity action is at least $2/5$, and the stress
+ground state action at least $-36$. All scalar groups
+\eqref{7.4} with $D\geq6/5$ have nonnegative action.
+The remaining states apart from the stress ground state have
+nonnegative action, with spin-zero remainder now at $E\geq5$.
+This proves the stress bound in \eqref{7.9}.
+
+For the scalar bound use $\partial_s^3-8\partial_s$ on the
+$\sigma$ equation. Its radial action is
+\[
+ A^3-\tfrac32 A^2+(\tfrac32q-\tfrac{25}4)A-q/4.
+\]
+For $1\leq q\leq11/10$ it is at least $7/5$ on the identity,
+positive for $E\geq3$ and at least $-9$ for $E=b$. Indeed for
+$E\geq3$ one has $A>31/10$ and the polynomial is increasing in
+both $A,q$ there. At $b$, $0<A<13/10$ suffices. This proves
+$c^2(4r_*)^b\geq7/45$.
+
+The order-zero mixed test and matrix positivity imply
+\begin{equation}\label{7.13}
+ G_{\sigma\epsilon\epsilon\sigma}(*)
+  =2^{b-a}G_{\epsilon\epsilon\sigma\sigma}(*)
+  \leq 3(1+\sqrt{m_a m_b})<276 .
+\end{equation}
+At $(a,0)$ the reflected block in this channel has
+$u_1=u_2=b-a$. Its ordinary spin-zero level-two coefficient is
+$b^2(b-1)^2/(24a(a-1/2))$ by \eqref{2.5}. It contributes
+$c^2 2^{-a-2}$ times this number at $*$. All contributions are
+nonnegative. Thus
+\[
+ a-\tfrac12\geq
+ \frac{(7/45)(6/25)^2}{8\cdot(66/5)\cdot276}>\frac1{4000000}.
+\]
+At the exact free endpoint the null equation would forbid this
+coupling for the specified $b$.
+
+Pass to a subsequence of the parameters. The marked coefficients
+are bounded by \eqref{7.8} and the ground terms.
+Signs can be fixed by field conventions or passed to subsequences.
+Both even diagonal measures have all the moment bounds of
+lemma~\ref{2}, uniformly for their compact ranges of external
+dimensions. Use their sum as a control measure. The absolute
+off-diagonal density is bounded by the geometric mean of the
+diagonal densities, hence by half their sum. The central matrix
+measures have a weakly convergent subsequence, with positivity
+preserved by testing every real vector. Their jets converge by
+the same cutoffs, and all even channels converge normally in the
+limit. The spectral gaps isolate the marks, so \eqref{7.6}
+survives.
+
+For the odd channel put
+\[
+ W_{\rm o}=g^{\sigma\epsilon\epsilon\sigma}_\lambda(*)
+          +g^{\epsilon\sigma\sigma\epsilon}_\lambda(*).
+\]
+The mass for the second term is bounded as in \eqref{7.13}.
+For each reflection, crossing relates every diagonal jet of its
+ordinary $G$ to a jet of an even off-diagonal function times
+analytic powers of $1\pm s$. The even moments bound these jets
+uniformly at each fixed order along the sequence. On the odd
+side these coefficients are $\int \binom{E}{k}dP_{\rm o}$
+for a positive ordinary descendant measure. The negative part
+is at most one per unit mass. The positive tail at order $k$
+therefore bounds the $k$-th moment, and the next order gives
+uniform integrability. In a nonreflected odd block the absolute
+value of each path coefficient in \eqref{2.5} is the
+geometric mean of the corresponding reflected ones. This controls
+all signed jets too.
+
+There is one further endpoint issue. As $\Delta\downarrow\ell+1$
+for an odd-channel spin $\ell\geq1$, the first downward step in
+\eqref{2.5} has a simple pole with numerator proportional
+to $u_1u_2$. The residue propagates as the block of
+$(\ell+2,\ell-1)$ with the same external differences. The
+reflections have equal positive residue factors. The sign change
+in the other ordering converts $(-1)^\ell$ into $(-1)^{\ell-1}$.
+Since $b-a$ stays away from zero, normalization by $W_{\rm o}$
+therefore extends all the actions continuously by that single
+replacement, by the estimates of lemma~\ref{1}. It is an
+allowed label, including the scalar at three when $\ell=1$.
+It does not meet a mark. Compactify each spin by this endpoint,
+take weak limits with all moments as above, and fold the mass.
+This proves convergence of all fixed mixed tests.
+
+
+Finally the limiting ordinary diagonal coefficients of each odd
+reflection coincide with those of its crossed even function with
+the prefactor restored. The latter is holomorphic for $|s|<1$.
+Thus for every $0<r<1$ the series of absolute values of these
+coefficients times $r^k$ converges. The bound one for the negative
+part of $\binom E k$ gives
+$\int(1+r)^E dP_{\rm o}<\infty$ by absolute summation.
+This proves ordinary convergence for all real $0<z=w<1$.
+For radial convergence, place the two inner fields at opposite
+points of radius $R$ and the two outer fields at opposite points
+of radius one. After removing the elementary radius powers the
+reflected series is a sum of squared projections. On the real
+diagonal it differs from the reduced block at $Z(R)$ by the
+factor $((1+R)/(1-R))^{\Delta_{12}-\Delta_{34}}$, with
+$\Delta_{ij}=\Delta_i-\Delta_j$. This follows by substituting
+$-R,R,1,-1$ in the scalar prefactor. Its continuation is a product
+of a power of $(1+\rho)/(1-\rho)$ in each variable, regular and
+nonzero inside. Hence diagonal convergence controls the radial
+series, including the nonreflected series by Cauchy--Schwarz.
+All mixed equations follow by analytic uniqueness. For a family
+of full solutions the even bounds at fixed radii bound the odd
+diagonals at all fixed radii by crossing, giving local normal
+compactness.
+
+Conversely take the trace density of the unmarked even matrix
+measure. Its measurable positive square root writes it as a sum
+of outer products, or equivalently as a positive measure on
+labels and real unit directions with the trace as marginal.
+Use cubature there and in the odd sector, keeping the marks
+fixed. This proves the converse and completes the proof.
+\end{proof}
+
+At an atom the rank of the matrix is the minimum multiplicity
+seen by these pairs. Factorization is unique up to an orthogonal
+change of minimal basis. Extra invisible directions are
+unconstrained. In a continuous sector the same statements apply
+to the density almost everywhere. The theorem realizes the
+selected pair coefficients and the indicated common three-point
+coefficient. It supplies neither all other three-point tensors
+nor an operator generating translations. In particular a single
+visible Ward vector does not count all conserved tensors in an
+unobserved sector.
+
+\begin{corollary}\label{24}
+For every full solution of the mixed system, in the
+$\sigma\sigma$ spectrum one has
+\begin{equation}\label{7.14}
+ a-\theta_J>2^{-83}J^{-1}+2^{-44}J^{-b}
+       \qquad(J=2,4,\ldots).
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Write $\beta$ for the small radial product called $b$ in
+section~\ref{sec:4}, keeping $b=\Delta_\epsilon$.
+Equation \eqref{4.19} gives
+$I^{[J]}<2^{18}J^{2a}\beta^{\theta_J}$ since $M<3$,
+$100^a<13$ and $5^{\theta_J}<3$.
+For $\beta\leq1/64$ and $y\leq4\beta$ we use
+\[
+ k_{2t}(1-y)\geq\tfrac1{64}\log(1/\beta),
+       \qquad t\in[3/5,4/5]\ \text{or}\ t=5/2 .
+\]
+Indeed in the Euler integral for $k_{2t}$ over $1/2<v<1-y$
+use $1-(1-y)v\leq2(1-v)$ and
+$\log(1/(2y))\geq\tfrac12\log(1/\beta)$. In the first range
+$B(t,t)\leq\pi<4$ and $v^{t-1}\geq1$. For $t=5/2$ use
+$B(t,t)\leq1$ and $v^{3/2}\geq 2^{-3/2}$. In both cases
+$(1-y)^t\geq3/4$.
+
+Keep the stress tensor and $\epsilon$ in the lower bound after
+\eqref{4.19}. The first has extreme angular weight $3/8$,
+$k_1(1-x)\geq1/(3J)$, and
+$2\sin^2(\pi(1/2-a))\geq8/4000000^2$.
+The second has angular weight one, $k_b(1-x)\geq J^{-b}/9$,
+and $2\sin^2(\pi(b/2-a))\geq2/100$.
+Use $t_0^2\geq1/90$ and $c^2\geq7/45$ from \eqref{7.9}.
+The two constants after integration over $s$ are at least
+\[
+ \frac{8}{4000000^2\cdot90}\frac38\frac1{3\cdot64^2}>2^{-63},
+ \qquad
+ \frac{2}{100}\frac7{45}\frac1{9\cdot64^2}>2^{-24}.
+\]
+Thus $I^{[J]}$ exceeds
+$J^{2a}\beta^a\log(1/\beta)(2^{-63}/J+2^{-24}/J^b)$.
+Take $\beta=\exp(-1/(a-\theta_J))$, admissible by
+theorem~\ref{11} and $0<a-\theta_J\leq1/20$.
+Comparison gives \eqref{7.14} using $e<4$.
+\end{proof}
+
+The constants are intentionally conservative. The bound uses
+crossing at all orders. In particular it is not a constraint
+proved directly on every fifth-order witness.
+
+\subsection{An exclusion for a three-state Potts spectrum}
+
+The same arithmetic applies to the real two-dimensional irreducible
+representation $V$ of the permutation group $S_3$. A three-state
+Potts bootstrap problem is to understand how many relevant singlets
+and doublets are compatible with crossing \cite{Rychkov,ChesterSu}.
+In particular there may be \emph{two} relevant doublet multiplets.
+The following test constrains the second one.
+
+\begin{theorem}\label{25}
+In three dimensions let a unit-normalized scalar doublet transform
+in $V$, with external dimension $a$ in $[1/2,7/10]$.
+Suppose its four-point tensor has positive unitary block measures
+in the three pair representations and the standard identity.
+Crossing requires nonzero measure on scalar doublet exchanges below
+three at dimensions different from $a$. More precisely, the
+following open upper bounds hold on the required extra dimensions.
+\[
+ \begin{array}{c|cccc}
+ a &[1/2,11/20]&[11/20,3/5]&[3/5,2/3]&[2/3,7/10]\\\hline
+ \text{upper bound}&7/4&5/2&23/8&3\\
+ \text{derivative order}&7&7&9&9
+ \end{array}
+\]
+At a shared endpoint the stronger bound applies. No restriction
+above unitarity on the singlet spectrum is needed.
+\end{theorem}
+
+\begin{proof}
+Use orthonormal components 1 and 2. The decomposition
+$V\otimes V=\mathbf1\oplus V\oplus\mathbf1_{\rm sign}$ has the
+trace and traceless symmetric pairs in the first two summands and
+the antisymmetric pair in the last. With positive sums $S,V_0,A$
+for their nonidentity exchanges, absorbing the common projector
+normalizations, the tensor components are
+\begin{equation}\label{7.15}
+ G_{1111}=1+S+V_0,\quad G_{1122}=1+S-V_0,\quad
+ G_{1221}=V_0+A,\quad G_{1212}=V_0-A.
+\end{equation}
+Here $A$ has odd spin and the other two channels have even spin.
+The minus sign in $G_{1212}$ uses reflected pair order.
+For instance the traceless projector is
+$(\delta_{ik}\delta_{jl}+\delta_{il}\delta_{jk}
+-\delta_{ij}\delta_{kl})/2$. Let $O,E$ denote respectively the
+odd and even total-degree coefficients after multiplication by
+$(4zw)^{-a}$, through the degree of the test. Equation
+\eqref{7.7} implies
+\begin{equation}\label{7.16}
+ O(1+S+V_0)=0,\qquad O(V_0-A)=0,\qquad
+ E(1+S-2V_0-A)=0.
+\end{equation}
+For each external interval in appendix~\ref{sec:A}, the
+listed integer rows on these three equations have positive action
+on the identity and nonnegative action on every allowed exchange
+if the only possible scalar in $V_0$ below the stated gap is
+at $a$. Include that possible exchange with any nonnegative
+weight. Its ground state must be grouped with the level-two
+descendants as in \eqref{7.4}. At the free endpoint it is
+absent by the null equation. This yields a contradiction.
+\end{proof}
+
+The test uses no assumption about spatial parity. For a discrete
+spectrum it forces another scalar multiplet coupling to the given
+doublet. It leaves open the problem with two relevant doublets of
+unrestricted dimensions, as well as the order of a transition in
+a lattice model.
+
+\section{An obstruction at six points}\label{sec:8}
+
+The Gram matrices of pairs do not in general extend to Gram
+matrices of triples. Six-point positivity is a separate bootstrap
+condition \cite{Six}. We give a mixed example in any integer
+$d\geq3$ for which the obstruction is a $2\times2$ minor.
+
+Let $\delta=(d-2)/2$ and take a real massless free scalar $X$
+with two-point function $|x|^{-2\delta}$. For each sign use the
+unit-normalized primary
+\[
+ B_\pm=\pm\,\frac{{:X^3:}}{\sqrt6}
+\]
+of dimension $3\delta$. Fix $-1<\xi<1$. For every choice and every
+ordering of two, three and four external fields $X,B$, take the
+average of the two sets of free correlators with probabilities
+$(1\pm\xi)/2$. Thus even numbers of $B$ give their original values,
+while odd numbers multiply the plus value by $\xi$.
+
+\begin{theorem}\label{26}
+These data satisfy all mixed four-point crossing equations with a
+common discrete positive matrix measure, one identity and the
+rank-one stress Ward matrix. They have no extension through six
+points with the following properties.
+\begin{enumerate}
+\item There is positive-energy radial factorization, with
+reflection positivity for states made by up to three insertions,
+a unique vacuum and a one-dimensional scalar eigenspace of
+dimension $\delta$ spanned by $X$.
+\item The null equation $\partial^2 X=0$ holds away from insertions.
+The $XX$ OPE factorizes with the given pair data and converges
+normally locally away from spectators, including in matrix
+elements through six points.
+\end{enumerate}
+There is also no full extension with these radial and OPE
+properties and unique vacuum even if further dimension-$\delta$
+scalars are allowed.
+\end{theorem}
+
+\begin{proof}
+Crossing is linear in the correlators at fixed dimensions. In each
+pair space stack the two sets of OPE vectors times the square roots
+of the probabilities. This realizes the averaged Gram matrix on
+one common list of labels. The two identity vectors agree, and so
+do the stress vectors, proportional in the $XX,BB,XB$ basis to
+$(1,3,0)$. The free scalar has one spin-two conserved bilinear
+primary. Higher Wick powers have strictly higher twist. The
+external triples vanish by the common sign symmetry of $X,B$.
+The scalar at $\delta$ can be single in the pair data, since all
+its pair couplings vanish. The construction allows degeneracy,
+in particular at dimension $2\delta$ where the $XX$ and $XB$
+coupling directions need not be parallel. No unknown triple
+coefficient among new fields is assigned in the argument.
+
+Here are the mode identities needed at finite order. With unit
+spherical average, write in concentric empty annuli
+\begin{equation}\label{8.1}
+ \int_{S^{d-1}} X(r n)\,d\widehat n = A^\dagger+r^{-2\delta}A,
+ \qquad [D,A]=-\delta A,\qquad [D,A^\dagger]=\delta A^\dagger .
+\end{equation}
+The two radial powers solve the spherical harmonic equation.
+Dilatation covariance gives the commutators, and inversion
+adjointness gives the indicated adjoint. In particular
+$A^\dagger|0\rangle=|X\rangle$. The coefficient operators in
+matrix elements can equivalently be extracted by taking two
+different radii in the same annulus.
+
+In the matrix elements used below, $[A,A^\dagger]=1$. To see this,
+subtract $|x-y|^{-2\delta}$ times the spectator correlator from the
+two-$X$ insertion. The given $XXXX$ data have no nonidentity
+$XX$ exchange below $2\delta$, by the free OPE and positivity.
+Any invisible vector has zero $XX$ coupling. Thus the subtracted
+matrix element is bounded at coincidence by the convergent OPE.
+It is harmonic in each variable off the diagonal, hence extends
+across it by the removable singularity theorem for bounded
+harmonic functions. Equivalently extend in each variable under
+the integrals by the uniform local bound. Its double average has
+the same two-power expansion in either ordering of the radii.
+The averaged subtracted contraction itself is
+$\max(r,s)^{-2\delta}$ by the mean value property. Comparing
+the coefficient of $r^{-2\delta}s^0$ for $r>s$ and $r<s$ gives
+the commutator. For six insertions the two central $X$'s can be
+commuted in this way with the other four points kept apart.
+
+The prescribed four-point data give, with $|B\rangle$ normalized,
+\begin{equation}\label{8.2}
+ \|A B\|^2=3,\qquad
+ \langle X| A^2 |B\rangle=\sqrt6\,\xi .
+\end{equation}
+Indeed in each Wick calculation the lowest mode annihilates
+one of three quanta with amplitude $\sqrt3$, and then a second
+with amplitude $\sqrt2$. Equivalently these are the corresponding
+coefficients of the spherical averages of $BXXB$ and $XXXB$.
+Now $Y=A^2|B\rangle$ is a scalar of dimension $\delta$, so under
+the simplicity assumption $\|Y\|^2=6\xi^2$.
+Set $N_0=A^\dagger A$. The Gram matrix of $|B\rangle$ and
+$N_0|B\rangle$ is forced to be
+\begin{equation}\label{8.3}
+ \begin{pmatrix}1&3\\3&3+6\xi^2\end{pmatrix},
+ \qquad \det=-6(1-\xi^2)<0 .
+\end{equation}
+The lower right entry uses one commutator and at most six
+insertions. This contradicts reflection positivity.
+
+In a full extension without simplicity put $x=\|Y\|^2$.
+The same Gram matrix gives $x\geq6$. Unique vacuum and
+\eqref{8.2} give $\|A Y\|^2=6\xi^2$, since $A Y$ has energy
+zero. Apply the commutator also on $Y$ and use Cauchy--Schwarz:
+\[
+ x^2=|\langle A^\dagger Y\,|\, A B\rangle|^2
+     \leq 3(x+6\xi^2).
+\]
+For $x\geq6$ this is impossible. This last argument uses the
+higher matrix elements on $Y$ and is separate from the six-point
+claim.
+\end{proof}
+
+The determinant is invariant under the sign choice for $B$.
+Averaging two choices of basis has produced lower data outside
+the image of the stipulated extension problem. Simply choosing
+a sign again cannot change $|\xi|$. A direct sum with additional
+vacuum states would change the extension assumptions. No
+five-point obstruction or counterexample in the Ising box is
+asserted here.
+
+\section{Stability and the scope of reconstruction}\label{sec:9}
+
+\subsection{A norm obstruction even at a unique solution}
+
+Let $K$ be a compact neighborhood of the symmetric point on which
+the direct and crossed radial moduli are at most $r<1$. Use the
+supremum norm there for the crossing difference, with any fixed
+bounded kinematic prefactors. Take a fixed unbounded discrete list
+of locally finite labels and, for $r<R<1$, the coefficient norm
+\begin{equation}\label{9.1}
+ \|\delta p\|_X=\sum_i W_R(\lambda_i)|\delta p_i| .
+\end{equation}
+In this topology a lower bound on the linearized equation fails
+already on weight variations.
+
+\begin{proposition}\label{27}
+The linear map from \eqref{9.1} to the crossing difference on $K$
+is compact. It has no bounded inverse on its image on any
+infinite-dimensional closed subspace. On a positive infinite
+support no local Lipschitz estimate of the coefficient distance
+by the residual in this norm holds, even at the unique Wick solution
+under the full twist bound.
+\end{proposition}
+
+\begin{proof}
+A unit coordinate vector divided by $W_R$ maps to a function of
+norm at most $C_K(r/R)^{\Delta_i}$. Cutting off in $\Delta$ gives
+finite-rank approximants converging in operator norm for a locally
+finite list. A compact operator bounded below on a closed subspace
+would make its unit ball compact. Finally positive increases of
+individual weights by arbitrarily small multiples of these same
+vectors are admissible variations. The residual is exactly linear
+in them. Taking a sequence of higher labels proves the last claim.
+\end{proof}
+
+Here the list is locally finite. Removing a finite number of
+linear constraints or gauge directions cannot cure this compact
+operator obstruction. At a finite derivative order one can even
+annihilate every tested coordinate by a signed variation on more
+positive atoms than there are tests, scaling to keep positivity.
+Such a direction need not integrate to a full deformation. On the
+other hand, $G_{{\rm W},a}+\lambda G_{\rm h}$, $\lambda>0$, is a
+genuine continuous family of different solutions of the unrestricted
+equations in theorem~\ref{15}. These statements concern the
+scalar data.
+
+\subsection{When a residual is an existence certificate}
+
+We spell out a conditional criterion to distinguish which operator
+estimates a proof for unknown data would require. For separated
+multiplets a possible local chart uses $\Delta_i=\Delta_i^0+
+\eta_i x_i$ with bounded $x_i$ and scales $\eta_i$ less than the
+distance to forbidden endpoints and a quarter of adjacent
+same-spin gaps. Fixed short representations have no such coordinate.
+A positive scalar weight can be written $p_i^0\exp y_i$ with
+bounded real $y_i$. For a cluster of $k_i$ equal-dimension
+primaries with given quantum numbers use a symmetric dimension
+matrix $D_i$ and a real coupling matrix $V_i$ with $k_i$ columns.
+A block contribution is $V_i g(D_i)V_i^{\rm T}$ by spectral
+calculus. Simultaneous transformations
+\[
+ D_i\mapsto O_iD_i O_i^{\rm T},\qquad V_i\mapsto V_i O_i^{\rm T}
+\]
+leave it invariant. Tensor indices of other three-point data must
+transform together. This chart permits splitting a degeneracy
+without differentiating sorted eigenvalues. It yields positive
+matrix residues. It requires fixed maximal ranks and a separate
+treatment of collisions and zero weights if they are admitted.
+External field signs and orthogonal bases of equal representations
+must also be fixed or divided out.
+
+For example use the supremum norm of the scaled dimension variations
+and the relative weights, and for the matrix chart the supremum of
+$\|\delta V_i\|_{\rm F}/v_i$ with chosen $v_i>0$ and
+$\|V_i^0\|_{\rm F}\leq v_i$. A sufficient analytic test on a ball
+is to enclose each variable dimension in a complex disc of radius
+$2\eta_i$ with no block pole, and to check
+\begin{equation}\label{9.2}
+ \sum_i v_i^2\sup_{|\lambda-\Delta_i^0|\leq2\eta_i}
+             \|g_{\lambda,\ell_i}\|_Y<\infty .
+\end{equation}
+Include the crossed kernels and all variable prefactors in the
+test. For scalar weights use $v_i^2=p_i^0$. On smaller balls
+operator-valued Cauchy estimates give two derivatives with summable
+bounds. For a degenerate cluster expand about
+$\Delta_i^0\mathbf1$ as a matrix power series, bounding products
+by operator norms. To certify global OPE convergence one checks
+the corresponding real absolute bounds on each compact radial
+domain, or invokes a separate reconstruction argument. Choose
+a Banach target $Y$ of analytic residuals whose zero imposes all
+the equations, for instance a closed subspace of the bidisc
+algebra of crossing differences. It must carry the norm used
+in the inverse test. A norm on just finitely many coordinates
+cannot serve this purpose.
+
+On a regular slice for the stated equivalences, let
+$\mathcal F:X\to Y$ be continuously differentiable near $D_0$.
+Suppose $B:Y\to X$ is bounded and injective, the closed radius
+$R_0$ ball is admissible, and
+\begin{equation}\label{9.3}
+ \|B\mathcal F(D_0)\|\leq\epsilon,\quad
+ \sup_{\|D-D_0\|\leq R_0}\|I-BD\mathcal F(D)\|\leq\kappa<1,
+ \qquad \epsilon\leq(1-\kappa)R_0.
+\end{equation}
+Then $D\mapsto D-B\mathcal F(D)$ contracts the ball into itself,
+and injectivity makes its unique fixed point an exact solution
+at distance at most $\epsilon/(1-\kappa)$. The supremum can be
+bounded by the defect at the center plus a second-derivative
+bound times $R_0\|B\|$. In particular a tail approximation must
+bound this operator defect as well as the residual. This is the
+usual rigorous contraction method \cite{Rump,EKR}. If $B$ has a
+kernel, the remaining residual components need independent
+verification.
+
+
+For local uniqueness alone it suffices that
+$\|D\mathcal F(D_*)h\|\geq c_0\|h\|$ at an exact solution
+and the derivative vary by at most $c_0/2$ on a convex neighborhood.
+Integration on segments gives a lower Lipschitz bound $c_0/2$.
+A bounded right inverse instead gives a split surjection and
+a local solution manifold modeled on the kernel, by the implicit
+function theorem. In the absence of surjectivity, a proposed
+kernel vector $h$ on a twice differentiable solution curve must
+at least satisfy
+\[
+ D^2\mathcal F(D_*)[h,h]\in\operatorname{ran}D\mathcal F(D_*).
+\]
+This follows by differentiating twice. Exactly marginal directions
+in a physical conformal manifold concern actual families of
+consistent theories modulo equivalences \cite{Komargodski}.
+They cannot be inferred just by counting kernel vectors of one
+four-point equation.
+
+\subsection{Beyond the selected correlators}
+
+Here is a conditional compactness criterion for a restricted class
+of radial data, to make the extra inputs explicit. Take a fixed
+countable list of orthonormal states, with a fixed finite pattern
+of rotation and internal symmetry indices per slot, including
+descendants. Allow changes of basis within equal eigenspaces and
+unitary equivalences preserving the identity, dilatations, fields
+and all matrix elements. Suppose every sequence can be given such
+frames with these uniform bounds.
+\begin{enumerate}
+\item Energies in slot $i$ lie in compact intervals with lower
+ends tending to infinity. Bounds isolating a unique vacuum or
+a marked current are fixed. Each elementary matrix element and
+each generator matrix element used in a Ward equation lies in a
+fixed compact set.
+\item In each chosen radial ordering, the insertion of complete
+state bases expresses every correlation function on compact
+subdomains as a sum of continuous functions of finitely many
+coordinates per term. For each number of insertions and compact
+subdomain, the absolute sum over terms with at least one index
+above $L$ tends uniformly to zero as $L\to\infty$. The same holds
+for derivatives used in the axioms. One sufficient check for a
+given sum is a summable majorant for the products of matrix
+elements times the radial propagation factors
+$\prod_j e^{-t_j E_{i_j}}$, $t_j>0$.
+\item Identities, selection rules and positivity on finite linear
+combinations are imposed throughout. Any asserted nonvanishing,
+simplicity or absence of extra currents uses a uniform closed
+condition, for example a fixed excluded band and a lower norm
+bound on a marked coupling.
+\end{enumerate}
+Then there is a subsequence converging coordinatewise and locally
+uniformly in all these correlators, satisfying the same closed
+radial identities and positivity. Indeed take a diagonal subsequence
+in the product of the compact coordinate sets. Truncate each
+spectral sum before taking the limit and then send $L$ to infinity
+using the uniform tails. The two expansions on each overlap still
+agree, each finite reflection Gram matrix stays positive, and the
+energy bounds give finite multiplicity below each cutoff. This
+defines a sequentially compact class if specified by these closed
+conditions with the stated uniform bounds, also after passage
+to the continuous quotient by equivalences. If each equivalence
+class is isolated there, compactness gives finiteness by the open
+cover by singletons. Isolation is a substantial further assumption.
+
+Uniform state counting and multipoint tails do not follow here
+from bounds on selected pair measures. Even at the algebraic level
+one can replace one visible coupling vector by arbitrarily many
+proportional copies with unchanged Gram sum. Failure of a uniform
+stress gap can allow additional conserved currents in a limit.
+Generation by chosen fields is another nonclosed requirement if
+couplings may vanish. Any reconstruction as local distributions
+requires the corresponding regularity, domain and continuation
+hypotheses \cite{KQR1,KQR2,Moriwaki}. The criterion above proves
+compactness of the specified radial data only.
+
+\section{Conclusion}\label{sec:10}
+
+Finite derivative feasibility is sufficient for a full scalar
+four-point solution when the support includes its normalized
+shortening limits and one can choose witnesses of bounded central
+mass. Odd derivatives give the necessary tightness, control the
+unbounded jets and generate the full interior OPE. The homogeneous
+criterion converts one possible obstruction into a finite test.
+The closed lattice at external dimension $15/2$ demonstrates the
+other outcome. There the finite cones admit the identity target at
+every order. The least central mass grows exponentially with
+the order. Integer powers in two unequal discs force the lower
+bound and radial interpolation gives the upper bound. A support
+restriction at large spin can instead enforce the Wick solution
+and fix every visible weight.
+For $d=3$ and $a<1$ the same projection bounds the lower twist
+edge even for continuous spectra. In the mixed problem the Ward
+exchange forces a deficit of at least order $1/J$.
+
+For the mixed box, finite tests control both marked couplings
+and exclude a limit at the free scalar endpoint. Existence at
+every order, uniqueness of the resulting pair data, and extension
+of the data to a local theory are three separate open steps for
+the three-dimensional Ising problem. A stress tensor used as an
+external operator provides additional constraints \cite{Chang}.
+Internal spin-flip symmetry does not imply spatial parity, and
+an extra stress gap is a spectral hypothesis \cite{Rychkov}.
+Eliminating such hypotheses would require further arguments.
+
+The six-point example shows that higher positivity tests matter
+even when the selected pair equations hold exactly. A proof of
+uniqueness of a local theory would also have to specify the
+generated state space, resolve all OPE tensors up to compatible
+basis changes, and control the distributional continuation of the
+correlators. Neither numerical isolation nor an isolated
+four-point measure supplies these conclusions.
+
+\appendix
+\section{Reproducible arithmetic}\label{sec:A}
+
+\subsection{Polynomial signs}
+
+All three-dimensional signs are in $\mathbb Q(\sqrt2)$. Opposite
+signs of the two terms of $c+d\sqrt2$ require only a comparison
+of $c^2$ with $2d^2$. On a compact coordinate $z\in[0,1]$ use
+the Bernstein basis $\binom ni z^i(1-z)^{n-i}$. A power $z^k$ has
+coefficient $\binom ik/\binom nk$ at index $i$ for degree $n\geq k$,
+where it is zero for $i<k$. On nonnegative unbounded coordinates
+one can either check ordinary power coefficients or put
+$r=z/(1-z)$ and clear $(1-z)^n$ denominators. Then $r^k$ contributes
+at index $k$ with coefficient $1/\binom nk$. Nonnegative tensor
+coefficients suffice. This use of Bernstein certificates is
+related to \cite{Reehorst}. Here the polynomials act on exact
+radial states and no block approximation is needed.
+
+For \eqref{7.2} subtract $1/5$, put $q=1+t/3$ and
+use degree three in $t$. At spins zero and two shift energy by the
+stated lower endpoint. For $j\geq4$ use $j=4+y$, $E=9/2+y+x$.
+Use ordinary powers up to three in each unbounded coordinate.
+For the scalar group multiply the weighted sum of shifted actions
+by $6(D-1/2)(D+1)$. Use degree five in $D-1/2$, splitting the
+nonnegative ray at $1/16,1/8,1/4,1/2,1$. On the bounded pieces
+use affine Bernstein coordinates and on the last use powers
+about one. Of 240 coefficients, 216 are positive and 24 vanish.
+
+For the quintic rows use \eqref{7.10}. In the spin $j$ average
+the weights for $m=2l-j$ are
+$\binom{2l}{l}\binom{2j-2l}{j-l}/4^j$. The odd moments vanish
+and the second and fourth moments are
+$j(j+1)/2$ and $j(j+1)(3j(j+1)-2)/8$, by differentiating the
+Legendre polynomial. Thus the state polynomials have separate
+degrees at most $(5,4,5)$ in $E,j,e$. To reproduce them, start
+at $C_0=1$ and differentiate the generating function in
+\eqref{7.10} using
+\[
+ \partial_x\log\rho((1+x)/2)=\frac{\sqrt2}{(1+x)\sqrt{1-x}} .
+\]
+The independent checker evaluates the Fourier sum on the unisolvent
+grid $\{0,\ldots,5\}\times\{0,\ldots,4\}\times\{0,\ldots,5\}$
+to verify the polynomial identity.
+
+Subtract each claimed lower bound before conversion. For either
+row, use the appropriate external interval in \eqref{7.5} and
+degree five in its affine coordinate. For the constant spin-zero
+and spin-two rays take $E=E_0+r$ with degree five. For the
+higher-spin region take $E=5+r$, $j=4+ry$, $0\leq y\leq1$.
+Compactify $r$ as above and use degree four for $y$.
+For the group \eqref{7.4} clear $6(D-1/2)(D+1)$.
+The $L_b$ group has $D=b$ with degree seven in $b$.
+The $L_a$ group uses $D=6/5+r$ with degree seven in $r$.
+Bisect any inconclusive Bernstein box by de Casteljau averaging
+at $1/2$, cycling through the radial, spin, radial, spin and
+external coordinates, omitting inactive coordinates. The terminal
+counts are
+\[
+\begin{array}{c|rr|rr}
+ &\multicolumn{2}{c|}{L_b}&\multicolumn{2}{c}{L_a}\\
+ &\text{boxes}&\text{entries}&\text{boxes}&\text{entries}\\\hline
+ \text{identity and stress}&2&12&2&12\\
+ \text{scalar group}&1&8&3&144\\
+ \text{two fixed-spin rays}&2&72&2&72\\
+ \text{higher spins}&39&7020&1&180
+\end{array}
+\]
+All entries are positive, with maximum subdivision depths
+eleven and two respectively. These finite instructions, the
+state formulas and rational sign rule suffice to regenerate
+the tests.
+
+For \eqref{6.9} one checker uses the displayed finite
+differences, the other expands \eqref{6.7} and converts
+$x^k$ by the Stirling numbers of the second kind multiplied by
+the basis factorial. As an independent normalization check, the
+coefficients through bidegrees $(15,15)$ after multiplying by
+$(z-w)/(zw)$ agree by direct hypergeometric expansion. In
+\eqref{6.8} one can use
+$b_{2l}=\binom{2l}l^2/16^l$ and $b_{2l+1}=(2l+1)^2 b_{2l}$,
+from the Gegenbauer generating function.
+
+
+\subsection{Doublet certificates}
+
+Use $x=2z-1,y=2w-1$. Within each of $O,E$ in
+\eqref{7.16}, order coefficients $(n-l,l)$ by increasing
+total degree $n$, then increasing $0\leq l\leq\lfloor n/2\rfloor$,
+including degree zero for $E$. The three rows for each interval
+multiply the three equations in their displayed order.
+For rows $f,g,h$, the actions on the singlet including the identity,
+the doublet and the sign representation are respectively
+\[
+ fO+hE,\qquad(f+g)O-2hE,\qquad -gO-hE .
+\]
+Here the symbol $E$ denotes even coefficients and the energy in
+the state formula will be written $D'$.
+
+For a test through degree $N$ each column averaged as in
+\eqref{7.10} is polynomial of total degree at most $N$ in
+$(D',j,a)$. The moment of $m^{2s}$ is a polynomial in $j$ of
+degree at most $2s$ by the derivatives of $P_j(\cos\theta)$ at
+zero angle, since $P_j^{(l)}(1)=(j+l)!/(2^l l!(j-l)!)$ for
+$l\leq j$ and zero otherwise. Thus the nonnegative integer nodes
+$D'+j+a\leq N$ suffice for exact interpolation by successive
+forward differences. The one-variable recurrence with
+$H=2h$, $v_n=4^n n! C_n(h,a)$ is
+\[
+ v_0=1,\qquad
+ v_{n+1}=-4(n+a)v_n+
+ 2\sqrt2 H\sum_{l=0}^n\binom{2l}l\frac{n!}{(n-l)!}v_{n-l}.
+\]
+
+For the singlet group all scalar ground states with
+\eqref{7.4}, and for the doublet group the possible exchange
+at $a$ only. In both groups clear $6(D-1/2)(D+1)$.
+Use degree $N$ in the affine external coordinate, except for
+the self exchange $D=a$ where it is $N+2$. For the singlet
+group use degree $N+2$ in $D$, with edges
+\[
+ \tfrac12,\tfrac35,\tfrac45,1,\tfrac{11}{10},\tfrac65,
+ \tfrac{13}{10},\tfrac32,\tfrac74,2,\tfrac52,3,4,5,6,8,12,16,28,64 .
+\]
+For the remaining spin-zero states the minimum energy is $9/2$
+in the singlet and the specified gap in the doublet. For spin
+two it is three. For even spins at least four use $j+1/2$,
+and for odd spins use $j+1$. For each spin below ten use degree
+$N$ in energy above its minimum with edges
+\[
+ 0,\tfrac14,\tfrac12,\tfrac34,1,\tfrac54,\tfrac32,2,
+ \tfrac52,3,4,5,6,8,10,15,25,40,100 .
+\]
+Use Bernstein coefficients on each bounded piece and powers in
+the nonnegative excess above the last edge. For even spin at
+least ten and odd spin at least eleven take ordinary powers in
+the excess spin and in energy above the specified minimum at that
+spin. Test all terms through combined degree $N$ in these two
+variables. The identity is evaluated separately at $D'=j=0$.
+
+There are 20722 strictly positive coefficients for each
+degree-seven test and 32572 for each degree-nine test, with
+none zero or negative. For reproducibility the following lists
+give $f,g,h$ in order. At shared endpoints either test applies.
+
+\noindent $a\in[\tfrac{1}{2},\tfrac{11}{20}]$, gap $\tfrac{7}{4}$, $N=7$.
+\begin{small}
+\begin{verbatim}
+f   -22849 -100627 326780 83466 -216254 -217077 -27840 78125 78125 78125
+g   -357 -28738 30975 12654 -26271 13517 7767 -29731 63288 -48150
+h   6026 28167 -70532 -26776 283731 -169280 6124 -148527 156250 -70109
+\end{verbatim}
+\end{small}
+
+\noindent $a\in[\tfrac{11}{20},\tfrac{3}{5}]$, gap $\tfrac{5}{2}$, $N=7$.
+\begin{small}
+\begin{verbatim}
+f   -57813 5174 338215 -38640 -219781 -223261 24531 78125 78125 78125
+g   -20636 -12742 18795 18747 -64467 60773 -6740 24148 -4140 -29794
+h   7565 -24702 5009 49716 106456 -120110 -30493 -60593 93270 -23651
+\end{verbatim}
+\end{small}
+
+\noindent $a\in[\tfrac{3}{5},\tfrac{2}{3}]$, gap $\tfrac{23}{8}$, $N=9$.
+\begin{small}
+\begin{verbatim}
+f   -882810 1616014 1964330 -1777521 -4826339 2379748 1122514 3742628
+    -3883778 191008 -329552 -497448 1671478 -1953125 1953125
+g   -931237 -105707 2035696 770462 -2470138 -1020611 -831081 1337370
+    -380904 1951806 233410 35575 547040 -1953125 488312
+h   116941 -372372 255643 1473988 1475274 -3827533 -1520252 -1981953
+    5190902 119112 578713 854573 -1472094 -219972 -868279
+\end{verbatim}
+\end{small}
+
+\noindent $a\in[\tfrac{2}{3},\tfrac{7}{10}]$, gap $3$, $N=9$.
+\begin{small}
+\begin{verbatim}
+f   -471963 805485 832499 -514616 -1681743 488325 13166 781250 252451
+    -634721 91619 27751 -146229 195312 195312
+g   -433875 -113884 869957 140265 -876291 -190062 -32325 598724 44667
+    56291 -38327 -140679 20817 -195312 134611
+h   70573 -339291 232575 1065277 210017 -1433609 -1004983 -644012 1562500
+    428856 361739 333402 -390625 -257396 -246106
+\end{verbatim}
+\end{small}
+
+
+\subsection{Interval witnesses for the four-dimensional examples}
+
+Here are finite certificates independent of the abstract spanning
+argument. Use odd coefficients in $x=2z-1,y=2w-1$ through order
+$N$ with the first index at least the second. Put
+$h=(\Delta+\ell)/2$, $g=(\Delta-\ell-2)/2$ and
+\begin{equation}\label{A.1}
+ V_{h,k}=\sum_{m=0}^\infty
+ \frac{(h)_m^2}{2^m(2h)_m m!}\binom{h+m+1-a}{k}.
+\end{equation}
+With generating series $V_h$, the block contribution to $H$ with
+weight $p_\lambda$ is, by \eqref{5.2},
+\[
+ X_\lambda\,\frac{V_h(x)V_g(y)-V_h(y)V_g(x)}{x-y},
+ \qquad X_\lambda=\frac{p_\lambda\,2^{-\Delta}}{\ell+1}.
+\]
+All error bounds below refer to this scaled system. Compute
+\eqref{A.1} for $0\leq m<640$ by rational operations rounded
+outward on the grid $2^{-512}\mathbb Z$. For $m\geq640$,
+$-1/2<h\leq40$, $h\ne0$, $k\leq32$ and $a=3/2$ or $15/2$, the
+absolute successive ratio is at most
+\[
+ \frac{(17/16)^2}{2(1-640^{-2})}\frac{633}{601}<3/4 .
+\]
+The second factor bounds the ratio of binomials since
+$m+h+1-a\geq633$. Bound the omitted tail by four times the
+absolute first omitted term. The identity coefficients are exact
+dyadics. Division of the antisymmetric determinant by $x-y$
+uses telescoping sums. Independent proposals for the weights and
+inverse use 512-bit ball arithmetic and the hypergeometric
+differential equation. Only their stored 320-bit dyadic values
+and the independent interval checks enter the proof.
+
+Let $A$ be the square matrix of corrected columns and $B$ the
+proposed inverse. An interval upper bound
+$\|I-BA\|_\infty<1/2$ gives $\|A^{-1}\|_\infty\leq2\|B\|_\infty$.
+With residual $d$ at a trial center the correction is bounded
+componentwise in maximum norm by $2\||B|\,|d|\|_\infty$, or
+by the inverse norm times the residual bound. This gives a unique
+exact correction on those columns. The table lists exponents
+$k$ of upper bounds $2^k$.
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{lrrrrrrr}
+\hline
+Support & $N$ & rows & radius & residual & defect & inverse & error\\\hline
+Strict twist &31&136&$-307$&$-246$&$-242$&11&$-243$\\
+Scalar pole  &31&136&$-272$&$-247$&$-242$&9&$-245$\\
+Square grid  &21&66 &$-361$&$-270$&$-266$&8&$-268$\\
+Closed lattice &31&136&$-311$&$-212$&$-246$&42&$-171$\\\hline
+\end{tabular}
+\caption{Integer interval enclosures. Radius refers to a scaled matrix
+entry, on the corrected columns for the last row. Error bounds
+the distance from the proposed center to an exact solution.
+The square grid has negative weights.}\label{tab:1}
+\end{table}
+
+In the first two rows take $\Delta=3+2n+\ell$ at
+$n+\ell/2\leq18$ with the replacements in
+theorem~\ref{13}, using $\epsilon=2^{-62}$.
+The first 136 labels, $n+\ell/2\leq15$, are corrected and the
+other 54 are fixed. All 190 scaled weights are at least
+$2^{-109}$. For comparison take the unmodified grid
+$n+\ell/2\leq10$ with 66 columns. Its unique solution has ten
+negative weights, indices 45 through 54 starting at zero, ordered
+by increasing dimension and then spin. The absolute scaled weights
+are at least $2^{-60}$. This excludes only that square support.
+
+For the closed example truncate $Q$ in \eqref{6.3} at
+$\Delta\leq512$ and multiply by $2^{162}$. There are 32385
+labels, up to spin 506. On $|x|,|y|\leq1/4$ both radial moduli
+are below $1/4$ since $Z(1/4)=16/25>5/8$ and the $\rho$ series
+has nonnegative coefficients. Also $Q$ at $Z(1/2)=8/9$ is at
+most $6\cdot9^9<2^{32}$, and the prefactor is bounded by
+$(4/3)^{15}<2^7$. Thus the omitted scaled jet through order
+31 is bounded by $2^{162+39-512}4^{31}=2^{-249}$.
+Let $y_0=-J_{31}(1)$ in this coordinate basis. Add the trial
+correction $B y_0$ to the first 136 scaled weights, those with
+$\Delta\leq36$. The last row includes the above tail. The entire
+required correction from the unperturbed scaled truncation is
+bounded by $2^{76}$, with a positive reserve of at least $2^{80}$
+on each corrected column after correction. All other weights are
+strictly positive by \eqref{6.8}. The exact finite residual
+after the correction in each positive example is zero. Nothing
+in the interval calculation alone asserts feasibility beyond
+the displayed order.
+\input{references.tex}
+\end{document}

@@ -1,0 +1,931 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{jheppub}
+\usepackage{amsthm,mathtools,booktabs,microtype}
+\usepackage{hyperref}
+\makeatletter
+\renewcommand{\@fpheader}{}
+\makeatother
+\renewcommand{\afterLogoSpace}{}
+\toccontinuoustrue
+\renewcommand{\beforetochook}{\vspace{2.2em}\thispagestyle{empty}}
+\renewcommand{\afterTocRuleSpace}{\clearpage}
+\setcounter{tocdepth}{1}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,
+ pdfborder={0 0 0}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\La}{\Lambda}
+\newcommand{\calR}{\mathcal R}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calO}{\mathcal O}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\gl}{\mathfrak{gl}}
+\newcommand{\sll}{\mathfrak{sl}}
+\newcommand{\ann}{\operatorname{ann}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1.1em}
+\raggedbottom
+\title{Constant reflections on exterior squares}
+\author{Wentao Zeng}
+\preprint{12 December 2026}
+
+\usepackage{tikz}\usetikzlibrary{arrows.meta,decorations.markings}
+\abstract{Which constant numerical matrices reflect two fused exterior-square
+lines? We classify the complex points of the ordinary rational reflection equation
+on $\La^2\C^N$ for all $N\geq3$. For $N\geq5$ an invertible solution is scalar or
+comes from an involution with a one-dimensional exceptional eigenspace.
+For singular solutions we prove a dichotomy by combining the four-form
+projector with a contraction of the full equation. A nonzero contraction
+forces a flag and an invertible scalar-square map on its quotient. Otherwise
+the vector and covector supports annihilate one another. This second case
+includes mixed three-dimensional spaces and a four-dimensional duality.
+We give the rank spectrum, projective orbit dimensions and all specialization
+relations. The unrestricted coefficient ideal is radical precisely in ambient
+dimensions three and four. Along the direct exterior-square orbits of support
+dimension at least three we compute a local chart with a square-zero matrix
+as transverse variable.}
+\keywords{Reflection equations, exterior powers, Grassmannians, orbit closures}
+\hypersetup{pdfauthor={Wentao Zeng},
+  pdftitle={Constant reflections on exterior squares}}
+\input{mathchars.tex}
+\begin{document}
+\maketitle
+
+\section{Introduction}
+Which endomorphisms of $\La^2 V$ can serve as a constant reflecting boundary
+when the bulk line is fused from two rational vector lines? Even the rank of
+such an endomorphism is sensitive to the choice of bulk matrix. In four
+ambient dimensions the wedge pairing turns the problem into an orthogonal
+one. In five dimensions its replacement takes values in a five-dimensional
+space. In still larger dimensions the image of a singular reflection can
+itself contain nondecomposable bivectors.
+
+Fusion gives a direct way to construct bulk matrices \cite{Poulain2017}.
+The exterior-square block calculation for nested boundaries already occurs in
+\cite{Gombor2025MPS}. Invertible orthogonal boundaries and the relation between
+a regular classical limit and a symmetric pair have been studied in
+\cite{ArnaudonEtAl2003,Gombor2020}. The starting manuscript \cite{Base}
+derived the diagonal classification, the entire four-dimensional case
+and the singular five-dimensional case. Its tensor-rank argument in dimension
+five uses the inequality $\rk K<6$. The rank-six map obtained by taking the
+exterior square of a rank-four square-zero matrix shows precisely where that
+argument ceases to apply.
+
+We replace the dimension bound by an incidence argument. Once two simple
+images have nonzero exterior product, the four-form projector supplies
+all pairs on their joint support. The remaining contraction equation then
+forces the supports of the rows and columns to annihilate each other.
+If every pair has zero product, the same contraction either vanishes or
+recovers a flag. The resulting alternatives give a finite list of orbits
+up to natural conjugation and scale. The complex points leave a scheme question open. The diagonal restriction
+has nilpotents \cite{Base}, which alone says little about the full ideal.
+We construct a quadratic nilpotent for the full problem and recover
+the local scheme along an infinite family of orbits.
+
+\section{The full coefficient equations}
+Let $V=\C^N$, $W=\La^2V$, $d=\binom N2$. Write $ab=a\wedge b$ for vectors
+in $V$. Let $P$ flip the two copies of $W$ and let $C=j\mu$, where
+$\mu:W^{\otimes2}\to\La^4V$ is exterior multiplication and
+\[
+ j(abcd)=ab\otimes cd-ac\otimes bd+ad\otimes bc
+          +cd\otimes ab-bd\otimes ac+bc\otimes ad.
+\]
+Then $PC=CP=C$ and $C^2=6C$. With $r(s)=s\id+P_V$ on $V^{\otimes2}$,
+the unbraided exterior matrix is
+\begin{equation}\label{2.1}
+ R(s)=s(s+2)\id+(s+2)P-sC\quad\text{on }W^{\otimes2}.
+\end{equation}
+Indeed, for $e=(1-P_{12})(1-P_{34})/4$ on $V^{\otimes4}$, expanding
+$r_{14}(s+1)r_{13}(s)r_{24}(s)r_{23}(s-1)e$ gives
+\[
+ s(s-1)\big[(s+2)(s+(13)(24))e-6s\,\mathrm{Alt}_4\big].
+\]
+One can collect the coefficients in increasing order as
+$0,-2Pe,2Pe-D,D-e,e$, where $D=2e+Pe-6\,\mathrm{Alt}_4$
+and $Pe=(13)(24)e$. Here $\mathrm{Alt}_4$ is the normalized antisymmetrizer.
+The shifts correspond to strings $(a,a+1),(b,b+1)$ with $s=b-a$.
+The actual interchange of lines includes a flip after $R$. For $N=3$,
+$C=0$ and the primitive matrix is $s\id+P$. These cancellations concern
+polynomial identities. The unnormalized products may vanish at the removed roots.
+
+For $K\in\End W$ put $K_1=K\otimes\id$, $K_2=\id\otimes K$ and use independent
+$x=u-v$, $y=u+v$. Our equation is
+\begin{equation}\label{2.2}
+ R(x)K_1R(y)K_2=K_2R(y)K_1R(x).
+\end{equation}
+\begin{lemma}\label{1}
+Equation \eqref{2.2} is equivalent to $K^2=\gamma\id$ and the vanishing of
+\begin{align}
+ B&=K_1CK_2-K_2CK_1,\qquad D=[C,K\otimes K], \nonumber\\
+ E&=CK_1CK_2-K_2CK_1C. \label{2.3}
+\end{align}
+\end{lemma}
+\begin{proof}
+At $y=0$ the coefficient of $x^2$ gives $(K_1^2-K_2^2)P=0$.
+An operator simultaneously supported on either factor is scalar.
+Using this fact, $PK_1=K_2P$ and $PC=CP=C$, the left side minus the
+right side of \eqref{2.2} becomes
+\[
+ xy\big[-(x+2)B-(y+2)D+E\big].
+\]
+Its three coefficients give both implications.
+\end{proof}
+
+We shall use $\rho(X)(ab)=(Xa)b+a(Xb)$ and the supports of
+$I=\im K\subset\La^2V$ and $S=\im K^*\subset\La^2V^*$.
+The support $A$ of $I$ is the smallest space with $I\subset\La^2 A$,
+equivalently the span of all single contractions of $I$. Define
+$B^*\subset V^*$ similarly for $S$, and set $B=(B^*)^*$.
+The quotient $V\to B$ is evaluation on $B^*$. Thus $K$ factors canonically
+from $\La^2 B$ to $\La^2 A$.
+We say the two supports annihilate each other if $B^*(A)=0$.
+
+\section{Classification in ambient dimension at least five}
+Call a $t$-dimensional space of the form $a\wedge A$, $\dim A=t+1$,
+a star, and a space $\La^2 A$ with $\dim A=3$ a plane space.
+The same terminology applies in the dual. An isomorphism $S^*\to I$
+specifies $K$ by evaluation $W\to S^*$ followed by inclusion $I\to W$.
+
+\begin{theorem}\label{2}
+For $N\geq5$ every nonzero solution of \eqref{2.2} belongs to exactly
+one of the following cases. Overall nonzero scalar factors are understood.
+\begin{enumerate}
+\item An invertible solution is $\id$ or $\La^2 g$, where $g$ acts as
+$-1$ on a line and as $1$ on a complementary hyperplane.
+\item For a flag $\C a\subset H=\ker\ell$, define $Q=H/\C a$ and
+\begin{equation}\label{3.1}
+ \pi_\ell(w)=[\iota_\ell w],\qquad i_a([q])=a\wedge q,\qquad
+ K=i_a M\pi_\ell,\qquad M^2=c\id_Q,\quad c\ne0.
+\end{equation}
+Here $\iota_\ell(vw)=\ell(v)w-\ell(w)v$. This case has rank $N-2$.
+\item The supports annihilate each other. Both $I$ and $S$ are stars
+or plane spaces of the same dimension. Any isomorphism $S^*\to I$ is allowed.
+\item The supports annihilate each other and have a common dimension
+$m\geq4$. The induced map $\La^2B\to\La^2A$ is the exterior square of an
+isomorphism $B\to A$. For $m=4$ it may also be the volume duality
+$\La^2B\to\La^2 B^*$ followed by the exterior square of an isomorphism
+$B^*\to A$.
+\end{enumerate}
+\end{theorem}
+
+The last alternative uses a volume form on $B$ only up to scale.
+The flag case with $c=0$ would duplicate the two-star case or zero.
+For $m=3$, every invertible map between the two exterior squares is
+an exterior square over $\C$, by the formula $g\mapsto\det(g)g^{-{\mathsf t}}$.
+This explains its inclusion among the plane spaces.
+
+
+\subsection{Recovering the supports}
+The condition $D=0$ implies that $K$ and $K^*$ send each decomposable
+bivector to a decomposable bivector or zero. Indeed, $x\wedge x=0$
+characterizes such bivectors and $C(x\otimes x)=j(x\wedge x)$.
+Consequently $I$ and $S$ are spanned by simple elements. Classical linear
+preserver theorems distinguish maps that never kill a nonzero simple
+element from maps with degenerate images \cite{Westwick,WestwickIII}.
+We give the argument with zero images explicitly.
+
+\begin{lemma}\label{3}
+Suppose $D=0$. Either $I\wedge I=S\wedge S=0$, or
+$I=\La^2A$ and $S=\La^2B^*$ with $\dim A=\dim B\geq4$.
+\end{lemma}
+\begin{proof}
+Since $C(K\otimes K)=(K\otimes K)C$, one side vanishes precisely when
+the other does. Transposing the right side gives the criterion for $S$.
+Suppose both are nonzero. Some two simple generators $ab,cd$ of $I$
+have independent factors. As $C(I\otimes I)\subset I\otimes I$, contraction
+of $j(abcd)$ against dual coordinate pairs puts all six bivectors on
+$\langle a,b,c,d\rangle$ in $I$.
+
+Take a maximal $U$ with $\La^2U\subset I$ and $\dim U\geq4$. If a simple
+generator spans a plane $T$ outside $U$, every $u\in U$ outside $T$
+can be completed to a pair $u,v\in U$ independent modulo $T$.
+The same six contractions give $u\wedge T\subset I$.
+These $u$ span $U$, so $\La^2(U+T)\subset I$, a contradiction.
+The proof for $S$ is identical, and equality of the two ranks gives
+equality of support dimensions.
+\end{proof}
+
+When $I\wedge I=0$, $I$ is a star or a plane space
+\cite{GhorpadePatilPillai2009}. In fact two independent members can be
+written $ab,ac$. Any plane meeting both of their planes in lines either
+contains $a$ or lies in $\langle a,b,c\rangle$. Thus $I$ lies in the
+union of two subspaces and hence in one of them. Taking its minimal
+support gives the stated forms, including dimensions one and two.
+
+For the second alternative of lemma~\ref{3}, naturality of $C$
+under inclusions and quotients reduces $D=0$ to the same equation for
+an isomorphism $L:\La^2B\to\La^2A$. Both $L$ and its inverse preserve
+the Pl\"ucker cone. The projective linear form of Chow's theorem
+\cite{Chow,grass} gives the two possibilities in theorem~\ref{2}.
+To see the scope of the result, the map takes lines to lines in both
+directions, and the two kinds of maximal linear spaces have different
+dimensions except when $m=4$. In that dimension a correlation exchanges
+them. A semilinear transformation in the line-preserving theorem must
+have trivial field automorphism here, by restriction to a projective
+line on which $L$ acts linearly. Equality on the Grassmannian determines
+the ambient projective map, since the coordinate pairs span and sums
+of pairs with a common index are simple. Conversely an exterior square
+intertwines $C$ by naturality. In dimension four the volume duality
+also intertwines $C$, as the wedge pairing and its inverse exchange roles.
+
+\subsection{The contraction and the remaining coefficients}
+For singular $K$, $K^2=0$, so $S(I)=0$. For $x=ab\in I$ and
+$\alpha\in S$ define
+\[
+ A_{x,\alpha}(v)=\alpha(a,v)b-\alpha(b,v)a.
+\]
+The notation is linear in the bivector $x$. Contracting the second output
+of $B=0$ against $\lambda$ with $K^*\lambda=\alpha$ and using an input
+$v\otimes w$ with $Kv=x$ gives
+\begin{equation}\label{3.2}
+ (\id\otimes\alpha)C(x\otimes w)
+ =\alpha(x)w+\alpha(w)x-\rho(A_{x,\alpha})w\in I .
+\end{equation}
+The equality follows by expanding the six shuffles.
+It follows that $\im\rho(A_{x,\alpha})\subset I$. Transposition gives
+$\im\rho(A_{x,\alpha}^{\mathsf t})\subset S$ on the dual, since the
+dual contraction gives the transpose.
+
+If all $A_{x,\alpha}$ vanish, every $\alpha$ annihilates both factors
+of every nonzero simple generator of $I$. Hence $B^*(A)=0$.
+Conversely, under that support condition \eqref{3.2} becomes
+$\alpha(w)x$. Contracting against all $\lambda$ and interchanging factors
+therefore yields
+\[
+ K_2CK_1=K_1CK_2=K\otimes K .
+\]
+In particular $B=0$ and $E=D$. In the star or plane case $D=0$ because
+both sides vanish. In the full exterior case the preceding isomorphism
+argument supplies $D=0$. This proves sufficiency for both disjoint-support
+cases.
+
+Otherwise take simple $x,\alpha$ giving a nonzero $A_{x,\alpha}$.
+The matrix of the two covector factors of $\alpha$ on $a,b$ has zero
+determinant since $\alpha(x)=0$. It has rank one, and
+$A_{x,\alpha}=a_0\otimes\ell$ has $\ell(a_0)=0$. Thus
+\begin{equation}\label{3.3}
+ a_0\wedge\ker\ell\subset I,\qquad
+ \ell\wedge\ann(a_0)\subset S .
+\end{equation}
+For example $\rho(a_0\otimes\ell)(vw)=a_0\wedge\iota_\ell(vw)$,
+and contraction is onto $\ker\ell$.
+If $I=\La^2A$, $S=\La^2B^*$ with dimensions of support at least four,
+\eqref{3.3} gives $\dim A,\dim B\geq N-1$.
+Yet $S(I)=0$ forces $A\to B$ to have rank at most one, whereas its
+rank is at least $N-2$. This is impossible.
+In the other case both spaces must be stars, since a star of dimension
+at least three cannot lie in a plane space. Their dimensions are
+$N-2$ or $N-1$. In the latter case the stars are $a_0\wedge V$
+and $\ell\wedge V^*$, contradicting $S(I)=0$. Thus both inclusions
+in \eqref{3.3} are equalities, giving the factorization
+\eqref{3.1} with $a=a_0$ and $M$ invertible.
+
+For clarity, the full equation on this support can be evaluated before
+specializing the two matrices to constants. Write $V=\C a\oplus Q\oplus\C b$
+with $\ell(b)=1$ and use $Q$ also for a choice of representatives.
+Both products in \eqref{2.2} consume two $b$'s and create two $a$'s.
+The only contributing inputs lie in $(b\wedge Q)^{\otimes2}$ and the
+outputs in $(a\wedge Q)^{\otimes2}$, since every bulk operation preserves
+total occupation. The outer block of $R(x)$ is $(x+2)(x\id+P_Q)$.
+In the ordered middle block $(b\wedge Q)\otimes(a\wedge Q)$
+the retained part of $C$ is $\id-P_Q$ by the six shuffles.
+The middle block is therefore $y((y+1)\id+P_Q)$, also in the reverse
+order. This gives the entire residual on the quotient, multiplied by
+$y(x+2)$, with both variables shifted by $1/2$ \cite{Gombor2025MPS,Base}.
+For constant $M$ it is
+\begin{equation}\label{3.4}
+ xy(x+2)\,(M_1^2-M_2^2)P_Q .
+\end{equation}
+Its vanishing as a polynomial is equivalent to $M^2=c\id_Q$.
+
+Finally take $K$ invertible. The Grassmannian argument gives
+$K=\La^2g$ up to scale. Since $\La^2(g^2)$ is scalar, $g^2$ fixes
+every two-plane, hence every line by intersection. Rescale $g$ to
+an involution and diagonalize it with signs $\epsilon_i$.
+Then $B=0$ follows from $D=0$ and $K^2=\id$ by multiplication with
+$K_1,K_2$. On each four-set $T$ the six complementary ordered pairs give
+a rank-one block for $C$, with all six coordinates nonzero. On that block
+$CK_1C=(\sum_{i<j\in T}\epsilon_i\epsilon_j)C$.
+Thus $E=0$ requires this sum to vanish or all pair signs to coincide.
+A split of two signs against two gives $-2$ and fails, a split of one
+against three gives zero, and four equal signs work. All other weight
+spaces have $C=0$. This proves the invertible assertion and completes
+the proof of theorem~\ref{2}.
+
+
+\section{Rank strata and orbit closures}
+The supports in theorem~\ref{2} also distinguish matrices
+of the same rank. For example in dimension seven the map
+\[
+ e_{45}\longmapsto e_{12},\qquad e_{46}\longmapsto e_{13},\qquad
+ e_{47}\longmapsto e_{23}
+\]
+vanishes on the other pairs. It has a plane image and star row space.
+The two support dimensions are different, so it is neither a direct
+exterior square nor a flag corner. In dimension eight a second example
+is the signed complementary-pair map from the last four coordinates to
+the first four. It exchanges the two rulings of the Klein quadric and
+cannot be an exterior square.
+
+\begin{corollary}\label{4}
+For $N\geq5$ the constant ranks are exactly
+\begin{equation}\label{4.1}
+ \{0,\ldots,\lfloor (N-2)/2\rfloor\}
+ \ \cup\ \left\{\binom m2:3\leq m\leq\lfloor N/2\rfloor\right\}
+ \ \cup\ \{N-2,d\}.
+\end{equation}
+\end{corollary}
+\begin{proof}
+Two rank-$t$ stars on annihilating supports require $2(t+1)\leq N$.
+Two plane spaces give $m=3$, and a mixed pair requires $N\geq7$.
+The full exterior case requires $2m\leq N$. Each bound is attained by
+taking separate coordinate sets for the two supports and matching their
+indicated bases. The flag with $M=\id$, the identity on $W$ and zero
+supply the remaining ranks.
+\end{proof}
+The nonzero ranks for $N=5,6,7,8$, in order, are
+$\{1,3,10\}$, $\{1,2,3,4,15\}$, $\{1,2,3,5,21\}$ and
+$\{1,2,3,6,28\}$.
+
+We now divide by scalars and let $\GL(V)$ act by exterior conjugation.
+Write $G$ for the nonscalar invertible orbit and $F_j$ for \eqref{3.1},
+where $j$ is the smaller multiplicity of the two signs after normalizing
+$M^2=\id$. Put $n=N-2$. Denote the two-star orbits by $S_t$,
+the two mixed rank-three orbits by $U,U^\vee$, the direct exterior
+orbits by $D_m$ and the volume-dual orbit by $D_4^\vee$.
+Use $D_2=S_1$ and $D_3$ for the two-plane-space case.
+
+\begin{proposition}\label{5}
+Each indicated type and index is one projective orbit.
+The scalar point has dimension zero. The other dimensions are
+\[
+\begin{array}{c|c}
+ \text{orbit}&\text{dimension}\\ \hline
+ G & 2(N-1)\\
+ F_j & 2N-3+2j(n-j)\\
+ D_m\ (m\geq3),\ D_4^\vee\ (m=4)&2m(N-m)-1\\
+ S_1 & 4N-12\\
+ S_t\ (t\geq2)& b(t+1,t+1)+2t+t^2-1\\
+ U,\ U^\vee & b(3,4)+11
+\end{array}
+\qquad b(p,q)=p(N-p)+q(N-p-q).
+\]
+The proper boundary orbits in each projective closure are as follows,
+omitting indices out of range.
+\begin{align*}
+ G&:\ F_0, & F_j&:\ S_t\ (1\leq t\leq j),\\
+ S_t&:\ S_s\ (1\leq s<t), & U,\ U^\vee&:\ S_1,S_2,\\
+ D_m&:\ D_l\ (2\leq l<m),\quad S_t\ (1\leq t<m),&
+ D_4^\vee&:\ U,U^\vee,S_1,S_2 .
+\end{align*}
+In the line for $D_m$ one uses $m\geq3$. The scalar point and $S_1$
+are closed.
+\end{proposition}
+\begin{proof}
+A point of $G$ determines its line and complementary hyperplane.
+For $F_j$ the image determines the flag and the induced element of
+$\operatorname{PGL}(Q)$ is fixed by its two eigenspaces up to exchange.
+Its stabilizer is the flag stabilizer inducing the projective centralizer
+of $M$. The flag has dimension $2N-3$ and choosing the complementary
+eigenspaces adds $2j(n-j)$.
+
+For annihilating supports of dimensions $p,q$, the incidence base has
+dimension $b(p,q)$ by choosing $A$ and then $B^*\subset\ann A$.
+Its stabilizer acts independently on $A$ and $B$. The projective
+stabilizer of $K$ consists of those elements preserving its supports,
+its star lines when intrinsic, and the induced projective isomorphism
+$S^*\to I$ under these two actions. Each star of dimension $t\geq2$
+adds $t$ parameters for its line. The induced action on the star is
+the full linear group, as it is on a plane space. Thus the isomorphism
+contributes $t^2-1$. For the line $S_1$ the isomorphism contributes zero. For the direct and dual types of support dimension at least three it contributes
+$m^2-1$ by projective faithfulness. This proves transitivity and the
+dimension formulas, and describes the stabilizers also when their
+components interchange eigenspaces. Their dimensions equal $N^2$ minus
+the tabulated dimensions.
+
+The map $([a],[\ell])\mapsto[\ell(a)\id-2\rho(a\otimes\ell)]$
+is everywhere defined. It compactifies $G$ by $F_0$.
+Over the projective flag base the orbit of $M$ in $F_j$ can only acquire
+square-zero limits. Indeed take scalar multiples $M_i$ of normalized
+involutions tending to a nonzero matrix. If the scalars have nonzero
+limit, the two spectral projections retain their ranks. If the scalars
+tend to zero, subtracting the majority eigenvalue shows the limit has
+rank at most $j$. Every rank $t\leq j$ occurs by using $t$ blocks
+$\left(\begin{smallmatrix}z&1\\0&-z\end{smallmatrix}\right)$ and
+the remaining eigenvalues $\pm z$, then sending $z$ to zero.
+These are exactly the indicated two-star limits. For fixed annihilating
+stars or mixed spaces all lower matrix ranks occur by ordinary matrix
+degeneration. Their supports can only shrink, and a proper subspace
+of a plane space of positive dimension at most two is a star.
+
+For $D_m$ first pass to limiting support flags. The incidence base is
+projective and the associated bundles are locally trivial, so it suffices
+to take limits in a fixed fibre. Over $\C$ one may use convergent
+sequences, since a constructible orbit has the same Euclidean and
+Zariski closures. Use singular value decompositions for the maps
+$B\to A$ in this fibre. Both unitary factors have convergent subsequences.
+For singular values $s_1\geq\cdots\geq s_m>0$, divide all pair products
+by $s_1s_2$. If $s_2/s_1$ stays bounded away from zero, a subsequence
+gives an exterior square on the indices with positive limiting ratio
+to $s_1$. Otherwise only the pairs $1i$ with $s_i/s_2$ bounded away
+from zero survive, giving $S_t$. Conversely diagonal entries
+$1$ on $l$ indices and $z$ elsewhere realize $D_l$. Entries
+$1,z,\ldots,z,z^2,\ldots,z^2$ with $t$ copies of $z$ realize $S_t$.
+In dimension four precomposition by duality interchanges the star
+and plane spaces of dimension three on the input side. It takes
+the $D_3$ and $S_3$ limits to the two mixed cases and preserves
+the lower types. This exhausts the closures.
+\end{proof}
+
+It follows that the irreducible components of the reduced projective
+set are the scalar point and the closures of $G$, the $F_j$ with
+$j>0$, $D_{\lfloor N/2\rfloor}$ when $N\geq6$, $D_4^\vee$ when $N\geq8$, and
+$U,U^\vee$ only when $N=7$. Indeed these are the maximal entries in
+the inclusion order above, and the acting group is connected. Intersections
+as sets are given by their common orbits. The affine solution set is
+the cone, with zero added. These are closures for conjugation together
+with scaling. A fixed invertible semisimple conjugacy class cannot
+specialize to a nilpotent matrix without the scaling.
+
+
+Figure~\ref{fig:1} displays the closure order at the first dimension
+where duality contributes an independent component.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.1cm,y=.86cm,>=Stealth,every node/.style={inner sep=2pt}]
+\node (G) at (0,3) {$G$};
+\node (F0) at (0,2) {$F_0$};
+\node (id) at (0,.8) {$[\id]$};
+\node (F1) at (1.6,1) {$F_1$};
+\node (F2) at (2.5,2) {$F_2$};
+\node (F3) at (3.5,3) {$F_3$};
+\node (S3) at (4.1,2) {$S_3$};
+\node (S2) at (5.4,1) {$S_2$};
+\node (S1) at (5.4,0) {$S_1$};
+\node (D4) at (5.4,3) {$D_4$};
+\node (D3) at (6.5,2) {$D_3$};
+\node (D4v) at (8.8,3) {$D_4^\vee$};
+\node (U) at (8.1,2) {$U$};
+\node (V) at (9.6,2) {$U^\vee$};
+\foreach \a/\b in {G/F0,F1/S1,F2/S2,F3/S3,S3/S2,S2/S1,D4/D3,D4/S3,D3/S2,D4v/U,D4v/V,U/S2,V/S2}
+ \draw[->] (\a) -- (\b);
+\end{tikzpicture}
+\caption{Projective degenerations for $N=8$. An arrow points toward a proper
+limit. Transitive arrows are suppressed. The two mixed orbits originate in
+the dual component. The scalar point is isolated.}\label{fig:1}
+\end{figure}
+
+\section{The original coefficient scheme}
+Let $\mathcal X_N$ be the affine scheme cut out by the entries of all
+coefficients in \eqref{2.2}. The proof of lemma~\ref{1} uses linear
+combinations and coefficient extraction over $\C$, so it gives the same
+ideal. We first detect a nilpotent at the level of the unrestricted
+quadratic equations. We then determine the local scheme at every $D_m$
+of support dimension at least three.
+
+\begin{proposition}\label{6}
+For every $N\geq5$ the following quadratic represents a nonzero nilpotent
+in the coordinate ring of $\mathcal X_N$.
+\begin{equation}\label{5.1}
+ (N-1)\tr_{W^{\otimes2}}(C(K\otimes K))
+ -(N-3)(\tr_W K)^2+(N-3)(N-1)\tr_W K^2 .
+\end{equation}
+\end{proposition}
+\begin{proof}
+For a singular complex point $K^2=0$ and $C$ commutes with $K\otimes K$,
+so all three terms vanish. For the identity and for the normalized
+representative of $G$, $\tr K$ is $d$ and $d-2(N-1)$ respectively.
+The first trace without its prefactor is six times $\binom N4$ and
+$6(\binom N4-2\binom{N-1}3)$ respectively, by restriction to four-forms.
+Both give zero in \eqref{5.1}. The Nullstellensatz gives nilpotence.
+
+To see nonvanishing in the coefficient ring, sum the evaluations of
+quadrics on the $d$ diagonal matrix units of $W$. This functional kills
+the scalar-square equations since the units sum to the identity. For
+each unit $K$, $C(K\otimes K)=(K\otimes K)C=0$. The sum of the $K_1CK_2$
+is the flip on disjoint coordinate pairs and zero on the others,
+as is the sum of the $K_2CK_1$. This operator commutes with $C$.
+Thus the functional kills the entire degree-two part of the ideal.
+It takes value $d(N-2)(N-3)$ on \eqref{5.1}.
+\end{proof}
+
+\begin{theorem}\label{7}
+Let $J^2=0$, $\rk J=m\geq3$ and $q=N-2m$. Locally at $K_0=\La^2 J$,
+$\mathcal X_N$ is isomorphic to an open neighbourhood of the origin in
+\begin{equation}\label{5.2}
+ \mathbb A^{2m(N-m)}\times
+ \big\{X\in\End(\C^q): X^2=0\big\},
+\end{equation}
+with the displayed equations taken scheme-theoretically.
+The affine tangent dimension is $2m(N-m)+q^2$. For $q>0$ the local
+nilradical is generated by $\tr X$, of nilpotence order $q+1$.
+In particular the maximal direct component is generically doubled in
+odd ambient dimension and generically smooth in even ambient dimension.
+\end{theorem}
+
+\subsection{An exterior-square chart}
+We first use only $D=0$. Its tangent space at $K_0$ consists precisely of
+\begin{equation}\label{5.3}
+ Z(vw)=Jv\wedge Yw+Yv\wedge Jw,\qquad Y\in\End V,
+\end{equation}
+and $Y$ is unique. Naturality gives the inclusion from right to left.
+For the converse, apply the linearized equation to $vw\otimes vw$.
+Thus $Jv\wedge Jw\wedge Z(vw)=0$, with the same condition for the
+transpose. Write the source as $B\oplus F$ with $F=\ker J$ and the
+target as $A\oplus H$ with $A=\im J$. Identify $B$ with $A$ by $J$.
+Index the blocks of $Z$ by the number of $H$-factors in the output
+and $F$-factors in the input.
+
+For the $00$ block, on $e_i e_j$ all terms contain $e_i$ or $e_j$.
+The coefficient replacing $e_i$ by $e_a$ for $a\ne i,j$ is independent
+of $j$ by testing $e_i(e_j+e_l)$. For $m=3$ there is only one such $j$.
+Subtract the off-diagonal part of \eqref{5.3} on this block.
+The remaining coefficients $d_{ij}=d_{ji}$ on $e_i e_j$ obey
+$d_{ij}+d_{kl}=d_{il}+d_{kj}$ for distinct indices, by testing
+$(e_i+e_k)(e_j+e_l)$. Hence $d_{ij}=h_i+h_j$ uniquely.
+Indeed the first three pairs determine $h_1,h_2,h_3$, and the
+four-index identities extend the formula. This gives $Y_{AB}$.
+
+The $20$ block vanishes. Each $H$-coordinate of the $10$ block is an
+alternating map $f:\La^2 A\to A$ with $f(vw)\in\langle v,w\rangle$.
+Testing $e_i(e_j+e_k)$ equates the coefficients of $e_j$ and $e_k$,
+so $f(vw)=\ell(v)w-\ell(w)v$ for a linear form $\ell$.
+This gives $Y_{HB}$. Transposition supplies $Y_{AF}$ and gives $Z_{02}=0$.
+For $c\in F$ test $b(b'+c)$ with $b,b'\in B$ and subtract the test
+at $bb'$. Then $Z_{21}=0$, and every $H$-coordinate of $Z_{11}(bc)$
+is in $\langle Jb,Jb'\rangle$ for all independent $b,b'$.
+Their intersection is $\C Jb$. Linearity in $b,c$ gives
+$Z_{11}(bc)=Jb\wedge Y_{HF}c$. Transposition gives $Z_{12}=0$,
+and testing $(b+c)(b'+c')$ gives $Z_{22}=0$. This proves
+\eqref{5.3}, including uniqueness.
+
+To pass from the tangent computation to a scheme chart, take coordinates
+in which the first three columns of $J$ map to the first three output
+basis vectors. On the image $K=t\La^2 L$ use the normalization
+$L_{11}=1$. Both $t$ and $L$ have regular recovery formulas near $K_0$.
+Indeed the corresponding $3\times3$ compound block $M$ is
+$t\det(U) U^{-{\mathsf t}}$ in signed complementary coordinates,
+where $U$ is the leading three-square submatrix of $L$.
+Divide $M^{-{\mathsf t}}$ by its first entry to recover $U$.
+A nonzero two-row minor recovers $t$ by its ratio with the corresponding
+entry of $K$. The minors involving the first three rows and any further
+column determine the three entries of that column by wedging it with
+the known columns of $U$. This linear system has a unit maximal minor.
+Use rows in the same way, then a minor using $L_{11}$ for each remaining
+entry. Fix these choices to obtain regular formulas even off the image.
+
+Let $f(K)$ be the matrix reconstructed from the recovered parameters.
+Then $f^2=f$, $D(f(K))=0$ and $df$ is the identity on
+\eqref{5.3}. Work in the local ring of $D=0$ at $K_0$, with maximal
+ideal $\mathfrak m$, and let $\mathfrak a$ be generated by the entries
+of $Z=K-f(K)$. Modulo $\mathfrak m\mathfrak a$, taking differences
+at $K$ and $f(K)$ gives $dD(Z)=df(Z)=0$ with derivatives at $K_0$.
+The tangent calculation forces $Z=0$ in this vector space.
+Nakayama's lemma gives $\mathfrak a=0$. Thus $(t,L)$ with $L_{11}=1$
+are actual local coordinates for $D=0$.
+
+\subsection{Imposing the other coefficients}
+Drop the invertible scale $t$, set $K=\La^2 L$, $H=L^2$ and use
+$\Delta$ for unnormalized alternation in $a,b$ and in $c,d$.
+Since $K^2=\La^2 H$ is scalar, the complementary terms
+$Hc\wedge Hd\otimes ab$ and $cd\otimes Ha\wedge Hb$ in the two
+shuffles coincide. Hence $B=0$ reads
+\begin{equation}\label{5.4}
+ \Delta\big(La\wedge Hc\otimes b\wedge Ld
+        -La\wedge c\otimes Hb\wedge Ld\big)=0.
+\end{equation}
+Consider this as a linear system in $H$. Scalars solve it for every $L$.
+At $L=J$ take $b,c\in F$. The equation becomes
+\[
+ x\wedge Hc\otimes b\wedge y=x\wedge c\otimes Hb\wedge y
+ \qquad(x,y\in A).
+\]
+The maps taking a vector to exterior multiplication by it on $A$
+are injective as maps into a space of operators, since $\dim A\geq2$.
+Thus $Hc\otimes b=c\otimes Hb$ on $F$, so $H|_F=h\id_F$.
+Subtract $h\id$. For $Jc,Jd$ independent, choose $b\in A\subset F$
+independent of them. Now \eqref{5.4} gives
+$x\wedge Hc\otimes b\wedge Jd=x\wedge Hd\otimes b\wedge Jc$,
+forcing $Hc=Hd=0$ after the subtraction. The kernel at $J$ is exactly
+the scalars. A full column minor on a complement remains invertible
+in the local ring. We obtain $L^2=h\id$ there.
+
+The same expansion now gives
+\[
+ K_1CK_2=K\otimes K+h^2P+h A_L,\qquad
+ A_L(ab\otimes cd)=-\Delta(La\wedge c\otimes b\wedge Ld).
+\]
+Thus $E=h[C,A_L]$. Choose $a,b$ with $a,b,Ja,Jb$ independent and
+put $w=ab\otimes ab$. Then $Cw=0$ while
+$\mu A_J(w)=-2ab\wedge Ja\wedge Jb\ne0$.
+The commutator has a unit entry, so $h=0$. Conversely $L^2=0$
+suffices by these same formulas.
+
+To finish the proof of theorem~\ref{7}, fix $b_i$ spanning $B$,
+let $a_i=Jb_i$, and choose $V=A\oplus Q\oplus B$.
+The first basis vectors used for the normalization are $b_1$ and $a_1$.
+For $L^2=0$ near $J$, write $a_i'=Lb_i$ and let $\alpha_i$ be their
+dual coordinates along $Q\oplus B$. The projector
+\[
+ v\longmapsto\sum_i\big(a_i'\alpha_i(v)+b_i\alpha_i(Lv)\big)
+\]
+commutes with $L$. Its kernel is the graph of a map $Q\to B$.
+Conversely choose $a_i'$ near $a_i$ with the one prescribed entry,
+choose any such graph, put $Lb_i=a_i'$, $La_i'=0$ and let $L$ on the
+graph be $X$ in the $Q$ coordinates. This recovers the same projector
+when $X^2=0$ and parametrizes all solutions over the coordinate ring.
+Together with $t$ there are $Nm-1+mq+1=2m(N-m)$ free parameters.
+
+For $q>2$ the radical of the square-zero ideal is obtained by adjoining
+$\tr X$ by Weyman's theorem \cite{Weyman}. For $q=2$ this follows
+from Cayley--Hamilton and the irreducible traceless nilpotent cone,
+and for $q=1$ it is immediate. Modulo $X^2$ one has
+$\det(1+zX)=\exp(z\tr X)$ by logarithmic differentiation.
+Degree $q+1$ gives $(\tr X)^{q+1}=0$. Specializing to a diagonal matrix
+of independent $\epsilon_i$ with $\epsilon_i^2=0$ gives
+$(\tr X)^q=q!\prod_i\epsilon_i\ne0$. This proves the asserted order.
+The case $q=0$ has no residual equations. \hfill$\square$
+
+
+\section{The two smaller dimensions}
+For $N=3$ lemma~\ref{1} gives precisely $K^2=\gamma\id$ on
+a three-dimensional space, hence ranks $0,1,3$. Projectively the action
+is the full projective linear group. Besides the scalar point there is
+one split involution orbit of dimension four and its rank-one boundary
+of dimension three. This follows either from the two eigenspaces
+or the block degeneration in proposition~\ref{5}.
+
+For $N=4$ let $\sharp$ denote the adjoint for the complex bilinear wedge
+pairing formed with a volume form. The classification in \cite{Base}
+can be recovered directly. In an orthonormal basis
+$C=\operatorname{vec}(\id)\operatorname{vec}(\id)^{\mathsf t}$.
+Then $B=0$ identifies the outer squares of $\operatorname{vec}(K)$
+and $\operatorname{vec}(K^{\mathsf t})$, giving $K^\sharp=\pm K$.
+Together with the scalar square this implies $D=0$, and
+$E=(\tr K)[C,K_2]$. The latter commutator vanishes only for scalar
+$K$, by the full Schmidt rank of $\operatorname{vec}(\id)$.
+Consequently the exact conditions are
+\[
+ K^2=\gamma\id,\qquad K^\sharp=\pm K,\qquad
+ \tr K=0\ \text{or}\ K\in\C\id .
+\]
+In a Witt basis the upper-right $3\times3$ block alone may be any
+symmetric or alternating matrix, giving all singular ranks $0,1,2,3$.
+The invertible rank is six.
+
+For completeness, $\SL_4$ acts through $\mathrm{SO}_6$ surjectively,
+since the differential is injective and the dimensions agree.
+The nonscalar invertible self-adjoint orbit is given by an orthogonal
+splitting into nondegenerate three-spaces. Its dimension is nine.
+It belongs to the correlation component of the projective orthogonal
+group, as a normalized involution has determinant $-1$. The invertible
+skew-adjoint orbit consists projectively of unordered complementary
+maximal isotropic spaces and has dimension six. Exchanging the two
+spaces exchanges their two rulings, so there is a single unordered orbit.
+These assertions also follow by taking orthogonal or Witt bases.
+In the singular case the kernel is the orthogonal complement of the
+isotropic image $X$, and the remaining datum is a projective nonsingular
+symmetric or alternating map $X^*\to X$. For $\dim X=t$ the base has
+dimension $t(6-t)-t(t+1)/2$ from the isotropy equations, with two
+components at $t=3$. The fibre has dimension $t(t+1)/2-1$ or
+$t(t-1)/2-1$ respectively. The stabilizers preserve precisely these
+subspaces and their projective forms.
+
+Each self-adjoint rank-three orbit degenerates to all smaller
+self-adjoint ranks by decreasing the rank of the form. Both occur
+in the closure of the invertible self-adjoint orbit by using
+$\left(\begin{smallmatrix}0&I\\z^2 I&0\end{smallmatrix}\right)$
+in Witt coordinates for the chosen ruling. For the alternating case
+take $\left(\begin{smallmatrix}zI&D\\0&-zI\end{smallmatrix}\right)$
+with $D$ alternating of rank two. This exhausts its singular boundary
+by parity. Closedness of the two adjoint conditions and upper
+semicontinuity of rank exclude further projective degenerations.
+
+\subsection{Reducedness in small dimension}
+\begin{proposition}\label{8}
+The unrestricted coefficient ideal is radical for $N=3,4$.
+\end{proposition}
+\begin{proof}
+Write $Z_0$ for the traceless part of a square matrix $Z$.
+For $N=3$ change variables to $M=K-(\tr K)\id$. The adjugate formula
+gives $(\operatorname{adj} M)_0=(K^2)_0$. In the coefficient ring write
+$\operatorname{adj} M=c\id$. Multiplication by $M$ gives $cM_0=0$.
+The ideal of matrices $M$ of rank at most one is generated by the adjugate
+entries. Hence a polynomial vanishing there is congruent to $ch$ for
+some polynomial $h$. If it also vanishes on scalar matrices, then $h$
+vanishes on that line since $c$ restricts to the square of its parameter.
+Thus $h\in(M_0)$, proving the claim.
+
+For $N=4$ work in orthonormal coordinates and write
+$K=a\id+S+A$ with $S$ symmetric traceless and $A$ skew.
+The equation $B=0$ kills every product of an entry of $a\id+S$ with
+an entry of $A$, by taking the symmetric and skew parts in the two
+vectorized factors. The equation $E=0$ kills $aS$ as well. Modulo these
+relations, $D=0$ gives $(S^2-A^2)_0=0$ and the scalar-square condition
+gives $(S^2+A^2)_0=0$. Consequently it suffices to prove reducedness of
+the separate algebras defined by $(S^2)_0=0$ and $(A^2)_0=0$.
+The full ring embeds in their product with $\C[a]$ by restriction,
+since all mixed monomials vanish.
+
+For $S$, an existing computation suffices. The middle projection of the
+space of complete quadrics in dimension four is the closure of the
+second compounds of nonsingular symmetric matrices \cite{Quad}.
+Using the wedge pairing to convert the compound into an endomorphism
+gives a traceless self-adjoint matrix whose square is scalar.
+Indeed on diagonal matrices the map exchanges complementary pairs,
+and congruence acts by exterior conjugation up to scale. One such
+nonsingular example therefore gives the full orbit described above.
+The multihomogeneous generators in \cite{Quad} give one linear form
+and twenty quadrics in the middle coordinates alone. The linear form
+is the trace. The twenty components of $(S^2)_0$ are independent on
+the traceless hyperplane. For example their span in the target contains
+all traceless diagonal matrices by squaring diagonal differences,
+then all traceless symmetric matrices by orthogonal conjugation.
+Thus they generate the prime ideal in this hyperplane.
+
+Here is a second verification of the symmetric part. In the special
+fibre $S^2=0$, the ideal $(\tr S,S^2)$ in symmetric coordinates already
+contains all four-row minors, by specializing the general matrix theorem
+of \cite{Weyman}. Write $S=XX^{\mathsf t}$ for a six-by-three matrix $X$.
+The orthogonal fundamental theorems \cite{LZ} identify the invariant
+algebra for the right $\mathrm O_3$ action with the symmetric coordinates
+modulo these minors. The invariant part of $(X^{\mathsf t}X)$ is generated
+by $\tr S$ and the entries of $S^2$. Indeed average a presentation with
+one marked factor $X^{\mathsf t}X$ over the compact form. In the pairing
+description of invariant tensors, the two marked indices either pair
+together or with two other rows of $X$, giving exactly these generators.
+
+The six equations $X^{\mathsf t}X=0$ give a reduced complete intersection.
+Rank $r$ has dimension $r(6-r)-r(r+1)/2+3r$ by its isotropic image
+and the surjection onto it. Only rank three reaches dimension twelve,
+and there the differential is onto. Thus the intersection is generically
+smooth and has no embedded components. Its invariant subring is reduced,
+proving the fibre assertion. In the ring for $(S^2)_0=0$ put
+$\gamma=\tr S^2/6$. A homogeneous nilpotent is divisible by $\gamma$
+by the fibre assertion. Its quotient vanishes wherever $\gamma\ne0$,
+hence everywhere by the degenerations above. Repeating in lower degree
+gives zero.
+
+For the skew part use $A=\rho(Y)$ with $Y\in\sll_4$. Put
+\[
+ p=\tfrac12(Y^2)_0,\qquad q=\tr Y^2/12,\qquad
+ R_0=\C[Y]/\big((\rho(Y)^2)_0\big).
+\]
+Write $T$ for the homogeneous coordinate ring of four-by-four matrices
+$Y+t\id$ of rank at most one, where $t$ is a quarter of the trace.
+In $T$, squaring the rank-one matrix gives $t^2=q$, $tY=p$,
+and the two-row minors give
+\[
+ \La^2Y+\rho(p)+q\id=\tfrac12(\rho(Y)^2)_0=0.
+\]
+Thus $R_0\to T$ is onto in degrees at least two by eliminating $t$
+from products. In degree three the target has dimension
+$\binom63^2=400$ by the Segre parametrization.
+
+We check injectivity in degree three in skew coordinates $a_{ij}=-a_{ji}$.
+Set $d_i=\sum_k a_{ik}^2$ and $q_{ij}=\sum_k a_{ik}a_{jk}$.
+Group the products of a variable with $q_{ij}$ or $d_i-d_j$
+by the vertices occurring an odd number of times. For four odd vertices,
+the six products $a_{ij}q_{kl}$ are independent by using a summation
+index outside the four. For no odd vertices the fifteen products
+$a_{ij}q_{ij}$ have rank ten. Their relations are the edge coefficients
+whose oriented sums around triangles vanish, a five-dimensional space.
+For the odd pair $a,b$ the thirteen products have at most one relation.
+Indeed write it as
+\[
+ a_{ab}\sum_i c_i d_i+
+ \sum_{i\ne a,b}(u_i a_{ai}q_{bi}+v_i a_{bi}q_{ai})=0,
+ \qquad \sum_i c_i=0 .
+\]
+The coefficient of $a_{ab}^3$ gives $c_a+c_b=0$ and those of
+$a_{ab}a_{ij}^2$ off the pair give $c_i+c_j=0$, so all other $c_i$
+vanish. The coefficients of $a_{ab}a_{ai}^2$ and $a_{ab}a_{bi}^2$
+determine $u_i,v_i$. The cubic rank is at least
+$15\cdot6+10+15\cdot12=280$. This leaves at most
+$\binom{17}3-280=400$ dimensions, proving injectivity in degree three.
+
+Finally define $\delta$ on positive-degree monomials in $R_0$ by replacing
+any one coordinate of $Y$ by the same coordinate of $p$. The choice
+is immaterial since the cubic differences vanish in $T$, hence in $R_0$.
+For the same reason $\delta$ kills the defining quadrics and
+$\delta(p)=qY$. Thus $\delta$ is a well-defined $R_0$-module map on the
+positive ideal and $\delta^2$ is multiplication by $q$ there.
+Adjoin a single vector $t$ to $R_0$, with multiplication $t^2=q$
+and $th=\delta(h)$ for positive-degree $h$. These identities make the
+extension associative. All two-row minors of $Y+t\id$ vanish in it by
+the displayed compound formula. The resulting map from $T$ is inverse
+on the $Y$ generators, giving $R_0\hookrightarrow T$. This proves
+reducedness of the skew part and completes the proof.
+\end{proof}
+
+\section{Finite checks}
+As checks independent of the orbit argument we multiplied the four
+vector factors on the regular permutation basis, then expanded both
+sides of \eqref{2.2} in $u,v$ on coordinate pairs. Representatives
+in dimensions three through nine included wrong signs on a duality
+block, a rank-one quotient projection with nonscalar square, and all
+sign multiplicities. The accepted ranks agree with the formulas above.
+Rational elimination on all $d^2$ variables in the linearized
+coefficient equations gives the following affine tangent dimensions.
+\[
+\begin{array}{c|rrrrrrr}
+N&S_1&S_2&S_3&D_3&D_4&D_4^\vee& U,\ U^\vee\\ \hline
+5&13&-&-&-&-&-&-\\
+6&29&19&-&18&-&-&-\\
+7&53&27&-&25&-&-&24\\
+8&85&38&33&34&32&32&32
+\end{array}
+\]
+A dash means the orbit is absent. The separate cubic calculation for
+$\sll_4$ gives rank $280$. The finite checks do not enter the
+exhaustion argument.
+
+
+\section{Conclusion}
+For the ordinary exterior-square equation the decisive data are the
+support of the bivectors, the support of the rows and their contraction.
+A nonzero contraction in the singular branch singles out the full flag
+corner. Vanishing contraction permits independent supports, including
+a mixed pair from dimension seven and volume duality from dimension eight.
+The ranks and degenerations follow from this distinction. On the direct orbits of support dimension at least three the original
+coefficient scheme retains all infinitesimal directions of a smaller
+square-zero matrix scheme. Describing the primary components along the
+lower star orbits remains open.
+
+\begin{thebibliography}{99}
+
+\bibitem{Poulain2017}
+L.~Poulain d'Andecy, Fusion formulas and fusion procedure for the Yang--Baxter equation,
+Algebr. Represent. Theory \textbf{20} (2017) 1379. \arx{1307.6808}.
+
+\bibitem{Gombor2025MPS}
+T.~Gombor, Derivations for the MPS overlap formulas of rational spin chains,
+JHEP \textbf{10} (2025) 035. \arx{2505.20234}.
+
+\bibitem{ArnaudonEtAl2003}
+D.~Arnaudon, J.~Avan, N.~Cramp\'e, A.~Doikou, L.~Frappat and E.~Ragoucy,
+Classification of reflection matrices related to (super-) Yangians and application
+to open spin chain models, Nucl. Phys. B \textbf{668} (2003) 469. \arx{math/0304150}.
+
+\bibitem{Gombor2020}
+T.~Gombor, On the classification of rational $K$-matrices,
+J. Phys. A \textbf{53} (2020) 135203. \arx{1904.03044}.
+
+\bibitem{Base}
+\emph{Singular Yangian intertwiners and recursive exterior boundary fusion},
+research manuscript and accompanying exact certificates (6 December 2026), unpublished.
+
+\bibitem{Westwick}
+R.~Westwick, Linear transformations on Grassmann spaces,
+Canad. J. Math. \textbf{21} (1969) 414.
+
+\bibitem{WestwickIII}
+R.~Westwick, Linear transformations on Grassmann spaces III,
+Linear Multilinear Algebra \textbf{2} (1974) 257.
+\href{https://doi.org/10.1080/03081087408817069}{doi:10.1080/03081087408817069}.
+
+\bibitem{GhorpadePatilPillai2009}
+S.R.~Ghorpade, A.R.~Patil and H.K.~Pillai, Decomposable subspaces, linear sections
+of Grassmann varieties, and higher weights of Grassmann codes,
+Finite Fields Appl. \textbf{15} (2009) 54. \arx{0710.5161}.
+
+\bibitem{Chow}
+W.-L.~Chow, On the geometry of algebraic homogeneous spaces,
+Ann. of Math. \textbf{50} (1949) 32.
+
+\bibitem{grass}
+S.R.~Ghorpade and K.V.~Kaipa, Automorphism groups of Grassmann codes,
+Finite Fields Appl. \textbf{23} (2013) 80. \arx{1204.5547}.
+
+\bibitem{Weyman}
+J.~Weyman, Two results on equations of nilpotent orbits, \arx{math/0006232}.
+
+\bibitem{Quad}
+T.~Brysiewicz, C.~Fevola and B.~Sturmfels, Tangent quadrics in real 3-space,
+\arx{2010.10879}.
+
+\bibitem{LZ}
+G.~Lehrer and R.~Zhang, The second fundamental theorem of invariant theory
+for the orthogonal group, \arx{1102.3221}.
+\end{thebibliography}
+\end{document}

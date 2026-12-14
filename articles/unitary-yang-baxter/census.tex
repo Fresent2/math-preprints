@@ -1,0 +1,203 @@
+\section{Oriented knot distinctions}\label{sec:14}
+
+\subsection{Which part of the operator detects the knot?}
+
+Let $G$ be a finite group, $a\in G$, $C$ its conjugacy class, $Z=Z_G(a)$ and $\chi:Z\to U(1)$ a character of degree one. Take a section $s_y$ with $s_ya s_y^{-1}=y$. Write $x*y=xyx^{-1}$ and put
+\begin{align}
+ c(g,y)&=s_{gyg^{-1}}^{-1}g s_y\in Z,\notag\\
+ Q_{C,\chi}(e_x\otimes e_y)
+ &=\chi(c(x,y)a^{-1})\,e_{x*y}\otimes e_x .\label{14.1}
+\end{align}
+These are classical conjugation colourings with a cocycle, closely related to Eisermann's colouring polynomials \cite{Eis,CDS,CEYS}. To verify the formula, $c(gh,y)=c(g,hyh^{-1})c(h,y)$, so $g:e_y\mapsto\chi(c(g,y))e_{gyg^{-1}}$ gives a unitary action carrying degrees by conjugation. This gives the group-type braid operator of proposition~\ref{28} up to the scalar $\chi(a)^{-1}$. Changing the section conjugates by a diagonal site unitary. In the diagonal partial trace only $x=y$ contributes, with factor one since $c(x,x)=a$. The inverse has the same partial trace. Thus $(I,1,1)$ is an enhancement. Every braid image at a fixed level is finite, consisting of monomial matrices with entries in a fixed finite group of phases.
+
+A closed colouring contributes the product of the local characters, with the inverse value at a negative crossing evaluated on its positive preimage. Along a component the section factors telescope. For a knot with starting colour $a$ this is the character of the ordered product of signed overpassing colours at the underpasses, corrected by $a^{-w}$, in the frame at the starting point. This is the longitude weight in the convention \eqref{14.1}. Simultaneous conjugation of all colours preserves the closed weight by the cocycle identity. One may thus fix the starting colour and multiply the histogram by $|C|$. With $\chi=1$ the value is just the number of fixed colourings.
+
+In this section $I_d$ uses $R_0(C';1,-1)$, with $C'$ an ordinary direct sum of specified blocks \eqref{14.1} and possibly singleton colours. We use the weight $I/\sqrt2$ on the Bell plane and $I$ on $C'$, and $\alpha=\beta=1$. All these examples of odd dimension are outside the generated class by theorem~\ref{24}. For knots their values are exactly
+\begin{equation}\label{14.2}
+ I_d(K)=I_B(K)+f+\sum_j\Tr\rho_{Q_j,n}(b),
+\end{equation}
+where $f$ counts singleton colours, and for links one must use the sublink formula \eqref{12.5}. In particular the exclusion from the class does not account for the distinctions below. The assignment of colours, including their weights, does. All the distinctions persist as differences after division by the fixed positive value of the unknot.
+
+\subsection{An infinite family of orientation pairs}
+
+Use permutations written by their images, starting at zero, with the rightmost factor acting first. Define
+\begin{align}
+ A&=(1,2,3,4,5,6,7,8,9,10,0),\notag\\
+ B'&=(1,2,4,6,9,0,7,5,10,8,3),\notag\\
+ w&=(-1,2,-3,-1,-3,4,2,-3,2,4,2,-3)\quad\text{in }B_5 .\label{14.3}
+\end{align}
+A signed integer in a braid word denotes the generator with that absolute index raised to the indicated sign. Set $G=\langle A,B'\rangle$, a permutation model of $M_{11}$ \cite{Eis}. Take $a=A$, $\chi(A)=\zeta=e^{2\pi\ii/11}$. The order of $G$ is $7920$, and $Z=\langle A\rangle$ has order $11$. Thus $|C|=720$. We use only these finite permutation computations. Write $I_{727}^\chi$ for \eqref{14.2} with this single block and $f=5$. Let $\pi$ be the unweighted permutation of $C^5$ assigned to $w$.
+
+\begin{theorem}\label{43}
+For each positive $j$ coprime to $55\operatorname{ord}(\pi)$ let $K_j=\widehat{w^j}$. These are knots, pairwise distinct even as unoriented knots, and
+\begin{equation}\label{14.4}
+ I_{727}^\chi(K_j)-I_{727}^\chi(rK_j)
+    =7920(\zeta^{9j}-\zeta^{2j})\ne0 .
+\end{equation}
+The two members of each pair agree simultaneously on the Jones, HOMFLY--PT, Kauffman and Alexander polynomials, on every ribbon invariant with a self-dual colour, and on all unweighted fixed-point counts from finite permutation braid actions on the indicated braids. In the last class this includes every finite quandle counting invariant.
+\end{theorem}
+\begin{proof}
+The permutation of the five strands is a single cycle and the writhe is zero. The braid $w$ is conjugate to its mirror. Indeed move the first five letters to the end, commute letters one and two, move the first letter to the end, then commute letters six and seven. This gives
+\[
+ (4,-3,2,4,2,-1,-3,2,-3,-1,-3,2).
+\]
+Conjugation by the Garside half twist sends index $i$ to $5-i$ and gives $-w$ in letter notation. This works for all powers. Hence $rK_j$ is represented by the inverse braid $w^{-j}$. Inverse permutations have exactly the same fixed points. The four listed polynomials are unchanged by total reversal. In a ribbon invariant reversal replaces the colour by its dual \cite{TurBook}, giving equality for every self-dual colour.
+
+Here is the finite computation for $w$. The table gives numbers with the first arc fixed at $A$, indexed by the exponent of $\zeta$.
+\begin{center}
+\begin{tabular}{c|rrrrrrrrrrr}
+exponent &0&1&2&3&4&5&6&7&8&9&10\\ \hline
+count &232&0&0&0&0&22&22&0&0&11&0
+\end{tabular}
+\end{center}
+For a short reproducible certificate, enumerate the group by multiplying the identity successively on the right by either generator, retaining new permutations until the list stops growing. Form $C$ by conjugating $A$. The centralizer also follows from $A$ being a full cycle in $S_{11}$. Write $x\backslash y=x^{-1}yx$. Start at input zero, label arcs successively at underpasses, and apply the letters to columns from right to left. Put $x_0=A$. For each of the $720^2$ ordered pairs $(x_8,x_3)\in C^2$ form
+\[
+\begin{array}{lll}
+ x_1=x_8\backslash A,& x_{11}=x_1\backslash A,& x_9=A\backslash x_8,\\
+ x_{10}=x_3*x_{11},& x_7=x_{10}\backslash x_8,& x_4=x_{11}\backslash x_3,\\
+ x_2=x_4\backslash x_1,& x_5=x_9*x_4,& x_6=x_2\backslash x_7 .
+\end{array}
+\]
+Retain the pair precisely when $x_5*x_9=x_{10}$, $x_7*x_6=x_5$ and $x_6*x_2=x_3$. These are the remaining three underpass relations. Starting with the identity, left multiply in succession by the following entries and record the exponent of $A$ in the result:
+\[
+ x_8^{-1},\ x_4^{-1},\ x_6,\ x_{11}^{-1},\ x_9,\ x_7^{-1},\
+ x_2,\ x_{10},\ x_0^{-1},\ x_5,\ x_3^{-1},\ x_1 .
+\]
+The companion code retains all $287$ successful pairs and checks the five-strand action and frame product again on every success. This computation uses no knot identification. The tabulated name of $\widehat w$ is $12a_{427}$ \cite{KI}.
+
+Since $j$ is prime to $\operatorname{ord}(\pi)$, $\pi^j$ fixes exactly the same points. The phase of each fixed point is raised to the $j$th power. Inversion conjugates the trace and the Bell value is real by \eqref{12.6} or its Pauli expansion. Subtracting the conjugate histogram and multiplying by $720$ gives \eqref{14.4}. There are infinitely many allowed powers. For example every prime larger than $720^5$ works.
+
+To separate the underlying knots use the dihedral colour action $(x,y)\mapsto(2x-y,x)$ modulo any positive integer $b$. Its integral matrix on $w$ has characteristic polynomial
+\[
+ (X-1)(X^4-115X^3+453X^2-115X+1).
+\]
+This follows by multiplying the twelve elementary blocks $\left(\begin{smallmatrix}2&-1\\1&0\end{smallmatrix}\right)^{\pm1}$. The constant line and the kernel of the alternating sum give an integral direct decomposition, since there are five positions. The action fixes the line pointwise and preserves the sum. On its kernel, the two reciprocal pairs of eigenvalues are $\lambda_i,\lambda_i^{-1}$ with $\lambda_i>1$. Indeed $y=X+X^{-1}$ satisfies $y^2-115y+451=0$ with both roots greater than $2$, as seen at $2,5,115$. The absolute determinant of the $j$th power minus identity on that kernel is
+\[
+ d_j=\prod_{i=1}^2(\lambda_i^j+\lambda_i^{-j}-2).
+\]
+It increases strictly. For any two indices choose $b$ divisible by both determinants. Smith normal form gives $b\,d_j$ fixed colourings for each corresponding knot. These dihedral counts ignore orientation because the action by a fixed over-colour is an involution. This proves the distinctness claim.
+\end{proof}
+
+In particular no function of the simultaneous data in theorem~\ref{43} recovers $I_{727}^\chi$ on oriented knots. This includes any combination or reparametrization of the four uncoloured polynomials. The weighted information in \eqref{14.1} is an essential qualification. Equation \eqref{14.2} gives an explicit reduction to the Jones specialization and a character evaluation of a known colouring invariant. The theorem gives no independence from all quantum invariants or from quandle cocycle invariants.
+
+
+\subsection{Finite comparisons with the four classical polynomials}
+
+The data use the frozen KnotInfo and LinkInfo braid tables \cite{KI,LI}. The base population consists of one word per prime knot entry of at most twelve crossings, hence $2977$ words. We also include the unknot, the other trefoil, the reversals of $8_{17},11n_{34},11n_{42}$, both Hopf orientations, the Whitehead link and the Borromean rings. This gives $2986$ input rows. The symmetries used in expanding the population are listed separately. All comparisons refer to the words supplied, with no knot-recognition inference from polynomial equality.
+
+The normalization of $P$ and $V$ is that of \eqref{12.6}. The one-variable Alexander polynomial is $P(1,x-x^{-1})$, $x=t^{1/2}$. For the original Kauffman polynomial use $F=a^{-w}\Lambda$, with $\Lambda_++\Lambda_-=z(\Lambda_0+\Lambda_\infty)$ and positive curl factor $a$ \cite{Kauf}. Calculations are in integer Laurent rings. The HOMFLY--PT calculation reduces products in the permutation basis of the Hecke algebra, then removes the last strand by the trace rule \cite{Jones}. An independent Temperley--Lieb state sum gives the Jones specialization. The Kauffman calculation follows both smoothings at the first bad crossing of a descending traversal, switching that crossing in the term with unchanged crossing number. The number of bad crossings decreases there. The base terms are descending unlinks including their writhe factors. All four calculations agree with the frozen polynomial vectors after normalization. For $10_{125}$ the sign of every braid letter in the chosen source word had to be reversed to match those vectors. Both the original word and the transformation are retained.
+
+For the small comparisons, $I_3$ has one singleton, $I_{59}$ uses the class of $x\mapsto 1/(1-x)$ in $\operatorname{PSL}(2,7)$ and one singleton, and $I_{727}$ uses the class in \eqref{14.3} with \emph{trivial} character and five singletons. The corresponding colouring distinctions for the mutants and $8_{17}$ have precedents in \cite{Eis,CEYS}. Here are raw values, with $s=\sqrt2$.
+\begin{center}
+\begin{tabular}{lrrr}
+\hline
+link & $I_3$ & $I_{59}$ & $I_{727}$\\\hline
+unknot & $1+s$ & $57+s$ & $725+s$\\
+either trefoil & $1-s$ & $393-s$ & $8645-s$\\
+figure eight & $1-s$ & $393-s$ & $725-s$\\
+either Hopf link & $1-2s$ & $225-114s$ & $10825-1450s$\\
+Whitehead & $-1+2s$ & $223+114s$ & $10823+1450s$\\
+Borromean & $7+s$ & $10143+9745s$ & $7852475+1576873s$\\
+$8_{17}$ & $1-s$ & $57-s$ & $16565-s$\\
+$r8_{17}$ & $1-s$ & $57-s$ & $725-s$\\
+Conway $11n_{34}$ & $1+s$ & $729+s$ & $16565+s$\\
+Kinoshita--Terasaka $11n_{42}$ & $1+s$ & $393+s$ & $24485+s$\\\hline
+\end{tabular}
+\end{center}
+On the two mutants the four polynomial vectors coincide, so even the restriction of $I_{59}$ to these representatives cannot be recovered from their joint values. In this test the $56$-colour block alone accounts for the difference $336$.
+
+For $I_{647}$ use classes of sizes $182,210,120,132$ in $\operatorname{PGL}(2,13),S_7,S_6,\operatorname{PGL}(2,11)$, all with trivial character, and one singleton. For $I_{967}$ add classes of sizes $12,20,42,110$ with multiplicities $1,2,1,2$ and use seven singletons in total. The explicit generators and class representatives are part of the supplementary data. The table counts unordered pairs of distinct base words. The last row counts the union of the four pair sets.
+\begin{center}
+\begin{tabular}{lrrr}
+\hline
+equal polynomials & pairs & separated by $I_{647}$ & separated by $I_{967}$\\\hline
+Jones &625&623&625\\
+HOMFLY--PT &253&252&253\\
+Kauffman &107&107&107\\
+Alexander &2369&2346&2369\\
+all four &103&103&103\\
+at least one &2741&2717&2741\\\hline
+\end{tabular}
+\end{center}
+The choices were made using this sample. In a list of $149$ tested conjugacy classes, let $S_i$ be the set of the $103$ pairs distinguished by class $i$, with cost $c_i$ its size. For a nonempty set $P$ of remaining pairs, pick $p\in P$ and minimize $c_i+f(P\setminus S_i)$ over $i$ with $p\in S_i$, starting with $f(\varnothing)=0$. Every cover must use such an $i$, proving the recurrence. It gives minimum total cost $644$ for a separating \emph{vector} within that list. The unweighted scalar sum was then checked separately for cancellation. No minimality over other classes or all enhancements is implied.
+
+A further comparison uses nine ordinary classes and three classes tensored individually with the order-three Gaussian in \eqref{7.5}, $\omega(x,y)=\exp(2\pi\ii xy/3)$, $E=I$. With nine singletons and the Bell plane this gives dimension $1823$. Use the product enhancements on the three tensor factors. The partial trace on the complement is $1$ or $\sqrt3$, its trace as a two-site crossing is $987+834\sqrt3$, and the norm of $987+834\sqrt3+2\sqrt2$ in $\Q(\sqrt2,\sqrt3)$ is $945$ modulo the prime $1823$. Thus theorem~\ref{24} applies. In the basis $1,\sqrt2,\sqrt3,\sqrt6$ and their multiples by $\ii$, the $2977$ vectors of the scalar are distinct. Removing the Bell term leaves $2972$ values. Adding the mirrors gives only $3902$ distinct values, an explicit limitation of this test. These comparisons concern fixed lists, as do earlier calculations with finite families of quandles \cite{CEYS,CDS,ES}.
+
+
+\subsection{A single scalar on the oriented table}
+
+Let $m$ denote mirror and $r$ reversal. We compare $K,mK,rK,rmK$ according to the symmetry type of the source entry. We act on column vectors with the rightmost letter first. Reversing the order of the letters gives a braid for $rK$ up to the conjugation reversing strand indices. The inverse braid therefore represents $rmK$. For the chosen positive Hermitian weights and $\alpha=\beta=1$, unitarity gives
+\[
+ (I(K), I(mK), I(rK), I(rmK))=(a,\overline b,b,\overline a),\qquad
+ a=I(K),\quad b=I(rK).
+\]
+The following table specifies exactly the comparison set. A separate comparison identifying reversals has $5876$ entries.
+\begin{center}
+\begin{tabular}{lrrl}
+\hline
+source type & base & oriented & retained operations\\\hline
+chiral and nonreversible &1319&5276& $1,m,r,rm$\\
+reversible and chiral &1580&3160& $1,m$\\
+negative amphicheiral only &47&94& $1,r$\\
+positive amphicheiral only &1&2& $1,r$\\
+fully amphicheiral &30&30& $1$\\\hline
+total &2977&8562&\\\hline
+\end{tabular}
+\end{center}
+
+Keep the four ordinary classes of $I_{647}$. Use nine additional classes with sizes and centralizer orders
+\[
+\begin{array}{c|rrrrrrrrr}
+ &\mathrm{PSL}_7&\mathrm{PGL}_7&\mathrm{PGL}_7&
+ \mathrm{PSL}_{11}&\mathrm{PSL}_{11}&\mathrm{PSL}_{11}&
+ \mathrm{PSL}_{13}&\mathrm{PSL}_{13}&\mathrm{PSL}_{17}\\\hline
+ |C|&24&56&42&132&60&110&84&156&144\\
+ |Z|&7&6&8&5&11&6&13&7&17
+\end{array}
+\]
+where the subscripts denote field sizes, all projective groups here acting on a projective line. Throughout this comparison a cyclic $Z$ is given the character sending the lexicographically first generator to $\exp(2\pi\ii/|Z|)$ in the specified permutation model. All other centralizers receive the trivial character. This convention applies to the added classes only. With five singletons and the Bell plane the dimension is $1459$. This invariant has equal values on each base word and its reverse. Its $5876$ values with mirrors retained up to reversal are pairwise distinct.
+
+For the full comparison remove the singletons and add the ten classes in the following table. Here $M=M_{11}$, $T=\mathrm{P}\Gamma\mathrm L(2,8)$, $V=\mathrm{P}\Gamma\mathrm L(2,16)$, $Y=\mathrm{P}\Sigma\mathrm L(2,27)$ and $E=\mathrm{P}\Gamma\mathrm L(2,27)$. The codes label the explicit permutations in the supplementary data. The last row gives character orders.
+\[
+\begin{array}{c|rrrrrrrrrr}
+ &M6&M3&T6&T2&M0&V0&Y0&T0&Y3&E11\\\hline
+ |C|&720&990&168&252&990&680&819&84&3276&4914\\
+ |Z|&11&8&9&6&8&24&36&18&9&12\\
+ |\chi|&11&8&9&6&8&1&1&1&9&12
+\end{array}
+\]
+Thus $d=2+644+808+12893=14347$. No multiplicities or further coefficients are used.
+
+\begin{proposition}\label{44}
+For the specified braid words, the $8562$ values of the single complex invariant $I_{14347}$ are pairwise distinct. Among the $2977$ base words, $1367$ differ from their reverse, $2946$ from their mirror and $2900$ from their reverse mirror.
+\end{proposition}
+\begin{proof}
+We give the algorithm and arithmetic certificate. All the words, permutation generators and basepoints, integer histograms and sorted residues are included in the supplementary data. The Bell contribution is computed by the Pauli expansion in section~\ref{sec:12}. For each class form the table $L[x,y]=x*y$ and the exponent table $H[x,y]$ in \eqref{14.1} modulo the character order. To build large tables, given the rows for $x$ and a generator $g$, put $P_g(y)=gyg^{-1}$ and let $U_g(y)$ be the exponent of $\chi(c(g,y))$. Then
+\[
+ L[P_g x,P_g y]=P_g L[x,y],\quad
+ H[P_g x,P_g y]=H[x,y]+U_g(L[x,y])-U_g(y).
+\]
+Both identities follow from the section formula. They propagate a single row to the entire conjugacy class.
+
+For each crossing write $z=L[x,y]$ with $x$ the over-arc and $y,z$ the under-arcs in positive order. For a negative crossing exchange the incoming and outgoing under-arcs in this equation. Fix one freely chosen arc at the basepoint and enumerate the next free arc up to the centralizer action, weighting by its orbit size and $|C|$. Solve each relation with two known labels for the third, branching over the entire fibre if the over-arc is unknown. Test relations with all labels known and assign a free arc in all possible ways whenever propagation stops. Every solution occurs once before the two symmetry reductions. Add its multiplicity to the bin for $\sum\pm H[x,y]$ with the sign of each crossing. Repeat for the reversed word. This gives $a,b$ by \eqref{14.2}.
+
+All summands lie in $\Z[\zeta_N]$, $N=6126120$. Send $\zeta_N$ to $867483233$ modulo $1163962801$. Primality by trial division and the order tests $z^N=1$, $z^{N/p}\ne1$ for $p=2,3,5,7,11,13,17$ verify the homomorphism. Conjugation is applied by negating exponents \emph{before} reduction. The least adjacent difference among the sorted $8562$ nonnegative residues is $7$. This proves all inequalities in characteristic zero. For a second check the map to $293333394985$ modulo $1225224000001$ has minimum gap $3024$. The corresponding two minima for the smaller comparison are $29$ and $120$.
+
+For the equalities, reduce each exponent into prime-power factors by the Chinese remainder theorem. For $q=p^e\Vert N$ the exponent of $\zeta_q$ in $\zeta_N^k$ is $k(N/q)^{-1}\bmod q$. Reduce each factor by $\Phi_q$, using its monic leading term. The resulting products form an integral basis since they span and their number is $\varphi(N)$. This gives exactly the equalities indicated by the symmetry table and verifies the three counts directly. No equality is inferred merely from reduction modulo a prime.
+\end{proof}
+
+As a check on the orientation convention, the following are the nonnegative residues of $I_{14347}(K)-I_{14347}(rK)$ at the first prime for the thirteen entries singled out in the preprint of Clark, Dunning and Saito \cite{CDS}. Each last column gives one class already detecting reversal. In particular the fourth row has a separate certificate in theorem~\ref{43}.
+\begin{center}
+\begin{tabular}{lrl@{\qquad}lrl}
+\hline
+$K$ &difference&class&$K$ &difference&class\\\hline
+$12a_{59}$ &96917708&$M6$ &$12a_{995}$ &635776595&$V0$\\
+$12a_{67}$ &919458489&$M3$ &$12a_{1012}$ &88452&$Y3$\\
+$12a_{292}$ &42648&$V0$ &$12a_{1049}$ &1159764168&$M3$\\
+$12a_{427}$ &297784679&$M6$ &$12a_{1055}$ &935120168&$M6$\\
+$12a_{700}$ &454995362&$M6$ &$12n_{180}$ &532545423&$M3$\\
+$12a_{779}$ &65370830&$M6$ &$12n_{761}$ &66210773&$M6$\\
+$12a_{926}$ &1163933317&$Y0$ &&&\\\hline
+\end{tabular}
+\end{center}
+The passage from the finite statement about words to a census of prime knots of crossing number at most twelve uses the source enumeration and symmetry labels \cite{KI}. The construction was selected using that table. No statement about completeness on arbitrary knots or optimal dimension follows.

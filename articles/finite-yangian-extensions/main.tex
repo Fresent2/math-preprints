@@ -1,0 +1,1093 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{jheppub}
+\usepackage{amsthm,mathtools,booktabs,microtype,array}
+\usepackage{hyperref}
+\makeatletter
+\renewcommand{\@fpheader}{}
+\makeatother
+\renewcommand{\afterLogoSpace}{}
+\toccontinuoustrue
+\renewcommand{\beforetochook}{\vspace{2.2em}\thispagestyle{empty}}
+\renewcommand{\afterTocRuleSpace}{\clearpage}
+\setcounter{tocdepth}{1}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,
+pdfborder={0 0 0}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\n}{\mathfrak n}
+\newcommand{\slg}{\mathfrak{sl}_3}
+\newcommand{\glg}{\mathfrak{gl}_3}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\calC}{\mathcal C}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\calJ}{\mathcal J}
+\newcommand{\calK}{\mathcal K}
+\newcommand{\calM}{\mathcal M}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\vv}[2]{V_{#1,#2}}
+\newcommand{\word}[1]{\mathsf{#1}}
+\newcommand{\pp}{{+}}
+\newcommand{\mm}{{-}}
+\newcommand{\ri}{\mathrm i}
+\newcommand{\rE}{\mathrm E}
+\newcommand{\bmat}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\qa}{\mathsf a}
+\newcommand{\qb}{\mathsf b}
+\newcommand{\qe}{\mathsf e}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\newcommand{\OO}{\mathbf{1}}
+\newcommand{\bU}{U(\g)}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\W}{\mathsf W}
+\newcommand{\coW}{\mathsf W^{\vee}}
+\newcommand{\gm}{\mathfrak m}
+\newcommand{\Cat}{\operatorname{Mod}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\dual}{\scriptscriptstyle\vee}
+\title{Finite extensions of Yangian modules}
+\author{Wentao Zeng}
+\preprint{12 December 2026}
+\abstract{Can every relative extension of finite-dimensional Yangian
+modules be represented with finite-dimensional middle terms?
+For $Y(\mathfrak{sl}_n)$ over the complex numbers the answer is
+yes in every degree, and equality of such extensions can also
+be tested in finite dimension. We prove this by removing maximal
+weights from bounded quotients and lifting the resulting current
+algebra calculation through the PBW filtration. Absolute extensions
+acquire the additional tensor factor $H^\bullet(\mathfrak{sl}_n)$.
+We identify the Euler form with evaluation of characters at a
+principal element. Finally, we prove a tensor equivalence for
+disjoint sets of spectral parameters modulo integers. It gives a
+K\"unneth formula for all finite extensions in this range.}
+\keywords{Yangians, Weyl modules, relative cohomology, spectral parameters}
+\hypersetup{pdfauthor={Wentao Zeng},
+  pdftitle={Finite extensions of Yangian modules}}
+\input{mathchars.tex}
+\begin{document}
+\maketitle
+
+\section{Introduction}
+
+Can a resolution by infinite-dimensional induced modules decide
+whether a sequence of finite-dimensional Yangian modules represents
+zero? In degree one there is little to decide about the choice of
+category. Every extension of two finite-dimensional modules has
+finite dimension. In degree two even the image of the middle map
+can have arbitrarily large dimension. Moreover, allowing all
+modules changes the answer in higher degrees.
+
+We work over $\C$ with $\g=\mathfrak{sl}_n$, $n\ge2$. Write $U$
+for the RTT Yangian with quantum determinant one, $\calC$ for its
+finite-dimensional left modules and $\calL$ for the modules locally
+finite over $\g$. We use Yoneda extensions with the source in
+the first slot. The group in $\calL$ is the relative group for
+$(U,\bU)$ on these objects. All inclusions below are exact.
+
+\begin{theorem}\label{1}
+For $M,N\in\calC$ the comparison maps give
+\begin{equation}\label{1.1}
+ \Ext^\bullet_{\calC}(M,N)
+ \ \xrightarrow{\ \sim\ }\ \Ext^\bullet_{\calL}(M,N)
+ \ \lhook\joinrel\longrightarrow\ \Ext^\bullet_U(M,N).
+\end{equation}
+The first group is finite-dimensional in total. The last is
+naturally its tensor product with $H^\bullet(\g,\C)$, compatibly
+with graded composition, and the inclusion tensors with $1$.
+The same statements hold after fixing any scalar series for
+the quantum determinant, with constant coefficient one.
+\end{theorem}
+
+The distinction is visible already for the trivial module. Its
+finite self-extensions vanish in positive degree while the
+absolute group contains the ordinary Cartan three-class.
+For two finite modules the Euler form has a particularly simple
+description. In the defining representation put
+$\rho_i=(n+1-2i)/2$ and $c=\diag(\exp(2\pi\ri\rho_i/n))$.
+
+\begin{theorem}\label{2}
+The Euler form of the finite category satisfies
+\begin{equation}\label{1.2}
+  \sum_q(-1)^q\dim\Ext^q_{\calC}(M,N)
+     =\overline{\tr_M(c)}\tr_N(c).
+\end{equation}
+In particular it has rank one on the complexified Grothendieck
+group, with conjugation in the first argument.
+\end{theorem}
+
+The second source of structure is the spectral support. Take the
+roots of the monic Drinfeld polynomials in the convention
+$h_i(z)/h_{i+1}(z)=P_i(z+1)/P_i(z)$ and project them to
+$\C/\mathbb Z$. For any set $S$ of such cosets let $\calC_S$
+denote the Serre subcategory defined by support in $S$ on all
+simple factors. The trivial object $\OO$ has empty support.
+Use $\calC_{S,T}$ for the finite $U\otimes U$ modules whose
+simple factors are external products with respective supports
+in $S,T$.
+
+\begin{theorem}\label{3}
+The inclusion $\calC_S\to\calC$ preserves all extension groups.
+For disjoint $S,T$, restriction along the coproduct is an
+equivalence $\calC_{S,T}\to\calC_{S\cup T}$. In particular, for
+$M\in\calC_S$, $N\in\calC_T$, multiplication gives isomorphisms
+\begin{equation}\label{1.3}
+ \bigoplus_{a+b=q}\Ext^a_{\calC}(\OO,N)\otimes
+      \Ext^b_{\calC}(M,\OO)
+       \ \xrightarrow{\ \sim\ }\ \Ext^q_{\calC}(M,N).
+\end{equation}
+\end{theorem}
+
+The PBW theorem and the coproduct are standard parts of the RTT
+description \cite{MNO}. Finite-dimensional highest weights and
+spectral restrictions also enter the representation theory and
+difference equations of \cite{CP,GTL}. Our proof uses the
+current algebra in two ways. The first is homological. The
+positive-current homology of Garland and Lepowsky
+\cite{Garland,GL,Kostant} supplies the generators of a resolution.
+The second concerns modules with a weight bound. The theory of
+Weyl modules, graded current categories and reciprocity
+\cite{CL,CFK,CG,BCM,CI} suggests removing a maximal weight by a
+polynomial corner, as in affine highest weight theory \cite{Kle}.
+We give the corner and the multiplication map explicitly. The
+only dimension formula needed there is the local type $A$ Weyl
+module formula of Chari and Loktev \cite{CL}. For the description
+of local Yangian Weyl modules by ordered tensor products see
+\cite{TG}. We work with the entire family over the top corner,
+including repeated roots.
+
+There are two points at which a graded calculation alone would
+leave a gap. We prove that cutting off the ordinary highest weights
+of the filtered algebra commutes with taking symbols. We then
+show that every class in a bounded quotient can be represented and
+compared inside its finite category. Finally we prove the tensor
+assertion by comparing standard modules, including their
+infinitesimal neighborhoods. These results give the category and
+Euler calculations used in the study of variable spectral
+parameters \cite{B} and of individual resonances \cite{E}.
+
+\section{A filtered relative resolution}\label{sec:2}
+
+Write $X_{ij}=T_{ji}$ for $r(x)=x\id+P$, with $P$ the flip, and
+$X_{ij}(z)=\delta_{ij}+\sum_{r\ge1}X_{ij}^{(r)}z^{-r}$.
+With $X^{(0)}=\id$, the defining equations are
+\begin{equation}\label{2.1}
+ [X_{ij}^{(p+1)},X_{kl}^{(q)}]-[X_{ij}^{(p)},X_{kl}^{(q+1)}]
+ +X_{il}^{(p)}X_{kj}^{(q)}-X_{il}^{(q)}X_{kj}^{(p)}=0
+ \qquad(p,q\ge0).
+\end{equation}
+The coproduct is $\Delta X_{ij}=\sum_k X_{kj}\otimes X_{ik}$.
+In the quantum determinant the row arguments increase from $z$
+to $z+n-1$ in this order. On a highest line with diagonal series
+$h_i$ its value is $\prod_i h_i(z+n-i)$ \cite{MNO}.
+Replacing $X(z)$ by $f(z)X(z)$ multiplies this determinant by
+$\prod_{j=0}^{n-1}f(z+j)$. On scalar series starting at one
+this last operation on $f$ is bijective. Each new coefficient
+has multiplier $n$. Hence we may normalize to determinant one
+before using the Hopf structure. This removes every scalar mode,
+including the first trace. Allowing generalized central
+characters would give a different problem.
+
+Give $X^{(r+1)}$ filtration degree $r$. By RTT PBW \cite{MNO}
+the unnormalized graded algebra is $U(\mathfrak{gl}_n[t])$.
+In the coefficient of $z^{-r-1}$ of the determinant the top
+symbol is the trace of mode $r+1$. Replacing the trace generators
+in ordered monomials by these central coefficients preserves a
+basis by induction on the filtration degree, also at the
+unchanged first trace. It follows that
+\begin{equation}\label{2.2}
+ \gr U=U^0:=U(\g[t]),\qquad F_0U=\bU .
+\end{equation}
+Ordering the constant generators last gives right freeness over
+$\bU$ and finite multiplicity of the right free basis in each
+filtration degree. The adjoint constant action is locally finite.
+The constant subalgebra is Hopf. We write $G_{ij}=X^{(1)}_{ij}$
+and identify its span with the traceless matrix units.
+
+Let $\n=t\g[t]$ and $H_q=H_q(\n,\C)$. We call the internal
+$t$-degree the energy. It is independent of the homological degree.
+The category $\calL$ is abelian and its exact sequences split over
+$\g$, by complete reducibility of locally finite modules. Induced
+modules from such $\g$-modules are projective in $\calL$ by
+adjunction \cite{Hochschild,Weibel}. Their kernels give enough
+projectives.
+
+\begin{lemma}\label{4}
+For each finite $M$ there is a strict filtered projective
+resolution in $\calL$ with terms
+\begin{equation}\label{2.3}
+ P_q(M)=U\otimes_{\bU}(H_q\otimes M).
+\end{equation}
+Place $M$ in degree zero and shift each generator of $H_q$ by
+its energy. Its symbol complex is the minimal graded free
+$U(\n)$-resolution of $\C$ tensored with the vector space $M$,
+with diagonal $\g$-action.
+\end{lemma}
+\begin{proof}
+For the connected graded algebra $U(\n)$ take generators of each
+successive kernel modulo the positive ideal. Choose splittings
+equivariantly in each finite energy. The chosen lifts generate by
+degree induction. Reduction to the trivial right module kills
+the differentials, so these generators are precisely the Tor
+spaces $H_q$, by the Lie algebra resolution \cite{Weibel}.
+After tensoring with $M$ they give induced $U^0$-modules since
+the positive currents act trivially on $\gr M$.
+
+Lift the augmentation by the action map. At a position already
+exact on symbols, a filtered cycle has a preimage of no higher
+degree. Lift a preimage of its symbol and remove the resulting
+boundary, decreasing the degree until the error vanishes. This
+also lifts the next symbol cycle. Its initial lift has error in
+lower degree, which is a cycle one position earlier and can now
+be removed in that degree. The choices are equivariant by
+\eqref{2.2} and complete reducibility. All filtrations are
+bounded below. This constructs strict differentials and proves
+exactness without completing the algebra.
+\end{proof}
+
+In particular the cochain spaces for relative extensions are
+$\Hom_\g(H_q\otimes M,N)$. We will need the precise restriction
+on energies as well as their alternating character.
+
+\section{The principal element}\label{sec:3}
+
+Identify weights with vectors of sum zero and use the trace form.
+The following version of the positive-current homology formula
+\cite{GL} explains the signs in \eqref{1.2} directly. The
+character values are the type $A$ case of Kostant's theorem on
+the principal element \cite{K76,Pras}.
+
+\begin{proposition}\label{5}
+For a dominant integral weight $\lambda$ set $y_i=\lambda_i+\rho_i$.
+The module $V_\lambda$ occurs in $H_\bullet$ exactly when the
+$y_i$ are pairwise distinct modulo $n$, meaning that no difference
+is in $n\mathbb Z$. Its multiplicity is one. Put
+$r_{ij}=\lfloor(y_i-y_j)/n\rfloor$ for $i<j$ and $F(r)=r(r+1)/2$.
+Its degree and energy are
+\begin{equation}\label{3.1}
+       q=\sum_{i<j} r_{ij},\qquad D=\sum_{i<j}F(r_{ij}).
+\end{equation}
+The value of its character at $c$ is $(-1)^q$ in this case and
+zero otherwise.
+\end{proposition}
+\begin{proof}
+We first locate homology by a homotopy. For trace-dual bases
+$v_\nu,v^\nu$ of $\g$, let $L$ be the odd derivation of the
+exterior algebra given on $x_p=xt^p$ by
+\[
+ L(x_p)=\tfrac12\sum_{0<r<p}\sum_\nu
+         [x,v_\nu]_r\wedge(v^\nu)_{p-r}.
+\]
+Normalize $\partial(x_p\wedge y_q)=[x,y]_{p+q}$. Write $\calD$
+for energy and $\Omega$ for the diagonal Casimir. Then
+\begin{equation}\label{3.2}
+        \partial L+L\partial=n\calD-\Omega/2 .
+\end{equation}
+On one letter this gives $n(p-1)x_p$ since the adjoint Casimir
+is $2n$. Disjoint operations cancel. For a pair the cross term is
+\[
+ L([x,y]_{p+q})-\ad(x_p)L(y_q)+\ad(y_q)L(x_p).
+\]
+Put $A_r=\sum_\nu[x,[y,v_\nu]]_r\wedge(v^\nu)_{p+q-r}$.
+Interchanging $x,y$ gives $-A_{p+q-r}$ by invariance. Jacobi
+gives $\sum_{r=1}^{p+q-1}A_r$ for the first term. The other
+terms remove $r>p$ and $r<p$, respectively. The remainder
+$-\sum_\nu[x,v_\nu]_p\wedge[y,v^\nu]_q$ is the desired cross
+term. Thus only $nD=(\lambda,\lambda+2\rho)/2$ can survive.
+
+For a monomial of weight $\lambda$ write $s_{ij}=-s_{ji}$ for
+the number of letters of root $\varepsilon_i-\varepsilon_j$
+minus the number for its opposite. Then $\lambda_i=\sum_{j\ne i}
+s_{ij}$. Exterior powers give $D\ge D_0=\sum_{i<j}F(|s_{ij}|)$.
+For $\tau_{ijk}=s_{ij}+s_{jk}-s_{ik}$ one has
+\begin{equation}\label{3.3}
+ nD_0-\tfrac12(\lambda,\lambda+2\rho)
+  =\sum_{i<j<k}F(\tau_{ijk})+n\sum_{i<j}\max(-s_{ij},0).
+\end{equation}
+Indeed the sum of the squared triangle terms is
+$n\sum s_{ij}^2-\sum\lambda_i^2$, with the first sum over
+$i<j$. In the sum of the linear triangle terms the coefficient
+of $s_{ij}$ is $n-2(j-i)$. These two expansions give
+\eqref{3.3}.
+
+At equality there are no Cartan letters or skipped modes.
+All $s_{ij}$ for $i<j$ are nonnegative and each triangle has
+value $0$ or $-1$. In the difference of row sums for $i<j$,
+each index outside $[i,j]$ contributes $s_{ij}$ or $s_{ij}+1$,
+and each interior index contributes $s_{ij}$ or $s_{ij}-1$.
+Consequently
+\[
+ 1\le y_i-y_j-ns_{ij}\le n-1.
+\]
+Conversely, if the residues are distinct, for each $i$ the
+nonzero residues of the differences $y_i-y_j$ run once through
+$1,\ldots,n-1$. Summing the floors gives
+$\sum_{j\ne i}\lfloor(y_i-y_j)/n\rfloor=y_i-(n-1)/2$.
+Extending the upper triangular floors by antisymmetry adds $i-1$
+to this row sum and gives exactly $\lambda_i$. In particular
+$\lambda$ lies in the root lattice. The floor inequality gives
+the two allowed triangle values. Taking modes $1,\ldots,r_{ij}$
+of each positive root gives the unique possible monomial.
+It is highest since raising would increase the Casimir expression
+in \eqref{3.3} beyond the available energy. It is a cycle and
+cannot be a boundary since there is no other length at that
+weight and energy.
+
+Finally the Weyl character formula \cite{FH} gives
+\[
+ \tr_{V_\lambda}(c)=
+ \prod_{i<j}\frac{\sin(\pi(y_i-y_j)/n)}{\sin(\pi(j-i)/n)} .
+\]
+The numerator vanishes at a collision. Otherwise the absolute
+values are a permutation of those in the denominator and the
+sign follows from the floors.
+\end{proof}
+
+For fixed $q$ the nonnegative integers in \eqref{3.1} have
+bounded sum, hence $H_q$ is finite. Only finitely many $H_q$
+can have a common type with $N\otimes M^*$. In particular the
+relative cochains have finite total dimension. Their alternating
+dimension is the character of $N\otimes M^*$ at $c$, by
+proposition~\ref{5}. This proves the relative version of
+theorem~\ref{2}. For $n\ge3$, $H_2$ consists of the two highest
+lines and their descendants in the kernel of the bracket on
+$\bigwedge^2\g$. Indeed the only possible sets of two positive
+letters are $(1,n),(1,n-1)$ and $(1,n),(2,n)$ by the triangle
+condition. A doubled entry would force a further positive entry
+by the same condition (or by dominance). For $n=2$ the doubled
+entry instead has energy three.
+
+\section{Removing a maximal weight}\label{sec:4}
+
+Let $\Lambda$ be a finite lower set of dominant integral weights
+for the root order. For $Y=U^0$ or $U$ put
+\begin{equation}\label{4.1}
+ K_\Lambda=\operatorname{Ann}_{\bU}
+     \bigoplus_{\gamma\in\Lambda} V_\gamma,\qquad
+ A_\Lambda(Y)=Y/Y K_\Lambda Y .
+\end{equation}
+A module over this quotient has only $\g$-types in $\Lambda$,
+with arbitrary multiplicities. Conversely this condition
+suffices, since $\bU/K_\Lambda$ is the product of their matrix
+algebras by simultaneous density. In this section $\lambda=
+\sum_{i=1}^{n-1}m_i\omega_i$ is maximal in $\Lambda$ and $e$ is
+the projection onto its highest line in that product, zero on
+the other factors. Define
+\begin{equation}\label{4.2}
+ R_\lambda=\bigotimes_{i=1}^{n-1}
+   \C[a_{i,1},\ldots,a_{i,m_i}]^{\mathfrak S_{m_i}},\qquad
+ d_\lambda=\prod_i\binom ni^{m_i}.
+\end{equation}
+
+\begin{proposition}\label{6}
+For $A=A_\Lambda(Y)$ the corner $eAe$ is $R_\lambda$. Both
+$Ae$ on the right and $eA$ on the left are free over this
+corner of rank $d_\lambda$. Multiplication is injective and gives
+\begin{equation}\label{4.3}
+ 0\longrightarrow Ae\otimes_{R_\lambda} eA
+  \longrightarrow A\longrightarrow A_{\Lambda\setminus\{\lambda\}}(Y)
+  \longrightarrow0 .
+\end{equation}
+The symbol of the Yangian sequence with its natural filtrations
+is the current sequence. In particular
+$\gr A_\Lambda(U)=A_\Lambda(U^0)$.
+\end{proposition}
+\begin{proof}
+Start with $U^0$. The vector $e$ is killed on the left by all
+positive root currents. Indeed an ordinary weight strictly above
+$\lambda$ cannot occur. Current triangular decomposition shows
+that $Ae$ has only weights at most $\lambda$ and that $eAe$ is
+generated by the commuting compressions of
+$h_{i,r}=(E_{ii}-E_{i+1,i+1})t^r$, $r>0$. They act on the top
+of the tensor product of the evaluation modules
+$\bigwedge^i\C^n(a_{i,j})$ by the power sums of $a_{i,j}$.
+These tensor products have allowed types. In particular the
+power sums of degrees $1,\ldots,m_i$ for all $i$ are algebraically
+independent.
+
+Here is a way to see all the remaining power-sum relations.
+For the $i$th simple $\mathfrak{sl}_2$ write $x,h,f$ for its
+standard triple. The formal Gauss identity is
+\begin{align*}
+ \exp(uxt)\exp(vf)
+  &=\exp\!\left(f\,\frac{v}{1+uvt}\right)
+    \exp(h\log(1+uvt))
+    \exp\!\left(x\,\frac{ut}{1+uvt}\right).
+\end{align*}
+It follows in the enveloping algebra by taking logarithms of
+group-like series. The logarithms are primitive by the coproduct
+and PBW identifies primitives with Lie elements. Equality can
+therefore be checked in the faithful two by two polynomial
+matrix Lie representation, where it is matrix multiplication.
+Sandwich by $e$. The left hand side has zero coefficient of
+$u^rv^r$ for $r>m_i$ since $f^{m_i+1}e=0$. On the right only
+the middle factor remains, namely
+\[
+ \exp\!\left(\sum_{r>0}(-1)^{r-1}e h_{i,r}e\,(uv)^r/r\right).
+\]
+Its coefficients beyond $m_i$ vanish. This expresses all higher
+power sums in the first $m_i$ by Newton's identities and proves
+the corner assertion.
+
+Reduce $Ae$ modulo the positive-degree ideal of $R_\lambda$.
+Its cyclic vector satisfies the local Weyl relations at zero,
+including $f_i^{m_i+1}=0$ and annihilation by positive Cartan
+modes. The dimension formula of Chari and Loktev \cite{CL}
+bounds this quotient by $d_\lambda$. Homogeneous lifts of a
+basis generate over $R_\lambda$ by degree induction. At pairwise
+distinct evaluation parameters the current tensor product is
+simple by polynomial interpolation onto independent copies of
+$\g$. It is a quotient of the fiber of $Ae$ and has dimension
+$d_\lambda$. The lifted generating set therefore has precisely
+this size and no relation, since a submodule of a free module
+over a domain cannot be nonzero of rank zero. Transposition
+gives the corresponding assertion for $eA$.
+
+Over the generic ordered parameter field $Ae$ acts on the top
+vector of the simple tensor product by an isomorphism onto that
+module. The analogous map for $eA$ gives the full dual, by
+density or by transposition. Hence the pairing $eA\times Ae
+\to eAe$ is generically perfect, and multiplication in
+\eqref{4.3} is generically the matrix action on that module.
+Any element of its kernel has zero image over the function field
+and is zero by freeness. Killing $e$ kills the entire
+$\lambda$-matrix block, giving the quotient in \eqref{4.3}.
+Induction now shows that all the fundamental evaluation tensor
+families with tops in $\Lambda$ separate $A_\Lambda(U^0)$.
+Indeed a common kernel element is first zero in the smaller
+quotient, then zero in the ideal by its generic matrix action.
+
+For the Yangian use evaluation $X_{ij}(z)=\delta_{ij}+
+E_{ij}/(z-a)$ on $\bigwedge^i\C^n$, twisted by the unique
+scalar giving determinant one. Denote the result by $V_i(a)$.
+On the tensor family the coefficient of mode $r+1$ is a
+polynomial of total parameter degree at most $r$. Its degree $r$
+part is the sum over tensor factors of $a^r$ times the traceless
+matrix unit on that factor. For a single factor this follows
+by expanding the determinant normalization, whose leading
+contribution subtracts the trace divided by $n$. Products of two
+positive modes lower the degree by at least one. Thus the symbol
+action on every family is the preceding current action.
+The surjection
+$A_\Lambda(U^0)\to\gr A_\Lambda(U)$ is injective by separation.
+
+Compression to the top of the tensor family gives a filtered
+homomorphism $eAe\to R_\lambda$. For clarity, the top action
+is symmetric in parameters of each color. Indeed the corner is
+generated by filtered lifts of the current Cartan generators,
+which can be taken to be differences of compressed diagonal RTT
+modes. Each diagonal series on the top is the product of the
+corresponding single-factor series, as any off-diagonal choice
+would require raising a highest vector. Its associated graded
+map is the power-sum isomorphism already proved. Lifting
+homogeneous bases now gives filtered free bases on both sides.
+With the corresponding shifts the symbol of multiplication is
+the injective current multiplication, which proves strict
+injectivity and \eqref{4.3} for $U$.
+\end{proof}
+
+Write $B=A/AeA$. The ideal in \eqref{4.3} is projective on
+each side by freeness and $e^2=e$. Tensoring the sequence with
+$B$ on the opposite side gives
+\begin{equation}\label{4.4}
+ B\otimes_A B=B,\qquad \Tor^A_j(B,B)=0 \quad(j>0).
+\end{equation}
+Thus restriction from all $B$-modules to all $A$-modules
+preserves Ext. Indeed $B\otimes_A^{\mathbf L}M=M$ for a
+$B$-module by derived associativity, or by resolving $M$ over
+$B$ and using \eqref{4.4} on free modules \cite{Weibel}.
+This argument applies to any two nested finite lower sets by
+successive removal.
+
+\begin{lemma}\label{7}
+For finite $M,N$ with types in $\Lambda$ the natural map
+\[
+ \Ext^q_{A_\Lambda(U)}(M,N)\longrightarrow
+              \Ext^q_{\calL}(M,N)
+\]
+is an isomorphism for every $q$.
+\end{lemma}
+\begin{proof}
+First take the symbol resolution $P^0=\gr P(M)$ of
+lemma~\ref{4}. We show that applying
+$A_\Lambda(U^0)\otimes_{U^0}-$ leaves it exact in positive
+homological degrees. Fix an energy bound $D$. In energies
+$\le D$ all terms together have only finitely many types.
+Indeed positive generators have energy at least one and
+$H_q$ starts at energy at least $q$. Take a finite lower set
+$\Gamma$ containing these types and $\Lambda$. Passage to
+$A_\Gamma(U^0)$ kills nothing in these energies. The ideal in
+\eqref{4.1} acts through $K_\Gamma$ on intermediate degrees
+still at most $D$, since the grading is nonnegative.
+
+The resulting complex consists of projective modules over
+$A_\Gamma(U^0)$, induced from the degree-zero matrix algebra.
+Its augmentation is a quasi-isomorphism through energy $D$.
+Tensor it with a graded right free resolution of
+$A_\Lambda(U^0)$ over $A_\Gamma(U^0)$ generated in nonnegative
+degrees. Such a resolution is obtained by successive homogeneous
+generating sets. Through energy $D$ one can first take the
+homology of the augmented target complex, since the other
+direction uses no negative shifts. This computes the Tor groups
+with $\gr M$, which vanish in positive degrees by \eqref{4.4}.
+Taking homology in the other direction first gives the ordinary
+truncated complex by projectivity. The first-quadrant double
+complex argument proves the assertion in every energy.
+
+Finally $A_\Lambda(U)\otimes_U P(M)$ has exactly this symbol
+complex. In each induced term this follows by taking the tensor
+product over $\bU$, where splitting over $\g$ makes passage to
+symbols exact, and using proposition~\ref{6}. The filtered
+complex is therefore a projective resolution over the quotient
+by downward degree induction. Applying $\Hom(-,N)$ gives
+identical cochains by adjunction. The augmentation identifies this
+isomorphism with the stated comparison.
+\end{proof}
+
+\section{Finite middle terms}\label{sec:5}
+
+We give the finiteness argument in a form which also permits
+spectral restrictions. A point $p$ of $\operatorname{Spec}
+R_\lambda$ will always mean a closed point, with residue field
+$\C_p$. In the bounded quotient the exact functors
+\begin{equation}\label{5.1}
+ j_!(V)=Ae\otimes_{R_\lambda} V,\qquad
+ j_*(V)=\Hom_{R_\lambda}(eA,V)
+\end{equation}
+are left and right adjoint to $e(-)$, respectively. Both preserve
+finite dimension. Write $\W_p=j_!\C_p$ and $\coW_p=j_*\C_p$.
+The antiautomorphism $X_{ij}(z)\mapsto X_{ji}(z)$ preserves the
+determinant and reverses the coproduct \cite{MNO}. It fixes the
+corner generators just used, so the restricted linear dual
+with this transpose exchanges $\W_p,\coW_p$. These modules
+are independent of larger weight bounds in which $\lambda$ is
+still maximal. Indeed $\W_p$ has only types $\le\lambda$ by
+the symbol argument, and the universal map to the module for
+the smaller bound is surjective of equal dimension. The dual
+argument applies to $\coW_p$.
+
+The top has multiplicity one and generates $\W_p$. The sum
+of all submodules missing the top still misses it. Thus there
+is a unique simple quotient $L_p$ and dually a unique simple
+submodule of $\coW_p$. The image of the map
+$\W_p\to\coW_p$ inducing the identity on the top is $L_p$.
+Every finite simple arises in this manner. Choose a maximal
+type and apply $e$ to the simple. Its nonzero corner is simple
+since a nonzero submodule generates the original module, and
+is therefore a residue field. This also proves uniqueness of
+the top. The top calculation in proposition~\ref{6} identifies
+$p$ with the polynomials $P_i(z)=\prod_j(z-a_{i,j})$ through
+the diagonal ratios in the introduction. The normalization
+determines the common scalar.
+
+\begin{lemma}\label{8}
+Let $R$ be a complex polynomial algebra in finitely many
+variables. In the category of finite-dimensional $R$-modules
+supported at any specified set of closed points, Ext agrees
+with Ext among all $R$-modules.
+\end{lemma}
+\begin{proof}
+A finite module splits into its primary components and there
+are no cross terms in all-module Ext, by the central action
+of relatively prime annihilators. In the finite category the
+same follows from the exact primary decompositions. At one
+point translate to the origin $\gm$ and start with the residue
+field $k$. Finite Yoneda Ext is the filtered colimit of Ext
+over $R/\gm^s$ since both a sequence and a finite diagram
+comparing sequences are killed by a common power. Here and
+below we use the Yoneda description of derived Ext
+\cite{Stacks}. All-module Ext over the finite-dimensional
+quotients for finite ends can be computed by finite free terms.
+Their normalized bar cochains with ends $k,k$ include by
+inflation into the bar cochains of $R$. Their union is the
+direct sum over internal polynomial degrees, while the full
+cochains are the product. Indeed every bounded degree factors
+through a high enough power, and at fixed length each quotient
+has bounded total degree. The Koszul resolution of $k$ shows
+that in cohomological degree $q$ only polynomial degree $q$
+contributes \cite{Weibel}. Hence the union computes the full
+group, the exterior power of the tangent space. Induction on
+length in both variables finishes the proof.
+\end{proof}
+
+Call a set of points admissible for a bound if, whenever it
+contains $p$, it contains the points of all factors of both
+$\W_p$ and $\coW_p$. Denote by $\mathcal D$ the finite Serre
+category on the selected simples. The whole set is admissible.
+
+\begin{proposition}\label{9}
+For an admissible set, $\mathcal D\subset A_\Lambda(U)\text{-}\Cat$
+induces isomorphisms on all Ext groups between objects of
+$\mathcal D$.
+\end{proposition}
+\begin{proof}
+Induct on the number of weights. Use $A,B,e$ from
+\eqref{4.3} and let $\mathcal D_0$ be the lower category
+annihilated by $e$. Its points are still admissible in the
+smaller bound. By induction and \eqref{4.4}, its Ext groups
+agree with all-module $A$-Ext. By \eqref{5.1}, the two adjoints
+restrict to the selected finite categories for the points
+over $\lambda$ and the functor $e(-)$ is exact there. Exact
+adjunction gives Ext adjunction, for instance by passage to
+bounded derived categories. Together with lemma~\ref{8} this
+proves comparison whenever the first argument is $j_!V$ or
+the second is $j_*V$.
+
+There is also a degree-two injection for any Serre subcategory.
+Factor a finite two-extension with target $I$ and source $Q$ as
+an extension of $Q$ by $K$ followed by
+$0\to I\to N\to K\to0$. Vanishing in the larger category
+means the first extension lifts to one by $N$, by the long
+exact sequence. Its middle term belongs to the Serre
+subcategory. Equivalence of short extensions there is unchanged,
+so the original product vanishes there too.
+
+Take $C\in\mathcal D_0$ and arbitrary $N\in\mathcal D$. Write
+the unit of the right adjunction as
+\begin{equation}\label{5.2}
+  0\longrightarrow I\longrightarrow N\longrightarrow
+       j_*eN\longrightarrow Q\longrightarrow0 ,
+\end{equation}
+with image $K$ in $j_*eN$. Both $I,Q$ are lower since the
+unit becomes the identity under $e$. The class $\gamma$ of
+\eqref{5.2} in $\Ext^2_{\mathcal D}(Q,I)$ comes from
+$\mathcal D_0$. Indeed it does so after comparison to all
+$A$-modules by the lower comparison, and the degree-two injection
+just proved gives equality already in $\mathcal D$.
+
+In either category all Ext from $C$ to $j_*eN$ vanish by
+adjunction. Thus for $q\ge1$ we have exact rows
+\[
+ \Ext^q(C,I)\longrightarrow\Ext^q(C,N)\longrightarrow
+ \Ext^{q-1}(C,Q)\xrightarrow{\ \gamma\,\cdot\ }\Ext^{q+1}(C,I),
+\]
+using $\Ext^q(C,K)\simeq\Ext^{q-1}(C,Q)$. Given an all-module
+class in the second group, lift its image in the third to
+$\mathcal D_0$. The obstruction product there vanishes by the
+lower comparison. Hence the image lifts to $\mathcal D$ in
+the second group. The remaining difference lifts from the
+first by the same lower comparison. This proves surjectivity
+for all $q$ and all selected $N$.
+
+For injectivity induct on $q$. A positive-degree finite class
+which dies upon comparison can be killed in the finite category
+by embedding $N$ in its first middle term $E$. It is the
+boundary of a class with target $E/N$. In the all-module
+category this latter class lifts to $E$. Surjectivity with
+target $E$ and injectivity one degree lower with target $E/N$
+give the same lift in $\mathcal D$. This proves injectivity
+for lower $C$. Finally the counit $j_!eM\to M$ has lower
+kernel and cokernel. Break it into two short sequences and
+compare the long exact rows in the first argument. The result
+for $j_!eM$ and for lower modules gives it for $M$.
+\end{proof}
+
+Every finite Yoneda sequence and every finite chain of comparisons
+uses a finite lower bound on its types, in the sense of a finite
+lower set containing them. Such sets exist since the principal
+lower set of a dominant weight is finite. Taking their filtered
+union in proposition~\ref{9} and lemma~\ref{7} proves the first
+isomorphism of \eqref{1.1} and completes the proof of
+theorem~\ref{2}. It also proves extension fullness for any set
+of points admissible in all bounds. All arguments for comparison
+apply to $U^0$ as well, using the current part of
+proposition~\ref{6}. For two independent copies one can take
+rectangular bounds and apply the argument with maximal pairs
+in the product order. Equivalently, first use a free tensor
+resolution for the rectangular quotient and remove maximal
+pairs. The corner data for the product are justified below.
+
+\section{Absolute extensions}\label{sec:6}
+
+The embedding $\bU\subset U$ has an augmentation-preserving
+algebra retraction. Use evaluation $X_{ij}=\delta_{ij}+
+(E_{ij}-\delta_{ij}I_n/n)/z$ into $\bU$, with the traceless
+projection understood in the Lie algebra. Its determinant has
+central coefficients by centrality and surjectivity. The same
+triangular normalization as in section~\ref{sec:2}, over that
+commutative center, sets the determinant equal to one and
+leaves the first traceless modes unchanged. No Hopf property
+of the retraction is required.
+
+A class $h\in H^r(\g,\C)$ therefore inflates to an absolute
+self-extension of $\OO$ over $U$. Tensor it on the right by any
+module $N$ to obtain $h_N\in\Ext_U^r(N,N)$. This operation is
+graded central with respect to morphisms in the derived category.
+Indeed the coproduct gives an exact tensor product over $\C$
+in each variable, and interchanging a map of degree $p$ with
+one of degree $r$ on the other factor introduces $(-1)^{pr}$.
+Restriction to $\g$ gives $h\otimes\id_N$.
+
+Take an absolute injective resolution $I^\bullet$ of $N$ and
+the relative resolution $P_\bullet$ of $M$. The total complex
+of $\Hom_U(P_\bullet,I^\bullet)$ computes absolute Ext by
+exactness against the injectives. For a homogeneous basis of
+$H^\bullet(\g,\C)$ choose cocycles $N\to I^r$ representing
+$h_N$. Postcomposition defines a map from
+\begin{equation}\label{6.1}
+ \Hom_U(P_\bullet,N)\otimes H^\bullet(\g,\C)
+     \longrightarrow \operatorname{Tot}\Hom_U(P_\bullet,I^\bullet),
+\end{equation}
+using the horizontal differential first and vertical differential
+with sign $(-1)^p$ in column $p$. It is a quasi-isomorphism
+on columns. In fact for $P_p=U\otimes_{\bU}V$ restriction of
+injectives to $\bU$ is injective by right freeness, and the
+column cohomology is
+\[
+ \Ext^r_{\bU}(V,N)
+  = H^r(\g,V^*\otimes N)
+  = \Hom_\g(V,N)\otimes H^r(\g,\C).
+\]
+The last equality is the semisimple Lie algebra cohomology
+formula for finite coefficients \cite{Weibel}. It can also be
+seen by splitting off the invariants, since the Casimir is
+invertible on the complement and acts through the zero
+augmentation on cohomology. The displayed identification is
+exactly the column map by restriction of $h_N$. The
+first-quadrant comparison proves \eqref{6.1} is a
+quasi-isomorphism. Its cohomology map is composition with
+$h_N$ up to the tensor sign convention, hence independent of
+choices and compatible with graded multiplication. In degree
+$r=0$ this is the ordinary comparison. This proves the remaining
+assertion of theorem~\ref{1}.
+
+\section{Spectral separation}\label{sec:7}
+
+We now establish theorem~\ref{3}. Two issues matter for extensions.
+Specializing a family of standard modules can produce smaller
+simple factors. Also the map between tensor products must respect
+infinitesimal changes of a repeated root.
+
+\subsection{Support of the lower factors}
+
+Use ordered coordinates $a$ for the point $p$ of
+\eqref{4.2}, of colors $i$ and with repetitions allowed.
+Put $D(z)=\prod_{i,j}(z-a_{i,j})$. In the family $\W_p$ undo
+the scalar twist by multiplying the whole RTT matrix by the
+product of the inverse normalization factors of all the
+fundamental representations. Denote the resulting series by
+$\widehat X(z)$. Then
+\begin{equation}\label{7.1}
+               D(z)\widehat X(z)\ \text{is polynomial in }z .
+\end{equation}
+Indeed over the generic ordered parameter field the standard
+is the tensor product of evaluations. The map from the standard
+to this product, sending the highest vector to the tensor of
+highest vectors, is an isomorphism there. To see cyclicity,
+take words whose symbols span the current tensor at distinct
+parameters. In the Yangian matrix of their values on the top,
+the determinant has nonzero leading homogeneous term by the
+symbol calculation of proposition~\ref{6}. The ranks agree.
+This proves \eqref{7.1} generically. In a free basis every
+coefficient is polynomial in the ordered parameters, so it
+holds everywhere. The determinant of $\widehat X$ likewise
+agrees everywhere with that of the corresponding evaluation
+product.
+
+For any simple factor take its highest diagonal series in this
+normalization, $h_i=N_i/D$ with $N_i$ monic of degree $\deg D$.
+The highest-weight determinant and ratios give
+\begin{align}
+ \prod_{i=1}^n N_i(z+n-i)
+   &=\prod_{i=1}^n\prod_{(k,j)}
+       (z+n-i-a_{k,j}+\mathbf1_{i\le k}),\label{7.2}\\
+ \frac{N_i(z)}{N_{i+1}(z)}
+   &=\frac{P_i'(z+1)}{P_i'(z)}. \label{7.3}
+\end{align}
+Here $P_i'$ denotes the new polynomial, without differentiation.
+All zeros of all $N_i$ lie in input cosets by \eqref{7.2}.
+A root string in a new coset of $P_i'$ would have an uncancelled
+end in \eqref{7.3}. Thus support cannot grow. This applies to
+costandards by transpose.
+
+There is a stronger conservation law. In each coset $s$, the
+number of roots of $N_i$ is independent of $i$ by \eqref{7.3}
+and equals the input count by \eqref{7.2}. Put
+\[
+ b_i(s)=\sum_{a_{k,j}\in s}a_{k,j}
+    -\sum_{\substack{N_i(b)=0\\ b\in s}} b
+\]
+with multiplicities. These are integers. Comparing first
+coefficients in each coset of \eqref{7.3}, and sums of roots
+in \eqref{7.2}, gives
+\begin{equation}\label{7.4}
+ b_i(s)-b_{i+1}(s)=\deg_s P_i',\qquad
+       \sum_i b_i(s)=\sum_{a_{k,j}\in s}k .
+\end{equation}
+Projection off the trace gives dominant contributions adding to
+the ordinary highest weight. When $s$ has just one input of
+color $k$, its contribution dominates $\omega_k$. Indeed any
+decreasing integer sequence of sum $k$, $0<k<n$, dominates
+$(1^k,0^{n-k})$ by partial sums, as one sees by balancing
+entries differing by at least two. If every input is in a
+different coset, the highest weight of any factor is therefore
+at least the top. Since the latter occurs once, $\W_p$ is simple.
+In particular all the categories $\calC_S$ are admissible and
+the first assertion of theorem~\ref{3} follows from
+proposition~\ref{9} and lemma~\ref{7}.
+
+\subsection{A determinant on the ordered parameter space}
+
+Write $pr$ for the point obtained by multiplying the polynomials
+of two points $p,r$ color by color. The coproduct and the
+universal property give a map
+\begin{equation}\label{7.5}
+            \W_{pr}\longrightarrow \W_p\otimes\W_r
+\end{equation}
+sending generator to generator. Indeed all ordinary types of
+the target are at most the sum of the tops, and on its highest
+line the diagonal series multiply. This is a polynomial map of
+free families after pullback to ordered parameter space, since
+it is given by applying fixed lifts of a basis to the top. It
+is square by \eqref{4.2}. Its determinant is nonzero when all
+cosets are distinct, by simplicity just proved.
+
+Each irreducible component of its zero set is therefore an
+integer-difference hyperplane between two coordinates. To
+justify the countable union step, a nonempty open smooth ball
+on an irreducible complex hypersurface cannot be covered by
+countably many proper analytic subsets, by the Baire theorem.
+A hyperplane containing a relatively open piece contains the
+component, hence equals it by dimension. The assertion for a
+zero-dimensional component on a line is immediate.
+
+No hyperplane internal to one input can occur. Fix all parameters
+and translate the second group by $u$. After restoring the
+ordinary scalar factors as in \eqref{7.1}, the coproduct series
+is the ordered product of $\widehat X(z)$ and $\widehat Y(z-u)$
+with auxiliary indices contracted. For a fixed regular value
+$v$ its evaluation at $v$ tends as $u\to\infty$ to the first
+action alone. At $v+u$ it tends to the second action alone.
+Values at finitely many regular arguments span all coefficient
+operators of a rational matrix with fixed denominator, by
+interpolation, and the values themselves are in the unital
+coefficient algebra. Words in the two independent actions
+generate the full tensor product from the top. Choose a finite
+basis of such words. The corresponding words in the translated
+coproduct values remain a basis for large $u$, by the nonzero
+limiting determinant. This translation stays in every internal
+hyperplane through the initial point. Thus only cross
+hyperplanes occur. In particular \eqref{7.5} is an isomorphism
+for disjoint supports, also after every finite infinitesimal
+base change there by invertibility of its determinant. Reversing
+the order and taking transpose gives the same result for
+costandards.
+
+\subsection{Extension groups and equivalence}
+
+For later use the pairing between the two kinds of modules is
+\begin{equation}\label{7.6}
+ \Ext^q_{\calC}(\W_p,\coW_r)=
+ \begin{cases}
+  \bigwedge^q T_p\operatorname{Spec} R_\lambda,&p=r,\\
+  0,&p\ne r.
+ \end{cases}
+\end{equation}
+Take the union of the lower sets of the two tops. If one is
+strictly larger or they are incomparable, adjunction at a
+maximal one gives zero. At equal weights use either adjunction
+and lemma~\ref{8}. The comparison isomorphisms used here are
+the actual restrictions and preserve Yoneda products.
+
+For two copies of $U$ use $\g\oplus\g$ with the product root
+order. To spell out the extension of proposition~\ref{6}, the
+current triangular decomposition at a maximal pair gives two
+commuting sets of compressed Cartan generators. The two Gauss
+identities impose the separate power-sum conditions and the
+independent evaluation families give algebraic independence.
+The local cyclic quotient is a quotient of the external tensor
+of the two local Weyl modules, since the actions commute. Its
+dimension bound is the product and is attained generically.
+The same generic pairing, removal and symbol argument gives
+\eqref{4.3} for each maximal pair. The proof of
+lemma~\ref{7} uses only nonnegative grading and finite types
+through bounded degree, so it applies with total energy.
+Proposition~\ref{9} now applies with the product corner.
+Finite simples for the two commuting actions are external
+products by density. The two-copy standards and costandards
+are external products by generation and equal ranks and their
+selected categories are admissible. In particular their Ext
+groups are computed by tensoring the one-copy resolutions,
+giving the usual K\"unneth isomorphism over $\C$.
+
+Restriction along the coproduct is exact and sends the two-copy
+standards and costandards to the corresponding one-copy objects
+by \eqref{7.5}. It sends the simple image of the canonical map
+to the simple image for $pr$ since the map is the identity on
+the top. Every point supported on $S\cup T$ decomposes uniquely
+in this way. For the standard--costandard pairs with nonzero
+groups in \eqref{7.6} the map on Ext is the exterior power of
+the differential of polynomial multiplication. Indeed
+projection onto the top identifies these groups with those
+over the corners. On the two-copy bounded category the
+projection for the sum weight after restriction is the tensor
+top projection, since both weights are bounded above by the
+respective maxima. On this space the diagonal ratios multiply,
+also for generalized eigenvalues, by the corner identity in
+the free families. Thus the induced action is restriction along
+the polynomial multiplication map. At coprime monic polynomials
+$P,Q$ the tangent map
+\[
+          (\dot P,\dot Q)\longmapsto \dot P Q+P\dot Q
+\]
+is bijective by reduction modulo $P,Q$ and the strict degree
+bounds. This holds color by color for disjoint supports.
+Lemma~\ref{8} shows that it suffices in every degree.
+
+Finally each standard surjects onto its simple with kernel
+having smaller tops, and each costandard contains its simple
+with quotient having smaller tops. Induction on finite lower
+sets using the long exact sequences, first in one variable
+and then in the other, proves Ext comparison for simple pairs.
+Length induction gives it on all objects. This proves full
+faithfulness, and essential surjectivity follows by lifting
+successive extensions of simples. For the pair
+$M\boxtimes\OO,\OO\boxtimes N$ the external K\"unneth map
+is the product through $\OO\boxtimes\OO$ with the factors in
+\eqref{1.3} in the indicated order. Its restriction proves
+\eqref{1.3} and finishes theorem~\ref{3}.
+
+\section{Conclusion}\label{sec:8}
+
+Finite-dimensional Yangian extensions admit a resolution
+calculation with no restriction on the size of its induced
+terms. The passage back to finite dimension rests on the
+polynomial corner and a degree-two lifting argument. The
+principal character governs the alternating sum, whereas
+disjoint spectral supports determine the entire pairing by
+multiplication through the unit. The weight bound and the
+support condition used here are both stable under the standard
+and costandard modules. For a smaller selection of simples this
+condition can fail, with consequences already in degree three
+\cite{F}.
+
+\begin{thebibliography}{99}
+
+\bibitem{MNO}
+A.~Molev, M.~Nazarov and G.~Olshanski,
+Yangians and classical Lie algebras,
+Russian Math. Surveys \textbf{51} (1996) 205. \arx{hep-th/9409025}.
+
+\bibitem{CP}
+V.~Chari and A.~Pressley,
+Yangians, integrable quantum systems and Dorey's rule,
+Commun. Math. Phys. \textbf{181} (1996) 265. \arx{hep-th/9505085}.
+
+\bibitem{GTL}
+S.~Gautam and V.~Toledano Laredo,
+Yangians, quantum loop algebras and abelian difference equations,
+J. Amer. Math. Soc. \textbf{29} (2016) 775. \arx{1310.7318}.
+
+\bibitem{Garland}
+H.~Garland, Dedekind's $\eta$-function and the cohomology of
+infinite dimensional Lie algebras,
+Proc. Natl. Acad. Sci. USA \textbf{72} (1975) 2493.
+
+\bibitem{GL}
+H.~Garland and J.~Lepowsky,
+Lie algebra homology and the Macdonald--Kac formulas,
+Invent. Math. \textbf{34} (1976) 37.
+
+\bibitem{Kostant}
+B.~Kostant, Powers of the Euler product and commutative subalgebras
+of a complex simple Lie algebra,
+Invent. Math. \textbf{158} (2004) 181. \arx{math/0309232}.
+
+\bibitem{CL}
+V.~Chari and S.~Loktev, Weyl, Demazure and fusion modules for the
+current algebra of $\mathfrak{sl}_{r+1}$,
+Adv. Math. \textbf{207} (2006) 928. \arx{math/0502165}.
+
+\bibitem{CFK}
+V.~Chari, G.~Fourier and T.~Khandai, A categorical approach
+to Weyl modules,
+Transform. Groups \textbf{15} (2010) 517. \arx{0906.2014}.
+
+\bibitem{CG}
+V.~Chari and J.~Greenstein, Current algebras, highest weight
+categories and quivers,
+Adv. Math. \textbf{216} (2007) 811. \arx{math/0612206}.
+
+\bibitem{BCM}
+M.~Bennett, V.~Chari and N.~Manning, BGG reciprocity for
+current algebras,
+Adv. Math. \textbf{231} (2012) 276. \arx{1106.0347}.
+
+\bibitem{CI}
+V.~Chari and B.~Ion, BGG reciprocity for
+current algebras,
+Compos. Math. \textbf{151} (2015) 1265. \arx{1307.1440}.
+
+\bibitem{Kle}
+A.S.~Kleshchev, Affine highest weight categories and affine
+quasihereditary algebras,
+Proc. Lond. Math. Soc. \textbf{110} (2015) 841. \arx{1405.3328}.
+
+\bibitem{TG}
+Y.~Tan and N.~Guay, Local Weyl modules and cyclicity of tensor
+products for Yangians, J. Algebra \textbf{432} (2015) 228. \arx{1503.06510}.
+
+\bibitem{B}
+W.~Zeng,
+\href{https://fresent2.github.io/papers/yangian-r-matrix/}{\emph{Yangian extensions and the \texorpdfstring{$R$}{R}-matrix}}, preprint (2026).
+
+\bibitem{E}
+W.~Zeng,
+\href{https://fresent2.github.io/papers/second-yangian-extensions/}{\emph{Second extensions at a Yangian resonance}}, preprint (2026).
+
+\bibitem{Hochschild}
+G.~Hochschild, Relative homological algebra,
+Trans. Amer. Math. Soc. \textbf{82} (1956) 246.
+
+\bibitem{Weibel}
+C.A.~Weibel, \emph{An Introduction to Homological Algebra},
+Cambridge Stud. Adv. Math. \textbf{38},
+Cambridge University Press (1994).
+
+\bibitem{K76}
+B.~Kostant, On Macdonald's $\eta$-function formula, the Laplacian and
+generalized exponents, Adv. Math. \textbf{20} (1976) 179.
+
+\bibitem{Pras}
+D.~Prasad, Half the sum of positive roots, the Coxeter element, and a
+theorem of Kostant, Forum Math. \textbf{28} (2016) 193. \arx{1402.5504}.
+
+\bibitem{FH}
+W.~Fulton and J.~Harris, \emph{Representation Theory. A First Course},
+Grad. Texts Math. \textbf{129}, Springer (1991).
+
+\bibitem{Stacks}
+The Stacks Project Authors, \emph{The Stacks Project},
+\href{https://stacks.math.columbia.edu/tag/06XP}{Ext groups}.
+
+\bibitem{F}
+W.~Zeng,
+\href{https://fresent2.github.io/papers/yangian-spectral-contraction/}{\emph{Spectral contraction for Yangian modules}}, preprint (2026).
+
+\end{thebibliography}
+\end{document}

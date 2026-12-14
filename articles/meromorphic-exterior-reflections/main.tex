@@ -1,0 +1,1033 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{jheppub}
+\usepackage{amsthm,mathtools,booktabs,microtype}
+\usepackage{hyperref}
+\makeatletter
+\renewcommand{\@fpheader}{}
+\makeatother
+\renewcommand{\afterLogoSpace}{}
+\toccontinuoustrue
+\renewcommand{\beforetochook}{\vspace{2.2em}\thispagestyle{empty}}
+\renewcommand{\afterTocRuleSpace}{\clearpage}
+\setcounter{tocdepth}{1}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,
+ pdfborder={0 0 0}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\La}{\Lambda}
+\newcommand{\calR}{\mathcal R}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calO}{\mathcal O}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\gl}{\mathfrak{gl}}
+\newcommand{\sll}{\mathfrak{sl}}
+\newcommand{\ann}{\operatorname{ann}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1.1em}
+\raggedbottom
+\title{Meromorphic reflections on exterior squares}
+\author{Wentao Zeng}
+\preprint{12 December 2026}
+
+\abstract{We classify the numerical meromorphic solutions of the ordinary
+rational reflection equation on $\La^2\C^N$ for $N\geq3$.
+Up to a scalar function, every solution has degree at most two.
+A generically singular solution is constant or supported on a fixed
+line--hyperplane flag, where it reduces to an affine fundamental solution
+with a half-unit shift. In dimension five the generic ranks are $0,1,3,10$.
+The proof reconstructs the projective function at a regular spectral
+point, reads a parabolic symmetry from its highest coefficient and separates
+the remaining terms by weight. We give the isolated ranks and include
+generically invertible families whose leading coefficient is singular.
+A single projective value determines the family outside two specified
+points, where a first jet suffices. The four-dimensional case follows
+from a classification on orthogonal vector spaces of dimension at least five.}
+\keywords{Rational reflection equations, meromorphic matrices, fusion, generic rank}
+\hypersetup{pdfauthor={Wentao Zeng},
+  pdftitle={Meromorphic reflections on exterior squares}}
+\input{mathchars.tex}
+\begin{document}
+\maketitle
+
+\section{Introduction}
+Can the image and kernel of a singular boundary move with the spectral
+parameter? For an exterior square even a complete constant classification
+leaves this question open. A relation between $K(u)$ and $K(-u)$ controls
+a product of different matrices. It does not determine $K(u)^2$.
+Moreover a generically invertible matrix can have singular leading
+coefficient, so its behaviour at infinity alone does not determine its rank.
+
+The invertible vector solutions are classical \cite{ArnaudonEtAl2004}.
+Asymptotic symmetry is an effective tool for rational boundaries
+\cite{Gombor2020}. Exterior compression with a spectral shift occurs
+in nested reflection algebras \cite{Gombor2025MPS}, and a complete
+reduction for a prescribed square-zero seed is given in \cite{Base}.
+Here the matrix is unrestricted. We first prove a reconstruction result
+that makes expansions at infinity legitimate even for a meromorphic
+solution initially given on a bounded domain. We then use the leading
+coefficient to derive the support without assuming a boundary seed.
+The constant geometry is developed in \cite{CompanionI}. We include
+its needed implications below, since the asymptotic equation drops one
+of the constant coefficients. The exceptional exterior square in dimension
+four leads to an orthogonal problem. We treat it with a separate
+calculation in arbitrary vector dimension at least five.
+
+Write $V=\C^N$, $W=\La^2V$ and $d=\binom N2$. The flip on $W^{\otimes2}$
+is $P$ and $C$ is exterior multiplication followed by the signed
+six-shuffle inclusion of $\La^4V$ into $W^{\otimes2}$. Thus $C^2=6C$.
+For $r(s)=s\id+P_V$, strings $(a,a+1),(b,b+1)$ with $s=b-a$ give the
+unbraided matrix $R$ below after removal of $s(s-1)$
+\cite{Poulain2017,CompanionI}. With $x=u-v$ and $y=u+v$, we impose
+\begin{align}
+ R(s)&=s(s+2)\id+(s+2)P-sC, \nonumber\\
+ R(x)K_1(u)R(y)K_2(v)&=K_2(v)R(y)K_1(u)R(x). \label{1.1}
+\end{align}
+The two matrices act on different copies of $W$. The solution is
+meromorphic on a connected open subset of $\C$. It may be multiplied
+by any nonzero meromorphic scalar. Ranks of a family refer to generic
+rank unless a point is specified.
+
+Use $\rho(H)(ab)=(Ha)b+a(Hb)$, with $ab=a\wedge b$.
+For a flag $\C a\subset\ker\ell$, $Q=\ker\ell/\C a$, put
+$\pi_\ell(w)=[\iota_\ell w]$ and $i_a([z])=az$. Here $\iota_\ell$
+denotes contraction. We call the vector and covector supports of $L$
+the minimal $A\subset V$, $B^*\subset V^*$ with
+$\im L\subset\La^2 A$ and $\im L^*\subset\La^2 B^*$.
+
+\begin{theorem}\label{1}
+For $N\geq5$, up to scalar functions, the nonzero generically singular
+solutions of \eqref{1.1} are precisely the following.
+\begin{enumerate}
+\item On a fixed flag they have the form
+\begin{equation}\label{1.2}
+ K(u)=i_a\big[\xi\id_Q+(u+1/2)H\big]\pi_\ell,\qquad H^2=c\id_Q.
+\end{equation}
+\item They can also be constant matrices $L$ supported on
+$B^*(A)=0$ with $[C,L\otimes L]=0$. Equivalently, either both image
+and row space have pairwise zero wedge product and the induced
+isomorphism between the dual row space and the image is arbitrary,
+or the induced map $\La^2 B\to\La^2 A$ is an exterior isomorphism,
+possibly composed with volume duality in support dimension four.
+\end{enumerate}
+Here $\xi,c$ and $H$ are constant. The two lists can overlap.
+Every generically invertible solution is, up to scalar, of the form
+\begin{equation}\label{1.3}
+ K(u)=\big(\xi^2-\tfrac12(u+\tfrac12)c\big)\id
+        +u\xi\rho(J)+u(u+\tfrac12)\La^2J,\qquad J^2=c\id_V ,
+\end{equation}
+with nonzero determinant polynomial. Conversely these matrices solve
+\eqref{1.1}. In both formulas the identically zero expression is discarded.
+\end{theorem}
+
+\section{Projective reconstruction}
+\begin{lemma}\label{2}
+Let a polynomial bulk on $W^{\otimes2}$ have degree $m$ and satisfy
+$R(0)=aP$ with $a\ne0$, $PR(s)=R(s)P$ and leading coefficient
+$\id$. A nonzero numerical meromorphic solution of
+the second line of \eqref{1.1} is projectively polynomial of degree
+at most $2m(d^2-1)$.
+\end{lemma}
+\begin{proof}
+Fix a generic regular $v_0$ with $Y=K(v_0)\ne0$.
+At $u=v_0$, replacing $K(u)$ by an independent unknown $X$ and
+using $P X_1=X_2P$ gives
+\[
+ X_2\check R(2v_0)Y_2=Y_2\check R(2v_0)X_2,\qquad
+ \check R(s)=P R(s).
+\]
+The second-leg coefficients of $\check R(2v_0)$ span $\End W$
+at generic $v_0$. Indeed the leading coefficient of $\check R(s)$
+is $P$, whose reshaping is invertible. Thus $XMY=YMX$ for every matrix
+unit $M$, which says all two-by-two minors of the pair of vectorized
+matrices vanish. The kernel is exactly $\C Y$.
+
+With $v=v_0$ fixed and $u$ variable, the linear system has rank at
+least $d^2-1$ over $\C(u)$ by that specialization. Its determinant
+minors of size $d^2$ vanish identically because there is a nonzero
+meromorphic solution on an open set. The signed maximal minors of any
+$d^2-1$ independent rows give a polynomial generator with the stated
+bound. Divide by the greatest common divisor of its entries. This
+primitive column never vanishes at a finite point, and the initial
+solution is a scalar meromorphic multiple by taking local ratios.
+The two-variable polynomial identity for this column extends globally.
+\end{proof}
+
+Write $K$ henceforth for the primitive polynomial representative and $L$
+for its leading coefficient. Neither $L$ nor any jet of the original
+meromorphic scalar is needed to construct the representative.
+At $y=0$, multiplying by a flip and using $[R,P]=0$ gives
+$R(2u)(K(u)K(-u))_1=(K(-u)K(u))_2 R(2u)$.
+For generic $u$ the linear system $R(2u)X_1=Y_2R(2u)$ on pairs
+has only common scalars. Its leading system at infinity has that
+property and common scalars always work. Hence
+\begin{equation}\label{2.1}
+ K(u)K(-u)=K(-u)K(u)=f(u)\id,\qquad L^2=\gamma\id.
+\end{equation}
+This version of the scalar product relation allows $f=0$
+\cite{MolevRagoucy2002,Base}. If $K$ is generically singular,
+$f=0$ and $2\rk K\leq d$.
+
+Set $\Omega=\sum_{ij}\rho(E_{ij})\otimes\rho(E_{ji})=\id+P-C$,
+as follows by acting on $ab\otimes cd$. Dividing $R$ by its leading
+scalar and expanding through $u^{-1}$ with $v$ fixed gives
+\begin{equation}\label{2.2}
+ [\Omega L_1+L_1\Omega,K_2(v)]=0 .
+\end{equation}
+The scalar part of the coefficient of $u^{-1}$ drops out, as does
+the subleading coefficient of $K$ acting on the first leg.
+Taking the leading term in $v$ and separating the parts even and odd
+under the flip gives
+\begin{equation}\label{2.3}
+ [C,L\otimes L]=0,\qquad L_1CL_2=L_2CL_1 .
+\end{equation}
+The term with $P$ in the odd part vanishes by \eqref{2.1}.
+There is no double-contraction constraint here. In particular two
+large eigenspaces of opposite signs are allowed at infinity.
+
+
+\section{The symmetry forced by the leading coefficient}
+For $X\in\gl(V)$ let
+$\mathfrak h_L=\{X:\rho(X)L+L\rho(X)=0\}$.
+Taking all first-leg functionals in \eqref{2.2} gives
+\begin{equation}\label{3.1}
+ [\rho(Y),K(v)]=0\quad(Y\in\mathfrak h_L^\perp),
+\end{equation}
+where the perpendicular is for $\tr(XY)$. This is the elementary
+identity between the row space and the annihilator of the kernel
+of a linear map.
+
+If $L$ is invertible, \eqref{2.3} and the Pl\"ucker cone give
+$L=\La^2g$ projectively, by Chow's theorem \cite{Chow,grass}.
+Indeed the matrix and its inverse take decomposable vectors to
+decomposable vectors. As $N\ne4$ there is no correlation, and
+complex linearity rules out a field twist. By \eqref{2.1}
+$g^2$ preserves every two-plane, hence every line.
+We may take $g^2=\id$. Then $\mathfrak h_L^\perp$ contains both
+diagonal blocks for the sign decomposition, since
+$L\rho(X)L^{-1}=\rho(gXg^{-1})$ and $\rho$ is faithful.
+
+Suppose now that $L$ is singular. We recall why only two geometries
+are possible, using just \eqref{2.1} and \eqref{2.3}
+\cite{CompanionI}. Write $I=\im L$, $S=\im L^*$. They are spanned
+by simple elements, since $C$ detects the Pl\"ucker quadrics on squares.
+If two simple elements of $I$ wedge nontrivially, $C(I\otimes I)
+\subset I\otimes I$ puts all six pairs on their joint four-space in
+$I$ by contraction. Adjoining any further generating plane outside
+this space gives all pairs on the sum, by choosing two old vectors
+independent modulo the new plane. Such pairs span all old vectors.
+Applying the transpose argument gives $I=\La^2A$, $S=\La^2 B^*$,
+with equal support dimensions at least four. Indeed
+$C(L\otimes L)$ and $(L\otimes L)C$ vanish simultaneously.
+In the vanishing case each of $I,S$ is a star (all pairs with a fixed
+factor on its support) or the exterior square of a three-space
+\cite{GhorpadePatilPillai2009}.
+
+For $ab\in I$ and $\alpha\in S$ put
+$D(v)=\alpha(a,v)b-\alpha(b,v)a$. The second equation in
+\eqref{2.3} puts
+$(\id\otimes\alpha)C(ab\otimes w)=\alpha(w)ab-\rho(D)w$
+in $I$, since $\alpha(ab)=0$ by $L^2=0$.
+Thus $\im\rho(D)\subset I$ and dually $\im\rho(D^{\mathsf t})\subset S$.
+If any such $D$ is nonzero, we may take $\alpha$ simple too.
+The pairing matrix of the two planes has rank one, so
+$D=a_0\otimes\ell$, $\ell(a_0)=0$. The two spaces then contain
+$a_0\wedge\ker\ell$ and $\ell\wedge\ann(a_0)$ respectively.
+Full exterior squares would have support dimensions at least $N-1$,
+contradicting $\rk(A\to B)\leq1$. The remaining spaces must equal the
+two displayed stars, as larger stars would violate $S(I)=0$.
+If all $D$ vanish, $B^*(A)=0$. In this latter case $L$ is a constant
+solution. Indeed $L_1CL_2=L_2CL_1=L\otimes L$ by the contraction formula,
+so the double contraction follows as well. The isomorphism on full
+exterior supports has the stated form by the same Grassmannian argument,
+including correlation in dimension four.
+
+\begin{lemma}\label{3}
+For singular $L$ the polynomial $K$ has one of the following forms.
+\begin{align}
+ K(u)&=a(u)\id+i_{a_0}M(u)\pi_\ell
+        &&\text{in the full flag case},\label{3.2}\\
+ K(u)&=a(u)\id+\rho(H(u))+Z(u)
+        &&\text{if }B^*(A)=0. \label{3.3}
+\end{align}
+In \eqref{3.3} take a splitting $V=A\oplus D_0\oplus B$,
+where $D_0$ may be zero. Then $H:B\to A$ and
+$Z:\La^2 B\to\La^2 A$ are extended by zero.
+\end{lemma}
+\begin{proof}
+For the flag use the ordered blocks $\C a_0,Q,\C b$, $\ell(b)=1$.
+Since $\rho(X)$ preserves $I$ and $\rho(X)^{\mathsf t}$ preserves
+$S$ whenever $X\in\mathfrak h_L$, $X$ preserves their supports
+and their intrinsic common factors. To justify the support assertion,
+exponentiate $X$ and use naturality of the supports. In the flag case
+this preserves $\C a_0\subset\ker\ell$ and in the other case
+$A\subset A\oplus D_0$. Consequently the entire strictly upper
+block algebra $\mathfrak n$ belongs to $\mathfrak h_L^\perp$.
+
+As a $\GL(V)$-module $\End W$ is the sum of the scalars, the adjoint
+and the irreducible module of highest weight
+$(1,1,0,\ldots,0,-1,-1)$, by the exterior Pieri rule applied to
+$\La^2V\otimes\La^{N-2}V\otimes\det^{-1}$ \cite{FH}.
+In each summand the $\mathfrak n$-invariants are generated by its
+highest vector under the diagonal blocks. Indeed the invariants
+are a completely reducible module for the Levi group. Every Levi
+highest vector there is highest for the whole group, hence unique.
+For \eqref{3.3} the two nonscalar highest vectors are
+$\rho(E_{1N})$ and $e_{12}\otimes e^{N-1,N}$. They generate exactly
+the indicated $H$ and $Z$ spaces, as both end blocks have dimension
+at least two. For \eqref{3.2} they generate the scalar and
+traceless parts of the corner on $Q$ respectively. This proves the
+lemma by \eqref{3.1}.
+\end{proof}
+
+\section{The singular solutions}
+In both triangular forms generic singularity is equivalent to $a=0$.
+For \eqref{3.2} the equation becomes the vector equation on $Q$.
+Indeed the two operations consume two $b$'s and create two $a_0$'s.
+Occupation is preserved by $R$. Thus only inputs in
+$(b\wedge Q)^{\otimes2}$ and outputs in $(a_0\wedge Q)^{\otimes2}$
+can occur. The outer compression is $(x+2)(x\id+P_Q)$.
+On $(b\wedge Q)\otimes(a_0\wedge Q)$ the ordered part of $C$ is
+$\id-P_Q$, whence the middle compression is $y((y+1)\id+P_Q)$,
+and likewise after reversing the order. The full residual thus equals
+$y(x+2)$ times the vector residual at $U=u+1/2$, $V'=v+1/2$
+between the indicated copies of $Q$ \cite{Gombor2025MPS,Base}.
+
+For reference, if $X=M(U)$ and $Y=M(V')$ solve the vector equation,
+the first partial trace of its expansion gives
+$(2U+\dim Q)[X,Y]=0$. Multiplication by the flip then yields
+\begin{equation}\label{4.1}
+ (U-V')(XY\otimes\id-\id\otimes XY)
+ =(U+V')(X\otimes Y-Y\otimes X).
+\end{equation}
+Fix nonscalar $X$ at a generic $U$. Projecting the second factor
+modulo $\langle\id,X\rangle$ puts $Y,XY$ in that span. Thus $X^2$
+is in the span as well. Translating $X$ by half its linear coefficient
+in this quadratic relation gives $H$ with $H^2=c\id$.
+Writing $M(U)=a(U)\id+b(U)H$ yields
+$U a(U)b(V')=V'b(U)a(V')$, giving \eqref{1.2} also when one
+coefficient vanishes identically. Scalar solutions are immediate.
+The converse follows from \eqref{4.1} and commutativity.
+This argument includes the noninvertible cases.
+
+Consider \eqref{3.3} with $a=0$. Scaling $A$ by $t$ assigns
+weights one and two to $\rho(H)$ and $Z$. Since the bulk is equivariant,
+the terms of weights two and four separately show that both solve
+\eqref{1.1}. We first show $Z(u)=z(u)L$. For the $Z$ equation the
+middle permutation term vanishes and the middle $C$ term contracts
+to $Z(u)\otimes Z(v)$, because the supports annihilate each other.
+Cancelling $y(y+1)$ in the polynomial identity leaves
+\begin{equation}\label{4.2}
+ R_A(x)(Z(u)\otimes Z(v))=(Z(u)\otimes Z(v))R_B(x),
+\end{equation}
+where $R_A,R_B$ use the same uniform polynomial on the two end spaces.
+If $L$ has full exterior supports, it intertwines the two bulks in
+tensor square. The first nontrivial coefficient as $u\to\infty$ gives
+$[\Omega_B,\id\otimes L^{-1}Z(v)]=0$. Since the $\rho(E_{ij})$ on
+$\La^2 B$ are independent for $\dim B\geq3$, Schur's lemma proves
+the assertion.
+
+If the image of $L$ is a star $a_1\wedge A$ of dimension at least two,
+$\mathfrak h_L$ preserves $\C a_1$. Equation \eqref{3.1} includes
+all $a_1\otimes\beta$ on $A$ with $\beta(a_1)=0$. They act trivially
+on the input $\La^2 B$, so the image of $Z$ lies in their joint kernel
+$a_1\wedge A$. The same reasoning on the dual applies to the row
+star. For a plane space or a one-dimensional star the whole exterior
+square on that support already has zero wedge product.
+Thus the $C$ terms on both sides of \eqref{4.2} vanish, and the
+flip gives $Z(u)\otimes Z(v)=Z(v)\otimes Z(u)$. This again proves
+proportionality, since $L$ is the leading coefficient of $Z$.
+
+If $H$ is nonzero, it too is projectively constant.
+For a fixed $0\ne w\in A\oplus D_0$ restrict the equation for
+$\rho(H)$ to $(w\wedge V)^{\otimes2}$. The bulk there is a scalar
+times the vector matrix. The induced map is $H$ modulo $\C w$,
+extended by zero, and its image lies in its common kernel.
+Equation \eqref{4.1} forces proportionality for every two values
+after this quotient. If $D_0\ne0$, use $w\in D_0$. Otherwise
+$\dim A\geq3$ since a two-dimensional support would force both
+supports to have dimension two and $N=4$. Two independent maps
+$H_1,H_2$ would remain independent modulo some line in $A$.
+Indeed choose a vector where their values are independent and take
+a line outside their span. If every pair of values is dependent,
+independent maps must have the same one-dimensional image, by
+applying the condition to sums of vectors, and any other line works.
+Hence $H(u)=h(u)H_0$. The constant equation at $y=0$ gives
+$\rho(H_0)^2=2\La^2 H_0=0$, since $H_0^2=0$ and $\rho(H_0)$
+is nilpotent. Thus $H_0$ has rank one.
+
+
+Write $H_0=a_1\otimes\ell_1$ with $a_1\in A$, $\ell_1\in B^*$.
+The weight-one component of \eqref{3.1} commutes separately with
+the block-diagonal elements of $\mathfrak h_L^\perp$. More explicitly,
+$\mathfrak h_L$ is invariant under the block torus because $L$ is
+homogeneous. For every $X:A\to B$, trace duality gives
+$[X,H_0]\in\mathfrak h_L$, since this commutator is block diagonal.
+Take $Xa_1=0$ and let $\ell_1X$ range over $\ann_A(a_1)$.
+Anticommutation then gives $\rho(a_1\otimes\ell_1 X)L=0$.
+Thus $\im L\subset a_1\wedge A$. Taking $\ell_1X=0$ instead gives
+$\im L^*\subset\ell_1\wedge B^*$ dually.
+Consequently both terms in \eqref{3.3} lie in the same fixed
+flag corner for $a_1,\ell_1$, and the vector argument applies.
+If $H=0$, the solution is already projectively constant. This proves
+the singular part of theorem~\ref{1} and excludes motion of the
+generic image or kernel.
+
+\section{The generically invertible solutions}
+Suppose first that $L$ is invertible. For the sign splitting $V=A\oplus B$,
+equation \eqref{3.1} makes $K$ scalar on each nonempty summand
+$\La^2 A$, $A\otimes B$, $\La^2 B$. If one sign is absent the solution
+is scalar. Otherwise divide by the middle eigenvalue. Restricting to
+pairs with a common vector as above gives the other two ratios
+\begin{equation}\label{5.1}
+ \frac{\alpha+u}{\alpha-u},\qquad
+ \frac{\beta+u}{\beta-u}.
+\end{equation}
+A missing summand is omitted. A ratio on a present summand tends to
+$-1$ because of the leading signs.
+
+When both extreme summands occur, take two vectors of each sign.
+On the six ordered complementary pairs choose shuffle signs so that
+$C=\mathbf e\mathbf e^{\mathsf t}$ with $\mathbf e=(1,\ldots,1)^{\mathsf t}$
+and $P$ reverses the order. Put the $AA$ pair first, $BB$ last.
+After multiplication by $(\alpha-u)(\beta-u)$ at $u$ and the same
+factor at $v$, the first-row entries of the residual in columns two
+through five are
+\[
+ 4uv(v-\alpha)(u-\beta)(u-v)(u+v)(\alpha+\beta+1).
+\]
+Thus $\alpha+\beta=-1$. Choosing $\xi=\alpha+1/2=-\beta-1/2$
+gives \eqref{1.3} with $J$ equal to $+1$ on $A$ and $-1$ on
+$B$. If only one ratio occurs the unused parameter can be set by the
+same relation.
+
+The formula agrees with the projected product in ordinary boundary
+fusion \cite{MezincescuNepomechie1992}. For a related construction
+with bound-state projectors see \cite{NepomechiePimenta2015}. Specifically put $A_-=(1-P_V)/2$,
+$D(t)=\xi\id+tJ$, $D_\pm=D(u\pm1/2)$.
+The elementary projected product on $V^{\otimes2}$ is
+\begin{equation}\label{5.2}
+ A_- (D_+)_1 r(2u)(D_-)_2 A_-=(2u-1)K(u)A_-,
+\end{equation}
+where $K$ is \eqref{1.3} on $W$. As an independent direct check,
+on a four-set with two signs of each kind the other nontrivial first-row
+entry, in column six, is
+$8uv(\alpha-\beta)(u-v)(u+v)(\alpha+\beta+1)$.
+Interchanging the end indices and permuting the middle complementary
+pairs gives the remaining end rows and columns (transposition negates
+the residual). The middle block is skew and invariant under the
+transitive group of complementary-pair permutations and flips, so it
+vanishes. For a three-to-one split the six diagonal entries on the
+first leg alternate between two values on complementary partners.
+Writing $F$ for the projection onto the three occurrences of the
+exceptional vector, $PFP=\id-F$ and
+$CFC=3C$. On the two-dimensional space of vectors constant on each
+group of three, $C=3(\id+P)$ and $R(s)=(s-1)(s\id-2P)$.
+On the two sum-zero spaces $C=0$ and $R(s)=(s+2)(s\id+P)$.
+The diagonal two-value equation on each pair of exchanged spaces is
+the same ratio equation, independent of the nonzero coefficient of $P$.
+All other weight spaces are scalar or have a common vector.
+This proves the identity for semisimple $J$. For $J^2=0$ choose
+a basis of length-two and length-one Jordan chains. Replace each
+length-two block by
+$\left(\begin{smallmatrix}t&1\\0&-t\end{smallmatrix}\right)$ and
+each singleton by $t$. The polynomial identity specializes to $t=0$,
+proving sufficiency in all cases, including singular limits.
+
+We next show that no other invertible family has singular $L$.
+In lemma~\ref{3} divide by the nonzero scalar term. Grade the
+flag by scaling $\C a_0$ and the other case by scaling $A$. Then
+$K=\id+K^{(1)}+K^{(2)}$, with the last term absent for a flag.
+The linearization at $\id$ will determine the first term and the
+freedom in the second.
+
+\begin{lemma}\label{4}
+Modulo scalar operators the solutions of the linearized equation
+at $\id$ are exactly $u\rho(X)$ for $X\in\sll(V)$.
+\end{lemma}
+\begin{proof}
+The three bulk eigenspaces are the symmetric complement to $\La^4V$,
+the alternating space and $\La^4V$, in that order. The eigenvalues
+and flip signs are
+\[
+ r_0=(s+1)(s+2),\qquad r_1=(s-1)(s+2),\qquad
+ r_2=(s-1)(s-2),\qquad (\epsilon_0,\epsilon_1,\epsilon_2)=(1,-1,1).
+\]
+For a first-order term $T$ write $T_{pq}$ for the $p,q$ block of
+$T\otimes\id$. Expansion gives
+\begin{align*}
+ 0={}&(r_p(x)r_q(y)-r_p(y)r_q(x))T_{pq}(u)\\
+ &+\epsilon_p\epsilon_q(r_p(x)r_p(y)-r_q(x)r_q(y))T_{pq}(v).
+\end{align*}
+The map $T\mapsto T_{10}$ is injective modulo scalars. On $w\otimes w$
+for every decomposable $w$ its vanishing says $Tw$ is proportional
+to $w$. Coordinate pairs and sums with a common index imply scalarity.
+This block forces $T(u)=uT_0$ modulo scalars. In the $02$ block
+the remaining coefficient is $24uv(u-v)(u+v)$.
+The map $T_0\mapsto (T_0)_{02}$ kills scalars and $\rho(\sll(V))$,
+since the total Lie action preserves the channels and both signs are
+positive. It is nonzero on the remaining irreducible summand. For
+$T_0=e_{12}\otimes e^{N-1,N}$ apply it to $j(e_1e_2e_{N-1}e_N)$
+to obtain $e_{12}\otimes e_{12}$. This proves necessity by the
+decomposition in lemma~\ref{3}. The adjacent blocks give
+the same linear dependence and the equal-channel blocks vanish.
+Alternatively the rank-one nilpotent $X$ case follows by differentiating
+\eqref{1.3} with $J=tX$, and these $X$ span $\sll(V)$.
+\end{proof}
+
+In weight one the linearization is homogeneous, so $K^{(1)}=u\rho(J)$
+for a fixed map from the unscaled to the scaled space, with $J^2=0$.
+For a flag this forces $J$ to be a multiple of $a_0\otimes\ell$.
+Formula \eqref{1.3} with $\xi=1$ has exactly this weight-one
+term. Subtract its equation in weight two. The quadratic term in
+weight one cancels, leaving a homogeneous linearization in weight two.
+No scalar or adjoint operator has that weight, so the difference
+vanishes by lemma~\ref{4}. This completes theorem~\ref{1}.
+
+
+\section{The orthogonal case and the two smaller exterior squares}
+For $N=3$ one simply uses the vector argument of \eqref{4.1} on
+$W$, without the shift. For $N=4$ the wedge pairing on $W$ is a
+nondegenerate symmetric form and $C$ is its contraction and reinsertion.
+We give the orthogonal calculation in its natural dimension, both to
+treat this case and to isolate the assumption which fails at $N=5$.
+
+Let $U$ be an orthogonal space of dimension $d\ge5$ over $\C$,
+$\sharp$ the adjoint for its symmetric form, and $C_U$ contraction
+followed by insertion of the inverse form. In this section put
+\[
+ \kappa=d/2-1,\quad s_0=(\kappa-1)/2,\qquad
+ R_U(s)=s(s+\kappa)\id+(s+\kappa)P-s C_U .
+\]
+For a totally isotropic two-plane $A$ let $i:A\to U$ denote inclusion
+and $\pi:U\to A^*$ restriction of the pairing. Use bases of $A$ and
+$A^*$ dual to each other and let $J_2:A^*\to A$ have matrix
+$\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$.
+
+\begin{theorem}\label{5}
+The nonzero generically singular numerical meromorphic solutions for
+$R_U$ are, up to scalar, precisely
+\begin{equation}\label{6.1}
+ L,\quad L^2=0,\quad L^\sharp=\pm L,
+ \qquad\text{or}\qquad
+ i J_2\big[\xi\id+(u+s_0)H\big]\pi,\quad H^2=c\id_{A^*}.
+\end{equation}
+The generically invertible solutions consist of the identity and the
+following families with nonzero determinant polynomial.
+\begin{align}
+ &\tfrac14\tr(L)\id+uL,\qquad L^\sharp=L,\quad L^2=\id ,
+ \label{6.2}\\
+ &\xi\id+uL,\qquad L^\sharp=-L,\quad L^2=c\id ,
+ \label{6.3}\\
+ &\big(\lambda^2-\eta(u+s_0)^2\big)\id+
+       2\lambda uT+2u(u+s_0)T^2,\qquad
+ T^\sharp=-T,\quad\rk T=2,\quad\eta=\tfrac12\tr T^2 .
+ \label{6.4}
+\end{align}
+\end{theorem}
+
+The diagonal and two-channel families have precedents in
+\cite{ArnaudonEtAl2003,MacKayShort}. The proof below does not require
+diagonality, an invertible limit at infinity or a nonzero scalar
+product with the opposite argument.
+
+\begin{proof}
+Use lemma~\ref{2} and \eqref{2.1}. With $L$ now denoting
+the leading coefficient, the asymptotic equations are
+\eqref{2.2} with $\Omega=P-C_U$, and \eqref{2.3} with $C_U$.
+In orthonormal coordinates the second part of \eqref{2.3} equates
+the tensor squares of the vectorizations of $L,L^{\mathsf t}$, so
+$L^\sharp=\pm L$. Conversely a constant square-zero matrix with either
+adjoint sign solves the full equation. Indeed the scalar-square and
+single-contraction equations hold, and the double contraction is
+$(\tr L)[C_U,L_2]=0$. The constant expansion in
+\cite{CompanionI} works with $2$ replaced by $\kappa$ in the bulk.
+The tensor $P-C_U$ pairs the orthogonal Lie algebra with itself by
+a nonzero multiple of the trace pairing. Thus $K(u)$ commutes with
+the perpendicular in $\mathfrak{so}(U)$ of
+$\{X\in\mathfrak{so}(U):XL+LX=0\}$.
+
+Suppose first that $L$ is invertible, normalized to $L^2=\id$.
+If it is skew, the two opposite eigenspaces are dual isotropic
+spaces. The perpendicular includes the diagonal general linear
+Lie algebra acting on these spaces by the standard and dual
+representations. Hence $K$ is scalar on each. A pair of mutually
+orthogonal eigenvectors of opposite signs eliminates $C_U$ and
+gives the vector ratio in \eqref{5.1}, giving
+\eqref{6.3}. Sufficiency follows by expansion. The constant
+$L$ solves by its zero trace, and the term linear in $L$ vanishes
+for $uL$ by the channel computation below.
+
+If $L$ is self-adjoint, with positive and negative sign dimensions
+$p,d-p$, the commuting algebra contains the two orthogonal Lie
+algebras. When neither dimension is two, each nonempty block is
+scalar by irreducibility, including a one-dimensional block.
+If both occur the vector ratio gives $K=w\id+uL$.
+On the span of $e_i\otimes e_i$ in an orthonormal eigenbasis
+$R_U(x)=(x+1)(x+\kappa)\id-x\mathbf e\mathbf e^{\mathsf t}$,
+where $\mathbf e$ is the column of ones. The residual entry with
+row of sign $+$ and column of sign $-$ equals
+$-4uvxy(p-\kappa-1-2w)$. The same-sign entries vanish by permutation
+symmetry and skew transposition. The other weight spaces obey the
+vector equation, giving exactly \eqref{6.2}.
+
+When one sign space is a two-plane, take its two isotropic basis
+vectors $e_+,e_-$ with pairing one. The commutant is diagonal on these
+lines and scalar on their orthogonal complement. Relative to that
+scalar the two ratios are $(a+u)/(a-u)$ and $(b+u)/(b-u)$ by pairing
+each line with a vector in the complement. On the basis
+$e_+\otimes e_-,e_-\otimes e_+,\sum_j w_j\otimes w_j$,
+where the $w_j$ are an orthonormal basis of the complement, the flip
+exchanges the first two vectors and $C_U=(1,1,1)^{\mathsf t}(1,1,2\kappa)$.
+Clear the common denominators at both arguments. The three upper
+entries of the residual, in order $12,13,23$, equal
+\[
+ 4\kappa uvxy(a+b+\kappa-1)
+ \big(a-b,\ 2(v-a)(u-b),\ 2(u-a)(v-b)\big).
+\]
+The diagonal vanishes and the lower entries are fixed by weighted
+skew transposition in these coordinates. On the complementary sectors
+contraction either vanishes or both boundaries are scalar.
+Thus $a+b=1-\kappa$. Taking $a=-s_0+\lambda,b=-s_0-\lambda$
+gives \eqref{6.4} for $T$ with eigenvalues $1,-1,0$
+on the indicated spaces. A rank-two skew map is a simple bivector.
+The ones supported on nondegenerate planes have this form up to
+scale, and are dense by varying the two factors. Homogeneity in
+$\lambda,T$ and polynomial continuation prove sufficiency also for
+degenerate planes.
+
+
+For singular $L$ set $r=\rk L$. The image $A$ is isotropic and the
+kernel is $A^\perp$. In Witt coordinates $U=A\oplus D_0\oplus A^*$
+only the upper right block $M$ of $L$ survives, with
+$M^{\mathsf t}=\pm M$ invertible. The Lie anticommutant preserves the
+flag and its $A$ block $X$ satisfies $XM=MX^{\mathsf t}$.
+Trace duality therefore puts all the matrices
+\[
+ \begin{pmatrix}0&W&Z\\0&0&-W^{\mathsf t}\\0&0&0\end{pmatrix},
+ \quad Z^{\mathsf t}=-Z,
+ \qquad
+ \operatorname{diag}(Y,0,-Y^{\mathsf t}),\quad YM+MY^{\mathsf t}=0
+\]
+in the perpendicular. Here $D_0$ has orthonormal coordinates.
+
+For $r\ge2$, commuting with the strictly upper matrices leaves just
+a scalar and an arbitrary upper right block. In fact the joint kernel
+and sum of images give $A$ and $A^\perp$, respectively.
+When $D_0\ne0$, intertwining all $W$ forces equal scalar diagonal
+blocks, and the two adjacent blocks $B,F$ satisfy
+$-BW^{\mathsf t}=WF$ for every $W$. Taking $W$ with one row nonzero
+gives $B=F=0$. If $D_0=0$ then $r\ge3$. Intertwining all skew
+$Z$ forces the first diagonal block to preserve every two-plane by
+their images, and the other diagonal block is then the same scalar.
+For $r\ge3$ the stabilizing $Y$ act irreducibly on $A$ in both
+adjoint types, so the upper right block is proportional to $M$.
+
+When the scalar vanishes identically, this already gives a constant
+for $r\ge3$. For $r=2$ use the whole upper right block $J_2 M(u)$.
+As in the flag calculation, only $(A^*)^{\otimes2}\to A^{\otimes2}$
+contributes. Conjugating the retained middle contraction by $J_2$
+on the converted leg gives $\id-P$ in dimension two, by the identity
+for the alternating area form. The residual in these coordinates is
+$y(x+\kappa)$ times the vector residual with arguments shifted by
+$s_0$. This proves \eqref{6.1} on this block.
+
+For $r=1$ write $A=\C a$, choose its dual isotropic vector $b$,
+and put
+\[
+ L_a z=a(a,z),\qquad T_w z=w(a,z)-a(w,z),\qquad w\in D_0 .
+\]
+All $T_w$ commute with one another. Their common commutant is spanned
+by $\id$, the $T_w$ and $L_a$. Indeed $b$ is cyclic for them, and
+these displayed operators send $b$ onto a basis as $w$ ranges over
+a basis. Thus $K$ has a scalar part and two upper terms $T_{w(u)}$
+and $l(u)L_a$ of weights one and two under scaling $a,b$ inversely.
+If the scalar part vanishes, the weight-two equation says
+$T_{w(u)}$ itself solves. On $z\otimes z'$ for distinct orthonormal
+basis elements in $D_0$, the $a\otimes a$ coefficient after cancelling
+$y(y+\kappa)(x+\kappa)$ is
+\[
+ (w(u),z)(w(v),z')-(w(u),z')(w(v),z).
+\]
+Thus a nonzero $w(u)$ has a fixed direction $w_0$. The constant
+$T_{w_0}$ must have scalar square, so $T_{w_0}^2=-(w_0,w_0)L_a=0$.
+The whole family is supported on the isotropic two-plane
+$\langle a,w_0\rangle$ and the previous reduction applies.
+
+It remains to treat a nonzero scalar part for singular $L$. Divide
+by it. The linearization at $\id$ modulo scalars has precisely the
+form $uT$, $T^\sharp=-T$. Indeed the calculation of
+lemma~\ref{4} uses the same three eigenvalues with $2$ replaced
+by $\kappa$. In its $10$ block one tests $w\otimes w$ with $w$
+isotropic. A matrix preserving every isotropic line is scalar, since
+the isotropic quadric is irreducible and spans. The $02$ coefficient
+is $8(\kappa+1)uvxy$, and that block detects exactly the symmetric
+traceless part, by applying $T_1$ to the inverse form.
+The adjacent blocks vanish for $uT$ and the $20$ block then vanishes
+as well. For $r\ge2$ the upper right block has a single positive
+weight, so it is $uT$ with $T^2=0$. This is \eqref{6.3}.
+For $r=1$ weight one gives $uT_w$ for fixed $w$. The weight-two
+part is unique, since a difference would be a symmetric traceless
+solution of the linearization. Formula \eqref{6.4} with
+$\lambda=1$ and $T=T_w/2$ gives it, namely $u(u+s_0)T_w^2/2$.
+If $w=0$ the weight-two part vanishes. This exhausts the possibilities.
+\end{proof}
+
+\subsection{Translation back to the four-dimensional exterior square}
+Now $d=6$, $\kappa=2$, $s_0=1/2$. Every isotropic two-plane in $W$
+is a star $a\wedge\ker\ell$. Its orthogonal covectors correspond to
+$\ell\wedge\ann(a)$. The alternating identification of the two
+quotients in \eqref{6.1} is, up to scale, the map in
+\eqref{1.2} with identity on $Q$. This follows by wedging
+$a\wedge z$ with $b\wedge z'$ for $\ell(b)=1$, which gives the
+area pairing on $Q$. Thus one adds to the singular flag list only
+the constant self-adjoint rank-three square-zero maps. Their images
+are maximal isotropic, with two rulings under $\SL_4$.
+
+The invertible list is \eqref{1.3} together with
+\eqref{6.2} for sign dimensions $1,5$ or $3,3$.
+Indeed a nondegenerate two-plane has isotropic generators $w,w'$
+with $w\wedge w'\ne0$. They are simple and define complementary
+two-planes in $V$, so the corresponding three eigenvalues are
+those of \eqref{1.3} for a $2+2$ splitting. A skew involution
+has complementary maximal isotropic eigenspaces, one of each ruling.
+They correspond to a line and a complementary three-space in $V$,
+giving the $1+3$ splitting and a single free ratio.
+For a skew square-zero map use $\mathfrak{so}_6=\rho(\sll_4)$.
+A rank-two skew square-zero map has isotropic image a two-plane
+and is proportional to $i_a\pi_\ell=\rho(a\otimes\ell)$ there.
+A rank-two skew map with nonzero nilpotent square has the form
+$T_w$ above with $(w,w)\ne0$. Up to scalar it is conjugate to
+$\rho(J)$ for $J^2=0$ of rank two on $V$. Indeed the isotropic
+line and a vector of given nonzero length in its orthogonal quotient
+are transitive data under $\mathrm{SO}_6$, and this representative
+has square $2\La^2J\ne0$ and rank two. It yields exactly the
+quadratic nilpotent specialization of \eqref{1.3}.
+
+
+\section{Reconstruction at prescribed points}
+The generic base point in lemma~\ref{2} can be made precise.
+A projective value always means the value of a primitive representative,
+including at a zero or pole of a common scalar. A projective first jet
+is its value and derivative modulo multiplication by a local scalar unit.
+
+\begin{proposition}\label{6}
+For an exterior square in ambient dimension $N\ge4$ a single projective
+value determines the whole projective solution at any finite base point
+$t\notin\{0,-1/2\}$. Both exclusions are necessary. At every finite
+base point the projective first jet suffices. Within the generically
+singular class only $-1/2$ needs a derivative, and within the generically
+invertible class only zero needs one.
+\end{proposition}
+\begin{proof}
+For $s=2t$ the flip in the reconstruction test gives
+\[
+ \check R(s)=s(s+1)P+2\id+s\Omega .
+\]
+The map $M\mapsto\tr_1((M\otimes\id)\check R(s))$ acts on the
+scalar, adjoint and remaining irreducible summands in $\End W$ by
+\begin{equation}\label{7.1}
+ (s+N)(s+N-1),\qquad s(s+N-1),\qquad s(s+1),
+\end{equation}
+respectively. This follows from
+$\tr_W(\rho(X)\rho(Y))=(N-2)\tr(XY)+\tr X\tr Y$.
+When $s\ne0,-1$, only the first two factors can vanish.
+For a pair $X,Y$ satisfying the diagonal test, every entry of
+$XMY-YMX$ as a functional of $M$ is represented by a difference
+of two rank-one matrices. It annihilates the image of the trace map,
+so its representing matrix belongs to $\rho(\gl_N)$.
+For $N\ge5$ this forces zero. Indeed a nonscalar $D$ admits $v,Dv$
+independent. Projecting $\rho(D)(v\wedge V)$ modulo $v$ gives rank
+$N-2$ already. A nonzero scalar has rank $d$.
+Thus all the two-column minors vanish, even at the last two roots
+in \eqref{7.1} coming from $s=-N,1-N$.
+
+For $N=4$ the representing matrix has the form $c\id+A$ with
+$A^\sharp=-A$. Adding its adjoint gives rank at most four, so
+$c=0$. Hence $XMY=YMX$ for every self-adjoint $M$. In orthonormal
+coordinates take $M=ww^{\mathsf t}$. For generic $w$, if $X,Y$ are
+nonzero, both $Xw,Yw$ and $X^{\mathsf t}w,Y^{\mathsf t}w$ are
+proportional pairs. If one map has rank at least two, applying this
+to sums shows proportionality of the maps. In rank one, both their
+image and row lines agree. This finishes the single-value proof by
+the rank argument of lemma~\ref{2}.
+
+At $t=0$ every solution with invertible generic rank has invertible
+primitive value. In \eqref{1.3} the raw value is scalar and,
+if zero, $c\ne0$, $\xi^2=c/4$. The three eigenvalue formulas below
+then have a common simple zero on every present sector. The other
+families have the same assertion directly. Thus the two generic rank
+classes are distinguished at zero. For a nonconstant singular family,
+$M_0=\xi\id+H/2$ on the flag quotient has nonscalar square because
+$\xi\ne0$ and $H$ is nonscalar. In particular the value is not a
+constant solution by the quotient test. Some image and row generators
+have nonzero contraction, since $M_0^2\ne0$. This recovers the flag:
+for $az$ in the image and $\ell\wedge p$ in the row space the
+contraction is proportional to $p(z)a\otimes\ell$.
+The coefficient of $M_0$ in $M_0^2$ is $2\xi$, uniquely determining
+$H$ in the same scale. This proves singular uniqueness at zero.
+
+For invertible generic rank and nonscalar primitive value $Y$ at zero,
+the lists give degree at most one. Two linear representatives with the
+same projective jet take the form $Y+uA$ and $Y+u(A+cY)$.
+The scalar product identity gives $[A,Y]=0$ and forces both squares
+of the slopes to be scalar. If $c\ne0$, then $AY$ is scalar, and both
+curves are constant projectively. For scalar value normalize $Y=\id$.
+Write $B=\check R(u)$ and $Z=K'(0)$. The equation differentiated in
+$v$ at zero requires an unknown value $X$ at $u$ to satisfy
+\[
+ X_2(2B'B^{-1}+B Z_2 B^{-1})
+  =(2B^{-1}B'+B^{-1} Z_2 B)X_2 .
+\]
+The scalar ambiguity in $Z$ cancels. An invertible solution over
+$\C(u)$ exists, so uniqueness up to scalar follows if the second-leg
+commutant of the left parenthesis is scalar. At $u=0$ it is
+$P+\Omega+Z_2$. The traceless first-leg contractions span all
+traceless matrices, by the two nonscalar slopes in \eqref{7.1}.
+The commutant is therefore scalar also at generic $u$.
+
+At $t=-1/2$ singular solutions give square-zero values. A nonconstant
+one gives $i_a\pi_\ell$ up to scale, recovering the flag. A derivative
+then recovers $H/\xi$ modulo a scalar. Two scalar-square matrices
+differing by a nonzero scalar are themselves scalar, proving uniqueness
+including a possible constant competitor.
+
+At this same point a generically invertible solution gives a nonnilpotent
+value. To check uniqueness, scalar curves can be separated immediately.
+For nonscalar $J$ in \eqref{1.3} with $\xi\ne0$ the value is
+projectively $\rho(D)$ with $D=\id-J/\xi$. The relation
+$D^2=2D+\text{scalar}$ fixes the scale of $D$ uniquely. If $\xi=0$,
+normalize $c=1$ and remove the common factor $u+1/2$.
+The value is projectively $\id+\La^2 J$, whose nonzero eigenvalue
+can be set to two, recovering the full formula. If both signs have
+multiplicity at least two, this value is outside $\rho(\gl_N)$:
+on two indices of each sign the diagonal pair sums do not agree.
+If one multiplicity is one, its preimage under $\rho$ is a nonscalar
+involution with zero linear coefficient in its quadratic relation.
+Thus there is no overlap with the previous reconstruction.
+In dimension four the two extra cases of \eqref{6.2} have
+invertible nonscalar self-adjoint values. Their multiplicities distinguish
+them, and their spectral projections recover the solution.
+They are outside $\C\id+\mathfrak{so}_6$, and the nonscalar
+$\xi=0$ case has deficient rank here.
+
+Finally $\id$ and a nonconstant nilpotent deformation
+$\id+u\rho(J)$ with $J$ of rank one and square zero agree at zero.
+At $-1/2$ all flag families with $\xi=1$ on a given flag agree.
+These examples prove sharpness.
+\end{proof}
+
+The argument is compatible with local rank factorizations. On a patch
+of constant rank $r$, use an invertible $r$-minor to write $K=A B$
+with $A$ a column frame and $B$ a row frame. The projective coordinates
+of $\La^r A$ and $\La^r B$ describe the two moving spaces.
+In the singular list they are constant on the generic patch, so
+$A'$ and $B'$ change the frames internally. Equivalently every
+nonzero $\La^r K(u)$ is proportional to a fixed matrix there.
+At a drop one uses the primitive entries before evaluating a lower
+minor. For an arbitrary regular base point, the Taylor constraints are
+obtained without dividing by the bulk. Writing $F(u,v;X,Y)$ for
+the difference in \eqref{1.1}, the first one is
+\[
+ (\partial_v F)(u,t;K(u),K(t))+
+        F(u,t;K(u),K'(t))=0
+\]
+with partial derivative on the two bulk factors only. Higher ones
+follow by the product rule. The diagonal specializes to a tautology
+when $X=Y$. Its use above keeps one matrix independent.
+
+For clarity, let $E_0,E_1,E_2$ be the channel projections in
+lemma~\ref{4}. At $s=1,-1,2,-2$ the images of $R(s)$ are,
+respectively, the channels indexed by
+$\{0\},\{1,2\},\{0,1\},\{2\}$.
+At $x=s$ put $A=K_1R(y)K_2$, $D=K_2R(y)K_1$.
+The exact conditions are $r_i(s)E_i A E_j=r_j(s)E_i D E_j$.
+In particular $A$ preserves the kernel and $D$ the image of $R(s)$.
+At $y=s$ the identity reads
+\[
+ \sum_{j:r_j(s)\ne0} r_j(s)
+ \big(R(x)K_1 E_j K_2-K_2 E_j K_1R(x)\big)=0 .
+\]
+If $R(x),K_1,K_2$ are invertible it identifies
+$R(x)K_1\im R(s)=K_2\im R(s)$. The displayed sum remains valid
+without invertibility. These restrictions use primitive matrices,
+including when the original scalar normalization has a zero or a pole.
+
+
+\section{Ranks at generic and exceptional parameters}
+\begin{corollary}\label{7}
+The generic ranks for $N\geq5$ coincide with the constant ranks,
+\[
+ \{0,\ldots,\lfloor(N-2)/2\rfloor\}
+ \ \cup\ \{\tbinom m2:3\leq m\leq\lfloor N/2\rfloor\}
+ \ \cup\ \{N-2,d\}.
+\]
+For $N=5$ every nonzero singular solution has a fixed flag, and the
+generic ranks including zero and the invertible case are $0,1,3,10$.
+For $N=6$ the list is $0,1,2,3,4,15$. The rank-three exterior square
+of a rank-three square-zero map has no flag of the form \eqref{1.2}.
+\end{corollary}
+\begin{proof}
+In \eqref{1.2} either $\xi\ne0$, giving invertibility on $Q$ at
+$u=-1/2$, or the solution is projectively constant. The other ranks
+follow from the support dimensions \cite{CompanionI}. Explicitly,
+two rank-$t$ stars require $2(t+1)\leq N$ and full exterior isomorphisms
+require $2m\leq N$. A three-space paired with a rank-three star requires
+$N\geq7$ and adds no rank. Matching bases on disjoint coordinate supports
+gives all these examples. In dimension five the only nonzero
+annihilating-support case has rank one. Write it as
+$ab\otimes(\ell\wedge p)$ with both forms annihilating $a,b$.
+On $Q$ the required $H$ is $[z]\mapsto[b]p(z)$ with $H^2=0$.
+In dimension six the plane space has no common factor.
+\end{proof}
+
+In the two smaller exterior cases the respective generic rank sets are
+$\{0,1,3\}$ and $\{0,1,2,3,6\}$. In dimension three the vector
+eigenvalues for a semisimple slope are $\xi\pm u h$, with their
+ordinary multiplicities. A nilpotent slope with $\xi\ne0$ gives no
+finite drop. In dimension four the extra symmetric family with
+$\tr L=-4$ has eigenvalues $-1+u,-1-u$ of multiplicities one and
+five. The balanced extra family is constant projectively.
+
+For a primitive nonconstant flag family with $c\ne0$ write $H$ with
+eigenvalues $\pm h$, $h^2=c$, of multiplicities $p,q>0$.
+At $u=-1/2-\xi/h$ the rank is $q$, and at $u=-1/2+\xi/h$ it is $p$.
+Here $\xi\ne0$ by nonconstancy. For $H^2=0$ and $\xi\ne0$ the rank
+is constant at finite points, while the leading rank at infinity can
+be smaller. These statements account for all finite drops of the
+singular families up to the common scalar.
+
+For \eqref{1.3} with $c\ne0$ divide $J,\xi$ by a square root
+of $c$ and use $p,q$ for the dimensions of the two eigenspaces of
+the rescaled $J$. With $\xi$ now rescaled, the three eigenvalues are
+\[
+ (\xi+u)^2-\tfrac14,\qquad \xi^2-(u+\tfrac12)^2,\qquad
+ (\xi-u)^2-\tfrac14
+\]
+with multiplicities $\binom p2,pq,\binom q2$.
+At any finite point subtract the minimum vanishing order among the
+present eigenvalues from all their orders. Sum the multiplicities
+whose resulting orders are zero. This gives the exact primitive rank
+even at coincident roots or when a summand is absent.
+For $c=0$ a generically invertible family has $\xi\ne0$ and is triangular
+with constant nonzero diagonal in a Jordan basis of $J$. At infinity
+one takes the rank of the highest nonzero coefficient after common
+scalar removal. Restoring a scalar meromorphic function introduces its
+own zeros and poles. At a pole the rank of the first Laurent coefficient
+is the primitive value rank, while the meromorphic matrix has no finite
+value there.
+
+For example $\xi=1$, $H=\operatorname{diag}(1,-1,-1)$ on $Q$ in
+dimension five gives ranks two and one at $-3/2$ and $1/2$ respectively.
+In ambient dimension four the diagonal examples of
+\cite{ArnaudonEtAl2003,Base} have generic rank six but attain four
+and five separately. In lexicographic wedge order their three entries
+(first, middle repeated four times, last) are
+\[
+ (1-2u,1+2u,1-2u),\qquad
+ ((1+u)(2+u),(1-u)(2+u),(1-u)(2-u))
+\]
+at the respective test points $1/2$ and $-1$.
+The channel dimensions at $N=5$ are $50,45,5$, whereas for the
+orthogonal vector of dimension ten they are $54,45,1$.
+An orthogonal vector classification would therefore use a different
+equation.
+
+\section{Conclusion}
+Regularity at the diagonal makes a single generic boundary value
+sufficient for projective reconstruction. With an exterior square the
+only universal exceptions in dimension at least four are zero and
+$-1/2$. A first derivative resolves them. The coefficient at infinity
+then forces a fixed support, and the grading separates the remaining
+terms. Every genuine spectral dependence in the singular branch lies
+on a flag with a half-unit shift. This gives a degree-one bound there
+and a degree-two bound for the full numerical equation. These statements
+concern the ordinary reflection of two identical exterior-square lines.
+They leave operator-valued boundaries and different incoming and
+outgoing representations outside their scope.
+
+\begin{thebibliography}{99}
+
+\bibitem{ArnaudonEtAl2004}
+D.~Arnaudon, J.~Avan, N.~Cramp\'e, A.~Doikou, L.~Frappat and E.~Ragoucy,
+General boundary conditions for the $sl(N)$ and $sl(M|N)$ open spin chains,
+J. Stat. Mech. \textbf{2004} (2004) P08005. \arx{math-ph/0406021}.
+
+\bibitem{Gombor2020}
+T.~Gombor, On the classification of rational $K$-matrices,
+J. Phys. A \textbf{53} (2020) 135203. \arx{1904.03044}.
+
+\bibitem{Gombor2025MPS}
+T.~Gombor, Derivations for the MPS overlap formulas of rational spin chains,
+JHEP \textbf{10} (2025) 035. \arx{2505.20234}.
+
+\bibitem{Base}
+\emph{Singular Yangian intertwiners and recursive exterior boundary fusion},
+research manuscript and accompanying exact certificates (6 December 2026), unpublished.
+
+\bibitem{CompanionI}
+W.~Zeng,
+\href{https://fresent2.github.io/papers/constant-exterior-reflections/}{\emph{Constant reflections on exterior squares}}, preprint (2026).
+
+\bibitem{Poulain2017}
+L.~Poulain d'Andecy, Fusion formulas and fusion procedure for the Yang--Baxter equation,
+Algebr. Represent. Theory \textbf{20} (2017) 1379. \arx{1307.6808}.
+
+\bibitem{MolevRagoucy2002}
+A.I.~Molev and E.~Ragoucy, Representations of reflection algebras,
+Rev. Math. Phys. \textbf{14} (2002) 317. \arx{math/0107213}.
+
+\bibitem{Chow}
+W.-L.~Chow, On the geometry of algebraic homogeneous spaces,
+Ann. of Math. \textbf{50} (1949) 32.
+
+\bibitem{grass}
+S.R.~Ghorpade and K.V.~Kaipa, Automorphism groups of Grassmann codes,
+Finite Fields Appl. \textbf{23} (2013) 80. \arx{1204.5547}.
+
+\bibitem{GhorpadePatilPillai2009}
+S.R.~Ghorpade, A.R.~Patil and H.K.~Pillai, Decomposable subspaces, linear sections
+of Grassmann varieties, and higher weights of Grassmann codes,
+Finite Fields Appl. \textbf{15} (2009) 54. \arx{0710.5161}.
+
+\bibitem{FH}
+W.~Fulton and J.~Harris, \emph{Representation Theory. A First Course},
+Grad. Texts in Math. \textbf{129}, Springer (1991).
+
+\bibitem{MezincescuNepomechie1992}
+L.~Mezincescu and R.I.~Nepomechie, Fusion procedure for open chains,
+J. Phys. A \textbf{25} (1992) 2533.
+
+\bibitem{NepomechiePimenta2015}
+R.I.~Nepomechie and R.A.~Pimenta, Fusion for AdS/CFT boundary $S$-matrices,
+JHEP \textbf{11} (2015) 161. \arx{1509.02426}.
+
+\bibitem{ArnaudonEtAl2003}
+D.~Arnaudon, J.~Avan, N.~Cramp\'e, A.~Doikou, L.~Frappat and E.~Ragoucy,
+Classification of reflection matrices related to (super-) Yangians and application
+to open spin chain models, Nucl. Phys. B \textbf{668} (2003) 469. \arx{math/0304150}.
+
+\bibitem{MacKayShort}
+N.J.~MacKay and B.J.~Short, Boundary scattering, symmetric spaces and
+the principal chiral model on the half-line, \arx{hep-th/0104212}.
+\end{thebibliography}
+\end{document}

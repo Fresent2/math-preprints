@@ -1,0 +1,865 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{jheppub}
+\usepackage{amsthm}
+\usepackage{mathtools}
+\usepackage{microtype}
+\usepackage{hyperref}
+\makeatletter
+\renewcommand{\@fpheader}{}
+\makeatother
+\renewcommand{\afterLogoSpace}{}
+\renewcommand{\afterProceedingsSpace}{\vspace*{1.1cm}}
+\renewcommand{\afterRuleSpace}{\vspace{24pt}}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,
+ pdfborder={0 0 0},pdfsubject={Conformal field theory and mathematical physics}}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Finite-order obstructions to conformal positivity}
+\author{Wentao Zeng}
+\preprint{13 December 2026}
+
+\abstract{At what order must positive four-point data
+fail if they do not extend to a local theory? We study
+four-dimensional Hermitian scalars of dimension two with
+positive even pair twists. For every $k\geq3$ we give
+mixed data admitting rational correlations through
+$2k-1$ points with Wightman and reflection positivity at
+the available word lengths, clustering and specified
+leading OPE identities. No extension through $2k$ points
+has these properties. The low-point input forces the
+matrix elements of a determinant state of negative norm.
+The upper bound does not assume that an extension follows
+the Wick formula used to obtain the lower bound. Every
+individual Hermitian linear combination can nevertheless
+have a local realization to all orders. Separately,
+the scalar product of the exceptional Jordan algebra
+passes four-point positivity and the integrated cubic
+charge test but fails a five-point light-cone residue
+condition. With four fixed scalar components and an
+additional condition on the connected functions, we give
+a second determinant obstruction at order at most $4k$.}
+\keywords{Conformal Bootstrap, Conformal Field Theory, Mathematical Physics}
+\hypersetup{pdfauthor={Wentao Zeng},
+  pdftitle={Finite-order obstructions to conformal positivity}}
+\input{mathchars.tex}
+\begin{document}
+\maketitle
+
+\section{Introduction}\label{sec:1}
+
+How long can a mixed four-point solution survive the
+addition of higher-point positivity and OPE constraints
+before a contradiction is forced? We address this
+question for a finite set of Hermitian dimension-two
+scalar primaries in four dimensions. We specify a
+hierarchy of necessary tests on entire correlation
+functions. It includes the leading pair residues, so
+that a zero norm at four points has consequences at
+higher orders. It allows every higher function consistent
+with the tests.
+
+The quantization of the number of free species in rational
+conformal field theory is closely related to positive energy
+representations of bilocal fields
+\cite{NST,BNT,NRTclass,BNRT}. In particular determinant
+states with falling factorial norms are a known mechanism
+for detecting nonintegral central parameters. Negative
+norms in continuations of internal symmetry have also
+been studied in the language of Deligne categories
+\cite{Binder}. We use this determinant mechanism. Our
+question concerns the first failing order when only
+low-point data for local scalars are prescribed. A
+negative norm in one chosen continuation would by itself
+leave open the possibility of a different continuation.
+
+Write $D_{ij}=1/\rho_{ij}$ with
+$\rho_{ij}=(x_i-x_j)^2$ at separated Euclidean points,
+and use complexified positions for rational identities.
+For an integer $r\geq2$ let $V=\operatorname{Herm}_r(\mathbb C)$
+as a real space. For $\lambda>0$ prescribe the functions
+of scalar fields $H_X$, real linear in $X\in V$, by
+\begin{align}
+ W_2(X,Y)&=2\lambda\operatorname{tr}(XY)D_{12}^2,
+      \nonumber\\
+ W_j^{\rm c}(X_1,\ldots,X_j)
+   &=2^{j/2}\lambda\sum_{(i_1,\ldots,i_j)}
+       \operatorname{tr}(X_{i_1}\cdots X_{i_j})
+       D_{i_1i_2}\cdots D_{i_ji_1},\qquad j=3,4 .
+ \label{1.1}
+\end{align}
+The superscript denotes the connected part and the sum
+is over oriented cycles, identifying rotations but
+retaining the two orientations. All one-point functions
+vanish. For integral $\lambda$ these are bilinears in
+$\lambda$ copies of complex free fields. We will allow
+nonintegral $\lambda$. The pair OPE has only even
+positive twists apart from the identity.
+
+\begin{theorem}\label{1}
+Fix $k\geq3$ and $k-2<\lambda<k-1$.
+\begin{enumerate}
+\item For any $r\geq2$, the data \eqref{1.1} admit
+a realization through order $2k-1$ in the finite hierarchy
+of section~\ref{sec:2}.
+\item If $r\geq2k$, there is no realization through order
+$2k$. This holds even if only the four-point input is
+fixed in addition to the two- and three-point functions,
+with all intervening orders left free.
+\item For $\lambda=k-3/2$ the realizations in part one
+can be chosen so that each real line of fields is the
+restriction of an exact local theory with a stress tensor
+at all orders.
+\end{enumerate}
+\end{theorem}
+
+An order here counts insertions of the original marked
+fields. There is no spin, energy or derivative cutoff.
+We prove the lower bound by decomposing positive forms
+into contributions indexed by the number of colors
+carried by the open contraction chains. To prove the
+upper bound we choose the labels so that pair null
+relations remove all but two possible incident poles
+at each vertex. Scaling, clustering and leading
+coalescences then determine every term needed for the
+negative norm. This does not assume a symmetry of the
+unknown higher tensors under conjugation of the labels.
+
+A different obstruction already occurs at five points.
+In section~\ref{sec:5} we use the three off-diagonal
+octonion spaces of the Albert algebra to obtain
+incompatible pair residues. In section~\ref{sec:6}
+we return to \eqref{1.1} and bound the first
+obstruction for a fixed number of fields under a stronger
+condition on connected functions.
+
+\section{The finite hierarchy}\label{sec:2}
+
+Let $V$ be a finite-dimensional real space with positive
+inner product $g$ and a commutative product $ab$ for
+which $\langle ab,c\rangle$ is symmetric in all three
+arguments. Denote multiplication by $L_a$. Normalize
+\begin{equation}\label{2.1}
+ W_2(a,b)=g(a,b)D_{12}^2,\qquad
+ W_3(a,b,c)=2\sqrt2\,\langle ab,c\rangle D_{12}D_{23}D_{31}.
+\end{equation}
+In \eqref{1.1} this means
+$g(X,Y)=2\lambda\operatorname{tr}(XY)$ and
+$XY$ in the commutative product denotes
+$X\circ Y=(XY+YX)/2$ in ordinary matrix notation.
+The dimension-two scalar projection of a pair is required
+to be $2\sqrt2\,H_{ab}$, with no residual component
+orthogonal to the marked space.
+
+Here are the four-point conventions and a useful check.
+Let
+\begin{align}
+ S_{ab,cd}&=\langle ab,cd\rangle,\qquad
+ R_{ab,cd}=S_{ac,bd}-S_{ad,bc}
+                  =\langle c,[L_a,L_b]d\rangle,\nonumber\\
+ L_{ab,cd}&=S_{ac,bd}+S_{ad,bc}-S_{ab,cd}.
+ \label{2.2}
+\end{align}
+The tensor $L$ on the symmetric square is distinguished
+from $L_a$ on $V$. Use at $(1,2,3,4)$ the labels
+$(a,b,d,c)$. Our examples have
+\begin{equation}\label{2.3}
+ \frac{W_4^{\rm c}}{D_{12}^2D_{34}^2}
+    =4\left[u(S-R)+\frac{u}{v}(S+R)+\frac{u^2}{v}L\right]_{ab,cd},
+\end{equation}
+where $u=D_{13}D_{24}/(D_{12}D_{34})$ and
+$v=D_{13}D_{24}/(D_{14}D_{23})$. The disconnected
+contributions are given by \eqref{2.1}.
+
+For this form the positive block conditions are
+\begin{equation}\label{2.4}
+              R\succeq0,\qquad -I/2\preceq L\preceq I
+\end{equation}
+on the alternating and symmetric squares respectively.
+To check the normalization, put
+$C_j=\binom{2j}{j}$, $d_j=j(j+1)$,
+$K_h(z)=z^h\,{}_2F_1(h,h;2h;z)$, $K_0=1$ and
+$u=zw$, $v=(1-z)(1-w)$. In the block formula
+\cite{DolanOsborn,DO2} subtract the identity in the
+$12$ channel and multiply by $(z-w)/(zw)$. The
+coefficient of $K_{\ell+1}\wedge1$ is $8S/C_\ell$
+or $8R/C_\ell$ for even or odd $\ell$, respectively.
+Here $f\wedge h=f(z)h(w)-h(z)f(w)$. For
+$m=n+1+\ell$, $n\geq0$, the coefficient of
+$K_{m+1}\wedge K_{n+1}$ on the proper pair symmetry is
+\begin{equation}\label{2.5}
+ \frac{2}{C_m C_n}
+ \left[(d_m-d_n)I+4(-1)^n\mathbf1_{\ell\ {\rm even}}L\right].
+\end{equation}
+These identities follow by expanding $z$, $z/(1-z)$,
+$z^2$ with coefficients $(-1)^j/C_j$, $1/C_j$,
+$(-1)^{j+1}d_j/C_j$ at $K_{j+1}$. For example the
+coefficients are the residues against $z^{-2}K_{-j}$
+by the hypergeometric differential equation and the
+terminating series. The smallest values of $d_m-d_n$
+at even spin for the two parities of $n$ are $2,4$.
+The scalar Gram $8S$ is exhausted by the marked cubic.
+In particular a pair combination $\sum a_i\otimes b_i$
+has zero projection to every twist-two block precisely
+when
+\begin{equation}\label{2.6}
+        \sum_i a_i b_i=0,\qquad
+        \sum_i [L_{a_i},L_{b_i}]=0 .
+\end{equation}
+All identities extend by complex multilinearity.
+
+We now define a realization through $M\geq4$. In addition
+to the specified low data with positive four-point blocks
+we require the following tests at every included order.
+
+\begin{enumerate}
+\item The separated functions $W_j$ are permutation
+covariant rational scalar functions with the conformal
+weights specified above. Their ordered tube boundary
+values are tempered, local Wightman distributions with
+the spectrum condition. For $j\geq3$ the connected part
+$W_j^{\rm c}$, defined by cumulant subtraction, clusters
+to zero between separated groups. It is a polynomial in
+coordinates divided by a product of distinct $\rho_{ab}$.
+Thus it has at most simple pair poles.
+
+\item Write $\mathcal R_{pq}W_j^{\rm c}$ for
+$\rho_{pq}W_j^{\rm c}$ restricted to $\rho_{pq}=0$
+at generic complex separated points. It vanishes on
+every pair combination \eqref{2.6} at $p,q$.
+Moreover, at the coalescence of these two positions,
+\begin{equation}\label{2.7}
+ \left.\mathcal R_{pq}W_j^{\rm c}(\ldots,a,b,\ldots)
+             \right|_{x_p=x_q}
+       =2\sqrt2\,W_{j-1}^{\rm c}(\ldots,ab,\ldots),
+\end{equation}
+where $W_2^{\rm c}=W_2$. Other points are generic.
+A residue is a rational function on the indicated
+hypersurface. These rules only concern its leading pole
+and its value at coalescence.
+
+\item Matrices of Wightman inner products of words in
+smeared marked fields of length at most $\lfloor M/2\rfloor$,
+including the vacuum, are positive semidefinite. We require
+the corresponding Euclidean reflected forms as well.
+A null combination at an available length must pair to
+zero even with longer words whenever all terms of the
+pairing are included. Conjugation takes $H_X$ to the
+field labeled by $X^\dagger$ in the complexified matrix
+example.
+\end{enumerate}
+
+These are finite-order tests on functions, with arbitrary
+test functions and positions. They do not include a
+Wightman reconstruction axiom for an infinite collection.
+In particular positivity is evaluated on the word spaces
+for which the square is available.
+
+The tests are necessary for a positive-metric local
+conformal Wightman completion with unique vacuum,
+analytic Euclidean continuations and the indicated OPE
+projections. We explain the input in this implication
+since the distinction between finite realizations and
+complete theories matters here. The rational four-point
+functions force Huygens locality on the generated
+fields. For test functions with all mutual separations
+non-null, compute the norm squared of the commutator
+on the vacuum. Swapping the adjacent pair in the ordered
+four-point boundary values changes only its mutual
+denominator prescription, smooth on those supports.
+The other denominators have a common tube of imaginary
+differences with the swapped comparison removed. Hence
+the norm vanishes. Commuting the commutator through field
+polynomials in a common spacelike region and using
+Reeh--Schlieder \cite{Witten} gives the identity on the
+field domain by adjoint pairing.
+
+With this locality the rationality proof of \cite{GCI}
+applies. Multiplication by sufficiently high powers of
+all squared pair distances makes each distribution
+symmetric, by finite distributional order. The spectrum
+supports of opposite orderings intersect only at zero,
+so the product is polynomial. Local conformal covariance
+of dimension-two fields extends as a rational identity,
+and covariance of the ordered prescriptions \cite{GCI}
+gives global conformal invariance of the generated sector.
+The connected cycle theorem and representation theorem
+of \cite{NRTclass} then apply. In particular the connected
+functions have only simple poles. The fields are realized
+in vacuum functions by independent generalized free
+terms and real symmetric Hilbert--Schmidt quadratic forms
+in free scalars. In that representation the symmetric
+coefficient of the leading pair residue is the Jordan
+matrix product and the alternating one is half the
+matrix commutator. Their squared Gram matrices are
+proportional to $S$ and $R$. A zero in \eqref{2.6}
+kills both contributions. Coalescing the residue gives
+precisely the closed scalar projection \eqref{2.7}.
+These arguments justify necessity. In the finite tests
+we do not assume a matrix representation or a cycle
+expansion of the higher functions.
+
+\section{Positive functions up to a prescribed order}\label{sec:3}
+
+Extend \eqref{1.1} by the same formula at every
+$j\geq3$, initially without a positivity assertion. For
+positive integer $n=\lambda$, let $\phi_i^\alpha$ be
+independent complex massless scalar fields of covariance
+$D$, with species $1\leq i\leq r$ and color
+$1\leq\alpha\leq n$. Use the fields
+\begin{equation}\label{3.1}
+ H_X=\sqrt2\sum_{\alpha=1}^n
+           :\!\bar\phi^\alpha X\phi^\alpha\!: .
+\end{equation}
+Wick's formula gives exactly the oriented cycles in the
+connected functions. The functions and ordered
+distributions at every fixed order are polynomials in
+$n$. Locality, covariance, spectrum support and the
+linear distributional identities therefore continue
+to real $\lambda$. For spectrum support one can test
+against functions supported off the specified closed
+set. Clustering follows from the propagators joining
+the groups in a connected cycle.
+
+Since $[L_X,L_Y]Z=[[X,Y],Z]/4$, vanishing of a sum of
+these commutators forces the corresponding matrix
+commutator sum to be scalar and traceless, hence zero.
+Together with the Jordan product condition this kills
+both ordered matrix products in the pair residue.
+The coalescence identity follows by summing the two
+orders at adjacent points in a cycle. It also holds at
+$j=3$ from \eqref{2.1}. For four-point positivity,
+$R$ is a positive multiple of the skew matrix Gram form.
+With the trace metric, $L$ takes a symmetric tensor
+$X\otimes X$ to the endomorphism $Y\mapsto XYX$.
+On the complexification, with the trace identification
+of the dual, this is a reshuffling of the four matrix
+indices of $X\otimes X$, interchanging the two column
+indices. Its square is the identity. The metric
+$2\lambda\operatorname{tr}$ scales these eigenvalues
+to $\pm1/(2\lambda)$, so \eqref{2.4} holds for
+$\lambda\geq1$.
+
+\begin{lemma}\label{2}
+The continued moments are positive on words of length
+at most $p$ whenever $\lambda>p-1$. Null vectors there
+decouple from every longer word in this continuation.
+The assertions hold for Wightman inner products and for
+Euclidean reflection.
+\end{lemma}
+
+\begin{proof}
+Fix a finite linear combination $F$ of words of length at
+most $p$. First use integer $n\geq p$. Expand each word
+on the vacuum by contractions internal to the word.
+Every vertex has one incoming and one outgoing free leg.
+The contracted edges form closed cycles and open chains,
+including isolated vertices. Each cycle has a free color
+sum $n$. Each open chain has a pair of creation operators
+of the same color and has at least one original vertex.
+The resulting vectors for a fixed assignment of colors
+to open chains have coefficients polynomial in $n$, the
+only $n$ dependence coming from the closed cycles.
+
+Decompose the vector according to the subset of colors
+actually present among the created particles. Different
+subsets are orthogonal in Fock space. On a fixed subset
+of size $l$ sum all assignments using every member of
+the subset, allowing any number of particles of a given
+color. Relabel to a standard space of $l$ colors. This
+gives a vector $V_l(F;n)$ polynomial in $n$, independent
+of the original names of the colors. The case $l=0$
+includes the vacuum. Consequently
+\begin{equation}\label{3.2}
+           \langle F,F\rangle_n=
+          \sum_{l=0}^p \binom nl\|V_l(F;n)\|^2 .
+\end{equation}
+One may first take factored smearings in ordered products
+of free Wick fields. Wick expansions give well-defined
+finite-particle wavefunctions after smearing. General
+word smearings follow by continuity, or by the same
+expansion with simultaneous test functions. For the
+reflected form take Euclidean points in one time
+half-space with ordered times, giving the usual
+positive-energy damping factors in each wavefunction.
+Linearity and limits give the reflected test spaces.
+
+Equation \eqref{3.2} is a polynomial identity in
+the real variable $n$. At $\lambda>p-1$ every coefficient
+$\binom{\lambda}{l}$ is positive. If the norm vanishes,
+every $V_l(F;\lambda)$ vanishes. The polarized identity
+against a longer word has only the same subsets on the
+$F$ side, and hence gives zero as well.
+\end{proof}
+
+Taking $p=k-1$ proves the first part of
+theorem~\ref{1}. It is important here that the bound
+counts open chains in the scalar words. Counting all legs
+as independently colored would give a weaker result.
+
+For the last part let $\lambda=k-3/2$ and fix one
+Hermitian $X$ with eigenvalues $x_i$. In every cycle
+of $H_X$ the trace factor is $\sum_i x_i^j$. The same
+two-point norm and every connected function are realized
+by the real scalar quadratic field
+\begin{equation}\label{3.3}
+       \frac1{\sqrt2}\sum_i x_i\sum_{a=1}^{2\lambda}
+                           :\!\varphi_{ia}^2\!:,
+\end{equation}
+where the $\varphi_{ia}$ are independent real massless
+fields. This is local with a finite stress tensor.
+More generally any set simultaneously conjugate to real
+symmetric matrices has a common real free-field realization
+with $2\lambda$ copies. This equality of restricted
+correlators at every order does not supply a common
+realization for all Hermitian labels.
+
+\section{The forced determinant norm}\label{sec:4}
+
+We now discard the higher functions used in the lower
+bound. Retain just \eqref{1.1} and the requirements
+of section~\ref{sec:2}. Work in the complexification
+of $V$, with $E_{ij}$ the ordinary directed matrix units.
+
+\begin{lemma}\label{3}
+Take a permutation without fixed points of $l$ distinct
+indices and label the insertions by its directed edges
+$E_{i,\sigma(i)}$. Every moment on these labels in the
+finite hierarchy is forced to equal the continued Wick
+moment at that order, whenever $l$ is included.
+\end{lemma}
+
+\begin{proof}
+Consider a connected function on any subset of the
+edges. Two nonincident edges multiply to zero in either
+order. By \eqref{2.6} their residue vanishes. Thus the
+corresponding simple denominator cancels, since the squared
+distance is an irreducible polynomial and the vanishing
+holds at generic points on its zero set. Only neighboring
+edges in the permutation cycles can be joined by a pole.
+
+For a subset of $j\geq3$ edges, at most two poles touch
+each insertion, hence there are at most $j$ denominators.
+A rational function homogeneous of degree $-2j$ needs
+at least $j$ squared-distance denominators when the
+numerator is polynomial. It must therefore have exactly
+$j$ and a constant numerator, or vanish. The nonzero
+case requires complete cycles of length at least three,
+since the two insertions of a two-cycle share only one
+possible simple pole. A product of several disjoint
+cycles violates connected clustering. This leaves a
+single directed cycle with a coefficient still to be
+determined.
+
+Coalesce consecutive labels $E_{ab},E_{bc}$ in that
+cycle. For distinct indices their Jordan product is
+$E_{ac}/2$. Equation \eqref{2.7} reduces the cycle
+length by one with factor $\sqrt2$. At length two the
+pair coefficient is $2\lambda$. Thus the coefficient
+for a single directed $j$-cycle is $2^{j/2}\lambda$,
+as in \eqref{1.1}. All one- and two-point terms
+are already fixed. Summing the cumulant partitions proves
+the assertion for the complete moment.
+\end{proof}
+
+Choose $r\geq2k$ and $2k$ distinct indices in two sets of
+size $k$. Consider the alternating combination
+\begin{equation}\label{4.1}
+ F=\sum_{\sigma\in S_k}\operatorname{sgn}(\sigma)
+           \prod_{i=1}^k H_{E_{i,k+\sigma(i)}}(x_i).
+\end{equation}
+For the reflected norm each bra label reverses its
+directed edge. In every term the resulting $2k$ labels
+are a permutation as in lemma~\ref{3}. Their
+moments are thus forced regardless of any choice of
+other tensor components. In particular no pole can occur
+between two points on the same side, since their labels
+are nonincident.
+
+Let all ket positions approach the same Euclidean point
+of time $1/2$ and all bra positions its reflection at
+time $-1/2$, with common spatial coordinates. Every
+cross propagator tends to one. For ket and bra permutations
+$\sigma,\tau$ the number of cycles in the combined
+graph equals the cycle count $c(\tau^{-1}\sigma)$.
+The limiting norm is
+\begin{align}
+ \lim \langle F,F\rangle_\lambda
+  &=2^k k!\sum_{\pi\in S_k}\operatorname{sgn}(\pi)
+                        \lambda^{c(\pi)}\nonumber\\
+  &=2^k k!\,\lambda(\lambda-1)\cdots(\lambda-k+1)<0 .
+ \label{4.2}
+\end{align}
+The polynomial identity follows by inserting the last
+letter as a new cycle or in one of the slots of an
+existing cycle. Only the last factor is negative. The
+limit is smooth, hence separated points already give a
+negative norm. This proves the second part of
+theorem~\ref{1}.
+
+There is also a direct Wightman test. Use identical
+smearings whose Fourier transform equals $e^{-p^0/2}$
+on the closed future cone in the creation convention.
+A smooth Schwartz extension is obtained by cutting off
+at negative energy and outside a slightly larger cone.
+The two created legs at a ket vertex then have the
+product damping $e^{-(p^0+q^0)/2}$. There are no same-side
+contractions. The crossing inner products of the one-leg
+wavefunctions equal the Euclidean propagator at unit
+time separation by the massless spectral representation.
+Thus the ordered distributions forced in
+lemma~\ref{3} give exactly \eqref{4.2}
+also on smeared words.
+
+For $k=3$, $\lambda=3/2$ and $r=6$ this gives norm
+$-18$ at order six with the displayed normalization.
+The functions through order five obey all the indicated
+tests. Each individual Hermitian direction has the
+realization \eqref{3.3} with three real copies
+per eigenvalue. The negative direction involves a
+common system of species labels. It is inaccessible to
+a test confined to one Hermitian direction.
+
+\section{A five-point obstruction from the Albert algebra}\label{sec:5}
+
+We give a second example in which already the leading
+residues are inconsistent. No negative norm at order
+greater than four will be needed.
+
+Use $V=\operatorname{Herm}_3(\mathbb O)$ with Jordan
+product $a b=(a\cdot b+b\cdot a)/2$, where
+the two terms denote the two orders of ordinary binary
+matrix multiplication over the octonions. Write the
+unit as $e=e_1+e_2+e_3$ with the three diagonal primitive
+idempotents, and use
+\begin{equation}\label{5.1}
+      \langle a,b\rangle=\kappa\operatorname{Tr}_J(ab),
+         \qquad \kappa\geq8.
+\end{equation}
+The Jordan trace is the sum of the diagonal entries.
+Take \eqref{2.1} and \eqref{2.3} as the data.
+The Albert algebra is exceptional, so its product admits
+no faithful Jordan embedding in an associative algebra
+\cite{JvNW,Oct}. Here we ask at which low order a
+contradiction can be seen without invoking the full
+representation theorem.
+
+\begin{theorem}\label{4}
+The data \eqref{5.1} satisfy the positive four-point
+block tests and the integrated charge conservation sum
+on the cubic for every current projected from a pair.
+They admit no five-point function satisfying the rational
+simple pole, null residue and coalescence requirements
+of section~\ref{sec:2}.
+\end{theorem}
+
+\begin{proof}
+We record the positivity checks. In a Euclidean Jordan
+algebra $D=[L_a,L_b]$ is a skew derivation \cite{FK}.
+Thus the charge action, whose marked matrix is proportional
+to \eqref{2.2} for $R$, preserves the cubic. At
+$\kappa=1$, diagonalizing $x$ with eigenvalues $x_i$
+in a Jordan frame gives $L_x$ eigenvalues $x_i$ and
+$(x_i+x_j)/2$, the latter each with multiplicity eight.
+Consequently
+\[
+ \operatorname{tr}(L_x L_y)=3\operatorname{Tr}_J(x y)
+                  +2\operatorname{Tr}_J(x)\operatorname{Tr}_J(y).
+\]
+Using $[D,L_c]=L_{Dc}$ gives
+$-\operatorname{tr}(D[L_c,L_d])=3R_{ab,cd}$,
+so $R\succeq0$. On the symmetric square
+$L(x\otimes x)=2L_x^2-L_{x^2}$ has eigenvalues
+$x_i^2$ and $x_i x_j$ as an endomorphism of $V$.
+Let $\Pi_{ij}$ project onto the off-diagonal Peirce space
+between $e_i,e_j$. One has
+\[
+ L(e_i\otimes e_i)=e_i\otimes e_i,\qquad
+ L(\Pi_{ij})=4(e_i\otimes e_j+e_j\otimes e_i)-3\Pi_{ij}.
+\]
+For the latter relation sum $2L_f^2-L_{f^2}$ over an
+orthonormal basis $f$ of that space. Each summand
+interchanges $e_i,e_j$ with coefficient $1/2$, acts as
+$f\otimes f-I/2$ on the space and vanishes elsewhere,
+by the Peirce rules or direct multiplication using
+$\bar u(uv)=|u|^2v$. Applying the two formulas to
+$L(x\otimes x)$ in a frame diagonalizing $x$ gives
+$L^2=4I-3L$. The eigenvalues scale to $1/\kappa,-4/\kappa$
+in \eqref{5.1}, proving \eqref{2.4}.
+
+For an explicit null relation use
+$F_{ij}(u)$ with entries $u,\bar u$ at $ij,ji$.
+Choose the octonion basis $u_0,\ldots,u_7$ obtained by
+three Cayley--Dickson doublings with
+\[
+ (a,b)(c,d)=(ac-\bar d b,\ da+b\bar c)
+\]
+and the original basis preceding the new one at each
+step. Define the antisymmetric pair
+\[
+ A^{ij}_{pq}=\tfrac12\big(F_{ij}(u_p)\otimes F_{ij}(u_q)
+                         -F_{ij}(u_q)\otimes F_{ij}(u_p)\big)
+                  \quad(p<q)
+\]
+and $D=A^{12}_{01}$. In the pair space modulo
+\eqref{2.6}, we have
+\begin{equation}\label{5.2}
+ D=\tfrac12(A^{13}_{01}+A^{13}_{23}+A^{13}_{45}-A^{13}_{67})
+  =-\tfrac12(A^{23}_{01}+A^{23}_{23}+A^{23}_{45}-A^{23}_{67}).
+\end{equation}
+Here is a short verification. With $\kappa=1$ the $28$
+pairs for a given edge are orthogonal in $R$ with squared
+norm two, since
+$F_{ij}(u)F_{ij}(v)=\operatorname{Re}(u\bar v)(e_i+e_j)$
+in the Jordan product. The four inner products of $D$
+with the indicated pairs on edge $13$ are
+$(1,1,1,-1)$ and those on edge $23$ have the opposite
+signs. These follow by substituting
+$F_{ij}(u)F_{jk}(v)=F_{ik}(uv)/2$ and using the doubling
+rule. Thus each difference in \eqref{5.2} has norm
+zero in $R$ and zero symmetric product. Scaling the
+metric preserves both conclusions.
+
+Suppose a connected five-point function exists. Put $D$
+in slots $1,2$, $e$ in slot $3$, and generic spectators
+$c,d$ in slots $4,5$. Form the residue
+\begin{equation}\label{5.3}
+             U=\mathcal R_{23}W_5^{\rm c}(D,e,c,d).
+\end{equation}
+On $\rho_{23}=0$ it has no pole in $\rho_{12}$.
+Indeed, take the two residues in the reverse order at
+generic points of their intersection. After
+$\mathcal R_{12}$, write $e=\sum_i e_i$ and represent
+$D$ in the term with $e_i$ using only the edge opposite
+$i$, by \eqref{5.2}. A field on that edge has
+zero product with $e_i$ and its multiplication commutes
+with $L_{e_i}$ by the Peirce decomposition. Thus the
+$23$ residue vanishes.
+
+There is no pole in $\rho_{13}$ either. Take the $13$
+residue first. In it the fields in slots $1,3$ may be
+interchanged at fixed positions, since the antisymmetric
+pair with the unit obeys \eqref{2.6}. Now the pair
+in slots $2,3$ is $-D$. In the double residue use its
+representations opposite each $e_i$ in the first slot
+as above, so the $13$ residue vanishes. In this argument
+double residues are evaluated after clearing the two
+poles, away from every other divisor. Each single
+residue equality may therefore be used in either order.
+
+To justify coalescence, the two divisors just removed
+are distinct prime divisors on $\rho_{23}=0$. Indeed
+imposing either additional equation is the product of
+two irreducible null quadrics in independent difference
+coordinates, times the spectator coordinates. The
+corresponding ideals are prime over $\mathbb C$. Since
+the denominators are simple, vanishing of the two
+generic residues cancels both factors in the coordinate
+ring, with the spectator denominators inverted. Upon
+setting $x_3=x_2$ no pole in $\rho_{12}$ can reappear
+at generic spectator positions.
+
+On the other hand \eqref{2.7} gives
+$U|_{x_3=x_2}=2\sqrt2 W_4^{\rm c}(D,c,d)$ since $e$
+is the unit. This has a nonzero $\rho_{12}$ pole for a
+suitable choice of $c,d$. In \eqref{2.3} the two
+terms proportional to $u$ and $u/v$ have opposite
+coefficients from $R(D,c\otimes d)\ne0$, and the
+spectator factors are distinct at generic null
+separation. For instance use the two original entries
+of $D$ as spectators. The contradiction proves the
+claim.
+\end{proof}
+
+The argument uses more information than the integrated
+charge test. It identifies the same nonzero pair
+projection in three presentations and demands that each
+null relation persist in the presence of a third field.
+There is no assumption of a cycle formula for the
+unknown five-point function.
+
+\section{Four fixed scalar components}\label{sec:6}
+
+We now keep $r=2$, so the real dimension of the marked
+space is four. The test above with $2k$ distinct indices
+is no longer available. We add a condition which is
+necessary for complete local theories by the cycle
+theorem of \cite{NRTclass}. Require the connected functions
+at every included order $j\geq3$ to have the form
+\begin{equation}\label{6.1}
+ W_j^{\rm c}=2^{j/2}\sum_{(i_1,\ldots,i_j)}
+        T_j(X_{i_1},\ldots,X_{i_j})
+        D_{i_1i_2}\cdots D_{i_ji_1},
+\end{equation}
+where now the cycles are unoriented and the unknown
+multilinear tensor is cyclic and reversal invariant.
+This condition does not prescribe $T_j$ in terms of
+the lower tensors.
+
+\begin{theorem}\label{5}
+Under \eqref{6.1}, for every $r\geq2$ the data
+\eqref{1.1} force all the included tensors to equal
+the continued Wick tensors. For $k-2<\lambda<k-1$ as
+in theorem~\ref{1}, already $r=2$ has no realization
+through order $4k$ with this added condition. The lower
+bound through order $2k-1$ still holds.
+\end{theorem}
+
+\begin{proof}
+Individual cycle coefficients can be separated by
+multiplying by the squared distances of the desired
+cycle and evaluating at a null polygon with nonadjacent
+separations non-null. For $j\geq4$ take polygon edges
+$q_i=\mu_i(1,\cos\theta_i,\sin\theta_i,0)$ at distinct
+angles, with $\sum_i q_i=0$ in Minkowski signature.
+Any three direction vectors are independent in their
+three-dimensional span. A relation on four indices
+therefore has all four coefficients nonzero. For a
+consecutive segment of length between two and $j-2$,
+a relation supported at two indices inside and two
+outside gives that segment nonzero squared length.
+Thus each excluded condition is a proper polynomial
+zero set in the closure subspace. A generic choice
+avoids them all. For $j=3$ there is only one cycle.
+
+At adjacent arguments the pair condition therefore
+holds on each $T_j$. In particular the two orders of
+commuting matrix labels are interchangeable. Coalescing
+two adjacent insertions in \eqref{6.1} and
+separating the shorter cycles gives, for $j\geq5$,
+\begin{equation}\label{6.2}
+ T_j(\ldots,X,Y,\ldots)+T_j(\ldots,Y,X,\ldots)
+       =2T_{j-1}(\ldots,X\circ Y,\ldots).
+\end{equation}
+If a first difference from the continued Wick formula
+occurs, it is a totally alternating form by
+\eqref{6.2}. It vanishes whenever two arguments
+commute. To see that the form vanishes identically,
+diagonalize its first argument by choosing a matrix
+basis adapted to it. No invariance of the form under
+this choice is assumed. Expand the first argument in
+diagonal idempotents and the rest in diagonal and real
+off-diagonal basis elements. Consider a term starting
+with $E_{ii}$ and a vector on edge $il$. All remaining
+arguments must be off-diagonal on edges incident to
+$i$ or the term vanishes. Since $E_{ii}+E_{ll}$
+commutes with the second argument, $E_{ii}$ may be
+replaced by $-E_{ll}$. Now all remaining edges must
+also be incident to $l$. Hence every argument after
+the first lies in the same two-dimensional real edge
+space. Alternation excludes this for $j\geq5$. This proves uniqueness.
+
+To obtain the bound on the order of failure we recover
+bilinear creation wavefunctions from commutators of
+two local scalars. At integer $n$ the free-field identity
+is
+\begin{equation}\label{6.3}
+ [H_{E_{11}}(x),H_{E_{12}}(y)]
+     =2\Delta_0(x-y)\sum_{\alpha=1}^n
+                           :\!\bar\phi_1^\alpha(x)\phi_2^\alpha(y)\!: ,
+\end{equation}
+where $\Delta_0$ is the massless commutator distribution
+including its conventional factor of $i$. There is
+only one possible contraction. Products of the displayed
+bilinears have no internal contractions on the vacuum.
+We count each commutator as two insertions. All identities
+for inner products of products of these commutators
+continue polynomially in $n$.
+
+We need the following density statement. With
+$d\mu(p)$ the positive massless measure and
+$\mathcal H=L^2(d\mu)$, the functions
+\begin{equation}\label{6.4}
+ (p,q)\longmapsto
+   \int f(x,y)\Delta_0(x-y)e^{i p\cdot x+i q\cdot y}
+                          \,d^4x\,d^4y
+\end{equation}
+for Schwartz $f$ supported away from $x=y$ span a
+dense subspace of $\mathcal H\otimes\mathcal H$.
+Indeed in $u=x-y$ the Fourier transform in the common
+translation is rapidly decreasing in $P=p+q$, and
+the two energies are bounded by $P^0$. These functions
+are square integrable, for instance taking compact
+support in $u$ away from zero. Suppose a two-particle
+wavefunction is orthogonal to this latter test space.
+Disintegrate the two massless measures by $P$. Almost
+every $P$ is timelike, with compact two-body fiber
+a sphere, of rotationally invariant measure in the
+rest frame. This follows by imposing $\mathbf p+\mathbf q=0$
+and $|\mathbf p|+|\mathbf q|=P^0$ there. The collinear
+set has product measure zero. Testing freely in the
+common translation shows that for almost every $P$,
+\[
+ \Delta_0(u)\int_{\text{fiber of }P}
+                 \overline{\chi(p,P-p)}e^{i p\cdot u}\,d\mu_P(p)=0
+                    \qquad(u\ne0)
+\]
+as a distribution. A countable dense set of relative
+tests suffices here, since the integral on a compact
+fiber is smooth. In four dimensions $\Delta_0$ is a
+nonzero constant times $\operatorname{sgn}(u^0)\delta(u^2)$,
+so the integral vanishes on the punctured null cone.
+In the rest frame $p=(P^0/2)(1,\omega)$.
+Taking $u=(t,t\theta)$ and varying $t,\theta$ makes
+the spatial frequency run over all of $\mathbb R^3$
+up to the origin, which follows by continuity. Fourier
+uniqueness on the sphere gives $\chi=0$. This proves
+density.
+
+Choose two orthonormal $k$-tuples of one-particle wavefunctions
+$u_i,v_j$ for species one and two. Approximate
+$u_i\otimes v_j$ by the smeared commutators, dividing
+out the factor two in \eqref{6.3}. At integer $n$
+the desired formal pair creators are
+\[
+             B_{ij}=\sum_{\alpha=1}^n
+             a^\dagger_{1\alpha}(u_i)b^\dagger_{2\alpha}(v_j).
+\]
+The norm of $\det(B_{ij})\Omega$ is a sum over paired
+permutations. One color is free per cycle and the
+orthonormality fixes the other contractions. The
+continued norm squared is
+\begin{equation}\label{6.5}
+                   k!\prod_{j=0}^{k-1}(\lambda-j)<0 .
+\end{equation}
+The approximation also holds for the continued forms. Indeed,
+at each fixed integer $n$ symmetrized tensor products
+of the wavefunctions are continuous in the indicated
+norms. The Gram expressions are polynomials of bounded
+degree in $n$ at fixed $k$, hence interpolation at
+finitely many integers gives the same continuity at
+$\lambda$. Thus actual finite sums of smeared words of
+length $2k$ already have negative norm at order $4k$.
+Their matrix elements were forced by the first part.
+The lower bound follows from lemma~\ref{2}
+with \eqref{6.1} satisfied by construction.
+\end{proof}
+
+The proof bounds the first failure with four scalar
+components between orders $2k$ and $4k$ in this stronger
+hierarchy. It leaves the exact onset there undetermined.
+In contrast the first failure in theorem~\ref{1}
+is exact without \eqref{6.1}.
+
+\section{Conclusion}
+
+In a hierarchy retaining leading pair residues and
+positivity of the available word spaces, the first
+failure can occur at every even order from six onwards.
+The determinant norm is fixed by low data because the
+labels eliminate all unknown pole patterns needed in
+the norm. At the lower orders the color expansion gives
+positive forms even before choosing a finite set of
+test functions. For the exceptional Jordan example the
+contradiction instead lies in compatibility of five-point
+residues. For a fixed four-component system, a bilocal
+construction gives an upper bound on the failure order
+when connected functions have cycle form. These claims
+refer to the stated finite requirements. A realization
+through an odd or even order here is not a reconstruction
+of a local quantum field theory.
+\input{references.tex}
+\end{document}

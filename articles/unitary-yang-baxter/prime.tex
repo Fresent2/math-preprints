@@ -1,0 +1,104 @@
+\section{Prime cyclic directions}\label{sec:10}
+
+We address a second, quite different question of \cite{GR26}. For a fixed Pauli direction, can one classify the coefficient vector before taking any equivalence of operators? In prime dimension we can remove even the hypothesis of full support.
+
+\subsection{A support test}
+
+Return to \eqref{2.1} and \eqref{7.1} with arbitrary coefficients. The unitarity test is
+\begin{equation}\label{10.1}
+ \sum_g\overline{f(g)}f(g+t)\nu(g,t)^{-1}=\delta_{t,0}.
+\end{equation}
+Indeed $(U^g)^*U^{g+t}=\nu(g,t)^{-1}U^t$. Write $S$ for the support of $f$.
+
+\begin{proposition}\label{25}
+A unitary braid element satisfies $0\in S$ and
+\begin{equation}\label{10.2}
+ \sum_g |f(g)|^2\tau(s,g)^{-1}=0\qquad(s\in S\setminus\{0\}).
+\end{equation}
+If $S$ is a subgroup, the restriction of $\tau$ to $S$ is perfect and the nonzero coefficients have common modulus $|S|^{-1/2}$. If the principal matrix $(\tau(s,g))_{s,g\in S}$ is invertible, then $S$ is a subgroup.
+\end{proposition}
+\begin{proof}
+Corollary~\ref{10} gives $0\in S$. Use the equation $r_2r_1r_2^*=r_1^*r_2r_1$. On the left, the coefficient at $(s,t)$ is
+\[
+ f(s)\sum_g f(g+t)\overline{f(g)}\,\nu(t,g)^{-1}\tau(s,g+t)^{-1}.
+\]
+On the right the coefficient at $(s,0)$ is $f(0)\delta_{s,0}$, giving \eqref{10.2}. If the support is a subgroup, \eqref{10.2} excludes every nonzero left radical vector. The resulting character table is complete, and Fourier inversion gives flatness.
+
+For $t\notin S$ the coefficient on the right vanishes for every $s$. For $s\in S$, cancel $f(s)\tau(s,t)^{-1}$ on the left. Invertibility of the principal matrix forces $f(g+t)\overline{f(g)}=0$ for all $g$. Thus $S-S\subseteq S$, as required.
+\end{proof}
+
+\subsection{A rigidity lemma for multiplicative differences}
+
+Let $p$ be an odd prime and $\zeta$ a primitive $p$th root. Use $\widehat u(k)=\sum_x u(x)\zeta^{-kx}$. We will need a fact about nonzero complex sequences. There is no assumption that their entries are roots of unity.
+
+\begin{lemma}\label{26}
+Let $b:\F_p\to\C^\times$, let $K$ be a proper subgroup of $\F_p^\times$, and put $u_t(x)=b(x+t)/b(x)$. If
+\begin{equation}\label{10.3}
+ \operatorname{supp}\widehat u_t\subseteq tK\quad(t\ne0),
+\end{equation}
+then $u_1(x)=c\zeta^{h x}$ for some $h\in K$, $c^p=1$.
+\end{lemma}
+\begin{proof}
+Represent functions of $x$ by polynomials in $X=\zeta^x$ modulo $X^p-1$. Let $G$ represent $u_1$ and $H$ its pointwise reciprocal, so $GH=1$ in that algebra. Since $1/u_1(x)=u_{-1}(x+1)$, the respective supports of their coefficients are contained in $K$ and $-K$. Put $k=|K|\le(p-1)/2$.
+
+Choose a valuation on the coefficient field extending the $p$-adic valuation. One can take a transcendence basis over $\Q$, use the Gauss valuation on the purely transcendental extension, then extend to the algebraic extension by the valuation extension theorem \cite{Val}. Write $\kappa$ for the residue field. In characteristic $p$ the root $\zeta$ reduces to $1$. Coefficient reduction takes integral polynomials to
+\[
+ \mathcal B=\kappa[X]/((X-1)^p).
+\]
+We first prove integrality of all coefficients of $G$ and $H$. Divide each polynomial by one of its coefficients of least valuation, say $a$ and $b'$ respectively. Each reduction is nonzero and vanishes at $1$ to order at most $k-1$. Indeed a polynomial on $m\le k$ distinct exponents from $\{0,\ldots,p-1\}$ with a zero of order at least $m$ has zero coefficient vector by the Vandermonde matrix obtained from $(X\,d/dX)^j$ at $1$, $0\le j<m$. Hence the product of the reductions is nonzero in $\mathcal B$, since $2(k-1)<p$. This product is the reduction of the constant $1/(ab')$. It is a unit. In particular $G/a$ reduces to a unit, so $G(\zeta^x)/a$ has valuation zero for every $x$. The product of all $G(\zeta^x)$ is one by telescoping. It follows that $a$ and then $b'$ have valuation zero.
+
+Let $g$ denote the reduction of $G$. It is a unit. For $1\le t<p$ the polynomial representing $u_t$ is
+\begin{equation}\label{10.4}
+ G_t(X)=\prod_{j=0}^{t-1}G(\zeta^j X)\pmod{X^p-1}.
+\end{equation}
+It reduces to $g^t$. The derivation $D=X\,d/dX$ is well defined on $\mathcal B$. By \eqref{10.3}, all exponents in $g^t$ belong to $tK$. Thus
+\[
+ g^{-t}D^k(g^t)=t^k .
+\]
+The left side is a polynomial in $t$ of degree at most $k$, with coefficient of $t^k$ equal to $(g^{-1}Dg)^k$. This follows by the recursion $P_{j+1}=DP_j+t(g^{-1}Dg)P_j$, $P_0=1$. The identity at $p-1>k$ values gives equality of leading coefficients, by interpolation over $\kappa$. Hence $(g^{-1}Dg)^k=1$. In the local ring $\mathcal B$ the only $k$th roots of unity are the constants $h\in K$, since the linear factors have distinct residues. Consequently $Dg=hg$ and $g$ is a nonzero multiple of $X^h$.
+
+Finally, suppose $G$ has another nonzero coefficient. After factoring out its $X^h$ term, write it as
+\[
+ G=c X^h(1+\textstyle\sum_{j\ne0} b_j X^j),
+ \qquad v(c)=0,\quad v(b_j)>0\quad (b_j\ne0).
+\]
+Choose a nonzero $b_l$ of least valuation among the error terms. In \eqref{10.4}, after removal of the common monomial, the coefficient at $l$ has linear term $b_l\sum_{j=0}^{t-1}\zeta^{jl}$, of valuation $v(b_l)$ because the sum reduces to $t$. All higher terms have strictly greater valuation. Thus the frequency $th+l$ occurs for every $1\le t<p$. Taking $t=-l/h$ in $\F_p^\times$ contradicts \eqref{10.3}, which forbids frequency zero. This proves the monomial claim, and the telescoping product gives $c^p=1$.
+\end{proof}
+
+\subsection{The prime classification}
+
+\begin{theorem}\label{27}
+Let $p$ be prime, $\nu=1$ and $\tau(s,t)=\zeta^{st}$ on $\F_p$ for a primitive $p$th root $\zeta$. Any nonscalar unitary braid element is, up to phase,
+\[
+ r=\frac1{\sqrt p}\sum_x b(x)U^x,\qquad b(0)=1,\qquad
+ b(x+y)=b(x)b(y)\zeta^{\epsilon xy},\qquad \epsilon\in\{1,-1\}.
+\]
+Conversely all these elements work. In particular the signed Gaussian conjecture of \cite{GR26} holds for prime local dimension.
+\end{theorem}
+\begin{proof}
+By the prime Fourier minor theorem of Chebotar\"ev \cite{Tao}, the matrix in proposition~\ref{25} is invertible. Thus a nonscalar element has full support and $b(x)=f(x)/f(0)$ has unit modulus. For $p=2$, \eqref{10.1} gives $b(1)=\pm\ii$. For $p=3$, the three cyclic ratios $b(x+1)/b(x)$ have sum zero and product one. Three unit vectors summing to zero are an equilateral triple, so the ratios in their given order are $c\zeta^{\epsilon x}$ with $c^3=1$.
+
+Assume $p\ge5$. On $\C^p$ represent the two adjacent generators of the twisted algebra by $Z e_x=\zeta^x e_x$ and $X e_x=e_{x+1}$. The two braid matrices are
+\[
+ A=\operatorname{diag}(a_x),\qquad a_x=\sum_g f(g)\zeta^{gx},
+ \qquad B_{xy}=f(x-y),\qquad B=F_p A F_p^*,
+\]
+where $(F_p)_{xy}=\zeta^{-xy}/\sqrt p$. All $a_x$ are phases. Let $\mathcal P$ be the partition by equality of $a_x$. It has at least three classes. Indeed the local model $U_i=X_i Z_{i+1}$ has the same distinct eigenvalues for $r_i$, each $p$th root occurring equally often for $U_i$. If there were two nonopposite eigenvalues, the two-eigenvalue theorem of Lechner \cite{Lec} would require local dimension divisible by two or three. Opposite eigenvalues give an involution after rephasing. Its trace in the local model would have absolute value $p^2|f(0)|=p\sqrt p$, impossible for an involution. A single class would give a scalar.
+
+For $E\in\mathcal P$ write $P_E$ for its diagonal projection and $h_E(t)=\sum_{j\in E}\zeta^{-tj}$. Conjugation by $AB$ sends $A$ to $B$ and $P_E$ to $F_pP_EF_p^*$. Taking entry $(x+t,x)$ of this projection identity yields
+\begin{equation}\label{10.5}
+ \sum_{j\in E}u_t(x-j)=h_E(t)\,a_x/a_{x+t},\qquad
+ u_t(x)=b(x+t)/b(x).
+\end{equation}
+For $t\ne0$, $\widehat u_t(0)=0$ by \eqref{10.1}. Also each $h_E(t)$ is nonzero since $E$ is a nonempty proper subset and the cyclotomic polynomial is $1+X+\cdots+X^{p-1}$. Fourier transform of \eqref{10.5} therefore gives
+\[
+ \widehat u_t(l)\ne0\ \Longrightarrow\
+ [h_E(l)]_{E\in\mathcal P}=[h_E(t)]_{E\in\mathcal P}
+ \quad\text{in projective space}.
+\]
+Let $K\le\F_p^\times$ be the stabilizer of the projective vector at $1$ under $\zeta\mapsto\zeta^j$. This action is only on indicator sums in the cyclotomic field. It does not require the unknown phases $b(x)$ to belong to that field. The implication gives \eqref{10.3}. If $K$ were the whole group, the matrix $(h_E(t))_{t,E}$ would have rank at most two, since all rows except possibly the zeroth would be proportional. But its columns are Fourier transforms of independent indicators. Hence $K$ is proper.
+
+Lemma~\ref{26} now gives $b(x)=c^x\zeta^{h x(x-1)/2}$ with $h\ne0$. The resulting pairing in \eqref{7.2} is $\omega(x,y)=\zeta^{-hxy}$. By theorem~\ref{15}, $E$ in \eqref{7.3} must be multiplication by $h^{-1}$ and also an isometry, so $h^2=1$. The converse follows from the same theorem. The fixed-direction Pauli model has independent normal ordered shift words, so the coefficient equations hold there if and only if they hold in the tower.
+\end{proof}
+
+The conclusion is deliberately prime-specific. For example, in order $15$ with $\tau(x,y)=\zeta_{15}^{xy}$ the pairing with $h=4$ satisfies $h^2=1$ but $h\not\equiv\pm1$. The coefficients $b(x)=\zeta_{15}^{2x(x-1)}$ work by theorem~\ref{15}. This is the mixed choice of signs under primary factorization, already visible from the factorization in \cite{GR26}. The order-$15$ counterexample with polarization exponent four was recorded explicitly in \cite{Mix}. It concerns the fixed coefficient vector and is independent of the generated-class counterexample.

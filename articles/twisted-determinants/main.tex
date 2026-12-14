@@ -1,0 +1,993 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{jheppub}
+\usepackage{amsthm,mathtools,booktabs,microtype}
+\usepackage{hyperref}
+\makeatletter
+\renewcommand{\@fpheader}{}
+\makeatother
+\renewcommand{\afterLogoSpace}{}
+\toccontinuoustrue
+\renewcommand{\beforetochook}{\vspace{2em}\thispagestyle{empty}}
+\renewcommand{\afterTocRuleSpace}{\clearpage}
+\setcounter{tocdepth}{1}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,
+ pdfborder={0 0 0}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\La}{\Lambda}
+\newcommand{\T}{^{\mathsf t}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\slh}{\widehat{\mathfrak{sl}}_2}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\bmC}{\boldsymbol{\nu}}
+\newcommand{\xx}{\mathbf x}
+\newcommand{\yy}{\mathbf y}
+\newcommand{\ZZ}{\mathbf Z}
+\newcommand{\YY}{\mathbf Y}
+\newcommand{\vv}{\mathbf v}
+\newcommand{\ct}{\operatorname{ct}}
+\newcommand{\ep}{\varepsilon}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1.1em}
+\raggedbottom
+\title{Determinants and twisted matrix products}
+\author{Wentao Zeng}
+\preprint{13 December 2026}
+
+
+\newcommand{\Hilb}{\operatorname{Hilb}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\sll}{\mathfrak{sl}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\barq}{\overline}
+\newcommand{\bmZ}{\boldsymbol z}
+\abstract{We compute the fibre at the zero matrix of a
+determinant constraint on a twisted matrix product.
+The equations of the fibre generate a prime ideal in every
+size. In even size an identification of the middle minors
+at opposite arguments is essential. The character gives
+the integral of a $q$-Whittaker polynomial against the
+$q^2$-Whittaker measure, including its nonzero values.
+We also compute two fixed subschemes. A block of size one
+preserves flatness but introduces nilpotents. Two exchanged
+blocks recover the unrestricted product equation in half
+the size, including its full coefficient ideal. This
+realizes a nonreduced fibre of the mode PBW problem for
+reflection algebras inside an integral family.}
+\keywords{Reflection equations, current algebras, Macdonald polynomials, fixed subschemes}
+\hypersetup{pdfauthor={Wentao Zeng},
+  pdftitle={Determinants and twisted matrix products}}
+\input{mathchars.tex}
+\begin{document}
+\maketitle
+
+\section{Introduction}
+
+Consider a matrix series $P(x)$ with scalar constant
+term $h\id$. If
+\[
+              P(x)P(-x)=W(x)\id,\qquad W(0)=h^2,
+\]
+one can prescribe the determinant by taking
+$\det P(x)=W(x)^{d/2}$ in even size $d$. For invertible $h$
+there is a convenient parametrization by the logarithm.
+At $h=0$ the characteristic coefficients and the minors
+carry information that is lost by using the determinant
+equation alone. We determine all the equations obtained by
+closing the generic fibre and give two fixed subschemes
+of that closure. One of them is the full product scheme
+that enters a PBW comparison for singular reflection
+algebras \cite{PBW,Range}.
+
+Use $\bar P(x)=P(-x)$ and write
+\begin{equation}\label{1.1}
+ P=h\id+x S(x),\qquad S(x)=\sum_{i\ge0}S_i x^i,
+ \qquad \theta=\tr S_0,\quad \eta(x)=\tr(S'(x)\bar S(x)).
+\end{equation}
+A matrix series in an ideal always denotes all coefficients
+of all its entries. For $A\in\End(\La^k\C^d)$ put
+\begin{equation}\label{1.2}
+ (A^\vee)_{I,J}=(-1)^{\sum I+\sum J} A_{J^c,I^c},
+                         \qquad |I|=|J|=d-k.
+\end{equation}
+All index sets are ordered increasingly. In particular
+$(\La^{d-j}g^{-1})^\vee=(\det g)^{-1}\La^j g$ for $g$
+invertible.
+
+Work over $\C$. Set $r=\lfloor d/2\rfloor$ and define
+\begin{align}
+ \cZ_d &=\C[S_i:i\ge0]/(S\bar S),\notag\\
+ \cD_d &=\cZ_d/
+        \big(\theta,\eta(x),\La^{r+1}S(x),\mathcal M_d(x)\big),
+                                                       \label{1.3}\\
+ \mathcal M_d(x)&=
+ \begin{cases}
+       \La^r S(x)-(-1)^r(\La^r \bar S(x))^\vee,& d=2r,\\
+       0,& d=2r+1 .
+ \end{cases}                                           \label{1.4}
+\end{align}
+These are bigraded rings, with $S_i$ of length one and
+mode $i+1$. The matrix group acts by conjugation. Write
+$\cF(L)$ for the symmetric algebra on one copy of $L$
+in each positive odd mode.
+
+Here is the family used in the paper. In even size take
+the base and scalar series to be
+\begin{equation}\label{1.5}
+ R=\C[h,w_i:i\ge0],\qquad W=h^2+\sum_{i\ge0} w_i x^{2i+2}.
+\end{equation}
+In odd size take
+\begin{equation}\label{1.6}
+ R=\C[h,b_j:j\ge1],\qquad
+ B=h+\sum_{j\ge1}b_j x^{2j},\qquad W=B^2 .
+\end{equation}
+Thus the parameters in odd size are coefficients of a
+chosen even square root. Define $\cB_d$ as the quotient of
+$R[S_i:i\ge0]$ by the equations
+\begin{align}
+   P\bar P&=W\id,\qquad
+   \theta=0,\qquad
+   \tr(P'\bar P)=\tfrac d2 W',\notag\\
+   \det P&=
+   \begin{cases}
+      W^r,& d=2r,\\
+      B^d,& d=2r+1,
+   \end{cases}                                         \label{1.7}\\
+   \La^{r+1}P &=
+   \begin{cases}
+      W(\La^{r-1}\bar P)^\vee,&d=2r,\\
+      B(\La^r\bar P)^\vee,&d=2r+1 ,
+   \end{cases}\qquad
+   \La^rP=(\La^r\bar P)^\vee\quad(d=2r).
+                                                        \label{1.8}
+\end{align}
+The zero exterior power is the constant one. In all sizes
+the fibre with the base variables zero is \eqref{1.3}.
+Indeed $\tr(P'\bar P)$ there is
+$-x\tr(S\bar S)-x^2\eta(x)$. The determinant vanishes
+by the rank equation. Removing a fixed power of $x$
+in a series equation uses no cancellation in its coefficient
+ring.
+
+\begin{theorem}\label{1}
+For all $d\ge1$ the rings $\cD_d$ and $\cB_d$ are integral
+domains. The family $\cB_d$ is free over $R$. The ideal
+\eqref{1.7}--\eqref{1.8} is the contraction of the ideal
+of the product and determinant equations after inversion
+of $h$. The mode character of $\cD_d$ is
+$\ch\cF(\sll_d)$.
+\end{theorem}
+
+For odd $d$ the ring $\cD_d$ is the reduced quotient of
+$\cZ_d$ computed in \cite{Range}. For even $d$ the middle
+equation gives a further quotient of that reduced ring.
+The difference is measured in section~3. Theorem~\ref{1}
+also gives a sum of $q$-Whittaker polynomials with a product
+evaluation. Section~4 evaluates the corresponding constant
+terms. In particular we obtain the nonzero values in the
+specialization $t=0$ of the vanishing problem in
+\cite{RV}.
+
+The second result concerns fixed subschemes. Throughout,
+these are defined by equating every coordinate to each
+of its transforms. In particular the coordinate ring is
+a quotient. Let $\cB_{m,1}$ be the ring obtained in size
+$d=m+1$ by requiring $S$ to be block diagonal of sizes
+$m,1$. This is the fixed subscheme for conjugation by
+the torus scaling the final line. In size $d=2m$ first
+take the analogous two blocks of size $m$, then impose
+the fixed equations of the involution
+\begin{equation}\label{1.9}
+               (P_1(x),P_2(x))\longmapsto
+                         (P_2(-x),P_1(-x)).
+\end{equation}
+Denote the latter coordinate ring by $\cB_m^{\rm ex}$.
+
+\begin{theorem}\label{2}
+For every $m\ge1$ the family $\cB_{m,1}$ is free over
+its base. Its fibre at the origin has mode character
+$\ch\cF(\mathfrak{gl}_m)$ and contains a nonzero
+square-zero linear function. In the exchanged case one
+has the presentation
+\begin{equation}\label{1.10}
+ \cB_m^{\rm ex}\simeq
+ R[S_i:i\ge0]\big/\big(S\bar S-h(S-\bar S)/x
+                              +\textstyle\sum_{i\ge0}w_i x^{2i}\id\big)
+\end{equation}
+over \eqref{1.5}, via $P_1=h\id+x S$ and $P_2=\bar P_1$.
+In particular the origin fibre is $\cZ_m$.
+\end{theorem}
+
+The sign of $w$ in \eqref{1.10} comes from $x(-x)=-x^2$.
+No flatness assertion for the general exchanged family
+is included in theorem~\ref{2}. We explain the resulting
+criterion for the mode PBW problem in section~7.
+
+
+\section{Ordered evaluations}
+
+Write $(a;q)_j=\prod_{i=0}^{j-1}(1-a q^i)$, with the usual
+formal convention at $j=\infty$. Put
+\[
+     \gamma_k=\sum_{j=1}^k(\ep_j-\ep_{d+1-j}),
+                \qquad 1\le k\le r .
+\]
+We will use $P_\lambda(\xx;q,0)$, the monic Macdonald
+polynomial at $t=0$ in $d$ variables. For any dominant integral
+weight, including negative entries, the convention is to
+translate by a determinant power. Write $\chi_\lambda(q)$
+for this Laurent polynomial, retaining its torus variables.
+It is the character of the local Weyl module, with cyclic
+vector in degree zero \cite{FKM,FL}. We give the
+evaluation argument here to specify precisely which
+multiplicities change in even size.
+
+In the graded dual at fixed length, evaluate on
+\begin{equation}\label{2.1}
+         \bigotimes_{i=1}^l \La^{k_i} S(z_i),
+        \qquad k_1\ge\cdots\ge k_l>0 .
+\end{equation}
+The sum of the $k_i$ is the length. Use decreasing
+lexicographic order, taking each image on the common
+kernel of earlier evaluations. The last evaluation has
+all $k_i=1$ and detects every remaining functional.
+The terms of index $e$, meaning mode minus length, are
+polynomial in the $z_i$ of degree $e$. Write
+\[
+ A=\C[z_1,\ldots,z_l],\quad
+ n_j=\#\{i:k_i=j\},\quad \Gamma=\prod_j\mathfrak S_{n_j}.
+\]
+The permutations act simultaneously on equal factors
+and their parameters. Set $V=\C^d$. The values belong to
+\[
+  A\otimes\bigotimes_i(\La^{k_i}V\otimes\La^{k_i}V^*).
+\]
+Use the $\sll_d[t]$ action at $z_i$ on the first leg and
+$-z_i$ on the dual leg of each factor, induced by
+$S(x)\mapsto g(x)S(x)g(-x)^{-1}$. Let $\vv$ be the tensor
+of the elementary matrices with first $k_i$ output labels
+and last $k_i$ input labels. Denote the $A$-span of
+the current words on $\vv$ by $\cW$. The empty tensor
+gives the scalars.
+
+\begin{lemma}\label{3}
+For the first three additional equations of \eqref{1.3},
+namely $\theta=\eta=\La^{r+1}S=0$, the successive image
+is zero if $k_1>r$. Otherwise it is $\cW^\Gamma$.
+There is an $A$-basis of $\cW$ fixed termwise by $\Gamma$,
+consisting of current words on $\vv$ with graded character
+$\chi_{\sum n_j\gamma_j}(q)$.
+\end{lemma}
+\begin{proof}
+We recall the argument of \cite{Range}.
+For the ordered legs the global Weyl module on independent
+fundamental points is free over the symmetric parameter
+algebra for equal fundamental weights. The fibre at zero
+is the local Weyl module. A homogeneous basis obtained
+by lifting current words on this fibre remains a basis
+after substitution of the indicated signed points in
+the abstract free module. Its map into the actual tensor
+space is injective. Indeed at distinct signed points
+interpolation gives the full tensor space, whose dimension
+is the product of the fundamental dimensions, equal to
+the local Weyl dimension \cite{FKM,FL}. Freeness now proves
+injectivity. This proves the basis assertion, since each
+current word is invariant under simultaneous permutations.
+
+Here are the local membership tests. For unrestricted
+matrix series the same evaluation filtration gives the
+module built using independent current algebras for the
+outputs and inputs. To see this, use a diagonal matrix
+of independent scalar series, reversing its columns.
+Retain $\#\{i:k_i\ge a\}$ copies of the $a$th series.
+The largest first column must take one of each available
+label. Repetition gives the unique nested choice at
+\eqref{2.1} and excludes earlier lists. Independent
+coefficient extractions give every symmetric polynomial
+in the arguments for each label. Differences of successive
+power sums give those for each group of equal heights.
+Applying the two current actions realizes the indicated
+independent modules. Their characters sum to that of
+the unrestricted ring by the $q$-Whittaker Cauchy
+identity \cite{FKM,Mac}. This proves equality, including
+the same-argument collision conditions. Determinant
+columns in this unrestricted calculation correspond to
+the last part of the partition.
+
+For the opposite collisions use values on products of
+single entries. A contraction of an input with an output
+of a different slot gives a factor $x_i+x_j$ by
+$S\bar S=0$. A loop gives $x_i$ by $\theta=0$.
+For simultaneous contractions the factors are pairwise
+coprime except for a pair of reverse arrows. That pair
+gives $\tr(S(x_i)S(x_j))$, divisible by $(x_i+x_j)^2$
+because the first derivative at opposite arguments
+vanishes by $\eta=0$. These assertions continue to hold
+after multiplying by arbitrary other entries. They give
+the product of all indicated factors. Alternating the
+slots and identifying arguments preserves the orders.
+
+For two meeting legs $\La^aV,\La^bV^*$ with $a+b\le d$,
+the exterior Pieri decomposition has one type for each
+$u=0,\ldots,\min(a,b)$. Its primitive sizes are $a-u,b-u$
+and $u$ contractions detect that type injectively.
+The ordered current lattice along a simple collision with
+difference $v$ has order $u$ on this type. In detail,
+interpolation gives the diagonal action and $v$ times
+the action on one leg. A single matrix unit on one leg
+increases the possible number of contractions by at
+most one, by commuting it past the contractions. Conversely
+replace $u$ of the unmatched output labels of the highest
+tensor by distinct unmatched input labels. The result has
+nonzero $u$-fold contraction and no higher contraction.
+Diagonal projection gives the required type with cost
+$v^u$. Such projections are available by complete
+reducibility and multiplicity one.
+
+At $z_i=-z_j$ there are two disjoint groups of meeting
+legs. The above orders hold simultaneously in the two
+groups. At $z_i=0$ the two legs of one column meet,
+and the loop and reverse-arrow bounds give the same
+test. At $z_i=z_j$ the two independent current actions
+used for unrestricted matrices apply. Indeed interpolation
+separates the positive group from the negative group
+at that prime. More generally the products of the
+linear polynomials for distinct groups are comaximal
+in the localized polynomial ring. Away from collisions
+interpolation imposes no restriction. As $\cW$ is free
+and the parameter ring factorial, membership at all
+height-one primes implies membership, by expansion in
+its basis over the fraction field.
+
+Finally take a matrix $K$ with ones in positions
+$(a,d+1-a)$ for $a\le r$ and zeros elsewhere. The matrices
+\begin{equation}\label{2.2}
+                  g(x)K g(-x)^{-1}
+\end{equation}
+satisfy all the required equations. The differentiated
+frame terms in $\eta$ vanish by the product in the two
+orders. Independent scaling series on the first $r$ rows
+give the same nested construction as above. Invertible
+constants suffice, since their open set is dense for any
+finite coefficient calculation. Subsequent frame changes
+give all the current words. Thus every indicated value
+comes from \eqref{2.2}. The rank equation excludes all
+larger columns. This proves the lemma.
+\end{proof}
+
+\section{The middle exterior power}
+
+Define $a_j=2$ if $2j=d$ and $a_j=1$ otherwise. Let $u$
+mark length and $q$ mark mode. As usual the formula for
+the dual character is also that for the coordinate ring
+here, since the displayed weights are self-dual.
+
+\begin{proposition}\label{4}
+The ring $\cD_d$ is detected by \eqref{2.2} with
+$\det g(x)=\det g(-x)$ in even size and with arbitrary
+$g$ in odd size. Its bigraded character is
+\begin{equation}\label{3.1}
+ \ch\cD_d=
+ \sum_{n_1,\ldots,n_r\ge0}
+  \frac{(u q)^{\sum_j j n_j}\,
+       \chi_{\sum_j n_j\gamma_j}(q)}
+       {\prod_j(q^{a_j};q^{a_j})_{n_j}} .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Only $d=2r$ requires a new calculation. In a slot of
+height $r$ the involution
+\begin{equation}\label{3.2}
+          F(z_i)\longmapsto (-1)^r F(-z_i)^\vee
+\end{equation}
+fixes $\vv$. Indeed the two complementary index sets
+are exchanged and their sign is $(-1)^r$. It commutes
+with the current action, by the exterior pairing for
+$\mathrm{SL}_d$ and the interchange of the two arguments.
+It therefore fixes every basis vector of lemma~\ref{3}.
+Equation \eqref{1.4} requires invariance under
+\eqref{3.2} in each such slot. The coefficients in
+the basis are symmetric in the squared arguments of
+height $r$ and symmetric in the ordinary arguments at
+each smaller height. This gives the upper bound
+\eqref{3.1}.
+
+For attainment choose the row scalings of \eqref{2.2}
+to be $a_1(x),\ldots,a_r(x)$ with even product, using
+temporary series notation for the scalings. Their nested
+value has scalar factor
+\[
+            \prod_{i=1}^l\prod_{j\le k_i} a_j(z_i).
+\]
+One may still select the indicated counts of the
+individual series. First use independent nonzero constant
+multipliers to select the counts, and then vary the
+series with constant one. Taking $a_j=f$, $a_{j+1}=f^{-1}$
+for $j<r$ and the other series one produces
+$\prod_{i:k_i=j} f(z_i)$. An arbitrary even $a_r$
+produces exactly the remaining symmetric functions in
+the squared top arguments. Products of these variations
+are allowed, and taking $f$ to be an exponential with
+independent coefficients gives all power sums.
+The remaining current words use frames of determinant
+one. The matrix $K$ satisfies \eqref{1.4} and the indicated
+frames preserve it by the exterior pairing. This proves
+attainment in every successive image.
+
+In either parity the detecting family has an integral
+parameter ring. In even size one can also use only
+determinant-one frames, by dividing by a scalar even
+$d$th root of the determinant, which does not change
+\eqref{2.2}. The group of truncated determinant-one
+frames is irreducible and smooth, as is seen by taking
+the constant matrix and the truncated logarithm of the
+part with constant term one. Taking the union of the
+coordinate rings of these truncations proves integrality
+of the image ring. This also proves the assertion when
+$d=1$, with $K=0$.
+\end{proof}
+
+
+For example, at $d=2$ the middle equation identifies the
+off-diagonal entries with their reflections and the two
+diagonal entries with the negatives of one another's
+reflections. In all even sizes the contribution of a single
+middle column has denominator $1-q^2$ in place of $1-q$.
+The lost term of least mode has degree $r+1$ and character
+the finite representation of highest weight $\gamma_r$.
+In particular its dimension is $20$ in size four and $175$
+in size six.
+
+\begin{proof}[Proof of theorem~\ref{1}]
+Give $h$ length one and mode zero, give $w_i$ length
+two and mode $2i+2$, and give $b_j$ length one and mode
+$2j$. After inverting $h$ there is a unique scalar root
+$B$ of $W$ with constant $h$, also for \eqref{1.5}.
+Then
+\[
+                   P=B\exp L,\qquad
+                   \bar L=-L,\qquad \tr L=0
+\]
+parametrizes the product and determinant equations.
+This follows by taking the logarithm of $B^{-1}P$,
+whose constant is one. All coefficients involve finite
+expressions. Differentiating the determinant and using
+complementary minors gives the remaining equations.
+The mode character over the localized base is consequently
+$\ch\cF(\sll_d)$.
+
+For the moment set $w_i=0$ or $b_j=0$, keeping $h$.
+Every mode has a finite generating set over $\C[h]$.
+We prove that its dimension at $h=0$ equals its rank.
+In even size every test in proposition~\ref{4} lifts to
+\begin{equation}\label{3.3}
+         g(x)(h\id+xK)g(-x)^{-1}
+\end{equation}
+for all $h$. These lifts have product $h^2\id$ and
+determinant $h^d$. In odd size there is a spare line
+in the middle. Replace the scalar $h$ on this line
+inside the parentheses in \eqref{3.3} by
+\[
+             h\frac{\det g(-x)}{\det g(x)} .
+\]
+This restores the determinant without changing the
+product or the matrix at $h=0$. All the lifted equations
+hold by checking them for invertible $h$ in the parameter
+ring. The origin fibre is detected by these lifts. A
+basis of any mode there, lifted homogeneously, therefore
+stays independent over $\C[h]$. Indeed a relation may
+be evaluated on the lifted tests, divided by its lowest
+power of $h$ in the test ring, and specialized at zero.
+The resulting relation would contradict detection.
+The basis also spans by induction on length. We have
+proved the character assertion, equivariantly by using
+equivariant sections or by taking torus weights.
+
+Now allow all the base variables. Homogeneous lifts from
+the origin fibre still span by induction on length. In
+each mode the free module on the lifts has the same
+rank over $\C[h]$ as the localized algebra, by multiplying
+both characters by the character of the positive-mode
+base variables. A kernel would be $h$-torsion in a free
+module, which proves freeness. Localization embeds the
+family in a domain and proves the contraction assertion.
+Integrality of the origin fibre was established in
+proposition~\ref{4}.
+\end{proof}
+
+\section{A change of Whittaker measure}
+
+For dominant integral $\rho$ set
+\[
+ N_d(\rho)=\prod_{i=1}^{d-1}(q;q)_{\rho_i-\rho_{i+1}},
+ \qquad
+ \Delta_q(\xx)=\prod_{i\ne j}(x_i/x_j;q)_\infty .
+\]
+Let $\ct$ denote the constant term in all $x_i$. Dividing
+by $\ct\Delta_q$ normalizes the functional at one.
+Replacing $q$ by $q^2$ in the measure only gives the
+following rule.
+
+\begin{theorem}\label{5}
+For $\lambda_1\ge\cdots\ge\lambda_r\ge0$ set
+\[
+ \lambda^\natural=(\lambda_1,\ldots,\lambda_r,
+             0^{d-2r},-\lambda_r,\ldots,-\lambda_1),\qquad
+ n_j=\lambda_j-\lambda_{j+1},\qquad\lambda_{r+1}=0 .
+\]
+Then
+\begin{equation}\label{4.1}
+ \frac{\ct\big(P_\rho(\xx;q,0)\Delta_{q^2}(\xx)\big)}
+      {\ct\Delta_{q^2}(\xx)}
+ =
+ \begin{cases}
+ \displaystyle\frac{q^{|\lambda|} N_d(\rho)}
+        {\prod_{j=1}^{r}(q^{a_j};q^{a_j})_{n_j}},
+                           &\rho=\lambda^\natural,\\[6pt]
+ 0,&\text{otherwise}.
+ \end{cases}
+\end{equation}
+\end{theorem}
+\begin{proof}
+By theorem~\ref{1} and proposition~\ref{4},
+\begin{equation}\label{4.2}
+ \sum_{\lambda}
+    \frac{q^{|\lambda|}P_{\lambda^\natural}(\xx;q,0)}
+          {\prod_j(q^{a_j};q^{a_j})_{n_j}}
+   = \frac{1}{(q;q^2)_\infty^{d-1}}
+                 \frac{\Delta_{q^2}(\xx)}{\Delta_q(\xx)} .
+\end{equation}
+Indeed each nonzero root on the right contributes
+$(qx_i/x_j;q^2)_\infty^{-1}$, and the zero weight in
+$\sll_d$ has multiplicity $d-1$. Multiply by
+$P_\rho(\xx^{-1};q,0)\Delta_q(\xx)$ and take constant
+terms. The finite-variable Whittaker norm divided by
+the norm of one is $N_d(\rho)$ by Macdonald orthogonality
+\cite{Mac}, or by \cite{Mu} with both
+spin parameter lists zero. Simultaneous determinant
+shifts give the same rule for integral weights.
+Orthogonality leaves just the indicated summand if
+present. Performing the calculation with $\rho=0$
+cancels the common normalization. Inversion of all the
+variables gives \eqref{4.1}.
+\end{proof}
+
+Translating a partition by the rectangle in
+\cite{RV}, gives exactly the self-duality
+condition $\rho_i+\rho_{d+1-i}=0$ of \eqref{4.1}. The
+argument here uses the matrix product to determine the
+nonzero coefficients in the $t=0$ case. It makes no
+assertion for general $t$.
+
+\section{A fixed block of size one}
+
+Write $S=\operatorname{diag}(X,a)$, with $X$ of size
+$m$ and $a$ a scalar series. Denote the origin fibre of
+$\cB_{m,1}$ by $C_{m,1}$. Put $r_0=\lfloor m/2\rfloor$.
+In the following formula $\gamma_i$ and the current
+characters use size $m$. Let $\ep(m)=1$ for even $m$
+and zero for odd $m$. For $m=1$ put $n_0=0$.
+
+\begin{proposition}\label{6}
+One has
+\begin{equation}\label{5.1}
+ \ch C_{m,1}
+ =\sum_{j,n_1,\ldots,n_{r_0}\ge0}
+ \frac{u^j q^{j(j+1)/2+\ep(m) j n_{r_0}}}{(q;q)_j}
+ \frac{(u q)^{\sum_i i n_i}\chi_{\sum_i n_i\gamma_i}(q)}
+                    {\prod_i(q;q)_{n_i}} .
+\end{equation}
+\end{proposition}
+\begin{proof}
+In each bidegree of the dual, evaluate first with the
+largest possible number $j$ of scalar slots, in decreasing
+order. Use the variables $y_1,\ldots,y_j$ for these slots.
+As $a(x)a(-x)=0$, the polynomial is divisible by
+\begin{equation}\label{5.2}
+                         \prod_{i<l}(y_i+y_l).
+\end{equation}
+The remaining $X$-slots satisfy the trace and derivative
+trace equations by themselves at this stage. Indeed
+the other terms in the two total traces have one and
+two additional scalar slots respectively. For $m$ even,
+$\La^{r_0+1}X=0$ follows from the rank equation in
+size $m+1$. For $m$ odd the middle equation in that
+size expresses every $(r_0+1)$-minor of $X$ as a signed
+$r_0$-minor at the opposite argument times an extra
+scalar entry. Its evaluation is therefore zero.
+Thus lemma~\ref{3} applies to the remaining slots,
+with symmetric polynomial coefficients in the $y_i$.
+
+When $m=2r_0$ the rank equation gives in addition
+$a(z)\La^{r_0}X(z)=0$. Therefore one must multiply
+\eqref{5.2} by
+\begin{equation}\label{5.3}
+                 \prod_{\alpha:k_\alpha=r_0}
+                     \prod_{i=1}^j(z_\alpha-y_i).
+\end{equation}
+These distinct factors divide every coordinate also
+in the free current basis. At each corresponding
+height-one prime the signed $z$ arguments are pairwise
+distinct and nonzero in the residue field, so the
+basis is an ambient basis by interpolation.
+Dividing out \eqref{5.2} and \eqref{5.3} leaves a
+polynomial symmetric in each group of like parameters.
+Counting the degrees gives the right side of
+\eqref{5.1} as an upper bound.
+
+Set $u=1$. Summing first over $j$ gives
+$(-q^{1+\ep(m)n_{r_0}};q)_\infty$ by Euler's identity.
+When $m$ is even this equals
+\[
+       (-q;q)_\infty
+       \frac{(q;q)_{n_{r_0}}}{(q^2;q^2)_{n_{r_0}}}.
+\]
+Thus the upper bound equals $(-q;q)_\infty$
+times \eqref{3.1} in size $m$ at $u=1$, namely
+$\ch\cF(\mathfrak{gl}_m)$. For the lower bound, keep
+$h$ with all positive-mode base variables zero, then
+invert $h$. The logarithm parametrization in the proof
+of theorem~\ref{1} allows any odd matrix logarithm on
+the first block and uniquely prescribes the logarithm
+on the line as its negative trace. Each mode over
+$\C[h]$ has dimension at $h=0$ at least its rank.
+Equality at $u=1$ thus forces equality in every finite
+bidegree, proving \eqref{5.1}.
+\end{proof}
+
+
+\begin{proof}[Proof of the first assertion of theorem~\ref{2}]
+As in theorem~\ref{1}, lifting from the origin fibre
+and comparing ranks after inverting $h$ proves freeness
+over the indicated base. The constant entry $a_0$
+squares to zero. Its nonvanishing also follows from
+\eqref{5.1} at $j=1$ in mode one. Explicitly, send
+$a$ to $\epsilon$ and $X$ to
+$\operatorname{diag}(-\epsilon,0,\ldots,0)$ over
+$\C[\epsilon]/(\epsilon^2)$. This satisfies the
+linear equations, including the size-two middle
+equation if $m=1$. All higher products vanish.
+\end{proof}
+
+\section{Exchanged blocks}
+
+Here the issue is to prove the complementary identities
+without any assumption of regularity on the scalar product.
+We give the required finite-dimensional argument. The zero
+fibre in this calculation is the variety of circular
+complexes \cite{MT,Magyar}.
+
+\begin{lemma}\label{7}
+Let $A,B$ be independent matrices of size $m$. The ring
+\begin{equation}\label{6.1}
+   L=\C[t,A,B]/(AB-t\id,BA-t\id)
+\end{equation}
+is free over $\C[t]$. In particular identities polynomial
+in $t,A,B$ that hold in $L[t^{-1}]$ hold over every
+commutative $\C$-algebra on substitutions satisfying
+\eqref{6.1}.
+\end{lemma}
+\begin{proof}
+Give $A,B$ respective bidegrees $(1,0),(0,1)$ and $t$
+degree $(1,1)$. Regard $A$ as a map between two copies
+$U,V$ of $\C^m$, and $B$ as a map in the other direction.
+On the dual of bidegree $(a,b)$ at $t=0$ the product
+equations say that every mixed contraction at either
+vertex vanishes. This follows by evaluation on the
+$a+b$ labelled slots with simultaneous permutations of
+the slots of each kind.
+
+For detail, at one vertex the space of tensors in
+$V^{\otimes a}\otimes V^{*\otimes b}$ killed by all
+mixed contractions has, under $\GL(V)$ and the two
+symmetric groups, the summands
+\begin{equation}\label{6.2}
+       L_V(\lambda,\mu)\otimes [\lambda]\otimes[\mu],
+       \quad |\lambda|=a,\quad |\mu|=b,\quad
+                 \ell(\lambda)+\ell(\mu)\le m.
+\end{equation}
+The weight of the first factor is $\lambda$ followed
+by zeros and the negatives of the reversed parts of
+$\mu$. This is the mixed tensor construction
+\cite{Weyl}. It also follows by Schur--Weyl duality
+and a Casimir calculation. On
+$L_V(\lambda)\otimes L_V(\mu)^*$ the sum of the
+contractions followed by their adjoints is half the
+sum of the two individual Casimirs minus half the
+diagonal Casimir, for the trace form. This follows
+from the matrix units acting on a vector and a covector
+with opposite signs. It is positive semidefinite for the
+standard Hermitian structures. The highest possible
+diagonal Casimir occurs at the sum of the two highest
+weights. The eigenvalue of the contraction sum there
+is $\sum_i\lambda_i\mu_{m+1-i}$, with parts padded by
+zeros. The Casimir strictly decreases lower in dominance
+order by the formula $(\nu,\nu+2\rho)$, where $\rho$
+is half the sum of the positive roots. The top summand
+has multiplicity one. This proves \eqref{6.2}.
+
+The other vertex gives the dual factors with the
+partitions interchanged. Taking simultaneous permutation
+invariants now gives one matrix coefficient space per
+pair $(\lambda,\mu)$ in \eqref{6.2} and no other
+summands. Each pair has a nonzero highest product of
+corner minors of $A$ and $B$ on the zero fibre. Choose
+opposite flags at the two vertices, using disjoint
+labels for the two sets of minors, which is possible
+by the length bound. Equivalently take top right
+corner minors of the indicated column heights in both
+matrices. They are simultaneously units when each
+matrix has ones in the corresponding reverse positions
+and zeros elsewhere, and both products vanish.
+
+Lift these products and their irreducible spans to
+$L$. In $L[t^{-1}]$ they stay nonzero, since $A$ can
+be any invertible matrix and $B=tA^{-1}$. One may
+take $A$ to be the permutation reversing all labels.
+Their types for different pairs are distinct even
+after forgetting bidegrees. Thus these lifts are
+independent over $\C[t]$, by complete reducibility
+over $\C$ and independence in the matrix coefficient
+spaces of $\GL_m$ after extending scalars to $\C(t)$.
+They span by induction on total degree. This proves
+the assertion.
+\end{proof}
+
+\begin{proof}[Proof of the second assertion of theorem~\ref{2}]
+The fixed series must be
+\begin{equation}\label{6.3}
+                    \operatorname{diag}(P_1,\bar P_1).
+\end{equation}
+The two product equations are precisely
+$P_1\bar P_1=\bar P_1P_1=W\id$, the second obtained by
+reflection from the first. With $A=P_1$, $B=\bar P_1$,
+$t=W$, the determinant equation and both exterior
+equations of size $2m$ hold by lemma~\ref{7}. Indeed
+in \eqref{6.1} with $t$ invertible the determinant of
+$\operatorname{diag}(A,B)$ is $t^m$, and its inverse is
+$t^{-1}\operatorname{diag}(B,A)$. Complementary minors
+give both equations there, as polynomial identities.
+The lemma permits the substitution into a series ring
+even when $W$ vanishes identically.
+
+The two constant trace terms cancel. The derivative
+trace equation follows from
+\[
+        \tr(P_1'\bar P_1+(\bar P_1)'P_1)
+                      =\big(\tr(P_1\bar P_1)\big)'=mW'.
+\]
+Thus no equations in addition to the product are
+imposed on \eqref{6.3}. Expanding that product gives
+\eqref{1.10} and the first block gives the inverse
+map. This is an identity of coefficient ideals.
+\end{proof}
+
+For example, with $h=W=0$ the class $\theta_1=\tr S_0$
+of the first block satisfies
+\begin{equation}\label{6.4}
+                     \theta_1^m\ne0,\qquad\theta_1^{m+1}=0.
+\end{equation}
+The upper bound follows from $\det(\id+t S_0)=
+\exp(t\theta_1)$, since $S_0^2=0$. For the lower bound
+take a constant diagonal series with $m$ independent
+commuting square-zero diagonal entries. The $m$th power
+is $m!$ times their product. Thus even though
+$\cD_{2m}$ is a domain, the exchanged fixed subscheme
+on its origin fibre retains the whole nilpotent trace.
+
+\section{The comparison and the exterior slice}
+
+There are two useful consequences of the fixed
+description. The first is a precise flatness criterion.
+Let
+\begin{equation}\label{7.1}
+ U_m=\C[S_i,w_i:i\ge0]/(S\bar S+
+                             \textstyle\sum_i w_i x^{2i}\id)
+\end{equation}
+and $P_0=\C[w_i:i\ge0]$. The sign in \eqref{7.1} is a
+choice of scalar coordinates.
+
+\begin{corollary}\label{8}
+The following conditions are equivalent.
+\begin{enumerate}
+\item The exchanged fixed ring in theorem~\ref{2} is
+flat over $R$.
+\item Its specialization at all $w_i=0$ has no
+$h$-torsion.
+\item The mode Hilbert series of $\cZ_m$ equals
+$(-q;q)_\infty^{m^2}$.
+\end{enumerate}
+They imply that homogeneous lifts from $\cZ_m$ give
+a $P_0$-basis of $U_m$. Under these conditions the
+mode PBW comparison for a square-zero constant of
+rank $p>0$ in size $2p+m$ is an isomorphism, including
+after setting any subset of the scalar product
+coefficients to zero.
+\end{corollary}
+\begin{proof}
+Flatness persists under the indicated scalar extension.
+With $w=0$ and $h$ invertible, the logarithm of $P_1/h$
+is an arbitrary odd matrix series. In every mode the
+$\C[h]$-module is finite and becomes free of the indicated
+rank on inverting $h$. Consequently absence of $h$-torsion
+is equivalent to the stated dimension at zero. Conversely
+equality of dimensions gives freeness over the entire
+base by the spanning and rank argument of theorem~\ref{1},
+using now a general odd logarithm after scalar
+normalization. Set $h=0$ to obtain the assertion on
+\eqref{7.1}.
+
+To specify the PBW consequence, take $r(s)=s\id+P_{12}$
+for the vector flip $P_{12}$. The unnormalized
+reflection algebra has generators $T^{(i)}$ in the
+series $T(u)=G+\sum_{i>0}T^{(i)}u^{-i}$ and relations
+\[
+ r(u-v)T_1(u)r(u+v)T_2(v)=
+          T_2(v)r(u+v)T_1(u)r(u-v).
+\]
+Here $G^2=0$, $\rank G=p$. Use the filtration by
+$\deg T^{(i)}=i$. The commutative product equations
+$T(u)T(-u)=z(u^{-1})\id$ with free positive even
+coefficients of $z$ give the source of the mode symbol
+surjection. By the frame splitting of \cite{PBW} it is
+a polynomial extension of $U_m$ with $w_i=z_{2i+2}$.
+The kernel vanishes upon inverting $w_0$ by the localized
+comparison of \cite{PBW,Range}. Freeness makes $w_0$
+regular on the source. Therefore the kernel vanishes.
+All successive unused scalar symbols are regular, so
+the filtered quotient by each scalar has associated
+graded the quotient by its symbol. Indeed multiplication
+by that element cannot lower the predicted degree.
+Any infinite coordinate specialization follows from
+finite ones, since each membership in the generated
+ideal uses only finitely many generators.
+\end{proof}
+
+
+For $m\le3$ the Hilbert series condition follows from
+\cite{Jets,Free}. The general question in
+corollary~\ref{8} concerns the fixed subscheme for
+\eqref{1.9}. Flatness of its ambient scheme alone
+does not prove the criterion.
+
+The second consequence identifies the same square-zero
+scheme in two finite-dimensional fixed constructions.
+The rotation $S(x)\mapsto S(c x)$ for $c\in\C^\times$
+on $\Spec\cD_{2m}$ commutes with both fixed operations
+of theorem~\ref{2}. Its own fixed subscheme is the
+reduced nilpotent orbit closure of type $(2^m)$.
+Indeed the fixed equations set all positive indices to
+zero. The remaining ring is the index-zero subring
+by the index grading, hence is a domain by theorem~\ref{1}.
+Its points have square zero and contain every conjugate
+of the constant matrix $K$ in \eqref{2.2}, which is of
+rank $m$. Every smaller square-zero rank is a limit of
+these by rescaling pairs of basis vectors. Thus the
+identification holds for the coordinate rings.
+
+On taking both block operations as well, the fixed
+subscheme has ring
+\begin{equation}\label{7.2}
+          \cS_m^0=\C[L_{ij}]/((L^2)_{ij}),
+              \qquad S=\operatorname{diag}(L,-L).
+\end{equation}
+In fact the order of imposing the fixed equations is
+immaterial, and theorem~\ref{2} gives exactly
+\eqref{7.2}. The map from the full origin fibre
+$\cZ_m$ to this ring has a section $L\mapsto S_0$.
+This explains why \eqref{6.4} survives even on the
+fixed locus of the rotations.
+
+For comparison, let $m\ge2$ and consider the exterior
+reflection equation on the exterior square of a space
+of dimension $m+4$. Use a decomposition with two end
+planes and middle space $\C^m$. The rank-one star sends
+the exterior product of the last two basis vectors to
+that of the first two and kills all other basis products.
+In the transverse chart of \cite{Star}, write $P_{ij}$
+for the four middle matrices of the mixed map from
+the last plane to the first. The simultaneous change
+of end bases fixes exactly $P_{ij}=\delta_{ij}L$.
+Under this substitution the two wedge equations of
+that chart are identities. The product equations
+include $P_{11}P_{22}=P_{21}P_{12}$, and all of them
+hold if $L^2=0$. Thus the other fixed scheme has the
+very same ring \eqref{7.2}. The class
+\[
+         \det(\tr P_{ij})_{1\le i,j\le2}
+                      (\tr P_{11})^{m-2}
+\]
+restricts to $(\tr L)^m$. In the exchanged block model
+it is the top power of the trace of the constant term
+of $S$ in \eqref{1.10} at the origin of the base.
+This comparison is scheme-theoretic. A passage to
+the reduced fixed loci would remove the class.
+Its annihilator in the infinite product ring in sizes
+two and three is computed in \cite{Ann,Free}.
+
+\section{Conclusion}
+The determinant constraint has a prime fibre at the zero matrix in every size. The fixed subschemes retain more information. A fixed block of size one can introduce nilpotents while preserving flatness, and exchanged blocks recover the full coefficient ideal of the smaller product equation. In particular the trace class on the exterior slice survives in this comparison precisely because the fixed schemes retain their nilpotent structure.
+
+\begin{thebibliography}{99}
+\bibitem{PBW}
+W.~Zeng,
+\href{https://fresent2.github.io/papers/singular-pbw-comparison/}{\emph{A PBW comparison for singular reflection algebras}}, preprint (2026).
+
+\bibitem{Range}
+W.~Zeng,
+\href{https://fresent2.github.io/papers/stable-pbw-range/}{\emph{Matrix series and a stable PBW range}}, preprint (2026).
+
+\bibitem{RV}
+E.M.~Rains and M.J.~Vazirani,
+\emph{Quadratic transformations of Macdonald and
+Koornwinder polynomials}, \arx{math/0606204}.
+\bibitem{FKM}
+E.~Feigin, A.~Khoroshkin and I.~Makedonskyi,
+\emph{Duality theorems for current groups},
+Israel J. Math. \textbf{248} (2022) 441--479,
+\arx{1906.03290}.
+\bibitem{FL}
+G.~Fourier and P.~Littelmann,
+\emph{Weyl modules, Demazure modules, KR-modules,
+crystals, fusion products and limit constructions},
+Adv. Math. \textbf{211} (2007) 566--593, \arx{math/0509276}.
+\bibitem{Mac}
+I.G.~Macdonald, \emph{Symmetric Functions and Hall
+Polynomials}, second edition, Oxford University Press,
+Oxford (1995).
+\bibitem{Mu}
+M.~Mucciconi, \emph{Orthogonality of spin $q$-Whittaker
+polynomials}, \arx{2502.00478}.
+\bibitem{MT}
+V.B.~Mehta and V.~Trivedi, \emph{The variety of circular
+complexes and $F$-splitting}, Invent. Math. \textbf{137}
+(1999) 449--460.
+\bibitem{Magyar}
+P.~Magyar, \emph{Affine Schubert varieties and circular
+complexes}, \arx{math/0210151}.
+\bibitem{Weyl}
+H.~Weyl, \emph{The Classical Groups. Their Invariants and
+Representations}, Princeton University Press,
+Princeton (1946).
+\bibitem{Jets}
+W.~Zeng,
+\href{https://fresent2.github.io/papers/determinantal-jets/}{\emph{Determinantal jets and reflection equations}}, preprint (2026).
+
+\bibitem{Free}
+W.~Zeng,
+\href{https://fresent2.github.io/papers/classical-freeness/}{\emph{Reflection equations and classical freeness}}, preprint (2026).
+
+\bibitem{Star}
+W.~Zeng,
+\href{https://fresent2.github.io/papers/exterior-star-orbits/}{\emph{Star orbits of the exterior reflection scheme}}, preprint (2026).
+
+\bibitem{Ann}
+W.~Zeng,
+\href{https://fresent2.github.io/papers/star-annihilators/}{\emph{Star slices and annihilator ideals}}, preprint (2026).
+
+\end{thebibliography}
+\end{document}

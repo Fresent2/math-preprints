@@ -1,0 +1,404 @@
+\documentclass[11pt,a4paper]{article}
+\pdfoutput=1
+\usepackage{jheppub}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array,mathrsfs,microtype}
+\usepackage{hyperref}
+\makeatletter
+\renewcommand{\@fpheader}{}
+\makeatother
+\renewcommand{\afterLogoSpace}{}
+\setlength{\emergencystretch}{3em}
+\setcounter{tocdepth}{1}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,pdfborder={0 0 0}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\Q}{\mathbb Q}\newcommand{\C}{\mathbb C}\newcommand{\B}{\mathscr B}
+\newcommand{\F}{\mathcal F}\newcommand{\Id}{\mathbf 1}\newcommand{\Res}{\operatorname{Res}}\newcommand{\CT}{\operatorname{CT}}\newcommand{\ad}{\operatorname{ad}}\newcommand{\Tr}{\operatorname{tr}}
+\title{Fermionic normal forms and primitive spectral coefficients of the quantum KdV hierarchy}
+\author{Wentao Zeng}
+\preprint{12 December 2026}
+\abstract{We study the first-Poisson-structure quantum KdV hierarchy of Buryak and Rossi and the shifted-symmetric spectral conjecture of van Ittersum and Ruzza. We establish an all-order reduction of the diagonal spectral problem to partitions of bounded Durfee rank, using a fermionic body-degree filtration and compatible joint homological equations. A polynomiality criterion in Frobenius coordinates separates the remaining tasks of pole cancellation, supersymmetric cancellation, and weight control. A codimension argument shows that homological inversion for a genuine replacement of at least three fermions introduces no new divisorial poles into compatible rational kernels; the two-particle channel is exceptional. For the first Hamiltonian we give a finite-difference and resolvent-residue extractor for the primitive shifted coefficient at every dispersive order, conditional only on the filtered shifted-polynomiality statement. The extracted rational sequence is well-defined without that conjecture. Exact computations give its first eleven terms and certify nonvanishing through order twenty modulo primes. We also determine candidate shifted-homogeneous polynomials through order ten and test them on independent finite-grade data. These results do not establish the all-order shifted-symmetric conjecture or universal nonvanishing; they provide explicit algebraic reductions of both problems.}
+\keywords{Integrable Systems, Quantum Groups, Mathematical Physics}
+\hypersetup{pdfauthor={Wentao Zeng},
+  pdftitle={Fermionic normal forms and primitive spectral coefficients of the quantum KdV hierarchy}}
+\input{mathchars.tex}
+\begin{document}
+\maketitle
+\section{Introduction}
+The quantization of the first Hamiltonian structure of KdV arising from the double ramification (DR) hierarchy \cite{BR} is distinct from the Virasoro quantum KdV hierarchy. Its dispersionless spectrum is described by Schur functions. The perturbation by the dispersion parameter $\epsilon$ preserves a commuting family, and a distinguished common eigenbasis deforming the Schur basis exists \cite{RY,VR}. Van Ittersum and Ruzza \cite{VR} prove shifted-symmetric polynomiality at first order and conjecture a substantially stronger formula at all orders (Conjecture 1.9 in arXiv:2407.02266v3). In particular, that conjecture implies shifted homogeneity of weight $k+m+2$ for the coefficient of $\epsilon^m$ in the $k$th eigenvalue. Its Appendix A gives polynomial candidates through order five.
+
+A related, but separate, motivation comes from the spectral problem for the $SU(2)$ WZNW model \cite{LM}. Free-field limits of that problem lead to cut-and-join operators perturbed by dispersion. The WZNW effective Hamiltonian contains additional terms, so its simple-spectrum conjecture cannot be identified with the DR KdV problem. This article focuses on the DR hierarchy alone. In particular it is not a continuation of the numbered sections of a WZNW manuscript.
+
+There are two basic obstacles to a proof by fermionic perturbation theory. First, solving the homological equation involves energy denominators. Even though the original densities are local, a normalizing transformation need not have polynomial kernels. Second, even if a diagonal coefficient is a shifted-symmetric polynomial, its highest possible single-moment term might vanish. The latter is essential for a triangular recovery of the partition from the spectrum of the first Hamiltonian.
+
+We address the first obstacle by a reduction theorem. The $m$th dispersive coefficient has a diagonal normal form of body degree at most $m+1$. Consequently a universal diagonal identity of the appropriate body degree is determined by its restrictions to partitions of Durfee rank at most $m+1$. This is a bound on rank, not on the size of the partition. We give a stronger criterion which reduces filtered shifted polynomiality to ordinary polynomial extensions of a finite list of rank restrictions, a cancellation identity, and degree bounds on their connected finite differences. In addition, a common-denominator argument for the joint homological equations shows that genuinely many-particle replacements ($r\geq3$) do not introduce new divisorial poles when compatible rational source kernels are available. It isolates, but does not eliminate, the exceptional two-particle poles and the poles inherited from contractions and intermediate sums.
+
+For the second obstacle, our main observation is that the primitive coefficient of the first Hamiltonian, if the filtered polynomiality conjecture holds, is a top finite difference of the spectral coefficient on single-row partitions. Those partitions have a nondegenerate dispersionless eigenvalue. A residue of an explicitly known finite matrix resolvent therefore gives an exact all-order coefficient extractor without diagonalizing a degenerate block or computing the other polynomial coefficients. The result is an explicit formal generating series of finite residues, not an elementary closed form or a proof of its coefficientwise nonvanishing.
+
+The geometric argument in~\cite{WZ64} establishes shifted homogeneity for the hierarchy and gives stronger nonvanishing bounds. The purpose of the fermionic approach here is to isolate the body-degree filtration, the divisorial obstruction and the row extractor.
+
+\section{Conventions and the spectral question}
+\subsection{Oscillators, partitions and shifted moments}
+Let $b_{-r}=p_r$ and $b_r=r\partial_{p_r}$ for $r>0$, with $[b_r,b_s]=r\delta_{r+s,0}$. The zero boson mode is set to zero unless specified otherwise. On the homogeneous component $\mathsf B_n\subset\Q[p_1,p_2,\ldots]$, set
+\begin{align}
+ F_2&=\sum_{r,s>0}(b_{-r}b_{-s}b_{r+s}+b_{-r-s}b_rb_s),\\
+ J&=\sum_{r>0}r^2 b_{-r}b_r.
+\end{align}
+The normalization of \cite{VR}, with $\hbar=1$, is
+\begin{equation}\label{2.3}
+ \widehat G_1(\epsilon,0)=\frac12 F_2+\epsilon V,
+ \qquad V=\frac1{12}J+\frac1{2880}\Id .
+\end{equation}
+The Schur functions $s_\lambda$ are an orthonormal basis, indexed by partitions of $n$, and
+\begin{equation}
+ F_2s_\lambda=\kappa_\lambda s_\lambda,\qquad
+ \kappa_\lambda=\sum_i\lambda_i(\lambda_i-2i+1).
+\end{equation}
+We use the moment operators on the infinite wedge
+\begin{equation}
+ \F_s=\sum_{a\in\mathbb Z+1/2}a^s:\psi_a\psi_a^*:\ ,\qquad
+ M_s(\lambda)=\sum_{i\geq1}\left[(\lambda_i-i+\tfrac12)^s-(-i+\tfrac12)^s\right].
+\end{equation}
+Thus $\F_s$ acts diagonally by $M_s$ on charge-zero states, and $F_2=\F_2$. We write
+\begin{equation}
+ Q_s=\frac{M_{s-1}}{(s-1)!}+\beta_s,\qquad
+ \sum_{s\geq0}\beta_s z^s=\frac{z/2}{\sinh(z/2)},\qquad Q_0=1.
+\end{equation}
+In particular $Q_1=0$, $Q_2=n-1/24$, $Q_3=\kappa_\lambda/2$. Let $E_k^{[m]}(\lambda)$ be the coefficient of $\epsilon^m$ in the eigenvalue of $\widehat G_k$ on the common Schur-deforming branch labeled by $\lambda$. The dispersionless values are $E_k^{[0]}=Q_{k+2}$.
+
+For a partition of Durfee rank $r$, use signed Frobenius coordinates
+\begin{equation}
+ x_i=\lambda_i-i+\tfrac12>0,\qquad y_i=-\lambda_i'+i-\tfrac12<0,\qquad i=1,\ldots,r.
+\end{equation}
+The two coordinate sets are distinct within each sign. They encode all particle and hole deviations from the filled sea, so
+\begin{equation}\label{2.8}
+ M_s=\sum_{i=1}^r(x_i^s-y_i^s).
+\end{equation}
+Any two such sets of the same cardinality specify a charge-zero state and hence a partition. In particular one may pair the particles with the holes arbitrarily and remove any subset of pairs.
+
+\subsection{A weaker conjecture sufficient for triangular recovery}
+Denote the shifted polynomial algebra by $\Q[Q_2,Q_3,\ldots]$, with weight $\operatorname{wt}(Q_s)=s$. For the first Hamiltonian consider the following two statements, at each $m\geq0$:
+\begin{align}
+ {\rm (P)}_m:\quad &E_1^{[m]}\in \Q[Q_2,Q_3,\ldots]_{\operatorname{wt}\leq m+3},\label{2.9}\\
+ {\rm (N)}_m:\quad & a_m\ne0,\qquad a_m=[Q_{m+3}] E_1^{[m]} .\label{2.10}
+\end{align}
+The coefficient in \eqref{2.10} is defined when \eqref{2.9} holds. The filtered statement (P) is weaker than the homogeneous and polynomial-in-$k$ conjecture of \cite{VR}. The latter is not assumed in the unconditional results below. In (P), $Q_{m+3}$ can appear only linearly and with constant coefficient. Lower shifted weights do not harm this property.
+
+\section{All-order fermionic filtration}\label{sec:3}
+\subsection{Density filtration and the zero mode}
+For $d\geq0$ let $\B_d$ be the space of charge-preserving normal-ordered fermion operators with at most $d$ creation-annihilation pairs, including scalars. Sums are interpreted in the usual finite-energy completion, or on a finite fermion window when working with a bounded grade. We also use the corresponding filtration on local densities. Wick's theorem implies
+\begin{equation}\label{3.1}
+ [\B_d,\B_e]\subseteq\B_{d+e-1}\quad(d,e\geq1).
+\end{equation}
+Indeed the term with zero contractions cancels in the commutator of even monomials. Contractions reduce the number of pairs. We only apply this assertion to compositions defined grade-wise or to finite windows, not to unrestricted divergent sums.
+
+\begin{theorem}\label{1}
+The coefficient of $\epsilon^m$ in each DR KdV Hamiltonian belongs to $\B_{m+1}$ in the fermionic realization. The analogous statement holds for the local density, with its scalar term understood separately.
+\end{theorem}
+\begin{proof}
+We give the argument since controlling only the nonzero Fourier modes of the density would not be enough. The DR recursion (in the conventions of \cite[Sec.~2]{VR}) reads, with a possible rescaling of the expansion parameter by $24$,
+\begin{equation}
+ -(k+2+m)z\partial_z g_{k+1}^{[m]}
+ =[g_k^{[m]},G_1^{[0]}]+[g_k^{[m-1]},G_1^{[1]}].
+\end{equation}
+The initial current $g_{-1}$ is bilinear; the two terms of the first Hamiltonian are respectively bilinear and at most quartic. The latter follows directly from \eqref{2.3} and the boson-fermion correspondence. These degree statements also hold on charged wedges when the boson zero mode is interpreted as charge: the dispersionless Hamiltonian is a moment operator plus a scalar, and the dispersive part is independent of the charge. The commutator bound \eqref{3.1} yields the asserted degree on every nonzero Fourier mode of the next density.
+
+To pass to the zero mode use locality of the DR densities. Their polynomial dependence on Fourier indices is established in \cite{BR}; equivalently they are finite local differential polynomials in the bosonic current. The boson-fermion correspondence expresses such fields as finite combinations of Wick products of fermionic fields and derivatives. After writing the field in modes, the fully normal-ordered kernels are polynomials in the mode indices (with the fixed coordinate shifts for the cylinder). This assertion concerns the original local densities, not the later normalizing transformation. Antisymmetrize in the creation indices and in the annihilation indices. The coefficient of each independent normal monomial above body degree $m+1$ vanishes off the zero-total-mode hyperplane, by the recursion and \eqref{3.1}. Polynomial uniqueness on the lattice of allowed indices, with the coincident-index sets removed, forces the same kernel to vanish on the hyperplane as well. This argument uses the entire charged fermionic realization, so that no relation coming from fixing the charge can obscure a coefficient of a local density. A scalar independent of the modes is harmless. The induction in $k$ proves the result.
+\end{proof}
+
+\subsection{Joint diagonalization with bounded body degree}
+Normalize the commuting family so that the leading terms of the moment charges are $\F_s$ (multiply $\widehat G_{s-1}$ by $s!$ and discard its constant). The level operator supplies $\F_1$. Write these operators as $H_s(\epsilon)$, where $H_s(0)=\F_s$. On each finite grade their leading joint eigenvalues separate the Schur labels; one need not assume the leading first Hamiltonian has simple spectrum.
+
+\begin{theorem}\label{2}
+On every finite collection of grades there is a formal product of transformations $\exp(\epsilon^m T_m)$ which simultaneously diagonalizes the DR KdV charges, with $T_m$ of body degree at most $m+1$. The order-$m$ diagonal coefficient of each Hamiltonian has body degree at most $m+1$ on that collection of grades. These bounds are uniform in the grade cutoff.
+\end{theorem}
+\begin{proof}
+Assume all coefficients through order $m-1$ are diagonal. The filtered Lie algebra identity \eqref{3.1} ensures the transformed order-$m$ coefficients $C_{s,m}$ still have degree at most $m+1$. At order $m$, pairwise commutativity gives
+\begin{equation}\label{3.3}
+ [\F_s,C_{t,m}]=[\F_t,C_{s,m}],
+\end{equation}
+since the commutators of lower diagonal coefficients vanish. A transition pattern removes a set $A$ and inserts a disjoint set $B$ of equal size $r\leq m+1$. Its spectral differences are
+\begin{equation}
+ \Delta_s(A,B)=\sum_{b\in B}b^s-\sum_{a\in A}a^s.
+\end{equation}
+The multiplier of $\ad\F_s$ is $\Delta_s$, independent of any spectator occupations. If all $\Delta_1,\ldots,\Delta_r$ vanish, Newton's identities imply $A=B$. Hence for each nontrivial pattern some $s\leq r$ suffices for the inversion.
+
+Define the component of $T_m$ for that pattern to be the corresponding component of $C_{s,m}/\Delta_s$, using the first such $s$ and taking the diagonal component zero. This rescales whole transition patterns, including their spectator factors, and therefore does not increase body degree. Equation \eqref{3.3} ensures $[T_m,\F_t]=-C_{t,m}^{\mathrm{off}}$ for every $t$, as operators on the specified grades. Conjugation removes the order-$m$ off-diagonal part. The Baker--Campbell--Hausdorff expansion and \eqref{3.1} preserve the degree bound at subsequent orders.
+
+For a precise finite-window interpretation, fix a maximum grade $N$ and a mode window containing all the particle and hole deviations of charge-zero partitions of sizes at most $N$. Normal-ordered operators preserving grade can be restricted to this window, since the nontrivial transition and spectator deviations of any nonzero matrix element are in it. Their compositions on these grades remain correct. The finite CAR algebra has the filtration \eqref{3.1}. The above transition rescaling may be done in this finite algebra, using commutativity only on the physical grades. Thus the argument requires no convergence of rational kernels on an unbounded mode space. Taking larger windows changes neither the labeled eigenvalues nor their diagonal coefficient functions on these grades. This proves the uniform assertion.
+\end{proof}
+\begin{remark}
+Existence of common Schur-deforming eigenvectors is already known \cite{RY,VR}. The feature used here is the uniform body-degree bound. It does not say the normalizing generators have polynomial coefficients in the frequencies. Division by $\Delta_s$ genuinely produces rational kernels.
+\end{remark}
+
+\section{Divisorial pole localization in the homological equation}\label{sec:4}
+We next isolate a precise algebraic aspect of the denominator problem. The lemma is about rational kernels on a replacement pattern, not about the existence of a rational continuation of every infinite-wedge normal-form coefficient.
+\begin{theorem}\label{4}
+Let
+\begin{equation}
+ R_r=\Q[a_1,\ldots,a_r,b_1,\ldots,b_r,t_1,\ldots,t_l]/\left(\sum_i a_i-\sum_i b_i\right)
+\end{equation}
+be the polynomial ring on the momentum-conservation hyperplane, with arbitrary spectator variables $t_j$. Set $\Delta_s=\sum b_i^s-\sum a_i^s$. Let $S$ be any multiplicatively closed set of nonzero polynomials, and suppose $C_s\in S^{-1}R_r$ for $2\leq s\leq r$ satisfy $\Delta_t C_s=\Delta_s C_t$. For $r\geq3$ the common rational solution $T=C_s/\Delta_s$ lies in $S^{-1}R_r$. For $r=2$, homological inversion can introduce at most the two simple factors $b_1-a_1$ and $b_1-a_2$ in the denominator, in addition to those already inverted by $S$.
+\end{theorem}
+\begin{proof}
+The momentum-conservation ring is a polynomial ring (eliminate $b_r$), hence a UFD. Over an algebraic closure the common zero locus of $\Delta_2,\ldots,\Delta_r$ consists of the union of the permutation loci $b_i=a_{\sigma(i)}$, by Newton's identities and momentum conservation. Each has codimension $r-1$. If $r\geq3$, their union has no codimension-one component. Thus the $\Delta_s$ have no common irreducible divisor in $R_r$. Localizing preserves this assertion for irreducibles not inverted. Write $T=A/B$ in lowest terms over the localized UFD. Since $\Delta_s T=C_s$ belongs to this ring, each nonunit irreducible factor of $B$, with its multiplicity, must divide every $\Delta_s$. There is no such factor. For $r=2$, direct substitution gives $\Delta_2=2(b_1-a_1)(b_1-a_2)$; division by this polynomial gives the asserted possible poles. A one-particle momentum-preserving replacement is trivial.
+\end{proof}
+In applications to the joint normal form, compatibility must hold for the rational kernels themselves, not just for finitely many numerical values of their matrix elements. The theorem then shows that joint inversion does not create a new codimension-one resonant denominator on a genuine many-particle transition. It makes no assertion about poles already present in the sources after contractions, spectator sums or analytic continuation. In particular, it is not a proof of all-order diagonal polynomiality.
+
+There is a genuine exceptional two-body pole. On a two-particle transition of equal total frequency, the off-diagonal matrix element of $J$ is, up to the exterior-basis sign, $(a_1-a_2)(b_1-b_2)$. The first homological generator contains the kernel proportional to
+\begin{equation}
+ \frac{(a_1-a_2)(b_1-b_2)}{2(b_1-a_1)(b_1-a_2)}.
+\end{equation}
+The numerator does not vanish identically on $b_1=a_1$ or $b_1=a_2$. These are real poles of the rational kernel, even though an actual nontrivial lattice transition avoids the hyperplanes. Expecting polynomial normalizing generators would therefore be too strong. The known first-order eigenvector formula in \cite{VR} also exhibits such denominators.
+
+\begin{lemma}\label{5}
+A rational function of $(x_1,\ldots,x_r;y_1,\ldots,y_r)$ invariant under separate permutations of the $x$ and $y$ coordinates cannot have a pole of order exactly one along $x_i=x_j$ or $y_i=y_j$.
+\end{lemma}
+\begin{proof}
+For example let $h=x_i-x_j$. If $f$ has at most a simple pole along $h=0$, then the residue coefficient is the restriction of $hf$ to that divisor, interpreted in its function field. Interchanging $x_i,x_j$ leaves the divisor pointwise fixed and changes $hf$ to $-hf$, so the restriction is zero in characteristic zero. Thus the pole is removable. The proof for the $y$ variables is identical.
+\end{proof}
+Repeated poles and cross particle-hole poles are not removed by this symmetry argument. A proof of the spectral conjecture still needs a control of the orders of inherited poles and of the remaining residues. This is one reason to formulate a criterion directly on diagonal functions, rather than on the normalizing transformation.
+
+\section{A bounded-rank criterion for shifted polynomiality}\label{sec:5}
+\subsection{Connected finite differences of diagonal coefficients}
+For a function $f$ on partitions, write $f_r(x;y)$ for its evaluation on two signed Frobenius coordinate sets of cardinality $r$. Initially these are functions on the half-integer lattice with distinct positive $x_i$ and distinct negative $y_i$. For any pairing of the two sets define
+\begin{equation}\label{5.1}
+ K_r(f)(x;y)=\sum_{I\subseteq\{1,\ldots,r\}}(-1)^{r-|I|}f_{|I|}(x_I;y_I).
+\end{equation}
+Here $f_0=f(\varnothing)$, and the term with $I=\varnothing$ is defined. We use ``connected'' in the elementary Boolean-lattice inclusion-exclusion sense, not in the sense of a field-theoretic connected correlation function.
+\begin{theorem}\label{6}
+For every $k,m$, the function $f(\lambda)=E_k^{[m]}(\lambda)$ satisfies
+\begin{equation}\label{5.2}
+ K_r(f)=0\qquad (r>m+1)
+\end{equation}
+on the signed Frobenius lattice, for every pairing. Consequently, with $B=m+1$,
+\begin{equation}\label{5.3}
+ f_r(x;y)=\sum_{\substack{I\subseteq\{1,\ldots,r\}\\ |I|\leq B}} K_{|I|}(f)(x_I;y_I).
+\end{equation}
+An identity between this eigenvalue coefficient and any shifted polynomial of factor length at most $B$ holds for all partitions if and only if it holds for all partitions of Durfee rank at most $B$.
+\end{theorem}
+\begin{proof}
+Take any fixed coordinate sets and all partitions obtained by omitting paired subsets. Their grades have a common finite upper bound. Theorem \ref{2} represents the relevant diagonal coefficient on these grades by an operator of body degree at most $B$. The diagonal evaluation of a normal-ordered charge-preserving monomial of $d$ pairs is either zero or a polynomial of degree at most $d$ in occupation numbers relative to the reference sea. (For diagonal monomials, the creation and annihilation multisets coincide and CAR reduces them to products of occupation projectors.) Hence the coefficient function on the fixed collection of states is of degree at most $B$ in the occupation deviations.
+
+Activate a paired particle and hole by a Boolean variable $e_i\in\{0,1\}$. The two corresponding occupation deviations are $e_i$ and $-e_i$. Substituting these into a body-bounded diagonal coefficient yields a multilinear polynomial of degree at most $B$ on the Boolean cube; repeated powers of $e_i$ are reduced using $e_i^2=e_i$. Its coefficient of $e_1\cdots e_r$ is precisely \eqref{5.1}. It vanishes if $r>B$. Boolean M\"obius inversion gives \eqref{5.3}.
+
+A product of $l$ shifted moments or $Q$'s has Boolean degree at most $l$, by \eqref{2.8}. Thus any shifted polynomial of factor length at most $B$ obeys the same reconstruction. Comparing the rank restrictions proves the last assertion. No bound on the coordinate magnitudes has been used.
+\end{proof}
+\begin{corollary}
+For the first Hamiltonian, a proposed polynomial of shifted weight at most $m+3$ automatically has factor length at most $m+1$. The full formula at order $m$ is therefore equivalent to its validity on all partitions of Durfee rank $\leq m+1$. More generally the ansatz of Conjecture 1.9 in \cite{VR} at order $m$ also has factor length at most $m+1$, for every $k$.
+\end{corollary}
+\begin{proof}
+The least positive generator weight is two; hence $\lfloor(m+3)/2\rfloor\leq m+1$. In the original ansatz each monomial has at most $1+\ell(\nu)\leq1+|\nu|\leq m+1$ factors. Apply Theorem \ref{6}.
+\end{proof}
+This corollary gives a reduction to bounded rank, but not a finite set of sample partitions: the arms and legs in each of those ranks are unbounded. In particular interpolation at finitely many energies cannot replace the remaining symbolic proof.
+
+\subsection{Polynomial extension, cancellation, and shifted weight}
+The following criterion turns the rank reduction into a precise target for denominator cancellation. We state it for an arbitrary function with the property \eqref{5.2}. Let $W\geq2$. The shifted filtration is equivalently defined by $\operatorname{wt}(M_s)=s+1$: replacing $Q_{s+1}$ by an affine function of $M_s$ preserves the filtration (but not its pure homogeneous subspaces).
+\begin{theorem}\label{8}
+Suppose $f$ satisfies $K_r(f)=0$ for $r>B$. Then $f$ is a shifted polynomial of weight at most $W$ if the following conditions hold for ranks $0\leq r\leq B$:
+\begin{enumerate}
+\item $f_r$ admits a polynomial extension $P_r(x;y)$ over $\Q$;
+\item the extensions obey the particle-hole cancellation identity
+\begin{equation}\label{5.4}
+ P_r(x_1,\ldots,x_{r-1},z;y_1,\ldots,y_{r-1},z)=P_{r-1}(x';y');
+\end{equation}
+\item the polynomials $K_l(P)$ defined by \eqref{5.1} have ordinary total degree at most $W-l$ for $1\leq l\leq B$.
+\end{enumerate}
+Conversely every shifted polynomial of weight at most $W$ that satisfies the vanishing assumption obeys these three conditions.
+\end{theorem}
+\begin{proof}
+The signed Frobenius lattice in each rank is Zariski dense in the affine space of $2r$ coordinates. The extension is therefore unique and separately symmetric in $x$ and $y$. Define $P_r$ for $r>B$ by the right side of \eqref{5.3}, using the extended connected functions. It agrees with the lattice values of $f$, hence is separately symmetric, even though a particular pairing was used to construct it. Its ordinary degree is uniformly bounded by $W-1$ (apart from the constant, which has degree zero).
+
+For any connected term containing the last pair, setting $x_r=y_r=z$ makes that term vanish by \eqref{5.4} and inclusion-exclusion. Terms without that pair are unaffected. Consequently the cancellation identity also holds at ranks $r>B$. By separate symmetry it holds for any coinciding particle and hole. We have obtained a stable separately symmetric family of uniformly bounded degree with the supersymmetric cancellation property. In characteristic zero this is the algebra generated by the power sums $\sum x_i^s-\sum y_i^s$; see, for example, the supersymmetric case in \cite{SV}. To see why a single polynomial works in all ranks, use the finite-rank supersymmetric power-sum theorem at rank at least the ordinary degree bound. Homogeneous decomposition gives a polynomial in moments of bounded ordinary degree, and specialization of all $y$'s to zero makes it unique in this range by the algebraic independence of the corresponding ordinary power sums in sufficiently many variables. The cancellation identity then identifies the polynomials across all sufficiently large ranks, and by specialization in every smaller rank. Thus $f=P(M_1,M_2,\ldots)$ for a finite polynomial $P$.
+
+It remains to control the shifted weight, not just ordinary degree. Let $L$ be the maximal number of moment factors of a monomial of $P$. At rank $L$, the connected difference $K_L(P)$ receives contributions from length-$L$ terms only. On setting all $y_i=0$, such a monomial $\prod_{j=1}^L M_{s_j}$ becomes, after taking the connected difference, the sum over bijections of its factors to the $L$ distinct $x$ variables. This is a nonzero multiple of the monomial symmetric polynomial of exponents $(s_1,\ldots,s_L)$. Distinct exponent multisets are linearly independent. If $L>B$, the connected difference would be zero, a contradiction. Thus $L\leq B$.
+
+The degree bound on $K_L(P)$ now gives $\sum s_j\leq W-L$ for every length-$L$ term. Its shifted weight $\sum(s_j+1)$ is at most $W$. Subtract all terms of length $L$. Each such shifted-weight-bounded monomial satisfies the connected-degree bounds: its ordinary degree is at most $W-L$, and its connected differences vanish for ranks above $L$. Repeat by descending length. All terms of $P$ have weight at most $W$.
+
+Conversely a shifted-weight-bounded polynomial is polynomial and satisfies \eqref{5.4} by \eqref{2.8}. A moment monomial of length $l$ contributes only to $K_r$ for $r\leq l$, and its ordinary degree is at most $W-l\leq W-r$. Constants and the Bernoulli shifts in the $Q_s$ cause no difficulty. This proves the converse.
+\end{proof}
+\begin{remark}
+For $f=E_k^{[m]}$ one takes $B=m+1$ and $W=k+m+2$. Theorem \ref{8} is an equivalence for \emph{filtered} polynomiality, not the pure homogeneous weight or the specific $k$-polynomial form of Conjecture 1.9. It isolates the outstanding analytical tasks: ordinary polynomiality on the bounded-rank restrictions, the cross particle-hole cancellation identities, and the degree bounds. Rational expressions containing harmonic sums or repeated collision denominators are not known in general to meet these requirements. The proof does not turn finite-grid testing into a proof of any of these conditions.
+\end{remark}
+
+\section{Primitive coefficient extraction without solving degenerate blocks}\label{sec:6}
+\subsection{Single-row finite differences}
+Let $L_n(\epsilon)$ be the first-Hamiltonian eigenvalue on the branch labeled by the one-row partition $(n)$, with $(0)=\varnothing$. Its leading value is $q_n=n(n-1)/2$. This is a simple eigenvalue: for $\lambda\vdash n$ other than $(n)$,
+\begin{equation}
+ \kappa_\lambda=\sum_i\lambda_i^2-\sum_i(2i-1)\lambda_i<n^2-n=\kappa_{(n)}.
+\end{equation}
+The strict inequality follows since $\sum\lambda_i^2<n^2$ when there are at least two nonzero rows. Thus ordinary nondegenerate perturbation theory suffices on this branch. Set $e_m(n)=[\epsilon^m]L_n(\epsilon)$ and define the unconditional rational sequence
+\begin{equation}\label{6.2}
+ \alpha_m=\sum_{n=0}^{m+2}(-1)^{m+2-n}\binom{m+2}{n} e_m(n).
+\end{equation}
+\begin{theorem}\label{10}
+If (P)$_m$ holds, then $e_m(n)$ is a polynomial in $n$ of degree at most $m+2$, and its primitive shifted coefficient satisfies $a_m=\alpha_m$. This conclusion does not require shifted homogeneity.
+\end{theorem}
+\begin{proof}
+For $(n)$ one has
+\begin{equation}
+ M_s((n))=(n-\tfrac12)^s-(-\tfrac12)^s.
+\end{equation}
+Therefore $Q_s((n))$ is a polynomial in $n$ of degree $s-1$ and leading coefficient $1/(s-1)!$. A monomial in $l$ factors of total shifted weight $w$ has row degree at most $w-l$. Among terms of weight at most $m+3$, only the single generator $Q_{m+3}$ can contribute to degree $m+2$. Its coefficient there is $a_m/(m+2)!$. The finite difference of order $m+2$ at zero multiplies this leading coefficient by $(m+2)!$ and kills all lower powers. This is precisely \eqref{6.2}.
+\end{proof}
+This theorem has two uses. It provides a necessary row-polynomiality test for (P)$_m$ (all higher differences must vanish), and it extracts $a_m$ from only $m+3$ row branches if (P)$_m$ is established. It avoids assuming polynomiality to define the numerical sequence $\alpha_m$ itself.
+
+\subsection{An exact generating series of resolvent residues}
+Write $D_n=\operatorname{diag}_{\lambda\vdash n}(\kappa_\lambda/2)$ and $V_n=J_n/12+\Id/2880$ in the orthonormal Schur basis. All entries are explicit rational numbers, and $R_n(z)=(z\Id-D_n)^{-1}$. The formal residue about $z=q_n$ gives
+\begin{equation}\label{6.4}
+ L_n(\epsilon)=q_n-\Res_{z=q_n}\log\det(\Id-\epsilon R_n(z)V_n)\,dz.
+\end{equation}
+To verify it, expand $\det(z\Id-D_n-\epsilon V_n)$ and apply $\Res_{z=q_n} z\partial_z\log$ to the characteristic polynomial ratio. The contour surrounds only the leading row eigenvalue. Termwise formal expansion and integration by parts, $\Res z\partial_z f=-\Res f$, prove \eqref{6.4}. Therefore
+\begin{equation}\label{6.5}
+ e_m(n)=\frac1m\Res_{z=q_n}\Tr[(R_n(z)V_n)^m]\,dz\qquad(m\geq1).
+\end{equation}
+In particular the trace is a sum over closed walks of length $m$ in the known Schur matrix; no unknown eigenvalue occurs on the right. Inserting this expression into \eqref{6.2} gives our all-order generating series
+\begin{align}\label{6.6}
+ \sum_{m\geq0}\alpha_m t^m=1+\sum_{m\geq1}\frac{t^m}{m}
+ \sum_{n=0}^{m+2}(-1)^{m+2-n}\binom{m+2}{n}
+ \Res_{z=q_n}\Tr[(R_n(z)V_n)^m] \,dz.
+\end{align}
+The formula is well-defined coefficientwise with finite matrices and rational operations. A compact equivalent description is
+\begin{equation}\label{6.7}
+ \sum_{m\geq0}\alpha_m t^m=\CT_w\left[\frac{w^{-2}}{1+w}\sum_{n\geq0}\left(\frac{w}{1+w}\right)^n L_n(t/w)\right].
+\end{equation}
+For each coefficient of $t$, only finitely many $n$ enter this constant term. The binomial-transform identity follows by expanding $(1+w)^{-n-1}$. If all (P)$_m$ hold, \eqref{6.6} and \eqref{6.7} are generating functions for the primitive coefficients $a_m$. Without that assumption they generate the extracted sequence. They are not a closed elementary expression, nor do they give an all-order sign or nonvanishing theorem by themselves.
+
+\subsection{Recurrence and modular certificates}
+For efficient computation take $H(\eta)=F_2+\eta J$, so $\widehat G_1(\epsilon,0)=H(\epsilon/6)/2+\epsilon\Id/2880$. In the Schur basis write the row eigenvector as $v(\eta)=e_{(n)}+\sum_{m\geq1}\eta^m v_m$, normalized by $(v_m)_{(n)}=0$, and eigenvalue $\kappa_{(n)}+\sum_{m\geq1}\eta^m h_m$. Comparison of coefficients gives
+\begin{align}
+ h_m&=(Jv_{m-1})_{(n)},\\
+ (v_m)_\lambda&=\frac{(Jv_{m-1})_\lambda-\sum_{l=1}^{m-1}h_l(v_{m-l})_\lambda}{\kappa_{(n)}-\kappa_\lambda},\qquad\lambda\ne(n).
+\end{align}
+Consequently $e_m(n)=h_m/(2\,6^m)+\delta_{m,1}/2880$ for $m\geq1$. The only denominators in this recurrence are the nonzero leading row gaps and fixed normalization constants. A prime larger than $2n(n-1)$ and different from $2,3,5$ is safe: all gaps are positive integers bounded by $2n(n-1)$. Nonzero reductions of $\alpha_m$ certify nonzero rational numbers, not merely nonzero floating-point approximations. The diagonal matrix element of $J$ is $\sum_{\square\in\lambda}h(\square)^2=n^2+\sum_{\square\in\lambda}c(\square)^2$, where $h$ is hook length and $c$ content. The nontrivial entries are given by the two-fermion transition formula used in section \ref{sec:4}. An independent current-mode calculation uses $J=\sum_{r>0}r^2b_{-r}b_r$ and signed single-fermion moves; this was used to verify the implementation.
+
+\section{Exact computations and conjectural polynomials}\label{sec:7}
+All computations in this section were performed with integer, rational, or finite-field arithmetic. The implementation, logs, and complete coefficient tables accompany this article. There is no reliance on a numerical eigenvalue tolerance.
+
+\subsection{Extracted coefficients}
+Table \ref{tab:1} lists the extracted sequence through order ten. Orders zero and one agree with the proved formulas of \cite{VR}. Orders two through five match its Appendix A at $k=1$ (these higher-order entries of that appendix are conjectural). Orders six through ten are additional extracted values. The finite differences of orders greater than $m+2$ vanish in the tested row data through $n=14$. This is evidence for row polynomiality only.
+\begin{table}[htbp]\centering
+\begin{tabular}{@{}rl@{}}\toprule
+$m$&$\alpha_m$ (exact)\\\midrule
+0&$1$\\
+1&$1/6$\\
+2&$5/96$\\
+3&$161/12960$\\
+4&$-1169/497664$\\
+5&$-88997/17418240$\\
+6&$-6151193/3583180800$\\
+7&$346815887/112870195200$\\
+8&$42701900263/9631589990400$\\
+9&$-19741230661997/25745240044339200$\\
+10&$-74423716502851651/7864000595361792000$\\\bottomrule
+\end{tabular}
+\caption{Exact primitive extractors. Their identification with $a_m$ at an unproved polynomiality order is conditional.}\label{tab:1}
+\end{table}
+In the prime fields of orders $1000003$ and $1000033$, the row recurrence gives the residues in table \ref{tab:2}. The first prime run used $m\leq18,n\leq22$; the second used $m\leq20,n\leq24$. Both primes exceed the maximal row gap in these ranges. All tested higher row differences vanished modulo the respective prime. In particular the nonvanishing of the extracted rational sequence through order twenty is unconditional. The exact rational and both modular computations agree in their common range $0\leq m\leq10$.
+\begin{table}[htbp]\centering
+\begin{tabular}{@{}rrr@{}}\toprule
+$m$&$\alpha_m\bmod 1000003$&$\alpha_m\bmod 1000033$\\\midrule
+11&854805&97457\\
+12&207904&367423\\
+13&845639&971884\\
+14&77229&78465\\
+15&101998&992277\\
+16&306082&890717\\
+17&344425&739522\\
+18&95259&911307\\
+19&--&973462\\
+20&--&964511\\\bottomrule
+\end{tabular}
+\caption{Nonzero modular certificates at higher orders. A dash denotes an order not included in that run.}\label{tab:2}
+\end{table}
+
+\subsection{Higher homogeneous candidates beyond the row}
+To test the full shifted-polynomial ansatz for $E_1^{[m]}$, we also computed jets on branches isolated by $(\kappa,J_{\lambda\lambda})$. This uses the fact that the first perturbation on a $\kappa$-eigenspace is diagonal: a nontrivial two-particle transition cannot preserve both its total frequency and its sum of squares. In the tested grades through fourteen, $(\kappa,J_{\lambda\lambda})$ distinguishes all partitions. For a target index $i$ with leading $\kappa_i$, use the usual recurrence off the leading eigenspace, and on other indices $j$ with $\kappa_j=\kappa_i$, solve the next-order equation using the gap $J_{ii}-J_{jj}$. Explicitly, at order $m\geq1$, the resonant component is
+\begin{equation}
+ (v_m)_j=\frac{\sum_{h:\kappa_h\ne\kappa_i}J_{jh}(v_m)_h-\sum_{l=2}^{m}h_l(v_{m+1-l})_j}{J_{ii}-J_{jj}}.
+\end{equation}
+This recurrence is justified when the indicated diagonal gaps are nonzero and the intra-$\kappa$ off-diagonal entries of $J$ vanish, as above. It is independent of the conjectured eigenvalue polynomials.
+
+We fit homogeneous monomials $\prod Q_{\rho_i}$ for $\rho\vdash m+3$ with all parts at least two. At each order $0\leq m\leq10$, exact data for all 67 partitions of sizes zero through eight give full column rank and a unique rational solution. The rank is certified by selecting independent rows over a prime field, then solving the selected square subsystem over $\Q$ and checking every training equation. No degree or coefficient from an unknown all-partition formula was inserted as an additional constraint beyond the chosen shifted-homogeneous basis. All 441 additional partitions of sizes nine through fourteen agree modulo $1000003$ for the eleven orders. The extracted primitive coefficients also agree with the independent row recurrence. The complete polynomials (including those with 21 and 24 terms at orders nine and ten) are in \texttt{code/shifted\_polynomials.json}.
+
+For illustration, the candidates at orders four and five are
+\begin{align}
+ E_1^{[4]}&\stackrel{?}{=} -\frac{1169}{497664}Q_7-\frac{967}{165888}Q_2Q_5
+ +\frac{1247}{497664}Q_3Q_4+\frac5{41472}Q_2^2Q_3,\\
+ E_1^{[5]}&\stackrel{?}{=} -\frac{88997}{17418240}Q_8+\frac{253}{483840}Q_2Q_6
+ -\frac{135011}{34836480}Q_3Q_5\notag\\
+ &\quad+\frac{91799}{34836480}Q_4^2-\frac{481}{2488320}Q_2^2Q_4
+ +\frac{631}{4976640}Q_2Q_3^2+\frac{1}{331776}Q_2^4.
+\end{align}
+These low-order candidates agree with the earlier conjectural data. The new order-six candidate is
+\begin{align}
+ E_1^{[6]}&\stackrel{?}{=} -\frac{6151193}{3583180800}Q_9+\frac{44820451}{10749542400}Q_2Q_7\notag\\
+ &\quad-\frac{2376887}{597196800}Q_3Q_6+\frac{17082959}{10749542400}Q_4Q_5
+ +\frac{1813}{3583180800}Q_2^2Q_5\notag\\
+ &\quad-\frac{396403}{3583180800}Q_2Q_3Q_4+\frac{664573}{10749542400}Q_3^3
+ +\frac{35}{23887872}Q_2^3Q_3.
+\end{align}
+Question marks are intentional. Finite interpolation and finite-field holdout checks do not establish a polynomial identity on the unbounded signed Frobenius lattice. Theorems \ref{6} and \ref{8} specify how such an identity could be upgraded to a proof. As an unconditional, but finite-grade, corollary of the distinct leading pair labels, the first Hamiltonian has simple spectrum for generic dispersion through grade fourteen. We do not infer higher-grade simplicity from the polynomial fits.
+
+\section{A conditional simple-spectrum criterion}
+\begin{lemma}\label{11}
+Two partitions $\lambda,\mu$ of Durfee ranks $r,s$ coincide if their first $r+s$ shifted moments $M_1,\ldots,M_{r+s}$ coincide. In size $n\geq1$, the first $2\lfloor\sqrt n\rfloor$ moments suffice.
+\end{lemma}
+\begin{proof}
+Consider $R_\lambda(z)=\prod_i(1-y_i z)/(1-x_i z)$. Its logarithm is $\sum_{l\geq1}M_l(\lambda)z^l/l$. If the specified moments coincide, the difference of the two rational functions vanishes to order $r+s+1$ at zero. After clearing their denominators the numerator has degree at most $r+s$, so is zero. The roots and poles recover both coordinate sets, since the particle and hole coordinates have opposite signs and no cancellation. Finally $r^2,s^2\leq n$.
+\end{proof}
+\begin{theorem}\label{12}
+If (P)$_m$ holds and $\alpha_m\ne0$ for $0\leq m\leq 2\lfloor\sqrt n\rfloor-2$, then the first Hamiltonian has simple spectrum on $\mathsf B_n$ for generic $\epsilon$.
+\end{theorem}
+\begin{proof}
+$Q_2$ is fixed by the size. The leading coefficient gives $Q_3$. Theorem \ref{10} and filtered polynomiality imply at each subsequent order
+\begin{equation}
+ E_1^{[m]}=\alpha_m Q_{m+3}+P_m(Q_2,\ldots,Q_{m+2}).
+\end{equation}
+Equality of Taylor coefficients thus recovers successive moments through $M_{m+2}$. Lemma \ref{11} separates any two distinct partitions within the indicated range. The formal eigenvalues are all distinct, so the characteristic discriminant is a nonzero polynomial in $\epsilon$. This is generic simplicity, not a statement at every special parameter value.
+\end{proof}
+At size zero the space is one-dimensional and no condition is needed. For positive size, the unconditional modular nonvanishing through $m=20$ would suffice, together with (P) through that order, for all $n\leq143$. The polynomiality hypotheses remain unproved at general orders, so this number is a conditional target rather than a verified spectral range.
+
+We emphasize the outstanding analytic problems. First, rational homological inversion has been localized at the level of new divisorial factors, but cancellation of inherited poles in the diagonal connected kernels remains open. The bounded-rank polynomiality criterion of Theorem \ref{8} provides an exact formulation of what is required. Second, the residue series \eqref{6.6} provides an all-order extractor, but a simplified generating function or a general nonvanishing argument is not known here. Third, filtered polynomiality does not include the entire homogeneous, polynomial-in-$k$ ansatz of \cite{VR}. A proof of the former would still leave the additional structure of their conjecture to be explained. Finally, even a proof of DR KdV simplicity would not automatically prove the WZNW conjecture: the WZNW effective operator includes further Virasoro and nonabelian corrections. These distinctions prevent the finite computations or conditional theorem from being interpreted as a resolution of either full conjecture.
+
+Recent work \cite{MR} on the second-Poisson-structure quantum KdV hierarchy at its free-fermion point and \cite{BHR} on the DR ILW/BO relation suggests additional comparisons, but does not by itself identify the Hamiltonian \eqref{2.3} with those spectra.
+
+\section{Conclusion}
+The body-degree bound reduces each order to partitions of bounded Durfee rank. It also separates the issue of new divisorial poles from the cancellation of poles inherited from previous orders. Single-row differences isolate the primitive coefficient without a choice of eigenvectors inside a degenerate block. The finite calculations certify nonvanishing through order twenty. The all-order shifted homogeneity and the extended arithmetic bounds obtained by the elliptic trace method are given in~\cite{WZ64}.
+
+\appendix
+\section{Arithmetic checks}
+The code requires Python 3 and SymPy (only the shifted-polynomial interpolation uses SymPy). The finite-wedge matrix is built from occupation bits and signed two-particle replacements. The independent oscillator-mode implementation checks it on all 97 partitions through grade nine. The program \texttt{independent\_check.py} also compares the exact row extractors with the full polynomial fits and with both modular runs. The scripts distinguish finite-arithmetic results from candidate polynomial identities. The principal reproduction commands are:
+\begin{verbatim}
+python row_coefficients.py --order 10 --grade 14
+python row_coefficients.py --order 18 --grade 22 --prime 1000003
+python row_coefficients.py --order 20 --grade 24 --prime 1000033
+python fit_fast.py --order 10 --train 8 --check 14
+python independent_check.py
+\end{verbatim}
+Run these commands in the \texttt{code/} directory of the accompanying repository. Redirect the two modular outputs to \texttt{row\_modular\_1000003.log} and \texttt{row\_modular\_1000033.log} before running the independent check. The fit through order ten uses modular pivot selection in \texttt{fit\_fast.py}.
+
+The proofs in sections \ref{sec:3}--\ref{sec:6} are structural statements; the finite-field computations are not premises of them. The explicit higher-order shifted polynomial formulas in section \ref{sec:7} are conjectural outside the tested data. The paper does not rely on the analytic scattering identities claimed in an earlier WZNW research manuscript to establish the new reduction and extractor theorems.
+
+\begin{thebibliography}{99}
+\bibitem{BR} A.~Buryak and P.~Rossi, \emph{Double ramification cycles and quantum integrable systems}, \href{https://arxiv.org/abs/1503.03687}{arXiv:1503.03687}.
+\bibitem{RY} G.~Ruzza and D.~Yang, \emph{On the spectral problem of the quantum KdV hierarchy}, \href{https://arxiv.org/abs/2104.01480}{arXiv:2104.01480}.
+\bibitem{VR} J.-W.~M.~van Ittersum and G.~Ruzza, \emph{Quantum KdV hierarchy and shifted symmetric functions}, Int. Math. Res. Not. \textbf{2025} (2025) rnaf102, \href{https://doi.org/10.1093/imrn/rnaf102}{doi:10.1093/imrn/rnaf102}, \href{https://arxiv.org/abs/2407.02266v3}{arXiv:2407.02266v3}.
+\bibitem{LM} S.~Lacroix and A.~Molines, \emph{On the integrable structure of the $SU(2)$ Wess--Zumino--Novikov--Witten model}, \href{https://arxiv.org/abs/2601.20960}{arXiv:2601.20960}.
+\bibitem{SV} A.~N.~Sergeev and A.~P.~Veselov, \emph{Orbits and invariants of super Weyl groupoid}, Int. Math. Res. Not. \textbf{2017} (2017) 6149--6167, \href{https://arxiv.org/abs/1504.08310}{arXiv:1504.08310}.
+\bibitem{MR} D.~Masoero and G.~Ruzza, \emph{ODE/IM correspondence at the free-fermion point. Laguerre Wronskians, shifted symmetric functions, and quantum KdV}, \href{https://arxiv.org/abs/2605.24563}{arXiv:2605.24563} (2026).
+\bibitem{BHR} A.~Buryak and A.~Hernandez Rodriguez, \emph{Quantum hierarchies of the ILW and BO equations and the DR cycles on the moduli spaces of curves}, \href{https://arxiv.org/abs/2610.01841}{arXiv:2610.01841} (2026).
+
+\bibitem{WZ64}
+W.~Zeng,
+\href{https://fresent2.github.io/papers/shifted-quantum-kdv/}{\emph{The shifted spectrum of quantum KdV}}, preprint (2026).
+
+\end{thebibliography}
+\end{document}

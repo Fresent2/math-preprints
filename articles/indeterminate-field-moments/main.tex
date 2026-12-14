@@ -1,0 +1,443 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{jheppub}
+\usepackage{amsthm}
+\usepackage{mathtools}
+\usepackage{microtype}
+\usepackage{mathrsfs}
+\makeatletter
+\renewcommand{\@fpheader}{}
+\makeatother
+\renewcommand{\afterLogoSpace}{}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,pdfborder={0 0 0}}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{1.6em}
+\newtheoremstyle{numbered}{9pt}{7pt}{\itshape}{}{\bfseries}{.}{.55em}{}
+\theoremstyle{numbered}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Dom}{Dom}
+\DeclareMathOperator{\ad}{ad}
+\DeclareMathOperator{\sech}{sech}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doiurl}[1]{\href{https://doi.org/#1}{doi:#1}}
+
+\title{Indeterminate Moments of Conformal Fields}
+\author{Wentao Zeng}
+\preprint{13 December 2026}
+
+\abstract{We give a sufficient condition for dense indeterminacy of the vacuum Hamburger moments of a single smeared conformal primary. Let the Hermitian scalar have dimension $\Delta>d$ and satisfy a short-distance bound on fixed vectors. A nonzero transition at zero momentum transfer in one three-point function suffices. We express the test as an explicit function of the exchanged dimension and spin. In every smooth neighborhood of a nonzero real test one can preserve its support and sign and obtain a normalized tail of moment vectors forming a Riesz sequence. The norms can exceed any prescribed sequence at all sufficiently large orders. The condition holds in particular for a nonzero scalar self coupling or an accumulation of distinct twists, as well as for several Wick powers with vanishing self coupling.}
+\keywords{Conformal field theory, operator product expansion, moment problem, Wightman fields}
+\hypersetup{pdfauthor={Wentao Zeng},
+  pdftitle={Indeterminate Moments of Conformal Fields}}
+\input{mathchars.tex}
+\begin{document}
+\maketitle
+
+\section{Introduction}
+
+Do the vacuum moments of a single real smear of a primary field determine a unique positive measure? Gaussian fields have this property at every scaling dimension. For nonlinear observables even very rapid growth of moments by itself cannot decide the question. One must also understand cancellations between different powers of the smeared field. We study how a three-point amplitude can prevent such cancellations for a dense set of tests.
+
+The Hamburger problem can be phrased as a question of essential self-adjointness on a polynomial cyclic domain \cite{Simon}. Its relation to observables and their domains in a representation of a $*$-algebra is discussed in \cite{DM}. The moments of smeared stress tensors and Wick powers motivate the problem in quantum field theory \cite{FFR}. We consider a single local field smeared after forming the primary. Its vacuum moments need not be those of a polynomial in one Gaussian random variable.
+
+The mechanism uses a wave of the scalar field at high timelike momentum. A second wave in an exchanged conformal family can have momenta on the same scale, with the momentum transfer of the insertion tending to zero in rescaled units. We compute this matrix element from the conformal three-point function. The resulting exceptional set of half-twists in \eqref{2.4} is locally finite, even when all spins are allowed. The scaling dimension of the insertion is taken above the spacetime dimension, so the transition grows as the scale is reduced.
+
+Theorem~\ref{1} combines this observation with a fixed-vector estimate and a construction in the smooth test topology. Successive small changes of one test produce a tail of nearly orthogonal normalized powers. The limiting test preserves both support and sign. The proof of indeterminacy uses bounded evaluation of polynomials at a nonreal point in the resulting norm. Corollary~\ref{2} gives spectral conditions ensuring that some transition is available. The last two sections give independent energy tests and examples.
+
+We begin with local fields on a common domain. The conclusion is an obstruction to using vacuum polynomial approximation as a general reconstruction criterion. It neither requires a choice of self-adjoint extension nor excludes membership of the closed field in the class of operators affiliated with an existing local algebra.
+
+\section{A criterion involving one scalar OPE}\label{sec:2}
+
+Consider a positive-energy conformal field theory in dimension $d\ge3$ with vacuum $\Omega$. We use real time and the metric $p^2=(p^0)^2-|\mathbf p|^2$. Let $\phi$ be a Hermitian scalar primary of dimension $\Delta>d$. The field and the other primary fields used below act as distributions on a common invariant domain $\mathcal D$ containing $\Omega$, with the usual adjoint identities there. Products of any fixed finite length on $\Omega$ are continuous in the tests with values in the Hilbert space. We require conformal covariance, the positive-frequency Wightman continuations of the scalar two-point function and of the scalar-scalar-spin three-point functions, and the positive conformal block expansion of the Euclidean scalar four-point function with crossing. These assumptions hold in the conformal field setting with the usual scalar OPE. We specify the part of the expansion needed in section~\ref{sec:5}. The proof makes no assumption that any real smear has a self-adjoint extension.
+
+Write $A_f=\phi(f)$ and, fixing a point $x_0$ in a flat chart, set
+\begin{equation}\label{2.1}
+ V_r(g)=r^{\Delta-d}A_{g((\,\cdot-x_0)/r)},\qquad r>0 .
+\end{equation}
+This normalization fixes the norm of $V_r(g)\Omega$. It is the action of the translated dilation on $A_g$. We use a short-distance hypothesis on \emph{fixed} vectors. For every fixed real compact smooth $g$, every real compact smooth $f$ and every integer $j\ge0$ we require
+\begin{equation}\label{2.2}
+ \|V_r(g)A_f^j\Omega\|=o(r^{d-\Delta})\qquad(r\downarrow0).
+\end{equation}
+For a conclusion near a particular $f$, the requirement is local in $f$ and $x_0$ in the sense that it suffices on a test neighborhood at one point of nonvanishing. Section~\ref{sec:6} gives sufficient energy estimates that can be checked independently of these vacuum words. In particular a point compression bound of order strictly below $2\Delta-d$ suffices when the smears preserve the smooth energy domain. The natural short-distance estimate on fixed vectors would have a bounded right hand side in \eqref{2.2}.
+
+For a nonidentity primary $B$ of dimension $E$ and spin $\ell$ coupled to $\phi\phi$, put
+\[
+ h=\frac{E-\ell}{2},\qquad \nu=\frac{d-2}{2},\qquad a=\Delta-\frac d2 .
+\]
+We consider a traceless symmetric tensor, including a scalar for $\ell=0$. Our test of the coupling is the nonvanishing of
+\begin{equation}\label{2.3}
+ \mathcal C(h,\ell)=
+ \frac{(h-a)_\ell}{
+ \Gamma(h)\Gamma(h-\nu)\Gamma(\Delta-h)\Gamma(\Delta-h-\nu)} .
+\end{equation}
+Here $(u)_\ell$ is a polynomial with $(u)_0=1$ and $1/\Gamma$ is entire. The criterion includes the coupling to $\phi$ itself whenever its three-point function is nonzero.
+
+\begin{theorem}\label{1}
+Assume \eqref{2.2}. Suppose the $\phi\phi$ OPE contains a primary with nonzero coupling and $\mathcal C(h,\ell)\ne0$. Then in every smooth test neighborhood of any real $f$ with $f(x_0)\ne0$ there is a real $F$ with indeterminate vacuum Hamburger moments
+\[
+ m_j=\langle\Omega,A_F^j\Omega\rangle .
+\]
+One can take $F=f$ off an arbitrarily small neighborhood of $x_0$ and preserve the sign there and the support of $f$. The normalized moment vectors $A_F^j\Omega/\|A_F^j\Omega\|$ at all sufficiently large orders form a Riesz sequence, and their unnormalized norms can be made to exceed any prescribed positive sequence at all such orders.
+\end{theorem}
+
+A real sequence of moments is called indeterminate if more than one positive Borel measure on the real line represents it. The Riesz condition means uniform positive lower and finite upper bounds on the squared norm of a finite linear combination in terms of the sum of squared coefficients. The theorem applies inside any prescribed double cone, and in particular preserves nonnegativity for a nonnegative initial test. It involves only one primary and one compactly supported spacetime test.
+
+\begin{corollary}\label{2}
+The conclusion of theorem~\ref{1} holds under \eqref{2.2} if the distinct twists in $\phi\phi$ have a finite accumulation point. It also holds if $\phi$ couples to a stress tensor and only finitely many spins of conserved symmetric traceless tensors occur in this OPE, with the spectrum locally finite in energy.
+\end{corollary}
+
+The first assertion follows immediately from \eqref{2.3}. On any bounded interval of positive $h$ the possible zeros belong to a finite set, even allowing all $\ell$. In fact they are among
+\begin{equation}\label{2.4}
+ \nu-\mathbb Z_{\ge0},\qquad
+ \Delta+\mathbb Z_{\ge0},\qquad
+ \Delta-\nu+\mathbb Z_{\ge0},\qquad
+ a-\mathbb Z_{\ge0}.
+\end{equation}
+For the second assertion we give a short proof using crossing in section~\ref{sec:5}. The stress tensor ensures the existence of a sufficiently low twist. It is not itself the required nonzero coefficient in \eqref{2.3}.
+
+The two-point and three-point hypotheses alone will suffice for theorem~\ref{1}. The four-point assumption enters only in the second assertion of corollary~\ref{2}. The principal operator-theoretic issue is to pass from one transition to the separation of successive moment vectors. Growth of a subsequence of moments alone would not prove indeterminacy.
+
+\section{A zero momentum transfer between scaled waves}\label{sec:3}
+
+\subsection{The scalar spectral distributions}
+
+Use $\widehat g(p)=\int e^{ip\cdot x}g(x)\,d^dx$ and write $V_+$ for the open timelike future cone. The normalized positive-frequency boundary value of $(-x^2)^{-\lambda}$ is denoted by $W_\lambda(x)$, approached from $x-i\epsilon e_0$, $\epsilon>0$. In the convention
+\[
+ W_\lambda(x)=\int e^{-ip\cdot x}\,dR_\lambda(p)
+\]
+one has for $\Re\lambda>\nu$
+\begin{equation}\label{3.1}
+ dR_\lambda(p)=c(\lambda)\mathbf1_{V_+}(p)(p^2)^{\lambda-d/2}\,d^dp,\qquad
+ c(\lambda)=\frac{2^{1-2\lambda}\pi^{1-d/2}}
+                      {\Gamma(\lambda)\Gamma(\lambda-\nu)}.
+\end{equation}
+Indeed the integral on a negative imaginary time axis is $t^{-2\lambda}$ by a spatial beta integral and the duplication formula. Lorentz invariance and analytic uniqueness give the formula in the tube. For all complex parameters one uses
+\begin{equation}\label{3.2}
+ \square_p R_{\lambda+1}=R_\lambda .
+\end{equation}
+This holds first by differentiation at large real part or by the Fourier multiplier $-x^2$. It gives an entire tempered distribution with support in the closed cone. The same continuation fixes the contact terms at exceptional indices.
+
+Let the three fields be in the order $B(z,\zeta),\phi(x),\phi(y)$ with a null polarization $\zeta$, and write their nonzero coefficient as $c_B$. We absorb a fixed tensor convention in that coefficient. In complex arguments with successive differences in the negative imaginary tube the three-point function is
+\begin{equation}\label{3.3}
+ c_B W_h(z-x)W_h(z-y)W_{\Delta-h}(x-y)
+ \left(\frac{\zeta\cdot(z-x)}{(z-x)^2}
+          -\frac{\zeta\cdot(z-y)}{(z-y)^2}\right)^\ell .
+\end{equation}
+Null polarization encodes the symmetric traceless part. Complex conjugation of the left smearing includes conjugation of the polarization as needed. The formula is the scalar-scalar-spin conformal three-point structure \cite{Costa}. The ordered Wightman boundary is used throughout. It is important to retain the two copies of $W_h$.
+
+For a real test $f$ and $r>0$ put $f^{[r]}(x)=f(x_0+rx)$. Use a compact smooth left test $b$ on a tensor component and a real compact smooth right test $g$. We prove the following assertion.
+
+\begin{lemma}\label{3}
+The matrix element
+\[
+ \left\langle B(b)\Omega,A_{f^{[r]}} A_g\Omega\right\rangle
+\]
+has a limit as $r\downarrow0$. For an appropriate choice of $b,g$ the limit is nonzero exactly when $f(x_0)\mathcal C(h,\ell)\ne0$. In particular the same $b,g$ work for every $f$ with $f(x_0)\ne0$.
+\end{lemma}
+
+\begin{proof}
+For a null polarization, multiplying $W_h(u)$ by $(\zeta\cdot u/u^2)^j$ is the same as applying $(-1)^j(\zeta\cdot\partial_u)^j/(2^j(h)_j)$. This follows by differentiation in the tube. The momenta on the three edges $z-x,z-y,x-y$ will be denoted respectively by $u,v,q$. Apart from the nonzero constant $c_B(i/2)^\ell$, the resulting integral is
+\begin{align}
+ &\sum_{j=0}^\ell\frac{(-1)^{\ell-j}\binom\ell j}{(h)_j(h)_{\ell-j}}
+   \int (\zeta\cdot u)^j(\zeta\cdot v)^{\ell-j}
+       \overline{\widehat b(u+v)}\,\widehat g(q+v)
+       \,\widehat{f^{[r]}}(u-q)
+       \,dR_h(u)\,dR_h(v)\,dR_{\Delta-h}(q).
+       \label{3.4}
+\end{align}
+For fixed $r$ this is a tensor product of distributions. The two endpoint sums of positive momenta control all three individual momenta. One can insert smooth cutoffs to fixed enlarged cones, equal to one on neighborhoods of the closed cones, to regard the integrands as Schwartz tests. In deriving the formula one may also first insert the imaginary-time factors and take their distributional limits. The same control at infinity applies to all fixed derivatives.
+
+Put $\varphi(x)=f(x_0+x)$ and $D_r(k)=r^{-d}\widehat\varphi(k/r)$. The factor with the middle test equals $D_r(u-q)$. Its total integral is $(2\pi)^d f(x_0)$. We justify the diagonal limit in \eqref{3.4}, including the case that one of its two meeting spectral distributions has negative order of homogeneity at the light cone.
+
+For $\nu<\Re h<\Delta-\nu$, both meeting factors are locally integrable. The formal product at $q=u$ is
+\begin{equation}\label{3.5}
+ \frac{c(h)c(\Delta-h)}{c(a)}\,dR_a(u),
+                   \qquad a=\Delta-d/2>d/2 .
+\end{equation}
+It suffices to prove the limiting identity in a smaller strip where both densities are continuous, and to justify analytic continuation of the limit. We give the details. Work with each polynomial numerator in \eqref{3.4} separately, before division by the Pochhammer symbols. At any complex $h$, the two exponents
+\[
+ A=\Re h-d/2,\qquad B_0=\Delta-\Re h-d/2
+\]
+sum to the strictly positive number $\Delta-d$. If both are positive the diagonal limit follows by translation and dominated convergence. Otherwise, call the exponent which is nonpositive $A_0$ and the other $B_1$. Choose an integer $k\ge0$ such that $-1<A_0+k\le0$. Then $B_1-k>0$. These two strict inequalities at the integrability and continuity thresholds persist in a neighborhood.
+
+Use \eqref{3.2} on the less regular factor to write it as $k$ wave operators on a locally integrable density. When moving the wave operators to the test, transfer derivatives of $D_r(u-q)$ to the opposite integration variable using $(\partial_u+\partial_q)D_r(u-q)=0$ and integration by parts. More explicitly a full $\square$ on $D_r$ is transferred as a full $\square$ onto the opposite factor and test. A mixed term with one derivative on $D_r$ transfers just one derivative. A term with both derivatives on the original test transfers none. By the product rule, each transfer reduces the power of the opposite density by at most one, with polynomial factors in its momentum. For a full wave operator this uses
+$\square_p(p^2)^\beta=4\beta(\beta+\nu)(p^2)^{\beta-1}$.
+The distributional identity on the cone follows by continuation or directly since the remaining real power is positive. Inducting through the $k$ steps leaves continuous opposite factors of polynomial growth and locally integrable first factors. Derivatives for the separate distribution $R_h(v)$ can be moved onto the endpoint tests from the start. None acts on $D_r$.
+
+In each final integral change the difference variable to $r k'$ and integrate against $\widehat\varphi(k')$. The continuous factor tends to its diagonal value even on the cone boundary. On the cones the first integration variable and $v$ are controlled in Euclidean norm by their sum, which occurs in one of the two Schwartz factors. The other variable differs from the first by $r k'$ and costs at most a polynomial in these momenta and $k'$. This gives an integrable majorant, locally uniform in $h$, using a slightly lower real exponent near the cone for the integrable first factor. This proof includes all derivatives on endpoint tests. For the original continuous case the same argument needs no integration by parts. The limiting numerator thus depends holomorphically on $h$ everywhere by locally uniform convergence. Formula \eqref{3.5} inside the integral, with the factor $(2\pi)^d f(x_0)$, holds by analytic continuation from $d/2<\Re h<\Delta-d/2$. This argument proves a limit of smeared distributions. It does not assert the existence of a pullback for arbitrary cone distributions.
+
+It remains to sum the tensor numerator. For $k=\ell-j$ the convolution in $u+v=P$ is
+\begin{align}
+ \big((\zeta\cdot u)^jR_a\big)*\big((\zeta\cdot v)^kR_h\big)
+  =\frac{(a)_j(h)_k}{(a+h)_{\ell}}\,
+                      (\zeta\cdot P)^\ell R_{a+h}(P).
+                   \label{3.6}
+\end{align}
+To check this take Fourier--Laplace transforms inside the tube. Differentiating the two powers and using $\zeta^2=0$ gives the displayed ratio. The convolution is well-defined since addition on two closed future cones is proper. The binomial sum left over is
+\[
+ \sum_{j=0}^\ell (-1)^{\ell-j}\binom\ell j\frac{(a)_j}{(h)_j}
+        =(-1)^\ell\frac{(h-a)_\ell}{(h)_\ell}
+\]
+by the terminating Vandermonde identity. All denominator Pochhammer symbols are nonzero for the physical weights. The limit therefore equals
+\begin{align}
+ &(2\pi)^d f(x_0)c_B(-i/2)^\ell
+    \frac{c(h)c(\Delta-h)}{c(a)}
+    \frac{(h-a)_\ell}{(h)_\ell(a+h)_\ell}\notag\\
+ &\hspace{18mm}\times
+       \int \overline{\widehat b(P)}\widehat g(P)
+                       (\zeta\cdot P)^\ell\,dR_{a+h}(P).
+                       \label{3.7}
+\end{align}
+Up to nonzero factors the prefactor is $f(x_0)\mathcal C(h,\ell)$. Choose a real nonzero null polarization when $\ell>0$. The even power is positive on the open timelike cone there. With $b=g$ real nonzero the integral is strictly positive by Fourier uniqueness and $a+h>d/2$. This proves the lemma.
+\end{proof}
+
+\section{Producing a single test with separated moment vectors}\label{sec:4}
+
+Fix the nonzero $g$ of lemma~\ref{3}, take $A=A_f$ and set $V=V_r(g)$ and $M=r^{d-\Delta}$. Thus $M\to\infty$. With $U_r$ the translated dilation, covariance gives
+\[
+ V\Omega=U_r A_g\Omega,\qquad V^2\Omega=U_r A_g^2\Omega,\qquad
+ U_r^* A U_r=M A_{f^{[r]}}.
+\]
+It follows from the lemma and Cauchy--Schwarz with $U_r B(b)\Omega$ that
+\begin{equation}\label{4.1}
+ \|V\Omega\|=c_g>0,\qquad \|V^2\Omega\|\le C_g,\qquad
+ \|A V\Omega\|\ge c_f M
+\end{equation}
+for all sufficiently small $r$ whenever $f(x_0)\ne0$. All vectors here are formed on the common domain. No spectral calculus for $A$ has been used.
+
+\begin{lemma}\label{4}
+Fix an integer $j\ge2$ and a number $B>0$. There are parameters $0<\lambda_r\le C_{B,j}M^{1-j}$ for all sufficiently small $r$ such that, writing
+\[
+ w_l=(A+\lambda_r V)^l\Omega-A^l\Omega ,
+\]
+one has $\|w_j\|=B$ and $\|w_l\|=O_{B,j}(M^{l-j})$ for $1\le l<j$. Moreover $\langle \xi,w_j\rangle\to0$ for every fixed $\xi=A_{\tilde f}^k\Omega$ covered by \eqref{2.2}, including $\xi=\Omega$.
+\end{lemma}
+\begin{proof}
+First allow any $0<\lambda\le1$ and put $T=A+\lambda V$. We have
+\[
+ w_1=\lambda V\Omega,\quad
+ w_{l+1}=T w_l+e_l,\quad
+ e_l=\lambda V A^l\Omega,\quad
+ \|e_l\|=o(\lambda M)
+\]
+for the fixed finite list of orders, uniformly in $\lambda$ by \eqref{2.2}. From \eqref{4.1}, $\|w_2\|\ge c\lambda M$. For $l\ge2$ use symmetry of $T$ and test $w_{l+1}$ against $w_{l-1}$ to obtain
+\begin{equation}\label{4.2}
+ \frac{\|w_{l+1}\|}{\|w_l\|}
+ \ \ge\
+ \frac{\|w_l\|}{\|w_{l-1}\|}
+ -\frac{\|e_{l-1}\|}{\|w_{l-1}\|}
+ -\frac{\|e_l\|}{\|w_l\|}.
+\end{equation}
+Indeed $\langle w_{l-1},T w_l\rangle=\langle w_l-e_{l-1},w_l\rangle$. Starting with $\|w_1\|=c_g\lambda$, the errors in \eqref{4.2} are $o(M)$ at each step of an induction through the fixed $j$. Every ratio is at least $c_j M$ for sufficiently small $r$, with $c_j>0$ independent of $\lambda$. In particular all divisors used in the induction are nonzero.
+
+Thus $\|w_j\|\ge c_g\lambda(c_jM)^{j-1}$. The norm is continuous in $\lambda$ and is zero at zero. Choosing the first value giving $B$ proves the upper bound on $\lambda_r$, and working backwards through the ratios proves the estimates at lower orders. Finally
+\[
+ |\langle\xi,w_j\rangle|
+ \le(\|A\xi\|+\lambda_r\|V\xi\|)\,\|w_{j-1}\|
+       +\lambda_r\|\xi\|\|V A^{j-1}\Omega\| .
+\]
+Both terms tend to zero by \eqref{2.2} and $j\ge2$. This proves the lemma.
+\end{proof}
+
+The gain in \eqref{4.2} concerns the differences of powers. Estimating the norms of the individual powers by growth bounds and then subtracting could lose the leading contribution, since the largest terms in the expansion are not specified by the three-point function.
+
+\subsection{Finite initial orders}
+
+We first show that the vectors through any prescribed finite order may be made linearly independent by an arbitrarily small smooth perturbation supported near $x_0$. The vacuum and $A_f\Omega$ are independent: the one-point function is zero by the positive dimension, and the two-point spectral density is positive in $V_+$ for $\Delta>d$. Suppose the assertion has been arranged through order $j-1$. Apply lemma~\ref{4} with $B>2\|A_f^j\Omega\|+1$. The earlier vectors converge in norm to their independent limits, so the projections onto their spans converge in norm. The new difference vector at order $j$ has norm $B$ and vanishing projection onto that fixed finite span. For small $r$ the requested independence through $j$ follows. At this fixed $r$ the determinant of the Gram matrix through $j$ is polynomial in the real perturbation parameter, and we have just exhibited a value where it is nonzero. Hence it is nonzero for arbitrarily small positive parameters. These make the perturbation small in any prescribed finite list of seminorms, even if the upper bound in lemma~\ref{4} alone did not suffice there. This proves the induction. The point $x_0$ and a closed ball in the region of strict sign can be kept fixed throughout.
+
+\subsection{Induction in the smooth topology}
+
+Take an initial neighborhood controlled by derivatives through some order $b_0$ on a fixed compact set, and choose a closed ball around $x_0$ on which $|f|$ is bounded below. All perturbations can be supported in its interior and the total uniform error can be made smaller than half this lower bound. In lemma~\ref{4} the actual perturbation of the test is
+\[
+ \lambda_r r^{\Delta-d}g((x-x_0)/r).
+\]
+For a fixed target norm $B$ its $C^k$ norm is $O_{B,j,k}(r^{j(\Delta-d)-k})$. Take $j_0\ge2$ large enough that $\lfloor j_0(\Delta-d)/2\rfloor\ge b_0$. By the previous paragraph arrange independence through order $j_0-1$, leaving room in the neighborhood for further perturbations. Call the resulting test $f_{j_0-1}$.
+
+Record the normalized vectors through order $j_0-1$ for this test. For $j\ge j_0$, with $A=A_{f_{j-1}}$, choose $B=B_j$ large and then $r$ small in lemma~\ref{4}. Denote the new test by $f_j$. Let $\epsilon>0$ be a fixed small constant. We can impose all the following conditions.
+\begin{enumerate}
+ \item The norm at order $j$ exceeds twice the prescribed number at that order and $2e^{j^2}$.
+ \item The normalized vector at that order, now recorded, has overlaps at most $\epsilon 2^{-j-l}$ with every previously recorded vector of index $l<j$.
+ \item The changes of the unnormalized vectors at orders $l<j$ have norms at most $\epsilon 2^{-j-l}$.
+ \item The test difference in $C^{\lfloor j(\Delta-d)/2\rfloor}$ is at most $c_0 2^{-j}$ with $c_0$ chosen small enough for the initial neighborhood and sign constraint.
+\end{enumerate}
+For the first two requirements choose $B_j$ so large that the old vector at order $j$ divided by $B_j$ is sufficiently small. The difference vector has the prescribed norm and its pairings with the finitely many earlier recorded vectors tend to zero. The other two requirements then follow by taking $r$ small. The proof uses \eqref{2.2} for only finitely many fixed tests at any step.
+
+The tests converge smoothly to a compact real $F$ with the stated support and sign. By joint continuity of every finite vacuum word the unnormalized vectors for $F$ are the limits at the corresponding orders. The Gram matrix of the recorded normalized vectors differs from the direct sum of the initial positive Gram matrix and an identity by a matrix of Hilbert--Schmidt norm $O(\epsilon)$. Hence its lower bound stays positive for sufficiently small $\epsilon$, and its upper bound stays finite. By the third condition the final normalized vectors differ from the recorded ones in square-sum norm by $O(\epsilon)$, using the strictly positive minimum of the finitely many starting norms. The map from finite coefficient sequences into the Hilbert space therefore still has positive lower bound and finite upper bound by the triangle inequality. In fact the entire final sequence has the Riesz property. The claimed lower norm bounds persist as well.
+
+For a polynomial $P(z)=\sum_j d_j z^j$, Cauchy--Schwarz gives
+\[
+ |P(-i)|\le
+ \left(\sum_{j\ge0}\|A_F^j\Omega\|^{-2}\right)^{1/2}
+ \left(\sum_j |d_j|^2\|A_F^j\Omega\|^2\right)^{1/2}
+ \le C\|P(A_F)\Omega\| .
+\]
+Thus evaluation at $-i$ is continuous in the vacuum polynomial norm. It vanishes on the range of multiplication by $z+i$ and is nonzero on the constant function. By the cyclic range characterization of Hamburger determinacy \cite{Simon}, the moments are indeterminate. This finishes the proof of theorem~\ref{1}. \hfill$\square$
+
+The conclusion concerns multiplication on the single polynomial cyclic domain. In particular the argument does not exhibit a deficiency vector for the field on the full smooth domain. It also does not require a global choice of self-adjoint extensions of real smears.
+
+\section{Why a nonzero transition is available}\label{sec:5}
+
+We give an argument using only positive scalar crossing. It avoids assuming an expansion of individual trajectories at large spin. It suffices to prove that if the distinct half-twists in the OPE are locally finite then the first nonidentity half-twist cannot be supplied by finitely many spins.
+
+Take the normalization
+\begin{equation}\label{5.1}
+ G(z,x)=(zx)^{-\Delta}
+   \left(1+\sum_{h,\ell}c_{h,\ell}g_{h,h+\ell}(z,x)\right)
+      =G(1-z,1-x),\qquad 0<z,x<1 .
+\end{equation}
+Here $c_{h,\ell}\ge0$ and the spectrum below any energy cutoff is finite. The unitary scalar blocks have a positive power expansion at fixed $x$ with first powers $z^{h+j}$, $j\ge0$. The leading coefficient is
+$k_{h+\ell}(x)=x^{h+\ell}{}_2F_1(h+\ell,h+\ell;2h+2\ell;x)$.
+These properties follow by restriction to the two Möbius algebras of a conformal plane \cite{PQR,VR}. In more detail, the first weight is half the energy minus half the angular momentum in that plane. Projecting a tensor coupled to two scalars on the plane gives the angular frequencies $\ell,\ell-2,\ldots,-\ell$, and translations on the contributing components shift the first weight by integers from its minimum. At fixed first weight, splitting the second representation into lowest-weight strings gives nonnegative coefficients by reflection. For the minimal first weight only the maximal angular component and the second raising generator contribute. The one-variable Ward recursion gives the stated hypergeometric function. We assume convergence throughout the square.
+
+Suppose the least nonidentity half-twist $m>0$ is isolated and supplied by finitely many spins. Write $x=1-w$. For some $\delta>0$ the crossed expansion gives
+\begin{align}
+ w^\Delta G(z,1-w)
+   ={}&(1-z)^{-\Delta}
+     +w^m\big[-L(z)\log z+K(z)\big]
+     +O(w^{m+\delta} z^{-\Delta}),\label{5.2}\\
+ -L(z)\log z+K(z)
+   ={}&(1-z)^{-\Delta}\sum_\ell c_{m,\ell} k_{m+\ell}(1-z).\notag
+\end{align}
+Here $L,K$ are analytic near zero and
+$L(0)=\sum_\ell c_{m,\ell}\Gamma(2m+2\ell)/\Gamma(m+\ell)^2>0$
+by the zero-balanced hypergeometric expansion \cite{DLMF}. For the uniform error take $\delta$ at most one and no larger than the gap to the next distinct half-twist. The remaining terms in the crossed channel have powers at least $m+\delta$. Bound them by comparison at a fixed larger $w_0<1$ using positivity. The value there is $O(z^{-\Delta})$ by the direct expansion with fixed second argument. This proves \eqref{5.2}.
+
+If the distinct half-twists are locally finite, then all direct exponents in the left hand side of \eqref{5.2} are among $-\Delta$ and $h-\Delta+j$, $j\ge0$, a locally finite set bounded below. Hence none is in $(-\epsilon,0)$ for some fixed $\epsilon>0$. Put $q=1/2$, let $\mathsf T$ send $z$ to $qz$ and use
+\[
+ P(u)=(u-1)(u-q^{-\epsilon})
+                  \prod_{k=1}^J(u-q^k)^2 .
+\]
+For every direct exponent $\lambda$ the number $P(q^\lambda)$ is nonnegative. Hence $P(\mathsf T)$ applied to the left hand side is nonnegative. On the right hand side set $z=w^\gamma$, where $0<\gamma<\delta/\Delta$, and choose $J$ with $\gamma(J+1)>m$. The result of applying $P(\mathsf T)$ to the first term is $O(z^{J+1})=o(w^m)$. The error is also $o(w^m)$ at every rescaled argument. In the middle term the constant part of $K$ and the $\log z$ multiple of $L(0)$ cancel. What remains, divided by $w^m$, tends to
+\[
+ -L(0)P'(1)\log q<0 .
+\]
+This contradicts nonnegativity. The proof uses a finite polynomial of fixed degree in a scaling of the cross ratio, so there is no interchange of a limiting trajectory expansion with the conformal block sum.
+
+In the stress-tensor case of corollary~\ref{2} the first half-twist, if the set is locally finite, is at most $\nu$. At each $h<\nu$ only spin zero can occur by unitarity. At $h=\nu$ the nonzero spins are conserved, again by the conformal unitarity bound. The assumption on the number of conserved spins and local finiteness in energy therefore give the contradiction just proved. There must be infinitely many distinct half-twists in some bounded interval. By \eqref{2.4} this proves corollary~\ref{2}.
+
+\section{Energy conditions for the fixed-vector hypothesis}\label{sec:6}
+
+Assume a conformal cylinder realization with nonnegative conformal Hamiltonian $D$ and finite-dimensional $Q_N=\mathbf1_{[0,N]}(D)$. Let $A(e)$ denote the cylinder field at time zero in direction $e\in S^{d-1}$, initially a form on finite energies. Its time translate is $e^{itD}A(e)e^{-itD}$. Suppose all the vacuum words in \eqref{2.2} are in $\mathcal H^\infty=\bigcap_j\Dom(1+D)^j$ and the smears of $\phi$ agree with the distributional block expansion on this domain. The geometry of the small tests is immaterial. In a fixed compact coordinate neighborhood the time derivatives of order $l$ of their cylinder smearing functions have $L^1$ norm $O_l(r^{\Delta-l})$. This follows by changing variables in \eqref{2.1}, since the coordinate transformation and the primary factors are smooth there.
+
+\begin{proposition}\label{5}
+Suppose there are constants $C,k$ and $0<\beta<2\Delta-d$ with
+\begin{equation}\label{6.1}
+ \sup_e\|Q_M A(e)Q_N\|\le C(1+M)^\beta(1+N)^k,\qquad M,N\ge1 .
+\end{equation}
+Then for some finite $k'$ and fixed $g$,
+\begin{equation}\label{6.2}
+ \|V_r(g)\xi\|\le C_g r^{\Delta-\beta}\|(1+D)^{k'}\xi\|,
+ \qquad \xi\in\mathcal H^\infty,\quad 0<r\le r_0 .
+\end{equation}
+In particular \eqref{2.2} holds. The ordinary common-cutoff estimate $\sup_e\|Q_NA(e)Q_N\|\le C(1+N)^\beta$ suffices with the same restriction on $\beta$.
+\end{proposition}
+\begin{proof}
+Use the low band through two and the dyadic output bands $(M/2,M]$ above it. Integrating the point estimate on one band costs $C_g r^\Delta M^\beta(1+N)^k$ on input $Q_N$. On that output band one can also apply the inverse of $D^l$ with norm at most $(2/M)^l$. Move $D^l$ through the time translate, transferring the commutators to time derivatives of the test by integration by parts. The other factors of $D$ act on the input. This second estimate costs
+\[
+ C_{g,l}r^\Delta M^\beta(1+N)^k
+             \left(\frac{N+r^{-1}}{M}\right)^l .
+\]
+Take $l>\beta$. Summing the better bound on each band costs at most $C_g r^\Delta (1+N)^k (1+N+r^{-1})^\beta$. Sum the input dyadic bands with a fixed extra power of $1+D$ to get \eqref{6.2}. The common-cutoff estimate implies \eqref{6.1} by taking the larger of $M,N$ and using $1+\max(M,N)\le(1+M)(1+N)$.
+\end{proof}
+
+There is also a criterion with the optimal output power in \eqref{6.1} even when the available common-cutoff exponent for $\phi$ is large. It uses a uniform estimate in the \emph{label} of the radial insertion. In this paragraph take a conformal vertex algebra with positive radial inner product, the scalar adjunction, radial scaling and the convergent binary product and iterate identity of \cite{Mori}. Write $A_u(e)=Y(u,e)$ for an arbitrary finite label, and let the normalized Hermitian scalar primary $v$ of weight $\Delta$ correspond to $\phi$. Assume, for fixed positive $c,C$ and finite $k\ge1$,
+\begin{equation}\label{6.3}
+ \|Q_N A_{t^D u}(e)Q_N\|\le C\|u\|,
+ \qquad 0<t\le c(1+N)^{-k}.
+\end{equation}
+This is a bound on the collective contribution of all labels. A sufficient condition formulated with one fixed separation is given below.
+
+\begin{proposition}\label{6}
+Under \eqref{6.3} one has \eqref{6.1} with $\beta=\Delta$ and a possibly larger input exponent. In particular the left hand side of \eqref{2.2} is bounded on every fixed smooth vector.
+\end{proposition}
+\begin{proof}
+Take $1/2<q<1$, $y=1-q$ and $0<\tau<1$ fixed. For $\xi\in Q_N\mathcal H$ the adjoint product, the iterate at $qe$ and the change of radius give
+\begin{equation}\label{6.4}
+ \|q^{D/2} A_v(e)\xi\|^2
+  =y^{-2\Delta}q^\Delta
+       \left\langle q^D\xi,A_{(y/(q\tau))^D w}(e)\xi\right\rangle,
+ \qquad w=\tau^D A_v(e)v .
+\end{equation}
+Indeed the product before taking the iterate is
+$\langle\xi,A_v(e)Y(q^Dv,qe)q^D\xi\rangle$.
+The resulting label at unit radius is $q^{-D}Y(v,ye)q^D v$, which gives \eqref{6.4}. The vector $w$ exists by convergence of the same adjoint product at separation $\tau^2$. Condition \eqref{6.3} gives continuity on the infinite label by truncation. Take $y=c'/(1+M+(1+N)^k)$ with $c'$ sufficiently small. Then $q^{-M}$ is bounded and $y/(q\tau)$ is in the indicated range. Equation \eqref{6.4} gives
+\[
+ \|Q_M A_v(e)Q_N\|\le C'(1+M+(1+N)^k)^\Delta.
+\]
+This proves the claim.
+\end{proof}
+
+Here are details showing that one bilinear estimate at a fixed separation already implies \eqref{6.3}. Assume the full block identity $A_u(e)^*=A_{e^{K_e}j_eu}(e)$ with $K_e$ lowering by one, $\|K_e Q_N\|\le C(1+N)$, and the weight-preserving antiunitary reflection $j_e$. Assume for some $0<\rho<1$ that
+\begin{equation}\label{6.5}
+ \|\rho^D A_{\rho^D u}(e)\rho^D v'\|\le C\|u\|\|v'\|
+\end{equation}
+on finite labels, uniformly in direction. Put $Z_N(t)=\max(1,\sup_{\|u\|\le1}\|Q_N A_{t^D u}(e)Q_N\|)$. For $t\le\rho$, this is at most $C'\rho^{-2N}$. In the adjoint product used in \eqref{6.4} take the label $a=(\delta t)^D u$ with $\|u\|\le1$, and $q=(1+\rho t)^{-1}$. The final label is now
+\[
+ (y/q)^D A_{y^{-D}e^{K_e}j_e a}(e)(q/y)^D a=t^D w',
+ \qquad y=1-q .
+\]
+Here $\|w'\|\le C''$ by \eqref{6.5} for sufficiently small fixed $\delta>0$. In detail, the undamped inputs of \eqref{6.5} are
+\[
+ (\rho y)^{-D}e^{K_e}j_e a
+      =e^{\rho y K_e}(\delta t/(\rho y))^D j_eu,
+ \qquad (\delta/\rho^2)^D u .
+\]
+The exponential in the first costs at most $\exp(C_1(1+E))$ on input energies in $[E,E+1)$, and the scalar ratio there can be made uniformly smaller than $e^{-2C_1}$ by decreasing $\delta$. Summing the unit bands gives the asserted bound. Hence
+\[
+ Z_N(\delta t)^2\le C_2 e^{C_2 Nt}Z_N(t).
+\]
+Take $\delta<1/2$ and iterate at $t=\rho\delta^i$. The logarithm after $j$ steps is bounded by $C_3+C_3 N2^{-j}$, by the geometric sum of $(2\delta)^i$. Choosing $j=\lceil\log_2(1+N)\rceil$ proves \eqref{6.3} with $k=-\log_2\delta$, by monotonicity. Thus the moment obstruction applies under a fixed bilinear bound without imposing any thermal trace condition.
+
+\section{Checks on the criterion}\label{sec:7}
+
+\subsection{Wick powers}
+
+Let $\psi$ be a real generalized free scalar of weight $\sigma\ge\nu$ and consider the normalized scalar
+$\phi={:}\psi^q{:}/\sqrt{q!}$ of dimension $\Delta=q\sigma>d$ in its vacuum Fock space. We check the assumptions directly for $q\ge4$, and also for $q=2,3$ when $\sigma>\nu$. Conformal covariance and the three-point functions follow from Wick's rule. For even $q$ the scalar couples to itself: the graph with $q/2$ contractions on each pair of vertices has positive coefficient. Its parameters in \eqref{2.3} are $\ell=0$ and $h=\Delta/2>\nu$. For odd $q\ge5$ take $B={:}\psi^4{:}$. There are two contractions from $B$ to each of the other vertices and $q-2$ between the other two. Hence $h=2\sigma>\nu$ and $\Delta-h=(q-2)\sigma>\nu$. For $q=3$ with $\sigma>\nu$ the same choice works. In every indicated case the coupling and \eqref{2.3} are both nonzero.
+
+For the energy estimate, the one-particle insertion at a fixed angle has orthogonal components $u_j$ at energies $\sigma+j$ with
+\[
+ \|u_j\|^2=(2\sigma)_j/j! .
+\]
+This follows by expanding the two-point function $(1-r)^{-2\sigma}$ on a radius. The creation wave through energy $M$ has norm $O((1+M)^\sigma)$ by summation. A normal product term with $l$ annihilations followed by $q-l$ creations on a ket through $N$ and a bra through $M$ only uses annihilation modes of energy at most $N$ and creation modes of energy at most $M$. The annihilators act first. Each successive particle number is at most $N/\sigma+q$, and every creation or annihilation costs its one-particle norm times at most $\sqrt{N/\sigma+q+1}$. Thus
+\[
+ \|Q_M A(e)Q_N\|\le C_q(1+M)^{q\sigma}(1+N)^{q\sigma+q/2}.
+\]
+The energy bands and repeated integration by parts in time give continuity of the smears on the smooth energy space, including its higher graph norms. Proposition~\ref{5} applies with the optimal output exponent. This verifies the examples without any assumptions on extensions of the smeared Wick powers.
+
+In particular the real free scalar of dimension one in four spacetime dimensions has the primary $\phi={:}\psi^5{:}/\sqrt{5!}$ with the stated dense set of smooth tests. The witness is a different scalar although the self three-point function vanishes. In three dimensions one can use $\phi={:}\psi^7{:}/\sqrt{7!}$ for the massless scalar. These examples are composites in Gaussian theories. The theorem applies on the vacuum Hilbert space or on the cyclic subspace of the chosen primary because all the moments are unchanged. A witness used to estimate a norm need not be a generator of the cyclic theory.
+
+\subsection{Vanishing transitions}
+
+For a generalized free scalar $\phi$ itself, of arbitrary dimension $\Delta>d$, the vacuum law of every real smear is Gaussian and determinate. The ordinary nonidentity primary contributions have $h=\Delta+n$, $n\in\mathbb Z_{\ge0}$. They lie at zeros of \eqref{2.3}. In fact their dimensions follow already from the two-particle energies and the parity and maximal spin of the translation tensors in the scalar product. Thus the nonzero coupling condition in theorem~\ref{1} has content even in the presence of sharp energy bounds. The theorem does not state a converse at its exceptional weights.
+
+The proof also distinguishes a single field from a polynomial in several smeared fields. The constructed test multiplies one local primary before integration. In operator-algebraic applications, indeterminacy rules out a polynomial resolvent approximation on its vacuum cyclic polynomial domain. It imposes no obstruction to the existence of the original Gaussian parent net. In particular there is no inference here from indeterminate moments to the absence of strongly commuting bounded local algebras.
+
+\section{Conclusion}
+
+A single nonvanishing three-point transition can force a dense set of smooth tests to have indeterminate vacuum moments. Its role is to give a large matrix element on scaled waves. The fixed-vector condition separates this growth from the effect of the perturbation on the preceding moment vectors. The combination controls the whole tail of the polynomial norm.
+
+The exceptional half-twists include the spectrum of a linear generalized free scalar, so dimension alone is insufficient. The method leaves open a sharp criterion when every transition of the indicated type vanishes. It also leaves open determinacy for any particular unperturbed sampling function outside the hypotheses of an independent positive test.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{6pt plus .2ex minus .05ex}
+\bibitem{Simon}
+B.~Simon, \emph{The classical moment problem as a self-adjoint finite difference operator}, Adv.\ Math.\ \textbf{137} (1998) 82, \arxiv{math-ph/9906008}.
+\bibitem{DM}
+N.~Drago and V.~Moretti, \emph{The notion of observable and the moment problem for $*$-algebras and their GNS representations}, \arxiv{1903.07496}.
+\bibitem{FFR}
+C.J.~Fewster, L.H.~Ford and T.A.~Roman, \emph{Probability distributions for quantum stress tensors in two and four dimensions}, \arxiv{1409.7516}.
+\bibitem{Costa}
+M.S.~Costa, J.~Penedones, D.~Poland and S.~Rychkov, \emph{Spinning conformal correlators}, JHEP \textbf{11} (2011) 071, \arxiv{1107.3554}.
+\bibitem{PQR}
+S.~Pal, J.~Qiao and S.~Rychkov, \emph{Twist accumulation in conformal field theory. A rigorous approach to the lightcone bootstrap}, \arxiv{2212.04893}.
+\bibitem{VR}
+B.C.~van Rees, \emph{Theorems for the lightcone bootstrap}, SciPost Phys.\ \textbf{18} (2025) 207, \arxiv{2412.06907}.
+\bibitem{DLMF}
+NIST, \emph{Digital Library of Mathematical Functions}, \href{https://dlmf.nist.gov/}{National Institute of Standards and Technology}.
+\bibitem{Mori}
+Y.~Moriwaki, \emph{Higher-dimensional full vertex algebras and systems of conformally covariant correlation functions}, \arxiv{2609.37949v2}.
+\end{thebibliography}
+\end{document}

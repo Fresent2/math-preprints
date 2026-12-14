@@ -1,0 +1,795 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{jheppub}
+\usepackage{amsthm,mathtools,booktabs,microtype}
+\usepackage{hyperref}
+\makeatletter
+\renewcommand{\@fpheader}{}
+\makeatother
+\renewcommand{\afterLogoSpace}{}
+\toccontinuoustrue
+\renewcommand{\beforetochook}{\vspace{2.1em}\thispagestyle{empty}}
+\renewcommand{\afterTocRuleSpace}{\clearpage}
+\setcounter{tocdepth}{1}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,
+ pdfborder={0 0 0}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\La}{\Lambda}
+\newcommand{\gl}{\mathfrak{gl}}
+\newcommand{\sll}{\mathfrak{sl}}
+\newcommand{\n}{\mathfrak n}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\spec}{\operatorname{Spec}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\bA}{\bar A}
+\newcommand{\bB}{\bar B}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1.3em}
+\raggedbottom
+
+\newcommand{\Alt}{\operatorname{Alt}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\dd}{\operatorname{deg}}
+\newcommand{\ddg}{\dagger}
+\title{Exact ranks in mixed reflection equations}
+\author{Wentao Zeng}
+\preprint{13 December 2026}
+\abstract{Which ranks occur among all solutions at a fixed spectral
+parameter? We give a finite signed count for a square-zero vector
+boundary and any polynomial Young diagram. At one common tensor
+degree, a positive integer belongs to the rank set precisely when
+the most balanced diagram of that height contributes to a specified
+filtration. The count uses permutations, the contents and hooks of
+the given diagram, and closed strings of weights $N$, $r$ and zero.
+The same construction detects several ranks with shared coefficients.
+Two cycle index transforms give a smaller formula of polynomial
+arithmetic cost for a fixed number of remaining coefficients.
+A three-dimensional mixed example requires three columns to exclude
+a spurious rank.}
+\keywords{Reflection equations, Schur--Weyl duality, ranks, exterior powers}
+\hypersetup{pdfauthor={Wentao Zeng},
+  pdftitle={Exact ranks in mixed reflection equations}}
+\input{mathchars.tex}
+\begin{document}
+\maketitle
+
+\section{Introduction}
+
+Which integers occur as the rank of a mixed reflection partner at
+a fixed value of the spectral parameter? This question already
+distinguishes a line in a matrix space from its infinitesimal
+neighbourhood. The pencil $x\id_3+yE_{13}$ has ranks $0,1,3$.
+Its determinant is $x^3$. Some products of two minors of order
+two are still visible modulo $x^3$, although rank two never occurs.
+This pencil is a fibre of the reflection equation considered here.
+
+We use the rational vector crossing and its polynomial Young
+evaluations \cite{MNO,Poulain}. The reduction of the mixed equation
+to two linear conditions, its grading, and the description of the
+highest part lead to a finite set of exceptional parameters
+\cite{Young,Forest,Partners}. At an exceptional point the rank
+depends on the relative positions of the images and kernels of
+several maps. The character of the solution space alone discards
+these positions. A reduction in \cite{Partners} expresses all
+ranks through three ranks of the same lower solution. Deciding
+the possible triples by solving equations in the coefficients can
+be costly.
+
+A related question in quantum information asks whether a subspace
+contains a nonzero tensor of Schmidt rank at most $k$. Johnston,
+Lovitz and Vijayaraghavan use antisymmetrization and symmetric
+powers to answer this question \cite{JLV}. Derksen, Johnston and
+Lovitz study the corresponding hierarchy for projective varieties
+and give a sharp worst-case bound for the bounded Schmidt rank
+problem \cite{DJL}. A subspace can meet the lower rank locus
+even when the requested rank is absent. We retain the upper
+constraint and test the highest allowed columns on its kernel.
+A bound on powers of radicals \cite{Kollar} supplies a uniform
+width for this second test.
+
+Theorem~\ref{3} treats simultaneous exact ranks. In
+proposition~\ref{4} the rank set of one space becomes a set of
+heights of Young diagrams at one degree. Theorem~\ref{6} expresses
+the answer for the full mixed equation by closed strings. Its proof
+uses neither a classification of the exceptional points nor any
+multiplicity restriction. Theorem~\ref{8} and
+proposition~\ref{9} reduce the size of the calculation. We apply
+them to the three ranks in \cite{Partners} and explain the role
+of simultaneous changes of degree. The companion study
+\cite{Hook} derives short interval endpoints for a hook by a
+different argument.
+
+\section{Rectangles and exact ranks}
+
+Let $E$ be a complex space of dimension $s>0$ and let
+$A_i:E\longrightarrow Y_i\otimes X_i^*$ be linear, for
+$1\le i\le f$. The maps may have kernels. We seek one $x\in E$
+at which all the ranks are $k_i$. Assume
+$0\le k_i\le\min(\dim X_i,\dim Y_i)$ and $K=\sum_i k_i>0$.
+The zero tuple always occurs. Write
+\begin{equation}\label{2.1}
+ u=1+\max_i k_i,\qquad e_0=s u^s,\qquad d=eK .
+\end{equation}
+We work in the simultaneous symmetric tensors $\Sym^d E$,
+using the invariants convention. To form a column of height $a$
+with label $i$, apply $A_i$ to $a$ specified copies and alternate
+their $Y_i$ legs with the normalized sign sum. Call this operation
+$D_{i,a}$. A column of height zero is the identity. All other
+copies are left unchanged.
+
+For the upper constraints take the column $D_{i,k_i+1}$ on the
+first $k_i+1$ copies for each $i$, omitting it if $k_i+1>d$.
+For the test take $e$ disjoint columns of height $k_i$ for each
+$i$, disjoint also between labels. Denote the combined operation
+by $W_e$. Set
+\begin{equation}\label{2.2}
+ \cK_d=\bigcap_i\ker D_{i,k_i+1}\big|_{\Sym^d E},
+ \qquad g_e=\dim\cK_d-\dim(\cK_d\cap\ker W_e).
+\end{equation}
+The choice of the consecutive groups of slots has no effect on the
+dimensions. In particular all columns see the same coefficient
+space.
+
+\begin{lemma}\label{1}
+Suppose an ideal $I\subset\C[x_1,\ldots,x_s]$ is generated by
+homogeneous forms of positive degrees at most $u$. Then
+$(\sqrt I)^{su^s}\subseteq I$.
+\end{lemma}
+\begin{proof}
+The assertion for $I=0$ follows from reducedness. Multiply each
+generator of degree $a$ by all monomials of degree $u-a$.
+The resulting span $L$ has the same projective zero set. There
+are $s$ nonzero forms in $L$ with that common zero set. Indeed
+over a point outside the base locus the tuples in $L^s$ vanishing
+there have codimension $s$. The incidence variety over this open
+subset of $\mathbb P^{s-1}$ has dimension at most $s\dim L-1$.
+A general tuple avoids its projected closure. The affine zero sets
+also agree since all forms vanish at the origin.
+
+Each chosen form generates an unmixed principal ideal of degree
+$u$, with multiplicities included. The algebraic B\'ezout theorem
+of Koll\'ar \cite{Kollar} gives primes containing the sum of these
+ideals and positive exponents of sum at most $su^s$ whose product
+of prime powers is contained in the sum. Each prime contains
+$\sqrt I$. The desired inclusion follows since the sum lies in
+$I$. In particular this estimate applies to all products in a
+power of the radical.
+\end{proof}
+
+In $R=\Sym E^*$ write $J_{i,a}$ for the ideal of order $a$
+minors of $A_i(x)$, with $J_{i,0}=R$. Put
+\begin{equation}\label{2.3}
+ I=\sum_i J_{i,k_i+1},\qquad J=\prod_i J_{i,k_i}.
+\end{equation}
+
+\begin{lemma}\label{2}
+Under the natural perfect pairing with $R_d$, the annihilator
+of $\cK_d$ is $I_d$. The integer $g_e$ is given by
+\begin{equation}\label{2.4}
+ g_e=\dim\big((J^e+I)/I\big)_{eK}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+A functional on a symmetric power is determined by its values
+on pure powers. In coordinates, applying one output alternation
+to $x^{\otimes d}$ and reading a coefficient gives a minor
+divided by the column factorial, times a monomial in the
+untouched slots. Repeated row or column indices give zero.
+Every such minor and every remaining monomial can be read in
+this way. Thus the rows of the upper constraints span $I_d$.
+The rows contributed by $W_e$ span exactly $(J^e)_{eK}$ by the
+same calculation on disjoint columns. The dimension of their
+image modulo $I_d$ proves the assertion.
+\end{proof}
+
+\begin{theorem}\label{3}
+The tuple $(k_i)$ occurs if and only if $g_e>0$ at any one
+specified $e\ge e_0$. If it occurs, $g_e>0$ for every $e\ge1$.
+A zero at any width excludes the tuple. One may replace $e_0$
+by the following sufficient widths whenever applicable,
+\begin{equation}\label{2.5}
+ \begin{array}{c|c}
+ \text{condition}&\text{sufficient width}\\ \hline
+ s=1&1\\
+ s=2&\max\{u,\lceil(2u-1)/K\rceil\}\\
+ f=1,\ k_1=1&s+1\\
+ I=0&1 .
+ \end{array}
+\end{equation}
+\end{theorem}
+\begin{proof}
+If $x$ realizes the ranks, its pure power belongs to $\cK_d$.
+Each test column is nonzero on its own group, so the tensor
+product is nonzero. Conversely, if the tuple never occurs,
+at every point of $V(I)$ some positive target rank falls short.
+All elements of $J$ vanish there. The Nullstellensatz gives
+$J\subseteq\sqrt I$, so lemma~\ref{1} puts $J^e$ in $I$ at the
+stated width. Now use lemma~\ref{2}.
+
+For a line all nonzero points have the same ranks. If $I=0$,
+nonempty open conditions on $E$ intersect, or equivalently
+$J\subseteq\sqrt I$ forces $J=0$. For a single rank one, absence
+means that the quadrics have only the origin as common zero.
+Choose $s$ quadrics as in lemma~\ref{1}. They form a homogeneous
+system of parameters in a polynomial ring, hence a regular
+sequence \cite{Eis}. The quotient has Hilbert series $(1+z)^s$,
+so degree $s+1$ suffices.
+
+For $s=2$ take the degree $u$ forms in the proof of lemma~\ref{1}
+and divide by their common factor of degree $b$, say $G$.
+The quotients have no base point on the projective line.
+If $b<u$, two combinations are coprime, since one can choose
+the second off the finitely many roots of the first. They
+generate every binary form in degrees at least $2(u-b)-1$,
+by the two-term complete intersection Hilbert series.
+For $b=u$ the quotients contain a constant. When the tuple is
+absent, every degree $K$ generator of $J$ vanishes on the
+distinct projective roots of $G$. Every product of $e\ge u$
+generators is divisible by $G$. Its residual degree $eK-b$
+is at least $2(u-b)-1$ under \eqref{2.5}. This proves the
+required containment at degree $eK$.
+\end{proof}
+
+The graded algebra with pieces in \eqref{2.4} is generated by
+the simultaneous products of maximal allowed minors. In the
+one-map case its reduced projective variety is the closure of
+the pairs $(\im A(x),\ker A(x))$ at rank $k$, in the
+Segre embedding of the two Pl\"ucker spaces. Indeed the
+coordinates of $\wedge^k A(x)$ give these pairs, using the
+annihilator of the kernel for the second factor. A homogeneous
+relation on their image pulls back to a polynomial vanishing
+on $V(I)$, since the lower ranks map to zero. Some power of it
+therefore belongs to $I$, and the converse follows by evaluation.
+This explains why the first few widths can retain information
+when the rank stratum is empty.
+
+For one matrix space $E\subseteq Y\otimes X^*$ put
+$D=\min(\dim X,\dim Y)$. Use the partition of $d$ into $k$
+parts as equal as possible,
+\begin{equation}\label{2.6}
+ d=ak+b,\quad 0\le b<k,\qquad
+ \tau(k,d)=((a+1)^b,a^{k-b}).
+\end{equation}
+In $\Sym^d(Y\otimes X^*)$ let $V_\nu$ be the Cauchy summand
+of shape $\nu$, namely $L_\nu Y\otimes L_\nu X^*$
+\cite{FH}. Order the shapes by increasing length and put the
+most balanced one last within each length. Write $Q_\nu$ for
+the sum of summands up to and including $\nu$, and $Q_\nu^-$
+for the sum strictly before it.
+
+\begin{proposition}\label{4}
+At any common degree $d\ge Ds(D+1)^s$, the positive ranks in
+$E$ are precisely the heights $1\le k\le D$ for which
+\begin{equation}\label{2.7}
+ \dim(\Sym^d E\cap Q_{\tau(k,d)})>
+ \dim(\Sym^d E\cap Q^-_{\tau(k,d)}).
+\end{equation}
+For a single $k$ it suffices that $a$ in \eqref{2.6} reach any
+valid width in theorem~\ref{3}.
+\end{proposition}
+\begin{proof}
+Use the output legs of all $d$ copies. The upper alternation
+of height $k+1$ kills exactly the summands of length at most $k$
+on simultaneous symmetric tensors. To see this, on each
+Schur--Weyl summand the two permutation factors carry the
+canonical invariant line in $[\nu]\otimes[\nu]^*$. An operator
+on its first factor kills this line precisely when it is zero on
+$[\nu]$. The sign representation on $k+1$ letters occurs on
+restriction precisely when $\ell(\nu)\ge k+1$ by branching.
+This also proves the claim for a subspace which is not invariant
+under permutations on just one side.
+
+Take $a$ columns of height $k$ and a last column of height $b$.
+Among the partitions with at most $k$ rows, successive vertical
+strips of these sizes produce only $\tau(k,d)$ by Pieri
+\cite{FH}. Each full strip must occupy all $k$ rows.
+Thus on the upper kernel the test kills exactly the vectors
+whose component in this last summand is zero. If rank $k$
+is realized, a pure power survives the additional column.
+If rank $k$ is absent, the products from the $a$ full columns
+already belong to $I$ at the stated width. Multiplying by
+the last minor keeps them there. This proves \eqref{2.7}.
+\end{proof}
+
+\section{The mixed equation as a closed string count}
+
+Let $V=\C^N$, let $\lambda$ have $n$ boxes and at most $N$ rows,
+and take $F=L_\lambda V$. Conjugate a square-zero seed to
+$J:B\to A$, the identity between two ordered spaces of dimension
+$r$ in $V=A\oplus Q\oplus B$, extended by zero. The rank set is
+unchanged since $C=\sum E_{ij}\otimes\rho(E_{ji})$ is invariant
+under simultaneous changes of basis. The incoming evaluation
+has centre $-t$ and matrix $1+C/(z+t)$. The reflected matrix
+is obtained by taking the inverse at $-z$.
+After the tensor labels are returned to their original order the
+two primitive crossings are proportional over $\C(z)$ to
+$(z-S)^{-1}$ and $z+S$, with $S=C+t$ \cite{Poulain,Young,Partners}.
+At fixed $t$ a scalar polynomial common to all entries is removed
+before specialization. Multiplying the mixed relation on the two
+sides by $z-S$ gives
+\[
+ J(z+S)T(z-S)=(z-S)T(z+S)J .
+\]
+Here $T$ acts in the second leg. Equating coefficients gives
+\begin{equation}\label{3.1}
+ \cH(t)=\{T\in\End F:[JC+CJ,T]=0,\quad [J,STS]=0\}.
+\end{equation}
+This is an identity at the given point. It imposes no extension
+in $t$ and no self-reflection equation. A full column of height
+$N$ adds one to $C$ and translates the parameter by $-1$.
+
+We next specify a signed count. For a sum $M$ of diagrams with
+the same number of incoming and outgoing lines let
+$\langle M\rangle$ denote closure, with ordered concatenation
+for multiplication. Define
+\begin{equation}\label{3.2}
+ c_j(M)=\frac1{j!}\sum_{\sigma\in S_j}\operatorname{sgn}(\sigma)
+            \prod_{\gamma\text{ cycle of }\sigma}
+                \langle M^{|\gamma|}\rangle,\qquad c_0(M)=1 .
+\end{equation}
+For a given bound $b$ put $p_b(M)=\max\{0\le j\le b:c_j(M)\ne0\}$.
+The local rules are the following.
+\begin{itemize}
+\item A permutation joins the indicated tensor positions.
+A cup creates two ends with equal indices and a cap contracts
+them. A mark is $J$ or its transpose. Reversing the direction
+of a path transposes its marks.
+\item Read each circle in either direction. An unmarked circle
+has weight $N$. A nonempty cyclically alternating word of $J$
+and $J^{\mathsf t}$ of even length has weight $r$.
+All other circles have weight zero. Multiply the circle weights
+and the scalar coefficients and sum over all terms.
+\item The adjoint reverses the diagram and conjugates the scalar.
+The rules thus allow arbitrary complex $t$ and use rational
+weights at rational $t$.
+\end{itemize}
+These rules are independent of the chosen starting point.
+They follow from $J^2=0$ and the two projections $JJ^{\mathsf t}$
+and $J^{\mathsf t}J$ onto complementary marked spaces in
+$A\oplus B$.
+
+\begin{lemma}\label{5}
+For a positive semidefinite operator $M$ of rank at most $b$,
+$p_b(M)$ is its rank. With $p=p_b(M)$ the diagram
+\begin{equation}\label{3.3}
+ \Pi(M)=\frac1{c_p(M)}\sum_{j=0}^p(-1)^j c_{p-j}(M)M^j
+\end{equation}
+is the orthogonal projection onto its kernel.
+\end{lemma}
+\begin{proof}
+Closing a diagram computes its trace. The sign cycle index
+in \eqref{3.2} is the trace on the $j$th exterior power. It is
+the $j$th elementary symmetric function of the nonnegative
+eigenvalues. The polynomial in \eqref{3.3} is the product of
+$1-x/\theta$ over all nonzero eigenvalues $\theta$, including
+multiplicities. Evaluate it on each eigenvector.
+\end{proof}
+
+Use $U=V^{\otimes n}$ and number the boxes of $\lambda$ by
+rows. Let $Y$ be the sum of row permutations times the signed
+sum of column permutations divided by the product of the hook
+lengths. This is a real idempotent with image one copy of $F$
+\cite{FH}. The action on $U$ has
+\[
+ C_U=\sum_{a=1}^n(0\,a),\qquad S_U=C_U+t,\qquad
+ X_U=JC_U+C_UJ ,
+\]
+where $0$ is a new auxiliary position. The sum $C_U$ commutes
+with every box permutation.
+
+Vectorize a matrix on $U$ with the output positions first.
+Write $L(P,Q)$ for the following diagram on a vectorized matrix.
+Insert a cup for the two auxiliary positions, then apply $P$
+to the auxiliary and output positions and $Q^{\mathsf t}$ to
+the other auxiliary and input positions. Its value is the
+vectorization of $P(1\otimes T)Q$. In particular transposition
+in this definition leaves the scalar $t$ unchanged. Take
+\begin{align}
+ R_1&=(1-Y)\otimes 1,& R_2&=1\otimes(1-Y),\notag\\
+ R_3&=L(X_U,1)-L(1,X_U),&
+ R_4&=L(JS_U,S_U)-L(S_U,S_UJ),\notag\\
+ M&=\sum_{i=1}^4 R_i^\dagger R_i,&
+ P&=\Pi(M),\qquad s=N^{2n}-p_{N^{2n}}(M).
+ \label{3.4}
+\end{align}
+All diagrams on the last line use the bound $N^{2n}$ in
+lemma~\ref{5}. Define
+\begin{equation}\label{3.5}
+ D=\prod_{(i,j)\in\lambda}\frac{N+j-i}{h_{ij}},\qquad
+ P_d=\left(\frac1{d!}\sum_{\sigma\in S_d}\sigma_{\rm both}\right)
+ P^{\otimes d},\qquad b_d=\binom{s+d-1}{d}.
+\end{equation}
+Here $h_{ij}$ is the hook length and $\sigma_{\rm both}$ moves
+each complete pair of $n$-tuples. For an output alternation one
+letter is the entire output $n$-tuple.
+
+\begin{theorem}\label{6}
+If $s=0$ the rank set is $\{0\}$. Otherwise for each $1\le k\le D$
+take $d=ak+b$, $0\le b<k$, with $a\ge s(k+1)^s$ or the
+smaller applicable bound in \eqref{2.5}. Let $H$ be the
+normalized output alternation on the first $k+1$ copies,
+set to zero if $d<k+1$. Let $W$ be the product on consecutive
+disjoint output groups of $a$ normalized alternations of
+height $k$ and one of height $b$. The full answer is
+\begin{equation}\label{3.6}
+ \boxed{\ \{0\}\ \cup\
+ \{\,1\le k\le D:\ p_{b_d}(P_d(H+W)P_d)>p_{b_d}(P_d H P_d)\,\}.\ }
+\end{equation}
+One can use $d=Ds(D+1)^s$ for every $k$. The formula includes
+all simultaneous degrees and all multiplicity spaces.
+\end{theorem}
+\begin{proof}
+The first two equations $R_i T=0$ place both sets of vectorized
+ends in $\im Y$. These matrices are exactly the extensions by
+zero from $\im Y$ using its orthogonal complement. This uses
+reality of the Young image. Orthogonality of the idempotent $Y$
+itself is unnecessary. The self-adjoint operator $C_U$ preserves
+both the chosen copy and its orthogonal complement on the
+quantum leg. The remaining two equations therefore impose
+exactly \eqref{3.1}. The common kernel is the kernel of $M$
+by positivity. Formula \eqref{3.4} computes its dimension and
+orthogonal projection.
+
+It follows that $P_d$ projects onto $\Sym^d\cH(t)$ of
+dimension $b_d$. On this space the kernel of the compression
+of $H$ is the upper kernel of \eqref{2.2}. Adding the positive
+operator $W$ intersects it with the kernel of the test.
+The orthogonal complement of the symmetric space contributes
+equally to both kernels. By lemma~\ref{5} the difference in
+\eqref{3.6} is exactly the gain in \eqref{2.7}.
+Proposition~\ref{4} proves the claim. If $r=0$, all ranks
+from zero to $D$ occur directly from \eqref{3.1}. If $D=1$
+the set is $\{0,1\}$, including the empty diagram.
+\end{proof}
+
+Thus the inputs of \eqref{3.6} are the original diagram, $N$,
+$r$ and $t$. It requires only permutations, finite sums, products,
+division by specified nonzero scalars and a last nonzero index.
+There are no unknown coefficients of a solution in the count.
+The number of terms can be very large.
+
+\begin{proposition}\label{7}
+Take $N=2$, $r=1$, $\lambda=(m)$ with $m\ge1$ and write
+$E=\rho(E_{12})$. The ordinary fibre is spanned by $E^m$.
+At $2t=j+1-m$, $0\le j<m$, the additional vector is $E^j$.
+The rank set at that point is $\{0,1,m-j+1\}$.
+For $m=2$ and $t=-1/2$ the gains for $k=2$ at widths
+one, two and three are $2,1,0$.
+\end{proposition}
+\begin{proof}
+The auxiliary entries of $JC+CJ$ are $E$ on the diagonal,
+$m$ above it and zero below it. The single Jordan block $E$
+has polynomial centralizer. For $T=E^j$ the lower left
+entry of $STS$ is $(m-j-1+2t)E^{j+1}$.
+The bottom diagonal entry minus the top one is
+$(m-j-1+2t)E^j(m-2\rho(E_{11})-j)$.
+These follow by moving $\rho(E_{11})$ to the right and using
+$E\rho(E_{21})=\rho(E_{11})(m+1-\rho(E_{11}))$.
+The lower left powers for $j<m$ are independent. At $j=m$
+both expressions vanish. Removing unused rows and columns and
+choosing Jordan bases leaves $x\id_{m-j+1}+yE_{1,m-j+1}$.
+For size three the upper ideal for $k=2$ is $(x^3)$ and the
+test ideal is $(x^2,xy)$. Formula \eqref{2.4} gives the gains.
+\end{proof}
+
+The binary bound $k+1$ for $k\ge2$ is sharp for unrestricted
+matrix spaces. In size $k+1$ take
+$\operatorname{diag}(x,x\id_k+yJ_k)$ with one nilpotent
+Jordan block $J_k$. The ranks are $0,k-1,k+1$.
+The upper ideal is $(x^{k+1})$ and one $k$-minor is
+$xy^{k-1}$. Its $k$th power survives. The example in
+proposition~\ref{7} supplies sharpness within the mixed
+problem at $k=2$.
+
+\section{Short walks and common coefficients}
+
+The long strings of theorem~\ref{6} give a formula directly from
+the input data. A second version starts with a coefficient space,
+for instance by contracting the single-copy projection first.
+Write $A_i(x)=\sum_{\nu=1}^s x_\nu A_{i\nu}$.
+Use independent sets of counters $x,y$ and let
+$A_i^\sharp(x)=\sum_\nu x_\nu A_{i\nu}^\dagger$.
+Only the fixed entries are conjugated. Define the polynomials
+\begin{align}
+ r_0(x,y)&=\sum_\nu x_\nu y_\nu,\qquad
+ t_{i,j}(x,y)=\tr\big((A_i^\sharp(x)A_i(y))^j\big),\notag\\
+ F_{i,0}&=1,\qquad
+ F_{i,a}=\frac1a\sum_{j=1}^a(-1)^{j-1}t_{i,j}F_{i,a-j}.
+ \label{4.1}
+\end{align}
+In the bipartite graph of rows and columns an entry of $A_{i\nu}$
+is an edge with colour $\nu$ and weight that entry. The trace
+$t_{i,j}$ counts closed walks of length $2j$, recording colours
+on alternate steps in $x$ and $y$. Use the conjugate edge
+weights on the $x$ steps. A walk begins at a column vertex.
+
+For a polynomial $G=\sum_{\alpha,\beta}g_{\alpha\beta}
+x^\alpha y^\beta$ of bidegree $(d,d)$ make a second graph
+on the weak compositions of $d$ into $s$ parts. Its edge
+$\beta\to\alpha$ has weight $g_{\alpha\beta}$. Write $p(G)$
+for \eqref{3.2} with traces given by closed walks in this
+graph and bound $\binom{d+s-1}{d}$. The counts below use
+\begin{equation}\label{4.2}
+ B=\sum_{i:k_i+1\le d} F_{i,k_i+1}r_0^{\,d-k_i-1},
+ \qquad L=\left(\prod_i F_{i,k_i}\right)^e,\qquad d=eK.
+\end{equation}
+
+\begin{theorem}\label{8}
+With the data of theorem~\ref{3} one has
+\begin{equation}\label{4.3}
+                   g_e=p(B+L)-p(B).
+\end{equation}
+For a fixed number $s$ of coefficients and a fixed number of
+maps, the test at the guaranteed width uses polynomially many
+arithmetic operations in the matrix dimensions.
+\end{theorem}
+\begin{proof}
+The first cycle index transform in \eqref{4.1} is Newton's
+identity for the exterior traces. By Cauchy--Binet, $F_{i,a}$
+is the sum, over minors of order $a$, of the conjugate coefficient
+polynomial in $x$ times the corresponding polynomial in $y$.
+The counters allow one to compute this sum from closed walks
+without listing the minors. Multiplication by $r_0^j$ inserts
+all monomials of degree $j$ with positive multinomial weights.
+Consequently the coefficient array of $B$ is a positive
+Gram matrix for the rows spanning $I_d$. That of $L$ is the
+Gram matrix for the rows spanning $(J^e)_d$. Product here
+means ordinary convolution of counts in both sets of colours.
+It retains the same parameters even in different maps.
+Lemma~\ref{5} applied to the second graph now gives
+\eqref{4.3} by lemma~\ref{2}.
+
+For clarity, take $D$ to bound all row and column counts and
+$b=\binom{s+d-1}{d}$. At width $s(D+1)^s$ one has $d\le
+fsD(D+1)^s$. Polynomials of any required bidegree up to $d$
+use at most $b^2$ entries. For an upper column longer than $d$
+no computation is needed. Naive multiplication of two such
+arrays uses at most $b^4$ scalar products when the output degree
+is in range. Computing the first traces by ordinary products
+of matrices of such arrays, using the recurrence and multiplying
+out \eqref{4.2}, costs at most
+$O(f(d+1)^2(D+1)^3 b^4)$ operations. At most $b$ ordinary
+powers of a $b$ by $b$ array suffice for each second transform.
+The recurrence $j c_j=\sum_{a=1}^j(-1)^{a-1}c_{j-a}
+\langle M^a\rangle$ evaluates \eqref{3.2}. These bounds concern
+arithmetic on exact entries. They impose no bound polynomial
+in the size of the original Young diagram alone.
+\end{proof}
+
+For example take the full space of skew matrices of size three
+in the three elementary skew directions. Here $F_2=r_0^2$
+and $F_3=0$. For rank two the general width $81$ gives
+$d=162$ and $g_e=\binom{164}{2}=13366$ directly from
+\eqref{4.2}. For rank one the six quadratic monomials already
+occur as minors of order two, and the gain is zero at width
+four. A known upper bound of two allows width one for rank two.
+
+The number $s$ can be reduced using the same bipartite graphs.
+On the support of a coefficient vector keep only its nonzero
+colours. Use disjoint copies of the vertices for different maps.
+Each even circuit gives a vector of colour counts with alternating
+signs, including a two-edge circuit for parallel edges.
+Let $p$ be the dimension over $\mathbb Q$ of their span.
+Choose $p$ pivot colours such that restriction to these coordinates
+is injective on the span. Fundamental circuits of any spanning
+forest suffice, by the ordinary cycle space decomposition.
+
+\begin{proposition}\label{9}
+For every nonempty support replace all nonpivot colours by one
+common colour, adding their matrices, and retain the pivot colours.
+The union of the simultaneous rank sets of these spaces, with
+zero included, is the original rank set. Each space needs at
+most $p+1$ coefficients. For $p=0$ just one fixed sum suffices
+on the support.
+\end{proposition}
+\begin{proof}
+Write the nonzero coefficients as exponentials. Prescribe a
+logarithmic multiplier equal to the negative of the chosen
+logarithm on each nonpivot colour. The remaining $p$ multipliers
+can be chosen to make the pairing with every circuit zero,
+since the restricted system has full row rank. A function on
+edges with zero alternating sums is a difference of vertex
+potentials. Integrate it on each tree and use the fundamental
+circuits on the remaining edges. Exponentiating gives invertible
+row and column scalings in every matrix which produce the
+prescribed colour multipliers. All nonpivots now have coefficient
+one. There is at least one nonpivot because circuit vectors have
+coordinate sum zero. Allowing an arbitrary common coefficient
+can only add points of the original space. This proves both
+inclusions. If $p=0$ the nonzero common scalar does not affect
+the ranks.
+\end{proof}
+
+The union can be large. A polynomial cost per reduced space
+does not bound the number of supports. If $p=1$ one can also
+evaluate directly on a projective line. For each connected
+component and each order, the common projective roots of the
+signed sums of matchings are precisely the directions where that
+order vanishes. In an affine chart take their greatest common
+divisor and forget repeated factors. Split the resulting divisors
+by common factors across all components and all maps. Each
+piece has constant ranks, obtained by adding the surviving
+orders in the components. Include the generic direction and
+the omitted point of the chart. No choice of individual roots
+is required.
+
+\section{Three ranks with the same lower solution}
+
+Here we use the reduction of \cite{Partners} to decrease
+the number of coefficients in \eqref{4.1}. The direct formula
+\eqref{3.6} is independent of this reduction.
+For $r>0$ pad $\lambda$ to $N$ rows and separate
+$(\alpha,\mu,\beta)$ of lengths $r,N-2r,r$. Write
+$h=|\alpha|-|\beta|$, $q=\dim L_\mu Q$, with an empty
+factor of dimension one. The eigenspaces $B_\pm$ at
+$\pm h$ of $\rho(JJ^\dagger-J^\dagger J)$ are the two
+extremes. The first equation in \eqref{3.1} gives a grading
+by the increase $j$ of the number of letters from $A$, with
+$0\le j\le h$. The maximal part consists of
+$Z(t)\otimes\End(L_\mu Q)$ from $B_-$ to $B_+$ and vanishes
+on the other inputs. Here $Z$ is the primitive colour
+intertwiner and $z=\rk Z>0$. Write $E$ for the sum of the
+parts $j<h$.
+
+Let $P_\pm$ be the orthogonal projections to the extremes.
+Use the following three maps on $E$,
+\begin{equation}\label{5.1}
+ A_1(U)=U(1-P_-),\quad
+ A_2(U)=(1-P_+)U(1-P_-),\quad
+ A_3(U)=(1-P_+)U .
+\end{equation}
+The projections can be made with the same strings as before.
+On the tensor space form the sum over all sites of
+$JJ^\dagger-J^\dagger J$. Interpolate the indicator of $\pm h$
+on the integers $-n,\ldots,n$ and restrict to the Young image.
+The condition $P_+TP_-=0$ isolates $E$ inside $\cH(t)$.
+The complementary condition $T=P_+TP_-$ isolates the top,
+where the largest attainable rank is $qz$. It is also the largest
+height for which the single column on that space is nonzero on
+its own symmetric power, by polarization. This gives a way to
+read $z$ using only the diagram count.
+
+\begin{corollary}\label{10}
+Let $\mathcal D$ consist of $(0,0,0)$ and the positive-total
+triples $(L,M,R)$ for which \eqref{4.3} is positive at the
+width of theorem~\ref{3} on \eqref{5.1}. When $E=0$ keep
+only the zero triple. Then the rank set is
+\begin{equation}\label{5.2}
+ \bigcup_{(L,M,R)\in\mathcal D}
+ [L+R-M,\ qz+\min(L,R)]\cap(L+R-M+z\mathbb Z),
+\end{equation}
+where the intersection is taken separately in each term.
+\end{corollary}
+\begin{proof}
+Theorems~\ref{3} and \ref{8} give exactly the possible triples
+on the lower space. We recall the completion argument of
+\cite{Partners}. Every solution kills the bottom colour kernel
+and has top projection in the common $qz$-dimensional image.
+Eliminating the nonbottom columns and then the output outside
+this image gives a fixed contribution $L+R-M$. The two
+remaining multiplicity dimensions are $q-(R-M)/z$ and
+$q-(L-M)/z$. The common simple colour image in
+\cite{Partners} makes the residual map an identity on a space
+of dimension $z$ times a map of these multiplicities. Varying
+the full top supplies every such map by extension from a
+subspace and lifting through a quotient. Its ranks range from
+zero to the smaller multiplicity dimension. This yields
+\eqref{5.2}.
+\end{proof}
+
+For example, at $N=6$, $r=2$, $\lambda=(2,2,2)$, $t=1/2$,
+the nonzero degrees $0,3,4$ have dimensions $1,4,9$.
+The degree-zero coefficient gives an invertible solution when
+nonzero, since the other terms raise degree. The four middle
+coefficients form the conjugation representation of $\GL_2$,
+with weights $0,0,(1,-1),(-1,1)$. Triangularization removes
+the negative root. Conjugation preserves both extreme spaces.
+In the rational Gelfand--Tsetlin basis \cite{GT} the resulting
+three-colour graphs have one independent circuit vector.
+The following short count illustrates the shared parameter.
+Use the two zero-weight matrices as coordinates on the diagonal
+and include the upper-root coefficient if present. The
+nonzero possibilities for $(L,M,R)$ are
+\[
+              (6,4,6),\quad(11,8,11),\quad(172,169,172).
+\]
+The last is the scalar branch. To give the details of the count,
+order the three retained matrices as in the accompanying
+coefficient table, with the positive root between the two
+zero weights. Of the seven nonempty supports only
+$\{1,3\}$ and $\{1,2,3\}$ have a nonzero circuit vector.
+On both reduced lines the generic result is $(11,8,11)$.
+The square-free finite divisor has polynomial $z$ in the
+ratio of the pivot to the common coefficient. At zero and
+infinity the result is $(6,4,6)$, also obtained on each of
+the five remaining supports. As $q=3$ and $z=1$, the resulting set is
+$\{0,1,2,3,8,9,14,175\}$, in agreement with \cite{Partners}.
+For instance the two completions $8,9$ come from the same
+triple. A small illustration of why one keeps the coefficients
+shared is given by the two maps $\operatorname{diag}(x,y)$
+and $\operatorname{diag}(x+y,x-y)$. Each has rank one on
+two projective directions. The two pairs of directions are
+disjoint, so the simultaneous value $(1,1)$ is absent.
+
+\section{Conclusion}
+
+The rank spectrum at a point is a set of heights in a single
+Young diagram filtration. The upper column imposes a rank
+bound, and the final balanced shape tests whether the bound
+is attained. A power of the radical controls how far one must
+go before this reading is exact. Closed strings compute the
+filtration increments directly from the mixed equation.
+Shorter walks retain the correlation between several ranks and
+give a polynomial arithmetic bound when the number of coefficients
+is fixed. The general width can be much larger than the first
+level at which a particular rank is excluded.
+
+\begin{thebibliography}{99}
+\bibitem{MNO}
+A.~Molev, M.~Nazarov and G.~Olshanski,
+Yangians and classical Lie algebras, Russian Math. Surveys
+\textbf{51} (1996) 205. \arx{hep-th/9409025}.
+\bibitem{Poulain}
+L.~Poulain d'Andecy, Fusion formulas and fusion procedure for
+the Yang--Baxter equation, Algebr. Represent. Theory
+\textbf{20} (2017) 1379. \arx{1307.6808}.
+\bibitem{Young}
+W.~Zeng,
+\href{https://fresent2.github.io/papers/young-reflection-partners/}{\emph{Reflection partners for Young diagrams}}, preprint (2026).
+
+\bibitem{Forest}
+W.~Zeng,
+\href{https://fresent2.github.io/papers/mixed-reflection-forests/}{\emph{Forests in mixed reflection equations}}, preprint (2026).
+
+\bibitem{Partners}
+W.~Zeng,
+\href{https://fresent2.github.io/papers/mixed-partner-ranks/}{\emph{Ranks of mixed reflection partners}}, preprint (2026).
+
+\bibitem{JLV}
+N.~Johnston, B.~Lovitz and A.~Vijayaraghavan,
+A complete hierarchy of linear systems for certifying quantum
+entanglement of subspaces, Phys. Rev. A \textbf{106} (2022)
+062443. \arx{2210.16389}.
+\bibitem{DJL}
+H.~Derksen, N.~Johnston and B.~Lovitz,
+$X$-arability of mixed quantum states (2024). \arx{2409.18948v2}.
+\bibitem{Kollar}
+J.~Koll\'ar, Effective Nullstellensatz for arbitrary ideals,
+J. Eur. Math. Soc. \textbf{1} (1999) 313. \arx{math/9805091}.
+\bibitem{Hook}
+W.~Zeng,
+\href{https://fresent2.github.io/papers/hook-rank-gaps/}{\emph{Rank gaps for a hook representation}}, preprint (2026).
+
+\bibitem{Eis}
+D.~Eisenbud, \emph{Commutative Algebra with a View Toward
+Algebraic Geometry}, Grad. Texts in Math. \textbf{150},
+Springer (1995).
+\bibitem{FH}
+W.~Fulton and J.~Harris, \emph{Representation Theory. A First Course},
+Grad. Texts in Math. \textbf{129}, Springer (1991).
+\bibitem{GT}
+A.I.~Molev, Gelfand--Tsetlin bases for classical Lie algebras,
+in \emph{Handbook of Algebra}, M.~Hazewinkel ed., vol.~4,
+Elsevier (2006), pp.~109--170. \arx{math/0211289}.
+\end{thebibliography}
+\end{document}

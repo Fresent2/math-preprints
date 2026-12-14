@@ -1,0 +1,1008 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{jheppub}
+\usepackage{amsthm,mathtools,booktabs,microtype}
+\usepackage{hyperref}
+\makeatletter
+\renewcommand{\@fpheader}{}
+\makeatother
+\renewcommand{\afterLogoSpace}{}
+\toccontinuoustrue
+\renewcommand{\beforetochook}{\vspace{2em}\thispagestyle{empty}}
+\renewcommand{\afterTocRuleSpace}{\clearpage}
+\setcounter{tocdepth}{1}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,
+ pdfborder={0 0 0}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\La}{\Lambda}
+\newcommand{\T}{^{\mathsf t}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\slh}{\widehat{\mathfrak{sl}}_2}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\bmC}{\boldsymbol{\nu}}
+\newcommand{\xx}{\mathbf x}
+\newcommand{\yy}{\mathbf y}
+\newcommand{\ZZ}{\mathbf Z}
+\newcommand{\YY}{\mathbf Y}
+\newcommand{\vv}{\mathbf v}
+\newcommand{\ct}{\operatorname{ct}}
+\newcommand{\ep}{\varepsilon}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1.1em}
+\raggedbottom
+\title{Collision ideals and powers of linear forms}
+\author{Wentao Zeng}
+\preprint{13 December 2026}
+
+
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\zz}{\mathbf z}
+\abstract{We determine the ideals of minors of a polynomial matrix
+attached to a product of exterior powers in a singular reflection
+equation. A primary description uses the individual spectral
+divisors, the loci of opposite arguments and two weighted orders
+at zero. It includes the embedded conditions. The proof computes
+all initial coefficients in the trace parameter. After inversion
+of the exterior arguments the initial problem becomes an inverse
+system for powers of linear forms. We give a product spanning
+theorem for these inverse systems on a path. For any number of
+trace arguments the calculation identifies the ideal of values on
+the full diagonal. For one trace it determines the whole successive
+space of matrix coefficients.}
+\keywords{Reflection equations, determinantal ideals, power ideals, inverse systems}
+\hypersetup{pdfauthor={Wentao Zeng},
+  pdftitle={Collision ideals and powers of linear forms}}
+\input{mathchars.tex}
+\begin{document}
+\maketitle
+
+\section{Introduction}
+
+Which polynomial conditions describe the minors of a family
+of two-dimensional multiplication operators with nested
+spectral factors? The question occurs in the coefficient
+ring of
+\begin{equation}\label{1.1}
+      S(x)S(-x)=0,\qquad S(x)=\sum_{i\ge0}S_i x^i
+\end{equation}
+for an $m$ by $m$ matrix. The scalar series
+$\eta(x^2)=\tr(S'(x)S(-x))$ is even by differentiation.
+When several copies of this series meet, tests on blocks of
+size at most two give the minors of a polynomial matrix
+\cite{Pair}. Contractions of the matrix entries give local
+orders at each exterior argument, at two opposite arguments
+and at the origin \cite{Coll}. The last orders involve
+different weights on two linear combinations of the
+arguments. It is important to compare the ideals with their
+multiplicities, since the original coefficient ring has
+nilpotents.
+
+We give the matrix and the orders explicitly. Work over
+$\C$. Fix $m\ge2$, $0\le a\le m$ and a finite list of
+variables $z$ with heights $i(z)$ from $1$ to $m-1$.
+Let $U=y^2$, $k_i=\min(i,m-i)$ and put
+\begin{align}
+ Z_s&=\{z:k_{i(z)}\ge s\},&
+ M_s(U)&=\prod_{i(z)>m-s}(z^2-U),\notag\\
+ a_s&=\min(2,(a-m+2s)_+),&
+ E_s(U)+yO_s(U)&=y^{a_s}\prod_{z\in Z_s}(z+y)
+                                                    \label{1.2}
+\end{align}
+for $1\le s\le\lfloor m/2\rfloor$, where $u_+=\max(u,0)$.
+Define $B$ to be the block diagonal matrix with blocks
+\begin{equation}\label{1.3}
+  M_s(U)\begin{pmatrix}E_s(U)&UO_s(U)\\ O_s(U)&E_s(U)\end{pmatrix}.
+\end{equation}
+In odd size add the line $M_s(U)U^{[a>0]}$ with $s=(m+1)/2$.
+Here and below an indicator is in square brackets.
+
+Set $R=m-a$ and $\rho=R/2$.
+For $1\le p\le m$ define $\cJ_p\subset\C[\zz,U]$ by the
+following simultaneous conditions. In each order the
+unlisted variables have weight zero. A nonpositive lower
+bound is void. For arguments $z,w$ of heights $i,j$ require
+\begin{align}
+ &U^{(p-R)_+}\prod_z(U-z^2)^{(p+i(z)-m)_+}
+                      \ \mid\ F,                        \label{1.4}\\
+ &\ord_{z,U\,;\,1,2} F\ge 2(p-R+\min(i,\rho)),             \label{1.5}\\
+ &F\in(z+w,U-z^2)^{(p-(m-i-j)_+)_+},                      \label{1.6}\\
+ &\ord_{z,z+w,U\,;\,1,2,2} F
+       \ge 2(p-R+\min(i,\rho)+\min(j,\rho)).             \label{1.7}
+\end{align}
+The two arguments in a pair are distinct slots and may
+have the same height. In \eqref{1.7} the three coordinates
+are independent. For $i+j>m$ this last order follows
+from \eqref{1.6}. No factor in \eqref{1.4} is cancelled
+before imposing the other conditions.
+
+\begin{theorem}\label{1}
+The ideal $I_p(B)$ of $p$ by $p$ minors equals $\cJ_p$.
+The equality holds for labelled variables, and also in
+the ring of invariants under permutations at each height.
+For the filtration by powers of $U$ the initial ideal is
+generated by the initial terms of the products of block
+minors of total size $p$.
+\end{theorem}
+
+In particular \eqref{1.4}--\eqref{1.7} give a primary
+decomposition, possibly redundant. Indeed the first
+condition is the intersection of its separate principal
+powers, the third uses ordinary powers of a coordinate
+ideal after a polynomial change of variables, and each
+weighted order defines a primary ideal. For the latter
+assertion the initial forms multiply in a polynomial
+ring over the unused variables. In size three with
+$a=p=1$ and two slots of height one, for example, only
+the last condition is needed. The ideal is
+$(z+w,z^2,U)$. Its square term is visible on the
+opposite line.
+
+The proof passes to the first nonzero coefficient of
+$U$ and inverts the exterior variables. It leads to
+bounds on degrees in root directions. In the language
+of power ideals these are Macaulay inverse systems for
+powers of linear forms \cite{AP}. Spanning by products
+of chosen linear forms can fail for power inverse systems
+\cite{APc}. Sections~2--4 give the product theorem
+needed here, including the parity condition and one
+additional interior constraint. Sections~5 and~6 prove
+theorem~\ref{1}. Section~7 treats the trace diagonal
+in \eqref{1.1}.
+
+\section{Directional degrees on a path}
+
+Take a finite path with nonnegative integral edge lengths
+$\ell_e$. Attach a nonempty set of labels, called leaves,
+to vertices, with any number at one vertex. A leaf has
+no extra length. Write $d(i,j)$ for the distance of
+the vertices of $i,j$. Give leaf $i$ integral costs
+$a_i,b_i$ with $a_i+b_i\ge0$. These letters are local
+to the path calculation. In sections~2--4 put
+\[
+ H=\{\textstyle\sum x_i=0\},\qquad
+ c_{ij}=d(i,j)+\min(a_i+b_j,a_j+b_i).
+\]
+On $H$ write $\deg_{ij}F$ for the degree in $t$ after
+adding $t$ to $x_i$ and subtracting it from $x_j$.
+Thus over $\C$ a bound $c$ is equivalent to annihilation
+by $(\partial_i-\partial_j)^{c+1}$ for $c\ge0$.
+Write $X_e$ for the sum of leaf variables on either side
+of $e$. The choice affects only a sign. A subscript $i$
+on a vertex function denotes its value at the vertex of $i$.
+
+\begin{theorem}\label{2}
+Suppose at most one $a_i+b_i$ is odd. The polynomials
+on $H$ with $\deg_{ij}F\le c_{ij}$ are spanned by
+\begin{equation}\label{2.1}
+       \prod_i x_i^{p_i}\prod_e X_e^{q_e}
+\end{equation}
+with nonnegative integral exponents for which there
+are integers $g_v$ at the vertices satisfying
+\begin{equation}\label{2.2}
+  p_i\le\min(a_i-g_i,b_i+g_i),\qquad
+  q_e+|g_v-g_w|\le\ell_e\quad(e=vw).
+\end{equation}
+\end{theorem}
+
+Indeed the degree along $ij$ of a displayed product is
+at most $p_i+p_j$ plus the intervening edge powers.
+Summing \eqref{2.2} gives the bound.
+If all $c_{ij}$ are nonnegative, $g_v=\min_i(a_i+d(i,v))$
+works for the constant. A negative bound leaves only
+the zero polynomial. The parity hypothesis is relevant.
+For two leaves with costs $(1,0)$ at a common vertex,
+the linear function $x_1$ satisfies the degree bound.
+The only permissible products are constant.
+
+We first explain how an endpoint condition can be imposed
+in \eqref{2.2}. Designate one endpoint as the root
+and write $r_v$ for distance from the root.
+For integers $h\le k$ assume
+$a_i+r_i\ge h$ and $b_i+r_i\ge-k$.
+Use the modified costs
+\begin{equation}\label{2.3}
+ a_i'=\min(a_i,b_i+2r_i+2k),\qquad
+ b_i'=\min(b_i,a_i+2r_i-2h).
+\end{equation}
+The sums stay nonnegative and any changed sum is even.
+Since $d(i,j)+2\min(r_i,r_j)=r_i+r_j$, the new bounds
+are the minima of the old bounds and
+\begin{equation}\label{2.4}
+       a_i+a_j+r_i+r_j-2h,\qquad
+       b_i+b_j+r_i+r_j+2k.
+\end{equation}
+The terms changing both costs in a cross sum are
+redundant by $k\ge h$.
+
+
+\begin{lemma}\label{3}
+A product for \eqref{2.3} is a linear combination of
+products for the old costs with root value in $[h,k]$.
+\end{lemma}
+\begin{proof}
+Let $g$ be a choice for the modified costs.
+If the root value is in the interval there is nothing
+to do. By interchanging the costs and negating the
+vertex values and the interval we can suppose $g_0<h$.
+Enumerate the edge factors with multiplicities, starting
+from the root. Let $E_v$ count the factors up to vertex
+$v$, including the incoming edge. The integers
+\[
+               D_v=h-r_v+E_v-g_v
+\]
+are nonincreasing by \eqref{2.2}. Take the largest $t$
+for which the vertex immediately before the edge bearing
+factor $t$ has $D_v\ge t$, or zero if there is none.
+Expand the first $t$ factors as sums on the root side.
+Each leaf power at $v$ increases by at most $(t-E_v)_+$.
+Set
+\begin{equation}\label{2.5}
+ E'_v=(E_v-t)_+,\qquad g_v'=\max(g_v,h-r_v+E'_v).
+\end{equation}
+The edge bounds hold since both functions in the
+maximum satisfy them with the remaining factors.
+The root value is $h$.
+
+If $E_v<t$, then $D_v\ge t$ and the increment in $g_v$
+is $D_v-E_v\ge t-E_v$. This suffices for the second
+leaf bound. The available amount for the first is
+\[
+    a_i-g_v-p_i\ge 2(h-r_v-g_v)=2(D_v-E_v)
+\]
+by the modified second cost. This allows both increments.
+For $E_v=t$ the same inequality suffices if there is
+any increase. For $E_v>t$ the choice at factor $t+1$
+gives $D_v\le t$, so nothing changes.
+\end{proof}
+
+For a one-vertex path we can now prove theorem~\ref{2}
+by induction on the number of leaves and then on the
+degree. A single leaf gives a point. If all sums of
+costs are at most one, the intervals $[-b_i,a_i]$
+have a common integer whenever all bounds are
+nonnegative. All except at most one interval are
+points. Every pair bound is therefore zero.
+
+Otherwise take $a_s+b_s\ge2$ and restrict to $x_s=0$.
+The resulting function has the old internal bounds and
+also the bounds $c_{is}+c_{sj}$ along $ij$, by addition
+of directions. Hence it satisfies \eqref{2.4} for
+$h=-b_s,k=a_s$. Induction on the number of leaves with
+\eqref{2.3}, followed by lemma~\ref{3}, gives products
+which lift with $p_s=0$. After subtraction divide by
+$x_s$. The two costs at $s$ drop by one, so induction
+on degree applies. We work throughout in homogeneous
+degree, for which all these steps are valid.
+
+\section{Two flags and the total degree}
+
+We give the induction step for paths and at the same
+time prepare a variant with one constraint in the interior.
+On a shorter path, measured from an endpoint, take
+polynomials $f$ on $\sum x_i=1$ with the internal
+directional bounds. Optionally impose
+\begin{equation}\label{3.1}
+ a_i+r_i\ge H_0,\qquad
+ \deg_{ij} f\le a_i+a_j+r_i+r_j-2H_0
+\end{equation}
+for an integer $H_0$. Use $H_0=-\infty$ in its absence.
+The resulting space $E$ is finite dimensional since the
+degrees in a basis of directions are bounded. In addition
+to ordinary degree take the two decreasing flags given by
+the weights
+\begin{equation}\label{3.2}
+ A(f)=\min_i(a_i+r_i+\ord_{e_i}f),\qquad
+ B(f)=\min_i(b_i+r_i+\ord_{e_i}f).
+\end{equation}
+Here $e_i$ denotes a unit coordinate vector. Each flag
+induces a flag on the leading forms in degree $d$, denoted
+by weights $A_d,B_d$. A leading form lives on $\sum x_i=0$.
+An adapted basis for two flags is obtained by choosing
+complements in their intersections modulo the sum
+of the two next intersections.
+
+\begin{lemma}\label{4}
+Assume theorem~\ref{2} for this shorter path for every
+permitted set of costs. In a basis adapted to the two
+leading flags in degree $d$ every basis vector has
+\[
+           A_d+B_d\ge2d,\qquad A_d\ge d+H_0.
+\]
+A leading form satisfying $A_d\ge d+h,\ B_d\ge d-k$
+with $h\le k$ and $k\ge H_0$ has a simultaneous lift
+with $A\ge d+\max(h,H_0),\ B\ge d-k$.
+\end{lemma}
+\begin{proof}
+Apply theorem~\ref{2} to the leading form, using
+\eqref{2.3} with lower endpoint $H_0$ and a sufficiently
+large upper endpoint if \eqref{3.1} is imposed. Apply
+lemma~\ref{3} as well. To lift a product to the affine
+hyperplane, take each edge sum on the side away from
+the root. Its order at $e_i$ is at least $d-p_i-E_i$
+for the whole product. Consequently it has weights at
+least $d+g_0,d-g_0$, with $g_0\ge H_0$. As these leading
+forms span, the assertions about an adapted basis follow.
+
+For the simultaneous lift, a lift for the first flag
+alone, homogenized using $\sum x_i$, has degree at most
+$a_i+r_i-h$ in $x_i$. Indeed its order at the unit vector
+is the least total degree in the other coordinates.
+A nonzero leading form thus requires $a_i+r_i\ge h$ and
+satisfies the first extra bound in \eqref{2.4}.
+The lift for the second flag gives the other bound and
+$b_i+r_i\ge-k$. Using \eqref{3.1} we may take the
+interval $[\max(h,H_0),k]$. The modified costs,
+theorem~\ref{2} and lemma~\ref{3} now give the required
+products and the preceding lifts work simultaneously.
+\end{proof}
+
+Take two such spaces, with the same $H_0$.
+For flags on two factors use $A_1*A_2$ to denote the
+tensor flag for the sum of weights. Its part of weight
+at least $w$ is spanned by pure tensors with sum at
+least $w$. Let $N,\ell$ be nonnegative integers and
+require total degree at most $N$, together with
+\begin{align}
+ A_1*B_2,\ B_1*A_2&\ \ge N-\ell ,\notag\\
+ A_1*A_2&\ \ge N+2H_0 .                                 \label{3.3}
+\end{align}
+The last constraint is omitted when $H_0=-\infty$.
+
+\begin{lemma}\label{5}
+Under the hypotheses of lemma~\ref{4} these tensors are
+spanned by pure tensors satisfying all the same requirements
+term by term. For their two factors of degrees $d_i$
+we may additionally require
+\begin{equation}\label{3.4}
+ u_i=A_i(f_i)-d_i\ge H_0,\qquad v_i=d_i-B_i(f_i)\le u_i .
+\end{equation}
+\end{lemma}
+\begin{proof}
+First disregard total degree. Adapted bases on both
+sides give a decomposition satisfying all flag inequalities.
+Write $n=N-d_1-d_2$. For each summand the inequalities are
+\begin{equation}\label{3.5}
+ u_1-v_2,\ u_2-v_1\ge n-\ell,\qquad
+ u_1+u_2\ge n+2H_0.
+\end{equation}
+We can arrange \eqref{3.4} without increasing degree.
+If $u_1<H_0$, write the leading form of $f_1$ in the
+adapted basis. Each basis term has first weight at
+least $d_1+H_0$ and the second at least the original
+second weight. By lemma~\ref{4} lift with $u_1\ge H_0$
+and $v_1\le\max(H_0,v_1^{\rm old})$. This preserves
+\eqref{3.5} since $u_2\ge n+2H_0-u_1^{\rm old}$.
+If $v_1^{\rm old}>H_0$, for each basis term choose
+a common integer in its two attainable bounds,
+at least $H_0$ and at most $v_1^{\rm old}$. Such an
+integer exists by the leading weight sum in lemma~\ref{4}.
+Use it for both endpoints in that lemma. This also gives
+$v_1\le u_1$ on the lifted terms. The remainder has
+smaller degree and satisfies the flag requirements by
+subtraction. If $u_1\ge H_0$ but $v_1>u_1$, use the
+same argument with a common integer between $u_1$ and
+$v_1$ allowed by the two leading weights. Induction on
+the degrees and the same operations on the other side
+give the assertion.
+
+Let the largest degree sum in the decomposition be
+$M>N$. Fix a bidegree $d_1+d_2=M$. For each term choose
+integers $g_i$ with
+\begin{equation}\label{3.6}
+ \max(v_i,H_0)\le g_i\le u_i,\qquad
+          |g_1-g_2|\le M-N+\ell .
+\end{equation}
+They exist by \eqref{3.4}--\eqref{3.5}. Expand both
+leading forms in their adapted bases. For each basis
+vector and allowed $g_i$ fix one lift with weights at
+least $d_i+g_i,d_i-g_i$ by lemma~\ref{4}. Replacing
+the original factors by these sums changes the answer
+only by lower total degrees still satisfying \eqref{3.3}.
+For instance the difference on one side retains both
+bounds for the chosen $g_i$.
+
+The leading coefficients for each pair of basis elements
+sum to zero. For this pair the allowed choices in
+\eqref{3.6}, with the intervals now taken from the
+leading weights, form an integer rectangle intersected
+with the indicated strip. It is connected by horizontal
+and vertical steps. The nonempty rows are consecutive
+intervals and adjacent ones overlap since the half-width
+is at least one. Write the cancellation as a sum of
+differences along these steps. Only one factor changes
+at a step. Its difference has lower degree and retains
+the smaller of the two lower bounds for each flag.
+The other factor is fixed. Thus every lower term still
+satisfies \eqref{3.3}. Reapply the first part as needed
+and descend to $M\le N$.
+\end{proof}
+
+
+\section{Joining two paths}
+
+Cut a path at an edge of length $\ell$ with leaves on
+both sides. Give each side its cut endpoint as root.
+The edge can also have length zero. For a homogeneous
+polynomial of degree $N$ let $S$ be the sum of the leaf
+variables on the first side. Divide the variables on
+the two sides by $S,-S$ respectively. The polynomial
+then has the form
+\[
+                   S^N F(x,y),\qquad
+             \textstyle\sum x_i=\sum y_j=1,\quad \deg F\le N .
+\]
+This is an exact correspondence by homogenization.
+The internal degree bounds give the tensor product of
+the two internal spaces. Along a direction across the
+cut from leaf $i$ to leaf $j$ the degree equals
+$N-\ord_{(e_i,e_j)} F$. Indeed the other coordinates on
+the two hyperplanes are independent, and each is divided
+by the varying linear coordinate $S$ up to sign.
+
+The separate bounds using $a_i+b_j$ across the cut say
+exactly that $A_1*B_2\ge N-\ell$. To see this, for
+weight $w$ the associated graded of $A_1$ injects into
+the direct sum of the Taylor terms at the coordinate
+points of degrees $w-a_i-r_i$, with negative degrees
+ignored. The analogous statement holds for $B_2$.
+Tensor the two injections. At a given total weight
+different splittings give different bidegrees at each
+pair of points. Hence the lowest weight terms cannot
+all cancel. The same argument applies to every pair
+of flags in \eqref{3.3}.
+
+We first prove theorem~\ref{2} by induction on the number
+of vertices. If all leaves are on one vertex use section~2,
+extending the integer constantly to unused vertices.
+Otherwise take the above cut, without \eqref{3.1}.
+For a pure tensor given by lemma~\ref{5} the remaining
+power of $S$ is $n\ge0$. An integer $g_i\in[v_i,u_i]$
+can be imposed at root $i$ of the shorter path. Namely
+homogenize the corresponding factor to degree $d_i$ and
+adjoin a leaf at that root, with variable minus the sum
+of the old variables and costs $g_i,-g_i$. The bounds
+in the directions involving this leaf are precisely the
+two order conditions from \eqref{3.2}. Apply induction
+including the new leaf. Its power is zero and the root
+is fixed. Take all edge sums away from that leaf before
+joining. Homogenizing with an additional $b_i^*$ powers
+of the sum has the same effect with the interval
+\begin{equation}\label{4.1}
+           [v_i+b_i^*,u_i-b_i^*].
+\end{equation}
+If the left endpoint of \eqref{4.1} is $h+1$ and the
+right endpoint is $h$, the extra leaf can instead be
+given costs $h+1,-h$ on a side with even cost sums.
+Its power is still zero and the two possible root
+values are $h,h+1$. The order test for this leaf uses
+the bound $r_j+\min(a_j-h,b_j+h+1)$ at leaf $j$.
+
+For $n\le\ell$ take two integers in the respective
+intervals at distance at most $\ell-n$, possible by
+\eqref{3.5}. Use $S^n$ on the cut edge. For $n>\ell$
+put $b=n-\ell$ and $w_i=u_i-v_i$. By \eqref{3.5},
+$w_1+w_2\ge2b$. When possible, distribute $b=b_1^*+b_2^*$
+with $0\le2b_i^*\le w_i$. The shrunken intervals
+\eqref{4.1} then have a common integer by \eqref{3.5}.
+Use $\ell$ powers on the edge. The only remaining case
+has $w_1+w_2=2b$ with both widths odd. The intervals have
+the same half-integral centre by equality in both cross
+bounds. On a side with even cost sums use $(w_i+1)/2$
+extra powers and the extra leaf of cost sum one.
+On the other side use $(w_j-1)/2$ extra powers. Its
+shrunken interval contains both possible values, so
+each summand can be matched. This proves theorem~\ref{2}.
+
+We need a version with a lower bound at one point.
+It will be used for the order of $U$ in a product of minors.
+
+\begin{proposition}\label{6}
+Suppose all cost sums are even. On an edge of length
+$\delta=0$ or $1$ distinguish its midpoint $P$. Fix
+an integer $H_0$ and use $r_i$ for the distance to
+the nearer endpoint on the side of leaf $i$. Require
+$a_i+r_i\ge H_0$. In addition to the original degree
+bounds impose
+\begin{equation}\label{4.2}
+        \deg_{ij} F\le a_i+a_j+r_i+r_j-2H_0.
+\end{equation}
+Then the space is spanned by \eqref{2.1}--\eqref{2.2}
+with both endpoint values at least $H_0$ and, if the
+edge has a factor, at least $H_0+1$.
+\end{proposition}
+\begin{proof}
+For necessity, on the same side sum the two bounds
+from the root to the two leaves, and across the edge
+include its power. Conversely cut there. On either
+side use \eqref{3.1}. Across the cut \eqref{4.2} gives
+the third bound in \eqref{3.3}. The case of leaves only
+on one side follows directly from \eqref{2.3} and
+lemma~\ref{3} with an arbitrarily large upper endpoint.
+A zero edge may be inserted at a vertex by splitting
+its leaves between the two copies.
+
+For a pure tensor subtract $H_0$ from both endpoints
+of both intervals, writing $u_i,v_i$ for the shifted
+values. We have
+\begin{equation}\label{4.3}
+ u_i\ge\max(0,v_i),\qquad
+ n\le\min(u_1+u_2,u_1-v_2+\delta,u_2-v_1+\delta).
+\end{equation}
+Root values below are also shifted. If $n=0$ we can
+choose nonnegative root values at distance at most
+$\delta$ by these inequalities. To distribute positive
+$n$, put $P_i=u_i+v_i$ and suppose $P_1\ge P_2$.
+The maximum allowed by \eqref{4.3} is
+$u_1+u_2-(P_1-\delta)_+$. It suffices to distribute
+this maximum. Reducing the number of extra powers
+enlarges \eqref{4.1}, and an extra leaf with two
+possible choices may be replaced by either fixed
+choice after such a reduction.
+
+If $P_1\le\delta$, assign $u_i$ extra powers to each
+side and none to the edge. A side with $P_i\le0$
+can take zero as root. At $P_i=1$ use the leaf with
+possible values $0,1$. All choices match across the
+unit edge.
+
+Suppose $P_1>\delta$ and $u_2\ge\delta$. Use $\delta$
+powers on the edge and put
+\[
+        h=\min(u_2,\lfloor P_1/2\rfloor).
+\]
+Here $h\ge\delta$. We have $h\ge v_1$ since
+$u_2-v_1+\delta\ge1$ and $u_1\ge v_1$.
+Assign $h-v_1$ extra powers on the first side and
+$u_2-h$ on the second. Both allow the fixed value
+$h$ unless $P_2>2h$. In that event $P_2=P_1=2h+1$.
+The second side uses the two-choice leaf with values
+$h,h+1$, and the first can match both. Finally if
+$u_2=0<\delta$ and $P_1>\delta$, take $1-v_1$ extra
+powers on the first side, root values $1,0$ and no
+edge power. This is allowed since $P_1\ge2$.
+These cases exhaust \eqref{4.3}. All uses of the
+extra leaves are justified by theorem~\ref{2} applied
+to each separate path.
+\end{proof}
+
+
+\section{Initial coefficients of minors}
+
+We return to the matrix $B$ of \eqref{1.3}.
+First we verify the necessity of all four orders
+without using the matrix series \eqref{1.1}.
+
+\begin{lemma}\label{7}
+One has $I_p(B)\subseteq\cJ_p$.
+\end{lemma}
+\begin{proof}
+At $U=0$ the rank loss is at least $a$ by the block
+form. At $U=z^2$ it is at least $i$ for a slot of
+height $i$. Indeed over the field at this divisor the
+two entries after diagonalization are the values at
+$y=z,-z$. The factor $z+y$ removes one entry in each
+of the first $k_i$ pairs, and the other blocks with
+$i>m-s$ vanish. At $w=-z$, $U=z^2$ two such rank losses
+are on opposite sets of entries and their union has
+size $\min(m,i+j)$. More explicitly, label the two
+eigenvalues on pair $s$ by $s,m+1-s$ so that the
+first $i$ and last $j$ labels are removed. Rank loss
+$b$ gives order at least $p+b-m$ on a $p$-minor, by
+elimination at the generic point. The ideals of these
+loci are coordinate ideals after polynomial changes of
+variables, so their powers are primary. This proves
+\eqref{1.4} and \eqref{1.6}.
+
+For either weighted order count the loss from weight
+two per selected entry. In a pair with only the
+fixed factor $y^{a_s}$ the maximum total loss for a
+minor of any size in that pair is $2(2-a_s)$. In the
+presence of one active factor $z+y$ it is at most
+$2-a_s$. Indeed an entry then has weight at least
+$a_s$ and the determinant at least $2(a_s+1)$.
+A full factor $z^2-U$ makes the loss zero.
+Two active factors with $z+w$ of weight two also
+make the loss zero since
+\[
+                 (z+y)(w+y)=zw+U+y(z+w).
+\]
+Other factors of the polynomial act by multiplication
+matrices with nonnegative entry orders. The middle line
+has loss at most $2[\,a=0\,]$ until a full factor occurs.
+
+Initially the sum of these bounds is $2R$.
+One slot of height $i$ saves at least
+$2\min(i,\rho)$ from the sum. For $i\le m/2$
+the saving is $\sum_{s\le i}(2-a_s)=\min(2i,R)$.
+For $i>m/2$ it is $2R-\min(2k_i,R)\ge R$.
+For $i\le j$ and $i+j\le m$ the savings add, since
+the first slot uses only pairs active for the second,
+where two savings of $2-a_s$ are available. These
+estimates give \eqref{1.5} and \eqref{1.7}.
+\end{proof}
+
+Suppose now that a nonzero $F\in\cJ_p$ starts with
+$U^d F_0(\zz)$, so $d\ge(p-R)_+$. It suffices for the
+moment to consider symmetric coefficients within each
+height, with at least two variables of each height.
+Write $X_i$ for the product of the variables at height
+$i$ and put
+\[
+ V_i=\sum_{i(z)=i}1/z,\qquad D_i=X_iV_i.
+\]
+The variables $X_i,D_i$ are the last two elementary
+symmetric functions at that height. For a multidegree
+$\mathbf N$ in the pairs $(X_i,D_i)$ write the
+corresponding term in $F_0$ as
+\begin{equation}\label{5.1}
+             \prod_i X_i^{N_i}\,G(\mathbf V).
+\end{equation}
+We may work coefficient by coefficient in all other
+elementary symmetric functions. Set $N_0=0$, add a
+variable $V_0=-\sum_{i>0}V_i$, and use $\deg_{0i}$
+for the degree in $V_i$.
+
+For $0\le i,j<m$ define
+\begin{align}
+ L_{ij}&=2\big(p-(m-i-j)_+\big),\notag\\
+ K_{ij}&=2\big(p-d-R+\min(i,\rho)+\min(j,\rho)\big).
+                                                          \label{5.2}
+\end{align}
+
+\begin{lemma}\label{8}
+For every nonzero term in \eqref{5.1},
+\begin{align}
+    \deg_{ij}G&\le N_i+N_j-\max(L_{ij},K_{ij})
+                    &&(i\ne j),\notag\\
+    2N_i&\ge\max(L_{ii},K_{ii}) &&(i\ge0).               \label{5.3}
+\end{align}
+\end{lemma}
+\begin{proof}
+Division by $U^d$ does not affect the required powers
+of $U-z^2$ or of $(z+w,U-z^2)$. For the latter use
+primaryness and $U$ outside its radical. Reduction
+modulo $U$ gives $(z+w,z^2)^c$, where $2c=(L_{ij})_+$.
+This is exactly the order $2c$ with weights $1,2$ on
+$z,z+w$. Each weighted bound loses $2d$. The resulting
+single bounds are the terms with label zero in
+\eqref{5.2}.
+
+For clarity we check how the orders separate in
+\eqref{5.1}. At a single zero use $X_i$ as parameter.
+All earlier elementary coordinates, including $D_i$,
+are independent generically there. The order is
+$N_i-\deg_iG$. For two different heights take $V_i$
+to infinity and keep $V_i+V_j$ finite. At the generic
+point this gives precisely the order of weights $1,2$
+on $z,z+w$. Indeed $V_i=1/z+$ a regular term and
+$V_i+V_j=(z+w)/(zw)+$ a regular term. With
+$z+w=z^2 t$ the latter has a freely varying residue.
+The order of a term is therefore
+$N_i+N_j-\deg_{ij}G$. The leading coefficients for
+different multidegrees cannot cancel. In these
+coordinates the prefactor in \eqref{5.1} contributes
+the independent monomial $\prod_i D_i^{N_i}$ times
+$\prod_i V_i^{-N_i}$. The $D_i$ and the earlier
+elementary coordinates have algebraically independent
+residues for each of the two groups, and the remaining
+$V$ variables are independent. This also proves the
+single assertion for a sum of terms.
+
+At two zeros of the same height the last two
+elementary coordinates both have order two. Their
+leading forms are independent over the preceding
+coordinates. With $P$ the product of the unused
+variables and $Q$ their next elementary coefficient
+they are $zwP$ and $(z+w)P+zwQ$, respectively.
+This gives order $2N_i$ and proves \eqref{5.3}.
+For $i=0$ the last assertion follows from the bound
+on $d$.
+\end{proof}
+
+\section{The path for a minor}
+
+Write $m=2M+\epsilon$, $R=2r+\delta$, with
+$\epsilon,\delta\in\{0,1\}$. Take the path $0,\ldots,M$
+with unit edges. Leaf $i$ is at $s_i=\min(i,m-i)$,
+including $i=0$. Give the leaves the following costs
+\begin{equation}\label{6.1}
+ A_i=N_i-s_i,\qquad
+ B_i=\begin{cases}
+       0,&i=0,\\
+       N_i-2p+2m-3s_i,&0<i\le m/2,\\
+       N_i-2p+s_i,&i>m/2.
+      \end{cases}
+\end{equation}
+The corresponding sums are even and nonnegative
+by $2N_i\ge L_{ii}$. We will impose the terminal
+condition
+\begin{equation}\label{6.2}
+             p-M-\epsilon\le g_M\le p-M .
+\end{equation}
+Here is the reason for the two costs. Give leaf zero
+both costs zero. Initially use only $A_i$ at the low
+leaves $0<i\le m/2$ and only $B_i$ at the high ones,
+taking omitted costs arbitrarily large with even sums.
+Formula \eqref{2.3} at the endpoint $M$ with interval
+\eqref{6.2} gives exactly \eqref{6.1}. The individual
+hypotheses for that modification follow from
+$2N_i\ge L_{ii}$ and $0\le p\le m$.
+
+The direction bounds for \eqref{6.1} follow from
+\eqref{5.3}. To check this, a low leaf at $s$ and a
+high one at $t$ require the bound
+$N_i+N_j-2p+2(t-s)_+$. For two low leaves the extra
+bound introduced at the endpoint is
+$N_i+N_j-2p+2(m-i-j)$, and for two high leaves it is
+$N_i+N_j-2p$. The zero leaf also requires the ordinary
+individual degree bound $N_i$ and the one with $L_{0i}$.
+These are exactly the comparisons just obtained,
+using \eqref{2.4}.
+
+If $a>0$, mark the point $\rho$ of the path. For
+$\delta=0$ insert a zero edge at $r$.
+Use proposition~\ref{6} with
+\begin{equation}\label{6.3}
+                   H_0=p-d-r-\delta .
+\end{equation}
+Indeed $r_i=|s_i-\rho|-\delta/2$ in that proposition,
+so $A_i+r_i-H_0=N_i-p+d+R-2\min(s_i,\rho)$.
+The individual hypotheses and \eqref{4.2} follow
+from the $K$ bounds in \eqref{5.3}, since $s_i\le i$.
+For $a=0$ use just theorem~\ref{2}. We have now
+expressed $G$ as a sum of products \eqref{2.1}.
+
+
+Set $b_s=s+g_s$ and denote by $q_s$ the power on
+the edge from $s-1$ to $s$. A zero edge has no
+power and its endpoints have equal values, so we can
+identify them again. Then
+\begin{align}
+ b_0&=0,\qquad q_s\le b_s-b_{s-1}\le 2-q_s,\notag\\
+ b_r&\ge p-d-\delta,\qquad b_{r+\delta}\ge p-d,\qquad
+        b_r\ge p-d\quad\text{if }\delta=1,\ q_{r+1}=1 . \label{6.4}
+\end{align}
+The second line here is for $a>0$.
+
+\begin{lemma}\label{9}
+These products may be chosen for the original one-sided
+costs, retaining \eqref{6.4} and satisfying
+$p-\epsilon\le b_M\le p$.
+\end{lemma}
+\begin{proof}
+Use lemma~\ref{3} with root at $M$ to impose
+\eqref{6.2}. If $b_M$ is too small, vertex values
+can only increase and edge powers can only decrease.
+If it is too large, formula \eqref{2.5} after negation
+changes $b_s$ to
+\[
+              \min(b_s,p-E'_s),\qquad E_s=\sum_{j>s}q_j.
+\]
+For each lower bound $b_s\ge p-C$ in \eqref{6.4}
+we have $E'_s\le C$. Indeed if $E_s>C$, the quantity
+$D_s$ in that proof is $b_s-p+E_s\ge E_s-C$ and
+is nonincreasing from the root. Thus at least the
+first $E_s-C$ factors are removed. A surviving
+conditional requirement was also present before
+the removal. This proves the lemma.
+\end{proof}
+
+We now finish the proof of theorem~\ref{1}. For each
+$s\le M$ choose a minor of size $t_s=b_s-b_{s-1}$
+in the pair $s$, and in odd size use $p-b_M$ on the line.
+Use the sum away from vertex zero for each edge factor,
+which is
+\begin{equation}\label{6.5}
+             \sum_{s_i\ge s} V_i=\sum_{z\in Z_s}1/z .
+\end{equation}
+By \eqref{6.4} an edge power one is possible only for
+$t_s=1$. For the singleton minor choose an entry whose
+first coefficient after the full factors is
+$\prod_{z\in Z_s}z$ times \eqref{6.5} to the power
+$q_s$. The following table gives the order in $U$,
+using \eqref{1.2}. A determinant gives the square
+of the product up to sign.
+\[
+\begin{array}{c|cccc}
+ a_s\ \backslash\ (t_s,q_s)&(0,0)&(1,0)&(1,1)&(2,0)\\
+ \hline
+ 0&0&0&0&0\\
+ 1&0&0&1&1\\
+ 2&0&1&1&2
+\end{array}
+\]
+Indeed at $a_s=1$ the even entry is $U$ times
+the former odd entry. The line has cost $[a>0]$
+when selected. If $a=0$ there is no cost. Otherwise
+the total cost is $p-b_r$ minus one when $\delta=1$
+and the next pair has a selected slot and no edge factor.
+For $\delta=1$, $a>0$ this next pair exists.
+The last line of \eqref{6.4} is exactly the requirement
+that the cost be at most $d$.
+
+Including the full factors $M_s$, a low height $i$
+receives $X_i^{b_{s_i}}$ and a high one receives
+$X_i^{2p-b_{s_i}}$. These powers together with
+\eqref{6.5} account for all edge factors. The leaf
+bounds for the original costs say that the remaining
+power of $X_i$ is at least the required power of
+$V_i$, so it supplies a polynomial multiplier in
+$X_i,D_i$. Consequently every summand in \eqref{5.1}
+is the coefficient of $U^d$ of a polynomial multiple
+of a product of minors starting at that order. We may
+multiply by a further power of $U$ to reach that order.
+
+Subtract the lifts. By lemma~\ref{7} all orders persist.
+With weight one on $z$, two on $U$, the ideals and the
+minors are homogeneous. We may use homogeneous lifts
+throughout, so the increase of the initial $U$ exponent
+terminates in every weight.
+
+Here are details removing the restrictions on the lists.
+For permutations at one height the ideal of conditions
+is stable under the divided differences
+$(1-\tau)/(z-w)$ for adjacent transpositions.
+All tests away from the swapped pair allow division
+at their generic point by a unit, or are unaffected in
+the unused variables. This includes \eqref{1.6} on
+the swapped pair. At \eqref{1.7} for that pair use
+$z-w,z+w,U$ of weights $1,2,2$. The bound is even
+and the alternating part has only odd weights. Thus
+division still gives the required order. This argument
+also preserves any prescribed initial $U$ order.
+
+For an explicit descent the monomials
+$z_1^{b_1}\cdots z_n^{b_n}$, $0\le b_i\le n-i$,
+give a free basis over the symmetric polynomials by
+adjoining the roots successively. The functional taking
+the coefficient of its top monomial is the alternating
+sum divided by the Vandermonde, up to sign, by degrees
+and its value on the top monomial. This is the product
+of the simple divided differences along a reduced word
+for reversal \cite{MacSch}. Its pairing on products
+is perfect since at each monic extension the top
+coefficient pairing has unit antidiagonal and zeros
+before it. Thus the symmetric coefficients of an
+element of the ideal are themselves in the ideal,
+also with the initial order retained. The symmetric
+calculation suffices for labelled lists.
+
+If some heights occur fewer than twice, append variables
+$w$ and multiply by $\prod_w(w^2-U)^m$. The enlarged
+polynomial satisfies every new order, including
+\eqref{1.7}, whose bound is at most $2m$. Every block
+of the enlarged matrix is the corresponding old block
+times a multiplication matrix or a scalar. By expansion
+of minors, each coefficient in the added variables
+of a new minor belongs to the old ideal. For the initial
+assertion the displayed table shows that a new singleton
+leading coefficient with a factor \eqref{6.5} splits
+into an old marked and an old unmarked coefficient
+multiplied by polynomials in the new variables.
+The unmarked choice has smaller or equal cost.
+If an old list is empty the marked summand is zero.
+Determinants and line factors only multiply the old
+leading coefficient by a monomial in the new variables.
+Taking the coefficient of $\prod_w w^{2m}$ thus recovers
+the initial assertion as well. Finally the minors
+are symmetric, so averaging their multipliers proves
+the assertion over the symmetric subring. This concludes
+the proof of theorem~\ref{1}.
+
+\section{Trace evaluations}
+
+We describe which part of a reflection equation this
+calculation determines. Use $r'$ symmetric trace variables
+$Y_1,\ldots,Y_{r'}$. Write $\cH$ for polynomials
+vanishing at $m+1$ equal arguments whose value after
+setting any $p$ arguments to $U$ belongs to $\cJ_p$
+in the remaining polynomial ring. Take symmetry at
+each height as well.
+
+For $\cB$ use the block construction of \cite{Pair}.
+Split the trace variables among the pairs and the line.
+On a pair take the corresponding space $\cH$ in size
+two with parameter $a_s$ and all the slots of $Z_s$
+at height one. On the line take symmetric polynomials
+times the square of the Vandermonde and one factor
+$Y^{[a>0]}$ per argument. Multiply by $M_s(Y)$ for
+each argument on block $s$, take the product and
+symmetrize in all the trace arguments. Use the span
+over polynomials symmetric at each height.
+
+\begin{corollary}\label{10}
+The definitions of $\cH$ by the four orders and by
+the ideals $I_p(B)$ for every group are equivalent.
+For $r'=p\le m$ the images of $\cB$ and $\cH$ on the
+full diagonal are both $I_p(B)$ in the symmetric
+coefficient ring. In particular $\cB=\cH$ for one
+trace.
+\end{corollary}
+\begin{proof}
+The first assertion is theorem~\ref{1}. For the second
+use $\cB\subseteq\cH$ from the block and collision
+bounds \cite{Pair,Coll}. Each singleton block entry
+before $M_s$ belongs to the size-two space by
+lemma~\ref{7}. To realize the determinant with two
+variables, use the symmetrized product of the two
+diagonal entries minus the symmetrized product of
+the off-diagonal entries, evaluating one at each
+variable. The single orders follow from the factors
+and the double orders from the determinant.
+The line is immediate. On the full diagonal every
+product of block minors is thus obtained up to a
+nonzero constant. Arbitrary multipliers in $U$ lift
+by symmetric polynomials. This proves the corollary.
+\end{proof}
+
+In the coefficient filtration of \cite{Coll}, after
+removing the stated determinant and column factors
+and choosing a basis of current words, the successive
+image lies between $\cB$ and $\cH$. Thus the corollary
+determines every scalar value on the full trace
+diagonal and the entire image for one derivative trace,
+with any number of constant traces and determinants.
+It does not address the kernel of restriction to this
+diagonal for general $r'$.
+
+\section{Conclusion}
+
+The determinantal and local descriptions agree with
+their multiplicities. The order in $U$ becomes a lower
+bound at one point of a path, while the odd part of
+one multiplication operator contributes a cut sum.
+This proves the equality for a single meeting in all
+sizes. Simultaneous extension from several different
+trace groups is the remaining issue for the block
+criterion in the mode comparison.
+
+\begin{thebibliography}{99}
+\bibitem{Pair}
+W.~Zeng,
+\href{https://fresent2.github.io/papers/two-dimensional-blocks/}{\emph{Two-dimensional blocks in reflection equations}}, preprint (2026).
+
+\bibitem{Coll}
+W.~Zeng,
+\href{https://fresent2.github.io/papers/twisted-collision-orders/}{\emph{Collision orders in twisted matrix products}}, preprint (2026).
+
+\bibitem{AP}
+F.~Ardila and A.~Postnikov,
+\emph{Combinatorics and geometry of power ideals},
+Trans. Amer. Math. Soc. \textbf{362} (2010) 4357--4384,
+\arx{0809.2143}.
+\bibitem{APc}
+F.~Ardila and A.~Postnikov,
+\emph{Correction to \textquotedblleft Combinatorics and geometry
+of power ideals\textquotedblright. Two counterexamples for
+power ideals of hyperplane arrangements},
+Trans. Amer. Math. Soc. \textbf{367} (2015) 3759--3762,
+\arx{1211.1368}.
+\bibitem{MacSch}
+I.G.~Macdonald, \emph{Notes on Schubert Polynomials},
+Publications du LaCIM \textbf{6}, UQAM, Montr\'eal (1991).
+\end{thebibliography}
+\end{document}

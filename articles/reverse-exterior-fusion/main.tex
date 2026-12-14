@@ -1,0 +1,1045 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{jheppub}
+\usepackage{amsthm,mathtools,booktabs,microtype}
+\usepackage{hyperref}
+\makeatletter
+\renewcommand{\@fpheader}{}
+\makeatother
+\renewcommand{\afterLogoSpace}{}
+\toccontinuoustrue
+\renewcommand{\beforetochook}{\vspace{2.2em}\thispagestyle{empty}}
+\renewcommand{\afterTocRuleSpace}{\clearpage}
+\setcounter{tocdepth}{1}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,
+ pdfborder={0 0 0}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\La}{\Lambda}
+\newcommand{\calR}{\mathcal R}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calO}{\mathcal O}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\gl}{\mathfrak{gl}}
+\newcommand{\sll}{\mathfrak{sl}}
+\newcommand{\ann}{\operatorname{ann}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1.1em}
+\raggedbottom
+\title{Reverse fusion of exterior boundaries}
+\author{Wentao Zeng}
+\preprint{12 December 2026}
+
+\abstract{We determine which exterior boundaries occur as leading terms
+of fused invertible numerical solutions approaching a fixed square-zero
+matrix. We work over a discrete valuation ring in characteristic zero.
+A normal form for a scalar-square matrix assigns two costs to every
+nontrivial pair of basis vectors. The order of the fused matrix is the
+sum of the cheapest costs. Its leading map is obtained by removing
+square-zero pairs, shifting the spectral centre and repeating on a
+quotient. Every allowed sequence is realized by a polynomial arc. A nonzero
+boundary in each exterior degree comes from a common arc exactly when
+all pair equations hold. We compute the graph fibres retaining spectral
+scalars, prove a sharp finite lifting bound for jets and determine all
+Smith orders of the fused matrix for arbitrary Young diagrams.}
+\keywords{Boundary fusion, exterior powers, nilpotent matrices, formal arcs}
+\hypersetup{pdfauthor={Wentao Zeng},
+  pdftitle={Reverse fusion of exterior boundaries}}
+\input{mathchars.tex}
+\begin{document}
+\maketitle
+
+\section{Introduction}
+Which singular higher boundaries can arise from a single deforming
+vector boundary? Fusing an already specialized rank-one square-zero
+map gives zero on $\La^2 V$. Fusing before specialization can give a
+nonzero matrix. A scalar perturbation recovers one distinguished
+solution \cite{Base}, but its residual symmetry obscures the other
+possible limits.
+
+Ordinary boundary fusion constructs higher solutions from lower ones
+\cite{MezincescuNepomechie1992,NepomechiePimenta2015}. Projection from
+a boundary impurity provides another construction
+\cite{FrahmSlavnov1999}. Nested exterior minors also exhibit spectral
+shifts \cite{Gombor2025MPS}. The inverse problem here concerns a fixed
+exterior projector and a varying numerical boundary. The lower
+reflection equation on a quotient is necessary \cite{Base}.
+We determine the additional condition for liftability, including
+paths on which the induced lower boundary degenerates again.
+We also show that solving all pair equations in a complete exterior
+collection forces a single arc. For this converse the mixed equations
+between different higher degrees play an essential role.
+
+Let $V=\C^N$, let $\calO=\C[[e]]$ with fraction field $F$, and let
+$\nu$ denote the $e$-adic order, with $\nu(0)=+\infty$.
+All statements survive finite ramification, dividing orders by the
+ramification index. The spectral variable is independent of $e$.
+For a polynomial matrix the order is the minimum order of all its
+coefficients. Write $\operatorname{in}T$ for reduction after dividing
+by this power of $e$. The object classified is its projective class
+over $\C(u)$. Multiplication by a scalar in $F(u)^\times$ changes the
+order by its valuation and the leading matrix by a scalar. Rank at a
+specified spectral zero requires retaining that scalar.
+
+We use $r(s)=s\id+P$ on $V^{\otimes2}$ and the ordinary equation
+\begin{equation}\label{1.1}
+ r(u-v)K_1(u)r(u+v)K_2(v)=K_2(v)r(u+v)K_1(u)r(u-v).
+\end{equation}
+Throughout, $J^2=0$, $\rk J=r>0$. We allow every rational family over
+$F$ solving \eqref{1.1}, invertible over $F(u)$, whose leading
+projective matrix is $J$. We do not shift the original spectral
+coordinate or conjugate by a spectral-dependent matrix.
+A change of basis in $\GL_N(\calO)$ reduces to a fixed change of basis
+on every leading map.
+
+\begin{lemma}\label{1}
+There is a scalar normalization
+\begin{equation}\label{1.2}
+ K(u)=\xi\id+uH,\quad H^2=c\id,\quad
+ H(0)=J,\quad \xi(0)=0,\quad (\xi,c)\ne(0,0),
+\end{equation}
+where $H,\xi,c$ are integral and $(0)$ refers to $e=0$.
+\end{lemma}
+\begin{proof}
+The usual vector calculation \cite{ArnaudonEtAl2004,CompanionII}
+works over $F$. For $X=K(u)$, $Y=K(v)$, partial trace gives
+$(2u+N)[X,Y]=0$. The remaining equation is
+\[
+ (u-v)(XY\otimes\id-\id\otimes XY)
+ =(u+v)(X\otimes Y-Y\otimes X).
+\]
+Fixing a nonscalar regular $X$ puts $Y,XY$ in $\langle\id,X\rangle$
+by projection of the second leg. Thus $X^2$ belongs to that span.
+Completing the square gives $H^2=c\id$, and the last equation
+for $K(u)=a(u)\id+b(u)H$ is $ua(u)b(v)=vb(u)a(v)$.
+Choose the common scalar so all coefficients are integral with at
+least one unit. The reduction must be proportional to the nonscalar
+$J$ over $\C(u)$, forcing the constant scalar part to vanish modulo
+$e$ and the matrix part to reduce to a nonzero multiple of $J$.
+A final unit fixes this multiple. The product with $K(-u)$ is
+$(\xi^2-u^2 c)\id$, giving the claimed invertibility criterion.
+\end{proof}
+
+\section{The projected product and its eigenvalues}
+Use $z_i=u+i-(k+1)/2$ for $1\leq i\leq k$,
+$A_k$ the normalized alternating projector, and $P_{\rm rev}$ the
+reversal. The map from the incoming string to the reflected string
+$(-z_k,\ldots,-z_1)$ is identified with an endomorphism of $\La^kV$.
+In this identification put
+\begin{align}
+ B_k&=K_1(z_1)\prod_{j=2}^k
+ \left[\left(\prod_{i=1}^{j-1}r_{ij}(z_i+z_j)\right)K_j(z_j)\right],
+ \nonumber\\
+ A_k B_k P_{\rm rev} A_k
+ &=(-1)^{\binom k2}\prod_{i<j}(z_i+z_j-1)\,F_k(\xi,H;u) A_k .
+ \label{2.1}
+\end{align}
+Products are written in increasing order from left to right, with the
+rightmost factor acting first. Put $F_0=1$. Only scalars independent
+of $e$ have been removed in \eqref{2.1}. In particular the vector leading term is $uJ$ before projective
+rescaling. Its shifted scalar factors are retained throughout fusion.
+
+We recall the fusion argument to fix the order. On two strings of
+lengths $k,l$ the unbraided crossing is obtained by restricting
+\begin{equation}\label{2.2}
+ \prod_{i=1}^k\prod_{j=l}^{1}
+ r_{i,k+j}\big(s+j-i+(k-l)/2\big)
+\end{equation}
+to the two alternating images, with the inner order decreasing.
+This expression uses increasing evaluation strings with difference
+of centres $s=b-a$. A boundary centre $u$ corresponds to evaluation
+centre $-u$, so the order of the constituent boundary coordinates
+in \eqref{2.1} is reversed relative to these evaluation strings.
+Reversal on alternating tensors contributes only the sign already
+shown. The physical interchange also flips the two strings.
+
+Here are the local identities behind the projection. For adjacent
+indices $i,i+1$, write $\sigma$ for their transposition. The Yang--Baxter
+identity and \eqref{1.1} give
+\[
+ r_{i,i+1}(z_i-z_{i+1}) B_k(\mathbf z)
+ =P_\sigma B_k(\sigma\mathbf z) P_\sigma
+     r_{i,i+1}(z_i-z_{i+1}).
+\]
+Indeed the adjacent crossing passes each earlier pair of sum crossings
+by Yang--Baxter, passes the two reflections by \eqref{1.1}, and passes
+each later pair by Yang--Baxter. Disjoint factors commute.
+At $z_i-z_{i+1}=-1$ this implies $A_k B_k=A_k B_k A_k$:
+the left projection annihilates every adjacent symmetric input, which
+together span $\ker A_k$. The analogous exchange through the bulk word
+preserves the alternating images in evaluation order. For two reflecting
+strings, slide the first constituent across the second string, reflect
+it and slide it back. Crossing a pair of lines uses the same three-line
+identity, and changing the order of two reflections uses \eqref{1.1}
+once per pair. Repeating for the next constituent reduces the two
+orders to identical products after $kl$ such reflection moves.
+This is the ordinary fusion proof
+\cite{Poulain2017,MezincescuNepomechie1992,NepomechiePimenta2015}.
+The adjacent identities permit the projections between blocks.
+In particular the resulting $F_k,F_l$ obey the full mixed equation
+on $\La^kV\otimes\La^lV$, including $k=l$.
+
+For explicit comparison the uniform unbraided bulk is scalar on each
+Pieri channel. With $m=\min(k,l)$, $\delta=|k-l|/2$ and
+$0\leq j\leq\min(m,N-\max(k,l))$, its action on a vector $w_j$ in
+the channel of shape $(2^{m-j},1^{2\delta+2j})$ is
+\begin{equation}\label{2.3}
+ R_{kl}(s)w_j=
+ \prod_{i=1}^j(s-\delta-i)\prod_{i=j+1}^m(s+\delta+i)\,w_j .
+\end{equation}
+This is the centred exterior fusion spectrum
+\cite{TarasovUvarov2020,DalipiFelderGurenkova2026}. Both orders agree
+after transporting by the flip. Removing a common polynomial from
+the word is an identity at generic parameters, with no assertion of
+pointwise equivalence at its zeros.
+
+\begin{proposition}\label{2}
+Suppose $c=t^2\ne0$ over a splitting field. On a wedge $w_{p,q}$
+of $p$ vectors with sign $+$ and $q$ with sign $-$ for $H/t$,
+$p+q=k$, the action is
+\begin{align}
+ F_k(\xi,H;u)w_{p,q}&=f_{p,q}(u) w_{p,q},\qquad U=u+(k-1)/2,\nonumber\\
+ f_{p,q}(u)&=\prod_{i=0}^{p-1}(\xi+t(U-i))
+          \prod_{i=0}^{q-1}(\xi-t(U-i)). \label{2.4}
+\end{align}
+The normalized operator is polynomial and homogeneous of degree $k$
+in $\xi,H$. Its identities obtained by polynomial continuation also
+hold for $H^2=0$.
+\end{proposition}
+\begin{proof}
+Project the first $k-1$ positions before inserting the last vector.
+The normalized product of the last $k-1$ crossings on
+$\La^{k-1}V\otimes V$ is
+\[
+ \frac{2U\id-k A_k}{2U-k}.
+\]
+Indeed each ordered product of $h$ distinct swaps with the last
+position compresses to $(-1)^{h-1}\Omega/(k-1)$ for $h>0$,
+where $\Omega=\sum_{i<k}P_{ik}$ after compression. This follows
+by moving the other $h-1$ swaps inside the alternating block.
+The sums $z_i+z_k$ range from $2u$ to $2u+k-2$, so the product
+of the factors $(z_i+z_k-1)/(z_i+z_k)$ telescopes.
+Finally $\Omega=\id-kA_k$ by expansion of the alternating projector.
+
+Write $a=\xi+tU$, $b=\xi-tU$. The eigenvalues on the first $k-1$
+positions at $u-1/2$ for last sign $+$ or $-$ are respectively
+$f_{p,q}(b+tq)/(ab)$ and $f_{p,q}(a-tp)/(ab)$ by induction.
+Absent signs have multiplicity zero. In the normalized alternating
+vector the last sign has weights $p/k,q/k$. Inserting the preceding
+compressed crossing therefore reduces the induction to
+\[
+ 2U\big[p(b+tq)a+q(a-tp)b\big]
+ -\big[p(b+tq)+q(a-tp)\big](pa+qb)=k(2U-k)ab,
+\]
+which follows by expansion. The base case is \eqref{1.2}.
+Polynomial division by the fixed spectral scalar in \eqref{2.1}
+has zero remainder also for square-zero $H$, by deforming each
+Jordan pair to $\left(\begin{smallmatrix}z&1\\0&-z\end{smallmatrix}\right)$
+and singletons to $z$. Homogeneity follows directly from the $k$
+boundary factors.
+\end{proof}
+
+
+\section{A local normal form and the order of vanishing}
+Choose fixed lifts $b_1,\ldots,b_r$ with $Jb_i=a_i$ and
+$V=A\oplus Q\oplus B$, where $A=\im J$, $B=\langle b_i\rangle$ and
+$Q$ represents $\ker J/A$. In a neighbourhood of $J$ replace $a_i$
+by $a_i'=Hb_i$. Let $\alpha_i$ be the corresponding coordinate
+functionals vanishing on $Q+B$. The projector
+\begin{equation}\label{3.1}
+ P(v)=\sum_i\big[a_i'\alpha_i(v)+b_i\alpha_i(Hv)\big]
+\end{equation}
+commutes with $H$ by $H^2=c\id$. Its kernel has basis
+$q-Pq$ for the chosen basis $q$ of $Q$. In this frame the matrix is
+\begin{equation}\label{3.2}
+ H=\bigoplus_{i=1}^r
+ \begin{pmatrix}0&1\\c&0\end{pmatrix}\oplus D,\qquad
+ D^2=c\id_Q,\quad D(0)=0 .
+\end{equation}
+All changes of frame made here reduce to the identity at $J$.
+
+This is a local coordinate description. The $a_i'$ and the graph
+$Q\to B$ specifying the kernel in \eqref{3.1} are free:
+prescribing them and $D$ reconstructs $H$ by \eqref{3.2} and
+recovers exactly that graph. Thus the matrix germ has a smooth
+factor of dimension $Nr+r(N-2r)=2r(N-r)$, and a transverse
+scalar-square cone on $Q$ when $Q\ne0$. When $Q=0$ it has the extra
+free coordinate $c$. The parameter $\xi$ is independent. In the
+ordered frame $A,Q,B$ the stabilizer of $J$ consists of upper block
+triangular matrices with equal first and last diagonal blocks.
+It acts on the reduced problem through the middle general linear
+group, with the determinant lines paired by $J$.
+
+For $H=J+\sum_{i>0}e^i H_i$ the equations at every positive order are
+\[
+ JH_i+H_iJ=c_i\id-\sum_{0<a<i}H_aH_{i-a}.
+\]
+When $Q\ne0$ the first equation forces $c_1=0$. A first-order
+solution lifts precisely when the induced $D_1$ on $Q$ has scalar
+square. Necessity is the order-two equation in the slice. Conversely
+use $D=eD_1$ in the slice and lift the free coordinates linearly.
+If necessary add a higher-order term to $\xi$ for generic
+invertibility. For example $D_1=\operatorname{diag}(1,0,\ldots,0)$
+in dimension at least two solves the linearized condition but fails
+to lift. This describes the reduced tangent cone as well as the
+tangent obstruction. Higher jets are tested by the same slice
+equations coefficient by coefficient.
+
+General approximation over a Henselian discrete valuation ring gives
+a linear lifting bound \cite{Greenberg}. For the present equations
+there is a sharp finite test for higher jets. Here $c$ is determined
+by $H^2$ and is free to vary with $H$.
+
+\begin{proposition}\label{3}
+For $m\ge1$ an $m$-jet at $J$ is induced by a formal arc of
+\eqref{1.2} if and only if it extends through order $2m$
+with scalar square. If $\dim Q\ge2$, the bound $2m$ is sharp for
+every $m$.
+\end{proposition}
+\begin{proof}
+It suffices to prove the assertion for the matrix and choose a
+higher term of $\xi$ when needed. The splitting \eqref{3.2}
+works over truncated rings. The free coordinates pose no obstruction.
+When $Q$ is zero we may also lift $c$ freely. Otherwise it remains
+to lift a jet with zero constant term on $Q$. If its $m$-jet is zero
+we can take zero. If its order is $a\le m$, divide the extended
+matrix by $e^a$. Its square is scalar through order $2(m-a)$
+and we need only preserve its $(m-a)$-jet. The new constant term
+is either nonzero square-zero, when we apply the same argument,
+or has nonzero square. In the latter case take a unit square root
+of the scalar and lift the two idempotent summands in a free basis,
+then lift the unit. This argument terminates at a constant jet.
+For sharpness put $D=e^m\operatorname{diag}(1,0,\ldots,0)$ and $c=0$
+in the slice. The equations hold through degree $2m-1$, but no
+lift of the $m$-jet can change the nonscalar part in degree $2m$.
+\end{proof}
+
+
+To measure vanishing put $d_0=\min(\nu(\xi),\nu(c)/2)$, which is
+finite by generic invertibility. After ramification, assume the
+indices are integral. A repeating use of \eqref{3.1} gives
+\begin{equation}\label{3.3}
+ H\sim\bigoplus_{i=1}^s
+ \begin{pmatrix}0&e^{w_i}\\ ce^{-w_i}&0\end{pmatrix}\oplus D_*,
+ \quad 0\leq w_1\leq\cdots\leq w_s<d_0,\quad \nu(D_*)\geq d_0 .
+\end{equation}
+In fact, if the remaining matrix has order $a<d_0$, divide it by
+$e^a$. Its reduction is nonzero and square-zero, to which the same
+projector applies. Restore the factor $e^a$ and continue. Exactly
+$r$ of the $w_i$ are zero. This construction uses invertible integral
+bases, including when $c=0$.
+
+\begin{theorem}\label{4}
+The order of $F_k$ equals the sum of the $k$ smallest entries in
+the multiset
+\begin{equation}\label{3.4}
+ \{w_i,\,2d_0-w_i:1\leq i\leq s\}
+ \ \sqcup\ \{d_0\text{ repeated }N-2s\text{ times}\}.
+\end{equation}
+For $r\leq k\leq N-r$ put $h=k-r$. In the initial slice
+\eqref{3.2}, the leading map is
+\begin{equation}\label{3.5}
+ \operatorname{in}F_k
+ =\left(\prod_{j=0}^{r-1}(u+j/2)\right)
+   i_A\,\operatorname{in}F_h(\xi,D;u+r/2)\,\pi_B .
+\end{equation}
+Here $\pi_B$ extracts $b_1\wedge\cdots\wedge b_r\wedge\La^h Q$
+and $i_A$ inserts $a_1\wedge\cdots\wedge a_r$ in the same order.
+Outside this
+range the leading class is $[\rho_k(J)^{\min(k,N-k)}]$, where
+$\rho_k$ denotes the derived exterior action.
+\end{theorem}
+\begin{proof}
+In \eqref{3.3} split the wedge by the numbers zero, one and two
+of occupied slots in each pair and by the remaining degree on $D_*$.
+Every operation respects these totals. In the defining word temporarily
+replace each upper entry $e^{w_i}$ by $e^{d_0}$ and each lower entry
+by $ce^{-d_0}$. Each matrix entry of the fused word now has order
+at least $kd_0$ by homogeneity. The original word is related to this
+one over the fraction field by diagonal conjugation, multiplying the
+first vector of pair $i$ by $e^{w_i-d_0}$. This is an estimate of
+entries in the fixed integral frame. No singular change of boundary
+data is being admitted. Only a singly occupied pair can reduce the
+bound, by $d_0-w_i$, and only for the transition from its second
+to its first vector. A doubly occupied pair costs $2d_0$ and a
+spectator costs $d_0$.
+
+To see equality, consider the matrix element converting the second to
+the first vector in a singly occupied pair. For $c=t^2\ne0$ the
+two eigenprojections are $(\id\pm H_i/t)/2$ on that pair.
+On any wedge of the remaining eigenvectors with signs $p,q$,
+$p+q=k-1$, the element is
+\[
+ e^{w_i}\frac{f_{p+1,q}(u)-f_{p,q+1}(u)}{2t}
+ =e^{w_i}u\, f_{p,q}(u+1/2)
+\]
+where the last function has degree index $k-1$. This equality is
+polynomial also at $c=0$, by the same deformation as in
+proposition~\ref{2} with each upper entry held fixed.
+It can be iterated for all singly occupied pairs. On the remaining
+doubly occupied pairs the balancing conjugation acts by a scalar
+on the two-slot determinant, so it has no effect. Divide the balanced
+residual data $\xi,H$ by $e^{d_0}$. The reduced data have either
+a nonzero scalar parameter or a nonzero square. In the latter case
+all the factors of \eqref{2.4} are nonzero over $\C(u)$. In the
+former, if the reduced square is zero, a triangular basis gives
+nonzero diagonal $\bar\xi^{\,k'}$ in remaining degree $k'$, by
+\eqref{2.1}. Thus the residual block is generically invertible
+and the estimated order is attained.
+
+Minimizing the costs gives \eqref{3.4}, since the cost of the
+second slot of a pair always exceeds that of its first slot.
+In the middle range all $r$ cost-zero pairs are singly occupied,
+and equality requires each full conversion. Their iterated matrix
+element proves \eqref{3.5}. Below that range exactly $k$ of
+the $r$ pairs are singly occupied and converted, giving
+$\La^kJ=\rho_k(J)^k/k!$ up to the spectral factor. Above it exactly
+$N-k$ of these pairs are singly occupied and all other slots filled.
+Their remaining determinant coefficient is independent of the
+chosen subset, since the unit pairs in \eqref{3.2} are identical.
+With wedge signs restored this is proportional to
+$\rho_k(J)^{N-k}$, as claimed.
+\end{proof}
+
+The order formula has an intrinsic interpretation. In each
+two-dimensional block of $\xi\id+uH$ the least entry order is $w_i$
+and the determinant has order $2d_0$. The balanced spectator block
+is invertible after division by $e^{d_0}$. Hence \eqref{3.4}
+is the list of Smith orders of the vector boundary over the spectral
+function field. The leading coefficient need not equal its ordinary
+exterior power. The half-shift in \eqref{3.5} is essential.
+
+
+\section{All Smith orders and other Young diagrams}
+In fact the full list of invariant factors is preserved by fusion
+in a precise sense. Extend the coefficient ring to $\C(u)[[e]]$.
+For a partition $\lambda$ of $k$ with at most $N$ rows write
+$L_\lambda(V)$ for the Young image, and let $E_\lambda$ be an
+orthogonal Young idempotent with ordered contents $c_i$ (column
+minus row). Take the word $B_k$ of \eqref{2.1} at $z_i=v+c_i$,
+compressed on both sides with $E_\lambda$.
+Denote its matrix on the image by $B_\lambda$.
+The standard Young fusion argument uses this order for the reflecting
+string \cite{Poulain2017,Molev2023}. Only the explicit projected word
+will be needed in the following result.
+
+For a column $v=u+(k-1)/2$ and the entries of the string are in
+decreasing order. This gives the same compression as
+\eqref{2.1} up to its stated scalar. To check the reversal, reverse
+all site labels on the decreasing word. It is the transpose of the
+increasing word for $H^{\mathsf t}$, by commuting factors on disjoint
+sites. After projection the two expressions agree for diagonal $H$,
+then for every $H$ by covariance and polynomial continuation.
+
+\begin{theorem}\label{5}
+Let $t_1\leq\cdots\leq t_N$ be the Smith orders of
+$\xi\id+uH$. The Smith orders of $B_\lambda$ are the numbers
+\begin{equation}\label{4.1}
+                  \sum_i \mu_i t_i
+\end{equation}
+as $\mu$ runs through the weights of $L_\lambda(V)$, with weight
+multiplicities. In particular the order of the matrix is
+$\sum_i\lambda_i t_i$, and the generic rank of its leading map
+is the multiplicity of this minimum. For an exterior power one
+takes all subset sums of the specified size.
+\end{theorem}
+\begin{proof}
+Work in \eqref{3.3}, allowing another quadratic ramification for
+estimates. Balance all the pairs as in theorem~\ref{4} and divide
+the balanced vector data by $e^{d_0}$. The resulting integral data
+give a matrix $Y$ on the Young image. Put $\delta_i=d_0-w_i$ and
+assign exponents $-\delta_i/2,\delta_i/2$ to the first and second
+vectors of the $i$th pair, and zero to spectators. Let $D$ be the
+diagonal matrix of the corresponding powers of $e$ on $V$.
+Only the difference of the two exponents matters in each pair.
+Equivariance gives
+\[
+ B_\lambda=e^{kd_0}L_\lambda(D)Y L_\lambda(D)^{-1}.
+\]
+Choose a weight basis with induced exponents
+$l_1\le\cdots\le l_b$, $b=\dim L_\lambda(V)$.
+They are symmetric under sign reversal by the simultaneous swap of
+all pairs. Every minor of size $j$ has order at least
+\begin{equation}\label{4.2}
+                   jkd_0+2\sum_{i=1}^j l_i .
+\end{equation}
+We show that at least one minor of the reduction $\bar Y$ with the
+$j$ lowest row weights and $j$ highest column weights is nonzero
+over the spectral function field. Ties permit any subsets on the
+last layer.
+
+If the reduced square is nonzero, the highest coefficient in $v$ of
+$\bar Y$ is a nonzero scalar times the Schur functor of the reduced
+balanced matrix. It carries each exponent space isomorphically onto
+the one with opposite exponent. This proves the assertion.
+Otherwise the reduced scalar parameter $\eta$ is nonzero.
+The reduced spectator matrix is square-zero. We may assume it is
+zero for this test, since it can be conjugated to tend to zero
+within the exponent-zero space. The condition that all candidate
+minors vanish is closed and preserved by these conjugations.
+Write $J_*$ for the sum of the remaining elementary pair maps
+from second to first. Conjugate by $v^{-1}$ on the first member
+of every pair, then divide each crossing by $2v$ and take
+$v\to\infty$. The limit is $L_\lambda(\eta\id+J_*)$.
+Again the conjugations preserve each exponent space.
+On a pair the limiting vector matrix factors as
+\[
+ \begin{pmatrix}\eta&1\\0&\eta\end{pmatrix}
+ =
+ \begin{pmatrix}1&0\\\eta&1\end{pmatrix}
+ \begin{pmatrix}0&1\\-\eta^2&0\end{pmatrix}
+ \begin{pmatrix}1&0\\\eta&1\end{pmatrix}.
+\]
+Put the spectator scalar in the middle factor. After applying
+$L_\lambda$, the two outside factors only raise exponents and have
+invertible diagonal blocks. The middle one exchanges opposite
+exponents invertibly. Thus the required extremal minors exist:
+on complete layers the opposite diagonal blocks are invertible,
+and on a partially used layer choose an invertible subminor.
+This proves equality in \eqref{4.2}. Successive differences
+give $kd_0+2l_i$, exactly \eqref{4.1} by \eqref{3.4}.
+The minimum is attained at the highest weight after the vector
+orders are sorted increasingly, by dominance.
+\end{proof}
+
+The statement concerns the orders in $e$. Removing a common polynomial
+in the spectral variable alone, or using a reversal on the alternating
+image, preserves these orders. A new scalar depending on the deformation
+can change every Smith order and must be recorded separately.
+
+
+\section{The inverse criterion and common lifts}
+Define a list of projective boundary matrices on the exterior powers
+of a space $E$ by the following finite rule. At degree zero or the
+top degree the value is the scalar class. A terminal choice is
+$(\eta,D)$ with $D^2=\kappa\id$ and $(\eta,\kappa)\ne(0,0)$.
+Use the classes of $F_h(\eta,D;U)$ in every degree.
+Alternatively choose a nonzero square-zero $J'$ on $E$ of rank $s'$.
+Use the two outer powers from theorem~\ref{4}, and in each
+middle degree insert the list on $\ker J'/\im J'$ by
+\eqref{3.5} at $U+s'/2$. The next choice is shared across
+degrees. The dimension decreases by $2s'$ at each nonterminal step.
+
+\begin{theorem}\label{6}
+A prescribed collection of nonzero projective exterior boundaries
+is the simultaneous leading collection of an arc \eqref{1.2}
+if and only if it is obtained by the finite rule starting with $J$
+on $V$. For a single degree, all other degrees may be left free.
+Every allowed collection is realized by a polynomial arc.
+\end{theorem}
+\begin{proof}
+After the first reduction divide $(\xi,D)$ by its common order.
+If the quotient space is nonzero, generic invertibility makes this
+order finite. If its reduction is a terminal choice, all exterior
+matrices have nonzero reduction by the eigenvalue and triangular
+arguments above. Otherwise the matrix reduces to a nonzero
+square-zero seed with zero scalar parameter, and the same argument
+applies in smaller dimension. Homogeneity accounts for the common
+factor removed in each degree.
+
+Conversely take constant data realizing the terminal choice. On a
+zero-dimensional terminal space use a dummy scalar $1$ and square
+zero. To lift a lower polynomial arc $(\xi',H')$, $(H')^2=c'\id$,
+to the preceding seed of rank $r$, choose any integer $a>0$ and set
+\begin{equation}\label{5.1}
+ \xi=e^a\xi',\qquad
+ H=\bigoplus_{i=1}^r
+ \begin{pmatrix}0&1\\e^{2a}c'&0\end{pmatrix}\oplus e^a H'.
+\end{equation}
+Then $H^2=e^{2a}c'\id$ and the scalar product of the vector boundary
+is $e^{2a}((\xi')^2-u^2c')\id$. The vector solution is invertible
+over $F(u)$ and specializes projectively to the intended seed.
+Use a fixed adapted basis for each prescribed flag. Theorem~\ref{4}
+now gives the entire desired list by induction. In every mixed
+equation the coefficient at the sum of the two orders is the full
+mixed residual of the leading boundaries. It vanishes by the identity
+before specialization.
+\end{proof}
+
+For fixed $N$ the criterion involves finitely many sequences of
+ranks. For each sequence, choose bases and terminal data as variables
+with their determinant and rank conditions. Equality to a given
+rational boundary is imposed by the vanishing of all two-column
+minors of the vectorized polynomial matrices after denominators
+are cleared. Nonzero conditions retain the correct strata.
+This is a finite algebraic membership test, including at the
+indeterminacy of direct fusion.
+
+One can also take the closure of the graph of the maps \eqref{2.1}
+from the open invertible locus, with targets the projective spaces
+of matrix polynomials of degree at most $k$. The fibre over $(0,J)$,
+after passing to projective classes over $\C(u)$, is exactly the list
+above. Indeed any point of the graph closure is reached by a formal
+arc generically in the graph. On an irreducible component one cuts
+by general hyperplanes through the point until a curve remains
+meeting the dense open set, then normalizes the curve and completes
+at a point above the specified one. Equivalently one can use finite
+Noether normalization on an affine neighbourhood and take the preimage
+of a general line through the image point. The complement has image
+of smaller dimension and no curve component through the point maps
+to a point under a finite morphism. Projective specialization takes
+precisely the first nonzero coefficient. The converse is already
+realized by \eqref{5.1}. This argument uses only the points of the graph.
+
+\section{The graph before removal of spectral scalars}
+Closure under ordinary exterior powers gives the classical space
+of complete collineations \cite{Thaddeus}. Here the source is a
+scalar-square pencil and the targets contain shifted spectral factors.
+A finer inverse problem keeps the polynomials $F_k$ projective only
+over $\C$. Let $X_N$ be the reduced projective set of pairs
+$[\xi:H]$ with $H^2$ scalar. Let $\Gamma_N$ be the reduced closure of
+the graph of the $[F_k]$ for $1\le k\le N$ over the open set of
+generically invertible pencils in $X_N$. The target at $k$ is the
+projectivization of degree-at-most-$k$ polynomials with coefficients
+in $\End(\La^kV)$. Note that the first coordinate retains $[\xi:H]$.
+
+\begin{theorem}\label{7}
+Over $[0:J]$ of rank $r$, the scheme fibre of $\Gamma_N\to X_N$
+is isomorphic to $\Gamma_{N-2r}$ if $N>2r$, and to $\mathbb P^1$
+if $N=2r$. In particular the fibre is reduced.
+For $n=N-2r>0$ its components are indexed by
+$0\le p\le\lfloor n/2\rfloor$ and have dimensions $2p(n-p)+1$.
+\end{theorem}
+
+\begin{proof}
+We give local formulas for splitting off one pair.
+Fix $b$ with $Jb=a\ne0$, and normalize the coefficient of $a$
+in $Hb$ to one. The construction of \eqref{3.1} with just
+this pair gives, in a regularly varying basis,
+\[
+ H=L\oplus D,\qquad
+ L=\begin{pmatrix}0&1\\c&0\end{pmatrix},\quad D^2=c\id,
+ \qquad m=\dim D=N-2 .
+\]
+Here $\dim D$ means the size of the residual block. The free
+coordinates of $Hb$ and the graph have dimension $2N-3$ together.
+For $m>0$ the remaining base is the affine cone of $(\xi,D)$ with
+$D^2$ scalar. We claim that the graph over this chart is the product
+of the free coordinates and the total space of the tautological line
+on $X_m$ pulled back to $\Gamma_m$.
+
+Write $W$ for the residual space and
+$P_h=F_h(\xi,D;u+1/2)$, with $P_0=1$.
+For $1\le k\le m+1$ decompose $\La^k V$ by the pair occupancy.
+The one-slot block of $F_k$ on $\C^2\otimes\La^{k-1}W$ is
+\begin{equation}\label{6.1}
+ \id_2\otimes\big(\xi\id-\tfrac12\rho_{k-1}(D)\big)P_{k-1}
+      +u L\otimes P_{k-1}.
+\end{equation}
+In particular the upper off-diagonal block recovers $uP_{k-1}$
+exactly. The other occupancy blocks are also linear in this same
+polynomial $P_{k-1}$ with regular coefficients, as follows.
+For the zero-slot block use the normalized alternating inclusion into
+$\La^{k-1}W\otimes W$ and projection back, compressing
+\[
+ \left[(\xi\id-\tfrac12\rho_{k-1}(D))\otimes\id
+          +u\id\otimes D\right](P_{k-1}\otimes\id).
+\]
+For the two-slot block, let $M:\La^{k-2}W\otimes W\to\La^{k-1}W$
+be right exterior multiplication and $M^*$ its signed unshuffle,
+with coefficient one on each choice of the last vector. The block is
+\begin{equation}\label{6.2}
+ \frac1{m-k+2}\tr_W\!
+ \left(\left[(\xi\id-\tfrac12\rho_{k-2}(D))\otimes\id
+        -(u+\tfrac12)\id\otimes D\right] M^*P_{k-1}M\right).
+\end{equation}
+Omit zero-dimensional blocks and use $\rho_0=0$.
+
+To verify these identities take an eigenbasis for $c=t^2\ne0$,
+put $U=u+(k-1)/2$ and use \eqref{2.4}.
+Inserting one positive or negative vector into a $(p,q)$ wedge of
+size $k-1$ adds the factor $\xi+t(U-p)$ or $\xi-t(U-q)$.
+Their mean and half-difference give \eqref{6.1}, and inserting
+a distinguished last vector gives the zero-slot formula.
+For size $p+q=k-2$, take an unused positive vector in the partial
+trace. Its multiplier in the square brackets of \eqref{6.2}
+is $\xi-t(U-q)$. The product is
+$(\xi^2-cU^2)f_{p,q}(u)$, with degree index $k-2$ in the last factor.
+An unused negative vector gives the same product. There are $m-k+2$
+choices. The identities extend by polynomial continuation.
+
+In top degree the only block is
+$(\xi^2-c(u+(N-1)/2)^2)F_m(\xi,D;u)$.
+The projective ratio $[\xi^2:c]$ extends regularly over $\Gamma_m$.
+Indeed on its dense open set the scalar polynomial $F_m$ satisfies
+\[
+ F_m(u)F_m(-u)
+   =\prod_{i=0}^{m-1}\big(\xi^2-c(u+(m-1)/2-i)^2\big).
+\]
+The product on the left is never the zero polynomial for a
+projective scalar polynomial. The right side as a function of
+$[\xi^2:c]$ is a Veronese embedding followed by a linear embedding,
+since the coefficients of the $m+1$ parameter monomials have
+distinct degrees in $u$. Its image is closed and the inverse on
+that image is regular.
+
+These formulas define a morphism from the asserted line bundle:
+use its actual vector $(\xi,D)$ for the coefficients and its
+projective lower polynomials for the $P_h$. The blocks are nonzero
+jointly by $uP_{k-1}$, and the top product is nonzero. On the
+dense open of nonzero line vectors with invertible pencil the morphism
+gives the graph. The line bundle is closed in the product of the
+affine cone and the projective graph by incidence, hence is proper
+over the cone. Its image is the entire graph on this chart.
+Conversely extracting $uP_h$ gives a regular inverse by a fixed linear
+inverse on its image. The two maps are inverse on reduced varieties
+by their identities on the dense open.
+
+For $m=0$ the residual base has coordinates $(\xi,c)$ and its graph
+is the graph closure of $[\xi^2:c]$. In coordinates $[A:B]$ its
+equation is $cA=\xi^2B$ by the two affine charts. Its scheme fibre
+at zero is a reduced projective line.
+
+Finally, if the residual point $(0,D)$ is nonzero, the line coordinate
+is fixed over that base point and the scheme fibre is the lower
+graph fibre at $[0:D]$, with rank reduced by one. At the zero vector
+the fibre in the bundle is the zero section, since one homogeneous
+coordinate is a unit in each local frame. Iterating proves the
+fibre assertion. For the component count on $\Gamma_n$, the locus
+of nonzero square is dense in each component of $X_n$ by the
+two-by-two deformations used above. A sign splitting with smaller
+dimension $p$ contributes $2p(n-p)$ parameters and the projective
+ratio with $\xi$ contributes one. Different multiplicities are
+separated there by $(\tr H)^2/c$, and the graph is an isomorphism
+over that open set. This proves the dimension statement.
+\end{proof}
+
+The distinction between the two graph questions is visible when
+$N=2r$. The final projective line records a ratio of polynomial
+factors. All its points give the same outer projective classes over
+$\C(u)$. No such spectral scalar is removed in theorem~\ref{7}.
+
+
+\section{Coherence is sufficient for a common arc}
+Call a list complete if it has a nonzero projective meromorphic
+boundary $K_k$ for every $1\le k\le N$. Call it coherent if it
+satisfies all pair equations, including equal degrees,
+\begin{equation}\label{7.1}
+ R_{kl}(u-v)K_{k,1}(u)R_{kl}(u+v)K_{l,2}(v)
+ =K_{l,2}(v)R_{kl}(u+v)K_{k,1}(u)R_{kl}(u-v).
+\end{equation}
+
+\begin{theorem}\label{8}
+A complete list with $[K_1]=[J]$ is coherent if and only if it
+arises from one polynomial arc of \eqref{1.2}.
+Consequently a partial list containing the seed admits a complete
+coherent extension if and only if it passes the inverse criterion
+of theorem~\ref{6}.
+\end{theorem}
+
+\begin{proof}
+We recall the mixed reduction with the seed, and prove its compatibility
+with unequal exterior degrees. On $V\otimes\La^kV$ put
+\[
+ C_k=\sum_{ij}E_{ij}\otimes\rho_k(E_{ji}),\quad
+ d_k=(k-1)/2,\quad A_k'=C_k+d_k\id.
+\]
+Then $R_{1k}(z)=z+A_k'$ in the uniform convention,
+$(A_k')^2=(1+d_k)^2\id$, by the two channels of \eqref{2.3}.
+With $S=v+A_k'$, multiplying the vector equation on both sides by
+$u-S$ and taking coefficients gives exactly
+\[
+ [JC_k+C_kJ,T]=0,\qquad [J,STS]=0,\quad T=K_k(v)
+\]
+in auxiliary notation. No special value of $u$ is divided out.
+
+In the blocks $A,Q,B$ of \eqref{3.2}, the entries of the first
+commutator require $T$ to commute with the strictly upper block
+Lie algebra $\mathfrak n$ and the diagonal copy of $\gl_r$ on $A,B$.
+Indeed multiplication by $J$ copies row block $B$ into $A$ or
+column block $A$ into $B$, adding the two diagonal actions where
+they meet. For $D=A+Q$ the block $(STS)_{BD}$ vanishes. With
+$X=(C_k)_{BD}T=T(C_k)_{BD}$ this says
+\[
+ ((C_k)_{BB}+v+d_k)X+X((C_k)_{DD}+v+d_k)=0 .
+\]
+The leading linear operator is $2v$ times the identity, so $X=0$
+generically. The block with rows $Q+B$ and column $A$ gives the
+other upper transfers in the same way. Thus $T$ kills
+$\mathfrak n\La^k V$ and has image in $(\La^k V)^{\mathfrak n}$.
+A coordinate wedge survives all raising operators precisely when
+it fills $A$ first, then $Q$, then $B$. Each individual transfer is
+injective on the coordinate wedges where it is nonzero. Dually
+the quotient fills the blocks in reverse order.
+
+Outside $r\le k\le N-r$ the two extreme spaces are the same
+irreducible diagonal $\gl_r$ module, so the map is unique up to
+scalar. Its existence follows from the scalar arc and
+theorem~\ref{4}. In the middle range the map is $i_A M_h\pi_B$
+with $h=k-r$. Every such map passes the seed equation. In the
+remaining diagonal condition $(STS)_{AA}=(STS)_{BB}$ the occupied
+block carries the determinant and the empty block is trivial.
+The factors on each side are therefore $v+d_k+1$ and $v+d_k$
+in opposite orders. Terms involving transfers vanish on the
+extreme input quotient or output space. This recovers the exterior
+mixed classification of \cite{Base}.
+
+Now take two middle degrees $k,l$ and write $h=k-r$, $j=l-r$,
+$n=N-2r$. Both boundaries increase the weight for
+$\operatorname{diag}(\id_A,0,-\id_B)$ by $2r$.
+Total weight requires bottom--bottom input, top--top output and
+the ordered bottom--top or top--bottom compression in the middle.
+We claim that the equal-extreme restrictions of $R_{kl}(x)$ are
+the same nonzero scalar function times $R^{(n)}_{hj}(x)$.
+The two ordered opposite-extreme compressions of $R_{kl}(y)$ are
+the same nonzero scalar function times $R^{(n)}_{hj}(y+r)$.
+
+To see this take the auxiliary vector Yang--Baxter relation, in
+the form
+\[
+ L_1 L_2 R_{kl}=R_{kl} L_2 L_1,\qquad
+ L_1=z-u+A_k',\qquad L_2=z-v+A_l' .
+\]
+On top inputs both $L$'s are upper triangular in the three auxiliary
+blocks since the lower entries raise the weight. On bottom inputs
+both are lower triangular. The diagonal $Q$ block of the relation
+gives the lower vector relation with $d_k=d_h+r/2$,
+$d_l=d_j+r/2$, leaving the difference unchanged.
+For the opposite compression replace $v$ by $-v$, multiply by
+$L_1^{-1}$ on both sides, and clear the scalar inverse to get
+\[
+ (z-u-A_k')R_{kl}(y)(z+v+A_l')
+  =(z+v+A_l')R_{kl}(y)(z-u-A_k').
+\]
+Project both sides to bottom--top. On the left the leftmost
+operator projected to bottom output and the rightmost one applied
+to top input are both upper triangular. On the right both are lower
+triangular. The diagonal $Q$ block thus has only diagonal outside
+entries, which preserve the selected spaces. It gives exactly the
+opposite relation with $u,v$ each increased by $r/2$. The other
+order reverses both triangularities.
+
+For a lower exterior degree zero take $C_0=0$ and use the same
+$d_0=-1/2$ convention just in these auxiliary formulas.
+The zero-dimensional quotient has only scalars. In all other
+cases these lower intertwiners are generically unique up to scalar.
+Indeed evaluate the product of the two scalar-normalized auxiliary
+matrices at a fixed offset from each centre in turn. At large
+separation the other factor tends to the identity, so the limiting
+entries generate the two full matrix algebras by irreducibility.
+A spanning determinant of finitely many words remains nonzero
+generically. Schur's lemma gives uniqueness. The compressed operators
+are nonzero by their leading identity, and the two scalar factors
+in each comparison agree by exchanging $A,B$ simultaneously.
+This proves the claim. In particular \eqref{7.1} for the two
+corners is exactly the lower pair equation up to nonzero scalar,
+with the two arguments shifted by $r/2$.
+
+The induced list on the quotient is complete. If its vector
+boundary is generically singular it is projectively a constant
+square-zero map by the vector calculation, so we repeat.
+If the vector boundary $K$ is generically invertible, its mixed
+partner in every degree is unique up to scalar. Here is a proof.
+Fusion gives a generically invertible partner by \eqref{2.4}
+and triangular specialization. Comparing with it reduces the
+question to the second-leg commutant of
+\[
+       (u+v+A_k')K_1(u)(u-v+A_k') .
+\]
+For a scalar vector boundary this contains, among its coefficients,
+all Lie generators on the second leg, by $(A_k')^2$ scalar.
+For a nonscalar semisimple slope fix $u\ne0$, subtract
+$-v^2K_1(u)$, which commutes with the entire second leg, and divide
+by $v$. The limit as $v\to\infty$ is $[K_1(u),A_k']$. Its entries
+include all transfers between the two sign spaces. Their brackets
+generate $\sll_N$, which acts irreducibly on the exterior power.
+A nonzero minor of the limiting commutant equations remains nonzero
+for generic $v$. For a nonzero nilpotent slope
+the constant scalar parameter is nonzero. Scale the slope to zero
+by conjugation. At zero the commutant is scalar, hence it is scalar
+at generic scale by a nonvanishing minor, and at every nonzero
+scale by conjugacy. The terminal partner is therefore the ordinary
+fusion in all cases.
+
+This proves that a coherent list must follow the common rule.
+Conversely theorem~\ref{6} constructs a single arc, which
+implies every mixed identity by taking leading terms. A partial
+list satisfying the rule is completed by that same arc.
+\end{proof}
+
+
+\section{Small models and strict obstructions}
+For $k=r+1$ every nonzero vector solution on $Q$ lifts.
+If it is generically invertible, use the terminal choice directly.
+A generically singular one is projectively a fixed nonzero
+square-zero $D$ by the vector argument, and can first be lifted with
+$\xi'=e$, $H'=D$. In both cases the resulting quotient matrix
+is proportional to $\eta\id+(u+r/2)D$. Thus for $(N,r,k)=(3,1,2)$
+the quotient is scalar, for $(4,1,2)$ it is two-dimensional and for
+$(5,1,2)$ it is three-dimensional. In the latter the nonzero generic
+ranks are one and three. For $(6,2,3)$ the two possible ranks are
+one and two. With terminal data $\eta=1$ and
+$D=\operatorname{diag}(1,-1)$, the quotient eigenvalues at the last
+model are $u+2,-u$. The choices $a=1,3$ in \eqref{5.1}
+give the same leading projective map at orders one and three.
+By contrast a fixed scalar perturbation of $J$ acts by a scalar
+on $Q$, since it commutes with the entire spectator group.
+
+For $h=k-r=2$ and $n=\dim Q\geq5$, the classification in
+\cite{CompanionI,CompanionII} makes the inverse criterion explicit.
+Every generically invertible solution is a terminal fusion, every
+flag solution comes from a rank-one next seed, and every direct
+exterior square of a square-zero map of rank at least two comes from
+that seed. The remaining constant two-star solutions are flag solutions:
+choose the two common factors $a,\ell$ and use the induced map on
+$\ker\ell/\C a$, whose square is zero since the supports annihilate.
+The mixed plane and star types and the four-space duality never lift.
+In fact a singular degree-two output can only come from a rank-one
+flag or a direct square, and the indicated types are neither.
+For example when $N=9$, $r=1$, $k=3$, choose quotient coordinates
+$1,\ldots,7$ and map $45,46,47$ to $12,13,23$ respectively, killing
+other pairs. The corresponding determinant corner solves the seed
+mixed and full self equations by exterior descent \cite{Base}, but
+no vector arc of the allowed class produces it.
+
+There is an earlier obstruction in quotient dimension four. In
+$\La^2\C^4$ use the lexicographic basis of pairs and take
+\[
+          34\mapsto12,\qquad 24\mapsto-13,\qquad 23\mapsto14
+\]
+with all other columns zero. This is self-adjoint for the wedge
+pairing, square-zero and of rank three. It solves by the orthogonal
+calculation in \cite{CompanionI,CompanionII}. A singular fused
+output in degree two on four coordinates has rank at most two:
+the rank-one seed gives a two-dimensional quotient, and a rank-two
+seed gives an exterior square of rank one. Thus the corresponding
+corner for $(N,r,k)=(6,1,3)$ cannot lift. In this quotient dimension
+the remaining obstructions are exactly the extra self-adjoint
+invertible families of sign multiplicities $1,5$ and $3,3$ and
+the other self-adjoint rank-three maps \cite{CompanionII}.
+Indeed an invertible output must be terminal, and the flag list is
+realized from a rank-one seed. In dimension three every degree-two
+boundary lifts. For an invertible one the vector formula on
+$\La^2\C^3$ is obtained by a $1+2$ sign splitting with one free
+ratio, or by $\rho_2(D)=-D^{\mathsf t}$ for a square-zero slope
+in volume coordinates. The rank-one nilpotent orbit is realized
+by a rank-one flag since the projective exterior action is full.
+Dimension two in degree two has only the scalar class.
+
+\subsection{Two different exterior degrees}
+Take $N=5$ and $J=E_{12}$. Let $\xi=e$ and set
+\[
+ H=E_{12}+e^2E_{21}+e\,\operatorname{diag}(0,0,1,-1,-1).
+\]
+Identify the quotient with the last three coordinates.
+Put $x=2u$. In lexicographic wedge bases the two leading maps from
+the $b$-corner to the $a$-corner have the following diagonals after
+independent scalar normalization:
+\[
+ \La^2:\ (-3-x,-1+x,-1+x),\qquad
+ \La^3:\ (4+x,4+x,2-x).
+\]
+The two maps satisfy the mixed equation by theorem~\ref{6}.
+Replace the first diagonal by $(-1,-1,-1)$ from the different arc
+$H=J$, $\xi=e$. Both individual boundaries still satisfy their seed
+mixed and self equations. The joint equation fails.
+
+For a reproducible coefficient take the ordered tensor basis of
+$\La^2\C^5\otimes\La^3\C^5$, with the second index varying fastest.
+Use $4R_{23}(s)$ from \eqref{2.3}. Its three eigenvalues at zero
+are $15,-15,15$. The corresponding cross-Casimir eigenvalues
+are $2,-1,-6$, so the matrix at zero is
+\[
+ T=2(\Omega-2\id)(\Omega+6\id)+15\id .
+\]
+For $X$ the replacement map and $Y$ the displayed cubic map evaluated
+at zero, the entry of $T X_1 T Y_2-Y_2 T X_1 T$ with row $16$ and
+column $58$ (one-based) is $-40$. It is obtained by applying
+$\Omega=\sum_{ij}\rho_2(E_{ij})\otimes\rho_3(E_{ji})$ to the coordinate
+wedges. In particular the common-arc condition has an observable
+consequence already at the constant coefficient.
+
+\section{Conclusion}
+Exterior fusion retains the valuation profile of the fundamental
+matrix but modifies the leading quotient by a spectral shift.
+Successive removal of its square-zero pairs determines exactly the
+leading collections that lift. A complete nonzero collection lifts
+exactly when it satisfies all pair equations. The graph retaining
+spectral scalars also admits a recursive description, with a final
+projective line at a zero-dimensional quotient. The Smith orders
+of arbitrary Young projections follow from the weights of the
+representation. The rule permits every vector quotient
+and excludes specific higher solutions even when their separate
+reflection equations hold. It classifies formal and polynomial
+numerical degenerations with fixed projectors. It does not identify
+these paths with deformations of a gauge-theory boundary.
+
+\begin{thebibliography}{99}
+
+\bibitem{Base}
+\emph{Singular Yangian intertwiners and recursive exterior boundary fusion},
+research manuscript and accompanying exact certificates (6 December 2026), unpublished.
+
+\bibitem{MezincescuNepomechie1992}
+L.~Mezincescu and R.I.~Nepomechie, Fusion procedure for open chains,
+J. Phys. A \textbf{25} (1992) 2533.
+
+\bibitem{NepomechiePimenta2015}
+R.I.~Nepomechie and R.A.~Pimenta, Fusion for AdS/CFT boundary $S$-matrices,
+JHEP \textbf{11} (2015) 161. \arx{1509.02426}.
+
+\bibitem{FrahmSlavnov1999}
+H.~Frahm and N.A.~Slavnov, New solutions to the reflection equation and the projecting method,
+J. Phys. A \textbf{32} (1999) 1547. \arx{cond-mat/9810312}.
+
+\bibitem{Gombor2025MPS}
+T.~Gombor, Derivations for the MPS overlap formulas of rational spin chains,
+JHEP \textbf{10} (2025) 035. \arx{2505.20234}.
+
+\bibitem{ArnaudonEtAl2004}
+D.~Arnaudon, J.~Avan, N.~Cramp\'e, A.~Doikou, L.~Frappat and E.~Ragoucy,
+General boundary conditions for the $sl(N)$ and $sl(M|N)$ open spin chains,
+J. Stat. Mech. \textbf{2004} (2004) P08005. \arx{math-ph/0406021}.
+
+\bibitem{CompanionII}
+W.~Zeng,
+\href{https://fresent2.github.io/papers/meromorphic-exterior-reflections/}{\emph{Meromorphic reflections on exterior squares}}, preprint (2026).
+
+\bibitem{Poulain2017}
+L.~Poulain d'Andecy, Fusion formulas and fusion procedure for the Yang--Baxter equation,
+Algebr. Represent. Theory \textbf{20} (2017) 1379. \arx{1307.6808}.
+
+\bibitem{TarasovUvarov2020}
+V.~Tarasov and F.~Uvarov, Duality for Knizhnik--Zamolodchikov and dynamical operators,
+SIGMA \textbf{16} (2020) 035. \arx{1904.07309}.
+
+\bibitem{DalipiFelderGurenkova2026}
+R.~Dalipi, G.~Felder and A.~Gurenkova, Howe duality and dynamical Weyl group,
+Transform. Groups \textbf{31} (2026) 1295. \arx{2208.13055}.
+
+\bibitem{Greenberg}
+M.J.~Greenberg, Rational points in henselian discrete valuation rings,
+Publ. Math. IHES \textbf{31} (1966) 59.
+
+\bibitem{Molev2023}
+A.~Molev, Representations of the super Yangians of types A and C,
+Algebr. Represent. Theory \textbf{26} (2023) 1007. \arx{2110.12784}.
+
+\bibitem{Thaddeus}
+M.~Thaddeus, Complete collineations revisited, \arx{math/9808114}.
+
+\bibitem{CompanionI}
+W.~Zeng,
+\href{https://fresent2.github.io/papers/constant-exterior-reflections/}{\emph{Constant reflections on exterior squares}}, preprint (2026).
+
+\end{thebibliography}
+\end{document}

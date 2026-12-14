@@ -1,0 +1,1450 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{jheppub}
+\usepackage{amsthm}
+\usepackage{mathtools}
+\usepackage{microtype}
+\usepackage{hyperref}
+\makeatletter
+\renewcommand{\@fpheader}{}
+\makeatother
+\renewcommand{\afterLogoSpace}{}
+\renewcommand{\afterProceedingsSpace}{\vspace*{1.1cm}}
+\renewcommand{\afterRuleSpace}{\vspace{24pt}}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,
+ pdfborder={0 0 0},pdfsubject={Conformal field theory and mathematical physics}}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Twist edges and rigidity at fixed spin}
+\author{Wentao Zeng}
+\preprint{13 December 2026}
+
+\abstract{We study the lower edge of the twist support in the
+identical-scalar conformal bootstrap, allowing positive Borel
+measures in the exchanged dimension. In integer dimension $d\geq3$
+and for $(d-2)/2\leq a\leq d/2$, where $a$ is the external dimension,
+a gap of $2a$ in twist at any one even spin at least two forces the
+full Wick four-point function and its block weights. The edges obey
+the Nachtmann inequalities. A crossed exchange of twist $\tau$ with
+nonzero double discontinuity forces a deficit at least
+$cJ^{-\tau}$ at every even spin $J\geq2$. The results remain true
+at higher external dimension if half-twists below $a-1$ have
+bounded spin. Without this restriction a finite progression of
+spins suffices for rigidity. The proof uses a contour with a
+positive crossed-channel measure. A finite interpolation in
+dilations bounds the singular endpoint by the negative terms of
+the direct-channel projection. No isolated trajectory or
+lightcone expansion on the second sheet is assumed.}
+\keywords{Conformal Bootstrap, Conformal Field Theory, Mathematical Physics}
+\hypersetup{pdfauthor={Wentao Zeng},
+  pdftitle={Twist edges and rigidity at fixed spin}}
+\input{mathchars.tex}
+\begin{document}
+\maketitle
+
+\section{Introduction}\label{sec:1}
+
+How much of a scalar four-point function is fixed by the absence
+of low twist at a single spin? For identical external operators of
+dimension $a$, Wick contraction gives twist $2a$ at every even
+spin. The proposal that it is extremal at any prescribed even
+spin $J\geq2$ is discussed in the dispersive bootstrap
+\cite{PSZ,CHMRS}. At large spin, the identity in the crossed
+channel is responsible for the accumulation of twists at $2a$
+\cite{FKPS,KZ,PQR,vR}. Lorentzian inversion \cite{CH} relates
+corrections to this behavior to positive double discontinuities.
+The challenge at fixed spin is to control the sum over exchanges
+and the endpoints of the inversion integrals.
+
+We use the scalar crossing equation with independent cross-ratios
+$z,w$, $u=zw$, $v=(1-z)(1-w)$. In integer dimension $d\geq3$ let
+$\nu=(d-2)/2$ and fix $a\geq\nu$. Our assumptions are
+\begin{align}
+ G(z,w)&=1+\int g_{\Delta,\ell}(z,w)\,d\mu(\Delta,\ell),
+       &\mu&\geq0,\nonumber\\
+ G(z,w)&=(u/v)^a G(1-z,1-w),
+       &0&<z,w<1 .\label{1.1}
+\end{align}
+The blocks are those of unitary highest-weight modules for identical
+scalars \cite{DolanOsborn,DO2,HR}. We take even spins,
+$\Delta\geq\nu$ for scalars, $\Delta\geq\ell+2\nu$ for $\ell>0$,
+with null states removed and any positive normalization. Only
+couplings allowed by the null relations are included.
+We assume a Borel measure and convergence at all real interior
+diagonal points. Radial positivity gives normal convergence
+on the product of the two radial discs, with branches specified
+for the powers. The first pair exchange, which takes $(u,v)$
+to $(u/v,1/v)$, follows from even spin. Define
+\begin{equation}\label{1.2}
+ \theta_J=\inf_{\Delta\in\operatorname{supp}\mu_J}
+               \frac{\Delta-J}{2},\qquad
+ \mu_J=\mu\big|_{\ell=J},\qquad\inf\varnothing=+\infty.
+\end{equation}
+The reference solution is
+\begin{equation}\label{1.3}
+ G_{\rm W}=1+u^a+(u/v)^a .
+\end{equation}
+Its Wick decomposition has half-twists $a+n$, $n\geq0$, and
+includes $n=0$ at every even spin. At $a=\nu$ only $n=0$
+survives \cite{Heemskerk,HV,Moriwaki}.
+
+\begin{theorem}\label{1}
+Assume that the part of the spectrum with
+$(\Delta-\ell)/2<a-1$ has bounded spin. This is automatic for
+$a\leq d/2$. For even $J\geq2$, all supports in \eqref{1.2}
+are nonempty and
+\begin{equation}\label{1.4}
+ \theta_J\leq\theta_{J+2}\leq a,\qquad
+ 2\theta_{J+2}\geq\theta_J+\theta_{J+4}.
+\end{equation}
+If $\theta_J\geq a$ for even one such $J$, then $G=G_{\rm W}$
+and $\mu$ is the Wick measure.
+\end{theorem}
+
+\begin{theorem}\label{2}
+More generally take an integer $m\geq1$ such that the part with
+$(\Delta-\ell)/2<a-m$ has bounded spin. One may always use
+$m=\max(1,\lceil a-\nu\rceil)$. If $G\ne G_{\rm W}$, then for
+every even $J\geq2$,
+\begin{equation}\label{1.5}
+ \min_{0\leq i<m}\theta_{J+4i}
+       =\inf_{\ell\geq J,\ \ell\ {\rm even}}\theta_\ell<a .
+\end{equation}
+Thus a gap at the $m$ indicated spins suffices for rigidity.
+\end{theorem}
+
+\begin{theorem}\label{3}
+Under the assumptions of theorem~\ref{2}, suppose that
+some compact set of labels of twist $\Delta-\ell\leq\tau_0$
+has positive measure and is disjoint from
+$(\Delta-\ell)/2-a\in\mathbb Z$. There exists $c>0$ such that
+\begin{equation}\label{1.6}
+ a-\min_{0\leq i<m}\theta_{J+4i}\ \geq\ c J^{-\tau_0}
+       \qquad (J=2,4,\ldots).
+\end{equation}
+In particular this holds at each single spin in the range of
+theorem~\ref{1}.
+\end{theorem}
+
+The monotonicity and concavity in \eqref{1.4} are familiar
+Nachtmann inequalities \cite{KZ,CH,Kundu}. Our interest is in a
+proof for measures, including support with no bottom atom. The
+power in \eqref{1.6} is suggested by lightcone perturbation
+theory \cite{FKPS,KZ,CH}. The inequality concerns the bottom of
+the entire visible support. It gives neither an asymptotic equality
+nor convergence of this edge to $a$.
+
+We compute positive moments on the second sheet using a contour
+in a radial variable. A negative sign for most of the direct
+plane spins makes information at finitely many spins sufficient.
+The main difficulty is that the two evaluations of the contour
+can diverge separately. We keep a small interval about the
+endpoint out of the direct projection. Crossing and positivity
+bound the missing part in terms of the direct contribution at
+slightly larger distances. The loss can be made arbitrarily small
+on a logarithmic scale. A different kernel retains the exact
+power of $J$ in \eqref{1.6}. All three results concern one
+four-point equation. There is no hypothesis of a stress tensor,
+a discrete spectrum or a completion by other correlators.
+
+A refinement concerns the normalization of the large-spin
+effect. For a primary of twist $\tau$, spin $\ell$, let
+$w_{\tau,\ell}$ be its atomic block weight times the coefficient
+of the plane product with $h=\tau/2$, $t=\tau/2+\ell$.
+In the block convention with leading angular factor
+$C_\ell^\nu(\cos\alpha)/C_\ell^\nu(1)$ this multiplier is
+$(\nu)_\ell/(2\nu)_\ell$. Use zero weight at a missing label.
+
+\begin{theorem}\label{4}
+Let $1/2<a<3/2$ and assume all nonidentity half-twists are
+at least $a-1+\zeta$ for some $\zeta>0$. For each $\tau>0$,
+\begin{equation}\label{1.7}
+ \liminf_{\substack{J\to\infty\\J\ {\rm even}}}
+ J^\tau(a-\theta_J)
+ \ \geq\
+ \frac{\Gamma(a)^2}{\Gamma(a-\tau/2)^2}
+ \sum_{\ell\ {\rm even}} w_{\tau,\ell}
+       \frac{\Gamma(\tau+2\ell)}{\Gamma(\tau/2+\ell)^2}.
+\end{equation}
+At a zero of the reciprocal gamma function read each summand
+as zero. For a divergent sum of positive terms the left side
+is infinite.
+\end{theorem}
+
+The normalization in \eqref{1.7} is that of the leading
+lightcone shift in half-twist \cite{FKPS,KZ,KSS,CH}. The
+inequality does not assume that the exchanged twist is the
+lowest one or that the correction admits a power expansion.
+We use a second projection which is orthogonal at the leading
+Wick power, and apply the conformal Tauberian theorem
+\cite{TQR} to compare a narrow interval of spins with the
+crossed identity. The extra hypothesis of theorem~\ref{4}
+is automatic for $a<1+\nu/2$. It also holds in the
+three-dimensional scalar energy channel with $a<3/2$ and
+no scalar exchange below dimension one.
+
+\section{Two real evaluations of a radial contour}\label{sec:2}
+
+\subsection{Restriction to the plane}
+
+Write $Z(s)=4s/(1+s)^2$ for the inverse of the radial coordinate
+$\rho(z)=z/(1+\sqrt{1-z})^2$. For $0<b<1/8$ put
+\begin{equation}\label{2.1}
+ x=Z(s),\qquad y=Z(b/s),\qquad s=e^\xi .
+\end{equation}
+For a function of two cross-ratios we write
+$Q[s,r]=Q(Z(s),Z(r))$. We first work in the annulus $b<|s|<1$.
+
+Restriction to the plane gives a positive measure $d\pi(h,t)$ with
+\begin{align}
+ G(x,y)&=1+\int k_{2h}(x) k_{2t}(y)\,d\pi(h,t),\nonumber\\
+ k_{2h}(x)&=x^h\,{}_2F_1(h,h;2h;x),\qquad
+ h+t=\Delta+n,\qquad p=h-t\in 2\mathbb Z,\qquad |p|\leq\ell .
+ \label{2.2}
+\end{align}
+Here $n\geq0$ is integral and both exponents belong to
+$(\Delta-\ell)/2+\mathbb Z_{\geq0}$.
+The extreme component $p=\ell$, $n=0$ has positive coefficient.
+
+We recall the representation argument \cite{Hogervorst,PQR}.
+At each energy take the orthogonal complement of the images of
+the two in-plane translations from the preceding level. Adjointness
+makes these vectors primaries of the two commuting global
+conformal algebras. Modulo the images, the level is spanned by
+transverse translations on the original primary. These
+translations have zero plane spin, giving $|p|\leq\ell$.
+The two translation strings have squared coefficients
+$(h)_j^2/(j!(2h)_j)$ and their counterparts with $t$.
+The primary coefficients are squares by reflection. Only even
+plane spins couple to the identical pair. The parity of $n$
+also follows by comparing the leading powers with the positive
+ordinary expansion of the block, whose two powers are in
+$(\Delta-\ell)/2+\mathbb Z_{\geq0}$ \cite{HR,PQR}.
+The extreme coefficient is positive by the leading Gegenbauer
+polynomial. These operations are Borel, for instance by
+subtracting the already determined coefficients at earlier
+levels. The measure inherits convergence from the original
+diagonal by positivity.
+
+The quadratic transformation and Euler formula \cite{DLMF} give
+\begin{align}
+ k_{2h}(Z(s))&=(4s)^h f_h(s^2),\nonumber\\
+ f_h(X)&=\sum_{j\geq0}\frac{(1/2)_j(h)_j}{j!(h+1/2)_j}X^j
+ =\frac{\Gamma(h+1/2)}{\sqrt\pi\,\Gamma(h)}
+ \int_0^1\frac{w^{h-1}\,dw}{\sqrt{1-w}\sqrt{1-Xw}} .
+ \label{2.3}
+\end{align}
+In particular for every $R\in(0,1)$,
+$\int(4R)^{h+t}\,d\pi<\infty$. The next result requires only
+an upper bound on $p$, even if negative spins are unbounded.
+
+\begin{lemma}\label{5}
+Any subsum $Q$ of plane products with $p\leq P$
+continues from the annulus to $\operatorname{Im}s>0$, $|s|>b$.
+For $s>1$ write $Q_+(s,b)$ for the upper boundary value and
+$Q_{\rm I}(s,b)=Q[1/s,b/s]$ for the first sheet. Then
+\begin{equation}\label{2.4}
+ \operatorname{Re} Q_+(s,b)=Q_{\rm I}(s,b).
+\end{equation}
+At infinity $Q=O_b(|s|^P)$ and near $\pm1$ it is at most
+logarithmic. The same estimates hold for one product. A constant
+can be included for $P\geq0$.
+\end{lemma}
+
+\begin{proof}
+Continue $s^h(b/s)^t=b^t s^p$. For $s>1$ only $w<s^{-2}$
+in the Euler integral contributes to the real part. Rescaling
+gives $\operatorname{Re} f_h(s^2+i0)=s^{-2h}f_h(s^{-2})$.
+For $|s|\geq1/2$ the second factor $f_t$ is bounded. The
+gamma ratio in the first is $O_\nu((1+h)^{1/2})$, and replacing
+$w^{h-1}$ by $w^{\nu/2-1}$ bounds the integral uniformly off
+neighborhoods of $\pm1$. For large $|s|$, split at $2/|s|^2$
+and rescale on the first piece. At an endpoint the last half
+is bounded by a constant times
+$\int_0^{1/2} (u|u-\delta|)^{-1/2}du$ with
+$\delta=|1-s^{-2}|$, which is $O(1+|\log\delta|)$.
+On $|s|\geq1/2$ we can bound $b^t |s|^p$ by
+$b^{(h+t)/2}(|s|/\sqrt b)^P$.
+Normal convergence and the boundary estimates follow by
+comparison at a radius strictly between $\sqrt b$ and one.
+The inner annulus handles the rest of the domain.
+\end{proof}
+
+\subsection{The crossed continuation}
+
+The full $G$ continues in the same exterior half-annulus by
+crossing. The two crossed radii are
+\[
+ T(s)=\left(\frac{1-\sqrt s}{1+\sqrt s}\right)^2,\qquad T(b/s).
+\]
+Both have modulus less than one there. Choose logarithms by
+continuation from $b<s<1$. Even plane spin implies
+$G(-\overline s,b)=\overline{G(s,b)}$ in this notation for the
+composed function. This holds first in the annulus and then
+throughout by uniqueness. For large $|s|$ in the right quadrant,
+both $1-|T(s)|$ and $1-|T(b/s)|$ are at least
+$c_b|s|^{-1/2}$. Radial domination followed by real crossing
+bounds the crossed correlator by $O_b(|s|^{2a})$. The prefactor
+is $O_b(|s|^{-2a})$. Thus $G=O_b(1)$ on the large semicircle.
+Near $s=1$ one has $G=O_b(|1-s|^{-2a})$. Reflection treats $-1$.
+
+Put $U=1-x=\tanh^2(\xi/2)$ on the positive real contour.
+For fixed second radius $r\in(0,1)$ write the ordinary crossed
+expansion as
+\begin{equation}\label{2.5}
+ G(1-U,Z(r))=(1-U)^a\int U^{q-a}\,d\sigma_r(q).
+\end{equation}
+The measure is positive. It includes the crossed identity
+$q=0$ with weight $(Z(r)/(1-Z(r)))^a$. A crossed plane product
+contributes $q=h+j$ with positive ordinary series coefficients,
+multiplied by the same weight and $k_{2t}(1-Z(r))$.
+For $s>1$ take $r=b/s$. Continuing once round $U=0$ gives
+\begin{equation}\label{2.6}
+ \mathcal D(s,b)=G_{\rm I}(s,b)-\operatorname{Re}G_+(s,b)
+ =2(1-U)^a\int U^{q-a}\sin^2(\pi(q-a))\,d\sigma_{b/s}(q).
+\end{equation}
+The sine squared is constant on every primary block. This is the
+positive double discontinuity used in Lorentzian inversion
+\cite{CH,CHMRS}. The boundary values here are evaluated by the
+convergent crossed expansion. We have avoided continuation of
+an unrestricted sum of direct-channel blocks term by term to the
+second sheet.
+
+\section{Signs of the plane projections}\label{sec:3}
+
+Fix even $J\geq2$ and write $k=2m-1$, $m\geq1$. We use the
+kernel
+\begin{equation}\label{3.1}
+ K_J(s)=s^{-J}(1-s^{-2})^k,\qquad
+ K_J(s)\,ds=L_J(\xi)\,d\xi,\qquad
+ L_J(\xi)=(2\sinh\xi)^k e^{-(J+k-1)\xi}.
+\end{equation}
+Let $\Gamma$ be the clockwise inner semicircle of radius $1/2$
+from $-1/2$ to $1/2$. For $0\leq \varepsilon<\log 2$ define
+\begin{equation}\label{3.2}
+ I_J^\varepsilon(Q;b)=
+ \int_{s\geq1/2,\ |\log s|>\varepsilon}K_J(s) Q_{\rm I}(s,b)\,ds
+ +\tfrac12\operatorname{Re}\int_\Gamma K_J(s) Q[s,b/s]\,ds ,
+\end{equation}
+when it exists. At $s<1$ take $Q_{\rm I}=Q[s,b/s]$.
+For a plane product one may use $\varepsilon=0$.
+For fixed $\varepsilon>0$ the expression can be summed over any part
+of the plane measure by absolute convergence.
+
+\begin{lemma}\label{6}
+For $Q=k_{2h}(x)k_{2t}(y)$ the full projection $I_J^0(Q;b)$
+vanishes when $p<J$. For $p=J+2l$, $l\geq0$, it equals
+\begin{equation}\label{3.3}
+ \frac\pi2\,4^{h+t}b^t A_h
+  [X^l](1-X)^k D_h(X) f_t(b^2 X),\qquad
+ A_h=\frac{\Gamma(h+1/2)\Gamma(h-1/2)}{\Gamma(h)^2},
+\end{equation}
+where only the terms through $l$ of
+\[
+ D_h(X)=\sum_{i=0}^l
+     \frac{(1/2)_i(1-h)_i}{i!(3/2-h)_i} X^i
+\]
+are used. There is a $b_k>0$ independent of $J,h,t$ such that,
+for $0<b<b_k$, the sign is positive at $l=0,2,\ldots,k-1$
+and negative at every other $l\geq0$.
+\end{lemma}
+
+\begin{proof}
+Close \eqref{3.2} in the upper half-plane with small
+indentations about $\pm1$. The small arcs vanish by
+lemma~\ref{5}, and the real part on the straight pieces
+can use the first sheet. By reflection the answer is minus
+half the real part of the large arc. For $p<J$ the growth
+bound suffices since $p\leq J-2$. For $p\geq J$ the connection
+formula at infinity \cite{DLMF} gives for $f_h(s^2)$ a branch
+beginning with $i A_h s^{-1} D_h(s^{-2})$. The other branch
+is of order $s^{-2h}$ with possible logarithms at resonance.
+Here $h\geq 2l+2$ and $l<h-1/2$, so all coefficients used
+precede the resonance and also follow by the Frobenius recurrence
+in that case. The factor $i$ is fixed by $s$ on the positive
+imaginary axis. Terms before $i/s$ in the integrand are multiples
+of positive odd powers of $s$. Their integrals over the
+semicircle vanish. The integral of $i/s$ is $-\pi$, giving
+\eqref{3.3}. The identity also has zero projection.
+
+Write $d_i=[X^i]D_h$ and $c_l^k=[X^l](1-X)^k D_h$.
+The signs follow from a two-variable beta integral. With
+$d\alpha(v)=dv/(\pi\sqrt{v(1-v)})$,
+\begin{equation}\label{3.4}
+ d_i=C_h\iint (v/w)^i w^{h-1}d\alpha(v)d\alpha(w),\qquad
+ C_h=\sqrt\pi\,\Gamma(h)/\Gamma(h-1/2).
+\end{equation}
+For $l\geq k$ pair $(v,w)$ with $(w,v)$ to get
+\begin{equation}\label{3.5}
+ (-1)^k c_l^k=C_h\iint_{v<w}
+ (w-v)^k (vw)^{l-k}
+ (w^{h-1-2l+k}-v^{h-1-2l+k})\,d\alpha(v)d\alpha(w)>0 .
+\end{equation}
+The formula also holds for even $k$ in this calculation.
+For $l<k$, starting with $k=l$ and using
+$c_l^{k+1}=c_l^k-c_{l-1}^k$ shows strict sign $(-1)^l$,
+with $c_0^k=1$.
+
+For uniformity, the right side of \eqref{3.5} is at least
+$C_k'(l+1)^{-k-2}$ for $l\geq k\geq1$. Restrict to
+\[
+ 1-\frac1{2l}\leq v\leq 1-\frac1{4l},\qquad
+ 1-\frac1{4h}\leq w<1 .
+\]
+Then $w-v\geq1/(8l)$,
+$1-(v/w)^{h-1-2l+k}\geq1/(8l)$ and
+$v^{l-k}w^{h-1-l}$ is bounded below. The first interval has
+measure at least $c/l$ and the second at least $c/\sqrt h$,
+while $C_h\gtrsim\sqrt h$. For $l<k$ the lower bounds follow
+by the recurrence. Also $0<d_i\leq1$ through $l$ because
+$d_i/d_{i-1}=(i-1/2)(h-i)/(i(h-i-1/2))<1$.
+Thus $|c_i^k|\leq 2^k$. For $l\geq k$ only the coefficients
+of $f_t(b^2X)$ of degree at least $l-k+1$ could contribute
+the opposite sign. Their sum is at most $b^{2(l-k+1)}/(1-b^2)$.
+For $l<k$ the nonconstant contribution is $O_k(b^2)$.
+Taking $b_k$ small proves the assertion.
+\end{proof}
+
+The sign calculation is for individual plane products. For
+example, near $\xi=0$ a first-sheet integrand for the whole
+sum can be of order $|\xi|^{k-2a}$. Applying
+lemma~\ref{6} to an unrestricted sum with $k=1$ would
+already cause problems at $a=1$. We next prove an estimate
+that keeps the sign information without this exchange.
+
+\section{Control at the singular endpoint}\label{sec:4}
+
+We first give the interpolation estimate used to compare two
+distances to the endpoint. Positivity is required only for the
+measure, and the coefficients of the logarithms may have either
+sign.
+
+\begin{lemma}\label{7}
+For positive integers $L,m$ let
+\[
+ F(U)=\int_{-m}^\infty U^\lambda\,d\sigma(\lambda)
+       -\sum_{j=0}^{L-1} U^j(a_j+b_j\log U)+E(U),
+\]
+where $\sigma\geq0$ and
+\[
+ |E(U)|\leq C U^L(1+|\log U|).
+\]
+Assume the representation and finiteness up to $2^{2L}V<1$.
+For $0<v\leq1$,
+\begin{equation}\label{4.1}
+ |F(vV)|\leq C_{L,m}v^{-m}(1+|\log v|^{2L})
+ \left(\max_{0\leq i\leq2L}|F(2^i V)|
+       + C V^L(1+|\log V|)\right).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Put $x=2^\lambda$, $s=\log_2 v\leq0$. Interpolate $x^s$
+and its first derivative at $1,2,\ldots,2^{L-1}$, using the
+$L$ powers of two. Let the resulting polynomial of degree
+less than $2L$ be $P_s(x)$. Its coefficients are
+$O_L(1+|s|)$. In the linear combination of dilates
+corresponding to $x^i\mapsto F(2^iV)$, the polynomial reproduces
+the power-log terms at $vV$ exactly, by differentiating in
+$\lambda$. By the Hermite remainder on the interval spanning
+$x$ and the nodes, for $x\geq2^{-m}$,
+\[
+ |x^s-P_s(x)|\leq
+ C_{L,m}v^{-m}(1+|s|^{2L})\,Q(x),\qquad
+ Q(x)=\prod_{j=0}^{L-1}(x-2^j)^2 .
+\]
+Indeed the derivative of order $2L$ is bounded using
+$x^{s-2L}\leq 2^{2mL}v^{-m}$ throughout this interval.
+The integral of $Q(2^\lambda)V^\lambda$ is nonnegative and is
+given by a finite combination of the same samples with the
+logarithms annihilated. Bounding the sample errors and the error
+at $vV$ gives \eqref{4.1}.
+\end{proof}
+
+\subsection{The low part in the two channels}
+
+Let $B$ denote a small positive parameter and use the average
+$\langle f\rangle=B^{-1}\int_B^{2B} f(b)\,db$.
+Split the direct plane measure at spin $J$,
+\begin{equation}\label{4.2}
+ G=G_{<J}+H,\qquad H=\int_{p\geq J} k_{2h} k_{2t}\,d\pi .
+\end{equation}
+Here $G_{<J}$ includes the identity and all negative plane spins.
+It has zero real discontinuity by lemma~\ref{5}.
+In the crossed expansion \eqref{2.5}, let $C$
+be the part with $q<a-m$, including the identity whenever
+$0<a-m$. For $q\geq a-m$ denote the corresponding part of
+\eqref{2.6} by $\mathcal D_{\geq}$. Define the regular
+moments
+\begin{equation}\label{4.3}
+ D_J(B)=\left\langle\int_1^\infty K_J(s)
+                   \mathcal D_{\geq}(s,b)\,ds\right\rangle .
+\end{equation}
+For fixed $B$ these are finite nonnegative moments of one
+measure, in the variable $s^{-2}$. In particular
+$D_{J+2}^2\leq D_J D_{J+4}$. At the endpoint write
+$\lambda=q-a+m\geq0$. The possible singular factor times the
+sine squared is bounded in the integral by a multiple of
+$\int_0^{c}\xi^{2\lambda-1}\sin^2(\pi\lambda)\,d\xi$,
+uniformly finite down to $\lambda=0$. Large $q$ are controlled
+by comparison at a fixed larger $U$. The large $s$ end is
+bounded by twice the first sheet.
+
+The hypothesis of theorem~\ref{2} implies that all plane
+products entering $C$ have bounded $h,t$, since $h\leq q$
+and $|p|$ is bounded there. Only boundedly many ordinary
+descendants in the first variable occur. Hence for $r$ small,
+\begin{equation}\label{4.4}
+ |C(1-U,Z(r))|\leq C_1(1-U)^a U^{-a}
+                       r^a(1+|\log r|),\qquad 0<U<1.
+\end{equation}
+This follows from the zero-balanced hypergeometric expansion
+of $k_{2t}(1-Z(r))$ and finiteness of the plane measure in a
+compact set. Near the endpoint this bound holds with absolute
+values on the small complex arc as well, with $r=b e^{-\xi}$
+and the continued logarithms.
+
+For the direct low part and every integer $L\geq1$ one has
+\begin{equation}\label{4.5}
+ (1-U)^{-a}G_{<J}(1-U,Z(r))=
+ \sum_{j=0}^{L-1}U^j(A_j(r)+B_j(r)\log U)
+       +O_{J,L}(U^L(1+|\log U|))
+\end{equation}
+uniformly for small positive $r$. To see uniformity even for
+unbounded $h$, use \cite{DLMF}
+\begin{align}
+ k_{2h}(1-U)&=\frac{\Gamma(2h)}{\Gamma(h)^2}(1-U)^h
+       \sum_{i\geq0}\frac{(h)_i^2}{i!^2}
+       U^i(2\psi(i+1)-2\psi(h+i)-\log U).
+ \label{4.6}
+\end{align}
+For $|U|\leq r_0^2$ with $r_0<1/4$, the two analytic
+coefficients of $1,\log U$ are bounded by $C K^h$ for
+constants $C,K$ depending on $a,\nu,r_0$. Indeed the digammas
+cost at most $C_\nu(1+h+i)$, and the sum without this factor
+is bounded by $(1-r_0)^{-2h}$ using the square of a binomial
+series. One may enlarge $r_0$ slightly to absorb $i$.
+The other factor is $O((4r)^t)$ and $h\leq t+J-2$.
+Taking $r$ sufficiently small gives uniform summability by
+\eqref{2.3}. Taylor estimation of the two analytic parts
+on a smaller disc proves \eqref{4.5}.
+
+\subsection{Comparison with a cut contour}
+
+Fix $c_0\in(0,\log 2)$ and put
+\begin{equation}\label{4.7}
+ \mathcal N_J(\varepsilon,B)=\int_\varepsilon^{c_0}\xi^{k+1}
+                 H[\exp(-\xi),4B]\,d\xi .
+\end{equation}
+
+\begin{proposition}\label{8}
+For every sufficiently small $\kappa>0$, one can choose
+$\delta>0$ so that, with $\varepsilon=B^\delta$, for each $\eta>0$,
+\begin{equation}\label{4.8}
+ \left|D_J(B)-\langle I_J^\varepsilon(H;b)\rangle\right|
+ \leq\eta\,\mathcal N_J(\varepsilon,B)+O_{\kappa,\eta,J}(B^{a-\kappa}).
+\end{equation}
+The same $\delta$ works for all fixed spins. Implicit constants
+may depend on the solution.
+\end{proposition}
+
+\begin{proof}
+Set $R=H-C$, using the low crossed subtraction locally
+in \eqref{2.5}. For the moment regard the second
+radius $r$ as independent of $\xi$. By \eqref{4.5},
+$(1-U)^{-a}R(1-U,Z(r))$ satisfies lemma~\ref{7}.
+Its positive part in that lemma is exactly the crossed measure
+with $q\geq a-m$. Fix a large $A>2$ and put
+$V=\tanh^2(A\varepsilon/2)$. At each of the sample points $2^iV$,
+using $B/2\leq r\leq4B$, positivity in the direct variables
+and \eqref{4.4} give the bound
+\[
+ C_L\left(H[\exp(-A\varepsilon),4B]+B^a(1+|\log B|)V^{-a}\right)
+\]
+for the absolute value of the interpolated function. Take $B$
+small enough to put all these points in the neighborhood of
+\eqref{4.5}. Thus, for $0<\xi<\varepsilon$, $U=\tanh^2(\xi/2)$,
+\begin{align}
+ |R[\exp(-\xi),r]|
+ &\leq C_{L,m}(A\varepsilon/\xi)^{2m}
+     (1+\log^{2L}(A\varepsilon/\xi))\,M ,\nonumber\\
+ M&=H[\exp(-A\varepsilon),4B]+B^a(1+|\log B|)V^{-a}
+                         +V^L(1+|\log V|).
+ \label{4.9}
+\end{align}
+All constants here may be taken independent of $A$ once $A\varepsilon$
+is sufficiently small.
+
+The contour uses $r=b e^{-\xi}$ and $r=b e^\xi$ on the two
+sides of the endpoint. After the average in $b$, their difference
+gains a power of $\xi$. Indeed, for any bounded $f$ on
+$[B/2,4B]$ and $\gamma=J+k-1$,
+\begin{equation}\label{4.10}
+ \big|\langle e^{-\gamma\xi} f(b e^{-\xi})
+       -e^{\gamma\xi} f(b e^\xi)\rangle\big|
+ \leq C_\gamma \xi\sup |f|.
+\end{equation}
+Changing variables gives intervals whose symmetric difference
+has length $O(B\xi)$, with Jacobians differing by $O(\xi)$.
+Use this with $f(r)=R[\exp(-\xi),r]$ and the odd factor
+$(2\sinh\xi)^k$ in \eqref{3.1}. The integral over
+$0<|\xi|<\varepsilon$, paired before taking the limit, is bounded by
+\begin{equation}\label{4.11}
+ C_{L,m,J} (A\varepsilon)^{2m} \varepsilon(1+\log^{2L} A) M ,
+\end{equation}
+since $k+1=2m$. The first summand in $M$ times
+$c(A\varepsilon)^{2m+1}$ is bounded by $\mathcal N_J(\varepsilon,B)$, by integrating
+on $[A\varepsilon/2,A\varepsilon]$ and using radial monotonicity of $H$.
+The factor $(1+\log^{2L}A)/A$ can be made arbitrarily small.
+
+For precision, the contour identity leading to this paired
+integral is as follows. Write $\mathcal A_\varepsilon(Q)$ for the real
+part of the clockwise integral of
+$L_J(\xi)Q_+(\xi,b)\,d\xi$ from $-\varepsilon$ to $\varepsilon$ on the upper
+semicircle in $\xi$. Apply Cauchy's theorem to $H$ with
+indentations of radius $\varepsilon'<\varepsilon$ in the logarithmic coordinate,
+using the reflected indentation near $-1$. The large arc
+vanishes by lemma~\ref{5} and the bound for $G$.
+By \eqref{2.4} its real discontinuity is that of $G$.
+The result is
+\[
+ \int_{\exp(\varepsilon')}^\infty K_J\mathcal D\,ds=
+          I_J^{\varepsilon'}(H;b)+\mathcal A_{\varepsilon'}(H).
+\]
+Deform the small arc for $C$ alone from $\varepsilon'$ to $\varepsilon$. Its
+straight pieces have real part $C_{\rm I}$ on the left and
+$C_{\rm I}-\mathcal D_{<}$ on the right, with
+$\mathcal D_{<}=\mathcal D-\mathcal D_{\geq}$. This gives
+\begin{align}
+ D_J(B)-\langle I_J^\varepsilon(H;b)\rangle
+ &=\lim_{\varepsilon'\downarrow0}\left\langle
+   \int_{\varepsilon'<|\xi|<\varepsilon} L_J(\xi)R_{\rm I}(\xi,b)\,d\xi\right\rangle
+   \nonumber\\[-2pt]
+ &\quad+\left\langle\mathcal A_{\varepsilon}(C)-
+          \int_{\exp(\varepsilon)}^\infty K_J\mathcal D_{<}\,ds\right\rangle .
+ \label{4.12}
+\end{align}
+Here the real part of the small arc integral for $R$
+tends to zero. For fixed $B$, the direct low part is logarithmic.
+In the remaining crossed expansion the arc integral for
+$q>a-m$ is $O_B((\varepsilon')^{2(q-a+m)})$ for each power, with
+domination from a fixed larger radius. In the borderline term
+$q=a-m$ the leading differential is a real multiple of
+$d\xi/\xi$, so its integral is purely imaginary. This also
+proves the assertion for a continuous measure accumulating at
+the borderline. For complex $r=b e^{-\xi}$ in this argument,
+the second crossed blocks are bounded using a compact subdisc
+of their ordinary convergence domain, uniformly for
+$b\in[B,2B]$ at fixed $B$.
+
+By \eqref{4.4} the last line of \eqref{4.12}
+costs at most $O_J(B^a(1+|\log B|) \varepsilon^{-2a})$, including the
+integrable large $s$ end. Choose $0<\delta<\kappa/(4a)$,
+then $L$ so that $2L\delta>a$, and finally $A$ large enough
+for the first term of \eqref{4.11}. The other terms
+there and the last line of \eqref{4.12} are
+$O(B^{a-\kappa})$. This proves \eqref{4.8}.
+\end{proof}
+
+\section{From the contour to twist edges}\label{sec:5}
+
+\subsection{Comparison of the direct terms}
+
+Put $T=a+1$ and
+\begin{equation}\label{5.1}
+ P_l(B)=\int_{p=l,\ t\leq T}4^{h+t}B^t\,d\pi,\quad
+ S_J(B)=\sum_{i=0}^{m-1}P_{J+4i}(B),\quad
+ E_B=B^{a-\kappa}.
+\end{equation}
+Here $l$ is a plane spin. For any even $p\geq J$ use
+$Q_{h,t}=k_{2h}(x)k_{2t}(y)$, and define the nonnegative number
+\[
+ W_{h,t}=\int_{\varepsilon}^{c_0}\xi^{k+1}
+              Q_{h,t}[\exp(-\xi),4B]\,d\xi .
+\]
+Let $N_J(B)$ be its integral against $d\pi$ on $t\leq T$ and
+all even $p\geq J$ except $J,J+4,\ldots,J+4(m-1)$.
+Use the same cutoff $\varepsilon=B^\delta$ for all spins.
+
+\begin{lemma}\label{9}
+For every small $\kappa>0$, with $\delta$ as in
+proposition~\ref{8} and all sufficiently small $B$, one has
+\begin{align}
+ D_J+N_J&\lesssim S_J+E_B,\qquad
+ S_J\lesssim D_J+N_J+E_B,\label{5.2}\\
+ P_p&\lesssim_p N_J\qquad
+  (p\geq J\text{ fixed and included in } N_J).\nonumber
+\end{align}
+For $m=1$ also
+$N_J\lesssim P_{J+2}+N_{J+2}$.
+Constants need not be uniform in $J$.
+\end{lemma}
+
+\begin{proof}
+Terms with $t>T$ in \eqref{3.2} and \eqref{4.7}
+cost $O(B^T\varepsilon^{-2a})=O(E_B)$. Indeed comparison of
+the second radius with a fixed interior one gives $O(B^T)$
+by positivity. The first radius off the omitted interval
+then costs at most $O(\varepsilon^{-2a})$ by real crossing.
+The inner semicircle is bounded by the same comparison and
+the kernel is integrable at infinity.
+
+For $p$ in any fixed finite set and $t\leq T$, both $h,t$
+vary over compact sets away from zero.
+The omitted first-sheet interval in a product projection costs
+$O(4^{h+t}B^t\varepsilon^{k+1}(1+|\log\varepsilon|))$
+by \eqref{4.6}. Consequently by lemma~\ref{6}
+the averaged cut projection has the stated sign and absolute
+value comparable to $4^{h+t}B^t$, for $B$ sufficiently small.
+On this same set $W_{h,t}\asymp4^{h+t}B^t$ by positivity and
+the integrable logarithm.
+
+For all larger $p$ a direct estimate suffices. On
+$\varepsilon<\xi<\log 2$ the paired integrand is
+\begin{equation}\label{5.3}
+ (2\sinh\xi)^k k_{2h}(Z(e^{-\xi}))
+ \left(e^{-\gamma\xi} k_{2t}(Z(be^{-\xi}))
+      -e^{\gamma\xi} k_{2t}(Z(be^\xi))\right),
+ \qquad \gamma=J+k-1 .
+\end{equation}
+It is negative, and minus the expression in parentheses is
+comparable to $\xi(4B)^t$ uniformly for $t\leq T$.
+This follows from monotonicity for the lower bound and the
+bounded logarithmic derivative in the second radius for the
+upper bound. Hence on $(\varepsilon,c_0)$ the absolute integral
+is comparable to $W_{h,t}$.
+All other pieces of \eqref{3.2}, including the inner
+semicircle and the remaining paired interval, cost at most
+\[
+ C_{J,T}\,4^{h+t}B^t\exp(-c_0 h).
+\]
+Here $|f_h|$ is bounded away from the unit circle by its power
+series. On the other hand integration over
+$[c_0/4,c_0/2]$ gives
+$W_{h,t}\gtrsim 4^{h+t}B^t\exp(-c_0 h/2)$.
+The cut projection for large $p$ is therefore negative with
+absolute value comparable to $W_{h,t}$, uniformly in $B$.
+
+It follows that $\mathcal N_J\lesssim S_J+N_J+E_B$.
+The averaged projection is a difference of positive quantities
+comparable to $S_J$ and $N_J$, up to $O(E_B)$.
+Taking $\eta$ small in \eqref{4.8} and using $D_J\geq0$
+gives both inequalities in \eqref{5.2}. The remaining claims
+follow from the fixed-spin comparison for $W_{h,t}$ and the
+fact that for $m=1$ the sum defining $N_J$ differs from
+$N_{J+2}$ just by $p=J+2$.
+\end{proof}
+
+\subsection{Returning to the original spins}
+
+Write $\varphi_p$ for the infimum of $t$ in the plane support
+at spin $p$, with value $+\infty$ for empty support. Then
+\[
+ \lim_{B\downarrow0}\frac{\log(P_p(B)+E_B)}{\log B}
+       =\min(\varphi_p,a-\kappa).
+\]
+This follows by comparison at fixed $B$ in one direction and
+restriction to any interval just above the infimum in the other.
+By lemma~\ref{9}, for every fixed even $p\geq J$,
+$P_p\lesssim_p S_J+E_B$. Passing to exponents and then letting
+$\kappa\downarrow0$ gives
+\begin{equation}\label{5.4}
+ \min\left(a,\inf_{p\geq J}\varphi_p\right)
+       =\min\left(a,\min_{0\leq i<m}\varphi_{J+4i}\right).
+\end{equation}
+All spin indices here and below are even. The infimum on the
+left before capping is $\Theta_J=\inf_{\ell\geq J}\theta_\ell$.
+Indeed $|p|\leq\ell$, $t\geq(\Delta-\ell)/2$ and the extreme
+component at spin $\ell$ has positive coefficient.
+Moreover at any fixed $p\geq J$ the parents with $\ell>p$
+have $t\geq\Theta_J+1$ because
+$2t=\Delta+n-p$. Thus if $\Theta_J<a$, a plane spin attaining
+the minimum on the right must have original edge
+$\theta_p=\Theta_J$. In particular no assumption about a
+lowest eigenvector is needed. This proves
+\begin{equation}\label{5.5}
+ \min(a,\Theta_J)=\min\left(a,\min_{0\leq i<m}\theta_{J+4i}\right).
+\end{equation}
+
+For $m=1$ the capped plane edges are hence the capped primary
+edges and are nondecreasing. To prove concavity, set
+$X_J=P_J+E_B$. From the moment inequality for $D_J$ and
+lemma~\ref{9},
+\begin{align}
+ X_{J+2}&\lesssim X_J,\qquad D_J\lesssim X_J,\nonumber\\
+ X_{J+2}&\lesssim D_{J+2}+P_{J+4}+N_{J+4}+E_B
+      \lesssim \sqrt{X_J X_{J+4}}+X_{J+4}
+      \lesssim \sqrt{X_J X_{J+4}}.
+ \label{5.6}
+\end{align}
+Taking logarithmic exponents and then $\kappa\downarrow0$
+gives \eqref{1.4} for the capped edges. The next section
+removes the caps.
+
+\section{Determination of the function and its measure}\label{sec:6}
+
+\begin{proposition}\label{10}
+If $\Theta_J\geq a$ for any even $J\geq2$, the solution
+is \eqref{1.3} with its Wick weights.
+\end{proposition}
+
+\begin{proof}
+For this argument choose a new odd $k>2a-1$ in
+\eqref{3.1}. The straight integral is now absolutely
+convergent on both sheets. The indentation vanishes by the
+endpoint bound for the full sum. Hence
+\begin{equation}\label{6.1}
+ I_J^0(G;b)=\int_1^\infty K_J(s)\mathcal D(s,b)\,ds\geq0 .
+\end{equation}
+On the left one can sum \eqref{3.3} by first interchanging
+in \eqref{3.2}, where absolute convergence follows from
+radial positivity and integrability of $|K_J|G_{\rm I}$.
+By lemma~\ref{6} only finitely many plane spins can
+contribute positively. At each, $t\geq a$ by the parent spin
+bound. The coefficient factors in \eqref{3.3} are bounded
+for fixed $k$, since $A_h\leq2$ at $h\geq2$ by log convexity
+of $\Gamma$. Comparison at a fixed larger $b$ therefore gives
+$I_J^0(G;b)=O_J(b^a)$.
+
+Restrict the right side of \eqref{6.1} to $2<s<3$.
+The crossing prefactor divided by $b^a$ has a strictly positive
+limit there. For every nonidentity primary at least one plane
+product grows as a positive constant times $\log(1/b)$ by
+\eqref{4.6} in the second crossed variable. Divide by
+$b^a\log(1/b)$ and use Fatou's lemma in $s$ and the primary
+label. Positivity gives
+\begin{equation}\label{6.2}
+ \frac{\Delta-\ell}{2}-a\in\mathbb Z
+                     \quad\mu\text{-almost everywhere}.
+\end{equation}
+
+It remains to remove the possible negative shifts and fix
+the weights. Put $R(z,w)=(zw)^{-a}(G-G_{\rm W})$.
+Its powers near zero in either variable are integers bounded
+below by a fixed $-M$. With $w\in(0,1)$ fixed, the normally
+convergent radial series gives a single-valued function in
+the plane cut at $[1,\infty)$ with at most a pole of order
+$M$ at zero. Crossing $R(z,w)=R(1-z,1-w)$ fills the cut
+except for a possible pole at one. In
+$\operatorname{Re}z\leq1/2$ and for large $|z|$ one has
+$1-|\rho(z)|\gtrsim |z|^{-1/2}$. Majorizing by real radii
+and then crossing gives $|G(z,w)|=O_w(|z|^a)$ and the
+same for $G_{\rm W}$. The other half-plane follows by crossing.
+Consequently $R$ is bounded at infinity and is a linear
+combination of $1,z^{-j},(1-z)^{-j}$ for $1\leq j\leq M$.
+Evaluating at a basis of interior interpolation points shows
+that its coefficients are rational in $w$ as well.
+
+If there were a most negative shift $-j$, $j>0$, the
+coefficient of $z^{-j}$ would be a nonempty positive sum
+of $w^{-a}k_{\Delta+\ell}(w)$ at $\Delta-\ell=2a-2j$.
+Only the extreme plane component can contribute at the
+lowest power. The sum is finite because only spins below
+$J$ occur there. Its logarithmic singularity at one
+contradicts rationality. Hence $R$ is constant. First pair
+exchange sends $u^a$ to $(u/v)^a$, forcing the constant to
+vanish. The labels on \eqref{6.2} are locally finite
+by unitarity. Comparing successive lowest radial powers and
+the independent leading Gegenbauer polynomials fixes all
+primary weights uniquely.
+\end{proof}
+
+For any different solution every $\Theta_J$ is strictly below
+$a$, so \eqref{5.5} proves theorem~\ref{2}.
+For $m=1$ no caps survive in \eqref{5.6}. In the Wick
+case the edges are identically $a$. This completes the proof
+of theorem~\ref{1}.
+
+One can also use this argument to exclude positive homogeneous
+solutions with the same gap. If the coefficient of the identity
+in \eqref{1.1} is zero, carry out the proof with zero
+in place of $G_{\rm W}$. The difference still has rational
+powers after removing $(zw)^a$, and pair exchange forces the
+function to vanish. All estimates up to \eqref{5.5}
+apply unchanged. In particular, for $a\leq d/2$ every nonzero
+positive homogeneous solution must have half-twist strictly
+below $a$ at \emph{every} even spin at least two.
+
+\section{A bound with the power of spin}\label{sec:7}
+
+We prove theorem~\ref{3}. Use again any odd integer
+$k>2a-1$ and the uncut identity \eqref{6.1}. Form a
+positive linear combination of the moments with kernel
+\begin{equation}\label{7.1}
+ K^{[J]}(s)=s^{-J}(1-s^{-2})^k
+ \left(\sum_{i=0}^{J-1}s^{-2i}\right)^{k+1}
+       =s^{-J}\frac{(1-s^{-2J})^{k+1}}{1-s^{-2}} .
+\end{equation}
+Call the corresponding moment $I^{[J]}$. At small $b$,
+lemma~\ref{6} permits us to retain for an upper bound
+only $J\leq p\leq(2k+3)J$. For $p=J+2l$ the new coefficient
+in \eqref{3.3} is
+\[
+ [X^l](1-X^J)^k (1+X+\cdots+X^{J-1}) D_h(X) f_t(b^2 X).
+\]
+Through $l$ one has $d_i\leq2/\sqrt{i+1}$, since
+$\binom{2i}i4^{-i}\leq1/\sqrt{i+1}$ and the additional factor
+$\prod_{j=1}^i(h-j)/(h-j-1/2)$ is at most
+$\exp(i/(2h-2i-1))\leq2$. A sum of at most $J$ consecutive
+$d_i$ is at most $4\sqrt J$. The whole coefficient is
+$O_k(\sqrt J)$.
+
+For use below we record a bound for a wider interval.
+For fixed $c>1$ and $r\in(0,1)$,
+\begin{equation}\label{7.2}
+ \int_{J\leq p\leq cJ}4^{h+t} r^t\,d\pi
+                         \ \lesssim_{c,r}\ J^{2a-1/2}.
+\end{equation}
+Take $R=\exp(-c'/J)$ with $c'>0$ small enough that $r/R<1$
+uniformly. In $G[R,r/R]$ the radial monomial is $4^{h+t}R^p r^t$
+with $R^p$ bounded below. The first Euler factor is
+$\gtrsim_{c'}\sqrt J$, using
+$(h)_i/(h+1/2)_i\geq\exp(-i/(2h))$ in its series.
+Crossing gives $G[R,r/R]=O_r(J^{2a})$. This proves
+\eqref{7.2}. Since $t\geq\Theta_J$ on this interval, we
+obtain for small $b$
+\begin{equation}\label{7.3}
+ I^{[J]}\lesssim_k J^{2a} b^{\Theta_J}.
+\end{equation}
+
+For a lower bound restrict to
+$1+1/J\leq s\leq1+2/J$. Here $K^{[J]}\gtrsim_k J$,
+$1-x\gtrsim J^{-2}$, $y\leq4b$, and
+$xy/((1-x)(1-y))\gtrsim bJ^2$. Keep the specified compact set
+of exchanges and only the extreme plane product with the smaller
+exponent on $1-x$. Its second factor is bounded below by a
+positive constant times $\log(1/b)$ by \eqref{4.6}.
+The bound is uniform on compact exponent sets disjoint from
+zero. One may also restrict the set to a positive-measure part
+where the extreme coefficient is bounded below. Thus
+\begin{equation}\label{7.4}
+ I^{[J]}\gtrsim J^{2a-\tau_0} b^a\log(1/b).
+\end{equation}
+The hypotheses preclude the Wick solution.
+Choose $b=\exp(-C J^{\tau_0})$ with $C$ sufficiently large.
+The ratio of \eqref{7.4} and \eqref{7.3} forces
+$C J^{\tau_0}(a-\Theta_J)\geq1$.
+Now use theorem~\ref{2} to obtain \eqref{1.6}.
+
+\section{A projection with an exact leading zero}\label{sec:8}
+
+We now impose the hypotheses of theorem~\ref{4}.
+For $\lambda=\nu-1/4$, $\gamma=J+\lambda$, consider
+\begin{equation}\label{8.1}
+ \mathcal K_J(s)=s^{-J}(1-s^{-2}) f_\gamma(s^{-2}) .
+\end{equation}
+This kernel is real positive for $s>1$ and has a cut for
+$0<s<1$. Continue it in the upper half-plane by
+\eqref{2.3}. Denote by $\mathcal I_J(Q;b)$ the analogue
+of \eqref{3.2} with this kernel and $\varepsilon=0$, taking
+the real part throughout and pairing the two sides of one by
+$s\mapsto1/s$ before integration.
+
+\begin{lemma}\label{11}
+Both $\mathcal I_J(G;b)$ and $\mathcal I_J(G_{\rm W};b)$
+can be evaluated by integration of the individual plane
+projections. Their difference equals
+\begin{equation}\label{8.2}
+ \int_1^\infty\mathcal K_J(s)\,
+        \mathcal D_{\rm nonid}(s,b)\,ds ,
+\end{equation}
+where $\mathcal D_{\rm nonid}$ is \eqref{2.6} without
+the crossed identity.
+\end{lemma}
+
+\begin{proof}
+The real-part identity for $f_\gamma$ in lemma~\ref{5}
+gives the paired real integral near one with integrand
+\[
+ \mathcal K_J(s)\left\{
+ Q[1/s,b/s]-s^{-2\lambda}Q[1/s,bs]\right\},\qquad s>1.
+\]
+For the full sum the integral of the absolute value of the
+bracket over the individual terms is
+$O_{J,b}((s-1)^{1-2a})$. In fact the difference without the
+factor $s^{-2\lambda}$ has a common sign by positivity, and a
+logarithmic derivative in the second radius is bounded by
+comparison at a fixed larger radius. Real crossing controls
+the first radius by $O_b((s-1)^{-2a})$. The kernel is
+$O_J((s-1)(1+|\log(s-1)|))$, giving integrability for
+$a<3/2$. The remaining pieces are absolutely summable.
+This justifies termwise evaluation on the first sheet.
+
+For the contour of $G-G_{\rm W}$ the identities cancel in
+the crossed channel. With
+$\zeta'=\min(1,\zeta)>0$, the difference near one on the
+upper arc is $O_b(|s-1|^{-2+2\zeta'})$ by
+\eqref{2.5} and normal convergence.
+The kernel therefore kills the small arc. The large arc
+vanishes as before. On $s<1$ the first-sheet function is
+real, so the straight piece uses the real part of the kernel.
+On $s>1$ only nonidentity exchanges of $G$ contribute to
+the difference of real parts. This proves
+\eqref{8.2}.
+\end{proof}
+
+The projection of a plane product vanishes at $p<J$ as before.
+For $p=J+2l$ its value is \eqref{3.3} with the coefficient
+replaced by
+\begin{equation}\label{8.3}
+ [X^l](1-X) f_\gamma(X) D_h(X) f_t(b^2X).
+\end{equation}
+Indeed the product has only logarithmic endpoint growth and
+the same outer arc argument applies, now expanding the extra
+factor at infinity. We need both a sign and a bound on the
+leakage from $l>0$.
+
+\begin{lemma}\label{12}
+At $l=0$ the coefficient \eqref{8.3} is one. At
+$l\geq1$, $t\geq\nu$, it is nonpositive if $0<b<c/J$ for
+a fixed $c>0$. Its absolute value in that range is at most
+\begin{equation}\label{8.4}
+ C\,\frac{(1+t)\sqrt J}{(J+l)^{5/2}}
+                  \left(1+\log(1+l/J)\right).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $F_i=[X^i]f_\gamma(X)$, $v_i=F_{i-1}-F_i>0$ and
+\[
+ c_l(h)=[X^l](1-X) f_\gamma(X)D_h(X)
+   =d_l(h)-\sum_{i=1}^l v_i d_{l-i}(h).
+\]
+At $h_0=\gamma+2l$ one has $c_l(h_0)=0$. To verify this use
+the two formal solutions $k_{2\gamma}(x)$ and $k_{2(1-h_0)}(x)$
+with their respective eigenvalues for
+$x^2\partial_x(1-x)\partial_x$. The coefficient of $x^{-1}$
+in their product times $x^{-2}$ is zero by formal integration
+by parts and distinct eigenvalues. The combined powers are
+integral, so total derivatives have zero residue. Substituting
+$x=Z(u)$ gives $(1-u^2)du/(4u^2)$ for $dx/x^2$ and precisely
+the asserted coefficient up to a nonzero constant. The second
+formal series is needed only through relative degree $2l$ in
+$u$, before any resonance, so the calculation also applies at
+resonance.
+
+For $1\leq i\leq l$ the ratios $R_i(h)=d_{l-i}(h)/d_l(h)$
+satisfy
+\[
+ \frac{d}{dh}\log R_i(h)=
+  \sum_{j=l-i+1}^l\frac1{2(h-j)(h-j-1/2)}>0 .
+\]
+Here $h=h_0+t-\lambda\geq h_0+1/4$. Thus
+$-c_l(h)=d_l(h)\sum v_i(R_i(h)-R_i(h_0))>0$.
+The term $i=1$ alone, integrating over $[h_0,h_0+1/4]$,
+gives
+\begin{equation}\label{8.5}
+ -c_l(h)\gtrsim \frac1{\sqrt{l+1}\,(J+l)^2}.
+\end{equation}
+We used $v_1\geq1/2$, $R_1(h_0)\geq1$ and
+$d_l(h)\geq\binom{2l}l 4^{-l}$.
+The upper bound from the same derivative is
+\[
+ -c_l(h)\lesssim
+ \frac{t-\lambda}{(J+l)^2}\sum_{i=1}^l i v_i d_{l-i}(h).
+\]
+In this sum $i v_i\leq F_{i-1}$ by the explicit ratio in
+\eqref{2.3}. The gamma ratios there give
+$F_{i-1}\lesssim i^{-1/2}\min(1,\sqrt{J/i})$.
+Since $d_{l-i}\leq2/\sqrt{l-i+1}$, the sum is $O(1)$ for
+$l\leq J$. For $l>J$ split at $l/2$. In the first half sum
+$F_{i-1}$ and in the second sum $d_{l-i}$, giving
+$O(\sqrt{J/l}(1+\log(l/J)))$. This proves \eqref{8.4}
+for $c_l$.
+
+In the convolution with $f_t(b^2X)$ only the last term can
+have positive sign, and it is at most $b^{2l}$. It is smaller
+than \eqref{8.5} uniformly for $b<c/J$ with $c$
+small enough. For the other terms of degree $i$ from $f_t$,
+use the same upper bound with $l-i$ and $t+2i$ in place
+of $l,t$. Since $(J+l)/(J+l-i)\leq1+i$, the resulting
+polynomial losses in $i$ are summable against $b^{2i}$.
+This proves the lemma.
+\end{proof}
+
+Define the positive spin contribution
+\begin{equation}\label{8.6}
+ \mathcal P_J(G;b)=\frac\pi2\int_{p=J}
+             4^{h+t}b^t A_h\,d\pi .
+\end{equation}
+Since $t\geq\nu$ at positive plane spins, lemma~\ref{12}
+gives $\mathcal I_J(G;b)\leq\mathcal P_J(G;b)$.
+For the Wick solution all $t\geq a$. On $L\leq p\leq2L$,
+by \eqref{7.2} with a fixed interior $r$ and
+$(1+t)b^t\lesssim_a b^a r^t$ for $b<r/2$, the total error
+from $p>J$ is at most
+\[
+ C b^a\sqrt J\, L^{2a-3}(1+\log(L/J)).
+\]
+Summing over $L=2^n J$ gives $O(b^a J^{2a-5/2})$ precisely
+in the range $a<3/2$.
+
+The leading plane weights at $t=a$, $p=J$ of $G_{\rm W}$
+are $2(a)_J^2/(J!(2a+J-1)_J)$ for even $J$.
+Indeed the coefficient of $y^a$ is $x^a+(x/(1-x))^a$.
+The expansion of $x^a$ in $k_{2(a+n)}$ has coefficients
+$(-1)^n(a)_n^2/(n!(2a+n-1)_n)$, by applying the same Casimir
+as above and comparing the coefficient at the next power.
+The Pfaff transformation cancels the odd terms and doubles
+the even ones in the sum. Using Stirling's formula in
+\eqref{8.6} therefore gives
+\begin{align}
+ \mathcal I_J(G_{\rm W};b)&\geq
+        (1-O(1/J))\,B_a\, b^a J^{2a-3/2},\nonumber\\
+ B_a&=\frac{2^{2a+2}\pi^{3/2}}{\Gamma(a)^2}.
+ \label{8.7}
+\end{align}
+The bound is uniform at $0<b<c/J$.
+Together with lemma~\ref{11} this calibrates the
+projection by the crossed identity.
+
+\section{The lightcone coefficient as a lower bound}\label{sec:9}
+
+We prove theorem~\ref{4}. Fix finitely many atomic
+exchanges of twist $\tau$ and let $C_\tau$ denote the
+corresponding finite sum on the right of \eqref{1.7},
+including the common factor. Write
+$D_\tau$ for just the contributions of their extreme products
+to $\mathcal D_{\rm nonid}$. Assume the common factor is nonzero.
+Then for $b\to0$ and even $J\to\infty$,
+\begin{equation}\label{9.1}
+ \liminf
+ \frac{\int_1^\infty \mathcal K_J(s)D_\tau(s,b)\,ds}
+ {B_a b^a J^{2a-3/2-\tau}\log(1/b)}
+ \ \geq\ C_\tau .
+\end{equation}
+
+To see this put $s=\exp(x'/J)$, $x'>0$. For fixed $x'$ the
+large-parameter limit of \eqref{2.3} gives
+\begin{equation}\label{9.2}
+ \frac{f_\gamma(e^{-2x'/J})}{\sqrt J}\longrightarrow
+ \frac1{\sqrt\pi}\int_0^\infty
+     \frac{e^{-v}\,dv}{\sqrt{v(v+2x')}}
+       =\frac{e^{x'}}{\sqrt\pi}K_0(x') .
+\end{equation}
+Indeed take $w=e^{-v/J}$ in \eqref{2.3}. The factors
+$1-e^{-u}$ are bounded below by $u/(1+u)$, giving integrable
+domination at fixed $x'$. The last equality uses
+$v=x'(\cosh r-1)$. Thus
+$J^{3/2}\mathcal K_J(s)\,ds\to
+ 2x' K_0(x')\,dx'/\sqrt\pi$ at the density level.
+One also has
+\[
+ 1-x\sim(x'/(2J))^2,\qquad y\sim4b,\qquad
+ \frac{xy}{(1-x)(1-y)}\sim\frac{16bJ^2}{x'^2}.
+\]
+The extreme crossed product contributes a factor
+$(x'/(2J))^\tau$ from the first variable and
+$\log(1/b)\Gamma(\tau+2\ell)/\Gamma(\tau/2+\ell)^2$
+from the second. Fatou's lemma applies. Since $1+\tau/2-a>0$,
+\[
+ \int_0^\infty x'^{1+\tau-2a}K_0(x')\,dx'
+   =2^{\tau-2a}\Gamma(1+\tau/2-a)^2 .
+\]
+This follows by inserting the positive integral representation
+of $K_0$ in \eqref{9.2} and using the beta integral.
+Gamma reflection with the sine squared in \eqref{2.6}
+gives \eqref{9.1}, including the factor $B_a$.
+
+For the upper estimate we use a real Tauberian theorem
+\cite{TQR}. At fixed $0<r<1$, the positive measure on $h$
+obtained by weighting $d\pi$ with $k_{2t}(Z(r))$ has finite
+block sum for $0<x<1$. As $x\uparrow1$, crossing and the
+positive gap in the first crossed power give leading behavior
+$(1-x)^{-a}(4r/(1-r)^2)^a$. The theorem for $SL(2)$ blocks
+therefore gives the following interval limit, for any $v>1$
+and $T_0$ fixed:
+\begin{align}
+ &\lim_{L\to\infty} L^{-2a}
+ \int_{L\leq h\leq vL+T_0}
+     4^h\sqrt h\, k_{2t}(Z(r))\,d\pi\nonumber\\
+ &\hspace{32mm}=
+ \frac{4\sqrt\pi}{\Gamma(a)^2}
+       \left(\frac{4r}{(1-r)^2}\right)^a
+       \int_1^v u^{2a-1}\,du .\label{9.3}
+\end{align}
+The cumulative measure has exponent $2a$. The normalization follows from
+\[
+ \int_0^\infty u^{2a-1}K_0(2u)\,du=\Gamma(a)^2/4.
+\]
+The endpoints may be shifted by bounded amounts by squeezing
+between slightly wider and narrower fixed ratio intervals.
+This argument uses the measure form of the theorem and needs
+no discreteness. The symbol $v$ in these interval estimates
+denotes a fixed ratio.
+
+Suppose the liminf on the left of \eqref{1.7} is
+$D<\infty$, and take a realizing subsequence of even $L$.
+Fix $c'>0$ and choose $b=\exp(-c'L^\tau)$. Use this same $b$
+for all even $J\in[L,vL]$. Equations \eqref{8.2},
+\eqref{8.7} and \eqref{9.1} give uniformly
+\begin{equation}\label{9.4}
+ \mathcal P_J(G;b)\geq B_a b^a J^{2a-3/2}
+       (1+c' v^{-\tau}C_\tau-o(1)).
+\end{equation}
+Uniformity follows by applying the sequential liminf to any
+sequence of spins in the indicated intervals.
+
+Multiply by $\sqrt J$ and sum over these even spins.
+Every term in the direct integral has $t\geq\theta_L$ by
+theorem~\ref{1}. For any fixed $\epsilon>0$, those with
+$t>a+\epsilon$ are $o(b^a L^{2a})$ in the weighted sum by
+\eqref{7.2}, since $(b/r)^\epsilon$ beats all powers of
+$L$. For the others,
+\[
+ b^t\leq b^a\exp(c'(D+o(1))),\qquad
+ 4^t\leq r^{-a-\epsilon} k_{2t}(Z(r)),\qquad
+ \sqrt J\leq\sqrt h,\qquad A_h=1+O(1/L).
+\]
+We may apply \eqref{9.3} with $T_0=a+\epsilon$.
+Divide the two estimates by $b^a L^{2a}$. Let $\epsilon$
+decrease to zero, and then $r$ decrease to zero. On the lower
+side the even spins give the factor
+$(B_a/2)\int_1^v u^{2a-1}\,du$. The same factor occurs on
+the upper side because
+$(\pi/2)4\sqrt\pi\,4^a/\Gamma(a)^2=B_a/2$.
+We obtain
+\[
+ 1+c' v^{-\tau} C_\tau\ \leq\ \exp(c'D).
+\]
+Take $v\downarrow1$ and then $c'\downarrow0$ to get
+$D\geq C_\tau$. Since the finite subset was arbitrary this
+proves \eqref{1.7}. \hfill$\square$
+
+\subsection{Two three-dimensional scalar channels}
+
+In dimension three a spin-two primary of dimension three
+with block coefficient $a^2/\mathcal T$ has
+$w_{1,2}=3a^2/(8\mathcal T)$ in the angular normalization
+above. Theorem~\ref{4} implies
+\begin{equation}\label{9.5}
+ \liminf_{J\to\infty,\ J\ {\rm even}} J(a-\theta_J)
+ \ \geq\ S(a,\mathcal T)
+ =\frac{16a^2}{\pi\mathcal T}
+       \frac{\Gamma(a)^2}{\Gamma(a-1/2)^2}.
+\end{equation}
+This is the stress contribution in free-scalar units.
+For example, consider the mathematical intervals suggested
+by the estimates in \cite{Chang},
+\[
+ a_\sigma=.518148806\pm2.4\cdot10^{-8},\qquad
+ a_\epsilon=1.41262528\pm29\cdot10^{-8},\qquad
+ \mathcal T=.946538675\pm4.2\cdot10^{-8}.
+\]
+Assume each diagonal four-point function is a full solution
+with this marked contribution and no scalar below dimension
+one other than the identity. Both satisfy the hypotheses.
+The ranges of the right side of \eqref{9.5} obey
+\begin{align}
+ .00142295344 &< S(a_\sigma,\mathcal T)< .00142296118,\nonumber\\
+ 7.531495793 &< S(a_\epsilon,\mathcal T)< 7.531508609 .
+ \label{9.6}
+\end{align}
+These are conditional necessary inequalities. They do not
+certify the existence of the two correlators. In the second
+channel even a much lighter visible family is compatible with
+the bound. Neither interval is an upper bound on the liminf.
+
+Here is a rational check. The extrema of $S$ are at opposite
+corners by strict log convexity of $\Gamma$. For
+$r(x)=\Gamma(x+1/2)^2/\Gamma(x)^2$, $x=a-1/2$, shift the
+argument up by $64$ using
+$r(x+1)/r(x)=(x+1/2)^2/x^2$. At $y\geq16$ use
+$R_9(y)<r(y)<R_{10}(y)$ where
+$R_k(y)=y+\sum_{i=0}^k c_i y^{-i}$ and
+\begin{align*}
+ (c_0,\ldots,c_{10})=\Big(&-\tfrac14,\tfrac1{32},\tfrac1{128},
+ -\tfrac5{2048},-\tfrac{23}{8192},\tfrac{53}{65536},
+ \tfrac{593}{262144},-\tfrac{5165}{8388608},\\
+ &-\tfrac{110123}{33554432},\tfrac{231743}{268435456},
+ \tfrac{8113223}{1073741824}\Big).
+\end{align*}
+Multiplying $(y+1/2)^2R_k(y)-y^2R_k(y+1)$ by $y^k(y+1)^k$
+gives a polynomial of degree $k$ in $y-16$. Its coefficients
+are strictly negative at $k=9$ and strictly positive at $k=10$.
+Thus $R_k/r$ is monotone to one, proving the barriers.
+For $\pi$ take the alternating bounds through terms 24 and 25
+in $16\arctan(1/5)-4\arctan(1/239)$. The accompanying code
+\texttt{verify\_spin.py} checks the coefficients and the six
+rational enclosures at endpoints and centers, with an independent
+192-bit ball evaluation \cite{Arb}. No block truncation enters
+these numerical constants.
+
+\section{Consequences for finite crossing tests}\label{sec:10}
+
+There is a distinction between the inequalities for full
+solutions and what can be inferred from finite tests. We give
+one convergence result where the finite spectra are allowed
+to vary freely with the order. Impose the ordinary unitarity
+bounds and, for even $J\geq2$ and
+$m=\max(1,\lceil a-\nu\rceil)$, the conditions
+\begin{equation}\label{10.1}
+ \Delta-\ell\geq2a\quad\text{at}\quad \ell=J+4i,\quad 0\leq i<m.
+\end{equation}
+For $a\leq d/2$ this is just one gap. Use
+$*= (1/2,1/2)$ and set
+\[
+ W_{\Delta,\ell}=g_{\Delta,\ell}(*),\qquad
+ d\omega=W\,d\mu,\qquad M=G(*) .
+\]
+A finite test of degree $N$ uses all odd total Taylor coefficients
+through that degree of $(4zw)^{-a}G(z,w)$ at $*$, integrated
+absolutely with finite $M$. A witness has identity coefficient
+one and positive measure. We allow a different measure for
+each test.
+
+\begin{corollary}\label{13}
+Under \eqref{10.1} there is a finite degree for which
+the masses of all exact witnesses are bounded. For orders
+tending to infinity, even if the residuals tend to zero only
+in each fixed coefficient, the weighted measures converge to
+the Wick measure weighted by $W$, with all polynomial moments
+of $\Delta$. For the topology of this assertion the scalar
+limit $\Delta\downarrow\nu$ is identified with the scalar
+$\nu+2$. A strict increase of the gap by any fixed positive
+amount at any one of the prescribed spins is excluded by
+some finite test, with the other prescribed gaps retained.
+\end{corollary}
+
+\begin{proof}
+We include the compactness argument because plain weak
+convergence would not pass the Taylor coefficients. The
+normalized block $g/W$ extends continuously in each Taylor
+coefficient across the indicated scalar limit. Indeed the
+ordinary Casimir recurrence \cite{DO2,HR,Poles}, in the
+angular normalization used above, has the scalar coefficient
+\[
+ A_{2,0}=\frac{\Delta(\Delta-2\nu)^2}
+                    {16(\nu+1)(\Delta-\nu)}
+\]
+at level two. This is the only resonant scalar level. Its residue
+propagates by the recursion for $\nu+2$, which has the same
+quadratic Casimir. For detail, with $C(E,j)=E(E-d)+j(j+2\nu)$,
+a state $(E,j)$ feeds $(E+1,j\pm1)$ by the respective factors
+\[
+ \frac{(j+2\nu)(E+j)^2}{2(j+\nu)},\qquad
+ \frac{j(E-j-2\nu)^2}{2(j+\nu)},
+\]
+divided by $C(E+1,j\pm1)-C(\Delta,\ell)$.
+At the spinning bound the first down step vanishes in the
+limit by its double numerator zero. The denominators for
+level $n>0$ at the scalar bound are $n(n-2)+j(j+2\nu)$,
+and at a spinning bound they are at least $2n(n-1)$
+for $n\leq\ell$ and strictly positive for $n>\ell$.
+On compact label sets at large level the two outgoing ratios
+sum to at most $1+O(1/n)$, by the common leading denominator
+$n^2+j^2$ and the same leading sum in the numerators.
+After the simple pole is removed the ordinary layer sums
+are uniformly polynomially bounded. This gives continuity
+of the normalized jets, also with polynomial energy weights.
+A scalar shortened at $\nu$ itself cannot couple to two
+identical scalars, by its null Laplacian.
+
+Allow the identity coefficient to vary between zero and one.
+Place the ordinary monomial contributions at $*$ in a positive
+measure $P$ on their total power $E=\Delta+n$, including the
+identity. On $z=w=(1+s)/2$ the degree $l$ coefficient is
+$d_l=\int\binom{E-2a}l\,dP$. For odd $l$ put
+$B_l=\max(1,(2a)_l/l!)$. Then
+\begin{align}
+ \int\left|\binom{E-2a}l\right|\,dP
+   &\leq2B_lM+|d_l|,\nonumber\\
+ \int_{E\geq T}(1+E)^j\,dP
+   &\leq \frac{(1+T)^j l!}{(T-2a-l+1)^l}
+                     (B_lM+|d_l|),\quad
+   j<l,\quad T>2a+l-1 .
+ \label{10.2}
+\end{align}
+For $-2a\leq x<l-1$ one has
+$|\binom xl|\leq B_l$, by splitting the product at $\lfloor x\rfloor$
+for $x\geq0$. On the remaining range it is nonnegative and
+at least $(x-l+1)^l/l!$. This proves \eqref{10.2}.
+The latter bound also applies to the primary measure $\omega$
+with $E$ replaced by $\Delta$ since $E\geq\Delta$.
+Every bivariate jet of degree $j$ costs $O_{a,j}((1+E)^j)$
+per unit monomial mass.
+
+For bounded $M$ use \eqref{10.2} with each fixed odd $l$,
+and take weakly convergent subsequences on the enlarged space
+with the scalar endpoint included. Its bounded-dimension
+sets with closed inequalities are compact by unitarity.
+Tightness and uniform integrability of every fixed moment follow
+by taking $l$ large \cite{Bill}. Continuous cutoff in $\Delta$
+and the jet continuity above now give all the limiting
+equations. Transfer any mass at the endpoint to the scalar
+$\nu+2$, which is allowed. To reconstruct a convergent function,
+in the limit integrate
+\[
+ (1+r)^{E-2a}=(1-r)^{E-2a}
+   +2\sum_{l\ {\rm odd}}r^l\binom{E-2a}l,\qquad 0<r<1 .
+\]
+The series is absolutely integrable by \eqref{10.2}.
+Thus $\int (1+r)^E dP$ is finite and the ordinary series
+converges at every interior diagonal point. Radial positivity
+and analytic uniqueness give the full crossing equation.
+
+If an unbounded sequence of masses were possible at orders
+tending to infinity with each fixed residual tending to zero,
+divide by $M$ along a divergent subsequence. The limit would
+be a positive homogeneous solution of mass one, contrary to
+the observation after proposition~\ref{10}. This also
+proves the finite-degree mass assertion by contradiction.
+With bounded masses each cluster point is Wick by
+theorem~\ref{2}, which gives convergence of the whole
+sequence in the stated topology. With any of the raised gaps
+the same argument is impossible, since the Wick atom at
+that spin is excluded. This proves the corollary.
+\end{proof}
+
+The last conclusion can equivalently be implemented by a
+finite linear separator. If the negative identity vector were
+in the closure of the cone of finite positive block sums in
+every projection, choosing errors $1/N$ would give the
+impossible approximate sequence. Separation in one finite
+projection therefore suffices. The proof does not give an
+effective degree.
+
+The monotonicity of the edge need not be strict even above
+the spinning unitarity bound. Take two independent generalized
+free scalars of dimensions $\nu<x<y$ and their product of
+dimension $a=x+y$. The four-point function is the product
+$G_{{\rm W},x}G_{{\rm W},y}$. All spins have a contribution
+of half-twist $x$ already from the first factor with the
+second identity. In tensor products the energies add and
+spin is at most the sum of the spins. Primary projection on
+the product therefore keeps every nonidentity half-twist at
+least $x$. This example has $\theta_J=x$ for every even spin.
+For $d$ and $x,y$ with $y>1$ it does not satisfy the
+bounded-spin assumption of theorem~\ref{1}.
+In $d=3$, $x=3/5$, $y=4/5$ it satisfies that assumption
+even in its automatic range. This also illustrates why
+\eqref{1.7} need not estimate the correction to a
+particular trajectory.
+
+\section{Conclusion}\label{sec:11}
+
+For positive scalar crossing, the absence of twist below $2a$
+at one even spin at least two determines the entire Wick
+solution when $a\leq d/2$. The finite progression in
+\eqref{1.5} treats higher dimensions of the external
+operator. The proof compares signed direct projections with
+positive crossed moments. Hermite interpolation of the crossed
+powers controls the missing endpoint through the same negative
+terms that impose the spin inequalities. This also turns the
+gap condition into a compactness criterion for the full
+derivative hierarchy.
+
+Under the additional hypotheses of theorem~\ref{4},
+a projection with a logarithmic endpoint retains the lightcone
+coefficient as a rigorous one-sided bound. Stronger information
+about how the visible mass is distributed among nearby twists
+would be needed to infer a shift of an individual trajectory.
+When arbitrarily large spins occur below half-twist $a-1$,
+the general single-spin statement remains open in this analysis.
+The problem of characterizing an entire local theory from
+these data also remains separate.
+\input{references.tex}
+\end{document}

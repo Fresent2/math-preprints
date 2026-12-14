@@ -1,0 +1,1413 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{jheppub}
+\usepackage{amsthm}
+\usepackage{mathtools}
+\usepackage{microtype}
+\usepackage{hyperref}
+\makeatletter
+\renewcommand{\@fpheader}{}
+\makeatother
+\renewcommand{\afterLogoSpace}{}
+\renewcommand{\afterProceedingsSpace}{\vspace*{1.1cm}}
+\renewcommand{\afterRuleSpace}{\vspace{24pt}}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,
+ pdfborder={0 0 0},pdfsubject={Conformal field theory and mathematical physics}}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Spectral limits of finite conformal bootstrap tests}
+\author{Wentao Zeng}
+\preprint{13 December 2026}
+
+\abstract{When every finite derivative test of scalar crossing is
+feasible but the full problem has no solution, what spectrum can a
+sequence of finite solutions approach? We show that normalization by
+the central value gives precisely the positive homogeneous solutions of
+unit central value as possible limits. Every limit can be reached
+without changing the exponential rate of the least central value.
+We determine this set explicitly in four dimensions at external
+dimensions $7/2$, $13/2$ and $19/2$ on three even-twist spectra.
+It is a line segment. We prove a sharp uniform $O(N^{-1})$
+bound on the distance to this segment in weighted total variation
+at derivative order $N$. The proof uses the pair permutation to
+reduce an exponentially accurate polynomial approximation to fixed
+degree. Each endpoint omits exactly one scalar, and
+forbidding either scalar selects the corresponding endpoint at a
+bounded multiplicative cost, uniformly in the derivative order.
+Forbidding both gives a strict finite exclusion. A finite dual
+formula relates the relative cost to a concave function of two OPE
+weights. We compute the fraction of the dual weight that must move
+to large spin on a specified twist if the least central value is
+approached at an interior point of the segment.}
+\keywords{Conformal Bootstrap, Conformal Field Theory, Mathematical Physics}
+\hypersetup{pdfauthor={Wentao Zeng},
+  pdftitle={Spectral limits of finite conformal bootstrap tests}}
+\input{mathchars.tex}
+\begin{document}
+\maketitle
+
+\section{Introduction}\label{sec:1}
+
+If a sequence of positive spectra passes progressively more crossing
+tests, what information can be extracted from its low-lying operators?
+The question matters even when the tests are solved exactly. The
+derivative bootstrap \cite{RRTV,Review} imposes linear constraints
+of increasing order at a single Euclidean configuration. Rigorous
+positive functionals can exclude whole regions of parameter space
+\cite{Reehorst}. In the opposite direction, spectral reconstruction
+from extremal solutions \cite{EFM,Flows,NewFlows} requires a relation
+between different orders. The spectrum and even the value of the
+four-point function at the test point can change at each step.
+
+We study a particularly sharp failure of reconstruction. Fix the
+coefficient of the identity to be one. Suppose every finite derivative
+problem admits a solution and the full crossing equation admits none.
+The value of the reduced four-point function at the symmetric point
+must go to infinity under a mild closedness assumption. Dividing by
+this value preserves positivity but sends the identity coefficient
+to zero. We ask which solutions of the resulting homogeneous equation
+can occur, how much it costs to select one of them, and whether a
+small change in the allowed spectrum can force a unique limit.
+
+Our general answer uses compactness for probabilities obtained by
+weighting the primary measure by the full central block. The moment
+bounds that permit passage to the limit follow from odd crossing
+derivatives. This is a specific realization of a tightness condition
+in the generalized moment problem \cite{IKKM,GM}. We then show that
+every homogeneous probability can occur at the least exponential rate.
+This statement allows a subexponential factor in the mass. Requiring a
+relative error tending to zero gives a different problem.
+
+The four-dimensional examples admit much finer conclusions. Write
+$u=zw$, $v=(1-z)(1-w)$, with $z,w$ treated as independent. Let $a$
+be the external dimension of an identical real scalar. Our convention
+for reduced functions and blocks is
+\begin{equation}\label{1.1}
+ G=c+\int g_{\Delta,\ell}\,d\mu,\qquad
+ g_{\Delta,\ell}(z,z)\sim z^\Delta,\qquad
+ v^aG(u,v)=u^aG(v,u).
+\end{equation}
+Here $c\geq0$ and $\mu$ is a positive measure. Even spins impose
+$G(u/v,1/v)=G(u,v)$. The two normalizations below are $c=1$ and
+$G(*)=1$, with $*=(1/2,1/2)$ in $z,w$. Write $M(G)=G(*)$.
+We require integrability of the central value and all tested jets.
+A full solution has a normally convergent radial expansion and obeys
+crossing. For finite order $N$ impose only the Taylor equations
+through total degree $N$ at $*$. Denote by $m_N$ the infimum of
+$M(G)$ at order $N$ with $c=1$.
+
+In the examples take
+\begin{equation}\label{1.2}
+ S_T=\{(2t+\ell,\ell)\mid t\in T+\mathbb Z_{\geq0},\
+       \ell\in2\mathbb Z_{\geq0}\},\qquad
+ T\in\{1,3,5\},\qquad a=(3T+4)/2.
+\end{equation}
+Define the two scalar labels and the functions
+\begin{align}
+ A_-&=(2T+2,0),\qquad A_+=(2T+6,0),\nonumber\\
+ Q_C&=\left(\frac{u}{\sqrt v}\right)^T
+ \left[1+u^2+(u/v)^2+C\left(u+u/v+u^2/v\right)\right],\nonumber\\
+ H_\pm&= Q_{C_\pm}/M(Q_{C_\pm}),\qquad
+ M(Q_C)=2^{-T}(33+24C)/16 .\label{1.3}
+\end{align}
+The parameters are rational.
+\begin{equation}\label{1.4}
+\begin{array}{c|ccc}
+ T&1&3&5\\ \hline
+ C_-&1/16&9/80&25/144\\
+ C_+&2815/1056&135959/106400&62303/327712
+\end{array}
+\end{equation}
+
+\begin{theorem}\label{1}
+In four dimensions on \eqref{1.2} the following statements hold.
+\begin{enumerate}
+\item With $c=1$, each finite order admits a finite positive spectrum.
+There is no full solution and $m_N\to\infty$.
+\item The set of limits of $G_N/M(G_N)$ for these finite tests is
+exactly the closed segment joining $H_-$ and $H_+$. Convergence refers
+to central primary weights and includes all fixed jets. A uniform
+rate is given in theorem~\ref{12}.
+\item If a nonempty set of allowed labels is deleted, feasibility at
+every finite order survives precisely for deletion of $\{A_-\}$ or
+$\{A_+\}$. In these cases every normalized sequence converges to the
+corresponding $H_\pm$. In all other cases some finite derivative
+functional is strictly positive on the identity and every remaining
+block.
+\item Every point of the segment can be attained along the full
+sequence with $M(G_N)/m_N$ bounded. The endpoint sequences may omit
+the respective $A_\pm$ exactly at each order.
+\end{enumerate}
+\end{theorem}
+
+For example, at $T=1$ a scalar of dimension four can be absent at
+every order, as can a scalar of dimension eight. If both are absent
+the system fails a finite test. All other labels must occur in
+every sufficiently high order, with the required order allowed to
+depend on the label. The examples fix an entire arithmetic spectrum.
+They do not model a generic lower bound on the twist.
+
+The central compactness method and the first even-twist examples
+are developed in \cite{Original}. The broader feasibility classification
+and bounds on $m_N$ are treated separately in \cite{Four,Rates}.
+We give the proofs needed here, including the positivity test for
+the entire segment. To compare costs we first bound the
+coefficient ratios between the two endpoints after one scalar
+is removed. We sharpen these bounds by studying the high-energy
+distribution of an optimizing functional. For instance, at $T=5$
+every point of the segment can be approached within a factor
+$271/250$ of the least central value for all sufficiently large
+orders. No uniqueness of a minimizer at fixed
+order is assumed.
+
+\section{Limits at fixed central value}\label{sec:2}
+
+Consider integer $d\geq3$, $a\geq(d-2)/2$ and a closed set $S$ of
+unitary labels with even spin. Assume the scalar dimensions stay a
+positive distance above $(d-2)/2$. We use the conserved quotient at
+the spinning unitarity bound. We need continuity of the central
+block and each fixed jet on bounded subsets of $S$. This holds for
+the scalar pair used here. In the Casimir recursion the would-be null
+divergence at the spinning bound has vanishing coupling to two
+identical scalars \cite{DO2,HR,Poles}. Alternatively the conclusions
+below may be read with continuity as an explicit hypothesis. All
+applications in this paper have locally finite $S$.
+
+Introduce the radial variables and the probability on
+$\{\mathbf1\}\sqcup S$
+\begin{align}
+ \rho(z)&=\frac{1-\sqrt{1-z}}{1+\sqrt{1-z}},\qquad
+ Z(r)=\frac{4r}{(1+r)^2},\qquad W(\lambda)=g_\lambda(*),\nonumber\\
+ \pi_G&=\frac{c\delta_{\mathbf1}+W\,d\mu}{M(G)}.
+ \label{2.1}
+\end{align}
+We identify $G/M(G)$ with $\pi_G$. In this convention weak convergence
+means weak convergence of probabilities, with the identity an isolated
+point. On locally finite spectra convergence to a probability also
+gives convergence in total variation. Central weighting includes
+the descendants. In particular $W\geq(4\rho(1/2))^\Delta$.
+
+\begin{lemma}\label{2}
+Let $G_n$ have $M(G_n)=1$. Suppose every fixed crossing coefficient
+is eventually defined and tends to zero. Then some subsequence
+converges to a full positive solution of unit central value, allowing
+zero identity coefficient. All fixed jets converge along that
+subsequence.
+\end{lemma}
+\begin{proof}
+In the ordinary series for a unitary block the monomials are
+$z^{(E+m)/2}w^{(E-m)/2}$ with $E=\Delta+j$ at level $j$,
+$|m|\leq\ell+j$. The coefficients are nonnegative. The corresponding
+radial series has the same properties in $\rho(z),\rho(w)$
+\cite{PRER,HR,PQR}. These statements follow from positive norms in
+the two frames and the nonnegative Fourier expansion of the angular
+Gegenbauer polynomials. The identity has $E=m=0$. Distribute the
+central probability over ordinary monomials according to their
+central values and denote expectation by $\mathbb E_n$.
+
+On $z=w=(1+s)/2$ the function $(4u)^{-a}G_n$ has odd coefficients
+$d_{n,j}=\mathbb E_n\binom{E-2a}{j}$ tending to zero. Multiplication
+by analytic units at the center identifies these tests with jets of
+\eqref{1.1}. For odd $j$,
+\begin{equation}\label{2.2}
+ \mathbb E_n\left|\binom{E-2a}{j}\right|
+ \leq 2(2a)_j/j!+|d_{n,j}|.
+\end{equation}
+Indeed the negative part for $E<2a$ is bounded by $(2a)_j/j!$.
+For upper argument in $[0,j-1]$ the modulus is at most one by
+splitting the factors at the integer part. Above that interval the
+binomial is nonnegative. This reasoning applies first inside each
+block, so integrability of the signed block test suffices.
+
+For fixed $k$ take an odd $j>k$. The polynomial in \eqref{2.2}
+has positive leading coefficient $1/j!$. Hence for $L$ sufficiently
+large and $n$ sufficiently large,
+\begin{equation}\label{2.3}
+ \mathbb E_n[(1+E)^k\mathbf1_{E>L}]\leq C_{a,j,k} L^{k-j}.
+\end{equation}
+This controls both the dimension and the spin of primaries. Extract
+a weakly convergent subsequence by tightness \cite{Bill}. A fixed jet
+of order at most $k$ is bounded on each monomial by $C(1+E)^k$
+times its central contribution. A continuous cutoff in primary
+dimension, followed by \eqref{2.3}, therefore gives convergence
+of its integral. For the limiting probability the same absolute
+bounds follow by first integrating on bounded sets and then using
+monotone convergence for the nonnegative moment kernels. These
+kernels are continuous there, since ordinary moments of integral
+order are diagonal Euler derivatives. In particular all the limiting
+odd coefficients vanish.
+
+It remains to enlarge the domain from a point to the OPE domain.
+For $0<s<1$ use the identity
+\[
+ (1+s)^{E-2a}=(1-s)^{E-2a}
+       +2\sum_{j\ {\rm odd}}\binom{E-2a}{j}s^j.
+\]
+The counterpart of \eqref{2.2} with $d_j=0$ permits termwise
+integration. The first term on the right is bounded by $(1-s)^{-2a}$.
+Thus the ordinary series converges on the positive diagonal below
+one. Since $Z(r)$ covers that interval, positivity of the radial
+series gives normal convergence on the interior radial domain on
+the chosen branches. The vanishing jets imply analytic crossing
+on the common domain by continuation from $*$. The limiting measure
+of blocks is recovered by division by $W$ on $S$.
+\end{proof}
+
+A useful consequence is strict finite exclusion if neither a full
+solution with $c=1$ nor a nonzero one with $c=0$ exists. Indeed take
+the closed convex hull of the crossing vectors of the identity and
+the blocks divided by their central values at each order. If every
+such hull contained zero, finite convex combinations with residuals
+tending to zero would satisfy lemma~\ref{2}. Otherwise
+strict separation from zero in a finite-dimensional space gives the
+claim. The same argument omitting the identity gives a uniform bound
+on $M$ from finitely many tests if no nonzero homogeneous solution
+exists. In that case the separating functional on the normalized
+blocks is bounded below by a positive constant, and its identity
+value is fixed.
+
+\begin{theorem}\label{3}
+Assume $m_N<\infty$ for every $N$ and no full solution with $c=1$
+exists. Then $m_N\to\infty$. The set $\mathcal H$ of full solutions
+with $c=0$ and $M=1$ is compact and nonempty. For any sequence
+$b_N\to\infty$, $b_N\geq1$, and each $H\in\mathcal H$ there exist
+finite positive spectra with $c=1$ satisfying the order $N$ tests
+such that
+\begin{equation}\label{2.4}
+ \pi_{G_N}\ \longrightarrow\ \pi_H,\qquad
+ M(G_N)\leq b_N(1+1/N)m_N\qquad(N\geq1).
+\end{equation}
+All possible subsequential limits belong to $\mathcal H$.
+\end{theorem}
+\begin{proof}
+A bounded subsequence of central values would retain positive
+identity probability after applying lemma~\ref{2}, which
+would give a full solution with $c=1$ by rescaling. This proves
+divergence and puts every limit in $\mathcal H$. Applying the lemma
+to sequences in $\mathcal H$ proves compactness.
+
+Choose $V_N$ within a factor $1+1/N$ of the infimum. The positive
+measure
+\[
+ V_N+(b_N-1)M(V_N)H
+\]
+has identity coefficient one, solves the tests and has central
+probability $b_N^{-1}\pi_{V_N}+(1-b_N^{-1})\pi_H$. To obtain finite
+spectra use positive cubature \cite{BT} on the nonidentity central
+measure, preserving its mass, the tested normalized block jets and
+the first $N$ members of a countable convergence-determining family
+of bounded continuous functions. For instance use a dense set in
+$C_0(S)$, together with total mass. This gives \eqref{2.4}.
+The same lemma then gives convergence of all fixed jets by uniqueness
+of the limit.
+\end{proof}
+
+Taking $b_N=1+N$ shows that restricting the limiting spectrum to a
+single specified member of $\mathcal H$ changes neither the lower
+nor the upper exponential rate. For fixed $b>1$ and a subsequence
+of asymptotically minimizing probabilities with limit $L$, the
+same construction realizes every point of
+$b^{-1}L+(1-b^{-1})\mathcal H$ on that subsequence with cost at most
+$b(1+o(1))m_N$. Below we will remove the subsequence restriction and
+reach even the endpoints with bounded cost.
+
+\section{Homogeneous solutions on the twist lattice}\label{sec:3}
+
+We now work in $d=4$ with \eqref{1.2}. In the ordinary and
+radial block series both exponents are integers at least $T$. Spin
+parity at level $j$ gives integrality, while $\Delta-\ell\geq2T$
+gives the lower bound. In particular the series on the open radial
+bidisc are single-valued.
+
+\begin{lemma}\label{4}
+There is no full solution on \eqref{1.2} with $c=1$.
+Every full solution with $c=0$ has the form
+\begin{equation}\label{3.1}
+ G=u^T v^{T-a} P(u,v,1),
+\end{equation}
+where $P$ is a real symmetric homogeneous polynomial of degree four.
+\end{lemma}
+\begin{proof}
+For $c=1$ crossing as $w\uparrow1$ at fixed $0<z<1$ gives
+\[
+ (1-w)^aG(z,w)\longrightarrow (z/(1-z))^a.
+\]
+Positivity of the ordinary series bounds these functions locally
+uniformly on the $z$ unit disc by their values on the positive real
+axis. The limit thus extends holomorphically to zero, contradicting
+half-odd-integral $a$. This is a simple version of the obstruction
+from twist accumulation \cite{FKPS,KZ,PQR}.
+
+For $c=0$ consider $P=u^{-T}v^{a-T}G$ at fixed $0<w<1$.
+It is holomorphic in $z$ off the cut $[1,\infty)$, including zero
+by the gap. The crossed expression fills the cut, including one,
+so the function is entire. For large $|z|$ in $\operatorname{Re}z\leq1/2$
+one has $1-|\rho(z)|\asymp |z|^{-1/2}$. By radial positivity we can
+majorize $G$ by its value at $Z(|\rho(z)|)$ in the first argument.
+At this real point $1-Z(|\rho(z)|)\asymp |z|^{-1}$ and crossing
+with the gap gives $G=O_w(|z|^{a-T})$. Thus $P=O_w(|z|^{2a-3T})$.
+Crossing gives the bound in the other half-plane. Since $2a-3T=4$,
+Cauchy's estimate makes $P$ a polynomial of degree at most four
+in $z$. Symmetry in $z,w$ and interpolation give a bivariate polynomial of degree at most
+four in each variable. Pairing $z^i w^j$ with $z^j w^i$
+and using $z+w=1+u-v$ gives total degree at most four in $u,v$.
+Finally
+\[
+ P(u,v,1)=P(v,u,1)=v^4P(u/v,1/v,1).
+\]
+Homogenization proves the required symmetry. Related uses of
+polynomiality for rational functions occur in \cite{GCI,NRT}.
+\end{proof}
+
+\subsection{The two Casimirs}
+
+We derive a sign test that works on every label, including the
+twist-two quotient. Use
+\[
+\begin{gathered}
+ x=1/z-1/2,\qquad y=1/w-1/2,\qquad [f,g]=f(y)g(x)-f(x)g(y),\\
+ K_j(x)=z^j{}_2F_1(j,j;2j;z),\qquad K_0=1.
+\end{gathered}
+\]
+With the chosen normalization the block formula
+\cite{DolanOsborn,DO2} reads
+\begin{equation}\label{3.2}
+ (x-y)g_{2t+\ell,\ell}=\frac{[K_{t+\ell},K_{t-1}]}{\ell+1}.
+\end{equation}
+Set $f_j(x)=(x^2-1/4)^{-j/2}$ and $b_j(x)=xf_j(x)$ on the branches
+at positive infinity. The operator
+$\mathcal C_x=\partial_x[(x^2-1/4)\partial_x]$ has
+$\mathcal C_x K_j=j(j-1)K_j$. Direct differentiation gives
+\begin{align}
+ \mathcal C_x f_j&=j(j-1) f_j+\tfrac14 j^2 f_{j+2},\nonumber\\
+ \mathcal C_x b_j&=(j-1)(j-2)b_j+\tfrac14 j^2 b_{j+2}.
+ \label{3.3}
+\end{align}
+All series here may first be expanded formally at infinity. The
+$K_j$ start with $x^{-j}$ and continue in steps of two.
+
+For odd $k\geq T$ and even $l\geq T-1$ put
+\[
+ A=k(k-1),\quad B=l(l-1),\quad
+ X_j=\frac{4(A-j(j-1))}{j^2},\quad
+ Y_j=\frac{4(B-(j-1)(j-2))}{j^2}.
+\]
+In $[f_T,b_T]$ the coefficients of $[K_k,K_l]$ are all strictly
+positive and there are no other terms. To see this let
+$c_i=4^{-i}\binom{2i}{i}$. The starting coefficients are
+\begin{equation}\label{3.4}
+ 4^{2i}[K_{2i+1}]f_1=c_i^2/c_{2i},\qquad
+ 4^{2i}[K_{2i}]b_1=\frac{4i-1}{2i-1}\,c_i^2/c_{2i}.
+\end{equation}
+Indeed, for $j\geq1$ extract the coefficient of $x^{-1}$ after
+multiplication by $P_{j-1}^{\rm Leg}(2x)/\binom{2j-2}{j-1}$.
+Formal self-adjointness of the Casimir under this residue pairing
+and the leading monomial give the coefficient of $K_j$.
+The constant is treated separately. Write $f_1$ as the arcsine
+average of $(x-\xi/2)^{-1}$ over $-1<\xi<1$. The Legendre
+generating function gives average $c_i^2$ for
+$P_{2i}^{\rm Leg}(\xi)$ and the recurrence gives
+$2i c_i^2/(2i-1)$ for $\xi P_{2i-1}^{\rm Leg}(\xi)$, $i\geq1$.
+This proves \eqref{3.4}. Each step $j\mapsto j+2$ in
+\eqref{3.3} multiplies the respective coefficients by $X_j$
+and $Y_j$, killing just the lowest surviving index in each slot.
+
+\subsection{Reduction of the quartic}
+
+Write $J=T+4$, $P_{ijk}$ for the coefficient of a single ordered
+monomial in $P$, and
+\[
+ (x-1/2)^j(x+1/2)^k=E_{jk}(S)+xO_{jk}(S),\qquad S=x^2-1/4.
+\]
+Define
+\begin{align}
+ \Gamma(R,S)
+ &=\sum_{i+j+k=4}P_{ijk}
+ \left[E_{jk}(R)E_{jk}(S)-(R+1/4)O_{jk}(R)O_{jk}(S)\right]
+ \nonumber\\
+ &=\sum_{m,n=0}^2\Gamma_{mn}R^mS^n .
+ \label{3.5}
+\end{align}
+By homogeneity \eqref{3.1} equals
+\[
+ f_J(x)f_J(y)
+ P\big(1,(x-1/2)(y-1/2),(x+1/2)(y+1/2)\big).
+\]
+For $R=y^2-1/4$ the part of $(x-y)G$ odd in $x$ and even in $y$
+is $xf_J(x)f_J(y)\Gamma(R,S)$. Simultaneous sign reversal and
+antisymmetry fix the other part. Consequently
+\[
+ (x-y)G=\sum_{m,n=0}^2\Gamma_{mn}[f_{J-2m},b_{J-2n}].
+\]
+Relative to the positive coefficients of $[f_T,b_T]$ the multiplier
+on $[K_k,K_l]$ is the polynomial
+\begin{equation}\label{3.6}
+ \sum_{m,n=0}^2\Gamma_{mn}
+      \prod_{i=0}^{1-m}X_{T+2i}\prod_{j=0}^{1-n}Y_{T+2j},
+\end{equation}
+with empty products equal to one. It must be nonnegative for $k>l$
+and nonpositive for $k<l$, by \eqref{3.2}. These two cases
+exhaust the lattice. Conversely these signs suffice. The formal
+block expansion with nonnegative coefficients sums on the real
+diagonal below one by the ordinary power series of \eqref{3.1}
+and monotone summation. Radial positivity then gives normal
+convergence, and analytic continuation gives the full expression.
+
+Setting $R=S$ in \eqref{3.5} gives
+$\Gamma(R,R)=P(1,-R,-R)$ by multiplication at $x$ and $-x$.
+For spin zero take $(k,l)=(t,t-1)$ at odd $t$ and $(t-1,t)$
+at even $t$. The coefficient of $t^8$ in \eqref{3.6} is the
+same positive multiple of $P_{400}$ on both sequences. Their
+opposite signs require $P_{400}=0$. The next possible top degree
+is six, with coefficient a positive multiple of
+$\Gamma_{10}+\Gamma_{01}=-2P_{310}$, since the omitted last
+factors have the same denominator. The same argument gives
+$P_{310}=0$. Only the two orbits of $(2,2,0)$ and $(2,1,1)$
+remain. These are exactly the two bracketed sums in
+\eqref{1.3}.
+
+\section{The full segment and its supports}\label{sec:4}
+
+Let $D$ and $F$ be the coefficients of the first and second sums
+inside the brackets of \eqref{1.3}. For $X=X_T$ and $Y=Y_T$
+the multiplier \eqref{3.6} is
+\begin{align}
+ R_{D,F}(k,l)
+  &=D\left[1+XY\left(2+\frac{4(A-B-2T-2)}{(T+2)^2}\right)\right]
+     +FY(X-2). \label{4.1}
+\end{align}
+One can check this directly by taking the determinant combination
+\begin{align*}
+ D[f_T,b_T]+(2D+F)[f_{T+2},b_{T+2}]
+ &+D[f_{T+4},b_{T+2}]-D[f_{T+2},b_{T+4}]\\
+ &-2F[f_T,b_{T+2}]
+\end{align*}
+and applying \eqref{3.3}. At $l=T-1$ the sign condition gives
+$D\geq0$. If $D=0$, the cases $(k,l)=(T,T+1),(T+2,T+3)$ require
+$F\geq0$ and $F\leq0$, respectively, since $X_{T}$ at $k=T+2$
+exceeds two for the three values of $T$. For a nonzero solution
+we can thus divide by $D$ and set $C=F/D$.
+
+\begin{lemma}\label{5}
+The allowed interval is precisely $C_-\leq C\leq C_+$ of
+\eqref{1.4}. Each interior point has strictly positive
+coefficients everywhere. At $C_\pm$ the only missing label is $A_\pm$.
+\end{lemma}
+\begin{proof}
+At $k=T$, $l>T$, the inequality is $1-2CY\leq0$. It gives
+\[
+ C\geq C_-=\frac{T^2}{32T-16}
+\]
+with equality at the limiting constraint $l=T+1$.
+At $k>l$, $Y=0$ gives multiplier one. Otherwise $k\geq T+2$,
+$X>2$ and $A-B\geq2l\geq2T+2$. All terms have the required sign
+strictly.
+
+For $T+2\leq k<l$ put
+\begin{equation}\label{4.2}
+ h(k,l)=\frac{4(B-A+2T+2)}{(T+2)^2}-2,\qquad
+ U(k,l)=\frac{Xh(k,l)-1/Y}{X-2}.
+\end{equation}
+The constraint is $C\leq U(k,l)$. For fixed $k$ the right side
+increases strictly with $l$. Write $h_k=h(k,k+1)$ and
+$U_k=U(k,k+1)$. Then
+\begin{equation}\label{4.3}
+ h_k=\frac{8(k+T+1)}{(T+2)^2}-2,\qquad
+ U_k=h_k+\frac{2h_k-1/Y}{X-2}>h_k.
+\end{equation}
+It suffices to check $2h_k>1/Y$ at $k=T+2$, since both $h_k$
+and $Y$ increase. For $T=1,3,5$ the initial pairs $(h_k,Y)$ are
+$(22/9,48),(22/25,112/9),(6/49,176/25)$.
+Substitution gives $U_{T+2}=C_+$ and
+\[
+ C_-<C_+<h_{T+4},\qquad
+ (h_{T+4})_{T=1,3,5}=(38/9,38/25,22/49).
+\]
+Thus only $(k,l)=(T+2,T+3)$ attains the upper constraint.
+The dictionary \eqref{3.2} identifies the two zeros with the
+stated scalars.
+\end{proof}
+
+The probability normalization turns the cone into the affine
+segment with endpoints $H_\pm$. We next show directly that the
+normalized finite tests are feasible. The argument also explains
+why a missing coefficient need not obstruct feasibility.
+
+\begin{lemma}\label{6}
+After any finite number of labels have been removed from $S_T$, the
+remaining blocks span the symmetric Taylor jets at $*$ at each
+finite order.
+\end{lemma}
+\begin{proof}
+Multiplication by $x-y$ identifies symmetric jets through degree
+$N$ with antisymmetric jets through $N+1$. Indeed $x-y$ is $w-z$
+times a symmetric analytic unit. Represent an annihilator on the
+latter space by an antisymmetric constant-coefficient differential
+operator in $z,w$ evaluated at $*$. At $z=1/2$,
+\[
+ \frac{\partial_z^i K_j}{K_j}
+ =(2\sqrt2 j)^i+O_i(j^{i-1})\qquad (j\to\infty).
+\]
+This follows from the quadratic transformation
+$K_j=(4\rho(z))^j{}_2F_1(1/2,j;j+1/2;\rho(z)^2)$.
+The hypergeometric factor is at least one at the point and its
+fixed derivatives are bounded uniformly on smaller discs.
+
+Apply the operator to \eqref{3.2}, divide by the two central
+$K$ values and multiply by $\ell+1$. For odd $t\to\infty$ choose
+even $\ell$ with $(t+\ell)/t\to\lambda$ for any $\lambda>1$.
+After division by the highest power of $2\sqrt2 t$, antisymmetry
+gives twice the highest symbol evaluated at $(1,\lambda)$, up to
+an overall sign. This must vanish for every $\lambda>1$, which is
+impossible for a nonzero homogeneous symbol.
+\end{proof}
+
+Take a finite signed combination of blocks on the support of
+$H_-$ cancelling the entire identity jet through $N$. Adding a
+sufficiently large multiple of $H_-$ makes the coefficients
+nonnegative and preserves the crossing equations. Cubature on the
+nonidentity measure preserves the central value and the tested jets
+using only finitely many labels on that support. The argument works
+also for $H_+$. With lemma~\ref{4} and theorem~\ref{3}
+this proves the first two assertions of theorem~\ref{1}.
+If further labels are removed, lemma~\ref{5} decides whether
+any nonzero homogeneous solution survives. If none survives,
+the strict separation following lemma~\ref{2} applies.
+Otherwise every subsequential limit is the surviving endpoint.
+This proves the third assertion.
+
+\section{The cost of specifying a limit}\label{sec:5}
+
+Write $p_\lambda(G)$ for the coefficient of a block. Use the
+coordinates
+\begin{equation}\label{5.1}
+ y_0(G)=\frac{p_{A_+}(G)}{p_{A_+}(H_-)},\qquad
+ y_1(G)=\frac{p_{A_-}(G)}{p_{A_-}(H_+)} .
+\end{equation}
+They are linear in the spectral weights. The vectors $y(H_-)$ and
+$y(H_+)$ are the two coordinate vectors in that order. A direction
+$s\in[0,1]$ will mean
+\[
+ H(s)=(1-s)H_-+sH_+,\qquad y(G)=x(1-s,s),\quad x>0 .
+\]
+This specification is one linear relation on two OPE weights.
+By compactness and the segment description,
+\begin{equation}\label{5.2}
+ \sup_{G}\left|\frac{y_0(G)+y_1(G)}{M(G)}-1\right|
+       \longrightarrow0 .
+\end{equation}
+Here and below the supremum is over all order $N$ witnesses with
+$c=1$. Otherwise a sequence violating the estimate would have a
+subsequence converging after central normalization to a point where
+the sum of the two coordinates is one. In particular $x>0$ for all
+witnesses from some order onwards.
+
+\subsection{Sharp coefficient comparisons}
+
+Define $D_-$ as the least constant such that
+$p_\lambda(H_+)\leq D_-p_\lambda(H_-)$ for every $\lambda\ne A_-$.
+Define $D_+$ by interchanging signs. These comparisons are between
+individual coefficients. Sharpness here refers only to these
+inequalities.
+
+\begin{proposition}\label{7}
+Let $\gamma=(33+24C_-)/(33+24C_+)$, and take $b,B_*$ from
+\begin{equation}\label{5.3}
+ \begin{array}{c|ccc}
+ T&1&3&5\\ \hline
+ b&1/96&9/224&25/352\\
+ B_*&121597/28080&2081/1200&1397087/2415504
+ \end{array}
+\end{equation}
+Then the finite sharp constants are
+\begin{equation}\label{5.4}
+ D_-=\gamma\,\frac{C_+-b}{C_--b},\qquad
+ D_+=\gamma^{-1}\frac{B_*-C_-}{B_*-C_+}.
+\end{equation}
+Both are greater than one.
+\end{proposition}
+\begin{proof}
+For $k=T<l$ the unnormalized coefficients are proportional to
+$C-1/(2Y)$ with positive multiplier. After omitting the zero at
+$l=T+1$, the largest $1/(2Y)$ is $b$ at $l=T+3$. This maximizes
+the ratio in $D_-$. Indeed for $k>l$ the coefficient is either
+constant or a positive multiple of $C$ plus a positive constant,
+so the ratio before normalization is at most $C_+/C_-$.
+For $T+2\leq k<l$ that ratio is at most one.
+
+In the latter range the positive coefficient is proportional to
+$U(k,l)-C$. After omitting $(T+2,T+3)$ the least remaining $U$ is
+$B_*=U_{T+4}$. To verify this, \eqref{4.3} reduces the check
+to $U_{T+4}<h_{T+6}$ and $U_{T+4}<U(T+2,T+5)$. The respective
+right sides for the three $T$ are
+\[
+ (6,54/25,38/49),\qquad
+ (30079/2640,2967/400,3868127/580944).
+\]
+This gives the maximum ratio for $D_+$, since in the other ranges
+the reverse ratio before normalization is at most one.
+Restoring the central factors gives \eqref{5.4}. The maxima are
+attained at $(2T+4,2)$ and $(2T+10,0)$, respectively. Both strict
+inequalities $D_\pm>1$ follow by substitution in \eqref{5.4}.
+\end{proof}
+
+For any witness $V$ we may use the transformations
+\begin{align}
+ V&\longmapsto V-hH_++D_-hH_-,\qquad 0\leq h\leq y_1(V),\nonumber\\
+ V&\longmapsto V-hH_-+D_+hH_+,\qquad 0\leq h\leq y_0(V).
+ \label{5.5}
+\end{align}
+They preserve all crossing tests and the identity. In the first
+line the restriction on $h$ ensures positivity at $A_-$ and the
+comparison controls every other coefficient. The second line is
+symmetric. The cost in central value is exactly $(D_\pm-1)h$.
+The new spectrum can again be made finite by cubature preserving
+$M$, $y$ and the tests. Taking $h=y_1$ or $y_0$ selects the
+corresponding endpoint. Applying this to witnesses within $1+o(1)$
+of the infimum and using \eqref{5.2} proves a cost bounded
+by $(D_\pm+o(1))m_N$. Convex mixing of the endpoint witnesses
+realizes every direction, proving theorem~\ref{1}.
+
+\subsection{A concave function of the two scalar weights}
+
+For sufficiently large $N$ define
+\begin{align}
+ q_N(s)&=\inf\{x\mid y(G)=x(1-s,s)\},&
+ f_N(s)&=\frac{m_N}{q_N(s)} ,\label{5.6}\\
+ A(s)&=1+(D_--1)s,&
+ B(s)&=1+(D_+-1)(1-s).\nonumber
+\end{align}
+All infima here impose $c=1$ and crossing at order $N$. Denote the
+infimum of the actual central value at direction $s$ by $m_N(s)$.
+By \eqref{5.2} one has $m_N(s)/q_N(s)\to1$ uniformly in
+$s$. We use $q_N$ because it has a particularly simple dual.
+
+\begin{theorem}\label{8}
+The functions $f_N$ are positive and concave. Their maxima tend
+to one. For $0\leq s<t\leq1$ one has
+\begin{equation}\label{5.7}
+ \frac{B(t)}{B(s)}\leq\frac{f_N(t)}{f_N(s)}
+ \leq\frac{A(t)}{A(s)} .
+\end{equation}
+Every sequence has a subsequence converging uniformly to a positive
+concave function $f$ of maximum one. Along that subsequence the
+least asymptotic relative cost of convergence to $H(s)$ is $1/f(s)$.
+In particular the possible limits with $M/m_N\to1$ along that
+subsequence form the closed interval $\{s\mid f(s)=1\}$, possibly a
+single point.
+\end{theorem}
+\begin{proof}
+If witnesses have coordinates $x_i(1-s_i,s_i)$, take a convex
+combination with weights proportional to $\theta_i/x_i$ for
+$\theta_i\geq0$, $\sum_i\theta_i=1$. The resulting direction is
+$\sum_i\theta_i s_i$ and the reciprocal of the resulting sum of
+coordinates is $\sum_i\theta_i/x_i$. Taking infima proves concavity.
+
+Starting at $t$ with coordinate sum $x$, the first line of
+\eqref{5.5} reaches $s$ at $h=x(t-s)/A(s)$, with new sum
+$xA(t)/A(s)$. Starting at $s$, the second line reaches $t$ with
+sum $xB(s)/B(t)$. This proves \eqref{5.7}, including the
+endpoints. By \eqref{5.2} the maxima tend to one. The ratio
+bounds now give uniform positive lower bounds and a uniform Lipschitz
+constant. Compactness in the uniform norm follows.
+
+On a convergent subsequence any witnesses tending after normalization
+to $H(s)$ have directions tending to $s$ by \eqref{5.1}. Hence
+their relative costs have lower limit at least $1/f(s)$. Conversely,
+at exactly the specified direction take witnesses within $1+o(1)$
+of $m_N(s)$ and use cubature. By the segment description every
+normalized limit is $H(s)$, and the costs tend to $1/f(s)$.
+Concavity proves the assertion on the maximum set.
+\end{proof}
+
+For example, write $m_N^\pm$ for the least central values with
+$A_\pm$ forbidden. A subsequence of asymptotically minimizing
+spectra can approach $H_\pm$ if and only if
+$\liminf m_N^\pm/m_N=1$. This also follows directly by removing a
+coefficient of size $o(m_N)$ in \eqref{5.5}. More generally
+\begin{equation}\label{5.8}
+ \frac{m_N^-/m_N-1}{D_--1}
+ +\frac{m_N^+/m_N-1}{D_+-1}\leq 1+o(1).
+\end{equation}
+Indeed apply both transformations separately to the same nearly
+minimizing witness and add the two estimates using \eqref{5.2}.
+At $T=5$ these formulas give $D_-<23/20$ and $D_+<53/50$.
+These bounds will improve when we use information about the dual
+weights at high energy.
+
+\section{Attainment in the finite dual problem}\label{sec:6}
+
+Let $J_N$ be the real vector of crossing jets in \eqref{1.1}
+after moving the right side to the left. The notation $J_N(1)$
+refers to the identity block. For a single block $g_\lambda$ use
+$y(g_\lambda)$ as in \eqref{5.1} with its coefficient set to one.
+Thus $y$ vanishes except at two labels.
+
+\begin{theorem}\label{9}
+For every sufficiently large $N$ and all $s\in[0,1]$ one has
+\begin{equation}\label{6.1}
+ \frac1{q_N(s)}=\min_{z_0,z_1,\alpha}
+       \big((1-s)z_0+sz_1\big),
+\end{equation}
+where $z_0,z_1\geq0$ and $\alpha$ is a real functional on the
+finite-dimensional jet space satisfying
+\begin{equation}\label{6.2}
+ \alpha J_N(1)=1,\qquad
+ d_\lambda:=\alpha J_N(g_\lambda)+z\cdot y(g_\lambda)\geq0
+                  \quad(\lambda\in S_T).
+\end{equation}
+The minimum is attained, including at $s=0,1$. If a finite spectrum
+attains the primal infimum, all its nonidentity labels are zeros of
+$d_\lambda$ for every minimizing dual pair. For an arbitrary
+witness of that direction with coordinate sum $x$, the integrated
+slack for any such pair is $x/q_N(s)-1$.
+\end{theorem}
+\begin{proof}
+Summing \eqref{6.2} gives $xz\cdot(1-s,s)\geq1$.
+Fix $s$. By theorem~\ref{8} the concave function
+$1/q_N$ has a finite affine majorant touching it at $s$.
+At the endpoints one can use a one-sided supporting slope by
+\eqref{5.7}. Write the majorant as $(1-t)z_0+tz_1$.
+Its endpoint values are positive, and every witness satisfies
+$z\cdot y\geq1$.
+
+Let $V$ be the span of the nonidentity jet vectors. Every vector
+of $V$ is a finite \emph{positive} combination of them, with zero
+coefficients allowed. Indeed, start with a finite signed
+representation and add a large multiple of the homogeneous solution
+$H(1/2)$, positive everywhere. Use cubature to return to a finite
+spectrum. In particular $-J_N(1)\in V$ by feasibility. On $V$ put
+\[
+ p(j)=\inf\{z\cdot y(U)\mid U\ \text{a finite positive sum
+ of nonidentity blocks},\ J_N(U)=j\}.
+\]
+This is a finite nonnegative sublinear function. Thus there is a
+linear form $L\leq p$ with $L(-J_N(1))=p(-J_N(1))=:r\geq1$,
+by the dominated extension theorem. For any single block,
+$L(J_N(g_\lambda))\leq z\cdot y(g_\lambda)$. Set $\alpha=-L/r$
+and extend it linearly to the jet space. Then \eqref{6.2}
+holds. This proves attainment at the chosen majorant. The slack
+formula and the assertion about zeros follow by summing with the
+primal coefficients. Only finitely many derivatives are used and
+their integrability is part of feasibility.
+\end{proof}
+
+The unrestricted central infimum itself admits a finite-order
+dual maximum at every $N$. In the preceding proof replace $z\cdot y$
+by $M(U)$ and keep the supporting form $L$ without division by $r$.
+One obtains
+\begin{equation}\label{6.3}
+ m_N=1+\max_{L}\{L(-J_N(1))\mid
+                  L(J_N(g_\lambda))\leq W(\lambda)\ \forall\lambda\}.
+\end{equation}
+This direct argument uses the strictly positive homogeneous
+solution at the given order. General dual attainment for moment
+problems can require additional hypotheses \cite{HMS}. Neither
+\eqref{6.1} nor \eqref{6.3} requires an optimizer on the
+primal side or a continuous limiting functional as $N\to\infty$.
+The analytic functional bootstrap \cite{MP1,MP2,Swapping} and
+one-dimensional existence results \cite{HL} address different
+conditions on the space of functionals.
+
+\section{Where the dual weights go}\label{sec:7}
+
+The comparison constants in \eqref{5.4} are attained at finite
+labels. For an asymptotically optimal constrained solution in the
+interior of the segment, every fixed label has a positive limiting
+weight. Complementarity will force the normalized dual slack away
+from all these labels. Only two coefficient ratios survive there.
+
+Write $p^\pm_\lambda=p_\lambda(H_\pm)$ and define
+\begin{equation}\label{7.1}
+ d_-=\gamma C_+/C_-,\qquad d_+=\gamma^{-1},\qquad
+ \mathcal L=\{(2t+\ell,\ell)\in S_T\mid t=T+1\}.
+\end{equation}
+Both $d_\pm$ exceed one. Away from the two zeros, as $\Delta$
+tends to infinity,
+\begin{equation}\label{7.2}
+ \frac{p^+_\lambda}{p^-_\lambda}
+ =
+ \begin{cases}
+ d_-+o(1),&\lambda\in\mathcal L,\\
+ \gamma+o(1),&\lambda\notin\mathcal L .
+ \end{cases}
+\end{equation}
+The errors are uniform in each class. Indeed the first case is
+$k=T<l$ in \eqref{4.1} with $Y\to\infty$. If $k\geq T+2$
+and $k<l$, the value $U(k,l)$ tends uniformly to infinity, since
+$B-A\geq2(l-1)$ and $X$ is bounded away from two.
+For $k>l$ either $Y=0$ or the term $2+4(A-B-2T-2)/(T+2)^2$
+tends uniformly to infinity since $A-B\geq2(k-1)$.
+This proves \eqref{7.2}.
+
+\begin{theorem}\label{10}
+Take a subsequence with $f_N\to f$ uniformly, fix $0<s<1$,
+and choose any minimizing dual pairs in \eqref{6.1}. Write
+$w_i^{(N)}=m_N z_i$ and
+\[
+ \nu^\pm_N(\lambda)=m_N d_\lambda p^\pm_\lambda .
+\]
+The total weights of $\nu^-_N,\nu^+_N$ are $w_0^{(N)},w_1^{(N)}$
+respectively. These numbers stay bounded above and away from zero.
+Each measure tends to zero on every fixed finite set. On any further
+subsequence with $w^{(N)}\to w$,
+\begin{equation}\label{7.3}
+ \gamma\leq w_1/w_0\leq d_- ,\qquad
+ \lim_N\frac{\nu^-_N(\mathcal L)}{w_0^{(N)}}
+       =\frac{w_1/w_0-\gamma}{d_--\gamma}.
+\end{equation}
+At a differentiability point of $f$ the limiting pair is unique and
+equals $(f(s)-sf'(s),\,f(s)+(1-s)f'(s))$.
+\end{theorem}
+\begin{proof}
+Integrate the slack against each homogeneous solution. The crossing
+term integrates to zero and \eqref{5.1} gives the two totals.
+The line $(1-t)w_0^{(N)}+tw_1^{(N)}$ majorizes $f_N(t)$ with
+equality at $s$. Its endpoints are bounded below by $f_N(0)$ and
+$f_N(1)$ and bounded above because $s$ is interior. The limiting
+line supports $f$, giving the differentiability assertion.
+
+Choose primal witnesses $G_N$ at direction $s$ with
+$x_N/q_N(s)\to1$. Their normalized coefficients converge to those
+of $H(s)$ and $M(G_N)/m_N\to1/f(s)$. By theorem~\ref{9},
+\[
+ \sum_{\lambda}m_Nd_\lambda\,
+     \frac{p_\lambda(G_N)}{M(G_N)}
+ =\frac{m_N}{M(G_N)}\left(\frac{x_N}{q_N(s)}-1\right)
+ \longrightarrow0 .
+\]
+Each term is nonnegative. Since every fixed coefficient of $H(s)$
+is strictly positive, $m_Nd_\lambda\to0$ at that label. Remove a
+finite set containing the two zeros and apply \eqref{7.2}
+on its complement. The error is bounded by the uniform ratio error
+times the bounded total weight. Increasing the finite set gives
+\[
+ w_1^{(N)}=\gamma w_0^{(N)}
+       +(d_--\gamma)\nu^-_N(\mathcal L)+o(1),
+\]
+which proves \eqref{7.3}.
+\end{proof}
+
+\begin{corollary}\label{11}
+Put $A_\infty(s)=1+(d_--1)s$ and
+$B_\infty(s)=1+(d_+-1)(1-s)$. Every subsequential limit $f$
+satisfies
+\begin{equation}\label{7.4}
+ \frac{B_\infty(t)}{B_\infty(s)}
+ \leq \frac{f(t)}{f(s)}
+ \leq \frac{A_\infty(t)}{A_\infty(s)}
+ \qquad (0\leq s<t\leq1).
+\end{equation}
+Uniformly over all directions,
+\begin{equation}\label{7.5}
+ \frac{m_N(s)}{m_N}
+ \leq \max\left\{\frac{d_-}{A_\infty(s)},
+                  \frac{d_+}{B_\infty(s)}\right\}+o(1).
+\end{equation}
+In particular the asymptotic upper bounds for omitting either
+scalar are the two entries in the corresponding column,
+\[
+\begin{array}{c|ccc}
+ T&1&3&5\\ \hline
+ d_-&64745/4267&16179121/2540331&13893569/12822675\\
+ d_+&4267/1518&282259/158270&4616163/4567486
+\end{array}
+\]
+and at $T=5$ every direction can be reached within a factor
+$271/250$ for all sufficiently large orders.
+\end{corollary}
+\begin{proof}
+At an interior $s$ take the supporting line from
+theorem~\ref{10}. Its ratio of values at $t$ and $s$
+increases with $w_1/w_0$. The upper bound in \eqref{7.3}
+gives the upper bound in \eqref{7.4}. A supporting
+line at $t$ gives the other inequality. Continuity includes the
+endpoints. Compare with a point where $f$ has maximum one.
+This gives the reciprocal bound for $1/f(s)$. Since every
+subsequence admits a uniformly converging further subsequence,
+\eqref{5.2} gives the uniform claim. The table is obtained
+from \eqref{7.1}.
+\end{proof}
+
+There is a related test using only the central optimization. If a
+sequence with $M/m_N\to1$ has an interior limit $H(s)$, take any
+maximizers $L_N$ in \eqref{6.3} and use the positive weights
+\[
+ \omega^\pm_N(\lambda)=
+       \big(W(\lambda)-L_N(J_N(g_\lambda))\big)p^\pm_\lambda .
+\]
+These are probabilities. Their integrals against the corresponding
+primal coefficients in place of $p^\pm_\lambda$, divided by $M$,
+are $(M-m_N)/M$. The same fixed-label argument forces both
+probabilities to vanish on finite sets. Hence
+\begin{equation}\label{7.6}
+ \omega_N^-(\mathcal L)\longrightarrow
+       \frac{1-\gamma}{d_--\gamma}
+       =\frac{24C_-}{33+24C_-}
+       =\begin{cases}1/23&T=1,\\9/119&T=3,\\25/223&T=5.\end{cases}
+\end{equation}
+In particular an interior limiting optimum has a necessary
+large-spin signature on one specified twist. Equation
+\eqref{7.6} is conditional. The existence of an interior
+optimum has not been used in \eqref{7.5}.
+
+\section{Uniform distance to the segment}\label{sec:8}
+
+We quantify how close an arbitrary finite solution is to the
+set of possible limits. The estimate is for the central weights.
+There is no assumption of a bound for the unweighted spectral
+measure. Use $\Delta_{\mathbf1}=0$.
+
+\begin{theorem}\label{12}
+On \eqref{1.2}, for all sufficiently large $N$ and every
+order $N$ witness $G$ with $c=1$, put
+$s=y_1(G)/(y_0(G)+y_1(G))$. For any fixed nonnegative integer $b$,
+\begin{equation}\label{8.1}
+ \sum_{\lambda\in S_T\cup\{\mathbf1\}}(1+\Delta_\lambda)^b
+       |\pi_G(\lambda)-\pi_{H(s)}(\lambda)|
+       \leq\frac{C_{T,b}}{N}.
+\end{equation}
+Each fixed central Taylor coefficient of $G/M(G)-H(s)$ satisfies
+a bound of the same order. The constants are uniform in the
+witness. Conversely, for every sufficiently large $N$ there is
+a finite witness whose distance to \emph{every} point of the
+segment is at least $c_T/N$ even for $b=0$, with $c_T>0$.
+\end{theorem}
+
+We prove this without importing a lower bound for $m_N$.
+The two losses in the argument are the recovery of individual
+partial waves from an interior norm and the use of two adjacent
+parities to constrain the top two polynomial coefficients.
+
+\subsection{A finite radial polynomial}
+
+Divide $G$ by its central value and denote the resulting identity
+coefficient by $c$. Put $q=2a=3T+4$ and let $\mu_E$ be the total
+ordinary central probability at energy $E$, including the identity.
+For $1\leq j\leq N$ odd, \eqref{2.2} gives
+\begin{equation}\label{8.2}
+ \sum_{E\geq q}\mu_E\binom{E-q}{j}\leq C_q(1+j)^{q-1}.
+\end{equation}
+For $q<E\leq N$ the sum of all odd binomials in that row equals
+$2^{E-q-1}$. Thus for $1\leq n\leq N$,
+\begin{equation}\label{8.3}
+                  \sum_{E\leq n}2^E\mu_E\leq C_q(1+n)^q .
+\end{equation}
+We also have, for large $L\leq N$, uniformly for $0\leq i\leq L/8$,
+\begin{equation}\label{8.4}
+           \sum_{E>L}\mu_E\binom Ei\leq C_q e^{-\kappa L}
+\end{equation}
+with some $\kappa>0$. Take $j$ odd within two of $L/2$.
+The ratio $\binom Ei/\binom{E-q}j$ decreases for integer $E>L$
+by comparison of successive values. At the first value the
+denominator is at least $c_q 2^L/\sqrt L$ by Stirling's formula,
+whereas the numerator is at most $(8\mathrm e)^{L/8}$ up to a
+constant. Apply \eqref{8.2}.
+
+For a cutoff $L$ to be fixed below, retain from the normalized
+radial expansion only total powers through $L$, including $c$, to
+obtain a polynomial $F$ in $\rho(z),\rho(w)$. This preserves pair
+permutation symmetry and the minimum powers. Every radial monomial
+has a nonnegative ordinary expansion, since $\rho$ does. Therefore
+the ordinary coefficients removed by the truncation are nonnegative,
+supported at $E>L$, and bounded by the original coefficients.
+These statements hold coefficientwise even for a finite witness
+whose ordinary expansion need only converge at $*$.
+
+A feature of this truncation is that $L$ can be a small fixed
+fraction of $N$. More precisely, for every sufficiently small
+$\eta>0$ one can choose $0<\lambda<1$ such that for
+$L=\lfloor\lambda N\rfloor$ the sum of all radial coefficients
+of $F$ is bounded by $e^{\eta L}$ for sufficiently large $N$.
+To see this take $x=1-16\lambda^2$. For $n\leq L$ the ordinary
+series of $\rho(z)^n$ has coefficient sum one. Its sum through
+degree $N$ at $z=1$ is at least
+\[
+ \rho(x)^n-x^N \ \geq\
+ e^{-10\lambda L}-e^{-16\lambda L}
+ \ \geq\ \tfrac12 e^{-10\lambda L}.
+\]
+Here $\log\rho(x)=-2\operatorname{arctanh}(4\lambda)$ and
+$\lambda$ is sufficiently small. Apply this on the diagonal
+and use \eqref{8.3}. Taking $10\lambda<\eta/2$ absorbs
+the polynomial factor in $N$.
+
+On the ordinary bidisc of radius $9/10$ the bound improves to
+a constant independent of $N,\lambda$. For the terms through
+ordinary degree $N$ use \eqref{8.3} at each degree. The rest
+cost at most $e^{\eta L}(9/10)^N$. Write
+\[
+ A(z,w)=v^a F(z,w),\qquad D(z,w)=A(z,w)-A(1-z,1-w).
+\]
+On a fixed bidisc about $*$ we have $|D|\leq C e^{-c_0 L}$
+with $c_0>0$ independent of $\eta,\lambda$. Indeed in variables
+$2z-1,2w-1$ the sum of the absolute degree $i$ Taylor coefficients
+of each ordinary monomial divided by its central value is
+$\binom Ei$. The low Taylor coefficients through $L/8$ are
+therefore exponentially small by \eqref{8.4} and the tested
+equations. Multiplication by the external powers is bounded in
+the absolute Taylor norm on smaller discs. For the remaining
+terms use the uniform bidisc bound and shrink once more.
+
+Let $\Omega$ be the plane cut along $(-\infty,0]$ and $[1,\infty)$.
+For every fixed compact $K\subset\Omega^2$ one can choose $\eta$
+sufficiently small, then $\lambda$, so that
+\begin{equation}\label{8.5}
+             \sup_K |D|\leq C_K e^{-\kappa_K L},\qquad \kappa_K>0 .
+\end{equation}
+Indeed $p=(\sqrt z-\sqrt{1-z})/(\sqrt z+\sqrt{1-z})$ maps
+$\Omega$ onto the disc with $p(1/2)=0$. In the two disc variables
+the defect is bounded by $C_r e^{\eta L}$ on every bidisc of
+radius $r<1$, since both radial arguments in each term have
+modulus less than one. Choose $r$ to enclose the image of $K$
+strictly. Three-circles interpolation on complex lines through
+the origin gives a fixed positive weight to the smaller bidisc
+where we have exponential decay. Choose $\eta$ small compared
+with that weight.
+
+\subsection{Exponential accuracy of the polynomial reduction}
+
+The key point is that the two permutations have different uses.
+Crossing gives a polynomial of growing degree to high accuracy.
+The exact pair permutation then removes every power above a
+\emph{fixed} degree.
+
+Put $I=[9/20,11/20]$. Given any large fixed $B$ we will construct
+a symmetric polynomial $P_d(z,w)$ of degree at most $d$ in each
+variable, with $d=\lfloor\sigma L\rfloor$ for a fixed $\sigma>0$,
+such that
+\begin{equation}\label{8.6}
+ \sup_{|z|,|w|\leq3/5}|A-P_d|\leq C_B e^{-Bd}.
+\end{equation}
+Here $B$ is chosen before $\lambda,\sigma$. We give details
+since a loss exponential in $d$ at the next step must be paid for.
+
+Fix $w\in I$. In $|z|\leq R$ for a large fixed $R$, use $A$
+to the left of $\operatorname{Re}z=3/4$ and $A(1-z,1-w)$ to
+the right. Each expression is holomorphic up to its boundary.
+By \eqref{8.5} the jump is at most $C_R e^{-\kappa_R L}$
+on the dividing chord. Both outer arcs are bounded by $C_R e^{\eta L}$.
+The sum of the two Cauchy integrals over the arcs differs from $A$
+on $|z|\leq 2/3$ by at most $C_R e^{-\kappa_R L}$, by integrating
+the jump over the chord. Truncating the outer kernels at degree $d$
+costs at most $C_R e^{\eta L}R^{-d}$. Consequently, writing $T_z$
+for Taylor truncation at zero through $d$, we get
+\[
+ \sup_{|z|\leq 13/20,\ w\in I}|(1-T_z)A|
+ \leq C_R(e^{-\kappa_R L}+e^{\eta L} R^{-d}).
+\]
+This uses the uniform bound for Taylor truncation from a larger
+to a strictly smaller disc.
+
+The same remainder is uniformly bounded for $|z|\leq13/20$,
+$|w|\leq 4/5$. By the two-constants theorem in the $w$ disc
+slit along $I$, the preceding small bound propagates to
+$|w|\leq13/20$ raised to a fixed power $\theta>0$. Indeed the
+harmonic measure of the slit has a positive lower bound there,
+including by continuity at the slit. Use symmetry for $1-T_w$.
+Applying $T_z$ to this last remainder on the smaller disc gives
+\eqref{8.6} with $P_d=T_zT_w A$. To specify the choices,
+take $\log R>4B/\theta$. In \eqref{8.5} use the chord
+times $I$ and $I^2$. Take $\kappa_R$ to be half the decay
+exponent supplied there at $\eta=0$, so it works for every
+sufficiently small positive $\eta$. Choose $\sigma<1$ with
+$\sigma<\kappa_R\theta/(4B)$, then $\eta<\sigma B/\theta$
+sufficiently small and finally $\lambda$ as above.
+
+In variables $X=1-z$, $Y=1-w$, the exact pair permutation of $A$
+is the simultaneous inversion with multiplier $(XY)^q$.
+It holds near the ordinary origin since the radial truncation
+keeps only even total powers and the pair map negates both radial
+variables. Write $P_d=\sum a_{ij}X^iY^j$. On $|z|,|w|\leq1/4$
+the inverted arguments in $z,w$ still lie in the bidisc of
+\eqref{8.6}. Thus
+\[
+ (XY)^d\sum_{i,j=0}^d a_{ij}
+       (X^iY^j-X^{q-i}Y^{q-j})
+\]
+is a polynomial bounded by $C_B(5/4)^{2d}e^{-Bd}$ there.
+Cauchy's estimate at $(X,Y)=(1,1)$ and the binomial theorem
+bound every coefficient at $(0,0)$ by $C_B C_0^d e^{-Bd}$,
+for $d\geq q$ and an absolute $C_0$. For $i>q$ or $j>q$ the
+coefficient at $(d+q-i,d+q-j)$ is exactly $-a_{ij}$. Choosing
+$B$ larger than $\log C_0+10$, we can discard all these terms
+and retain an error $O(e^{-c_1 N})$ on the bidisc of radius $3/5$.
+All parameters are now fixed independently of $N$.
+
+Denote the resulting polynomial by $P$. Since
+$A(0,w)=c(1-w)^a$, comparison at degree $q+1$ in $w$ gives
+$c=O(e^{-c_1 N})$ by nonintegrality of $a$. In the finite space
+of bidegree at most $(q,q)$, $P$ now satisfies the following
+linear conditions up to exponentially small errors in coefficient
+norm. It is divisible by $(zw)^T$, symmetric in $z,w$, invariant
+under crossing and invariant under pair inversion with the above
+multiplier. For divisibility use the minimum powers of $F-c$.
+For crossing use \eqref{8.5} on $I^2$, and for inversion
+use the smaller bidisc about zero. Equivalence of norms on fixed
+polynomial spaces gives the coefficient estimates. The distance
+to the common kernel is bounded by a constant times these errors,
+by restricting the linear map to a complement of its kernel.
+
+An exact polynomial in this kernel is divisible by $(uv)^T$
+by crossing. Moreover its degree in each variable is at most
+$q-T$, since in $X,Y$ no exponent is below $T$ and inversion
+replaces each exponent $i$ by $q-i$. Dividing by $(uv)^T$
+leaves bidegree at most $(4,4)$. As in lemma~\ref{4}
+the result is a homogeneous symmetric quartic evaluated at
+$(u,v,1)$. We have proved, for some $\delta>0$,
+\begin{equation}\label{8.7}
+ F-c=u^T v^{T-a}\widetilde P(u,v,1)+O(e^{-\delta N})
+ \quad (|z|,|w|\leq3/5),
+\end{equation}
+where the coefficients of $\widetilde P$ are bounded and the
+error still has both minimum powers at least $T$.
+
+
+\subsection{Recovery of positive coefficients}
+
+For each label of dimension $\Delta\leq L$ the block coefficient
+of $F-c$ equals that of the normalized witness. Indeed all
+discarded powers have ordinary degree greater than $L$ and the
+block expansion is triangular in total degree and leading
+angular spin. From \eqref{8.7} the corresponding error
+in a block coefficient is at most $C K^\Delta e^{-\delta N}$ for a
+fixed $K>1$. Here is a direct bound. Multiply the error by $x-y$
+and extract the two $K$ indices using the residue rule of
+\eqref{3.4}. The product is holomorphic at the ordinary
+origin by the minimum powers. Use two circles of fixed large
+radius in $x,y$. Each Legendre polynomial in the residue rule
+is bounded there by a constant to the power of its index by
+the three-term recurrence. Index zero uses the constant term
+at infinity. The factor $\ell+1$ can be absorbed by increasing
+$K$. By \eqref{3.4}, \eqref{3.3} and Stirling's formula,
+the reciprocals of the positive base coefficients used in
+\eqref{3.6} obey an exponential bound as well.
+
+Take $n=\lfloor c_2 N\rfloor$ with $c_2>0$ sufficiently
+small so that $5n\leq L$. Up to $\Delta\leq 5n$ all the errors in the two sign
+inequalities for \eqref{3.6} are $O(e^{-\delta N/2})$.
+Write $U=\widetilde P_{400}$ and $V=\widetilde P_{310}$.
+For the two spin-zero rows at $t$ near $n$ and at $t$ near $2n$,
+use in each case one odd and one even nearest integer. By the
+leading terms following \eqref{3.6}, the two signs at
+$t=rn+O(1)$, $r=1,2$, give
+\[
+ |c_3 r^8 n^3 U+c_4 r^6 n V|
+ \leq C\left(1+\frac{n^3|U|+n|V|}{n}\right),
+ \qquad c_3c_4\ne0.
+\]
+Indeed we divided by $n^5$. In \eqref{4.1} the term
+$XY(A-B)$ can have degree five since $A-B=\pm2(t-1)$,
+and all other terms there have degree at most four. The two-by-two matrix is
+invertible. Absorbing the last term for large $n$ gives
+$U=O(n^{-3})$, $V=O(n^{-1})$.
+
+The two remaining coefficients $D,F_1$ in \eqref{4.1}
+obey $F_1-C_-D\geq-O(n^{-1})$ and
+$C_+D-F_1\geq-O(n^{-1})$ by the two distinguished rows.
+Their central combination equals $1+O(n^{-1})$ by
+\eqref{8.7}. In the basis $H_-,H_+$ this says that
+the two coordinates are bounded below by $-O(n^{-1})$ and
+sum to $1+O(n^{-1})$. Their values differ from the normalized
+readings \eqref{5.1} by $O(n^{-1})$ by fixed-label extraction.
+Consequently the quartic differs from the one for $H(s)$ by
+$O(n^{-1})$ in coefficient norm.
+
+To finish, every unit quartic orbit in \eqref{3.1} has finite
+absolute block norm with weights $(1+\Delta)^b W_\lambda$.
+Indeed the determinant multipliers are polynomial, the base
+coefficients are bounded by a polynomial times $4^{-k-l}$ by
+\eqref{3.4}, and the quadratic transformation in
+lemma~\ref{6} bounds $W_\lambda$ by a polynomial times
+$(4r_*)^{k+l}$ using one derivative on the diagonal. Hence the
+quartic error costs $O_b(n^{-1})$ in this norm. The extraction
+error up to $\Delta=n$ is smaller, by decreasing $c_2$ again.
+For the tail of the actual central probability use
+\eqref{8.4} with $L$ there replaced by $n$ and $i=0,b$
+together with $\Delta\leq E$. The segment itself has exponential
+tails by the same determinant estimate. This proves
+\eqref{8.1}. For the jet assertion use \eqref{8.4} for
+the removed terms and Cauchy's estimate in
+\eqref{8.7} for the retained polynomial.
+
+
+The proof gives in particular an $O(N^{-1})$ error in
+\eqref{5.2}. We next show sharpness for the distance.
+
+\subsection{Sharpness}
+
+Fix $C$ strictly between the endpoints of \eqref{1.4}.
+Let $V$ denote \eqref{3.1} for the sum of the six monomials
+in the orbit of $(3,1,0)$. It obeys crossing but its block
+coefficients can have either sign. We first check that for all
+large $m$,
+\begin{equation}\label{8.8}
+                   Q_C+\frac{\epsilon}{m}V
+\end{equation}
+retains at least half the coefficients of $Q_C$ through
+$\Delta\leq m$, for some fixed $\epsilon>0$.
+
+In fact, for this orbit \eqref{3.5} is
+\[
+ 2R^2S^2-3R^2S-2R^2+RS^2+2RS-3R+S .
+\]
+At $l=T-1$ the multiplier is $2+X$, hence nonnegative.
+At $k=T$, $l>T$ it is $2-3Y-2Y Y_{T+2}$, negative for all
+sufficiently large $l$, as required on this branch. Elsewhere
+$X,Y$ are positive and bounded away from zero. Here the multiplier
+has modulus at most $C'XY(1+A+B)$ by \eqref{3.6}. The
+modulus for $Q_C$ is at least $c' XY(1+|A-B|)$ by \eqref{4.1},
+since $|A-B|\geq k+l-1$ and the finitely many small cases
+are strictly positive after reordering. The ratio is at most
+$C''(1+\Delta)$. This proves the coefficient claim for \eqref{8.8} and also shows that the absolute multiplier for $Q_C$
+is bounded below by a positive constant everywhere.
+
+Set $m=\lceil D_0 N\rceil$ with $D_0$ a large constant. Discard
+the blocks of \eqref{8.8} above $m$, writing $B_m$ for
+their signed sum. In radial variables $r=\rho(z),s=\rho(w)$
+on a fixed complex neighborhood of $(r_*,r_*)$ we have
+$\|B_m\|\leq C e^{-c m}$. This follows from the same polynomial
+times geometric bound as above, using positivity of each
+individual radial block on a slightly larger real diagonal.
+We replace this tail by a function with exactly the same order
+$N$ jet. In local variables $r^2,s^2$ take the degree $N$ Taylor
+polynomial of $B_m/(rs)^T$ and multiply back by $(rs)^T$.
+Call the result $U_N$. It is symmetric, has the right pair
+parity and minimum powers, and satisfies
+\[
+          \|U_N\|_{|r|,|s|\leq2}\leq C e^{C_1 N-c m}
+\]
+by Cauchy's estimate on a fixed small bidisc in the local variables.
+
+For clarity we give the uniform coefficient comparison needed
+here, also used for interpolation in \cite{Rates}. For a polynomial
+$U$ with those symmetries and minimum powers its coefficients satisfy
+\begin{equation}\label{8.9}
+           |p_\lambda(U)|\leq C\|U\|_{|r|,|s|\leq2}\,p_\lambda(Q_C).
+\end{equation}
+Indeed $x=(r+r^{-1})/4$. The residue formula for $K_j$ used in \eqref{3.4} gives, for $i,j\geq1$ and
+$B_h=\binom{2h}h$,
+\[
+ [K_j]r^i=4^{-j}[r^{j-i}](1-r^2)
+ \sum_{h=0}^{j-1}\frac{B_h B_{j-1-h}}{B_{j-1}}r^{2h}.
+\]
+This follows by factoring the Legendre generating function
+at $(r+r^{-1})/2$. For both contributing indices
+$h\leq(j-1)/2$ the ratio is at most $C/\sqrt{h+1}$.
+Since $(h+1)(i+1)\geq c j$ for these indices, the coefficient
+is bounded by $C4^{-j}\sqrt{(i+1)/(j+1)}$. Constant indices
+satisfy the same estimate. Apply this twice to $(x-y)U$,
+whose radial coefficients of bidegree $(i,i')$ are at most
+$C\|U\|_2\,2^{-i-i'}$. Parity and antisymmetry give precisely
+the allowed labels, with upper bound
+$C\|U\|_2(\ell+1)4^{-k-l}/\sqrt{(k+1)(l+1)}$.
+The base formulas \eqref{3.4}, \eqref{3.3} and the
+strict multiplier bound above give the corresponding lower
+bound for $Q_C$. This proves \eqref{8.9}, including normal
+convergence by absolute domination.
+
+Choose $D_0$ large enough to make the repair exponentially small
+in this comparison. Add $Q_C/4$ to the truncated sum plus $U_N$.
+All coefficients are now positive, even above $m$. This function
+has zero identity coefficient and solves the order $N$ tests,
+since its full jet agrees with that of
+$5Q_C/4+(\epsilon/m)V$. Its central value stays bounded above
+and below by positive constants.
+
+Finally there is a linear form on finitely many central block
+weights annihilating $Q_{C_-},Q_{C_+}$ and taking value one
+on $V$. Indeed the three polynomials are linearly independent,
+and block extraction is injective, so a finite minor has rank
+three. On the constructed spectrum the form is $\epsilon/m$
+up to exponentially small errors before normalization. Dividing
+by its central value still gives a lower bound of order $1/N$.
+Add an arbitrarily large multiple of this positive homogeneous
+finite-order solution to any identity-normalized witness at that
+order. After central normalization the form can be made as close
+as desired to its preceding value. Positive cubature preserves
+the central value, all tested jets and the finitely many readings.
+The norm of the linear form against unweighted total variation
+of central probabilities is finite. This gives the claimed lower
+bound against every point of the segment.
+\hfill$\square$
+
+\section{Consequences and comparison}\label{sec:9}
+
+A single low coefficient can be prescribed in absolute units. For
+example, fix $p_{A_-}=b_0\geq0$, independent of $N$. Starting
+with the omission of $A_-$, add
+$b_0 H_+/p_{A_-}(H_+)$ and use cubature. Conversely remove this
+coefficient by the first line of \eqref{5.5}. Thus the
+corresponding infimum differs from $m_N^-$ by at most
+\[
+ \max(1,D_--1)b_0/p_{A_-}(H_+).
+\]
+It selects the same limit. Prescribing finite values at both
+distinguished scalars fails for all sufficiently large $N$, by
+\eqref{5.2} and divergence of the mass. The same failure
+holds if both weights are merely bounded above independently of $N$.
+
+The ratio bounds separate this selection effect from the overall
+scale of the optimization. For the examples \eqref{1.2}
+the estimates of \cite{Rates} are
+\[
+ \frac{41}{20}\leq\liminf_N m_N^{1/N}
+       \leq\limsup_N m_N^{1/N}\leq 5+2\sqrt6.
+\]
+These estimates are independent inputs here. Every $m_N(s)$ has the
+same lower and upper root limits as $m_N$, even for a direction
+chosen afresh at each order. This follows from \eqref{5.2}
+and \eqref{5.7}. In particular two sequences with the same
+root asymptotics can have disjoint sets of low-lying zeros.
+The existence of a common root limit and convergence of $f_N$
+are separate questions.
+
+In three dimensions there are also instances with only one possible
+limit. For $T=1,3$ at $a=(3T+2)/2$ all finite orders on $S_T$ are
+feasible by the positive expansion in \cite{Lattice}. In these
+examples the polynomial in \eqref{3.1} has degree two and its
+pure-power coefficient vanishes by scalar angular projection
+\cite{Lattice}. Consequently the only possible homogeneous function
+up to scale is $(u/\sqrt v)^T(1+u+u/v)$. Lemma~\ref{2}
+then forces convergence after central normalization for every
+sequence of witnesses. The dimension change matters for positivity
+even though the permutation constraints are the same.
+
+\section{Conclusion}\label{sec:10}
+
+Finite tests can determine a limiting spectral shape even when they
+cannot produce a positive identity-normalized four-point function.
+Odd derivatives control the tail of the central probability. A
+divergent central value removes the identity, leaving a homogeneous
+crossing equation. The set of its positive solutions of unit central
+value describes precisely all possible limits. On the quartic
+lattices the two permutations reduce a polynomial of growing
+degree to a quartic with exponential accuracy. Positivity of
+scalar coefficients through a fixed fraction of the tested order
+then gives a uniform $O(N^{-1})$ distance to the segment.
+A signed quartic perturbation followed by a positive repair of
+the high-energy tail proves sharpness.
+
+On the three four-dimensional spectra considered here two scalar
+coefficients determine the limiting shape. Their zeros select opposite
+endpoints of a segment. The coefficient estimates allow a change of
+direction at bounded relative cost while retaining every tested jet.
+For relative errors tending to zero the remaining selection question
+is the maximum set of a subsequential limit of the concave functions
+in \eqref{5.6}. The finite dual formula gives one way to study these
+functions. Its dual weights have just two possible high-energy
+coefficient ratios. For any interior optimal direction the fraction
+on twist $2T+2$ is fixed by \eqref{7.6}. It remains to
+determine whether the maximizing interval
+collapses and whether it is independent of the subsequence.
+
+The whole argument concerns one positive scalar four-point expansion
+with a prescribed arithmetic restriction. Even a unique limiting
+shape here has zero identity weight. Questions about common OPE
+tensors, higher-point positivity and existence of a local theory
+require separate input.
+\input{references.tex}
+\end{document}

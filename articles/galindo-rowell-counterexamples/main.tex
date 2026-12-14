@@ -1,0 +1,1251 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{jheppub}
+\usepackage{amsthm,mathrsfs}
+\usepackage{hyperref}
+\makeatletter
+\renewcommand{\@fpheader}{}
+\makeatother
+\renewcommand{\afterLogoSpace}{}
+\hypersetup{
+  colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,
+  pdfborder={0 0 0},
+  pdfsubject={Generation and enhancement of unitary Yang--Baxter operators},
+  pdfkeywords={Yang--Baxter equation, braid groups, partial trace, Turaev enhancement}
+}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Talg}{\mathcal T}
+\newcommand{\cG}{\mathscr G}
+\newcommand{\cY}{\mathscr Y}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\spec}{spec}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\lk}{lk}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\setcounter{tocdepth}{1}
+\allowdisplaybreaks[2]
+\emergencystretch=1.5em
+\title{Counterexamples to the Galindo--Rowell conjecture}
+\author{Wentao Zeng}
+\preprint{12 December 2026}
+\abstract{We give a three-dimensional counterexample to the classification conjecture of Galindo and Rowell for unitary Yang--Baxter operators. We couple a Bell operator on a plane to a line by using opposite signs for the two mixed crossings. A trace obstruction for twisted group algebras and a rigidity result for polynomial preimages exclude every presentation allowed by the conjecture. In each local dimension $2k\ge4$ we construct a family parametrized by $U(k^2)$ whose braid representations at each level are unitarily equivalent and have finite image. The generated parameters lie in a closed semialgebraic set of positive codimension. We also prove that the unnormalized partial trace $T$ of every finite-dimensional unitary braid operator satisfies $T^*T\ge I$. An invertible Turaev enhancement exists exactly when the spectrum of $T$ lies on a real line through the origin. For the even-dimensional family the link trace depends only on the parity of each component's total linking number.}
+\keywords{Yang--Baxter equation, braid groups, twisted group algebras, Markov traces}
+\hypersetup{pdfauthor={Wentao Zeng},
+  pdftitle={Counterexamples to the Galindo--Rowell conjecture}}
+\input{mathchars.tex}
+\begin{document}
+\maketitle
+
+\section{Introduction}\label{sec:1}
+
+Can every unitary solution of the braid equation be built from monomial
+operators, Yetter--Drinfeld modules and twisted group algebras?
+Galindo and Rowell proposed a precise set of operations under which these
+three sources should suffice \cite{GR}. We show that a single choice of
+sign in a mixed crossing already takes a solution outside their class.
+
+Let $V$ be a complex Hilbert space of dimension $d\ge1$. A unitary
+Yang--Baxter operator in the braid convention is an $R\in U(V\otimes V)$
+such that
+\begin{equation}\label{1.1}
+ R_1 R_2 R_1=R_2 R_1 R_2,\qquad
+ R_j=I^{\otimes(j-1)}\otimes R\otimes I^{\otimes(n-j-1)}
+ \quad(1\le j<n).
+\end{equation}
+The relation is imposed on three sites. On $n$ sites the assignment
+$\sigma_j\mapsto R_j$ defines a representation $\rho_{R,n}$ of the braid
+group $B_n$. We use the equivalence of \cite{GR},
+\begin{equation}\label{1.2}
+ R'\sim R \quad\Longleftrightarrow\quad
+ R'=z(S\otimes S)R(S\otimes S)^*,
+ \qquad S\in U(V),\quad |z|=1 .
+\end{equation}
+Write $\cY_d$ for all these solutions and $\cG_d$ for those generated
+by the recursive rule in the first version of \cite{GR}. We prove
+\begin{equation}\label{1.3}
+ \cG_3/{\sim}\ \subsetneq\ \cY_3/{\sim}.
+\end{equation}
+By $\cG_d/{\sim}$ we mean the set of local orbits meeting $\cG_d$.
+
+To see where the problem arises, split $\C^3$ into a plane $W$ and a line
+$L$. On $W^{\otimes2}$ use $(I+\ii X\otimes Z)/\sqrt2$ with the usual
+Pauli matrices. On $L^{\otimes2}$ use the identity. Moving the plane past
+the line by the flip $F$ and the line past the plane by $-F$ gives our
+example. Gluing solutions along a direct sum has a long history
+\cite{MM,GRS}. What has to be proved is that the resulting matrix
+admits \emph{no other presentation} using the proposed rules. In
+particular, an internal orthogonal sum may replace the distinguished
+braid element of an earlier presentation. The replacement retains its
+ambient algebra. We use this fact to reduce the problem to an obstruction
+in a twisted tower and a question about polynomials of a single braid
+generator. Theorem~\ref{8} answers both and also treats a variant in
+which the two scalar mixed phases are free.
+
+The distinction between \eqref{1.2} and equivalence of the representations
+$\rho_{R,n}$ is essential \cite{LPW,MR}. In fact a generated solution
+has the same braid characters as our three-dimensional example at every
+level. This phenomenon persists in large families. Given a unitary
+$U$ on the tensor product of two $k$-dimensional spaces, we use $FU$
+and its inverse for the mixed crossings and the scalars $\ii$ and
+$-\ii$ on the pure pairs. Inverse mixed crossings with scalar pure
+blocks also occur in the construction of Pozsgay \cite{Poz}. For our
+choice of phases, all the braid representations are finite and independent
+of $U$ up to unitary equivalence. Yet almost every $U$ gives a counterexample
+when $k\ge2$ (theorem~\ref{10}). Theorem~\ref{11} gives explicit
+inequivalent examples on an arc in $U(4)$.
+
+A common tool for both results is the partial trace. Conti and Lechner
+proved equality and normality of the two partial traces of a unitary
+braid operator and raised the question of invertibility \cite{CL}.
+We give a quantitative answer and prove a simultaneous exchange law for
+the partial traces of all powers. The exchange law restricts every
+possible polynomial preimage. It also answers a second question.
+When can one weight the local spaces to obtain a link invariant by
+Turaev's construction \cite{Tur}? Theorem~\ref{3} gives a spectral
+criterion for arbitrary invertible weights. We impose no charge
+conservation on the crossing and no diagonalizability on the weight.
+The diagonal enhancements of charge-conserving solutions were classified
+in \cite{GRS}. For the even-dimensional family we compute the trace for
+every invertible enhancement and show exactly what information about the
+link survives.
+
+This paper gives a self-contained account of the counterexamples and enhancement criterion that also appear in~\cite{WZ69}. The longer treatment studies continuous local symmetries, localization and oriented knot invariants.
+
+\section{Partial traces and invertible enhancements}\label{sec:2}
+
+We use $\Tr$ for the ordinary trace, $\tr_m=\Tr/m$ on $m$-dimensional
+spaces and $\Tr_j$ for the unnormalized trace \emph{over} site $j$.
+For a unitary braid operator $M$ put
+\begin{equation}\label{2.1}
+ \Talg(M)=C^*\bigl\{\Tr_j p(M):j=1,2,\ p\in\C[x]\bigr\}
+ \ \subseteq\ \End(V).
+\end{equation}
+This is the unital $*$-algebra generated by the indicated operators.
+Powers below the degree of the minimal polynomial suffice.
+
+\begin{proposition}\label{1}
+The algebra $\Talg(M)$ is abelian. Its elements $A$ satisfy
+\begin{equation}\label{2.2}
+ M(A\otimes I)M^*=I\otimes A,\qquad
+ M(I\otimes A)M^*=A\otimes I.
+\end{equation}
+For every polynomial $p$ the two partial traces of $p(M)$ agree.
+If $V=\bigoplus_a V_a$ is the simultaneous eigenspace decomposition,
+then
+\begin{equation}\label{2.3}
+ M(V_a\otimes V_b)=V_b\otimes V_a .
+\end{equation}
+Every $S\in GL(V)$ for which $[M,S\otimes S]=0$ commutes with $\Talg(M)$.
+\end{proposition}
+
+\begin{proof}
+Let $D=p(M)$. Conjugation by $M_1M_2$ sends $M_1$ to $M_2$, so
+\begin{equation}\label{2.4}
+ M_2 D_1 M_2^*=M_1^* D_2 M_1 .
+\end{equation}
+Trace out the first site. On the left we obtain
+$K=M(A\otimes I)M^*$ with $A=\Tr_1D$. Tracing out the first of the
+two remaining sites gives $\Tr_1K=dA$, since on the right of
+\eqref{2.4} the conjugation acts entirely on the sites being traced out.
+The Hilbert--Schmidt orthogonal projection of $K$ onto
+$I\otimes\End(V)$ is therefore $I\otimes A$. It has the same norm
+as $K$, whence $K=I\otimes A$.
+
+The inverse $M^*$ is a braid operator and $\C[M^*]=\C[M]$ by spectral
+interpolation. Applying the first identity to $M^*$ gives the second.
+Reflection of the three sites replaces $M$ by $FMF$, so both identities
+hold for $\Tr_2D$ as well. They extend by multiplication and adjoints
+to the algebra in \eqref{2.1}.
+
+For $A\in\Talg(M)$ the sum $A\otimes I+I\otimes A$ commutes with $M$
+and hence with $D$. Taking either partial trace of the commutator shows
+that $A$ commutes with every generator in \eqref{2.1}. This proves
+commutativity. Apply \eqref{2.2} to the minimal projections $E_a$ to
+obtain \eqref{2.3}. Since $D$ commutes with $M$,
+\[
+ \Tr((E_a\otimes I)D)=\Tr((I\otimes E_a)D).
+\]
+The two partial traces are scalar on each $V_a$, so these equalities
+identify them. Finally, conjugating $D$ by $S\otimes S$ conjugates its
+partial traces by $S$. The same applies to $D^*$, which also belongs
+to $\C[M]$.
+\end{proof}
+
+If $R=p(M)$ is itself a unitary braid operator, then
+$\Talg(R)\subseteq\Talg(M)$. In particular $M$ exchanges the spectral
+subspaces of $T=\Tr_2 R$ as in \eqref{2.3}. Thus a spectral projection of $T$ determines a subspace that
+every polynomial preimage must transport.
+
+\begin{theorem}\label{2}
+For every finite-dimensional unitary braid operator $R$,
+\begin{equation}\label{2.5}
+ T=\Tr_1R=\Tr_2R,\qquad T^*T\ge I .
+\end{equation}
+If $T=tI$ and $R$ has operator Schmidt rank $r$, then
+$|t|^2\ge d^2/r$.
+\end{theorem}
+
+\begin{proof}
+Assume first that $T=tI$. On $\ell+1$ sites let
+\[
+ W_i=R_\ell R_{\ell-1}\cdots R_i\quad(1\le i\le\ell),
+ \qquad q=d^\ell,\qquad E=\mathrm{id}_{M_q}\otimes\tr_d .
+\]
+For $i<j$ we can isolate the only crossing involving the last site.
+Indeed, distant commutativity and successive applications of
+$R_sR_{s-1}R_s^*=R_{s-1}^*R_sR_{s-1}$ give
+\begin{align*}
+ W_iW_j^*&=W_j R_{j-1} W_j^* R_{j-2}\cdots R_i,\\
+ W_jR_{j-1}W_j^*
+   &=(R_{\ell-1}\cdots R_{j-1})^* R_\ell
+     (R_{\ell-1}\cdots R_{j-1}),
+\end{align*}
+where empty products equal the identity. Thus $E(W_iW_j^*)$ is
+$t/d$ times a unitary.
+
+The span of the slices $(f\otimes\mathrm{id})(R)$ for
+$f\in\End(V)^*$ has dimension $r$, the operator Schmidt rank.
+Take an orthonormal basis $B_1,\ldots,B_r$ of this span in the inner
+product $\Tr(B^*C)$. Since
+$W_i=R_\ell(D_i\otimes I)$ with $D_i$ acting on the first $\ell$ sites,
+the same basis works for every $W_i$. Define
+\[
+ W_i=\sum_{a=1}^r A_{ia}\otimes B_a,\qquad
+ J_i\xi=d^{-1/2}\sum_{a=1}^r A_{ia}^*\xi\otimes e_a
+ \quad (\xi\in\C^q).
+\]
+Orthonormality gives $J_i^*J_j=d^{-1}\sum_a A_{ia} A_{ja}^*
+=E(W_iW_j^*)$. In particular the $J_i$ are isometries
+into a space of dimension $qr$. For $G=\sum_iJ_iJ_i^*$ we obtain
+\begin{equation}\label{2.6}
+ \Tr G=\ell q,\qquad
+ \Tr G^2=\sum_{i,j}\|J_i^*J_j\|_{\rm HS}^2
+ =\ell q\left(1+(\ell-1)\frac{|t|^2}{d^2}\right).
+\end{equation}
+Cauchy--Schwarz gives $(\Tr G)^2\le qr\Tr G^2$. Substituting
+\eqref{2.6} yields $\ell\le r(1+(\ell-1)|t|^2/d^2)$. Divide by
+$\ell$ and let $\ell$ tend to infinity to get $|t|^2\ge d^2/r\ge1$.
+
+In general $T$ is normal by proposition~\ref{1}. If $Tv=tv$ on the
+spectral subspace $V_t$, then $R$ restricts to a unitary braid
+operator on $V_t^{\otimes2}$. Its partial trace is $tI_{V_t}$,
+since the mixed blocks in \eqref{2.3} have zero partial trace.
+The scalar estimate on each $V_t$ proves \eqref{2.5}.
+\end{proof}
+
+The bound is sharp. On a site $\C^a\otimes\C^b$ let the crossing
+act as the identity on the two $\C^a$ factors and flip the two
+$\C^b$ factors. Then $d=ab$, $t=a$ and $r=b^2$.
+
+For $H\in\End(V)$ put $L_\pm(H)=\Tr_2(R^{\pm1}(I\otimes H))$.
+An invertible enhancement in the convention of Turaev \cite{Tur}
+consists of $\mu\in GL(V)$ and $\alpha,\beta\in\C^\times$ satisfying
+\begin{equation}\label{2.7}
+ [R,\mu\otimes\mu]=0,\qquad
+ L_+(\mu)=\alpha\beta I,\qquad L_-(\mu)=\alpha^{-1}\beta I .
+\end{equation}
+Invertibility permits cancellation of the weight on the untraced site
+in the formulation with $R^{\pm1}(\mu\otimes\mu)$.
+
+\begin{theorem}\label{3}
+A unitary braid operator admits an invertible enhancement if and only if
+$\spec T$ lies on a real line through the origin. Equivalently, there is
+an $\alpha\in U(1)$ such that $T=\alpha^2T^*$. For either such
+$\alpha$ and any $\beta\ne0$ a canonical choice is
+\begin{equation}\label{2.8}
+ \mu_0=\alpha\beta T^{-1}.
+\end{equation}
+All weights with the same parameters are $\mu=\mu_0+K$, where
+\begin{equation}\label{2.9}
+ K\in\ker L_+\cap\ker L_-,\qquad
+ \det\mu\ne0,\qquad [R,\mu\otimes\mu]=0.
+\end{equation}
+In particular the weight is unique if $R$ has operator Schmidt rank $d^2$.
+\end{theorem}
+
+\begin{proof}
+Suppose \eqref{2.7} holds. By proposition~\ref{1}, $\mu$ commutes
+with $T$ and preserves each $V_t$. Write $d_t=\dim V_t$ and
+$\mu_t=\mu|_{V_t}$. In the two weighted traces, a pair of different
+labels has zero contribution by \eqref{2.3}. Trace the equations
+on $V_t$, this time contracting the first site before the second.
+The two partial traces on the pure block are $tI$ for $R$ and
+$\bar t I$ for $R^*$. We obtain
+\begin{equation}\label{2.10}
+ t\Tr\mu_t=d_t\alpha\beta,\qquad
+ \bar t\Tr\mu_t=d_t\alpha^{-1}\beta .
+\end{equation}
+Thus $t/\bar t=\alpha^2$ is independent of $t$. This gives
+$|\alpha|=1$ and $t\in\alpha\R$ for every eigenvalue.
+
+Conversely, $T$ is invertible by theorem~\ref{2}. If the spectrum lies
+in $\alpha\R$, the weight \eqref{2.8} acts on $V_t$ by
+$\alpha\beta/t$. Its tensor square commutes with $R$ by
+\eqref{2.3}. On $V_t$ the two weighted traces are
+$\alpha\beta I$ and $(\bar t/t)\alpha\beta I$, as required.
+Subtracting the equations for $\mu_0$ gives \eqref{2.9}.
+If $R=\sum_{a=1}^{d^2}A_a\otimes B_a$ is a minimal expansion, then
+both lists are bases. The equality
+$L_+(K)=\sum_a A_a\Tr(B_aK)=0$ forces $K=0$.
+\end{proof}
+
+The canonical weight is scalar exactly when $T$ is scalar. This
+agrees with the Markov property of the unweighted trace studied
+in \cite{Lec}. The possible weights vary even in local dimension two.
+At $\alpha=\beta=1$ the identity crossing allows every invertible
+matrix of trace one, including a single Jordan block. The flip allows
+only $I$. The phased flip $F\operatorname{diag}(1,1,1,\ii)$ has partial
+trace $\operatorname{diag}(1,\ii)$ and has no invertible enhancement.
+In each case the criterion is unchanged by \eqref{1.2}, since the
+partial trace transforms as $T\mapsto zSTS^*$.
+
+
+\section{What the generating operations preserve}\label{sec:3}
+
+The conjecture of \cite{GR} concerns presentations. A presentation
+keeps a tower of finite-dimensional unital $*$-algebras
+$\mathcal A_n$, a representation $\Phi_n$ on $V^{\otimes n}$ at each
+level and a distinguished unitary $r\in\mathcal A_2$. The tower has
+unital $*$-homomorphisms giving copies $x_j$ of $x\in\mathcal A_2$ on
+adjacent positions. Distant copies commute. The copies $r_j$ satisfy
+the braid relations in the tower. The representations respect inclusions,
+so $\Phi_{n+1}(x)=\Phi_n(x)\otimes I$ for $x\in\mathcal A_n$.
+The associated matrix is $R=\Phi_2(r)$. When the copies are realized
+locally one also has $\Phi_n(r_j)=R_j$. We will keep track of the
+steps that use only inclusion compatibility.
+
+For a unitary braid operator $M$ write
+\[
+ D_n(M)=C^*(I,M_1,\ldots,M_{n-1})\subseteq\End(V^{\otimes n}).
+\]
+In particular $D_2(M)=\C[M]$. Two of the three starting presentations
+use these braid-image algebras with their defining representations.
+A monomial $M$ permutes the lines of an orthonormal product basis
+$(x_i\otimes x_j)_{i,j}$ built from a single basis of $V$. A group-type
+$M$ has the form
+\begin{equation}\label{3.1}
+ M(x_j\otimes y)=g_j y\otimes x_j\qquad(y\in V)
+\end{equation}
+for a basis $(x_j)$ and invertible operators $g_j$. This basis need
+not initially be orthonormal.
+
+The third starting algebra is the full twisted group-algebra tower
+of \cite{GKRZ,GR} in the finite abelian case. For a finite abelian
+group $H$, a normalized unitary $2$-cocycle $\nu$ and a bicharacter
+$\tau$, the algebra $\mathcal A_n=T_n(H;\nu,\tau)$ has basis
+$U_1^{h_1}\cdots U_{n-1}^{h_{n-1}}$ for $(h_1,\ldots,h_{n-1})\in H^{n-1}$.
+Its generators are unitary, commute at distance greater than one and obey
+\begin{equation}\label{3.2}
+ U_j^gU_j^h=\nu(g,h)U_j^{g+h},\qquad
+ U_j^gU_{j+1}^h=\tau(g,h)U_{j+1}^hU_j^g .
+\end{equation}
+Adjoining a zero coordinate gives the inclusions. The distinguished
+element is a unitary $\sum_g f(g)U_1^g$ whose translates braid.
+Write $\epsilon_n$ for the coefficient of the identity. It is a
+normalized trace, as is also seen in the left regular representation.
+
+The generated class is the smallest class of presentations containing
+these inputs and closed under three operations \cite{GR}. An external
+product tensors towers and
+representations level by level, with the shuffle that groups the
+sites of the two chains. The direct sum of
+operators on $V_1,V_2$ retains their restrictions to $V_1^{\otimes 2}$
+and $V_2^{\otimes 2}$, uses $F$ in \emph{both} mixed directions and
+starts the braid-image tower of the sum. Finally, inside a tower
+already obtained one can replace $r$ by
+\[
+ c^{-1/2}(a+t b),\qquad |t|=1,\quad c>0,\quad a,b\in\mathcal A_2 .
+\]
+Here $a^*a=aa^*=ce_0$ and $b^*b=bb^*=ce_1$ for complementary projections.
+The mixed products with adjoints vanish and all coefficients of the
+braid defect of $a+t b$ vanish as a polynomial in $t$. This internal
+orthogonal sum retains the tower and its representation. In particular
+the replacement need not lie in the algebra generated by the previous
+distinguished element.
+
+\begin{lemma}\label{4}
+Up to the shuffle of tensor factors, a generated presentation has
+ambient tower
+\begin{equation}\label{3.3}
+ T_\bullet(H;\nu,\tau)\otimes D_\bullet(M_1)\otimes\cdots
+                 \otimes D_\bullet(M_s).
+\end{equation}
+Each $M_j$ is monomial, of group type or a direct sum.
+The representation is the product of the given twisted representation
+and the defining representations of the other factors, up to a common
+change of site basis. In prime local dimension, the resulting matrix is
+either a twisted coefficient solution in a representation of the tower
+or a polynomial in a single such $M_j$.
+\end{lemma}
+
+\begin{proof}
+Follow the construction backwards through each internal replacement
+and split every external product. Stop on a branch at the first direct
+sum encountered or at a starting presentation. In both cases the retained
+tower is one of the factors listed. Twisted factors combine into one
+by taking the direct product of the label groups and multiplying
+their cocycles and bicharacters. The trivial group covers an absent
+twisted factor. A local phase can be absorbed into $r$.
+
+In prime dimension exactly one site factor has dimension greater
+than one. A one-dimensional braid-image tower is scalar. Even if a
+one-dimensional twisted representation has a larger abstract algebra,
+its two-site image is scalar. If the only nontrivial site factor is
+$M_j$, the two-site image is contained in $\C[M_j]$.
+\end{proof}
+
+For exclusions we allow any unitary element of the second algebra
+of \eqref{3.3} whose copies braid in the tower. This enlargement
+covers arbitrarily many internal replacements, including those that
+couple different tensor factors.
+
+\begin{lemma}\label{5}
+In \eqref{3.3} put $W=\bigotimes_j V_j$ for the product of the
+untwisted site spaces and $b=\dim W$. We use the conventions
+$W=\C$ and $b=1$ for an empty product. Write $\eta_n$ for normalized
+matrix trace in the given tensor-power representation. On the algebra
+generated by $r_1,\ldots,r_{n-1}$ one has
+\begin{equation}\label{3.4}
+ \eta_n=\epsilon_n\otimes\tr_{b^n}.
+\end{equation}
+In particular the normalized traces of braid words are independent
+of the twisted realization. Inclusion compatibility suffices.
+\end{lemma}
+
+\begin{proof}
+The case $n=1$ is immediate. For $n\ge2$ embed a braid word $x$ in
+level $N=2n-1$.
+Use the defining representation on $W^{\otimes N}$ to work inside
+$T_N\otimes\End(W^{\otimes N})$. For a normal ordered basis
+element $U^h$ of $T_N$, conjugation by $U^h$ acts diagonally on that
+basis by \eqref{3.2}. The average
+\[
+ E_N(y)=|H|^{1-N}\sum_{h\in H^{N-1}}U^h y (U^h)^*
+\]
+therefore discards every noncentral basis vector and fixes the
+central ones. It cannot introduce any new occupied coordinate.
+The map $E_N\otimes\tr_{b^N}$ is the normalized trace on each simple
+matrix block, with values in the centre. Indeed it fixes the centre
+and preserves the matrix trace on each block. In particular it is
+unchanged by inner unitary conjugation, and every tracial state on
+this ambient algebra factors through it.
+
+The product $\delta=r_1\cdots r_{N-1}$ satisfies
+$\delta r_j\delta^{-1}=r_{j+1}$ for $j<N-1$. Thus $x$ and
+$\delta^{n-1}x\delta^{1-n}$ have the same central projection.
+The first uses twisted coordinates $1,\ldots,n-1$ and the second
+uses $n,\ldots,2n-2$. The two coordinate subspaces intersect only in
+$\C I$. The common projection must therefore be the scalar
+$(\epsilon_N\otimes\tr_{b^N})(x)I$. Both normalized traces in
+\eqref{3.4} extend to the ambient algebra at level $N$, using
+the twisted representation on the first factor for $\eta_N$.
+Restriction and linearity give the claim.
+\end{proof}
+
+\begin{proposition}\label{6}
+Let $R$ be a unitary braid operator obtained from \eqref{3.3}.
+\begin{enumerate}
+\item If there are no untwisted factors and $R$ has finite order, then
+\begin{equation}\label{3.5}
+ \frac{(\Tr R)^2}{d}\quad\text{is an algebraic integer}.
+\end{equation}
+\item If $\Tr R=0$, some untwisted factor $M_j$ has
+$\Talg(M_j)\ne\C I$.
+\end{enumerate}
+Both tests require only inclusion compatibility.
+\end{proposition}
+
+\begin{proof}
+In the first case write $r=\sum_g f(g)U_1^g$. Lemma~\ref{5} gives
+$\Tr R=d^2 f(0)$. The coefficient of the identity in $r_1r_2$ is
+$f(0)^2$. Consequently
+\[
+ \Tr\Phi_3(r_1r_2)=d^3 f(0)^2=(\Tr R)^2/d.
+\]
+The matrices $\Phi_3(r_1)$ and $\Phi_3(r_2)$ are conjugate, and
+the first is $R\otimes I$. Both have finite order. The cube of
+their product is central in the braid image, by the three-strand
+braid relation. On an irreducible summand of dimension $m$ this
+cube is a scalar $\gamma$, and $\gamma^m$ is a root of unity by
+taking determinants of the restricted generators. Thus the product
+has only roots of unity as eigenvalues, proving \eqref{3.5}.
+
+For the second assertion we change the representation of the twisted
+factor. On $\C[H]$ define
+\[
+ L_g e_x=\nu(g,x)e_{g+x},\qquad D_g e_x=\tau(g,x)e_x .
+\]
+The local copies of $L_g\otimes D_g$ satisfy \eqref{3.2}, since
+$D_gL_h=\tau(g,h)L_hD_g$. This gives a local realization on sites
+of dimension $h=|H|$. Write $r=\sum_g U_1^g\otimes K_g$ and denote
+the resulting crossing, after shuffling, by $\widetilde R$. It is
+unitary and satisfies the braid equation because the copies of $r$
+do so in the tower. Tracing over the first site gives
+\begin{equation}\label{3.6}
+ \Tr_1\widetilde R=h I_h\otimes\Tr_1 K_0 ,
+\end{equation}
+since $\Tr L_g=0$ for $g\ne0$. Each $K_g$ is a sum of tensor
+products of polynomials in the separate $M_j$. If every $\Talg(M_j)$
+is scalar, \eqref{3.6} is scalar as well. Its trace vanishes by
+\eqref{3.4} and $\Tr R=0$. This contradicts theorem~\ref{2} for
+$\widetilde R$. The argument includes $s=0$ with $W=\C$.
+\end{proof}
+
+
+\section{A counterexample in local dimension three}\label{sec:4}
+
+On $W=\C^2$ put
+\[
+ X=\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad
+ Y=\begin{pmatrix}0&-\ii\\\ii&0\end{pmatrix},\qquad
+ Z=\begin{pmatrix}1&0\\0&-1\end{pmatrix}.
+\]
+Write $P=X\otimes Z$, $Q=Z\otimes X$ and
+\begin{equation}\label{4.1}
+ B_s=\frac{I+s\ii P}{\sqrt2}\quad(s=\pm1),\qquad B=B_+ .
+\end{equation}
+These are Bell braid operators up to the choice of Pauli axes
+\cite{Dye,FRW}. Indeed $P_i^2=I$ and $P_1P_2=-P_2P_1$, so the
+braid defect of $aI+bP$ equals $b(a^2+b^2)(P_1-P_2)$.
+Each $B_s$ is unitary. In the tower \eqref{3.2} one may take
+$H=\Z/2$, $\nu=1$, $\tau(1,1)=-1$ and represent the nonidentity
+generator at site $i$ by $P_i$.
+
+\begin{lemma}\label{7}
+If $N$ is a unitary braid operator on $W^{\otimes2}$ and
+$P\in\C[N]$, then $N=z B_s$ for some $|z|=1$ and $s=\pm1$.
+\end{lemma}
+
+\begin{proof}
+Use \eqref{2.4} with $M=N$ and $D=P$. One side has first factor
+$X$ and the other has last factor $Z$. Their common value therefore
+has the form $X\otimes H\otimes Z$, with $H$ a self-adjoint involution.
+Consequently
+\begin{equation}\label{4.2}
+ N(Z\otimes I)N^*=H\otimes Z,\qquad
+ N^*(I\otimes X)N=X\otimes H .
+\end{equation}
+As $N$ commutes with $P$, each right side anticommutes with $P$.
+Thus $H$ anticommutes with both $X$ and $Z$, forcing $H=sY$.
+
+The matrix $B_s$ implements both identities in \eqref{4.2}. It follows
+that $B_s^*N$ commutes with $P$, $Z\otimes I$ and $X\otimes Y$.
+In the Pauli tensor basis their common commutant is spanned by $I,Q$.
+In fact commuting with $Z\otimes I$ allows only $I,Z$ on the first leg.
+The other two tests then leave $I,X$, respectively, on the second.
+A unitary in this span has two eigenphases, so up to a common phase
+\[
+ N=B_s(\cos\theta\,I+\ii\sin\theta\, Q).
+\]
+Every $P_i$ commutes with every $Q_j$, and $Q_1,Q_2$ anticommute.
+Cancelling the $B_s$ braid products gives
+$\sin\theta(\cos^2\theta-\sin^2\theta)=0$. If the second factor
+vanishes, the extra unitary is a phase times
+$(I+t\ii Q)/\sqrt2$ with $t=\pm1$. All four joint sign spaces
+$P\xi=u\xi$, $Q\xi=v\xi$ occur, since
+$\Tr((I+uP)(I+vQ)/4)=1$ for $u,v=\pm1$. On them $N$ acts by a
+common phase times $\exp(\ii\pi(su+tv)/4)$. The two spaces with
+$su+tv=0$ have the same $N$-eigenvalue and opposite $P$-eigenvalues.
+This is impossible for $P\in\C[N]$. Hence $\sin\theta=0$.
+\end{proof}
+
+Let $L=\C\ell$ with $\|\ell\|=1$ and $V=W\oplus L$. Define two operators
+$R^{(e)}$, $e\in\{0,1\}$, by
+\begin{equation}\label{4.3}
+ \begin{aligned}
+ R^{(e)}|_{W^{\otimes2}}&=B, &
+ R^{(e)}|_{L^{\otimes2}}&=I,\\
+ R^{(e)}(w\otimes\ell)&=\ell\otimes Y^e w, &
+ R^{(e)}(\ell\otimes w)&=(-1)^{1-e}Y^e w\otimes\ell .
+ \end{aligned}
+\end{equation}
+The first operator uses $F,-F$ on the mixed inputs. The second uses
+the symmetry $Y$ of the plane in both directions.
+
+\begin{theorem}\label{8}
+Both operators in \eqref{4.3} are unitary braid operators outside
+$\cG_3$ up to \eqref{1.2}. In particular the classification conjecture
+of \cite{GR} is false. For $R^{(1)}$ the exclusion still holds if a
+direct sum is allowed two independent phases multiplying the flip
+on its mixed inputs, with its braid-image tower retained.
+\end{theorem}
+
+\begin{proof}
+The restrictions have mutually orthogonal ranges and are unitary
+onto them. On $W,W,L$ and $L,W,W$ the braid relation reduces to
+$[B,Y^e\otimes Y^e]=0$, since $Y$ reverses both Pauli axes.
+On $W,L,W$ it follows from
+\[
+ (Y^e\otimes I)B(Y^e\otimes I)=(I\otimes Y^e)B(I\otimes Y^e).
+\]
+On a triple with two lines the two actions on the plane commute.
+The same scalar signs occur on both sides in each case. Pure triples
+satisfy the relation by construction.
+
+Fix either $R=R^{(e)}$. Since $B$ acts by $e^{\pm\ii\pi/4}$ on
+the two eigenspaces of $P$ and the mixed square is $(-1)^{1-e}I$,
+we have
+\begin{equation}\label{4.4}
+ R^8=I,\qquad \Tr R=1+2\sqrt2,\qquad
+ T=\sqrt2 I_W\oplus I_L .
+\end{equation}
+If a twisted presentation existed, we could absorb the phase in
+\eqref{1.2} into its coefficient element and apply \eqref{3.5}.
+But
+\[
+ \frac{(1+2\sqrt2)^2}{3}=3+\frac{4\sqrt2}{3},\qquad
+ N_{\Q(\sqrt2)/\Q}\left(3+\frac{4\sqrt2}{3}\right)=\frac{49}{9}.
+\]
+The norm of an algebraic integer must be an integer. This rules out
+the twisted alternative in lemma~\ref{4}.
+
+In the remaining alternative write $R=p(M)$, absorbing the basis
+change into $M$ and the phase into $p$. By \eqref{4.4} and
+proposition~\ref{1}, $M$ exchanges the labels $W,L$. In particular
+$W^{\otimes2}$ reduces $M$. Its restriction $N$ satisfies the braid
+relation on $W^{\otimes3}$, and $p(N)=B$ implies $P\in\C[N]$.
+By lemma~\ref{7}, $N=zB_s$.
+
+Suppose first that $M$ is monomial in a product basis built from
+$(x_j)$. Denote the orthogonal projection onto $W$ by $E$, and set
+$w_j=Ex_j$. Apply $E\otimes E$ to the monomial rule. The image of
+each nonzero $w_j\otimes w_k$ under $B_s$ must be proportional to
+some $w_{j'}\otimes w_{k'}$. For nonzero $a,b\in W$, the tensor
+\[
+ a\otimes b+s\ii Xa\otimes Zb
+\]
+has rank one only if $a$ is an $X$-eigenvector or $b$ is a
+$Z$-eigenvector. Since $j,k$ vary independently, all nonzero $w_j$
+are $X$-eigenvectors or all are $Z$-eigenvectors. In the first case
+take $Xw_j=\epsilon w_j$. The second output factor
+$(I+s\ii\epsilon Z)w_k$ has nonzero components in both $X$-lines,
+as $Z$ interchanges them. This is a contradiction. In the second
+case the same argument uses $X$ on the first output factor.
+
+For group type choose $x_j$ from \eqref{3.1} with $w_j\ne0$.
+Projecting that identity for all $y\in W$ gives
+$B_s(w_j\otimes W)\subseteq W\otimes w_j$. If $w_j$ is not an
+$X$-eigenvector, choose $y$ outside the two $Z$-lines to get rank
+two. If it is, the image is $w_j\otimes W$. Both conclusions
+contradict the inclusion.
+
+Finally, for a direct sum let $D$ project onto one of its nonzero
+proper summands. The rotations $\exp(\ii tD)$ are local symmetries
+of both $M$ and $R$. By proposition~\ref{1} they commute with $T$.
+Thus $D$ preserves $W,L$. Writing $D_W=D|_W$ and differentiating
+the symmetry on the plane gives
+\[
+ [D_W,X]\otimes Z+X\otimes[D_W,Z]=0 .
+\]
+Contracting the second leg against $Z$ and the first against $X$
+shows that both commutators vanish. Hence $D_W$ is zero or the
+identity, and the summands must be $W,L$. In the ordinary direct sum
+the mixed restriction of $p(M)$ is $aI+bF$, which cannot give
+opposite flip coefficients. Even with two scalar mixed phases,
+the mixed square of $M$ is scalar. The mixed restriction of
+$p(M)$ then has the form $aI+bM$, so the two exchange maps
+remain scalar multiples of the flip.
+This cannot implement $Y$ for $R^{(1)}$. These alternatives exhaust
+lemma~\ref{4}.
+\end{proof}
+
+The first example isolates the role of local equivalence. Replace
+the two mixed crossings of $R^{(0)}$ by $\ii F,\ii F$ to obtain
+$R'$. Dividing $R'$ by $\ii$ gives an ordinary direct sum of two
+generated blocks. On a word in $W,L$ multiply by $\ii^m$, where
+$m$ is the number of pairs in which $L$ precedes $W$. Conjugation
+by this diagonal operator intertwines the two braid representations
+at every level, since a mixed crossing changes $m$ by one with sign
+determined by its direction. Nevertheless $|\Tr(FR)|$ is invariant
+under \eqref{1.2} and has values $1+\sqrt2$ and $|1+\sqrt2+4\ii|$,
+respectively.
+
+For either $R^{(e)}$ the unique weight at $\alpha=\beta=1$ is
+\begin{equation}\label{4.5}
+ \mu_0=2^{-1/2}I_W\oplus I_L .
+\end{equation}
+Existence follows from theorem~\ref{3}. For uniqueness, $\mu$ must
+preserve the two eigenspaces in \eqref{4.4}. Write $H=\mu|_W$.
+Compatibility on the plane gives
+$HXH^{-1}\otimes HZH^{-1}=X\otimes Z$.
+The two factors are proportional to $X,Z$ with reciprocal constants.
+Squaring shows that both constants are the same sign. In the positive
+case $H$ commutes with both Pauli matrices and is scalar. In the
+negative case $YH$ commutes with both, so $H$ is a multiple of $Y$
+and has trace zero. This contradicts \eqref{2.10}. The two block
+traces in \eqref{2.10} now force \eqref{4.5}.
+
+
+\section{Continuous families in even dimensions}\label{sec:5}
+
+Let $V=A\oplus B$, where $A,B$ now denote two Hilbert spaces of
+dimension $k\ge2$, and let $P,Q$ be their respective projections.
+For $U\in U(A\otimes B)$ write $C=F_{AB}U$, where
+$F_{AB}:A\otimes B\to B\otimes A$ is the flip. Define
+\begin{equation}\label{5.1}
+ R_U|_{A^{\otimes2}}=\ii I,\quad
+ R_U|_{B^{\otimes2}}=-\ii I,\quad
+ R_U|_{A\otimes B}=C,\quad
+ R_U|_{B\otimes A}=C^{-1}.
+\end{equation}
+In particular $R_I$ is the ordinary direct sum of $\ii I$ and $-\ii I$.
+It is generated. The two pure spaces are the $\ii$ and $-\ii$
+eigenspaces. For $x\in A\otimes B$ one has
+$R_U(x\pm Cx)=\pm(x\pm Cx)$, so all four eigenvalues have
+multiplicity $k^2$. In particular
+\begin{equation}\label{5.2}
+ \Tr R_U=0,\qquad T=\ii k(P-Q),\qquad
+ |\Tr(FR_U)|=2|\operatorname{Re}\Tr U| .
+\end{equation}
+
+All the $R_U$ give the same braid representations up to unitary
+equivalence. To prove this and the braid relation at once, decompose
+$V^{\otimes n}$ into the subspaces indexed by words in $A,B$.
+For each word $w$ with $p$ letters $A$, sort it to $A^p B^{n-p}$
+by exchanging adjacent $BA$ pairs using $C^{-1}$. This gives a
+well-defined unitary $S_w$ to the sorted space. Indeed each step
+removes one inversion, and two available steps have disjoint supports.
+Either order gives the same map after two steps. Induction on the
+number of inversions proves independence of all choices.
+
+Identify each word space by $S_w$ with its own copy of the sorted
+space. Every mixed crossing now acts by the identity between the copies,
+and equal labels contribute the scalar $\ii$ or $-\ii$. The two braid
+products reverse the same three labels and pick up the same scalar
+for each equal pair. This proves the relation. The image is finite at
+each level since it permutes finitely many copies with entries in the
+fourth roots of unity. The identifications depend on the entire word,
+so they do not supply a common single-site gauge as in \eqref{1.2}.
+
+\subsection{The tensor factor carrying the two labels}\label{sec:5.1}
+
+Call $U$ regular in this section when the only Hermitian pairs $X,Y$
+satisfying
+\begin{equation}\label{5.3}
+ [U,X\otimes I+I\otimes Y]=0
+\end{equation}
+are pairs of scalars. By \eqref{5.2} and proposition~\ref{1}, a local
+symmetry of $R_U$ preserves $A,B$. Thus regularity means that the
+identity component of its local unitary symmetry group consists of
+the two scalar circles on the summands.
+
+The nonregular set is a proper real algebraic subset of $U(k^2)$.
+The exceptional condition is rank loss in the real linear system
+\eqref{5.3} on traceless pairs. To attain full rank take a unitary
+with distinct eigenvalues in the orthonormal basis
+\begin{equation}\label{5.4}
+ \xi_{st}=\frac1{\sqrt k}\sum_{j\in\Z/k}
+      e^{2\pi\ii sj/k}\,e_j\otimes f_{j+t},\qquad s,t\in\Z/k .
+\end{equation}
+A commuting sum in \eqref{5.3} is diagonal in that basis. All its
+diagonal entries equal $(\Tr X+\Tr Y)/k$ by direct evaluation.
+Hence the sum is scalar and so are $X,Y$ by partial trace.
+A maximal minor nonzero at this example cannot vanish on an open
+set of the connected real analytic manifold $U(k^2)$. The nonregular
+set therefore has real dimension less than $k^4$.
+
+We use the following standard dimension facts for semialgebraic sets
+\cite{BCR}. A semialgebraic image has dimension at most that of the
+domain. Finite unions take the maximum dimension, and closure preserves
+dimension. All spectral projections used below can be parametrized
+semialgebraically. One separates the finitely many eigenvalue
+multiplicity patterns, labels the distinct eigenvalues in lexicographic
+order on $\C$ and uses spectral interpolation.
+
+\begin{lemma}\label{9}
+Suppose $R_U$ is generated up to \eqref{1.2} and $U$ is regular.
+In \eqref{3.3} an untwisted factor $M$ has two simultaneous
+eigenspaces $A_0,B_0$ of $\Talg(M)$, each of dimension $r$.
+For a space $D$ of dimension $c$ one can identify
+\begin{equation}\label{5.5}
+ A=A_0\otimes D,\qquad B=B_0\otimes D,\qquad k=rc .
+\end{equation}
+The parameters arising with $c>1$ lie in a finite union of
+semialgebraic sets of dimension less than $k^4$.
+\end{lemma}
+
+\begin{proof}
+By \eqref{5.2} and proposition~\ref{6} some untwisted factor $M$
+has $\Talg(M)\ne\C I$. Every unitary in $\Talg(M)$, tensored with
+identities on the remaining factors, is a local symmetry of $R_U$.
+Indeed its tensor square commutes with every polynomial in $M$ by
+\eqref{2.2}, hence with the entire represented two-site algebra.
+The unitary group of $\Talg(M)$ is a connected torus. By regularity
+each minimal projection, extended by identities, belongs to
+$\C P+\C Q$. The nontrivial decomposition must therefore be exactly
+$P,Q$. This proves \eqref{5.5}.
+
+Write $C_0:A_0\otimes B_0\to B_0\otimes A_0$ and $D_0$ in the
+opposite direction for the mixed restrictions of $M$. They exist
+by \eqref{2.3}. In the two-site image we can write $R_U$, after the
+shuffle, as a finite sum $\sum_{j\ge0} M^j\otimes L_j$, allowing
+arbitrary matrices $L_j$ on $D^{\otimes2}$. Only odd powers contribute
+to exchange. The forward and backward maps are therefore
+\begin{equation}\label{5.6}
+ \sum_{a\ge0} C_0(D_0C_0)^a\otimes L_{2a+1},\qquad
+ \sum_{a\ge0} D_0(C_0D_0)^a\otimes L_{2a+1}.
+\end{equation}
+
+If $r=1$, the two maps in \eqref{5.6} are scalar multiples of the
+same matrix in the common coordinates on $D^{\otimes2}$. They
+are inverses, so the forward map has scalar square. In these
+coordinates it is $F_k U'$, with $F_k$ the flip on $D^{\otimes2}$
+and $U'$ conjugate to $U$ by the product of the two identifications.
+We conclude that
+\begin{equation}\label{5.7}
+ F_k U' F_k=\eta (U')^{-1},\qquad |\eta|=1 .
+\end{equation}
+Thus the multiset of eigenvalues of $U$ agrees with that of
+$\eta U^{-1}$. For each permutation $\pi$ of $k^2$ indices the
+equations $\lambda_i\lambda_{\pi(i)}=\lambda_1\lambda_{\pi(1)}$
+for all $i$ cut out a proper subset of the phase torus. Indeed
+$k^2\ge4$, so some index lies outside $\{1,\pi(1)\}$. The eigenvalues
+supply at most $k^2-1$ parameters. An ordered orthogonal decomposition
+into lines adds at most $k^4-k^2$, as one may quotient $U(k^2)$ by
+the phases of its columns.
+
+If $r,c\ge2$, let $E_\lambda$ be the spectral projections of $D_0C_0$.
+The first map in \eqref{5.6} is
+\begin{equation}\label{5.8}
+ \sum_\lambda C_0 E_\lambda\otimes K_\lambda,\qquad
+ K_\lambda=\sum_{a\ge0}\lambda^a L_{2a+1}.
+\end{equation}
+By orthogonality each $K_\lambda$ is unitary on $D^{\otimes2}$.
+We may count $C_0,D_0$ as arbitrary unitaries of size $r^2$, allow
+at most $r^2$ independent choices of $K_\lambda$ and take two
+arbitrary identifications in \eqref{5.5}. This gives at most
+\begin{equation}\label{5.9}
+ 2r^4+r^2c^4+2k^2<k^4
+\end{equation}
+real parameters, since the ratio to $k^4$ is at most
+$2/16+1/4+2/16$. There are finitely many factorizations $k=rc$.
+\end{proof}
+
+
+\subsection{The dimension of the generated locus}\label{sec:5.2}
+
+\begin{theorem}\label{10}
+For each $k\ge2$ there is a closed semialgebraic subset
+$\mathcal E_k\subset U(k^2)$ of real dimension less than $k^4$
+such that $R_U$ is outside $\cG_{2k}$ up to \eqref{1.2} whenever
+$U\notin\mathcal E_k$. Hence an open dense set of full Haar measure
+gives counterexamples. It contains continuous arcs of pairwise
+inequivalent solutions. The conclusion holds also for the direct
+sum with two scalar mixed phases described in theorem~\ref{8}.
+\end{theorem}
+
+\begin{proof}
+We may discard the nonregular set and the finitely many sets in
+lemma~\ref{9}. Then $c=1$. The remaining factors at two sites act
+by scalars, so $R_U=p(M)$ for a single untwisted $M$ as in
+lemma~\ref{4}. We bound the dimensions of three sets of possible
+polynomial images. The polynomial degree will play no role.
+
+Suppose $M$ is a direct sum. Its summand projection $D$ commutes
+with $P,Q$ by \eqref{5.2}, since its phase rotations are local
+symmetries of $R_U$. If it splits $A$, there is a pair of vectors
+in $A$ from opposite summands. On mixed inputs of the direct sum
+$p(M)=aI+bM$ with the same $a,b$ everywhere, since $M^2$ is a
+fixed scalar there. Acting by $\ii I$ on the chosen pair forces
+$b=0$. There is also an opposite pair with one vector in $A$ and
+one in $B$, which must be exchanged. This is impossible. The
+same reasoning excludes splitting $B$. Hence the summands are
+$A,B$ and $U$ is scalar.
+
+We next consider a monomial $M$. Choose its one-site monomial basis.
+In the corresponding two-site basis any finite list of polynomials
+in $M$ with spectra in a prescribed finite set has only finitely
+many possibilities up to \emph{simultaneous two-site diagonal}
+conjugation. To see this, on each permutation cycle a diagonal
+unitary puts $M$ into the form $\lambda S$ with $S$ the cyclic
+shift. One takes $\lambda$ to be a root of the product of the
+phases on the cycle and removes the remaining phases successively.
+All the polynomials are diagonal in the discrete Fourier basis of
+that cycle. Only finitely many assignments to its Fourier lines
+are possible, and there are finitely many cycle patterns.
+
+Apply this observation to the triple
+\begin{equation}\label{5.10}
+ P\otimes P,\qquad Q\otimes Q,\qquad H_U=(R_U+R_U^*)/2 .
+\end{equation}
+The first two matrices are the spectral projections for $\ii,-\ii$
+and the last has spectrum in $\{0,1,-1\}$. All three are polynomials
+in $M$. The first also determines $P$ up to one-site diagonal
+conjugation from a finite list. Indeed choose $j$ with $P_{jj}>0$.
+The diagonal entry at $(j,j)$ is $P_{jj}^2$, and compression to the
+coordinates $(i,j)$ with $i$ varying gives $P_{jj}P$ up to diagonal
+conjugation. We can fix one such representative of $P$ by rephasing
+the one-site basis.
+
+For fixed $P$ and a fixed simultaneous diagonal orbit in
+\eqref{5.10}, the remaining diagonal conjugations stabilize both pure
+projections. Their restrictions to the mixed space of dimension
+$2k^2$ commute. After simultaneous diagonalization their conjugation
+action on $H_U$ has dimension at most $2k^2-1$, since a common
+scalar acts trivially. The mixed space supports all of $H_U$.
+Identifying the fixed splitting with the prescribed $A,B$ adds
+at most $2k^2-2$ parameters. Indeed the two scalar circles on the
+summands act trivially on an exchange by tensor-square conjugation.
+The forward block of $H_U$ recovers $U$ by applying the flip.
+This bounds the dimension for monomial preimages by
+\begin{equation}\label{5.11}
+ (2k^2-1)+(2k^2-2)=4k^2-3<k^4 .
+\end{equation}
+The two-site diagonal changes enter only in this parameter count.
+The equivalence throughout is \eqref{1.2}.
+
+It remains to treat group type. In \eqref{3.1} unitarity implies
+that each $g_j$ is unitary and $g_i=g_j$ whenever
+$\langle x_i,x_j\rangle\ne0$. Indeed compare the inner products of
+$x_i\otimes y$ and $x_j\otimes z$ before and after applying $M$.
+Grouping equal matrices gives an orthogonal decomposition into degree
+spaces $V_g$, with projections $E_g$, such that
+\begin{equation}\label{5.12}
+ FM=\sum_g E_g\otimes g,\qquad gV_h=V_{ghg^{-1}} .
+\end{equation}
+For the second identity, apply the braid relation to
+$x\otimes y\otimes z$ with $x\in V_g$, $y\in V_h$. If the component
+of $gy$ in $V_a$ is nonzero, comparison on that component for every
+$z$ gives $ag=gh$. Conjugation permutes the finite degree set,
+and invertibility gives equality of the spaces.
+
+For $k=2$ every group-type operator on four states is monomial.
+If all degree spaces are lines, this follows from \eqref{5.12}.
+For the partitions $4$, $3+1$ and $2+2$, each degree fixes itself
+and thus fixes every degree. For $2+1+1$, each singleton degree
+fixes itself and the unique double degree, hence also the remaining
+singleton. Both singleton degrees therefore commute with the double
+degree. In all cases with a larger degree space the degree matrices
+commute and preserve each space. Diagonalize them simultaneously
+within each space and apply the monomial bound.
+
+Let $k\ge3$. Since $P$ is a spectral projection of $\Tr_2 R_U$
+and $R_U=p(M)$, proposition~\ref{1} shows that $FM$ commutes with
+$P$ on each site separately. From \eqref{5.12} all the $g$ preserve
+$A,B$ and $P$ preserves every $V_g$. For the latter assertion
+compress the first-leg commutator between $E_g$ and $E_h$ to obtain
+$E_g P E_h\otimes(h-g)=0$ for $g\ne h$.
+
+Consider the nonzero $A\cap V_g$. The group
+$G=\langle g:V_g\ne0\rangle$ acts transitively on these spaces. Otherwise
+the projection onto a proper orbit in $A$ commutes with all the
+$E_g$ and all the $g$. Its phase rotations would be additional
+connected local symmetries of $M$, hence of $R_U$, contrary to
+regularity. The same holds in $B$. Denote the two common dimensions
+of the nonzero intersections by $l$ and $j$, respectively. There
+are at most $k/l+k/j$ degrees. For fixed orthogonal decompositions
+each degree matrix permutes the blocks of each sector, costing at
+most $(k/l)l^2+(k/j)j^2=kl+kj$ parameters. The two choices of bases
+cost at most $2k^2$. The matchings of blocks to degrees and their
+permutations are finite choices. For each $M$ a polynomial producing
+$R_U$ can assign only fourth roots of unity to its spectral spaces,
+so it contributes no dimension. The total is at most
+\begin{equation}\label{5.13}
+ 2k^2+(k/l+k/j)(kl+kj)\le k^3+4k^2+k<k^4 ,
+\end{equation}
+where $1/k\le l/j\le k$.
+
+All these parameter sets are semialgebraic or contained in the
+semialgebraic images just counted. In the monomial case one can
+use the compact diagonal stabilizers of the two pure projections,
+and in the group case one can use the spectral parametrization
+preceding lemma~\ref{9}. Taking the closure of their finite union
+with the previously discarded sets gives $\mathcal E_k$. A
+lower-dimensional semialgebraic subset has zero Haar measure.
+
+Finally choose $U$ outside $\mathcal E_k$ with both the real and
+imaginary parts of $\Tr U$ nonzero. Such choices form a dense open
+set. For sufficiently small real $s$, the matrices $e^{\ii s}U$
+remain outside $\mathcal E_k$, while
+$2|\operatorname{Re}(e^{\ii s}\Tr U)|$ is strictly monotone on a
+neighbourhood of zero. Equation \eqref{5.2} separates all these
+local orbits.
+\end{proof}
+
+
+\section{An explicit arc and the enhanced link trace}\label{sec:6}
+
+\subsection{A four-dimensional arc}\label{sec:6.1}
+
+The exceptional set in theorem~\ref{10} can contain entire families
+of counterexamples. The following arc has extra local symmetries,
+so we give a separate argument. Choose orthonormal bases $e_0,e_1$
+of $A$ and $f_0,f_1$ of $B$ and put
+\begin{equation}\label{6.1}
+ \psi=\frac{e_0\otimes f_1+2e_1\otimes f_0}{\sqrt5},\qquad
+ U_z=zI+(z^2-z)|\psi\rangle\langle\psi| .
+\end{equation}
+For example, the phase rotations $\operatorname{diag}(1,e^{\ii s})$
+applied in both bases preserve the line of $\psi$.
+
+\begin{theorem}\label{11}
+For $z=e^{\ii\theta}$ with $0<\theta<1/16$, the four-state
+operators $R_{U_z}$ lie outside the generated class, even with two
+independent mixed phases. They are pairwise inequivalent under
+\eqref{1.2} and tend to the generated operator $R_I$. The phase
+$\tfrac{64+\ii}{64-\ii}$ gives a matrix over $\Q(\ii)$.
+\end{theorem}
+
+\begin{proof}
+For $x\perp\psi$ one has $U_zx=zx$, while $U_z\psi=z^2\psi$.
+As $|z^j-1|\le j\theta$ for $j=1,2$, we get
+\begin{equation}\label{6.2}
+ \|U_z-I\|_{\rm op}<1/8,\qquad
+ 1\notin\spec U_z,\qquad
+ \spec U_z=\{z,z,z,z^2\}
+\end{equation}
+as a multiset. This spectrum cannot be that of $\eta U_z^{-1}$.
+The triple and simple eigenvalues would force $\eta=z^2$ and
+$\eta=z^4$, respectively. Also $U_z$ cannot be diagonal in a
+product basis, since its simple eigenline has Schmidt rank two.
+
+Suppose first that $R_{U_z}$ is a polynomial in a monomial $M$.
+Put $E=P\otimes Q+Q\otimes P$ and $H=H_{U_z}$ as in \eqref{5.10}.
+Then $(E-H)/2$ is the spectral projection for $-1$ and
+$\|FE-H\|_{\rm op}<1/8$ by \eqref{6.2}. On a monomial cycle of
+length $j\le16$ the diagonal entries of $E-H$ are twice an integer
+divided by $j$. This follows from the Fourier basis on that cycle,
+whose coordinates all have modulus $j^{-1/2}$. For every vector $x$
+of the one-site monomial basis, $FE(x\otimes x)=E(x\otimes x)$.
+Thus the diagonal entry of $E-H$ at $x\otimes x$ is less than
+$1/8$ and must vanish. Positivity now gives
+$H(x\otimes x)=E(x\otimes x)$. Writing $x=y+v$ with $y\in A$ and
+$v\in B$, the $B\otimes A$ component yields
+$U_z(y\otimes v)=y\otimes v$. By \eqref{6.2}, $y=0$ or $v=0$.
+Hence the monomial basis respects the two planes.
+
+The mixed space is now a union of cycles of length $j\le8$, since
+$E$ commutes with $M$. On such a cycle $H$ has Fourier eigenvalues
+$\epsilon_a\in\{1,-1\}$. Up to phases its entries are
+\[
+ b_m=\frac1j\sum_{a=0}^{j-1}\epsilon_a e^{2\pi\ii am/j}.
+\]
+If $m\ne-m\bmod j$, then $|b_m|\le1/\sqrt2$ by
+$b_{-m}=\bar b_m$ and $\sum_m|b_m|^2=1$. Otherwise the summands
+are signs, so $|b_m|=1$ or $|b_m|\le1-2/j\le3/4$.
+Every entry of $H$ in a flipped position has modulus greater than
+$7/8$ by the norm bound. Each must have modulus one. Thus $H$
+acts by a phased flip on the mixed basis, making $U_z$ diagonal
+in a product basis, a contradiction. In dimension four group type
+reduces to the monomial case, and the direct-sum argument of
+theorem~\ref{10} also used no regularity.
+
+We must still exclude external products. By proposition~\ref{6}
+there is an untwisted factor with nontrivial joint trace algebra.
+Unless it already occupies the full site, it has dimension two.
+Its algebra \eqref{2.1} splits that site into two lines. Let $D$ be
+the projection onto one line tensored with the remaining identity.
+The rotations of $D$ are local symmetries, so $D$ commutes with $P$.
+If $D=P$ or $Q$, the calculation \eqref{5.6} with $r=1$ forces
+\eqref{5.7}, excluded by \eqref{6.2}. Otherwise $\operatorname{im}D$
+meets each plane in one line.
+
+If the remaining two-dimensional factor is twisted, restrict the
+untwisted braid-image tower to the tensor powers of the chosen line.
+This gives a compatible character at each level, since every generator
+acts by the same scalar there by \eqref{2.3}. Applying these characters
+leaves a twisted presentation with two-site operator equal to the
+restriction of $R_{U_z}$ to $(\operatorname{im}D)^{\otimes2}$. It is a
+braid operator by restriction. Its trace is $\ii-\ii=0$, since the
+two mixed lines are exchanged. Proposition~\ref{6} excludes this.
+
+If both factors are untwisted, taking partial traces of products
+on the separate factors gives
+\[
+ \Talg(R_{U_z})\subseteq\Talg(M_1)\otimes\Talg(M_2).
+\]
+Thus if one algebra on the right is scalar, the splitting must be
+aligned with the other factor. Otherwise there are four product
+lines and $P$ selects two of them. Alignment with either factor has
+already been excluded by \eqref{5.7}. The only remaining choice is
+a diagonal pair in the two-by-two array of lines, with its complement
+in $B$. A line in $A$ and a line in $B$ then have one coordinate
+in common. Both $M_j$ act as phased flips in their line bases.
+A polynomial in the separate operators can only retain this ordered
+pair of lines or exchange it, since one coordinate agrees. The
+exchange required by \eqref{5.1} therefore makes $U_z$ diagonal
+in these product bases. This final contradiction proves exclusion.
+
+By \eqref{5.2} the orbit invariant is $2(3\cos\theta+\cos2\theta)$,
+strictly decreasing on the stated interval. The indicated rational
+phase has $\theta=2\arctan(1/64)<1/16$, and the projection in
+\eqref{6.1} has rational entries.
+\end{proof}
+
+\subsection{What the trace detects}\label{sec:6.2}
+
+For an enhancement \eqref{2.7} and a braid $b$ on $n$ strands with
+exponent sum $w(b)$, Turaev's invariant \cite{Tur} is
+\begin{equation}\label{6.3}
+ I(\widehat b)=\alpha^{-w(b)}\beta^{-n}
+       \Tr\bigl(\rho_{R,n}(b)\mu^{\otimes n}\bigr).
+\end{equation}
+Indeed $\mu^{\otimes n}$ commutes with the braid image, which gives
+conjugation invariance by cyclicity. Under stabilization by
+$\sigma_n^{\pm1}$, tracing the last site inserts $L_\pm(\mu)$ on
+site $n$ next to its original weight. The trace thus acquires
+$\alpha^{\pm1}\beta$, exactly cancelled by the two prefactors.
+Markov's theorem \cite{KT} gives invariance of the oriented closure.
+The unknot has value $\Tr\mu/\beta$.
+
+\begin{corollary}\label{12}
+For every $R_U$ in \eqref{5.1} the parameters $\alpha=\ii$,
+$\beta=1$ admit the canonical weight $(P-Q)/k$. All enhancements
+at these parameters give the same value on every nonempty oriented
+link $L$ with $m$ components, namely
+\begin{equation}\label{6.4}
+ I(L)=
+ \begin{cases}
+ 2^m,&\displaystyle\sum_{J\ne K}\lk(K,J)\text{ is odd for every
+ component }K,\\[2pt]
+ 0,&\text{otherwise}.
+ \end{cases}
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+The canonical weight follows from \eqref{5.2} and \eqref{2.8}.
+For a general enhancement, \eqref{2.10} forces
+$\mu=\mu_A\oplus\mu_B$ with
+$\Tr\mu_A=1$ and $\Tr\mu_B=-1$. These trace constraints together
+with invertibility and $[U,\mu_A\otimes\mu_B]=0$ are sufficient,
+by the scalar pure blocks. The mixed compatibility means that the
+sorting maps of section~\ref{sec:5} carry the product weights to
+the corresponding sorted product weights.
+
+Only words fixed by the braid permutation contribute to the trace.
+Equivalently one assigns $A$ or $B$ to each component. Let $n_B$ be
+the number of strands labelled $B$ and $m_B$ the number of components
+so labelled. Denote the signed crossing sums within the two labels
+by $w_A,w_B$ and between labels by $w_{AB}$. In sorted coordinates
+the contribution of this assignment to \eqref{6.3} is
+\[
+ \ii^{-w(b)}\ii^{w_A}(-\ii)^{w_B}(-1)^{n_B}
+     =(-1)^{m_B+w_{AB}/2}.
+\]
+Indeed the sign of the permutation on the $B$ strands gives
+$w_B\equiv n_B-m_B\bmod 2$, and $w_{AB}/2$ is the sum of the linking
+numbers between different labels. Modulo two the exponent is
+\[
+ \sum_{K\ {\rm labelled}\ B}
+      \left(1+\sum_{J\ne K}\lk(K,J)\right),
+\]
+since pairs of $B$ components are counted twice. Summing over the
+two choices for each component proves \eqref{6.4}.
+\end{proof}
+
+In particular every knot has value zero, while a Hopf link has value
+four. Division by the value of the unknot is unavailable here. This
+example distinguishes existence of an invertible enhancement from
+nonvanishing of its closure trace.
+
+\section{Conclusion}\label{sec:7}
+
+The three-dimensional examples exclude both possible origins of a
+generated operator in prime dimension. Twisted towers fail the trace
+test. The other presentations, including internal replacements after
+a direct sum, fail the polynomial preimage test. The $Y$-coupled
+example survives the addition of two independent mixed phases.
+
+The partial trace constrains every polynomial preimage through
+its spectral subspaces. Its singular values are at least one, and
+its spectrum lies on a real line through zero exactly when the
+crossing admits an invertible enhancement.
+In every even dimension above two, continuously many local orbits
+outside the proposed class share all braid characters and the same
+enhanced trace. A classification allowing arbitrary matrix-valued
+mixed crossings would have to account for this freedom.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3.5pt plus 0.2ex minus 0.05ex}
+
+\bibitem{GR}
+C.~Galindo and E.C.~Rowell,
+Unitary Yang--Baxter operators: towards a classification (2026).
+\href{https://arxiv.org/abs/2608.16865v1}{arXiv:2608.16865v1}.
+
+\bibitem{MM}
+S.~Majid and M.~Markl,
+Glueing operation for R-matrices, quantum groups and link-invariants
+of Hecke type, Math. Proc. Cambridge Philos. Soc. \textbf{119} (1996) 139.
+\href{https://arxiv.org/abs/hep-th/9308072}{arXiv:hep-th/9308072}.
+
+\bibitem{GRS}
+C.~Galindo and L.~Rodr\'iguez Sierra,
+Link invariants from charge-conserving Yang--Baxter operators (2026).
+\href{https://arxiv.org/abs/2611.33552}{arXiv:2611.33552}.
+
+\bibitem{LPW}
+G.~Lechner, U.~Pennig and S.~Wood,
+Yang--Baxter representations of the infinite symmetric group,
+Adv. Math. \textbf{355} (2019) 106769.
+\href{https://arxiv.org/abs/1707.00196}{arXiv:1707.00196}.
+
+\bibitem{MR}
+P.P.~Martin and E.C.~Rowell,
+Notions of equivalence among constant Yang--Baxter operators:
+to $\infty$-equivalence and beyond (2026).
+\href{https://arxiv.org/abs/2609.38290v2}{arXiv:2609.38290v2}.
+
+\bibitem{Poz}
+B.~Pozsgay,
+On the growth of operator entanglement in brickwork circuits
+with Yang--Baxter gates (2026).
+\href{https://arxiv.org/abs/2609.05121v3}{arXiv:2609.05121v3}.
+
+\bibitem{CL}
+R.~Conti and G.~Lechner,
+Yang--Baxter endomorphisms, J. Lond. Math. Soc. \textbf{103} (2021) 633.
+\href{https://arxiv.org/abs/1909.04127}{arXiv:1909.04127}.
+
+\bibitem{Tur}
+V.G.~Turaev,
+\href{https://doi.org/10.1007/BF01393746}{The Yang--Baxter equation and invariants of links},
+Invent. Math. \textbf{92} (1988) 527.
+
+\bibitem{Lec}
+G.~Lechner,
+The classification problem for unitary R-matrices with two eigenvalues (2026).
+\href{https://arxiv.org/abs/2603.20158}{arXiv:2603.20158}.
+
+\bibitem{GKRZ}
+P.~Gustafson, A.~Kimball, E.C.~Rowell and Q.~Zhang,
+Braid group representations from twisted tensor products of algebras,
+Peking Math. J. \textbf{3} (2020) 103.
+\href{https://arxiv.org/abs/1906.08153}{arXiv:1906.08153}.
+
+\bibitem{Dye}
+H.A.~Dye,
+Unitary solutions to the Yang--Baxter equation in dimension four,
+Quantum Inf. Process. \textbf{2} (2003) 117.
+\href{https://arxiv.org/abs/quant-ph/0211050}{arXiv:quant-ph/0211050}.
+
+\bibitem{FRW}
+J.~Franko, E.C.~Rowell and Z.~Wang,
+Extraspecial 2-groups and images of braid group representations,
+J. Knot Theory Ramifications \textbf{15} (2006) 413.
+\href{https://arxiv.org/abs/math/0503435}{arXiv:math/0503435}.
+
+\bibitem{BCR}
+J.~Bochnak, M.~Coste and M.-F.~Roy,
+\emph{Real Algebraic Geometry}, Ergebnisse der Mathematik und ihrer
+Grenzgebiete, 3.~Folge, vol.~36, Springer (1998).
+
+\bibitem{KT}
+C.~Kassel and V.~Turaev,
+\emph{Braid Groups}, Graduate Texts in Mathematics, vol.~247, Springer (2008).
+
+
+\bibitem{WZ69}
+W.~Zeng,
+\href{https://fresent2.github.io/papers/unitary-yang-baxter/}{\emph{Local structure of unitary Yang--Baxter operators}}, preprint (2026).
+
+\end{thebibliography}
+\end{document}

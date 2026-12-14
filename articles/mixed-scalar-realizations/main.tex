@@ -1,0 +1,1374 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{jheppub}
+\usepackage{amsthm}
+\usepackage{mathtools}
+\usepackage{microtype}
+\usepackage{hyperref}
+\makeatletter
+\renewcommand{\@fpheader}{}
+\makeatother
+\renewcommand{\afterLogoSpace}{}
+\renewcommand{\afterProceedingsSpace}{\vspace*{1.1cm}}
+\renewcommand{\afterRuleSpace}{\vspace{24pt}}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,
+ pdfborder={0 0 0},pdfsubject={Conformal field theory and mathematical physics}}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Common realizations of mixed scalar crossing data}
+\author{Wentao Zeng}
+\preprint{13 December 2026}
+
+\abstract{We give a finite test for positive mixed
+four-point crossing of dimension-two scalars in four
+dimensions when all their pair twists are positive even
+integers apart from the identity. We characterize local
+completion by real symmetric matrix moments, using the
+classification of globally conformal fields by Nikolov,
+Rehren and Todorov. With a cap on the stress normalization
+this is a compact finite-dimensional problem. When the
+dimension-two scalar projections close on the marked
+fields, a five-point current Ward identity forces a
+Euclidean Jordan product up to an annihilator. We compute
+the exact block-positivity thresholds and the stronger
+representation and integrality conditions for local
+realizability. There are arbitrarily large systems whose
+every proper linear subspace has a local realization while
+the complete four-point data have none. There are also
+inequivalent generated local theories agreeing on every
+proper subspace of a scalar multiplet at all orders, first
+distinguished by a mixed correlator of arbitrarily high
+order. For two fixed external fields the first difference
+can occur at any prescribed order $M\geq20$, with stress
+normalization linear in $M$.}
+\keywords{Conformal Bootstrap, Conformal Field Theory, Mathematical Physics}
+\hypersetup{pdfauthor={Wentao Zeng},
+  pdftitle={Common realizations of mixed scalar crossing data}}
+\input{mathchars.tex}
+\begin{document}
+\maketitle
+
+\section{Introduction}\label{sec:1}
+
+Suppose each pair of scalar fields in a multiplet belongs
+to some local realization of their mixed crossing data.
+Must there be a single realization for the whole multiplet?
+This question persists if one tests every two-dimensional
+linear subspace and imposes the full matrix positivity
+conditions on all four-point functions at once. We give
+negative answers in a setting where both the four-point
+problem and a class of complete local extensions can be
+classified.
+
+Let $V$ be a finite-dimensional real inner product space,
+with $g(a,b)=\langle a,b\rangle$. The scalar $H_a$ is real
+linear in $a\in V$, Hermitian and primary of dimension two
+in four spacetime dimensions. Write $D_{ij}=|x_i-x_j|^{-2}$
+at Euclidean points. The marked low-point functions are
+\begin{align}
+ \langle H_a(x_1)H_b(x_2)\rangle
+   &=g(a,b)D_{12}^2,\nonumber\\
+ \langle H_a(x_1)H_b(x_2)H_c(x_3)\rangle
+   &=2\sqrt2\,C(a,b,c)D_{12}D_{23}D_{31},
+       \qquad C(a,b,c)=\langle ab,c\rangle .
+ \label{1.1}
+\end{align}
+Here $C$ is symmetric. It defines a commutative product $ab$
+on $V$ for which multiplication is self-adjoint. We impose
+no associativity on this product. Assume that every
+nonidentity exchange seen by a pair has twist in
+$2,4,\ldots$. Both even and odd spins are included.
+Four-point positivity means a common positive semidefinite
+block matrix on the space of pairs for every exchanged
+dimension and spin, with the marked scalar projections
+in \eqref{1.1}. This is the mixed bootstrap
+condition \cite{KPS}. We take convergent radial expansions
+and all separated crossing identities.
+
+A local realization is a positive-metric conformally
+covariant Wightman theory with tempered fields, positive
+energy, a unique vacuum ray, spacelike locality and the
+prescribed analytic continuations. We use radial state--field
+correspondence and primary OPE projections when discussing
+generated fields, charges and stress tensors. The generated
+theory means the cyclic theory of all $H_a$ and their OPE
+fields. Marked equivalence fixes these fields, the conformal
+action and the vacuum. In particular it preserves all their
+vacuum functions. Unmarked equivalence may forget the
+choice of generators. We measure stress normalization by
+$c=C_T/C_T^{\rm scalar}$ in real massless scalar units and
+require the translation Ward identity. The presence of a
+stress tensor and uniqueness of a conserved spin-two
+primary are separate conditions.
+
+Rationality in globally conformal quantum field theory,
+bilocal fields, and dimension-two operator systems have
+been studied in
+\cite{GCI,NST,NRT,NRTclass,BNRT}. Our principal structural
+input is the classification of Nikolov, Rehren and Todorov
+\cite{NRTclass}. We explain why the hypothesis on the
+visible pairs suffices to reach their setting. We then
+ask which positive four-point tensors have a joint lift
+to the real symmetric matrices of that classification.
+The algebraic ingredients include the classification of
+formally real Jordan algebras \cite{JvNW,FK}, real
+Clifford modules \cite{Oct} and Jordan representations
+\cite{BGW}. We will separate the constraints on a matrix
+of block coefficients from those on a representation
+carrying the complete operator products.
+
+The first result, theorem~\ref{1}, reduces the
+infinite family of block conditions to four matrix
+inequalities on two tensor squares. Theorem~\ref{2}
+gives the criterion for a local extension. We prove
+compactness and finite recovery under a stress cap in
+theorem~\ref{4}. When every dimension-two scalar
+projection of $H_aH_b$ lies in the marked space, the
+five-point Ward test and the complete realization problem
+admit an explicit classification in
+sections~\ref{sec:6}--\ref{sec:8}. Finally we show
+how both existence and uniqueness can fail to be detected
+on all proper linear subspaces of the marked space. With two
+fields, proposition~\ref{10} gives an interval of
+four-point solutions with just two locally realizable
+values. Theorem~\ref{12} gives pairs of inequivalent
+local theories for which even the first distinguishing
+mixed correlator has arbitrarily high order.
+
+\section{A finite mixed four-point test}\label{sec:2}
+
+Use the order $(a,b,d,c)$ at $(x_1,x_2,x_3,x_4)$. This
+puts $(c,d)$ in the reflected order relative to $(a,b)$.
+Write
+\[
+ u=zw=\frac{D_{13}D_{24}}{D_{12}D_{34}},\qquad
+ v=(1-z)(1-w)=\frac{D_{13}D_{24}}{D_{14}D_{23}}.
+\]
+Suppress commas in tensor indices. Let $I_{ab,cd}=g_{ac}g_{bd}$
+and $E_{ab,cd}=g_{ad}g_{bc}$ denote the identity and
+interchange on $V\otimes V$. Consider a real symmetric
+bilinear form $S$ on $\operatorname{Sym}^2 V$, with
+$S_{ab,cd}$ evaluated on symmetrized simple tensors.
+Define
+\begin{align}
+ R_{ab,cd}&=S_{ac,bd}-S_{ad,bc},\nonumber\\
+ L_{ab,cd}&=S_{ac,bd}+S_{ad,bc}-S_{ab,cd},\nonumber\\
+ T_{abcd}&=S_{ab,cd}-R_{ab,cd},\qquad
+ S^0_{ab,cd}=\langle ab,cd\rangle .
+ \label{2.1}
+\end{align}
+$R$ is antisymmetric in each pair and $L$ symmetric.
+The four-linear form $T$ is invariant under cyclic
+permutations and reversal.
+
+\begin{theorem}\label{1}
+All the mixed four-point solutions are given by
+\begin{align}
+ \frac{\langle H_a(x_1)H_b(x_2)H_d(x_3)H_c(x_4)\rangle}
+      {D_{12}^2D_{34}^2}
+  ={}&g_{ab}g_{cd}+u^2 E_{ab,cd}+(u/v)^2 I_{ab,cd}\nonumber\\
+     &+4\left(uT_{abcd}+\frac{u}{v}T_{abdc}
+                      +\frac{u^2}{v}T_{adbc}\right).
+ \label{2.2}
+\end{align}
+The necessary and sufficient inequalities are
+\begin{equation}\label{2.3}
+ S-S^0\succeq0,\qquad R\succeq0,\qquad
+ -\tfrac12 I\preceq L\preceq I .
+\end{equation}
+The middle condition acts on $\Lambda^2 V$ and all others
+on $\operatorname{Sym}^2 V$, with the tensor product metric.
+\end{theorem}
+
+\begin{proof}
+Denote the left hand side of \eqref{2.2} by $G$ and
+the first three terms on the right by $W$. In the radial
+variables $\rho(z)=z/(1+\sqrt{1-z})^2$ and $\rho(w)$
+there are only nonnegative integer powers in each plane
+coordinate. Each nonidentity block starts with both powers
+at least one. This follows from the plane rotation expansion
+of descendants and the even twists \cite{PRER,HR}. Thus
+$P=(v/u)(G-W)$ is holomorphic off the two cuts
+$[1,\infty)$, including at zero. For fixed $0<w<1$,
+crossing at $1-z,1-w$ with permuted labels continues $P$
+to an entire function of $z$.
+
+In $\operatorname{Re}z\leq1/2$ with $|z|$ large, put
+$h=|\rho(z)|$ and $x=4h/(1+h)^2$. Absolute values of the
+nonidentity terms are bounded by the geometric mean of
+the two diagonal pair sums at $x,w$, by the positive Gram
+expansion and Cauchy--Schwarz. Here a diagonal pair means
+the same ordered pair on the two sides of the inner
+product. Crossing bounds each such sum by
+$O_w((1-x)^{-2})$, since the crossed functions are bounded
+at $1-x,1-w$. The disconnected terms have the same bound.
+Now $1-x=(1-h)^2/(1+h)^2$ is comparable to $1/|z|$,
+as follows by rationalizing $1-h^2$. Reflection with
+permuted labels treats the other half-plane. Thus $P$ is
+polynomial of degree at most two in each plane coordinate,
+by interpolation at three values of the other one. Plane
+symmetry makes it polynomial in $u,v$. Exchange within
+the first pair gives $P(u,v)=vP'(u/v,1/v)$ with $P'$
+the permuted polynomial. Comparison of powers of $v$
+excludes all homogeneous terms of degree greater than one.
+In position space the remaining three terms are the three
+unoriented cycles of four propagators. Permutation symmetry
+gives their coefficients as $4T$ with dihedral symmetry.
+Every such $T$ has precisely the form \eqref{2.1},
+as follows by setting $S_{ab,cd}=(T_{abcd}+T_{abdc})/2$
+and solving for the three cycles.
+
+Let $K_h(z)=z^h\,{}_2F_1(h,h;2h;z)$, $K_0=1$,
+$C_m=\binom{2m}{m}$ and $d_m=m(m+1)$. In the
+four-dimensional block formula \cite{DolanOsborn,DO2},
+subtract the identity and multiply by $(z-w)/(zw)$.
+The basis element for $\Delta,\ell$ is then
+$K_{(\Delta+\ell)/2}\wedge K_{(\Delta-\ell)/2-1}$,
+where $f\wedge h=f(z)h(w)-h(z)f(w)$. Diagonally normalized
+block weights are $\ell+1$ times the coefficients below.
+For $K_{\ell+1}\wedge1$ they are
+\begin{equation}\label{2.4}
+ \frac4{C_\ell}\left[(-1)^\ell T_{abcd}+T_{abdc}\right]
+ =\frac8{C_\ell}
+ \begin{cases}
+ S_{ab,cd}&\ell\ {\rm even},\\
+ R_{ab,cd}&\ell\ {\rm odd}.
+ \end{cases}
+\end{equation}
+For $K_{m+1}\wedge K_{n+1}$ with $m=n+1+\ell$,
+$n\geq0$, they are
+\begin{equation}\label{2.5}
+ \frac{(d_m-d_n)(I+(-1)^\ell E)
+        +4\big((-1)^n-(-1)^m\big)L}{C_m C_n}.
+\end{equation}
+Indeed $z$, $z/(1-z)$ and $z^2$ have $K_{j+1}$
+coefficients $(-1)^j/C_j$, $1/C_j$ and
+$(-1)^{j+1}d_j/C_j$. The residue pairing against
+$z^{-2}K_{-j}$ gives these identities using the terminating
+series for $K_{-j}$. The operator
+$z^2\partial_z(1-z)\partial_z$ is self-adjoint for the
+residue with weight $z^{-2}$, with distinct eigenvalues
+$j(j+1)$, proving the coefficient extraction.
+Reflection $z\mapsto z/(z-1)$ multiplies $K_{j+1}$ by
+$(-1)^{j+1}$. Substitution in the three disconnected and
+three cycle monomials gives \eqref{2.4} and
+\eqref{2.5}.
+
+The marked scalar weight is $8S^0$. At even spin in
+\eqref{2.5}, the smallest values of $d_m-d_n$
+for $n$ even and odd are respectively $2$ and $4$.
+At odd spin the term in $L$ vanishes. This proves necessity.
+Conversely any residual scalar Gram matrix can be realized
+in an orthogonal complement of $V$, and the other weights
+are positive on the required pair symmetries.
+The series converge normally. For example, in the radial
+coordinates one has
+$K_h(z)=(4\rho)^h\,{}_2F_1(1/2,h;h+1/2;\rho^2)$
+for $h>0$, bounded in modulus by
+$(4|\rho|)^h(1-|\rho|^2)^{-1/2}$. The binomials cancel
+the powers of four up to polynomial factors. On $z=w$
+use analytic division of the antisymmetric numerator on
+a slightly larger compact set. The sums therefore equal
+the rational functions by their Taylor expansions.
+\end{proof}
+
+We call the marked scalar projection closed when $S=S^0$.
+This equality concerns the scalar component of the OPE
+of two marked fields. It allows other dimension-two
+scalars outside their direct pair projections.
+
+\section{The joint moment problem}\label{sec:3}
+
+\begin{theorem}\label{2}
+A local realization of \eqref{1.1} and \eqref{2.2}
+exists if and only if there are real symmetric Hilbert--Schmidt
+operators $A_a$, linear in $a$ on a common real Hilbert
+space, satisfying
+\begin{align}
+ g(a,b)&=\operatorname{tr}(A_aA_b)+\beta(a,b),\qquad
+                          \beta\succeq0,\nonumber\\
+ C(a,b,c)&=\operatorname{tr}(A_a A_b A_c),\nonumber\\
+ T_{abcd}&=\operatorname{tr}(A_a A_b A_c A_d).
+ \label{3.1}
+\end{align}
+Equivalently the last condition reads
+\begin{equation}\label{3.2}
+ S_{ab,cd}=\operatorname{tr}\big((A_a\circ A_b)
+                         (A_c\circ A_d)\big),\qquad
+ X\circ Y=(XY+YX)/2.
+\end{equation}
+A solution of \eqref{3.1} specifies a complete generated
+theory, and two solutions specify equivalent marked theories
+if and only if their traces of all words of length at least
+three agree.
+\end{theorem}
+
+\begin{proof}
+The four-point functions are polynomials in $D_{ij}$.
+We first explain the passage from ordinary locality to
+the hypothesis of global conformal invariance in
+\cite{NRTclass}. For test functions with compact supports
+having only non-null mutual separations, the norm squared
+of $[H_a(f),H_b(h)]\Omega$ vanishes. In fact all ordered
+four-point distributions are boundary values of their
+rational Euclidean continuations. Swapping an adjacent
+pair changes only the prescription of the denominator for
+that pair, which is smooth on these supports. After
+removing that factor the remaining ordered factors have
+a common boundary value. The imaginary differences need
+only respect the partial order with the adjacent comparison
+removed, giving a common convex tube cone with polynomial
+boundary growth. This also covers singularities in the
+other pairs. Locality lets us commute the commutator
+through arbitrary field polynomials in a region spacelike
+to both supports. Reeh--Schlieder \cite{Witten} and
+pairing with the adjoint on the common domain then give
+the commutator identity on that domain.
+
+This is Huygens locality in the generated sector.
+For completeness, at each order multiply all Wightman
+distributions by a sufficiently high power of the
+product of the squared pair distances \cite{GCI}. Finite
+distributional order and support of the commutators on
+the light cones imply full permutation symmetry after
+this multiplication. The spectrum support is preserved.
+The partial momentum sums for both forward and reversed
+order must therefore vanish, and the multiplied
+distributions are polynomials. Tube continuation gives
+the rational boundary values. Local conformal covariance
+of dimension-two fields becomes a rational identity and
+continues wherever the transformations are defined.
+Covariance of the ordered denominator distributions
+\cite{GCI} gives global conformal invariance in the cyclic
+theory.
+
+The dimension-two classification \cite{NRTclass} now gives,
+at the level of all vacuum functions,
+\begin{equation}\label{3.3}
+ H_a=Y_a+B(A_a),\qquad
+ B(A)=2^{-1/2}\sum_{i,j} A_{ij}:\!\phi_i\phi_j\!: .
+\end{equation}
+The independent real massless fields have covariance $D$
+and the generalized free system $Y$ has covariance
+$\beta D^2$ independent of the massless fields. Wick's
+rule gives exactly \eqref{3.1}. At order $k\geq3$ the
+connected function is
+\begin{equation}\label{3.4}
+ 2^{k/2}\sum_{(i_1,\ldots,i_k)}
+ \operatorname{tr}(A_{a_{i_1}}\cdots A_{a_{i_k}})
+ D_{i_1i_2}\cdots D_{i_ki_1},
+\end{equation}
+with one term per unoriented Hamiltonian cycle of the
+labeled points. Conversely this construction supplies
+a local realization. In infinite dimension compress to
+finite matrices in Hilbert--Schmidt norm and transfer
+the missing two-point Gram matrix to the generalized
+free part. Each ordered distribution is a finite sum
+of fixed propagator products at a given order. Convergence
+of the trace coefficients gives distributional convergence,
+preserving Wightman positivity, locality, covariance and
+spectrum support. Clustering follows termwise, so the
+reconstructed cyclic vacuum is unique.
+
+The individual cycle coefficients can be read off even
+at orders where the squared distances obey Gram relations.
+For $k\geq4$ choose a closed polygon in Minkowski space
+whose edges are null with no other null separations.
+To construct it, let its edges be $\lambda_i v_i$ with
+$v_i=(1,\cos\theta_i,\sin\theta_i,0)$ at distinct angles
+and $\sum\lambda_i v_i=0$. Any three $v_i$ are independent
+in their three-dimensional span. In the solution space
+each $\lambda_i$ can be nonzero by a relation on four
+indices. For any consecutive segment of length from two
+to $k-2$ take a relation supported at two indices inside
+and two outside. The segment sum has nonzero square.
+The finitely many forbidden polynomials thus have a
+simultaneous nonvanishing point. Multiply
+\eqref{3.4} by all squared distances of the chosen
+cycle and evaluate the rational identity at that polygon.
+All other terms vanish. At $k=3$ there is only one cycle.
+Thus marked equivalence requires equality of every stated
+trace. Conversely equality gives all vacuum functions
+since $g$ is fixed, proving equivalence by reconstruction.
+\end{proof}
+
+\section{Spin two and the size of the realization}\label{sec:4}
+
+Discard any common kernel of the $A_a$. In finite dimension
+write $K$ for the remaining dimension and $\mathcal A$ for
+the real associative matrix algebra spanned by words of
+positive length in the $A_a$. It is closed under transpose.
+On the common support it contains the identity, since
+$\sum_i A_{e_i}^2$ for an orthonormal basis of $V$ is
+invertible and its positive powers span the identity by
+polynomial interpolation. In particular words of length
+at least two still span $\mathcal A$.
+
+\begin{proposition}\label{3}
+A finite-norm stress tensor in any completion requires
+$\beta=0$ and finite $K$. The generated theory then
+contains a stress tensor with $c=K$, and every extension
+has stress normalization at least $K$. Its generated
+conserved spin-two primary space has dimension
+\begin{equation}\label{4.1}
+            \dim\{X\in\mathcal A:X^T=X\}.
+\end{equation}
+Conversely every such finite ensemble with $\beta=0$
+admits the stated generated stress tensor.
+\end{proposition}
+
+\begin{proof}
+First work with one unit vector $a$, diagonalize $A_a$
+and write $t$ for its list of nonzero eigenvalues. The
+dimension-two scalar component of
+$B(\operatorname{diag}s)B(\operatorname{diag}t)$ is
+$2\sqrt2\,B(\operatorname{diag}(st))$. Products with the
+Gaussian field have no such component. Iterated OPE
+projections starting from $H_aH_a$ give all powers $t^j$
+for $j\geq2$. For a normalized dimension-two scalar
+obtained by a finite linear combination of these fields
+and $H_a$, let $s$ be its diagonal quadratic part. The
+total weight at dimension four and spin two in its
+self-product is $\sum s_i^4$ times the corresponding
+weight for one normalized free square, by
+\eqref{2.4}. The Ward identity requires a
+projection of relative squared weight $1/c$ on the
+ambient stress tensor. Thus
+\[
+                    \sum_i s_i^4\geq 1/c.
+\]
+Approximating $t$ in $\ell^2$ by $t[1-(1-t^2)^j]$ and
+subtracting from $H_a$ shows that $\beta(a,a)>0$ would
+contradict the inequality upon normalizing the difference.
+Also any finite group of isolated nonzero eigenvalues
+has its indicator approximable in $\ell^2$ by $t^2P(t)$.
+Divide the indicator by $t^2$, extend by zero at zero
+and use uniform polynomial approximation on the compact
+spectrum. Normalizing the indicator on $M$ indices
+requires $M\leq c$. Consequently each $A_{e_i}$ has
+finite rank and all supports together are finite.
+
+In the resulting free realization, every spin-two primary
+of dimension four is a bilinear with two derivatives,
+labeled by a real symmetric species matrix $X$. Write
+$J_X$ for it, using a common normalization so that $J_I$
+is the translation stress tensor. The inner product of
+these primaries is proportional to $\operatorname{tr}(X X')$.
+For example the two possible derivative partitions of a
+symmetric bilinear give one scalar descendant and one
+primary upon removal of traces. There is no room for a
+higher field degree at this dimension and spin.
+
+To find which primaries occur in the cyclic subspace,
+test $J_X$ against words of marked fields. In a connected
+correlator with $m\geq2$ such fields every cycle has a
+factor $\operatorname{tr}(X A_{a_1}\cdots A_{a_m})$
+in its corresponding order. Each can be isolated. Clear
+just the consecutive poles $(1,2),\ldots,(m-1,m)$ and
+set those distances null with nonconsecutive separations
+non-null. One may use a chain of future null vectors in
+distinct spatial directions. Leave the position $x$ of
+$J_X$ generic. The only surviving cycle runs along the
+chain and back through $x$. Its two incident propagators
+carry the spin-two three-point derivative factor, a
+nonzero multiple of
+\begin{equation}\label{4.2}
+ \left(\frac{z\cdot(x-x_1)}{(x-x_1)^2}
+          -\frac{z\cdot(x-x_m)}{(x-x_m)^2}\right)^2,
+ \qquad z^2=0 ,
+\end{equation}
+which is nonzero at generic $x,z$. This factor follows
+by applying the improved free stress tensor to the two
+legs, or by the two-scalar spin-two structure and its
+nonzero free Ward coefficient. The shorter disconnected
+cycles do not affect the test since one can subtract
+them recursively.
+
+It follows that orthogonality to all cyclic states is
+equivalent to orthogonality to $\mathcal A$ in this
+symmetric matrix space. Indeed the cyclic projection
+commutes with the conformal representation, hence preserves
+the primary subspace, and the word tests determine its
+orthogonal complement. This proves \eqref{4.1}. In
+particular $J_I$ lies in the cyclic sector and has $c=K$.
+For any extension, the Hilbert space projection of its
+translation stress tensor onto this sector has the same
+Ward couplings as $J_I$. To see the norm bound without
+assuming uniqueness of a stress tensor, also project the
+dimension-two bilinear $B(I)$. The chain argument just
+given with derivative factor one shows that $B(I)$ is
+cyclic. Its normalized self-product has relative spin-two
+weight $1/K$, so the ambient Ward inequality gives
+$c\geq K$.
+\end{proof}
+
+The proof uses a stress tensor coupled to all the fields
+under consideration. It does not assert that the free
+elementary fields belong to the original theory. In
+particular the count \eqref{4.1} concerns bilinears
+visible to arbitrary words, including ones missed by all
+single pairs.
+
+\section{Compactness and finite recovery}\label{sec:5}
+
+\begin{theorem}\label{4}
+At fixed $V,g$, the marked generated local theories in
+theorem~\ref{2} form a compact space for convergence
+of all marked separated correlators, equivalently of all
+their ordered Wightman distributions. Finite realizations
+with stress tensors are dense. Requiring a stress tensor
+with $c\leq K$ defines a compact subset. On this subset
+the marked functions through order $2K^2+1$ suffice to
+identify the theory. Existence at this cap for any finite
+list of prescribed cycle tensors and the metric is an
+existential real polynomial problem.
+\end{theorem}
+
+\begin{proof}
+Let $m=\dim V$, fix an orthonormal basis and write
+$A_i=A_{e_i}$. In each realization diagonalize
+$H=\sum_i A_i^2$ in decreasing order of eigenvalues,
+padding by zeros if necessary. Its trace is at most $m$,
+so for the projection $P_k$ on the first $k$ coordinates
+\begin{equation}\label{5.1}
+   \|A_i-P_k A_i P_k\|_{\rm op}\leq2\sqrt{m/(k+1)}.
+\end{equation}
+Indeed $A_i^2\preceq H$ controls the tail columns and
+self-adjointness the rows. Each $A_i$ has Hilbert--Schmidt
+norm at most one. Thus the error in every trace of length
+$l\geq3$ upon compression is at most
+$2l\sqrt{m/(k+1)}$, using two of the other factors in
+Hilbert--Schmidt norm. Extract a subsequence converging
+in all matrix entries. Fatou's lemma on real linear
+combinations gives the limiting Gram inequality
+$\operatorname{tr}(A_a^2)\leq g(a,a)$. Take the defect
+as $\beta$. Estimate \eqref{5.1} and the same tail
+bound on the limit give convergence of all cycle tensors.
+
+Each order is a finite-dimensional space of functions
+times fixed tensors. The cycle independence proved in
+theorem~\ref{2} also holds for ordered distributions
+by tube uniqueness. Hence both topologies are the product
+topology of a countable list of finite tensors. This proves
+compactness. To approximate by stress realizations,
+compress the matrices, factor the two-point defect as
+$\sum_b v_b v_b^T$, and append diagonal blocks with $N$
+identical entries $(v_b\cdot a)/\sqrt N$ for each $b$.
+The added traces of length $l\geq3$ vanish as
+$N^{1-l/2}$. For a cap $K$, the tuples may simply be
+padded to $K$ dimensions with $\beta=0$, by
+proposition~\ref{3}. They form a closed bounded
+set in finitely many real variables.
+
+For two padded tuples form their paired block diagonal
+matrices. The span of their words of lengths $2$ through
+$l$ is contained in a vector space of dimension $2K^2$.
+Once the span stops growing it is stable under right
+multiplication by all generators. Unless it starts at
+zero it therefore stabilizes by $l=2K^2+1$. Agreement
+of traces through that length makes the difference of
+the two block traces vanish on the entire span.
+Theorem~\ref{2} proves equivalence. For the finite
+existence test the entries of $K$-dimensional symmetric
+matrices with Gram matrix $g$ are the real variables.
+Each required word trace is a polynomial. A common kernel
+can be dropped, as the cap only gives an upper bound.
+\end{proof}
+
+For algebraic input, real quantifier elimination thus gives
+a decision procedure. Also the direct compactness statement
+allows varying realizations from order to order. Every
+finite prefix of marked cycle data having a local realization
+implies a realization of the entire list. A common finite
+stress cap preserves this requirement in the limit. The
+bound $2K^2+1$ is sufficient and we do not claim it is
+optimal.
+
+
+\begin{corollary}\label{5}
+For $K>1$ another sufficient recovery order is $2l_K+1$
+with
+\begin{equation}\label{5.2}
+ l_K=\left\lfloor\min\left\{
+ 2K\log_2 K+4K-4,\quad
+ 2K\log_2 K-2K\log_2\log_2 K+5K
+ \right\}\right\rfloor .
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+The two matrix length bounds in \cite{MSP,Length} imply
+that words through $l_K$ including the identity span the
+unital algebra of each padded tuple. To make the trace
+argument explicit, agreement of traces of words of lengths
+two through $2l_K+1$ also implies agreement at length one.
+For any generator the two spectra together have at most
+$2K$ distinct nonzero numbers. Comparing powers two through
+$2K+1$ gives equality of their multiplicities by
+Vandermonde. The traces at length zero both equal $K$.
+Pair the words through $l_K$ in the two realizations.
+Their Gram matrices for $\operatorname{tr}(U^T V)$ agree,
+since transpose reverses words. The induced isometry
+intertwines right multiplication by each generator by
+agreement of $\operatorname{tr}(U^T V A_i)$ through
+$2l_K+1$. Acting on the identity and pairing against
+it now gives all word traces. This argument is a direct
+application of matrix length and the trace criterion for
+equivalence, with the missing linear traces supplied by
+the higher powers.
+\end{proof}
+
+\section{The projected current Ward identity}\label{sec:6}
+
+For the remainder of this section assume $S=S^0$.
+Write $L_a b=ab$ for multiplication on $V$, distinguishing
+it from the tensor $L$ on the symmetric square. Then
+\begin{equation}\label{6.1}
+     R_{ab,cd}=\langle c,[L_a,L_b]d\rangle .
+\end{equation}
+A spin-one conserved current created by a pair counts as
+two marked insertions. Its integrated Ward identity on
+a three-point function is thus a necessary test at order
+five.
+
+\begin{proposition}\label{6}
+For a closed scalar projection, the charge conservation
+sum on the marked cubic for all currents projected from
+pairs is equivalent to
+\begin{equation}\label{6.2}
+               [L_x,L_{x^2}]=0\qquad(x\in V).
+\end{equation}
+Under this condition $V$ is an orthogonal direct sum
+of a zero-product space and simple Euclidean Jordan
+algebras with a positive multiple of their trace metric
+on each factor.
+\end{proposition}
+
+\begin{proof}
+The current projection of the pair $(a,b)$ has Gram
+matrix proportional to $R$ by \eqref{2.4}.
+Flux integration of the scalar-scalar-current structure
+gives its charge between two marked scalars as the same
+matrix times a universal nonzero constant, with a real
+skew convention for infinitesimal rotations. In particular
+a null current gives the zero commutator in
+\eqref{6.1}. An unmarked component in the
+variation of a scalar pairs to zero with the other two
+in the marked cubic, by closure. Consequently the Ward
+sum is precisely
+\begin{equation}\label{6.3}
+ C(Dx,y,z)+C(x,Dy,z)+C(x,y,Dz)=0,\qquad
+ D=[L_a,L_b].
+\end{equation}
+Here we use the conventional integrated Ward identity,
+or equivalently the deformation of a charge surface
+through separated insertions. The three-point charge
+matrix follows by taking the current into a small sphere
+around a scalar with the other scalar at infinity, where
+the flux of $x_\mu/|x|^4$ is the area of the unit
+three-sphere.
+
+The left hand side of \eqref{6.3} is symmetric
+in $x,y,z$. It vanishes identically if and only if
+$\langle x^2,Dx\rangle=0$ for every $x$. By
+\eqref{6.1} this is equivalent to
+$\langle a,[L_{x^2},L_x]b\rangle=0$ for all $a,b,x$,
+which is \eqref{6.2}. Equivalently each $D$ is a
+derivation by skew symmetry and the invariant metric.
+
+We include the reduction to the unital case. If $x^2=0$,
+linearizing \eqref{6.2} gives $[L_x,L_{xy}]=0$,
+hence $L_x^3 y=0$ for every $y$. Self-adjointness implies
+$L_x=0$. Remove the annihilator by taking its orthogonal
+ideal complement. Every nonzero subalgebra there has a
+nonzero idempotent. Indeed its cubic cannot vanish by
+polarization, and maximizing it on the sphere gives a
+positive multiple of an idempotent. Take a maximal family
+of orthogonal idempotents and let $e$ be their sum.
+For an idempotent, the Peirce decomposition has eigenvalues
+$0,1/2,1$ for $L_e$, the zero space being a subalgebra
+and the square of the half space lying in the sum of the
+zero and one spaces \cite{FK}. These identities hold
+also before assuming a unit, by adjoining a formal unit.
+The zero space vanishes by maximality. If $ez=z/2$, then
+$ez^2=z^2$ and $[L_z,L_{z^2}]e=0$ gives $z^3=0$.
+Pairing with $z$ gives $z^2=0$, hence $z=0$. Thus $e$ is
+a unit. Pairing sums of squares against $e$ proves formal
+reality. Use the classification \cite{JvNW,FK}. On each
+simple factor the comparison operator between two positive
+invariant forms commutes with all multiplications. Its
+eigenspaces are ideals, so the metric is proportional to
+the trace metric.
+\end{proof}
+
+A two-field example shows that this test is independent
+of \eqref{2.3}. In an orthonormal basis $e,f$ use
+\begin{equation}\label{6.4}
+       e^2=2h e,\qquad ef=h f,\qquad f^2=h e,\qquad h=1/4.
+\end{equation}
+Take $S=S^0$. The only independent alternating component is
+$R_{ef,ef}=h^2>0$. On the orthonormal symmetric basis
+$e\otimes e$, $f\otimes f$, $(e\otimes f+f\otimes e)/\sqrt2$
+one finds
+\[
+       L=h^2\operatorname{diag}(4,1,4).
+\]
+Thus every four-point block is positive semidefinite.
+But $[L_e,L_f]$ is a nonzero plane rotation, which cannot
+preserve the nonzero cubic. This excludes even the selected
+five-point Ward test, allowing arbitrary additional
+unmarked primaries. Passing \eqref{6.3} itself
+will still leave further conditions on a full extension.
+
+\section{Exact thresholds on the simple factors}\label{sec:7}
+
+Use the trace $\operatorname{Tr}_J$ on a simple Euclidean
+Jordan algebra for which each primitive idempotent has
+trace one. Write the metric as
+\begin{equation}\label{7.1}
+     g(x,y)=\kappa\,\operatorname{Tr}_J(xy),\qquad \kappa>0 .
+\end{equation}
+Let $r$ be the rank, the length of a Jordan frame, and for
+$r\geq2$ let $p$ be the common dimension of a Peirce
+space between distinct frame idempotents. It is the real
+dimension of the underlying division algebra for Hermitian
+matrices. In a rank-two spin factor
+$\mathbb R\oplus\mathbb R^s$ it equals $s-1$.
+
+\begin{theorem}\label{7}
+With a closed scalar projection and
+\eqref{6.2}, four-point positivity holds if and only
+if every rank-one factor has $\kappa\geq1$ and every factor
+of rank at least two has $\kappa\geq p$. The annihilator
+requires no further constraint.
+\end{theorem}
+
+\begin{proof}
+Tensor components across different ideals vanish for
+$S,R,L$, as do those containing the annihilator. First
+use the trace metric on one factor, so $\kappa=1$.
+The trace on endomorphisms of $V$ satisfies
+\begin{equation}\label{7.2}
+ \operatorname{tr}(L_x L_y)=
+ \left(1+\frac{p(r-2)}4\right)\operatorname{Tr}_J(xy)
+      +\frac p4\operatorname{Tr}_J(x)\operatorname{Tr}_J(y)
+\end{equation}
+when $r\geq2$. Indeed diagonalize $x=\sum_i x_i e_i$
+in a Jordan frame. The eigenvalues of $L_x$ on the
+diagonal and off-diagonal components are respectively
+$x_i$ and $(x_i+x_j)/2$. Sum their squares and polarize.
+For $D=[L_a,L_b]$ one has $De=0$, $D^T=-D$ and
+$[D,L_c]=L_{Dc}$ by \eqref{6.3}. Hence
+\begin{equation}\label{7.3}
+ -\operatorname{tr}([L_a,L_b][L_c,L_d])
+ =-\operatorname{tr}(L_{Dc}L_d)
+ =\left(1+\frac{p(r-2)}4\right)R_{ab,cd}.
+\end{equation}
+This proves
+positivity of $R$.
+
+Identify symmetric tensors with self-adjoint endomorphisms
+using the trace metric. From \eqref{2.1},
+\begin{equation}\label{7.4}
+ L(x\otimes x)=P_x=2L_x^2-L_{x^2}.
+\end{equation}
+In a frame diagonalizing $x$, $P_x$ has eigenvalues
+$x_i^2$ on $e_i$ and $x_i x_j$ on each off-diagonal
+space $V_{ij}$. We claim that as an operator on the
+symmetric square,
+\begin{equation}\label{7.5}
+             L^2=\frac p2 I+(1-p/2)L .
+\end{equation}
+Indeed $P_{e_i}=e_i\otimes e_i$. For a trace-unit vector
+$f$ in $V_{ij}$,
+$f^2=(e_i+e_j)/2$ and $P_f$ interchanges $e_i,e_j$
+with coefficient $1/2$. On $V_{ij}$ it acts by
+$f\otimes f-I/2$ and vanishes on the remaining components.
+These formulas follow from the Peirce product rules
+\cite{FK}. Explicitly on $V_{ik}$ or $V_{jk}$ the two
+successive multiplications by $f$ give $I/8$, while
+$L_{f^2}=I/4$. This also follows in the octonionic
+matrix model from $\bar u(uv)=|u|^2 v$. On $V_{ij}$,
+$f h=\langle f,h\rangle(e_i+e_j)/2$. Summing $P_f$ over
+an orthonormal basis gives
+\[
+ L(\Pi_{ij})=\frac p2(e_i\otimes e_j+e_j\otimes e_i)
+                     +(1-p/2)\Pi_{ij},
+\]
+where $\Pi_{ij}$ is the projection onto $V_{ij}$.
+Applying this to $P_x$ proves \eqref{7.5} on
+$x\otimes x$ and hence everywhere. Both eigenvalues
+$1,-p/2$ occur since $L$ fixes $e_i\otimes e_i$ and
+does not fix $\Pi_{ij}$.
+
+Changing the metric to \eqref{7.1} scales the
+reshuffled forms by $\kappa$ and the tensor product
+metric by $\kappa^2$. Thus the two eigenvalues become
+$1/\kappa,-p/(2\kappa)$ and \eqref{2.3} gives the
+stated condition. In rank one there is just the
+eigenvalue $1/\kappa$ and $R=0$.
+\end{proof}
+
+\section{Classification with closed scalar projection}\label{sec:8}
+
+Let $\delta_s$ be the smallest real module dimension for
+the Clifford algebra with $s$ anticommuting generators of
+square $+1$. For clarity the values are
+\begin{equation}\label{8.1}
+\begin{array}{c|rrrrrrrr}
+s&0&1&2&3&4&5&6&7\\ \hline
+\delta_s&1&1&2&4&8&8&16&16
+\end{array}
+\qquad \delta_{s+8}=16\delta_s .
+\end{equation}
+For $s\geq2$ there are two types of irreducible real module
+if $s\equiv1,5\bmod 8$, and otherwise one.
+
+\begin{theorem}\label{8}
+For \eqref{2.2} with $S=S^0$, local realizability
+requires \eqref{6.2}. Given that identity, it is
+equivalent to the conditions in the last column of
+table~\ref{tab:1} on each simple factor. A nonzero
+annihilator is realized by independent generalized free
+fields and prevents a finite-norm stress tensor. When
+there is no annihilator the generated theory has
+$c=\sum r\kappa$, summing over the simple factors.
+
+For a fixed marked product and metric, the only choices
+of marked realizations are the two module multiplicities
+on each spin factor of split Clifford type. Their sum
+is fixed to $2\kappa/\delta_s$.
+\end{theorem}
+
+\begin{table}[t]
+\centering
+\begin{tabular}{lcc}
+\hline
+Simple factor & Four-point test & Local realization\\
+\hline
+$\mathbb R$ & $\kappa\geq1$ & $\kappa\in\mathbb N_{>0}$\\
+$\operatorname{Herm}_r(\mathbb F)$, $r\geq3$,
+ $\mathbb F=\mathbb R,\mathbb C,\mathbb H$
+ & $\kappa\geq p$ & $\kappa\in p\,\mathbb N_{>0}$\\
+$\mathbb R\oplus\mathbb R^s$, $s\geq2$
+ & $2\kappa\geq2(s-1)$ & $2\kappa\in\delta_s\,\mathbb N_{>0}$\\
+$\operatorname{Herm}_3(\mathbb O)$ & $\kappa\geq8$ & none\\
+\hline
+\end{tabular}
+\caption{Thresholds for closed pair projections after the
+cubic Ward test. In the second row $p=\dim_{\mathbb R}\mathbb F$.
+The rank-two convention includes the rank-two Hermitian
+matrix cases. The last column gives the full condition,
+including the threshold in the middle column.}
+\label{tab:1}
+\end{table}
+
+\begin{proof}
+Apply theorem~\ref{2}. The dimension-two scalar
+projection of a pair is $2\sqrt2\,B(A_a\circ A_b)$.
+Closure means equality of that projection with
+$2\sqrt2\,H_{ab}$ in the Hilbert space, since their
+difference has squared norm $8(S-S^0)_{ab,ab}$. Thus
+\begin{equation}\label{8.2}
+       A_{ab}=A_a\circ A_b,\qquad Y_{ab}=0 .
+\end{equation}
+Conversely a trace-isometric Jordan representation on the
+nonzero simple factors and independent generalized free
+fields on the annihilator give all the required functions.
+Indeed $A_a^2=0$ implies $A_a=0$ for a real symmetric
+matrix, so the annihilator must be purely generalized
+free. Every simple factor is spanned by its products and
+has no generalized free part. Its unit maps to a
+Hilbert--Schmidt orthogonal projection, necessarily of
+finite rank $r\kappa$. The projections from different
+ideals have mutually orthogonal ranges by
+\eqref{8.2}. Rank one now gives the integer
+condition directly.
+
+For the matrix factors, use the Jordan product of
+Hermitian matrices and write $F_{ij}(u)$ for the
+off-diagonal entries $u,\bar u$ at $ij,ji$. The diagonal
+idempotents map to orthogonal projections of rank
+$\kappa$. The relations with the idempotents imply that
+$A_{F_{ij}(u)}$ has only the two indicated off-diagonal
+blocks. Let $U_{ij}(u)$ be its $ij$ block. Squaring and
+multiplying along three distinct indices give
+\begin{align}
+ U_{ij}(u)U_{ij}(u)^T &= |u|^2 I,\qquad
+ U_{ji}(\bar u)=U_{ij}(u)^T,\nonumber\\
+ U_{ij}(u)U_{jk}(v)&=U_{ik}(uv).
+ \label{8.3}
+\end{align}
+By identifying the ranges with a single space via
+$U_{i1}(1)$, all $U_{ij}(1)$ become identities. Setting
+one of $u,v$ to one then identifies all $U_{ij}$ with
+the same linear map $U$. It is injective by the first
+identity and multiplicative by the second. For the
+octonions this would imply associativity, a contradiction.
+For the three associative division algebras it gives a
+real left module in dimension $\kappa$, hence a multiple
+of $p$. Conversely copies of the standard left module give
+the stated trace metric. Orthogonal equivalence follows by
+successively taking the span of a unit vector under the
+division algebra and passing to its invariant orthogonal
+complement. The inner product on that span is the standard
+one by $U(u)^T U(u)=|u|^2 I$.
+
+In the spin factor the product is
+\begin{equation}\label{8.4}
+ (t,x)(u,y)=(tu+x\cdot y,\ t y+u x).
+\end{equation}
+The representation takes the unit to $I$ in dimension
+$2\kappa$ and the spatial orthonormal basis to
+\begin{equation}\label{8.5}
+ \Gamma_i^T=\Gamma_i,\qquad
+ \Gamma_i\Gamma_j+\Gamma_j\Gamma_i=2\delta_{ij} I .
+\end{equation}
+Here the spatial basis is unit for the ordinary dot product
+in \eqref{8.4}. Its squared norm in $g$ is
+$2\kappa$. Conversely these matrices are trace-orthogonal
+and traceless since $s\geq2$, so they give exactly this
+metric. The module classification \eqref{8.1} follows
+from the real Clifford table \cite{Oct}. In detail, the
+positive-square algebra on $s\geq2$ generators is the
+two-by-two real matrix algebra over the negative-square
+Clifford algebra on $s-2$ generators. Take the two real
+symmetric Pauli matrices $X,Z$ with $XZ=-ZX$ for the
+first two generators, and $XZ$ tensored with each
+negative-square generator for the others. They generate
+the target of the same real dimension. Any real module
+has an invariant positive metric by averaging over the
+finite signed monomial group. All generators are then
+symmetric involutions. Isomorphic such modules are
+orthogonally equivalent by polar decomposition.
+
+In split type the product $\Gamma_1\cdots\Gamma_s$ is
+central and acts by opposite signs on the two irreducible
+modules. Its trace distinguishes the ordered multiplicities
+and is an observable cycle coefficient by
+theorem~\ref{2}. These exhaust the choices by
+the representation argument. The stress assertion follows
+from proposition~\ref{3}.
+\end{proof}
+
+In particular the thresholds do not generally coincide.
+An integer trace on all primitive idempotents need not
+supply a real representation. The next examples separate
+this obstruction from the absence of any associative
+embedding.
+
+\section{Local tests on proper subspaces}\label{sec:9}
+
+The exceptional algebra gives a first example. Use
+$V=\operatorname{Herm}_3(\mathbb O)$, $\kappa=8$ and
+$S=S^0$. All four-point blocks are positive semidefinite
+and the projected cubic charge test holds. No joint local
+completion exists.
+
+In fact any two elements together with the unit belong
+to a subalgebra having a realization in $24$ real
+massless fields. To see this, take the unital Jordan
+subalgebra they generate. It is special by the
+Shirshov--Cohn theorem \cite{SC}. Decompose it into
+simple factors. Each primitive idempotent in one such
+factor has positive integral trace in the ambient Albert
+algebra, since it is still an idempotent. Its metric
+coefficient in the factor is therefore a multiple of
+eight. The ranks sum to at most three, since mutually
+orthogonal nonzero idempotents use at least one unit of
+ambient trace each. A rank-two factor has ambient
+idempotent traces equal to one on both primitives, so
+its off-diagonal Peirce dimension is at most eight.
+It is thus a spin factor with $s\leq9$, and
+$\delta_s$ divides $16$. The conditions of
+table~\ref{tab:1} hold on all these factors. Their
+total projection rank is the squared norm $24$ of the
+common unit. Restricting the resulting realization gives
+the claimed local data. Four-point restrictions agree
+because the subalgebra product is the original one.
+
+For arbitrarily many external directions it is useful
+to omit the unit from a spin factor and retain just
+$V=\mathbb R^s$ with its usual metric. We use a real
+parameter $b>0$ and prescribe
+\begin{equation}\label{9.1}
+ C=0,\qquad S_{ij,kl}=\frac{\delta_{ij}\delta_{kl}}{b}.
+\end{equation}
+Now the scalar projection is outside the marked space.
+There is no assumed trace identity with a marked unit.
+
+\begin{theorem}\label{9}
+For $s\geq3$ the following tests on \eqref{9.1}
+are exact.
+\begin{enumerate}
+\item Four-point positivity is equivalent to $b\geq2(s-2)$.
+\item A local realization exists if and only if $b\geq\delta_s$.
+Whenever it exists one can require a stress tensor. Its
+minimum generated normalization is
+$\delta_s\lceil b/\delta_s\rceil$.
+\item If $s\equiv3,4\bmod 8$ and $b=\delta_{s-1}$,
+all mixed four-point conditions hold and every proper
+linear subspace has a local realization with stress
+normalization $b$. There is no joint local realization,
+even with no stress or multiplicity requirement.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+$R$ is $(I-E)/b$, and $L$ on symmetric matrices has
+eigenvalues $2/b$ on the traceless part and $(2-s)/b$
+on the trace. This gives the first assertion by
+\eqref{2.3}.
+
+For a local completion, \eqref{3.2} forces
+\[
+         A_i^2=P\quad\text{for every }i,\qquad
+         A_i\circ A_j=0\quad(i\ne j).
+\]
+Indeed the diagonal products have equal pairwise inner
+products equal to their squared norms, and the off-diagonal
+ones have norm zero. $P$ is positive trace class, commutes
+with all $A_i$, and
+$\operatorname{tr}P\leq1$, $\operatorname{tr}P^2=1/b$.
+On each positive eigenspace, division by the square root
+of its eigenvalue gives a Clifford module. Counting
+irreducible copies, with eigenvalues $\lambda_j>0$
+repeated by copy, yields
+\begin{equation}\label{9.2}
+ \sum_j\delta_s\lambda_j\leq1,\qquad
+ \sum_j\delta_s\lambda_j^2=1/b .
+\end{equation}
+Thus $b\geq\delta_s$. With a stress tensor the first
+sum equals one. Cauchy--Schwarz requires at least
+$\lceil b/\delta_s\rceil$ copies.
+
+Conversely use that number of copies and choose positive
+numbers $w_j$ summing to one with
+$\sum_j w_j^2=\delta_s/b$. Such a vector exists along
+the line from the uniform distribution towards one vertex,
+taking the single-copy case separately. On each copy put
+$A_i=\sqrt{w_j/\delta_s}\,\Gamma_i$. Traces of cubic
+words are zero. For three distinct matrices the product
+is skew under transpose, while repeated indices reduce
+to a traceless generator. The other traces give exactly
+\eqref{9.1} and the prescribed metric, proving
+attainment of the minimum.
+
+Finally in the two residue classes indicated,
+$\delta_s=2\delta_{s-1}$ and
+$\delta_{s-1}\geq2(s-2)$ by \eqref{8.1}.
+On a hyperplane choose the normalized generators of
+one real module of size $\delta_{s-1}$. Even for
+$s-1=2$ these are traceless and give the required data.
+Every proper subspace is contained in such a hyperplane.
+The full system fails \eqref{9.2}.
+\end{proof}
+
+For $s=3$ this says that blocks with $b=2$ pass all tests
+of theorem~\ref{1}. On each two-plane one can take
+\[
+        A_1=\frac1{\sqrt2}
+        \begin{pmatrix}1&0\\0&-1\end{pmatrix},\qquad
+        A_2=\frac1{\sqrt2}
+        \begin{pmatrix}0&1\\1&0\end{pmatrix}.
+\]
+Every pair has a common realization in these two free
+species after adapting the basis of the plane. A third
+anticommuting symmetric generator would require at least
+four real dimensions per positive eigenvalue of $P$.
+Even extra Gaussian directions cannot change the
+inequality on $\operatorname{tr}P^2$. This obstruction
+uses the given four-point data themselves.
+
+
+There is also compatibility on overlaps in the last part
+of theorem~\ref{9}. Traces on any hyperplane are
+given, after Clifford reduction, by the scalar coefficient
+of each word times the common dimension. Indeed a product
+of distinct generators of even positive length changes
+sign under conjugation by one of its factors. For odd
+length one can conjugate by a missing generator, except
+possibly at the top degree on the hyperplane. The only
+odd top degree here is $3\bmod 8$, where reversal makes
+the product skew. These rules depend only on the metric.
+Thus all the hyperplane realizations agree at every order
+on their intersections. The common extension problem
+still fails.
+
+
+\subsection{Two fields on a fixed one-field boundary}
+
+There is an explicit two-dimensional version of the
+existence obstruction. Take $g=I_2$, $C=0$ and require
+\begin{equation}\label{9.3}
+       S_{aa,aa}=\tfrac12\|a\|^4\qquad(a\in\mathbb R^2).
+\end{equation}
+The free parameter is $h=S_{11,22}$. The other components
+are $S_{11,11}=S_{22,22}=1/2$, $S_{12,12}=1/4-h/2$ and
+$S_{11,12}=S_{22,12}=0$.
+
+\begin{proposition}\label{10}
+The complete four-point interval is $1/6\leq h\leq1/2$.
+The only locally realizable values are $1/4$ and $1/2$.
+Each determines a unique marked generated realization.
+Their restrictions to each line of the marked plane agree
+to all orders.
+\end{proposition}
+
+\begin{proof}
+$R_{12,12}=3h/2-1/4$ and the eigenvalues of $L$ are
+$1-2h,2h,2h$. Together with $S\succeq0$ these give
+the claimed interval.
+
+For a unit $a$, write $t_i$ for the nonzero eigenvalues
+of $A_a$ in \eqref{3.1}. Then
+$\sum t_i^2\leq1$, $\sum t_i^3=0$ and $\sum t_i^4=1/2$.
+The largest squared entry $x$ is at least $1/2$ by the
+fourth power. Its cubic magnitude $x^{3/2}$ is at most
+$(1-x)^{3/2}$ by cancellation with the others. Equality
+requires precisely two opposite entries of magnitude
+$1/\sqrt2$ and no generalized free component. This
+already proves the all-order assertion on each line.
+
+Write $A=\sqrt2 A_1$, $B=\sqrt2 A_2$ and diagonalize
+$A=\operatorname{diag}(1,-1,0,\ldots)$. Each $A+tB$ has
+rank two. In the splitting by the support of $A$ and
+its orthogonal complement, the Schur complement of the
+upper block vanishes for small $t$. The linear term forces
+the lower diagonal block of $B$ to vanish. The equations
+$\operatorname{tr} B=\operatorname{tr}(AB)=0$ then give
+\[
+ B=\begin{pmatrix}
+   0&z&v^T\\ z&0&w^T\\ v&w&0
+ \end{pmatrix}.
+\]
+The next two coefficients in the Schur complement give
+$vv^T=ww^T$ and $z(vw^T+wv^T)=0$. Thus either $v=w=0$
+and $z^2=1$, or $z=0$, $w=\pm v$ and $\|v\|^2=1/2$,
+using $\operatorname{tr}B^2=2$. These give respectively
+$h=\operatorname{tr}(A^2B^2)/4=1/2,1/4$. Both have
+$\operatorname{spec}(A+tB)=\{\pm\sqrt{1+t^2}\}$ away
+from zero eigenvalues, as one checks by the same Schur
+complement, trace and squared norm. Orthogonal changes
+fixing $A$ remove all remaining choices.
+\end{proof}
+
+For example $h=1/3$ is a convex combination of the two
+realizable values. It has the same one-field restrictions
+as both endpoints of that combination. Even the complete
+one-field data cannot repair the absence of a common
+local realization with a unique vacuum.
+
+\section{Delayed detection of inequivalent theories}\label{sec:10}
+
+The same algebra gives a different failure when the
+dimension condition is satisfied.
+
+\begin{theorem}\label{11}
+Let $s\geq5$ and $s\equiv1,5\bmod8$. There are two
+unmarked inequivalent generated local theories with
+$c=2\delta_s$ and $s$ marked scalars that have identical
+marked functions at every order on every proper linear
+subspace. On the full space they agree through order
+$s-1$ and differ at order $s$.
+\end{theorem}
+
+\begin{proof}
+Set $b=2\delta_s$ in \eqref{9.1} and
+$A_i=\Gamma_i/\sqrt b$. In the first realization use
+two copies of the positive-volume module, in the other
+one of each sign. The volume is
+$\Gamma_1\cdots\Gamma_s$. By conjugation with a generator
+all nonempty distinct-index monomials of degree less than
+$s$ are traceless in each irreducible module. Clifford
+reduction leaves only the scalar part in traces of words
+of length less than $s$. The same holds for arbitrary
+length in a proper spatial subspace, by using an adapted
+orthonormal frame and a missing vector. The traces of
+equal lengths agree there, including all metric factors.
+On the ordered product of all $s$ generators, the two
+traces of the $A_i$ are $b^{1-s/2}$ and zero.
+The polygon argument of theorem~\ref{2} detects
+this difference on the physical configuration space.
+
+Even after forgetting the marks, the two realizations
+are inequivalent. The associative image in the first
+case is one simple real Clifford summand acting twice.
+In the second it is the direct sum of both simple
+summands. Reflection of one generator interchanges the
+summands, preserving transpose on the represented
+algebras up to orthogonal equivalence. The dimension of
+the symmetric matrix part therefore doubles. By
+proposition~\ref{3} this is an intrinsic
+difference in conserved spin-two multiplicities.
+\end{proof}
+
+For $s=5$ the first new correlator has five distinct
+external labels. The two theories have $c=16$, with
+associative images $\operatorname{Mat}_2(\mathbb H)$
+and two copies of this algebra. Their spin-two
+multiplicities are six and twelve. This example has
+several conserved spin-two primaries in both realizations.
+It gives no counterexample under a unique stress
+primary hypothesis. At growing $s$ it precludes a fixed
+universal correlator order for uniqueness without a
+bound on the size of the class.
+
+
+\subsection{Two fixed external fields}
+
+One can keep the number of marked fields equal to two.
+In this case equality on all lines is a statement about
+real symmetric pencils. A determinant polynomial can
+have different symmetric matrix representations
+\cite{Pencil}. We require in addition a prescribed first
+order of disagreement of the mixed traces, and a
+difference intrinsic to the generated theories.
+
+\begin{theorem}\label{12}
+For every integer $M\geq20$ there are two inequivalent
+unmarked generated local theories with two marked
+scalars each, whose marked data agree through order
+$M-1$ and disagree at order $M$. All single-field
+linear combinations have identical correlators at
+every order in the two theories. Their common generated
+normalization is
+\begin{equation}\label{10.1}
+            c=16\left(6+\left\lceil\frac{M-20}{5}\right\rceil\right).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Write $M-20=5a+b$, $0\leq b<5$, and choose the strictly
+increasing nonnegative integers
+\[
+ r_j=a+j-1+\mathbf1_{\{j>5-b\}},\qquad 1\leq j\leq5 .
+\]
+They sum to $M-10$. Put $h=r_5+1$ and take distinct
+positive numbers $\alpha_1,\ldots,\alpha_h$. Choose
+vectors $w_i\in\mathbb R^5$ by Vandermonde inversion so
+that
+\begin{equation}\label{10.2}
+ v_l=\sum_{i=1}^h\alpha_i^l w_i
+  =\begin{cases}
+      \eta e_j& l=r_j,\\
+      0&0\leq l<h,\quad l\notin\{r_1,\ldots,r_5\}.
+    \end{cases}
+\end{equation}
+Take $\eta>0$ small enough for all $\|w_i\|<1$.
+Use the two Clifford tuples for $s=5$ in
+theorem~\ref{11}, of real size $16$. Let
+$\Gamma(w)=\sum w_j\Gamma_j$ and
+$P_i=I+\Gamma(w_i)>0$, $F_i=P_i^{1/2}$. Form two
+real symmetric matrices $A,B$ on $h+1$ blocks of size
+$16$, numbered from zero, by
+\begin{equation}\label{10.3}
+ A=\operatorname{diag}(0,\alpha_1,\ldots,\alpha_h)\otimes I,
+ \qquad B_{0i}=B_{i0}=F_i\quad(1\leq i\leq h),
+\end{equation}
+with all other blocks of $B$ zero. Their common kernel
+is zero and the two-point Gram matrix is diagonal
+positive, independent of the module choice. Use these
+matrices in \eqref{3.3}, normalizing each by its
+Hilbert--Schmidt norm if desired.
+
+All real combinations $xA+yB$ have identical spectrum
+in the two choices. In the characteristic polynomial
+take the Schur complement of the nonzero-index diagonal
+blocks for generic spectral parameter $z$. The remaining
+matrix is
+\[
+                zI-y^2\sum_i\frac{P_i}{z-x\alpha_i}.
+\]
+It is a scalar plus a single Clifford vector. Its determinant
+is independent of the module choice since every nonzero
+real Clifford vector has opposite eigenvalues of equal
+multiplicity. The resulting polynomial identity holds
+for all parameters. This proves agreement on each line.
+
+Next expand any trace word in $A,B$ in block indices. A
+closed walk using $B$ has an even number of such steps
+and visits the zero block. By cyclic rotation it is a
+sequence of excursions to nonzero blocks and back. A
+positive power of $A$ at the zero block kills the walk.
+After summing the index of a visit with $l$ intervening
+copies of $A$, its factor is
+\begin{equation}\label{10.4}
+ \sum_i\alpha_i^l F_i^2
+       =\left(\sum_i\alpha_i^l\right)I+\Gamma(v_l).
+\end{equation}
+More explicitly, with a fixed cyclic starting position
+there are at most two choices of alternating zero and
+nonzero positions at the $B$ steps. Each admissible one
+gives the trace of the indicated product. Terms with no
+$B$ are identical.
+
+For a difference, at least five excursion vectors must
+span $\mathbb R^5$, since traces on proper subspaces
+agree. This needs at least ten letters $B$. It also
+needs at least $\sum_j r_j$ letters $A$, since the first
+five possible independent vectors in \eqref{10.2}
+occur exactly at those exponents and all later exponents
+are at least $h$. Thus every shorter word agrees. At
+length $M$ use
+\begin{equation}\label{10.5}
+               \operatorname{tr}\prod_{j=1}^5 B A^{r_j} B.
+\end{equation}
+Only a start at the zero block survives because some
+$r_j>0$. The difference of the two traces is
+$16\eta^5$ before normalization, from the full volume
+term. Theorem~\ref{2} turns this trace difference
+into a difference of mixed functions at that order.
+
+Finally the associative algebra contains all block
+projections by interpolation on $A$, since the identity
+belongs to the algebra. Its zero corner contains every
+$P_i$ by a two-step path, hence every $\Gamma_j$ by
+\eqref{10.2}. Conversely $F_i$ and $F_i^{-1}$ are
+polynomials in $P_i$. The zero corner is exactly the
+represented Clifford algebra. Using $F_i^{-1}$ there
+with the off-diagonal blocks of $B$ gives all scalar
+matrix units between the blocks. The full image is
+therefore the $(h+1)$-by-$(h+1)$ matrix algebra over
+that Clifford image, with transpose. As in
+theorem~\ref{11}, the symmetric part doubles
+in dimension between the two choices. This proves
+unmarked inequivalence and \eqref{10.1}.
+\end{proof}
+
+In particular a recovery order uniform over all theories
+with $c\leq K$ must grow at least linearly in $K$ even for
+two fixed marks. Corollary~\ref{5} bounds it by
+$O(K\log K)$. This comparison concerns recovery of the
+whole marked generated theory, allowing changes of the
+unmarked theory as well.
+
+\section{Conclusion}
+
+For the specified pair spectrum, mixed four-point
+positivity reduces to a scalar projection inequality,
+an alternating form and a two-sided bound on a symmetric
+tensor. Local existence asks for simultaneous real
+symmetric matrix moments. The stress cap makes this a
+compact finite-dimensional test and bounds the order
+needed to recover all marked correlations. Closed scalar
+projections allow a further classification. The current
+Ward identity imposes the Jordan identity, block
+positivity bounds the metric, and joint realizability
+requires a representation with exactly that metric.
+The difference between these requirements persists even
+when one checks every proper linear subspace of a large
+multiplet. Conversely agreement on all these subspaces
+can miss genuine higher-point differences between local
+theories. Even at fixed external multiplicity two, the
+order needed for recovery grows at least linearly in the
+stress cap. The general upper estimate differs by a
+logarithmic factor. The results concern cyclic realizations of
+the chosen scalar fields. Deciding more general spectra
+and classifying ambient extensions require additional
+input.
+\input{references.tex}
+\end{document}

@@ -1,0 +1,717 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{jheppub}
+\usepackage{amsthm}
+\usepackage{mathtools}
+\usepackage{microtype}
+\usepackage{mathrsfs}
+\makeatletter
+\renewcommand{\@fpheader}{}
+\makeatother
+\renewcommand{\afterLogoSpace}{}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,pdfborder={0 0 0}}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{1.6em}
+\newtheoremstyle{numbered}{9pt}{7pt}{\itshape}{}{\bfseries}{.}{.55em}{}
+\theoremstyle{numbered}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Dom}{Dom}
+\DeclareMathOperator{\ad}{ad}
+\DeclareMathOperator{\sech}{sech}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doiurl}[1]{\href{https://doi.org/#1}{doi:#1}}
+
+\title{Energy Bounds from Real OPE Powers}
+\author{Wentao Zeng}
+\preprint{13 December 2026}
+
+\abstract{Can the exponents in one operator product control its matrix elements on arbitrary high-energy states? We consider positive radial conformal $d$-vertex algebras and a finite list of Hermitian line primaries of weights $h>0$. We obtain polynomial point compression bounds when the midpoint energies in each self product occupy at most two classes modulo $2$ up to finitely many exceptions, and the coefficients at $0<E\le 2h+1$, except $E=2h$, close linearly on derivatives of the list and independently bounded fields. Cycles in these relations are allowed. A second criterion admits more general real powers and a rough three-point estimate. The proof uses a continuation of the two-point form between moving endpoints, a bound for real powers near zero and a comparison of two operator norms with a finite cutoff. The bounds propagate to fixed product coefficients. No trace estimate, finite generation or uniform spacing of conformal weights is assumed.}
+\keywords{Conformal field theory, operator product expansion, vertex algebras, energy bounds}
+\hypersetup{pdfauthor={Wentao Zeng},
+  pdftitle={Energy Bounds from Real OPE Powers}}
+\input{mathchars.tex}
+\begin{document}
+\maketitle
+
+\section{Introduction}
+
+Can a small part of a self operator product force an energy bound for a field on the entire representation? We ask this question in the real-graded conformal vertex algebras of \cite{Mori}. Fixing the two states against which an OPE is evaluated gives a local analytic expansion. For an operator bound the states may vary with the ultraviolet cutoff. In particular, the vectors maximizing a matrix norm need not even be approximately homogeneous. A count of the possible intermediate states is a poor substitute for control of this norm.
+
+In an ordinary vertex algebra the polar part determines commutators of integer modes \cite{Kac,LL}. These identities and the positivity of the adjoint have been used to obtain energy bounds for generators and to relate fields to nets \cite{CKLW,CTW,CTWcorr,CT}. In a line restriction with real weights there can be branch powers arbitrarily far into the regular part. A shift in energy need not be an integer, and in a large window distinct shifts can approach each other. Our proof uses the derivative of a positive reflected pair at nonzero separation. It requires no mode commutator formula.
+
+Theorem~\ref{1} gives two tests. The first needs a restriction on the classes of powers at the midpoint and a finite list of low-coefficient relations. The second replaces the restriction on classes by a logarithmic bound on a sum of reciprocal exponents and a very rough estimate. The latter can be checked on triples whose three energies all tend to infinity together. Both tests allow the unknown fields in the low coefficients to depend on one another. The usual ordering of the generators by the singular terms of their self products is unnecessary.
+
+Two obstacles explain the form of the result. First, estimating a Taylor coefficient by Cauchy's inequality would require bounds on a complex contour with endpoints varying through the cutoff. We obtain relative bounds on a slit by summing the positive-energy strings of the line algebra. With two classes the two points $x$ and $-x$ separate the analytic series. A Laplace transform estimate for real powers then extracts just the low coefficients at polynomial cost. This last step is related to the inequalities for M\"untz polynomials discussed in \cite{BE}. Only the low powers have to be individually resolved.
+
+Second, a derivative of the reflected pair measures differences in energies. It can miss a large nearly diagonal matrix. In sections~\ref{sec:5} and \ref{sec:6} we rule out this possibility twice. At finite cutoff a weighted norm comparison produces an approximate eigenvector without losing the rank of the cutoff. For the resulting heat operators an almost constant norm on a strip would be incompatible with the Ward identity at two interior points. Finally section~\ref{sec:7} shows how to recover bounds for further coefficients from two fields already under control.
+
+\section{A criterion using the self product}\label{sec:2}
+
+We use the bosonic conformal $d$-vertex algebra of \cite{Mori} in dimension $d\ge3$ with the following radial structure. Let $D$ be the dilation operator, $\Pi_E$ its projection at weight $E$, and $Q_X=\mathbf1_{(-\infty,X]}(D)$. The real grading is bounded below with finite-dimensional $Q_X V$ for each $X$. The states in $V$ are finite sums of weight vectors. The positive inner product, linear in the second entry, has $D^*=D$, $P_\mu^*=K_\mu$ for translations and special conformal generators, and unitary rotations. The zero space is the span of the unit vacuum $\Omega$. Energy is nonnegative by applying $[K_\mu,P_\mu]=2D$ to a vector at the lowest energy. All operator norms are on the Hilbert completion, initially taken on finite blocks.
+
+Fix a unit direction $e$. Write $P=P_e$, $K=K_e$, $A_b=Y(b,e)$, with $Y$ the vertex operation. Our conventions include
+\begin{align}
+  [D,P]&=P,\qquad [D,K]=-K,\qquad [K,P]=2D,\label{2.1}\\
+  Y(b,re)&=r^D A_{r^{-D}b}r^{-D}\quad(r>0),\qquad
+  Y(Pb,re)=\partial_rY(b,re),\label{2.2}\\
+  [P,A_b]&=[D,A_b]-A_{Db},\qquad
+  [K,A_b]=[D,A_b]+A_{Db}+A_{Kb}.\label{2.3}
+\end{align}
+The last identities are the line Ward identities. The antiunitary orthogonal reflection $j_e$ in $e^\perp$ preserves the weights, takes $P,K$ to $-P,-K$, and gives the adjoint
+\begin{equation}\label{2.4}
+                      A_b^*=A_{b^\sharp},\qquad b^\sharp=e^K j_e b
+\end{equation}
+on finite blocks. We use the rotated identities as well. The exponential terminates on $V$. The form of the assumption on descendants follows from its form on conformal primaries by the Ward identities. In the line algebra one has $\|P\Pi_E\|^2\le2E+\|P\Pi_{E-1}\|^2$, so $\|P Q_X\|+\|K Q_X\|\le C(1+X)$.
+
+The analytic axiom V2 identifies the two radial orders of a pair and the iterate, with absolute locally uniform convergence of the intermediate energy sums for finite endpoints in their respective regions. We use in particular the iterate for $|x-y|<|y|$ and skew symmetry $A_b v=e^P Y(v,-e)b$. There is no assumption here about products of three unsmeared insertions acting on general endpoints.
+
+A label has a polynomial energy bound at $e$ if
+\begin{equation}\label{2.5}
+                      \|Q_X A_b Q_X\|\le C_b(1+X)^{p_b}
+\end{equation}
+for some finite constants. We study a finite list of Hermitian line primaries $a_i$,
+\[
+                     Ka_i=0,\quad j_e a_i=a_i,\quad
+                     Da_i=h_i a_i,\quad h_i>0 .
+\]
+They need not generate the algebra. In particular they may act on arbitrarily many other families. For one such $a$ of weight $h$ put
+\begin{equation}\label{2.6}
+ w_E=\Pi_E e^{-P/2}A_a a,\qquad
+                 \Lambda_a=\{E:w_E\ne0\}.
+\end{equation}
+These are the coefficients of the self product with its midpoint at the origin. Only finite projections of the raising exponential are used. The set counts distinct exponents, with no multiplicities.
+
+We impose three conditions.
+\begin{enumerate}
+ \item For each label on the list and all $Y\ge1$,
+ \begin{equation}\label{2.7}
+              \sum_{\substack{E\in\Lambda_a\\E\le Y}}\frac1{1+E}
+                                     \le C\log(2+Y).
+ \end{equation}
+ This holds, for example, if the self product has finitely many residue classes of powers modulo the integers. No lower bound on the spacing of the large exponents is needed.
+ \item For $0<E\le 2h+1$, $E\ne 2h$, the coefficient $w_E$ lies in the span of $P^l a_j$ from the same finite list, and of labels already known to satisfy \eqref{2.5}. This test includes any non-Taylor terms of positive order at most one. There is no condition on $w_{2h}$.
+ \item For each label use either of the following alternatives. In the first, $\Lambda_a$ is contained, apart from a finite set, in at most two residue classes modulo $2\mathbb Z$. This already implies \eqref{2.7}. In the second, there are constants $\rho>0$, $B\ge1$ and $C$ such that
+ \begin{equation}\label{2.8}
+           \rho^E\|Q_X A_{w_E} Q_X\|\le \exp\{C(1+X)^B\}
+                             \quad(X\ge1,\ E\in\Lambda_a).
+ \end{equation}
+ A sufficient test of \eqref{2.8} on finite three-point forms, excluding all the fixed fields from the large windows, is given in proposition~\ref{2} below.
+\end{enumerate}
+
+\begin{theorem}\label{1}
+Under these conditions every $a_i$ satisfies \eqref{2.5} on the entire radial space. No bound on the number of states below $X$ is required. The conclusion holds also for all line derivatives. For a rotationally invariant scalar the estimate is uniform on the sphere.
+\end{theorem}
+
+In the first alternative no quantitative assumption on moving three-point coefficients is needed. The second covers a wider range of powers. The exponent $B$ in \eqref{2.8} can be arbitrarily large. In particular even an estimate exponential in $X^3$ suffices. The other two conditions matter. The proof does not give a bound for an arbitrary dense set of fractional self powers. The exclusion of $2h$ from the second test reflects the derivative taken at the midpoint. It is useful even for the simplest scalar with a nonzero normal product at that energy.
+
+We first show how to check the second alternative and how to treat the first by analytic continuation. Then we prove a derivative estimate for two insertions. The remaining difficulty is to pass from that derivative to a norm bound. A direct sum over input energies would introduce the number of states. We use the two opposite radial weights of an insertion and the line Ward identity to avoid this sum.
+
+\section{Three-point forms and the midpoint expansion}\label{sec:3}
+
+\begin{proposition}\label{2}
+Fix any $\lambda>2$. Suppose that for each $X=2^j$, $j\ge0$, the norm of
+\[
+                   (u,b,v)\longmapsto\langle u,A_b v\rangle
+\]
+on three unit balls of $\mathbf1_{(X/2,\lambda X]}(D)V$ is at most $e^{C X^B}$ with $B\ge1$. Then \eqref{2.8} holds for every fixed self product.
+\end{proposition}
+
+\begin{proof}
+For $0<\tau<1$ put
+\[
+        H_X=\sup_{\substack{a,v\in Q_XV\\\|a\|,\|v\|\le1}}\|\tau^D A_a v\|.
+\]
+This is finite by the reflected V2 product and finite dimensionality. Write $q=\tau^2$, $y=1-q$, $q>3/4$. We use two identities,
+\begin{align}
+ \langle u,A_b v\rangle
+      &=\langle Y(e^{-K}j_e v,-e)e^K u,b\rangle ,\label{3.1}\\
+ \|\tau^D A_a v\|^2
+      &=\langle q^D v,A_w v\rangle,\qquad
+              w=(y/q)^D A_{y^{-D}a^\sharp}(q/y)^D a.\label{3.2}
+\end{align}
+Skew symmetry and \eqref{2.4} give the first formula. For the second, use \eqref{2.2} to write the squared norm as
+\[
+ \langle v,A_{a^\sharp}Y(q^D a,qe)q^Dv\rangle .
+\]
+Take the iterate and apply \eqref{2.2} at the inner point. Pairing with $w$ means summing its energy projections. Rotations give the same $H_X$ in either direction.
+
+For unit inputs through $X$, apply \eqref{3.1} to the last pairing. Place $\tau^D$ on both vectors in the scalar product. The remaining factor is $(y/q^2)^D$. The two norms cost at most $e^{c X}H_X$ and $e^{c X}y^{-2X}H_X$ respectively, where $c$ is independent of $q$ close to one. Indeed the lowering exponentials preserve the cutoff and cost $e^{c X}$. Thus the tail at energy $>\lambda X$ is bounded by
+\[
+                         e^{2c X} y^{-2X}(y/q^2)^{\lambda X}H_X^2 .
+\]
+Choose $q$ once so that this is at most $H_X^2/4$ for all $X\ge1$. The remaining part is bounded by $e^{C X}H_X$ times the norm of the three-point form on $Q_{\lambda X},Q_X,Q_X$, respectively. This follows by estimating the low projection of $A_{y^{-D}a^\sharp}(q/y)^D a$ directly. Taking the supremum gives $H_X$ bounded by $e^{C X}$ times that three-point norm.
+
+If either input in $H_X$ is through $X/2$, the same full pairing before the split is bounded by $e^{C X}H_X H_{X/2}$ for the squared norm. Apply this to the three-point form when either of its last two arguments is through $X/2$, undoing the damping through $\lambda X$. When its first argument is through $X/2$ instead, move the field to that side by \eqref{2.4}, which preserves the label cutoff. Splitting each argument at $X/2$ therefore gives
+\[
+                H_X\le e^{C X}\big(e^{C X^B}+\sqrt{H_X H_{X/2}}\big)
+\]
+for dyadic $X\ge2$. Absorb half of $H_X$ and iterate. This proves $H_X\le e^{C'(1+X)^B}$ at all cutoffs by monotonicity.
+
+For the fixed label $a$, $\|\Pi_E A_a a\|\le C\tau^{-E}$. In the projection of the raising exponential at energy $E$ one may truncate everything through $E$. Its norm there is bounded by $e^{C(1+E)}$, by adjunction and the lowering estimate. Hence $\|w_E\|\le e^{C_a(1+E)}$. Equation~\eqref{3.1} on the two endpoints through $X$ bounds the remaining functional on $w_E$ by $e^{C X}\tau^{-E} H_X\|w_E\|$. This gives \eqref{2.8}.
+\end{proof}
+
+Here and below any use of $e^{sD}$ with $s>0$ in a finite-endpoint formula concerns only the indicated finite inputs. For one label $a$ define the positive form
+\begin{equation}\label{3.3}
+                 F_a(t)=e^{tD} A_a e^{-2tD} A_a e^{tD},
+                            \qquad t>0 .
+\end{equation}
+It is the product at radii $e^t,e^{-t}$. Set $c=\cosh t$, $x=2\tanh t$. Then, for sufficiently small $t>0$,
+\begin{equation}\label{3.4}
+      (cx)^{2h} c^{-D} F_a(t)c^D=\sum_{E\in\Lambda_a} x^E A_{w_E}.
+\end{equation}
+Indeed the separation is $cx$ and the midpoint is $ce$. Translate the V2 iterate from the inner point to the midpoint. Before insertion at the latter point its label is
+\[
+         e^{-cxP/2}Y(a,cxe)a=(cx)^{-2h}\sum_E (cx)^E w_E .
+\]
+Equation~\eqref{2.2} gives the claimed factor of $c$. For the convergence of this translation one can first work at fixed homogeneous endpoints. The $E$ component of $A_a a$ is exponentially bounded by the reflected V2 product. By \eqref{3.1} the outer functional restricted to labels of weight $E$ has the same type of bound with constants depending on the endpoints. At total raised weight $E$ the truncated raising exponential costs at most $e^{C(1+E)}$ even if the absolute values of its terms are summed. There are at most $1+\lfloor E\rfloor$ possible lowering offsets. To sum over the original intermediate weights without a counting bound, use Cauchy--Schwarz between the two damped columns for each offset. More explicitly at offset $l$ the two projections have weights $E-l,E$, and each list of projected norms times $\tau$ to its own weight is square summable. The step between them costs at most $e^{C(1+E)}$ after the factorial. A sufficiently small $x^E$ absorbs these exponentials leaving a factor at most $2^{-l}$. This justifies absolute regrouping. The ordinary radial Taylor series of each intermediate field evaluated back at the inner point then gives the original iterate. The argument proves \eqref{3.4} even before imposing the three growth conditions.
+
+\subsection{A relative bound from two classes of powers}
+
+This subsection proves the estimate that replaces \eqref{2.8} in the first alternative of the theorem. Let $W$ be any nonincreasing function of $D$ with $0\le W\le Q_{2N}$, and let $N\ge1$. For a single label put
+\begin{equation}\label{3.5}
+             m=1+\sup_{0<t\le1/(4N)}
+                                  t^{2h}\|W F_a(t) W\|.
+\end{equation}
+This is finite. For each fixed pair of endpoints V2 bounds the reflected product by $O(t^{-2h})$ near zero, and the cutoff is finite dimensional. We have no uniform estimate on $m$ at this point.
+
+\begin{proposition}\label{3}
+If $\Lambda_a$ is contained in at most two residue classes modulo $2\mathbb Z$ apart from a finite set, there are $\rho>0$, $C<\infty$ independent of $N,W$ such that
+\begin{equation}\label{3.6}
+                   \rho^E\|W A_{w_E} W\|\le m\,e^{C(1+N)^3}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+We give a quantitative slit continuation with moving endpoints. The point of this estimate is that its cost relative to $m$ does not count the primary multiplicities. For $0<r<1$, \eqref{3.5} gives
+\begin{equation}\label{3.7}
+               \|e^{-rD} A_a W\|\le C\sqrt m\,
+                                  \max(r^{-h},(4N)^h).
+\end{equation}
+Indeed take the square root in \eqref{3.5} and remove $e^{rD}$ on the input by a contraction. For larger $r$ retain the bound at $1/(4N)$.
+
+Orthogonal splitting into the range of $P$ and $\ker K$ at each level gives the lowest-weight strings for \eqref{2.1}. For $b>0$ let $\Pi_b^0$ be the projection at energy $b$ onto $\ker K$. Its depth-$j$ copy is isometrically identified by $P^j/\sqrt{j!(2b)_j}$. This follows by commuting $K$ to the right. The vacuum string has only depth zero. We use first the input space $U=Q_{2N}V\cap\ker K$ and the operators
+\[
+                         L_b=\Pi_b^0 A_a W|_U .
+\]
+In the normalized depth-$j$ copy the same column is
+\begin{equation}\label{3.8}
+                     L_b\frac{(b+h-D)_j}{\sqrt{j!(2b)_j}} .
+\end{equation}
+To see this use successively the Ward operator $r^2\partial_r+2hr$ for $K$ at radius $r$, starting with the power $r^{b-h-E}$ for an input of energy $E$.
+
+We claim the band estimate
+\begin{equation}\label{3.9}
+       \left\|\bigoplus_{l\le b<l+1} L_b\right\|
+                    \le C\sqrt m\,2^{-l}(1+l)^{C(1+N)},
+                            \qquad l\in\mathbb Z,\quad l>C_0(1+N).
+\end{equation}
+The direct sum denotes a column on a single input space. Take $j=l^2$. On this band
+\[
+                  \frac{(b)_j}{\sqrt{j!(2b)_j}}
+                              \ge c\,2^b(1+l)^{-C}.
+\]
+Indeed the factor $\sqrt{\Gamma(2b)}/\Gamma(b)$ supplies $2^b$ up to powers of $b$. The remaining gamma ratios at $j+b,j+1,j+2b$ supply powers of $j$ up to bounded factors, by Stirling's formula with $b^2/j$ bounded. The other factor to invert in \eqref{3.8} is
+\[
+             \frac{(b)_j}{(b+h-z)_j}.
+\]
+It is holomorphic for $|z|\le 4N$ once $C_0$ is large enough. The product formula bounds its modulus there by $(1+l)^{C(1+N)}$, since $\sum_{k<j}(b+k)^{-1}=O(\log(1+l))$. Expand it in $z$ by Cauchy's formula. The coefficient of $z^k$ is a diagonal multiplier on the output bottom energies $b$, bounded by this same cost times $(4N)^{-k}$. On the input use $D^k$, of norm at most $(2N)^k$. The geometric sum in $k$ therefore bounds the inverse on the whole column. By \eqref{3.7} at $r=1/(l+j+1)$ the depth-$j$ column before inversion costs at most $C\sqrt m(1+l)^{2h}$. Its output copies are orthogonal even if some other depths occur at the same energies. This proves \eqref{3.9}. On the combined lower band $b\le C_0(1+N)+1$ we use just \eqref{3.7} at $1/(4N)$.
+
+For homogeneous lowest endpoints, the product at radii $r_1,r_2$ with $z=r_2/r_1$ has the external factors $(r_1r_2)^{-h}r_1^D$ on the left and $r_2^{-D}$ on the right, and inside them the following kernel from a positive string:
+\begin{equation}\label{3.10}
+             z^b\,{}_2F_1(b+h-E_1,b+h-E_2;2b;z)
+                          \langle L_b u,L_b v\rangle .
+\end{equation}
+Here $E_1,E_2$ are the energies of $u,v$. This follows by pairing \eqref{3.8} on the two sides. The possible vacuum term has no hypergeometric factor. We will use this formula on the slit plane $z\notin[1,\infty)$ near one, on the branch from $0<z<1$.
+
+We detail the bounds on a fixed sufficiently small annulus about one, with the slit removed. Write
+\[
+        w=\frac{1-\sqrt{1-z}}{1+\sqrt{1-z}},\qquad
+        d_z=\min(1,\operatorname{dist}(z,[1,\infty))) .
+\]
+There $1-|w|\ge c\,d_z$ and $|w|$ is bounded below. Uniformly for $|E_i|\le 4N$ complex and $b>C_0(1+N)$, the scalar factor before the pairing in \eqref{3.10} is bounded by
+\begin{equation}\label{3.11}
+                  (4|w|)^b(1+b)^{C(1+N)}d_z^{-C(1+N)}.
+\end{equation}
+For verification put $p=h-E_1$, $q=h-E_2$. Use Euler's integral with integrand $v^{b+q-1}(1-v)^{b-q-1}(1-zv)^{-b-p}$ and prefactor $\Gamma(2b)/(\Gamma(b+q)\Gamma(b-q))$. The prefactor is bounded by $4^b(1+b)^{C(1+N)}$ by uniform Stirling estimates. For $0<z<1$ change variables by
+\[
+                      \frac{v}{1-v}=\frac{1+w}{1-w}\frac{u}{1-u}.
+\]
+Including $z^b$, the part raised to $b$ becomes
+\[
+                  \left(\frac{4w u(1-u)}{1-w^2(2u-1)^2}\right)^b .
+\]
+Its base has modulus at most $|w|$ for $0\le u\le1$. The remaining factors are powers of $u,1-u,1\pm w,1\pm w(2u-1)$ with exponents bounded by $C(1+N)$. The non-endpoint factors have modulus bounded below by $1-|w|$ and bounded arguments in their analytic logarithms. Reserve $C_1(1+N)$ powers of the displayed base to dominate the endpoint powers, at cost $d_z^{-C(1+N)}$ after increasing $C_0$. This integral gives the slit continuation by uniqueness and proves \eqref{3.11}.
+
+For $0<b\le C_0(1+N)+1$ a bound $e^{C(1+N)^2}$ on the same annulus suffices. The positive $b$ have a fixed positive lower bound. At a fixed real $z_0\in(0,1)$ the hypergeometric series and its first derivative are bounded by $e^{C(1+N)^2}$. For instance up to index $C_2(1+N)$ each ratio of absolute majorants costs at most $C(1+N)^2$, and beyond that index the majorant ratios including $z_0$ are bounded away from one for sufficiently large $C_2$. The hypergeometric equation has first order system coefficients $O((1+N)^2)$ on bounded paths staying a fixed distance from zero and one. Paths from $z_0$ of uniformly bounded length on either side of the slit reach the annulus. This proves the bound including analytic dependence on the two endpoint parameters \cite{DLMF}.
+
+
+For general lowest endpoints use Cauchy expansion in both $E_i$ in these scalar estimates. Each coefficient acts between the two columns of one band by diagonal multiplication in $b$. The powers of $D$ on either input cost at most $(2N)^k$ against the Cauchy factors $(4N)^{-k}$, as in the proof of \eqref{3.9}. In the sum over bands the square of $2^{-l}$ cancels $4^l$ in \eqref{3.11}. The remaining series is bounded using
+\[
+             \sum_{l\ge0} (1+l)^{C(1+N)} |w|^l
+                            \le e^{C'(1+N)^2}d_z^{-C'(1+N)} .
+\]
+This follows by reserving half the geometric decay and maximizing the rest. Thus the norm of the continued kernel is bounded by $m\,e^{C(1+N)^2}d_z^{-C(1+N)}$. The external factors obey the same type of bound for $r_i$ near one.
+
+We pass to descendants without increasing the cutoff. At each input depth $j\le 2N$, write the vector as $P^j$ of a lowest vector, using the inverse normalization from the string and omitting the vacuum at positive depth. Move $W$ down at the same time. The ratio $W(b+j)/W(b)$ is at most one by monotonicity, with a common zero set to zero. The inverse string normalization is bounded by a constant depending on the positive energy gap. For a power of $P$ on the bra move $K$ through the product. It differentiates a scalar insertion by $r_i^2\partial_{r_i}+2hr_i$ and lowers the ket by the string coefficients. For powers remaining on the ket commute $P$ back, giving negative radial derivatives. These operations are justified first in $|z|<1$ by the absolute damped columns at a slightly larger ratio. The number of steps is at most $4N$. The numerical factors and number of terms cost at most $e^{C(1+N)^2}$, using the string formula. For a derivative at each step shrink the available complex radii in the two variables by a constant times $d_z/(1+N)$, keeping inside a slightly larger fixed annulus with distance at least a constant times $d_z$ from the slit. Cauchy's estimate gives an additional factor at most $e^{C(1+N)^2}d_z^{-C(1+N)}$. Summing by input depths costs only $(1+2N)^2$.
+
+Return to $x=2\tanh t$ so $z=(2-x)/(2+x)$ at the radii $e^t,e^{-t}$. For small $x$ the factor $c=(1-x^2/4)^{-1/2}$ is holomorphic and nonzero. The argument just given bounds the left side of \eqref{3.4} with both weights on a fixed small annulus by
+\begin{equation}\label{3.12}
+              m\,e^{C(1+N)^2}
+                \operatorname{dist}(x,(-\infty,0])^{-C(1+N)} .
+\end{equation}
+We can take the annulus inside the convergence radius of the right side after splitting into the assumed classes. Indeed the estimates at the end of proposition~\ref{2} before bounding $H_X$ give an exponential rate in $E$ independent of $X$ with a finite prefactor depending on $X$. The finite union of progressions allows summation. Equality on the slit follows from equality on positive $x$.
+
+Apply the polynomial in $x\partial_x$ with simple roots at just the finitely many exponents outside the progressions. Its derivative cost in \eqref{3.12} is absorbed by increasing $C$ on a smaller annulus. For two distinct classes the resulting function has the form
+\begin{equation}\label{3.13}
+                     x^\alpha H(x^2)+x^\beta J(x^2),
+                   \qquad 0\le\alpha,\beta<2,\quad\alpha\ne\beta .
+\end{equation}
+Here $H,J$ are ordinary holomorphic power series at zero. Evaluate at $x$ and $-x$ off the real axis. The two phase factors $e^{\pm i\pi\alpha}$ and $e^{\pm i\pi\beta}$ with the same sign are different. Inversion of this two by two matrix gives \eqref{3.12} for $H(x^2),J(x^2)$ with $|\Im x|$ in place of the distance to the slit. For a single class the same conclusion is immediate.
+
+On a circle of fixed radius inside the annulus, the logarithm of the last bound has integrable angular singularities. Test by any unit functional and use the subharmonic mean inequality with the Poisson kernel on a concentric disk of half that radius. The kernel is uniformly bounded there, so the scalar functions, and hence both operator norms, are bounded by $m e^{C(1+N)^2}$ on the smaller disk. Cauchy's coefficient estimate gives \eqref{3.6} on the progressions, since the Euler polynomial is bounded away from zero on all their occurring exponents. For the exceptional coefficients subtract the two now bounded series from \eqref{3.4} at a fixed finite set of positive small arguments. The original expression there costs at most $m e^{C(1+N)^2}$ by the same slit estimate, or by \eqref{3.7} with the outer exponentials on the cutoff. Choose arguments in geometric progression so the remaining matrix is an invertible Vandermonde matrix. This proves the claim for all coefficients.
+\end{proof}
+
+The two classes in \eqref{3.13} refer to the midpoint product. There can be infinitely many nonintegral powers with high angular multiplicity. A bound taken only at positive real $x$ would not justify the separation of the two power series.
+
+\section{A derivative estimate independent of the weight on the endpoints}\label{sec:4}
+
+\subsection{Real powers near the end of an interval}
+
+We need an estimate of M\"untz type. Only a fixed finite set of low powers will be resolved individually. The constants must tolerate near coincidences among all higher powers.
+
+\begin{lemma}\label{4}
+Let $\Lambda\subset[0,\infty)$ be locally finite and satisfy \eqref{2.7}. Fix $\alpha>0$ outside $\Lambda$. If
+\[
+             p(y)=\sum_{\lambda\in\Lambda,\,\lambda\le L}
+                                  b_\lambda y^\lambda,\qquad
+                 \sup_{0<y\le1}\|p(y)\|\le M ,
+\]
+with coefficients in a normed space, then every coefficient of exponent below $\alpha$ has norm at most $C(1+L)^C M$. Also, for $0<y\le1$,
+\begin{equation}\label{4.1}
+ \left\|\left(y\frac{d}{dy}\right)^j
+          \left(p(y)-\sum_{\lambda<\alpha} b_\lambda y^\lambda\right)
+        \right\|\le C(1+L)^C M y^\alpha,\qquad j=0,1 .
+\end{equation}
+Here and below absent coefficients are zero.
+\end{lemma}
+
+\begin{proof}
+It suffices to test by unit functionals and take $M=1$. The Laplace transform of $e^{-u}p(e^{-u})$ on $u\ge0$ is
+\[
+                 R(z)=\sum_{s}\frac{b_{s-1}}{z+s},
+                       \qquad s=1+\lambda .
+\]
+On the imaginary axis $|R|\le1$. In the left half-plane divide by the finite product of $(z-s)/(z+s)$. This removes all poles there without changing the boundary modulus. By the maximum principle and decay at infinity,
+\[
+              |R(z)|\le\prod_s\left|\frac{z-s}{z+s}\right|
+                                             \quad(\Re z\le0).
+\]
+On the line $\Re z=-a$, $a=1+\alpha$, the product costs at most $\prod_s(s+a)/|s-a|$. The factors with $s\le 2a$ are bounded in number and fixed. The rest cost at most $\exp(C_a\sum_s 1/s)$, a power of $1+L$. The same estimate on small fixed circles around the finitely many low poles bounds their residues. No circle isolates any of the other poles.
+
+Here are details allowing one derivative in inversion. On $|z|=R_0=10(1+a+\sum_s s)$ the product is bounded by an absolute constant, and the right half-plane has the direct Laplace bound. The radius $R_0$ is polynomial in $1+L$ by \eqref{2.7}. The Laurent coefficients of $z^{-1}$ and $z^{-2}$ at infinity are $O(R_0)$ and $O(R_0^2)$ by Cauchy's estimate. Subtract suitable multiples of $(z+a+1)^{-1}$ and $(z+a+1)^{-2}$ matching these two terms. The remainder is $O(R_0^3|z|^{-3})$ at $|z|\ge 2R_0$, with a polynomial bound on the intervening segment of $\Re z=-a$. The subtractions invert to an exponential times a linear polynomial, with its derivative bounded by $C(1+L)^C e^{-au}$ for $u\ge0$. Shift the contour for the remainder to $\Re z=-a$, crossing just the indicated low poles. The new integral and its first derivative are absolutely bounded by the same expression. Equivalently one can close the inverse transform of the rational remainder directly and use residues. Restoring the factor $e^u$ proves \eqref{4.1}.
+\end{proof}
+
+\subsection{The weighted two-point form}
+
+For $N$ sufficiently large let $W$ be any nonnegative contraction which is a nonincreasing function of $D$ supported on $Q_{2N}$. Use the same weight on the finite list and set
+\begin{equation}\label{4.2}
+       M=1+\max_i\sup_{0<t\le1/(4N)}
+                        t^{2h_i}\|W F_{a_i}(t) W\| .
+\end{equation}
+Finiteness follows from V2 and finite dimensionality, or from \eqref{3.4} at the origin and continuity elsewhere. In either alternative in the hypotheses we have
+\begin{equation}\label{4.3}
+                \rho^E\|W A_{w_E} W\|\le e^{C(1+N)^B}M
+\end{equation}
+with constants independent of $W$. Indeed in the first case this is proposition~\ref{3} and in the second use \eqref{2.8}. Crucially, no bound on $M$ itself is used. All constants in the next result are independent of $W$ and of the dimension of the cutoff.
+
+\begin{proposition}\label{5}
+There are $C<\infty$, $c_0>0$, $\epsilon>0$ such that for $0<t\le c_0/N$ and every entry $a$ of weight $h$,
+\begin{equation}\label{4.4}
+         \|W F'_a(t) W\|
+         \le C N^C\big(\sqrt M\,t^{-2h-1}+ M t^\epsilon\big).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Take $x_0=2\tanh(1/(4N))$. The norm of the series on the right of \eqref{3.4} between the two $W$'s is at most $C M$ for $0<x\le x_0$. Choose $0<\epsilon\le1$ so that the least exponent strictly above $2h+1$, if present, exceeds $\alpha=2h+1+\epsilon$. There are finitely many lists of exponents, so the same $\epsilon$ works for all.
+
+Truncate at $L=N^{B+2}$. For $x=x_0 y$, the omitted terms and their first Euler derivatives have norms at most $M e^{-N} y^\alpha$ for large $N$. Indeed \eqref{4.3} bounds their sum by
+\[
+           M y^\alpha e^{C(1+N)^B}
+              \sum_{E>L}(1+E)(x_0/\rho)^E ,
+\]
+where \eqref{2.7} bounds the number of summands in each unit interval by a polynomial in its upper endpoint. Lemma~\ref{4} now bounds the high part and its first Euler derivative by $C N^C M y^\alpha$. Restoring the prefactors and the conjugation in \eqref{3.4} gives a derivative of norm at most $C N^C M t^\epsilon$. The derivatives of the conjugating exponentials cost at most $C N t$.
+
+The coefficient at $2h$ is bounded after weighting by $C N^C M$ from the low residues in lemma~\ref{4}. Its term in $F_a$ is $c^{-2h}c^D A_{w_{2h}}c^{-D}$. Its derivative therefore costs only $C N^C M t$, because $c$ is even. This is why no earlier bound on that coefficient is needed.
+
+For the other low coefficients, first observe
+\[
+                         \|W A_{a_j} W\|\le C N^{h_j}\sqrt M .
+\]
+Use $t=1/(4N)$ in \eqref{4.2}, take a square root and remove the two exponentials on $Q_{2N}$. The factor on the input and both weights commute. Line derivatives cost powers of $N$ by \eqref{2.3}. Previously bounded labels have the required polynomial estimates, and the vacuum term is scalar. Thus the remaining finitely many low terms in the derivative cost at most $C N^C\sqrt M\,t^{-2h-1}$. This proves \eqref{4.4}.
+\end{proof}
+
+The first term of \eqref{4.4} gains a square root of the unknown norm. The second has a positive power of $t$. The proof below takes advantage of both gains at a separation depending on the cutoff.
+
+\section{An estimate with a finite upper cutoff}\label{sec:5}
+
+The main step is an operator norm argument. We include it in detail to keep the behavior of arbitrarily small energy differences visible. In the rest of this section $N\to\infty$ along a sequence. We write $O(N^{-\infty})$ for quantities bounded by every inverse power of $N$, with a separate constant for each power. We use the notation for norms as well. A quantity with this property will be called rapidly decreasing.
+
+\subsection{Two norms of a contraction}
+
+Fix $\sigma>0$. For $0<X\le2N$ let
+\begin{equation}\label{5.1}
+              R_X=(e^{-\sigma D}-e^{-\sigma X})_+.
+\end{equation}
+We first prove an estimate about matrices with this weight. It will be applied to a field damped on both sides.
+
+\begin{lemma}\label{6}
+Let $Z$ be a contraction of norm one, $R=R_X$, with
+\begin{equation}\label{5.2}
+             RZ=Z^*R,\qquad Z\mathbf1_{[X,\infty)}(D)=0 .
+\end{equation}
+Suppose unit vectors $u,v$ satisfy $Zu=v$, $Z^*v=u$, with $v$ in the form domain of $D$. Assume
+\begin{align}
+ \langle v,Dv\rangle-\langle u,Du\rangle&\le O(N^{-\infty}),\label{5.3}\\
+ \|Z\mathbf1_{\{e^{\sigma X} R\le r\}}\|&\le C N^C r
+                                           \qquad(0<r<1).\label{5.4}
+\end{align}
+Then for a spectral projection $J\le\mathbf1_{[0,X)}(D)$ one has $\|(\log R)J\|\le C N$ and
+\begin{equation}\label{5.5}
+        \left\|R^{1/2}JZJ R^{-1/2}\right\|=1-O(N^{-\infty}).
+\end{equation}
+All inverses in this statement act only on $J\mathcal H$.
+\end{lemma}
+
+\begin{proof}
+For $\mu>0$ put
+\[
+ U_\mu=\frac{R^2}{R^2+\mu},\qquad
+ p(\mu)=\langle u,U_\mu u\rangle-\langle v,U_\mu v\rangle .
+\]
+Then $p(\mu)\ge0$. In fact
+\[
+         \langle x,U_\mu x\rangle
+             =\inf_y\big(\|y\|^2+\mu^{-1}\|R(x-y)\|^2\big),
+\]
+and $Z$ contracts both norms by \eqref{5.2}. The particular choice of $R$ permits a positive integral for the distance from the upper cutoff. One has
+\begin{align}
+ (X-D)_+&=\sigma^{-1}\log(1+e^{\sigma X}R),\notag\\
+ \log(1+A\sqrt{z})&=\frac1\pi\int_0^\infty
+              \frac{z}{z+\mu}\arctan(A\sqrt\mu)\,\frac{d\mu}{\mu},
+                                       \qquad z\ge0,\quad A>0 .\label{5.6}
+\end{align}
+For the second identity differentiate in $A$ and substitute $\mu=r^2$. Partial fractions give $\sqrt z/(1+A\sqrt z)$, and the initial value is zero. As $u$ is supported below $X$, the energy difference in \eqref{5.3} is exactly
+\begin{equation}\label{5.7}
+         \langle v,(D-X)_+v\rangle+
+           \frac1{\pi\sigma}\int_0^\infty
+                     p(\mu)\arctan(e^{\sigma X}\sqrt\mu)\,\frac{d\mu}{\mu}.
+\end{equation}
+In particular it is nonnegative. Denote it by $\kappa$.
+
+We verify that the logarithm of $R$ can be used a short distance inside the cutoff. Choose $0<r<1$ rapidly decreasing, with $\kappa r^{-m}$ rapidly decreasing for every fixed $m$, and $\log(1/r)\le(\log N)^2$. For example take
+\[
+ r=\exp\left(-\min\left\{(\log N)^2,\,
+                     \sqrt{\log N\,\log(1/\kappa)}\right\}\right),
+\]
+using the first entry for $\kappa=0$ and ignoring finitely many initial indices. With $A=e^{\sigma X}$, set $J=\mathbf1_{\{AR>r\}}$ and $\mu_0=A^{-2}r^4$. The mass of $u$ in $AR\le\sqrt r$ is rapidly decreasing by \eqref{5.4} and $u=Z^*v$. Moreover
+\begin{equation}\label{5.8}
+               \int_{\mu_0/2}^\infty p(\mu)\frac{d\mu}{\mu}
+                                     \le C_\sigma r^{-2}\kappa .
+\end{equation}
+This follows since the arctangent is bounded below by a constant times $r^2$ there. The derivative of $p$ in $\log\mu$ has absolute value at most $1/2$. Hence $p(A^{-2}r^2)$ is rapidly decreasing by \eqref{5.8}, for example by integrating on an interval of length proportional to its value. At this $\mu$ one has $\langle u,(1-U_\mu)u\rangle=O(N^{-\infty})$ by the mass bound for $u$ and the estimate $1-U_\mu\le r$ when $AR>\sqrt r$. The same holds for $v$ by the estimate on $p$. On $1-J$ one has $1-U_\mu\ge1/2$, so
+\[
+                   \|(1-J)u\|+\|(1-J)v\|=O(N^{-\infty}).
+\]
+
+Integrating $U_\mu$ from $\mu_0$ to infinity with $d\mu/\mu$ gives $\log(1+R^2/\mu_0)$. Its norm is $O_\sigma(N)$, and on $J$ it differs from $2\log R-\log\mu_0$ by at most $r^2$. Thus \eqref{5.8} and the discarded mass bounds give
+\begin{equation}\label{5.9}
+ \langle Ju,(\log R)Ju\rangle-\langle Jv,(\log R)Jv\rangle=O(N^{-\infty}),
+                 \qquad\|(\log R)J\|\le C_\sigma N.
+\end{equation}
+
+Consider on this finite space the strip of matrices
+\[
+                    Z_z=R^z JZJ R^{-z},\qquad 0\le\Re z\le1 .
+\]
+Both edges have norm at most one by \eqref{5.2} and unitary imaginary powers. The same holds throughout by the three-lines theorem. For $f(z)=\langle Jv,Z_z Ju\rangle$ we have
+\[
+                   f(0)=1+O(N^{-\infty}),\qquad
+                   f'(0)=O(N^{-\infty}).
+\]
+Indeed the derivative is the difference of the logarithmic expectations up to rapidly decreasing errors by $Zu=v$, $Z^*v=u$ and \eqref{5.9}. The second derivative on $[0,1]$ costs at most $C_\sigma N^2$. For any fixed large $k$, put $x=N^{-k}$. Then
+\[
+      1-C_\sigma N^2x^2-O(N^{-\infty})\le |f(x)|
+                            \le\|Z_{1/2}\|^{2x},
+\]
+by three lines between $0$ and $1/2$. Taking $k$ arbitrarily large proves \eqref{5.5}.
+\end{proof}
+
+\begin{lemma}\label{7}
+Under the assumptions of lemma~\ref{6}, there are a unit vector $\xi$ in $J\mathcal H$ and a sign $\eta$ such that for every fixed $L>0$, uniformly for $|\tau|\le L\log N$,
+\begin{equation}\label{5.10}
+       \|(Z-\eta)\xi_\tau\|+\|(Z^*-\eta)\xi_\tau\|=O(N^{-\infty}),
+                            \qquad \xi_\tau=R^{-i\tau}\xi .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The middle matrix $Z_{1/2}$ is self-adjoint by \eqref{5.2}. Take an extremal eigenvector $\xi$ and its eigenvalue sign $\eta$. The nonnegative harmonic function
+\[
+                  H(z)=1-\eta\Re\langle \xi,Z_z\xi\rangle
+\]
+is rapidly decreasing at $z=1/2$. For $0<x<1$ Harnack's inequality gives
+\[
+              H(x+i\tau)\le C\frac{e^{\pi|\tau|}}{\sin(\pi x)}H(1/2).
+\]
+This follows from the upper half-plane formula under $z\mapsto e^{i\pi z}$. Take $x=N^{-k}$ and use $\|\partial_x Z_{x+i\tau}\|\le C_\sigma N$ to reach $x=0$. For any prescribed inverse power choose $k$ large enough, then use the bound on $H(1/2)$. This proves the rapid estimate at the edge. There $\langle\xi,Z_{i\tau}\xi\rangle=\langle\xi_\tau,Z\xi_\tau\rangle$. Since both $Z$ and $Z^*$ contract the full space, each squared norm in \eqref{5.10} is at most $2H(i\tau)$. In particular the estimates hold before compression by $J$.
+\end{proof}
+
+\subsection{Excluding excessive growth for fixed input damping}
+
+For $N\ge1$ and $W=R_X$, $N\le X\le2N$, write $M_N(X)$ for \eqref{4.2}. It is nondecreasing in $X$ at fixed $N$, since the new diagonal weight dominates the old one, and the latter can be factored through the former by a contraction.
+
+\begin{proposition}\label{8}
+For every fixed $\sigma>0$ there is a constant $C_\sigma$ such that
+\begin{equation}\label{5.11}
+                          M_N(N)\le C_\sigma N^{C_\sigma}.
+\end{equation}
+In particular for each tested label and every $\sigma>0$,
+\begin{equation}\label{5.12}
+ \sup_{0<t<\min(1,\sigma/2)}
+              t^h\|e^{-tD} A_a e^{-(\sigma-t)D}\|<\infty.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Suppose \eqref{5.11} fails for a fixed $\sigma$. Choose $N\to\infty$ such that $M_N(N)$ grows faster than every power of $N$. There is an $X_0\in[N,3N/2]$ with
+\[
+             M_*=M_N(X_0),\qquad
+             M_N(X_0+\Delta)\le 2M_*,\qquad
+             \Delta=(1+\log M_*)^{-2}.
+\]
+Indeed, starting at $N$, whenever the inequality fails advance by the indicated step and recompute it. The sum of all possible steps is bounded by $\sum_{j\ge0}(1+\log M_N(N)+j\log 2)^{-2}$, which is less than one for large $N$. Infinite iteration is impossible since $M_N(2N)$ is finite.
+
+Put $Y=N+\log M_*$. For the remainder of this proof rapid decrease refers to inverse powers of $Y$, and the two preceding lemmas can be used with the larger scale $Y$ in all polynomial and rapid estimates. To be precise, their proofs only use $X\le 2Y$ and \eqref{5.4} with $Y$ in place of $N$. We have $\log M_*/\log Y\to\infty$. Take
+\[
+                       t=\exp(-\sqrt{\log M_*\,\log Y}).
+\]
+Then $t$ is rapidly decreasing, $t^{-1}=M_*^{o(1)}$ and $\log(1/t)\le C Y$. For $X_0\le X\le X_0+\Delta$ define
+\begin{equation}\label{5.13}
+           T_i=e^{-tD}A_{a_i}e^{-tD}R_X,\qquad
+           \lambda_X=\max_i\|T_i\|,\qquad M=M_N(X).
+\end{equation}
+We first check, uniformly on this interval, that
+\begin{equation}\label{5.14}
+                c_1 M\le\lambda_X^2\le C t^{-2h_{\max}} M,
+                       \qquad h_{\max}=\max_i h_i .
+\end{equation}
+The upper estimate follows from \eqref{4.2}. For the other direction, for $t\le y\le1/(4N)$ write
+\[
+ e^{-yD} A_{a_i} e^{yD}R_X=e^{-(y-t)D}T_i e^{(y+t)D}
+\]
+on the cutoff. The extra factor costs a bounded constant. For $0<y<t$, integrate \eqref{4.4} to get
+\begin{align*}
+ y^{2h_i}\|R_X F_{a_i}(y)R_X\|
+ &\le C t^{2h_i}\lambda_X^2+
+       C N^C\big(\sqrt M+M t^{1+\epsilon+2h_i}\big).
+\end{align*}
+The last two terms divided by $M$ are rapidly decreasing. Taking the supremum proves \eqref{5.14}.
+
+Choose $\gamma=Y^{-5}$. There is an $X\in[X_0,X_0+\Delta-\gamma]$ with
+$\lambda_{X+\gamma}\le2\lambda_X$. Otherwise iteration in steps of $\gamma$ contradicts $\log\lambda_X=O(Y)$ from \eqref{5.14} and $M\le2M_*$. The number of available steps is at least a constant times $Y^3$. At such an $X$ take an index attaining the maximum, write $A=A_{a_i}$, $h=h_i$, $R=R_X$, and $Z=T_i/\lambda_X$. This is a finite-rank norm-one operator. It satisfies \eqref{5.2} by the Hermitian point form. Moreover $Z$ factors through the corresponding operation at $X+\gamma$ with diagonal factor $R_X/R_{X+\gamma}$, set to zero at a common zero. For $e^{\sigma X}R_X\le r$ this ratio is at most $r/(1-e^{-\sigma\gamma})$. This proves \eqref{5.4}. A single step of this size suffices even if its energy interval contains very many levels.
+
+Take a unit right singular vector $u$ with $v=Zu$ unit, so $Z^*v=u$. The output $v$ is smooth by the strictly positive damping. At this pair the derivative in \eqref{4.4} measures an energy difference exactly,
+\begin{equation}\label{5.15}
+ \langle v,Dv\rangle-\langle u,Du\rangle
+   =-\frac{\langle u,R e^{-2tD}F'_{a_i}(t)e^{-2tD}R u\rangle}
+                     {2\lambda_X^2}.
+\end{equation}
+Indeed the derivative of the central exponential supplies the output energy and the two outer derivatives give the input energy by the singular vector equation. Equations~\eqref{4.4} and \eqref{5.14} bound its modulus by
+\[
+                   C N^C\big(M^{-1/2}t^{-2h-1}+t^\epsilon\big)
+                               =O(Y^{-\infty}).
+\]
+Lemmas~\ref{6} and \ref{7} apply.
+
+The contradiction comes from the Ward identity, using $K$ to lower the input. On vectors supported at $E<X$, write
+\[
+            B_R=K\,\frac{R(D)}{R(D-1)},\qquad
+            R(E)=(e^{-\sigma E}-e^{-\sigma X})_+ .
+\]
+The ratio at an energy with zero lowering action can be set to zero. It is bounded by one. From \eqref{2.3}, $Ka_i=0$ and \eqref{5.13} we obtain, as finite matrix elements,
+\begin{equation}\label{5.16}
+                   [D,Z]+h Z=e^t K Z-e^{-t} Z B_R .
+\end{equation}
+In the first term use $e^{-tD}K=e^t K e^{-tD}$, and in the second use $K e^{-tD}R=e^{-t} e^{-tD}R B_R$. This choice of the lowering generator avoids an inverse weight at the upper edge.
+
+Test \eqref{5.16} on $\xi_\tau$ in \eqref{5.10}. The commutator has expectation $O(N^{-\infty})$ since $\|D\xi_\tau\|\le2N$. In the first term on the right move $K$ to the bra as $P$ before using \eqref{5.10}. In the second move $Z$ to that side. The three endpoint norms grow at most linearly. Dividing by the sign, we get
+\begin{equation}\label{5.17}
+          h=\sum_E d_E e^{i\tau \ell_E}+O(Y^{-\infty}),\qquad
+          \ell_E=\log\frac{R(E-1)}{R(E)}\ge\sigma .
+\end{equation}
+Here the sum uses $E$ with a nonzero lowering matrix element between the components of $\xi$. The phase follows from $R^{-i\tau}$ on the ket and its conjugate on the bra at $E-1$. The sum of the absolute values of $d_E$ is $O(N)$ by Cauchy--Schwarz between the two orthogonal lists of components and the norm bound on $K$. There is no multiplicity factor.
+
+Average \eqref{5.17} with the convolution of $\lceil4\log_2 N\rceil$ copies of the uniform probability measure on $[-2/\sigma,2/\sigma]$. This is supported in $|\tau|\le L_\sigma\log Y$ for a fixed $L_\sigma$. Each individual Fourier factor has modulus at most $1/2$ at $|\ell|\ge\sigma$. The right side tends to zero, contradicting the strictly positive minimum weight of the finite list. This proves \eqref{5.11}.
+
+Finally apply \eqref{5.11} with input damping parameter $\sigma/4$. On the input band $[j,j+1)$ take $N=j+2$ and remove the factor $R_N$ there. For $t\le 1/(4N)$ the cost is bounded by $C_\sigma N^{C_\sigma}e^{\sigma(j+1)/4}$ in the bound for $t^h e^{-tD} A_a$ on that band, because the factor $e^{-tD}$ on the input only helps. For larger $t\le1$ retain the output estimate at $1/(4N)$ and allow another polynomial in $N$. Input damping by $e^{-(\sigma-t)D}$ gains at least $e^{-\sigma j/2}$ for $t<\sigma/2$. Summing the bands proves \eqref{5.12}. It also proves that $e^{-sD}A_a e^{-rD}$ is compact for any $s,r>0$ by finite-rank approximation, using the same estimate at a smaller positive output parameter.
+\end{proof}
+
+\section{From arbitrary damping to polynomial growth}\label{sec:6}
+
+The constants in \eqref{5.11} were allowed to deteriorate as $\sigma$ decreases. We now vary the total damping. The second argument uses both sides of the analytic strip of a single field. This strip is available by proposition~\ref{8}.
+
+For $0<s<1$ and $0<t<s$ define
+\begin{align}
+    T_{i,s}(t)&=e^{-tD}A_{a_i}e^{-(s-t)D},\qquad
+                       k_{i,s}(t)=\|T_{i,s}(t)\|^2,\label{6.1}\\
+    M(s)&=1+\max_i\sup_{0<t\le s/2}
+                           (2t/s)^{2h_i} k_{i,s}(t).\label{6.2}
+\end{align}
+These numbers are finite by \eqref{5.12}. For fixed $t/s$ increasing $s$ damps both sides, so $M$ is nonincreasing. The functions $k_{i,s}$ are symmetric about $s/2$ by adjunction and convex by three lines. Indeed on any closed substrip of $0<\Re t<s$ the operator is bounded and holomorphic in the interior. One can remove a common positive damping from both slots, leaving a bounded operator between holomorphic semigroups. Imaginary parts act by unitary conjugation. Three lines gives logarithmic convexity of the nonzero norms.
+
+Suppose $M(s)$ is not polynomially bounded in $1/s$. We may take $s\downarrow0$ along a sequence with
+\begin{equation}\label{6.3}
+ H=\log M(s),\qquad \frac{H}{\log(1/s)}\longrightarrow\infty,\qquad
+ M(s-\delta)\le eM(s),\qquad
+                   \delta=\frac{s}{10(1+H)^2}.
+\end{equation}
+To justify the last choice, start at any witness of the large ratio and reduce the parameter by the indicated amount whenever the bound fails, recalculating $H$ after each change. Each failure increases $H$ by more than one and the total decrease is less than half of the starting value of $s$ by summation of the inverse squares. Infinitely many failures would contradict finiteness at that half value.
+
+Set
+\[
+                    N=\left\lceil(1+H)^4/s^2\right\rceil ,
+                               \qquad M=M(s).
+\]
+Then $M$ grows faster than every power of $N$, and $e^{-\delta N/2}$ is rapidly decreasing in $N$. For $0<t\le s/2$ one has
+\begin{equation}\label{6.4}
+         (2t/s)^{h_i}\|T_{i,s}(t)(1-Q_N)\|
+                                \le C e^{-\delta N/2}\sqrt M .
+\end{equation}
+In fact use the point with the same fraction $t/s$ of the total damping $s-\delta$. Compared with this point we have extra damping of at least $\delta/2$ on the input. At $t=s/2$ the same comparison gives, for any $L\ge0$, a bound $C e^{-\delta L/2}\sqrt M$ on the part with input or output above $L$.
+
+Use $W=e^{-sD}Q_N$ in proposition~\ref{5}. The number \eqref{4.2} is at most $C M$ since $t\le1/(4N)$ is in the left half of the strip, and
+\[
+                 W F_{a_i}(t) W=Q_N T_{i,s}(t)^*T_{i,s}(t)Q_N .
+\]
+Choose $t_0=\exp(-\sqrt{\log M\,\log N})$. Again $t_0$ is rapidly decreasing and $t_0^{-1}=M^{o(1)}$. On $[t_0,2t_0]$ the norm of the derivative of this last matrix divided by $M$ is $O(N^{-\infty})$ by \eqref{4.4}. We claim that the \emph{full} squared norm satisfies
+\begin{equation}\label{6.5}
+           0\le\frac{k_{i,s}(t_0)-k_{i,s}(2t_0)}{t_0}
+                             \le M\,O(N^{-\infty}).
+\end{equation}
+For the cutoff squared norm this follows by integration. To remove the cutoff use \eqref{6.4}. The division by $t_0$ and the two point factors cost at most $C t_0^{-1-2h_i}$. This leaves a rapidly decreasing error because $\delta N$ has order at least $(1+H)^2/s$ whereas $\log(1/t_0)=\sqrt{H\log N}$. The lower bound in \eqref{6.5} follows by convexity and symmetry.
+
+The secant slope bound \eqref{6.5} implies
+\begin{equation}\label{6.6}
+         0\le k_{i,s}(t)-k_{i,s}(s/2)
+                         \le M\,O(N^{-\infty}),\qquad t_0\le t\le s/2 .
+\end{equation}
+For $0<t<t_0$, integrate \eqref{4.4} with the same weight and multiply by $(2t/s)^{2h_i}$. The errors are bounded by
+\[
+             C N^C\big(\sqrt M+M t_0^{1+\epsilon+2h_i}\big).
+\]
+The weighted cutoff tail is rapidly decreasing relative to $\sqrt M$ by \eqref{6.4}. Thus for this interval
+\[
+           (2t/s)^{2h_i} k_{i,s}(t)
+                       \le k_{i,s}(t_0)+M\,O(N^{-\infty}).
+\]
+It follows from \eqref{6.2} and \eqref{6.6} that some index $i$ has
+\begin{equation}\label{6.7}
+                    k_{i,s}(s/2)\ge M(1-O(N^{-\infty})).
+\end{equation}
+
+Write $T=T_{i,s}$, $h=h_i$ and $\lambda=\sqrt{k_{i,s}(s/2)}$. The compact self-adjoint operator $T(s/2)$ has a unit eigenvector $\xi$ with eigenvalue $\eta\lambda$, $\eta=\pm1$. It satisfies $\|D\xi\|\le C N$. Indeed the output tail bound following \eqref{6.4} gives $\|(1-Q_L)\xi\|\le C e^{-\delta L/2}$ by the eigenvector equation, and integration gives $\|D\xi\|\le C/\delta$. The vector is smooth by the same argument. On the strip $s/8\le\Re t\le7s/8$, \eqref{6.6} and symmetry give $\|T(t)\|\le\lambda(1+O(N^{-\infty}))$. Applying Harnack's inequality to the nonnegative real part of
+\[
+             1+\epsilon_N-\eta\langle\xi,T(t)\xi\rangle/\lambda
+\]
+with a sufficiently large rapidly decreasing $\epsilon_N$ shows that this real part is rapidly decreasing at $t=s/4$. The Harnack constant is fixed by rescaling the strip. The norm bounds then give
+\[
+           \|(T(t)/\lambda-\eta)\xi\|
+                  +\|(T(t)^*/\lambda-\eta)\xi\|=O(N^{-\infty})
+                        \qquad(t=s/4,\ s/2).
+\]
+
+For $0<t<s$ the exact Ward identity is
+\begin{equation}\label{6.8}
+              [D,T(t)]+hT(t)=e^t K T(t)-e^{t-s}T(t)K .
+\end{equation}
+It holds first on finite endpoints and then on $\xi$ by finite approximation, since $T(t)$ is bounded and $P,K$ are bounded in the first graph norm. Test on $\xi$ at the two values of $t$, moving $K$ to the bra in the first term when using the approximate eigenvector estimate. Division by $\eta\lambda$ gives
+\[
+              h=e^t(1-e^{-s})\langle \xi,K\xi\rangle
+                            +O(N^{-\infty}),\qquad t=s/4,\ s/2 .
+\]
+Multiplying the first identity by $e^{s/4}$ and subtracting the second would imply $h(e^{s/4}-1)=O(N^{-\infty})$, impossible since $s\ge N^{-1/2}$ and the weights are bounded away from zero. This proves that $M(s)$ is polynomially bounded in $1/s$.
+
+Finally take $s=1/(1+X)$ and $t=s/2$ in \eqref{6.1}. Undoing the two dampings on $Q_X$ costs at most $e$. This proves \eqref{2.5}. Equation~\eqref{2.3} adds at most one power of the cutoff per line derivative. Rotation covariance gives the last assertion of theorem~\ref{1}. \hfill$\square$
+
+\section{Propagation to fixed coefficients}\label{sec:7}
+
+An estimate on two labels can be passed to coefficients of their product. We state a version for line primaries, with no Hermiticity requirement in this step. Assume that $a,b$ and their adjoint labels at $e$ satisfy \eqref{2.5}. Write $h_a,h_b$ for their weights and put
+\begin{equation}\label{7.1}
+          u_E=\Pi_E e^{-P/2} A_a b,\qquad
+          \Lambda=\{E:u_E\ne0\}.
+\end{equation}
+
+\begin{proposition}\label{9}
+Suppose $\Lambda$ lies in at most two classes modulo $2\mathbb Z$ up to finitely many exceptions. Alternatively suppose it satisfies \eqref{2.7} and \eqref{2.8} holds with $u_E$ in place of $w_E$. Then all the $u_E$ and all the $\Pi_E A_a b$ satisfy \eqref{2.5}, with constants and exponents allowed to depend on the chosen coefficient.
+\end{proposition}
+
+\begin{proof}
+Write $F_{ab}(t)$ for $Y(a,e^t e)Y(b,e^{-t}e)$ and $q=h_a+h_b$. Here $e$ without an exponent is the fixed unit direction. With $x,c$ of \eqref{3.4} the identical translation of the iterate gives
+\begin{equation}\label{7.2}
+     (cx)^q c^{-D}F_{ab}(t)c^D=\sum_{E\in\Lambda} x^E A_{u_E}.
+\end{equation}
+A polynomial compression bound for a label $v$ gives
+\[
+         \|e^{-rD} A_v Q_N\|\le C(1+N+r^{-1})^C
+                 \qquad (0<r\le1).
+\]
+Indeed split the output into unit bands and sum the resulting geometric series with polynomial weights. This holds for $v=b,a^\sharp$. In particular the left side of \eqref{7.2} compressed to $Q_N$ costs at most $C(1+N+t^{-1})^C$ on $0<t\le 1/N$. This estimate need not be bounded as $t$ tends to zero.
+
+In the two-class case the proof of proposition~\ref{3} gives the mixed version of \eqref{2.8}. For precision, apply \eqref{3.8} and the band inversion separately to $a^\sharp$ on the left and $b$ on the right with $W=Q_N$. In that inversion only $r=1/(l+l^2+1)$ and $r=1/(4N)$ are needed. The polynomial column bound just proved changes the powers of $1+l$ and $1+N$ by fixed amounts. The two hypergeometric parameters in \eqref{3.10} become $b_0+h_a-E_1$ and $b_0+h_b-E_2$ for a string of bottom weight $b_0$. The external scalar is $r_1^{-h_a}r_2^{-h_b}$. The estimates on the slit, the transfer to descendants and the Euler polynomial separating exceptions apply with these parameters, since they used the two column norms separately. They give \eqref{2.8} with $B=3$. In the other alternative this estimate with a finite $B$ is assumed.
+
+Take a fixed integer $k$ large enough to remove the possible inverse power of $t$ in the bound for the left side of \eqref{7.2}. Multiply by $x^k$ and put $x=x_0 y$ with $x_0=2\tanh(1/(4N))$. On $0<y\le1$ the weighted series now costs at most $C(1+N)^C$. The rough bound and \eqref{2.7} show that truncation at $E=N^{B+2}$ has exponentially small error there. The shifted exponents $E+k$ still satisfy \eqref{2.7}. For a fixed $E$ choose $\alpha>E+k$ outside the shifted set. Lemma~\ref{4} gives a polynomial bound on
+$x_0^{E+k}Q_N A_{u_E}Q_N$. Removing the fixed power of $x_0$ preserves polynomial growth. Finally $\Pi_E A_a b$ is a finite sum of $P^l u_{E-l}/(2^l l!)$. Equation~\eqref{2.3} proves the assertion.
+\end{proof}
+
+For each self product in theorem~\ref{1}, the proposition gives bounds for every fixed coefficient, including the one at $2h$. More generally, in an integrally graded algebra the first alternative of proposition~\ref{9} always applies. A useful generating version holds even for nonintegral grades.
+
+\begin{corollary}\label{10}
+Start with a set of line primaries satisfying \eqref{2.5}, for example the list in theorem~\ref{1}. Enlarge the set by taking finite linear combinations at a fixed weight, adjoints of line primaries, and the line-primary components of successive product coefficients of two available line primaries. Suppose the hypotheses of proposition~\ref{9} hold at every such product used. All resulting fields and their line derivatives satisfy \eqref{2.5}. If they span $V$, every fixed field has a polynomial point compression bound, uniform in direction.
+\end{corollary}
+
+\begin{proof}
+On a homogeneous vector, the projections onto the different line depths belong to the polynomial algebra of $PK$ at that energy. On $P^j v$ with $Kv=0$, $Dv=\lambda v$, the eigenvalue is $j(2\lambda+j-1)$ at energy $\lambda+j$. For admissible depths at that fixed positive energy the eigenvalues at successive depths differ by $2(\lambda-1)$ when passing from $j$ to $j+1$ with the lower weight changing from $\lambda$ to $\lambda-1>0$. Hence they are distinct. At zero there is just the vacuum. The Ward identities bound $A_{Pv}$ and $A_{Kv}$ by finite sums of products with $P,K,D$ on cutoffs enlarged by one. Thus every polynomial in $PK$ applied to the label preserves the property. Applying $K^j$ to the isolated component recovers its lowest vector up to a nonzero scalar. The adjoint property follows directly by compressing \eqref{2.4}. Induction with proposition~\ref{9} proves the assertion at $e$. If the span is all of $V$, choose a basis of the finite rotation span of each fixed label and use compactness of the rotation group.
+\end{proof}
+
+\section{Conclusion}
+
+A finite system of linear relations on low midpoint coefficients can control high-energy norms even in the presence of infinitely many real powers. The proof rests on the distinction between estimating all the coefficients of the product and resolving only its first few powers. The term of energy $2h$ is invisible at leading order in the derivative and can be recovered after proving the bound.
+
+The conclusion concerns individual fields on the full radial space. It offers a way of checking an analytic hypothesis in reconstruction without assuming a trace estimate. The restrictions on the self spectra and the linear span of the low coefficients remain significant. In particular a general product of unbounded fields among those coefficients does not fall under the linear hypothesis. It would be useful to replace that hypothesis by a condition adapted to nonlinear relations.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{6pt plus .2ex minus .05ex}
+\bibitem{Mori}
+Y.~Moriwaki, \emph{Higher-dimensional full vertex algebras and systems of conformally covariant correlation functions}, \arxiv{2609.37949v2}.
+\bibitem{Kac}
+V.G.~Kac, \emph{Vertex Algebras for Beginners}, 2nd ed., Univ.\ Lecture Ser.\ \textbf{10}, AMS (1998).
+\bibitem{LL}
+J.~Lepowsky and H.~Li, \emph{Introduction to Vertex Operator Algebras and Their Representations}, Birkh\"auser (2004).
+\bibitem{CKLW}
+S.~Carpi, Y.~Kawahigashi, R.~Longo and M.~Weiner, \emph{From vertex operator algebras to conformal nets and back}, Mem.\ Amer.\ Math.\ Soc.\ \textbf{254} (2018) no.~1213, \arxiv{1503.01260}.
+\bibitem{CTW}
+S.~Carpi, Y.~Tanimoto and M.~Weiner, \emph{Local energy bounds and strong locality in chiral CFT}, Commun.\ Math.\ Phys.\ \textbf{390} (2022) 169, \arxiv{2103.16475}.
+\bibitem{CTWcorr}
+S.~Carpi, Y.~Tanimoto and M.~Weiner, \emph{Correction to: Local energy bounds and strong locality in chiral CFT}, Commun.\ Math.\ Phys.\ \textbf{402} (2023) 2129, \doiurl{10.1007/s00220-023-04791-w}.
+\bibitem{CT}
+S.~Carpi and L.~Tomassini, \emph{Energy bounds for vertex operator algebra extensions}, Lett.\ Math.\ Phys.\ \textbf{113} (2023) 59, \arxiv{2303.14097}.
+\bibitem{BE}
+P.~Borwein and T.~Erd\'elyi, \emph{Polynomials and Polynomial Inequalities}, Grad.\ Texts in Math.\ \textbf{161}, Springer (1995).
+\bibitem{DLMF}
+NIST, \emph{Digital Library of Mathematical Functions}, \href{https://dlmf.nist.gov/}{National Institute of Standards and Technology}.
+\end{thebibliography}
+\end{document}

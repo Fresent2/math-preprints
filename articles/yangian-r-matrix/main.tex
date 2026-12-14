@@ -1,0 +1,938 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{jheppub}
+\usepackage{amsthm,mathtools,booktabs,microtype,array}
+\usepackage{hyperref}
+\makeatletter
+\renewcommand{\@fpheader}{}
+\makeatother
+\renewcommand{\afterLogoSpace}{}
+\toccontinuoustrue
+\renewcommand{\beforetochook}{\vspace{2.2em}\thispagestyle{empty}}
+\renewcommand{\afterTocRuleSpace}{\clearpage}
+\setcounter{tocdepth}{1}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,
+pdfborder={0 0 0}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\n}{\mathfrak n}
+\newcommand{\slg}{\mathfrak{sl}_3}
+\newcommand{\glg}{\mathfrak{gl}_3}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\calC}{\mathcal C}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\calJ}{\mathcal J}
+\newcommand{\calK}{\mathcal K}
+\newcommand{\calM}{\mathcal M}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\vv}[2]{V_{#1,#2}}
+\newcommand{\word}[1]{\mathsf{#1}}
+\newcommand{\pp}{{+}}
+\newcommand{\mm}{{-}}
+\newcommand{\ri}{\mathrm i}
+\newcommand{\rE}{\mathrm E}
+\newcommand{\bmat}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\qa}{\mathsf a}
+\newcommand{\qb}{\mathsf b}
+\newcommand{\qe}{\mathsf e}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\newcommand{\OO}{\mathbf{1}}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\tors}{\operatorname{tors}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\length}{\operatorname{length}}
+\newcommand{\kunn}{\Phi}
+\newcommand{\ve}{\varepsilon}
+\newcommand{\bU}{U(\g)}
+\newcommand{\Symm}{\mathsf F}
+\newcommand{\sgn}{\operatorname{sgn}}
+\title{Yangian extensions and the \texorpdfstring{$R$}{R}-matrix}
+\author{Wentao Zeng}
+\preprint{12 December 2026}
+\abstract{We study the failure of composition through the trivial
+module to give a basis of extensions between two finite-dimensional
+$Y(\mathfrak{sl}_n)$-modules under spectral translation. We prove
+that the local alternating length of its cokernel is determined
+by the linear terms of the two Grothendieck polynomials. The
+proof identifies a finite difference of the associated divisor
+with the determinant of the formal universal $R$-matrix weighted
+by a principal element. For symmetric evaluation modules we
+give all the elementary divisors, including the cases with a
+dual endpoint. A translation class pairs the two groups at
+each simple zero. When a class persists for all separations,
+the same polynomials measure the vanishing of its factorization
+through the trivial module.}
+\keywords{Yangians, universal $R$-matrix, Yoneda extensions, symmetric powers}
+\hypersetup{pdfauthor={Wentao Zeng},
+  pdftitle={Yangian extensions and the R-matrix}}
+\input{mathchars.tex}
+\begin{document}
+\maketitle
+
+\section{Introduction}
+
+At which separations does the product through the trivial module
+cease to generate extensions between two Yangian representations?
+There are two ways this can happen. A new extension can appear at
+a special parameter, or a class present throughout the family
+can lose its expression as a product. A single alternating
+determinant records both contributions. They can cancel even
+when each has a nontrivial zero.
+
+Let $U=Y(\mathfrak{sl}_n)$, $n\ge2$, over $\C$. We fix quantum
+determinant one in the RTT convention of section~\ref{sec:2}.
+Write $\OO$ for the trivial representation and $\Ext$ for Yoneda
+extensions of finite-dimensional modules. If $N(z)$ is the
+spectral translate of $N$, consider
+\begin{equation}\label{1.1}
+ \kunn^q(z):\bigoplus_{a+b=q}\Ext^a(\OO,N)\otimes\Ext^b(M,\OO)
+      \longrightarrow\Ext^q(M,N(z)),\qquad
+       x\otimes y\longmapsto x(z)y .
+\end{equation}
+This is an isomorphism for disjoint spectral supports modulo
+integers by the separation theorem of \cite{A}. We use its
+polynomial family version over $R=\C[z]$, with target
+$\calH^q$ given by the cohomology of a finite free complex.
+The map into $\calH^q$ is injective with torsion cokernel $D^q$.
+At special parameters cohomology need not commute with taking
+the fiber. In particular the length of $D^q$ involves the
+differential coming \emph{into} degree $q$.
+
+Let $V_i(a)$ be normalized evaluation on $\bigwedge^i\C^n$.
+The Grothendieck ring is a polynomial ring in their classes.
+Write $\Gamma_i(M;b)$ for the coefficient of the lone variable
+$[V_i(b)]$ in $[M]$. Let $\ell_x$ denote length over $R_{(z-x)}$.
+
+\begin{theorem}\label{1}
+For every finite pair $M,N$ the normalized rational function
+\begin{equation}\label{1.2}
+       F_{M,N}(z)=\prod_{x\in\C}
+          (z-x)^{\sum_q(-1)^{q+1}\ell_x D^q}
+\end{equation}
+has the formula
+\begin{equation}\label{1.3}
+       F_{M,N}(z)=\prod_{i,a,b}
+           (z+a-b)^{\Gamma_i(N;a)\Gamma_i(M;b)} .
+\end{equation}
+With $c=\diag(\exp(2\pi\ri((n+1)/2-j)/n))_{j=1}^n$ and the
+left Hopf dual $M^*$, the formal universal $R$-matrix
+$\cR_{N,M^*}(z)=1+O(z^{-1})$ satisfies
+\begin{equation}\label{1.4}
+ \exp\tr_{N\otimes M^*}\!\left((c\otimes c)\log\cR_{N,M^*}(z)\right)
+        =\frac{F_{M,N}(z)}{F_{M,N}(z-n)} .
+\end{equation}
+If either endpoint has only root-lattice weights, the even and
+odd cokernel lengths agree at each point.
+\end{theorem}
+
+Here the trace uses the action of the principal element on
+the underlying Lie modules. The statement involves a formal
+$R$-matrix with its scalar factor. This matters when the
+modules entering an extension are reducible. We use the formal
+theorem of Drinfeld \cite{Drinfeld} in the convention of Gautam, Toledano
+Laredo and Wendlandt \cite{GTLW}, together with the
+identification of homogeneous quantizations in \cite{GWX}.
+The existence of a rational normalized intertwiner for a pair of
+simple modules alone would not give the naturality on extension
+sequences needed in the proof. The representation-theoretic
+input on the other side is the relative resolution, Euler
+formula and spectral equivalence of \cite{A}. The current
+homology calculation behind them goes back to
+\cite{Garland,GL}.
+
+For example, if $\Symm_m(a)$ denotes normalized evaluation
+on $\Sym^m\C^n$ and $m\ge1$, put $M=\Symm_m(0)$,
+$N=\Symm_m(z)$, now including the translation in $N$.
+For every $i$ with $0\le ni<m$ there is a two-term complex
+starting in degree $2(n-1)i$ with scalar differential
+\[
+                    \prod_{j=-i}^{i}(z-jn).
+\]
+In addition, when $n\mid m$ there is a persistent line in
+degree $2(n-1)m/n$. The product through $\OO$ in this last
+degree is multiplication by the product of all the displayed
+polynomials, up to a nonzero constant. For $n=m=3$ this gives
+a fourth extension which survives at zero separation but can
+no longer be written as that product. Sections~\ref{sec:5}
+and~\ref{sec:6} give the formulas and proofs for all lengths
+and both choices of duality. They exhibit the two contributions
+to \eqref{1.2} before cancellation.
+
+\section{The polynomial complex}\label{sec:2}
+
+Use $r(w)=wI+P_{12}$ and $X_{ij}=T_{ji}$. The coproduct is
+$\Delta X_{ij}(w)=\sum_p X_{pj}(w)\otimes X_{ip}(w)$. Put
+$X=I+G/w+B/w^2+\cdots$, $u=B^\circ$, where the circle
+subtracts the auxiliary trace divided by $n$. Normalization
+means multiplication by the unique scalar series starting at
+one which sets the quantum determinant to one. This is possible
+since $f(w)$ contributes $\prod_{j=0}^{n-1}f(w+j)$ to the
+determinant \cite{MNO}. In particular ordinary evaluation is
+$X_{ij}(w)=\delta_{ij}+E_{ij}/(w-a)$ before normalization.
+Translation by $z$ replaces $w$ by $w-z$, sending $u$ to
+$u+zG$. The PBW filtration gives mode $r+1$ degree $r$ and
+$\gr U=U(\g[t])$, $\g=\mathfrak{sl}_n$. The entries of $G,u$
+generate by perfectness of $\g$ and degree induction.
+
+For the antipode $S$, $S(G)=-G$ and
+$S(u)=-u+(\sum_pG_{pj}G_{ip})^\circ$ in matrix notation.
+Consequently
+\begin{equation}\label{2.1}
+ S^2(u)_{ij}=u_{ij}+\sum_p[G_{ip},G_{pj}]
+             =u_{ij}+nG_{ij},\qquad M^{**}=M(n).
+\end{equation}
+We use $M^*$ with action through $S$ and evaluation
+$M^*\otimes M\to\OO$. An independent contravariant duality
+$\tau$ uses the antiautomorphism $X_{ij}\mapsto X_{ji}$ and
+reverses tensor order. It fixes the simple evaluation points.
+The two dualities play different roles below.
+
+Put $H_q=H_q(t\g[t],\C)$. Resolve $\OO$ by a strict filtered
+relative projective resolution $P_\bullet$ with
+$P_q=U\otimes_{\bU}H_q$. One obtains it by taking minimal
+graded generators of each current kernel and lifting a symbol
+cycle by removing its boundary error in lower filtration, as
+proved in \cite{A}. Its terms have finite generator spaces.
+With $W(z)=N(z)\otimes M^*$ the complex is
+\begin{equation}\label{2.2}
+ C^q=\Hom_U(P_q,W(z))=\Hom_\g(H_q,N\otimes M^*)\otimes R .
+\end{equation}
+Here and below $\Hom$ into a polynomial family uses the
+underlying polynomial module. Translation acts polynomially
+on each element of $U$. There are only finitely many nonzero
+terms, since each simple Lie type occurs at most once across
+the $H_q$ \cite{GL,A}. At every $z$ this complex computes the
+required finite Ext by tensor adjunction and comparison
+\cite{A}. Tensoring a relative projective by a fixed finite
+module preserves projectivity since the adjoint tensor functor
+is exact and preserves locally finite Lie actions.
+
+Write $\calH^q=H^q(C^\bullet)$ and $\overline{\calH}^q=
+\calH^q/\tors$. To define the family map in \eqref{1.1}
+translate finite representatives of $x$ over $R$ and compose
+with fixed representatives of $y$. In the complex for the
+source $M$ use $P_\bullet\otimes M$. Successive connecting
+maps use $\g$-linear splittings of the finite sequences, which
+remain splittings after translation. This gives polynomial
+cochains and a well-defined map into $\calH^q$ by naturality.
+Equivalently one uses the external product of extensions from
+$\OO$ to $N(z)$ and $M^*$ under rigidity. These descriptions
+agree by evaluating the last dual pair, with only the fixed
+sign for exchanging graded factors. Specialization agrees with
+\eqref{1.1} after the natural map from fiber cohomology of the
+family to cohomology of the fiber.
+
+For all but finitely many parameters ranks of the polynomial
+maps and cohomology commute with specialization, by ordinary
+Smith reduction. Disjoint cosets hold outside a countable
+set, so \eqref{1.1} is generically an isomorphism. Its family
+source is free, proving injectivity and torsion cokernel.
+Define $g_q$ to be the monic product of the nonzero Smith
+entries of $d^q:C^q\to C^{q+1}$ and $k_q$ the monic determinant
+of the product map into $\overline{\calH}^q$ in polynomial
+bases. Empty products are one. Then
+\begin{align}
+ T(z)&=\prod_q g_q(z)^{(-1)^q},\qquad
+ K(z)=\prod_q k_q(z)^{(-1)^q},\qquad F_{M,N}=T/K .\label{2.3}
+\end{align}
+Indeed the torsion of $\calH^q$ has order $g_{q-1}$ since
+$\ker d^q$ is saturated, and it meets the product image
+trivially. Thus $\ell_xD^q=\ord_xg_{q-1}+\ord_x k_q$.
+Only nonconstant elementary divisors of the differentials
+enter this identity.
+
+\begin{lemma}\label{2}
+For the reversed family $M^*\otimes N(z)$, use the external
+product in reversed order. Its orders $g'_q,k'_q$ satisfy
+\[
+                g'_q(z)=g_q(z-n),\qquad
+                k'_q(z)=k_q(z-n).
+\]
+The same translation holds for each nonunit Smith factor,
+with multiplicity.
+\end{lemma}
+\begin{proof}
+There are chain identifications
+\begin{align*}
+ \Hom_U(P_\bullet,N(z)\otimes M^*)&=\Hom_U(P_\bullet\otimes M,N(z)),\\
+ \Hom_U(P_\bullet,M^*\otimes N(z))&=\Hom_U(M^{**}\otimes P_\bullet,N(z)).
+\end{align*}
+Translate both arguments of the second right hand side by $-n$.
+By \eqref{2.1} its first argument is now a fixed relative
+projective resolution of $M$. Comparison of projective
+resolutions \cite{Weibel} gives a polynomial chain homotopy
+equivalence with the first line at $z-n$. The nonunit Smith
+factors are exactly the torsion invariants of the following
+cohomology group. For the external products the second adjunction
+rotates the class from $\OO$ to $M^*$ into one from $M^{**}$
+to $\OO$. Translation back gives a fixed vector space
+isomorphism onto $\Ext(M,\OO)$, while the other class becomes
+$x(z-n)$. These assertions follow by composing the two
+morphisms with evaluation $M^{**}\otimes M^*\to\OO$.
+The only change of product bases is constant, so the monic
+indices translate as well.
+\end{proof}
+
+\section{The determinant identity}\label{sec:3}
+
+For precision we match the Hopf and translation conventions to
+the formal $R$-matrix theorem \cite{GTLW}. The matrix in this
+convention is $\cR_{\rm Drinfeld}(-z)^{-1}$, since translation
+is on the first factor. Give the PBW Rees
+variable $s$ degree one and put $\hbar=-s$. The degree-one lift
+of $xt$ is
+\[
+             J_x=s\big(u_x-\tfrac12(G^2)^\circ_x\big).
+\]
+For the trace Casimir tensor $\Omega$ the coproduct above gives
+\begin{equation}\label{3.1}
+       \Delta J_x=J_x\otimes1+1\otimes J_x+
+               \tfrac{\hbar}{2}[x\otimes1,\Omega].
+\end{equation}
+Indeed the cross term of $u_{ij}$ is
+$\sum G_{pj}\otimes G_{ip}$ up to trace, and the quadratic
+correction subtracts the average of this and its flip.
+The Rees Hopf algebra is torsion-free and reduces to the
+current enveloping algebra. The semiclassical cobracket agrees
+on $x,xt$ by \eqref{3.1}, hence everywhere by generation and
+the cocycle identity. The homogeneous quantization theorem
+\cite{GWX} therefore identifies it with the Yangian in the
+formal theorem. The degree-one equivariant lift with this
+coproduct can change only by a scalar multiple of $\hbar x$,
+since the difference is divisible by $\hbar$ and its quotient
+is primitive of degree zero. Such a change intertwines the
+same translations. At $s=1$ the shift is $J_x\mapsto J_x+zx$.
+
+The theorem supplies a series $\cR(z)=1+O(z^{-1})$ which
+conjugates the coproduct shifted in its first argument to the
+shifted opposite coproduct. It is the identity on a unit factor
+and satisfies
+\begin{equation}\label{3.2}
+ (\Delta\otimes1)\cR=\cR_{13}\cR_{23},\qquad
+ (1\otimes\Delta)\cR=\cR_{13}\cR_{12}.
+\end{equation}
+Only formal Laurent series will be used. After the flip its
+evaluation gives an isomorphism of the two complexes of
+lemma~\ref{2} over $\C((z^{-1}))$. It sends the product basis
+to the reversed product basis, up to constant graded signs.
+To see this, take finite sequences for the two classes from
+the unit. Tensor the sequences as a double complex, translating
+the first one. On every pair of middle terms the series
+followed by the flip commutes with the arrows by naturality,
+and on the two unit edges it is the ordinary flip. Taking
+successive connecting maps gives the asserted action on
+products. This is the step that uses naturality on nonsimple
+modules.
+
+Let $\cZ^q=\ker d^q$ and $\cB^q$ be the saturation of
+$\im d^{q-1}$ in $C^q$. Choose free polynomial bases compatible
+with the flag $\cB^q\subset\cZ^q\subset C^q$ and do the same
+for the primed complex. All three successive quotients are
+free. Write $b_q,h_q,a_q$ for the determinants of the formal
+isomorphism on the three graded pieces in that order, up to
+nonzero constants. Since $d^q$ maps $C^q/\cZ^q$ to
+$\cB^{q+1}$ with determinant $g_q$, the chain identity and
+the action on product bases give
+\[
+            b_{q+1}g_q=g'_q a_q,\qquad
+            h_q k_q=k'_q
+\]
+up to constants. Multiply $b_qh_qa_q$ with alternating signs.
+By \eqref{2.3} and lemma~\ref{2} the result is
+$F_{M,N}(z)/F_{M,N}(z-n)$ up to a constant.
+
+Identify the target vector spaces with the original ones by
+the ordinary flip. The remaining map on multiplicity spaces
+is induced by $\cR_{N,M^*}$. For any $\g$-equivariant
+$L=1+O(z^{-1})$ on a finite representation $V$ the principal
+character calculation of \cite{A} gives
+\begin{equation}\label{3.3}
+ \prod_q\det\!\left(L\mid\Hom_\g(H_q,V)\right)^{(-1)^q}
+             =\exp\tr_V(c\log L).
+\end{equation}
+In fact each simple type contributes its character at $c$
+as the signed multiplicity of its occurrence in the $H_q$.
+On its multiplicity space $\exp\tr\log$ is the determinant.
+Both sides of \eqref{1.4} have constant term one at infinity,
+which fixes the remaining constant and proves that identity.
+
+\section{The linear terms of the Grothendieck ring}\label{sec:4}
+
+For a finite module set $\chi(M)=\tr_M(c)$. Fundamental
+modules have $\chi=0$ since the eigenvalues on $\C^n$ are
+all $n$th roots of a common number. By highest-weight
+classification the monomials in the variables $[V_i(a)]$
+form an integral basis. Indeed the tensor top is the
+point with the corresponding monic polynomials, occurs once,
+and every other factor has strictly smaller ordinary highest
+weight \cite{CP,A}. Tensor order does not affect the class.
+For completeness, the formal isomorphism after a variable
+shift implies equality of traces of every algebra element on
+both tensor orders over $\C((z^{-1}))$. These traces are
+polynomial in $z$, hence agree at zero. Traces distinguish
+composition multiplicities by density on the finite list of
+simple factors. Triangular induction over the finite lower set
+of a weight now gives the polynomial assertion and identifies
+$\chi$ with its constant coefficient.
+
+Write $L(N,M)$ for the left hand side of \eqref{1.4}, retaining
+the dual on $M$. It is multiplicative on exact sequences in
+each variable by triangularity. For a tensor product in one
+argument, \eqref{3.2} and the multiplicativity of
+\eqref{3.3} imply, for example,
+\begin{equation}\label{4.1}
+ L(N_1\otimes N_2,M)=L(N_1,M)^{\chi(N_2)}
+                           L(N_2,M)^{\chi(N_1)}.
+\end{equation}
+Indeed the extra tensor factor contributes its ordinary trace
+of $c$ to the logarithm. The same holds in the second argument
+since $\chi(M^*)=\chi(M)$ is real, and order reversal does
+not affect the determinant. Unit factors contribute one.
+Thus only linear terms in both Grothendieck polynomials can
+contribute.
+
+For $M=V_j(b),N=V_i(a)$ with $i\ne j$ the weight cosets are
+different and there are no cochains. For equal colors the
+principal lower set of the minuscule weight consists of that
+weight alone. Its bounded algebra is a matrix algebra over a
+single polynomial coordinate by the corner calculation
+\cite{A}. In this category the complex for $V_i(b)$ against
+$V_i(z+a)$ is multiplication by $z+a-b$ in degrees zero and
+one. This calculation applies over $R$ itself. Indeed the
+induced resolution of $V_i(b)$ remains a projective resolution
+after passage to the bound by \cite{A}, and the target family
+is already bounded, so adjunction gives identical Hom complexes.
+The product space through $\OO$ vanishes by weights. Thus
+$F=z+a-b$. Substituting in \eqref{1.4} gives the elementary
+factor of the difference quotient. A rational function
+periodic with nonzero period $n$ is constant, since its finite
+zeros and poles would otherwise have infinite orbits.
+Monic normalization gives \eqref{1.3}. The weight-lattice
+grading modulo roots is preserved by the triangular expansion
+and each single variable has nonzero grade. This proves the
+last assertion of theorem~\ref{1}.
+
+\section{Symmetric evaluation modules}\label{sec:5}
+
+Put $E_m=\Sym^m\C^n$, $\Symm_m(a)$ its normalized evaluation,
+$\Symm_0=\OO$, and $\theta=\ve_1-\ve_n$. We give the
+individual Smith factors in two families, using $\delta=a-b$.
+They compute, respectively,
+\begin{align}
+ W^-&=\Symm_k(a)\otimes\Symm_m(b)^*,&
+   \Ext^\bullet(\OO,W^-)&=\Ext^\bullet(\Symm_m(b),\Symm_k(a)),
+       \label{5.1}\\
+ W^+&=\Symm_k(a)\otimes\Symm_m(b),&
+   \Ext^\bullet(\OO,W^+)&=\Ext^\bullet(\Symm_m(b-n)^*,\Symm_k(a)).
+       \label{5.2}
+\end{align}
+In \eqref{5.1} take $k\ge m$, as the transpose duality
+interchanges source and target. In \eqref{5.2} put
+$h=\min(k,m)$ with no order restriction. A pair $(q,p)$
+means the complex $\C[\delta]\xrightarrow{p}\C[\delta]$
+in degrees $q,q+1$, so it gives one class in each of those
+degrees at a zero of $p$. A single line has zero differential.
+
+\begin{theorem}\label{3}
+For $W^-$ the complex is zero unless $k-m=nr$ is divisible by
+$n$. In that case its pairs are
+\begin{equation}\label{5.3}
+ q=(n-1)(r+2i),\qquad
+ p_i=\prod_{j=-i}^{r+i}(\delta-jn),
+               \qquad 0\le ni<m .
+\end{equation}
+If $n\mid m$ there is also a single line in degree
+$(n-1)(k+m)/n$.
+
+For $W^+$ the complex is zero unless $k+m=ns$ is divisible by
+$n$. If $n\nmid m$ the pairs are
+\begin{equation}\label{5.4}
+ q=(n-1)s-2i-1,\qquad
+ p_i=\prod_{j=0}^{s-2i-1}(\delta+m-ni-jn),
+               \qquad 0\le ni<h .
+\end{equation}
+If $n\mid m$ the pairs instead are
+\begin{equation}\label{5.5}
+ \begin{split}
+ q&=(n-1)s-2i,\qquad 1\le i\le h/n,\\
+ p_i&=\prod_{v=1}^{n-1}\prod_{j=0}^{s-2i}
+               (\delta+m-n(i-1)-v-jn).
+ \end{split}
+\end{equation}
+There is then a single line in degree $(n-1)s$.
+These lists are complete. Whenever there is a single line,
+the product through $\OO$ into that degree of the polynomial
+cohomology is multiplication by $\prod_i p_i$ in free bases,
+up to a nonzero constant.
+\end{theorem}
+
+The last case in the theorem pairs different terms from
+\eqref{5.4}. We prove this change by locating the unpaired
+term first.
+
+\subsection{The symbol at distinct points}
+
+We record the current algebra argument needed for the leading
+coefficient. In $U(\g[t])$, the analogue of spectral separation
+holds for distinct points of $\C$, without reduction modulo
+integers. Here is a proof using the bounded comparison
+of \cite{A}. For a current standard with ordered parameters
+$a_{i,j}$ the ideal $\g\otimes D(t)\C[t]$, where
+$D(t)=\prod(t-a_{i,j})$, annihilates the module. This holds
+generically by the evaluation description and everywhere
+by freeness of the family. On a simple factor the positive jet
+ideals at the distinct roots act by zero. Indeed in the
+Chinese remainder decomposition they form a nilpotent Lie
+ideal $\mathfrak r$ with
+$[\mathfrak l,\mathfrak r]=\mathfrak r$ for the constant
+Levi algebra $\mathfrak l$. The finite set of characters in
+Lie's theorem for $\mathfrak r$ is stable under the connected
+Levi group. Each character therefore vanishes on
+$[\mathfrak l,\mathfrak r]$, hence is zero. The space killed
+by $\mathfrak r$ is nonzero and invariant. Thus the selected
+point sets are closed under factors of standards and their
+transposes. For disjoint supports the map from the combined
+standard to the tensor of the two standards is surjective
+by independent current actions modulo the two coprime
+polynomials, and bijective by the dimension formula. The
+projection onto the top for standard--costandard extensions
+is the same polynomial multiplication as in \cite{A}. Its
+differential is invertible by coprimality. Exact adjunction
+and induction on lower factors as in that comparison theorem
+therefore give the exterior K\"unneth product through $\OO$
+for the current modules.
+
+For one current evaluation $E_j$ or its ordinary dual, translated
+to zero, the complex out of $\OO$ has zero differential by
+minimality. The positive-current homology criterion of \cite{A}
+uses the residues of $\lambda+\rho$ modulo $n$. If these are
+distinct, the degree and energy of $V_\lambda$ are
+\begin{equation}\label{5.6}
+ q=\sum_{\alpha<\beta}r_{\alpha\beta},\qquad
+ D=\sum_{\alpha<\beta}r_{\alpha\beta}(r_{\alpha\beta}+1)/2,
+ \quad
+ r_{\alpha\beta}=
+ \left\lfloor\frac{\lambda_\alpha-\lambda_\beta+\beta-\alpha}{n}
+          \right\rfloor .
+\end{equation}
+Otherwise its multiplicity is zero. For the one-point module
+there is just one contribution if $n\mid j$, in degree
+$(n-1)j/n$, and none otherwise. By the two-point result the
+current complex for the symbols of \eqref{5.1} or \eqref{5.2}
+at distinct points has cohomology only when both $k,m$ are
+divisible by $n$, and then just one line in degree
+$(n-1)(k+m)/n$.
+
+Why does this determine a leading coefficient? Set $b=0$ by
+translation, $a=\delta$. Between energies $D,D'$ the degree
+in $\delta$ of a differential in \eqref{2.2} is at most
+$D'-D$. Its coefficient in that degree is the symbol
+differential evaluated at current points $1,0$. Indeed a
+translated mode of degree $r$ has leading coefficient $G$ at
+the moving factor for $r>0$, while constant modes act on both
+factors. The coproduct cross terms are of lower degree. The
+left Hopf dual becomes the ordinary current dual on symbols.
+The lifted resolution has precisely the minimal current
+resolution as its symbol. In particular a nonzero current
+entry gives a nonzero polynomial of the asserted degree.
+
+\subsection{The positions of the pairs}
+
+Pieri's rule and removal of traces \cite{FH} give multiplicity
+one in both decompositions. For $W^-$ the highest weights are
+\[
+       \lambda_l=(k-m)\omega_1+l\theta,\qquad 0\le l\le m.
+\]
+For $W^+$ they are the two-row partitions
+$(k+m-l,l)$ modulo the trace, $0\le l\le h$. Failure of the
+stated congruences puts every type outside the root lattice.
+With the congruences, only $l=ni+j$, $j=0,1$, contributes.
+The following table gives the precise degrees.
+\begin{equation}\label{5.7}
+ \begin{array}{c|c|c}
+       &q&D\\ \hline
+ W^- &(n-1)(r+2i)+j&
+    (n-2)\{f(r+i)+f(i)\}+f(r+2i+j)\\
+ W^+ &(n-1)s-2i-j&
+    (n-2)\{f(s-i)+f(i)\}+f(s-2i-j)
+ \end{array}
+ \quad f(x)=x(x+1)/2 .
+\end{equation}
+For the first row the possible nonzero floors are in the
+first row and last column of the upper triangle, with the
+corner counted once. They are $r+i,i$ off the corner and
+$r+2i+j$ there. For the second row the first two indices
+against indices $3,\ldots,n$ give $s-i,i$, and the pair
+$(1,2)$ gives $s-2i-j$. Any residue $2\le j<n$ forces a
+collision with an unchanged index. This proves \eqref{5.7}
+also for $n=2$, where there are no unchanged indices.
+
+In either row there is at most one term in each degree.
+For $W^-$ pair $l=ni$ with $ni+1$ whenever possible.
+For $W^+$ with $n\nmid m$ pair $ni+1$ with $ni$. When $n\mid m$
+the unique current survivor in the second row is at $l=0$.
+Thus pair $ni$ with $n(i-1)+1$ for $i\ge1$. These are the
+forced nonzero entries of the current complex. In a string
+of one-dimensional terms, acyclicity starting from an end
+forces the first map to be nonzero and the next zero, and
+one continues inward, removing the prescribed survivor.
+The same entries are nonzero as polynomials by the leading
+coefficient argument. All other maps vanish by the complex
+identity. The energy differences from \eqref{5.7} are
+$r+2i+1$, $s-2i$, $(n-1)(s-2i+1)$, respectively.
+
+\subsection{The quotient of opposite orders}
+
+The following calculation recovers the roots, including their
+multiplicities, without knowing the lifted differential.
+Use the same Lie spaces for the two tensor orders via the
+flip. Write $L,R'$ for the first and second actions of the
+ordinary matrix units, including the ordinary negative
+transpose in the dual case. Put
+$D_0=\sum_{p,q} L_{pq}R'_{qp}$. Denote by $u'$ the flipped
+opposite action. Directly from the coproduct,
+\begin{equation}\label{5.8}
+      u'_{ij}-u_{ij}=-[D_0,L_{ij}].
+\end{equation}
+Scalar normalizations add only a common multiple of the total
+Lie action to the traceless mode and do not change this identity.
+By the quadratic Casimir $D_0$ is scalar on each summand.
+The mode $u$, transforming as the adjoint, changes $l$ by at
+most one. For instance tensoring by the defining module and
+its dual can move only one box. Between adjacent types the
+off-diagonal covariant has multiplicity one by the same rule.
+
+For $W^-$ identify the space with $\Hom(E_m,E_k)$, where
+$e_{ij}=x_i\partial_{x_j}$. The Hopf dual of $\Symm_m(b)$
+is ordinary dual evaluation at $b+1-m$ after normalization.
+Indeed the antipode applied to the second mode contributes
+$\sum_p e_{pj}e_{ip}=m\delta_{ij}+(m-1)e_{ij}$, giving this
+parameter after negative transpose. First traces of scalar
+normalizations on the two sides agree after the dual sign.
+The highest operator is $h_l=x_1^{k-m}e_{1n}^{l}$.
+Before the common trace adjustment we have
+\[
+ B_{ij}X=a e_{ij}X-(b+1-m)Xe_{ij}-\sum_p e_{pj}Xe_{ip}.
+\]
+Moving the derivatives through $h_l$ gives
+$\sum_p e_{pn}h_l e_{1p}=(m-1-l)h_{l+1}$. Hence
+\[
+ L_{1n}h_l=h_{l+1},\qquad
+ u_{1n}h_l=(\delta+l)h_{l+1},\qquad
+ u'_{1n}h_l=(\delta-n-k+m-l)h_{l+1}.
+\]
+For the last equality use \eqref{5.8}, since the $D_0$ change
+is half the Lie Casimir change $2(2l+n+k-m)$.
+
+For $W^+$ take
+$h_l=x_1^{k-l}y_1^{m-l}(x_1y_2-x_2y_1)^l$.
+Then $L_{12}h_{l+1}=-(l+1)h_l$, and
+\[
+ \begin{split}
+ u_{12}h_{l+1}&=-(l+1)(\delta+m-l)h_l,\\
+ u'_{12}h_{l+1}&=-(l+1)(\delta-k+l)h_l .
+ \end{split}
+\]
+Indeed $\sum_p L_{p2}R'_{1p}=y_1\sum_p x_p
+\partial_{x_2}\partial_{y_p}$ gives the contribution
+$-(l+1)(m-l)h_l$, and the $D_0$ change from $l+1$ to $l$
+is $k+m-2l$. These formulas are valid at both endpoints of
+every available edge.
+
+In both cases transpose with the factorial monomial forms
+interchanges the two tensor orders and the matrix indices.
+The Lie summands are orthogonal in these forms, and $L_{ij}$
+is adjoint to $L_{ji}$. Thus in the reverse direction the
+ratio of the two coefficients is inverted. The diagonal
+blocks agree by \eqref{5.8}. Each word in $G,u$ between fixed
+summands crosses every separating edge once net in the
+direction of the destination, and the other edges zero times
+net. Inserting the Lie projections between letters proves
+that the ratio of the two word blocks is the product of the
+same edge ratios for all words. This argument takes place
+over $\C(\delta)$ and hence gives polynomial identities after
+clearing denominators.
+
+Let $p$ be one of the nonzero differential polynomials, made
+monic. By lemma~\ref{2} the corresponding polynomial for the
+opposite order is $p(\delta-n)$, up to a unit. There is a
+single entry in this degree. The word argument applies to
+the fixed lifted differential and gives the following
+difference equations, with the constant fixed at infinity.
+\begin{equation}\label{5.9}
+ \frac{p(\delta-n)}{p(\delta)}=
+ \begin{cases}
+ \dfrac{\delta-n-nr-ni}{\delta+ni},
+     &\text{in \eqref{5.3}},\\[5pt]
+ \dfrac{\delta-k+ni}{\delta+m-ni},
+     &\text{in \eqref{5.4}},\\[5pt]
+ \displaystyle\prod_{l=n(i-1)+1}^{ni-1}
+          \dfrac{\delta-k+l}{\delta+m-l},
+     &\text{in \eqref{5.5}} .
+ \end{cases}
+\end{equation}
+Substitution telescopes for the first two formulas. In the
+third, the right endpoints shifted by $n$ form the numerator
+set after reversing $v=1,\ldots,n-1$. Thus the polynomials in
+the theorem solve \eqref{5.9}. The quotient of two solutions
+is periodic and rational, proving uniqueness. Their degrees
+agree with the three energy differences, and their roots are
+simple since the different strings in the last row have
+distinct residues.
+
+When a persistent line occurs, both endpoints in the Ext
+description have root-lattice weights. By theorem~\ref{1},
+$T=K$. Only the persistent degree contributes to $K$, and
+all the starting degrees of pairs have its parity. Therefore
+the index in that degree is $\prod_i p_i$. The single line
+is a direct summand of the complex, and the product through
+$\OO$ has the asserted value on every fiber. This completes
+the proof of theorem~\ref{3}.
+
+\section{Products at a special parameter}\label{sec:6}
+
+Let $t_X$ be the extension given by translation of $X$ over
+$\C[\epsilon]/\epsilon^2$, with subobject $\epsilon X$.
+It commutes with a degree $q$ class $x:M\to N[q]$ by
+\begin{equation}\label{6.1}
+          t_N x=(-1)^q x t_M,\qquad t_X^2=0 .
+\end{equation}
+For the first equation apply the exact translation functor
+over the dual numbers to a short exact sequence. The resulting
+commutative diagram with exact rows and columns gives opposite
+connecting products around the square, by lifting a cochain
+in both directions and using the total differential. Equivalently
+the extension of the identity functor acts on complexes by
+a connecting morphism anticommuting with shift. Splicing gives
+the sign for any $q$. Translation to order three lifts the
+one-step extension through its own middle term, proving the
+square-zero identity. In the complex with target translated
+by $\epsilon$, the connecting map is left multiplication by
+$t_N$. It is given on a cycle $v$ by the coefficient of
+$\epsilon$ in $d(\delta+\epsilon)v$, modulo boundaries.
+Hence on each pair of theorem~\ref{3} at a zero $x$ its value
+on a generator is $p_i'(x)$ times the next generator in the
+chosen bases. This is nonzero. In particular a jump consists
+of two classes joined by translation. On the persistent line
+the connecting map vanishes.
+
+The mixed answer has a useful interval description. Write
+$m=nu+r_0$, $k=nw+r_0$, $0\le r_0<n$, $u\le w$. Attach to
+$\Symm_m(b)$ the set of points $b-jn$, $0\le j\le u$,
+omitting the last when $r_0=0$. Use the analogous set for
+$\Symm_k(a)$ and let $e$ be the size of their intersection.
+For $r_0>0$ a pair begins in degree $(n-1)(u+w-2d)$ exactly
+when $0\le d\le u$ and $e\ge d+1$. For $r_0=0$ a pair begins
+there exactly when $1\le d\le u$ and $e\ge d$, and $d=0$
+gives the persistent line. Indeed with $i=u-d$ the inequalities
+on the two integer intervals for $\delta/n$ are just
+$-i\le\delta/n\le w-u+i$ in \eqref{5.3}, with no pair unless
+$\delta/n$ is integral.
+
+One cannot infer that a return product through an overlapping
+interval is nonzero. The following sign gives a further
+restriction, independent of \eqref{1.3}.
+
+\begin{proposition}\label{4}
+On the self-extension line of $\Symm_m(a)$ in degree
+$q=2(n-1)i$, $ni\le m$, transposing and reversing the sequence
+acts by $(-1)^i$. If $i$ is odd, every product returning through
+a transpose self-dual simple $L$ in two steps of degree $q/2$
+is zero whenever $\dim\Ext^{q/2}(\Symm_m(a),L)\le1$.
+\end{proposition}
+\begin{proof}
+Use the relative normalized bar cochains
+\cite{Hochschild,Weibel}, with the matrix transpose on
+$\End(E_m)$ for the factorial form. On a $q$-cochain reverse
+the input word, transpose every input and transpose the output.
+The differential commutes with this operation up to the sign
+$(-1)^{q+1}$, by reversing its $q+2$ terms. Thus the unsigned
+operation induces a map on cohomology. It reverses cup products
+without an extra sign and transposes short extensions by the
+off-diagonal matrix description. Every finite Yoneda sequence
+is a splice of short extensions, so this is the asserted
+operation under comparison.
+
+Filter bar inputs by total PBW degree. Associated graded
+cochains compute the homogeneous current calculation with
+positive modes acting by zero on both ends. For clarity the
+dual filtration is complete. Modulo inputs above a fixed bound
+one has a finite complex of finite-dimensional cochains, since
+positive letters have degree at least one and the relative PBW
+pieces on a finite source are finite. Beyond the last energy
+with nonzero graded cohomology these truncations induce
+isomorphisms on cohomology. One lifts a cycle or a correction
+successively through the acyclic graded pieces, so the same
+holds in the inverse limit. By \eqref{5.3} at $\delta=0$
+the dimensions already equal the graded ones in every degree.
+Hence no cancellation occurs and the sign can be computed
+on the unique graded line.
+
+Restrict the symbol cochain to the alternating Lie chains.
+The comparison is antisymmetrization of bar letters, so word
+reversal contributes $(-1)^{q(q-1)/2}$. The extremal wedge
+for $l=ni$ has the first $i$ modes on roots $(1,j),(j,n)$,
+$1<j<n$, and the first $2i$ on $(1,n)$, by \eqref{5.6}.
+After transpose, reversing the coordinate order restores the
+highest line. It exchanges $i(n-2)$ pairs of off-corner
+letters and fixes the corner letters. The corresponding
+highest matrix $e_{1n}^{ni}$ is fixed by these same operations.
+The resulting sign is
+$(-1)^{q(q-1)/2+i(n-2)}=(-1)^i$.
+For a transpose self-dual simple one can use a symmetric form.
+Indeed the nondegenerate contravariant form is unique up to
+scalar and is nonzero on the single highest line. Thus the
+return product of a class with its transpose is fixed by
+the reversal. Under the dimension assumption every such
+product is proportional to this one, proving the assertion.
+\end{proof}
+
+\subsection{A check from the tensor Koszul sequence}
+
+There is an independent way to read the non-cancelling factors
+from \eqref{1.3}. Write $V=V_1$, $V_0=V_n=\OO$. In the ordered
+string $V(c)\otimes\cdots\otimes V(c+j-1)$ the alternating
+subspace is $V_j(c)$ for $j\le n$, and the symmetric quotient
+is $\Symm_j(c+j-1)$. To check this on $G,u$, denote the action
+of $E_{ab}$ on letter $p$ by $E^{(p)}_{ab}$. Before normalization
+the coproduct cross contribution for $p<q$ is
+$P_{pq}E^{(p)}_{ab}=E^{(q)}_{ab}P_{pq}$. On alternating vectors
+it subtracts the preceding count from each evaluation
+parameter. On the symmetric quotient it adds the succeeding
+count. The symmetric kernel is the sum of the adjacent
+alternating subspaces tensored with the other factors and
+is invariant by the same two-letter calculation. Scalar twists
+give the unique determinant-one actions. This argument also
+identifies $V_j(c)^*=V_{n-j}(c+j)$ by the invariant alternating
+line at length $n$.
+
+Take $c=a-m+1$. The terms of the ordinary homogeneous Koszul
+sequence of a symmetric algebra \cite{Weibel} have Yangian
+actions
+\[
+              V_j(c)\otimes\Symm_{m-j}(a),
+               \qquad 0\le j\le\min(n,m).
+\]
+The differential extracts the last alternating letter and
+multiplies it into the symmetric quotient on the remaining
+string. It is therefore equivariant, up to the usual nonzero
+scalar normalization of the alternating inclusion. Exactness
+for $m>0$ holds on underlying vector spaces. If $m=nu+r_0$
+as above, its recurrence gives
+\begin{align}
+ \chi(\Symm_m(a))&=\mathbf1_{r_0=0}(-1)^{(n-1)u},\notag\\
+ \sum_{i,b}\Gamma_i(\Symm_m(a);b)[V_i(b)]&=
+ \begin{cases}
+ 0,& r_0=0,\\
+ (-1)^{(n-1)u+r_0-1}
+    \displaystyle\sum_{j=0}^u[V_{r_0}(a-r_0+1-jn)],&r_0>0 .
+ \end{cases}\label{6.2}
+\end{align}
+Indeed in degree zero only $j=n$ contributes to the recurrence.
+In degree one $j=n$ propagates the preceding linear term and
+$j=r_0>0$ supplies the new endpoint. For mixed lengths with nonzero common residue, \eqref{1.3}
+counts differences between the two strings in \eqref{6.2}.
+Each occurs with multiplicity the overlap $e$ and with
+the common starting parity, giving the interval rule. For \eqref{5.4} the dual changes the residue to its
+complement and shifts the parameter by that color, producing
+the string starting at $-m$ with the same triangular counts.
+When both lengths are divisible by $n$ the linear terms vanish.
+The product on the single line then accounts for the entire
+cancellation in \eqref{2.3}.
+
+\section{Conclusion}\label{sec:7}
+
+Only the linear terms of the Grothendieck classes enter the
+principal determinant. For symmetric evaluation modules the
+change of tensor order gives a difference equation for each
+differential. Its roots determine the translation products
+and, in the presence of a persistent line, the zeros of
+composition through the unit. The case $n=m=3$ accounts for
+one of the fourth extensions in \cite{E}.
+
+\setlength{\bibsep}{3pt plus 0.5pt minus 0.5pt}
+\begin{thebibliography}{99}
+
+\bibitem{A}
+W.~Zeng,
+\href{https://fresent2.github.io/papers/finite-yangian-extensions/}{\emph{Finite extensions of Yangian modules}}, preprint (2026).
+
+\bibitem{Drinfeld}
+V.G.~Drinfeld, Hopf algebras and the quantum Yang--Baxter equation,
+Dokl. Akad. Nauk SSSR \textbf{283} (1985) 1060.
+
+\bibitem{GTLW}
+S.~Gautam, V.~Toledano Laredo and C.~Wendlandt,
+The meromorphic $R$-matrix of the Yangian,
+in \emph{Representation Theory, Mathematical Physics, and Integrable Systems},
+Prog. Math. \textbf{340}, Birkh\"auser, Cham (2021), pp.~201--269. \arx{1907.03525}.
+
+\bibitem{GWX}
+S.~Gautam, C.~Wendlandt and S.~Xu, On the uniqueness of Yangians,
+to appear in Algebr. Represent. Theory. \arx{2506.21904}.
+
+\bibitem{Garland}
+H.~Garland, Dedekind's $\eta$-function and the cohomology of
+infinite dimensional Lie algebras,
+Proc. Natl. Acad. Sci. USA \textbf{72} (1975) 2493.
+
+\bibitem{GL}
+H.~Garland and J.~Lepowsky,
+Lie algebra homology and the Macdonald--Kac formulas,
+Invent. Math. \textbf{34} (1976) 37.
+
+\bibitem{MNO}
+A.~Molev, M.~Nazarov and G.~Olshanski,
+Yangians and classical Lie algebras,
+Russian Math. Surveys \textbf{51} (1996) 205. \arx{hep-th/9409025}.
+
+\bibitem{Weibel}
+C.A.~Weibel, \emph{An Introduction to Homological Algebra},
+Cambridge Stud. Adv. Math. \textbf{38},
+Cambridge University Press (1994).
+
+\bibitem{CP}
+V.~Chari and A.~Pressley,
+Yangians, integrable quantum systems and Dorey's rule,
+Commun. Math. Phys. \textbf{181} (1996) 265. \arx{hep-th/9505085}.
+
+\bibitem{FH}
+W.~Fulton and J.~Harris, \emph{Representation Theory. A First Course},
+Grad. Texts Math. \textbf{129}, Springer (1991).
+
+\bibitem{Hochschild}
+G.~Hochschild, Relative homological algebra,
+Trans. Amer. Math. Soc. \textbf{82} (1956) 246.
+
+\bibitem{E}
+W.~Zeng,
+\href{https://fresent2.github.io/papers/second-yangian-extensions/}{\emph{Second extensions at a Yangian resonance}}, preprint (2026).
+
+\end{thebibliography}
+\end{document}

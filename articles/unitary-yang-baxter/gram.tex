@@ -1,0 +1,51 @@
+\subsection{A lower bound for the singular values}
+
+Conti and Lechner noted that invertibility of the partial trace was known in the involutive case and asked about the general case \cite{CL}. We prove a quantitative bound. Our partial trace is unnormalized. In the normalized convention its lower singular value bound is $1/d$.
+
+\begin{theorem}\label{9}
+For every unitary braid operator on $V^{\otimes2}$ the common partial trace $T$ satisfies
+\begin{equation}\label{4.4}
+ T^*T\ge I .
+\end{equation}
+If $T=tI$ and $s_1,\ldots,s_{d^2}$ are the operator Schmidt coefficients in the unnormalized Hilbert--Schmidt norms, padded with zeros, then
+\begin{equation}\label{4.5}
+ 1\le \frac{1}{d^2}\sum_j s_j^4\le |t|^2,\qquad
+ \operatorname{SchmidtRank}(R)\ge d^2/|t|^2 .
+\end{equation}
+In this scalar case $|t|=1$ if and only if the realignment of $R$ is unitary, that is, all $s_j=1$. The same statements apply to the restriction to the tensor square of any eigenspace of $T$.
+\end{theorem}
+\begin{proof}
+First suppose $T=tI$. Choose $l\ge1$, use $l+1$ strands, and set $q=d^l$. Write
+\[
+ W_i=R_l R_{l-1}\cdots R_i,\qquad 1\le i\le l.
+\]
+Let $E$ denote normalized partial trace over the last strand. For $i<j$ the word $W_i W_j^*$ is a product $A R_l B$, where $A$ and $B$ are unitaries on the first $l$ strands. Indeed it is the conjugate of $R_{j-1}\cdots R_i$ by $W_j$. Only $R_{j-1}$ fails to commute with $W_j$, and successive use of
+\[
+ R_k R_{k-1} R_k^*=R_{k-1}^* R_k R_{k-1}
+\]
+moves the central generator to $R_l$, leaving all the other factors on the first $l$ strands. Consequently $E(W_iW_j^*)$ is $t/d$ times a unitary for $i<j$, and is the identity for $i=j$.
+
+Use last-site blocks $W_i=\sum_{a,b}W_{i,ab}\otimes e_{ab}$. Define isometries $J_i:\C^q\to\C^q\otimes\C^{d^2}$ and a density matrix $\Omega$ by
+\[
+ J_i\xi=d^{-1/2}\sum_{a,b} W_{i,ab}^*\xi\otimes e_{(a,b)},\qquad
+ \Omega=\frac1{ql}\sum_{i=1}^l J_i J_i^* .
+\]
+They satisfy $J_i^*J_j=E(W_iW_j^*)$. Thus
+\begin{equation}\label{4.6}
+ q\Tr\Omega^2=\frac{1+(l-1)|t|^2/d^2}{l}.
+\end{equation}
+The marginal $\sigma=\Tr_{\C^q}\Omega$ has eigenvalues $s_j^2/d^2$. To see this, $W_i=R_l(D_i\otimes I)$ for a unitary $D_i$ on the first $l$ sites. Right multiplication by $D_i$ preserves the Hilbert--Schmidt Gram matrix of the last-site blocks. Tracing out the first $l-1$ sites contributes a factor $d^{l-1}$. Hence $\sigma$ is the Gram matrix of the last-site blocks of the original $R$ divided by $d^2$, with the same eigenvalues as the normalized squared realignment.
+
+Projecting $\Omega$ orthogonally onto $I_q\otimes M_{d^2}$ gives $I_q\otimes\sigma/q$. Consequently $\Tr\sigma^2\le q\Tr\Omega^2$. Letting $l$ tend to infinity in \eqref{4.6} gives the upper bound in \eqref{4.5}. Since $\sum_j s_j^2=d^2$, Cauchy--Schwarz gives the lower bound and the rank estimate. Equality at $|t|=1$ forces all $s_j=1$. Conversely when all $s_j=1$, the map $H\mapsto\Tr_2(R(I\otimes H))$ is a Hilbert--Schmidt isometry, as its matrix is a realignment followed by an index permutation. Apply it to $H=I$.
+
+In general $T$ is normal by theorem~\ref{8}, and $R$ exchanges its spectral subspaces. On the tensor square of a single spectral subspace the restriction is unitary, satisfies the braid equation by restriction, and has partial trace $tI$ for its eigenvalue $t$. The mixed blocks make no contribution to that partial trace. Applying the scalar result to each restriction gives \eqref{4.4}.
+\end{proof}
+
+The rank estimate is sharp. On $V=\C^a\otimes\C^b$ the shuffled external product of $I$ on the $a$-dimensional factor and the flip on the $b$-dimensional factor has $t=a$, with $b^2$ nonzero Schmidt coefficients all equal to $a$. The distinction between the scalar hypothesis and the general bound is necessary. Realignment within a spectral block gives no information by itself about the realignment of a mixed crossing.
+
+\begin{corollary}\label{10}
+In a compatible twisted tower the constant coefficient of a unitary braid element is nonzero. In any local tensor realization on sites of dimension $d$, its modulus is at least $1/d$.
+\end{corollary}
+\begin{proof}
+In a local realization theorem~\ref{1} and \eqref{2.3} give $T=df(0)I$. Apply theorem~\ref{9}. For an abstract abelian tower a faithful local realization exists on $\C[H]$ by the twisted left regular action on one site and the diagonal character $\tau(g,-)$ on the next. Explicitly the first action sends $e_x$ to $\nu(g,x)e_{g+x}$. Distinct normal words have distinct shifts. Thus $|f(0)|\ge1/|H|$ even without a specified realization.
+\end{proof}

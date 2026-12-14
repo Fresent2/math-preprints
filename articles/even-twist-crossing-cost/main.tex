@@ -1,0 +1,850 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{jheppub}
+\usepackage{amsthm}
+\usepackage{mathtools}
+\usepackage{microtype}
+\usepackage{hyperref}
+\makeatletter
+\renewcommand{\@fpheader}{}
+\makeatother
+\renewcommand{\afterLogoSpace}{}
+\renewcommand{\afterProceedingsSpace}{\vspace*{1.1cm}}
+\renewcommand{\afterRuleSpace}{\vspace{24pt}}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,
+ pdfborder={0 0 0},pdfsubject={Conformal field theory and mathematical physics}}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{The cost of finite crossing on even twists}
+\author{Wentao Zeng}
+\preprint{13 December 2026}
+
+\abstract{How large must the four-point function become if all finite
+derivative tests are feasible on a spectrum that forbids a full
+solution? For nonintegral external dimension and positive even
+twists we prove a lower bound of $41/20$ on the exponential rate of
+the least central value, per derivative order. A polynomial of degree
+seven controls a family of contour integrals, including terms of
+arbitrarily high energy. In explicit examples in three and four
+dimensions an upper bound is $5+2\sqrt6$. We determine the exact
+optimal upper exponential rate for a related interpolation problem
+in which the matched Taylor coefficients must be consistent from
+one order to the next. The obstruction in that problem occurs at
+the complex fixed points of a cyclic permutation of the channels.}
+\keywords{Conformal Bootstrap, Conformal Field Theory, Mathematical Physics}
+\hypersetup{pdfauthor={Wentao Zeng},
+  pdftitle={The cost of finite crossing on even twists}}
+\input{mathchars.tex}
+\begin{document}
+\maketitle
+
+\section{Introduction}\label{sec:1}
+
+The finite derivative bootstrap \cite{RRTV,Review} asks for
+nonnegative weights on conformal blocks satisfying linear equations.
+At different orders one may choose completely different weights.
+When no full solution exists, can this freedom keep the value of
+the correlator small? We study this question in a setting where
+feasibility and the size of the solution can be treated separately.
+
+In integer dimension $d\geq3$ let $a\geq(d-2)/2$ be the dimension
+of an identical real scalar, $u=zw$, $v=(1-z)(1-w)$, and use
+\begin{equation}\label{1.1}
+ S_T=\{(\Delta,\ell)=(2t+\ell,\ell)\mid
+ \ell\in 2\mathbb Z_{\geq0},\quad t\in T+\mathbb Z_{\geq0}\},
+ \qquad T\geq1\ \text{integral}.
+\end{equation}
+Impose the unitarity bounds in addition, with the usual unitary
+quotient at shortening and only blocks defined for the identical
+pair. Normalize blocks by $g_{\Delta,\ell}(z,z)\sim z^\Delta$.
+For reduced correlators with identity coefficient one define
+\begin{align}
+ G&=1+\sum_{S_T} p_{\Delta,\ell}g_{\Delta,\ell},\qquad
+ p_{\Delta,\ell}\geq0,\nonumber\\
+ m_N&=\inf G(*)\quad\text{subject to}\quad
+ v^aG(u,v)-u^aG(v,u)=O_*(N+1).
+ \label{1.2}
+\end{align}
+Here $*=(1/2,1/2)$ in $z,w$ and $O_*(k)$ denotes a zero through
+degree $k-1$ at this point. We require finite central mass
+and integrable jets through the test order. Positive cubature
+\cite{BT} allows restriction to finite spectra without changing
+the infimum. An empty problem has value $+\infty$.
+
+\begin{theorem}\label{1}
+For any nonintegral $a$,
+\begin{equation}\label{1.3}
+ \liminf_{N\to\infty}m_N^{1/N}\ \geq\ 41/20 .
+\end{equation}
+For the following families every finite order admits a finite
+spectrum and
+\begin{equation}\label{1.4}
+ \limsup_{N\to\infty}m_N^{1/N}\ \leq\ 5+2\sqrt6 .
+\end{equation}
+The listed $a$ may in each case be increased by any nonnegative
+integer.
+\begin{center}
+\begin{tabular}{c|ccc}
+$d$&\multicolumn{3}{c}{$(T,a)$}\\ \hline
+$3$ & $(1,5/2)$ & $(2,9/2)$ & $(3,11/2)$\\
+$3,4$ & $(1,7/2)$ & $(3,13/2)$ & $(5,19/2)$
+\end{tabular}
+\end{center}
+\end{theorem}
+
+The lower bound holds for further restrictions on the support.
+It is uniform in the choice of witness at each order. For a
+full positive solution the even-twist condition would force $a$
+integral. In fact $(1-w)^a G(z,w)$ tends, for $w\uparrow1$,
+to $(z/(1-z))^a$ at real $0<z<1$ by crossing and the gap.
+The positive ordinary power expansion gives a normal family in
+the $z$ unit disc, so this limit must be holomorphic at zero.
+There is also a general lightcone obstruction
+\cite{FKPS,KZ,PQR,vR}. Neither argument quantifies finite
+feasibility.
+
+Our upper bound uses positive homogeneous solutions, with zero
+identity coefficient, to absorb a signed interpolation. The
+three-dimensional positivity inputs include the sign theorem of
+\cite{Lattice}. The interpolation matches the jets of one fixed
+function at all orders, a requirement absent from \eqref{1.2}.
+We show that \eqref{1.4} is sharp for that auxiliary problem.
+
+Use the radial maps \cite{HR,PRER}
+\begin{equation}\label{1.5}
+ r=\rho(z)=\frac{1-\sqrt{1-z}}{1+\sqrt{1-z}},\qquad
+ s=\rho(w),\qquad Z(r)=\frac{4r}{(1+r)^2},\qquad
+ r_*=\rho(1/2)=3-2\sqrt2 .
+\end{equation}
+Write $\|F\|_R=\sup_{|r|,|s|\leq R}|F(r,s)|$, with the
+radial arguments understood. Consider sequences $F_N$ holomorphic
+in a neighborhood of the closed unit bidisc, symmetric and invariant
+under $(r,s)\mapsto(-r,-s)$, with $F_N-1$ divisible by $(rs)^T$.
+They must satisfy crossing through degree $N$ and
+\begin{equation}\label{1.6}
+ F_{N+1}-F_N=O_*(N+1).
+\end{equation}
+There is no sign requirement on $F_N$.
+
+\begin{theorem}\label{2}
+For $2a$ an odd positive integer and any $T\geq1$,
+\begin{equation}\label{1.7}
+ \inf_{\{F_N\}}\limsup_{N\to\infty}\|F_N\|_1^{1/N}
+   = 5+2\sqrt6 .
+\end{equation}
+One sequence attains this value. For each $\varepsilon>0$ the
+same sequence has rate at most $5+2\sqrt6+\varepsilon$ on a
+sufficiently small fixed enlargement of the closed bidisc.
+\end{theorem}
+
+The two interpolation points are $(r_*,r_*)$ and its negative.
+Two-point extremal problems on the bidisc are related to the
+Green and Lempert functions \cite{KTZ}. Here the crossing equation
+also constrains the common germ. The proof uses explicit bounded
+rational functions for the construction and continuation along
+the complex diagonal for the obstruction.
+
+\section{An energy-dependent radius}\label{sec:2}
+
+We begin with a finite positive witness and write $M=G(*)$.
+In the ordinary and radial coordinates every block is a positive
+sum of monomials whose two exponents are integers at least $T$
+\cite{HR,PRER,PQR}. This follows by expanding the normalized
+Gegenbauer polynomials in angular Fourier modes and using the
+spin bound at each descendant level. Write $P_E$ for the central
+mass from radial monomials of total energy $E$, including $P_0=1$.
+The two exponents in a single monomial need not be comparable.
+
+At diagonal $z=w=(1+x)/2$, the ordinary monomials of
+$(4u)^{-a}G$ are proportional to $(1+x)^{e-2a}$ at energy $e$.
+For odd $j\leq N$ the integrated coefficient is zero. The negative
+part of $\binom{e-2a}{j}$ is bounded by $(2a)_j/j!$.
+Indeed this is immediate below zero in the upper argument, and
+between zero and $j-1$ the absolute product of the factors is
+at most $j!$. Thus its absolute integral against ordinary
+central mass is at most $2M(2a)_j/j!$. For even $j\geq2$ with
+$j+1\leq N$, use the same bound below $j-1$ in the upper argument.
+Above $j-1$ compare to the previous odd binomial for upper argument
+at most $2j$, and to the next odd one otherwise. The ratio is at
+most two in either range. Restoring the factor $(1+x)^{2a}$,
+whose coefficients are polynomially bounded, we obtain for any
+odd $L\leq N$
+\begin{equation}\label{2.1}
+ \sum_{E\geq0}P_E [x^L]U(x)^E\leq C_a M (1+L)^{C_a},
+ \qquad U(x)=\rho((1+x)/2)/r_*.
+\end{equation}
+The coefficients on the left are nonnegative. The equality of
+the diagonal expansions used here holds separately on every
+block. No bound at an off-center point has been assumed.
+
+\begin{lemma}\label{3}
+For $E\geq1$ and $L\geq1$ let $0<\sigma<1$ be the unique solution
+of
+\begin{equation}\label{2.2}
+ K=L(1+\sigma)/\sigma,\qquad
+ d_0=\sqrt{(1-\sigma)/2},\qquad E=K d_0.
+\end{equation}
+Then $1-\sigma\geq c/L^2$ and
+\begin{equation}\label{2.3}
+ [x^L]U(x)^E\ \geq\ c\,\sigma^2 L^{-3}
+                U(\sigma)^E\sigma^{-L}
+\end{equation}
+with an absolute positive constant.
+\end{lemma}
+\begin{proof}
+The right side $K d_0$ of the implicit equation decreases from
+infinity to zero. When $\sigma\geq1/2$ one has $K\leq3L$ and
+$d_0\geq1/(3L)$. Use Lagrange inversion,
+\[
+ [z^k]\rho(z)^E=\frac Ek\,4^{-k}\binom{2k}{k-E}\qquad(k\geq E).
+\]
+In the composition defining $U(x)^E$ retain only $k=\lceil K\rceil$.
+Its contribution after division by $U(\sigma)^E\sigma^{-L}$ is
+\begin{equation}\label{2.4}
+ \frac Ek\,
+ \mathbb P\{\mathrm{Bin}(2k,(1-d_0)/2)=k-E\}
+ \mathbb P\{\mathrm{Bin}(k,\sigma/(1+\sigma))=L\}.
+\end{equation}
+The two arguments differ from the respective means by at most one.
+Both probabilities are at least $c/k$. To see the uniformity,
+a mode has mass at least the reciprocal of one plus the number
+of trials. Here the two means and the two complementary means are
+bounded below by a positive constant. The consecutive probability
+ratios between each displayed argument and a mode are therefore
+bounded above and away from zero by the binomial formula.
+Finally $E/k\geq c/L$ and $k\leq3L/\sigma$. This proves
+\eqref{2.3}.
+\end{proof}
+
+The loss $\sigma^2$ is harmless if two extra derivatives are
+available. Allowing $\sigma$ to approach zero is necessary for
+energies arbitrarily large compared with the number of tests.
+
+\section{A contour bound for the identity coefficient}\label{sec:3}
+
+Use variables $\zeta=2z-1$, $\eta=1-2w$. For $0<\sigma<1$ let
+\[
+ \Gamma_\sigma=\{2Z(r)-1\mid |r|=\rho((1+\sigma)/2)\}.
+\]
+These simple curves enclose zero and $-1$ and exclude $1$.
+The minimum modulus on $\Gamma_\sigma$ is $\sigma$, by the
+positive Taylor series of $U$. Consider a real symmetric polynomial
+$P(X,Y)$ of degree $D\geq1$ with $P(-1,-1)\ne0$. Define
+\begin{equation}\label{3.1}
+ \mathcal M(P)=
+ \sup_{\substack{0<\sigma<1\\\zeta\in\Gamma_\sigma,\
+                             \eta\in-\Gamma_\sigma}}
+ \sigma^D |P(1/\zeta,1/\eta)|.
+\end{equation}
+
+\begin{proposition}\label{4}
+If $a$ is nonintegral, then
+\begin{equation}\label{3.2}
+ \liminf_{N\to\infty} m_N^{1/N}
+ \ \geq\
+ \left(\frac{|P(-1,-1)|}{\mathcal M(P)}\right)^{1/D}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Fix an integer $k>a+1$. Take $n\geq1$ maximal with
+$L=2nD+2k+3\leq N$. By crossing and $z,w$ symmetry the germ
+\[
+ (1-\zeta)^a(1+\eta)^a G
+\]
+is symmetric in $\zeta,\eta$ through degree $N$. Its double
+residue against
+\begin{equation}\label{3.3}
+ \frac{P(1/\zeta,1/\eta)^{2n}}{\zeta^k\eta^k}
+ \left(\frac1{1+\zeta}-\frac1{1+\eta}\right)d\zeta\,d\eta
+\end{equation}
+vanishes. Indeed this kernel is antisymmetric and the action at
+zero uses at most $2nD+2k-2$ derivatives.
+
+Consider first one nonidentity radial monomial, divided by its
+central value. Its factor $\rho(z)^i$ with $i\geq1$ cancels the
+pole at $\zeta=-1$. The other possible endpoint $\eta=-1$ is
+outside $-\Gamma_\sigma$. We may therefore deform the two small
+contours about zero to $\Gamma_\sigma,-\Gamma_\sigma$, using
+\eqref{2.2} for this monomial's energy $E$. The absolute
+contribution is at most
+\begin{equation}\label{3.4}
+ C_{a,k}(1+L)^{C_{a,k}}\mathcal M(P)^{2n}
+       U(\sigma)^E\sigma^{-2nD-2k}.
+\end{equation}
+Indeed the lengths and the remaining powers are bounded by fixed
+powers of $(1-\sigma)^{-1}$. For example $1-Z(r)=(1-r)^2/(1+r)^2$
+and $1-|r|\asymp\sqrt{1-\sigma}$ on the indicated circle.
+Equations \eqref{2.3} and \eqref{2.1} bound the sum of
+\eqref{3.4} against all central masses by
+$C(1+L)^C M\mathcal M(P)^{2n}$. Thus we deform each term using its
+own radius, without interchanging a complete OPE with a contour
+near the boundary.
+
+For the identity take $\sigma=1-L^{-2}$. The integral on the
+enlarged curves obeys the same final bound, since
+$\sigma^{-2nD-2k}$ is bounded. Moving the first contour has now
+enclosed a pole at $\zeta=-1$. Its contribution in absolute value
+is $2^a$ times the absolute residue at $\eta=0$ of
+\[
+ \eta^{-k}(1+\eta)^a P(-1,1/\eta)^{2n}\,d\eta .
+\]
+Open the contour along the negative cut. There is no large circle
+term by the choice of $k$. The absolute residue equals
+\begin{equation}\label{3.5}
+ \frac{|\sin\pi a|}{\pi}\int_1^\infty
+           t^{-k}(t-1)^a P(-1,-1/t)^{2n}\,dt .
+\end{equation}
+The even power removes cancellations. On $1\leq t\leq1+1/n$,
+for sufficiently large $n$, the absolute polynomial is at least
+$|P(-1,-1)|(1-C_P/n)$. Hence \eqref{3.5} is at least
+$c_{P,a,k} n^{-a-1}|P(-1,-1)|^{2n}$. Comparing with the bulk
+bounds and using $2nD/N\to1$ proves the result.
+\end{proof}
+
+The positive integral \eqref{3.5} is where nonintegrality
+enters. The polynomial in \eqref{3.3} will couple the two
+variables, allowing the opposite positions of their cuts to be
+used simultaneously.
+
+\subsection{A polynomial certificate}
+
+Take
+\begin{equation}\label{3.6}
+ P(X,Y)=\sum_{i+2j\leq7}c_{ij}\left(-\frac{X+Y}{2}\right)^i(XY)^j
+\end{equation}
+with the following rows in increasing $i$.
+\[
+\begin{array}{c|rrrrrrrr}
+ j=0&243&6504&-7050&-45384&50206&72947&-47019&6698\\
+ 1&5702&17765&-51324&8566&144195&-27718\\
+ 2&9861&681&-35754&48565\\
+ 3&3407&-6831
+\end{array}
+\]
+Then $P(-1,-1)=154260$ and
+\begin{equation}\label{3.7}
+ \mathcal M(P)\leq 154260\,(20/41)^7 .
+\end{equation}
+We give the finite coefficient test proving this inequality.
+Let $q^2=-2(1-\sigma)$ with $q$ imaginary, and put
+\begin{align*}
+ A(t)&=2-(1-\sigma)t^2-2qt,\\
+ B(t)&=2\sigma+(3+\sigma)t^2+2qt.
+\end{align*}
+On $\Gamma_\sigma$ the variable $1/\zeta$ equals
+$A(t)/B(t)$, with $t=\tan(\arg r/2)$ for the positive imaginary
+choice of $q$. For example set $d_0=\sqrt{(1-\sigma)/2}$ and
+$r=(1-d_0)(1+\mathrm it)/((1+d_0)(1-\mathrm it))$.
+Then $q=2\mathrm i d_0$ and
+$A(t)(8r-(1+r)^2)=B(t)(1+r)^2$.
+Use simultaneous conjugation to take $t\geq0$, and parametrize
+$1/\eta$ by $-A(\epsilon h)/B(\epsilon h)$, $h\geq0$,
+$\epsilon=\pm1$. Set $C=B(t)B(\epsilon h)$ and
+\[
+ D=2^7 C^7 P\left(A(t)/B(t),-A(\epsilon h)/B(\epsilon h)\right).
+\]
+Bars denote $q\mapsto-q$. Reduce the integer polynomial
+\begin{equation}\label{3.8}
+ (154260\cdot20^7\cdot2^7)^2(C\overline C)^7
+       -41^{14}\sigma^{14}D\overline D
+\end{equation}
+by $q^2=-2(1-\sigma)$. For either sign the result has 13364
+nonzero monomials in $\sigma,t,h$, of individual degrees $42,28,28$.
+
+On the cube $0\leq\sigma,t,h\leq1$ take the six orders
+$0\leq x\leq y\leq z\leq1$ of these variables and substitute
+$(x,y,z)=(abc,bc,c)$. For the three other regions take each
+of $t,h$ in $[0,1]$ or $[1,\infty)$ with at least one in the
+second interval. Invert each large variable, multiplying by its
+new variable to power 28. On each resulting cube remove the
+monomial common to all terms. For each variable of remaining
+degree $m$ replace every power $x^i$ by
+\begin{equation}\label{3.9}
+ x^i(1+x)^{m-i}.
+\end{equation}
+This maps the verification to the nonnegative orthant.
+The array operation in each variable sends $a_i$ to
+$\sum_{i\leq j}\binom{m-i}{j-i}a_i$ at index $j$.
+If any coefficient is negative, bisect the corresponding cube
+in cyclic variable order starting with the first variable.
+In orthant coordinates these two substitutions are $x=y/(2+y)$
+and $x=1+2y$, with the first denominator cleared by $(2+y)^m$.
+Stop each branch when every coefficient is nonnegative.
+Across the eighteen regions this gives 63 terminal boxes of
+maximum depth six, with 5821109 strictly positive entries and all
+remaining entries zero. This proves \eqref{3.7}, including
+the limiting angular endpoints. With proposition~\ref{4}
+it proves \eqref{1.3}.
+
+For a shorter test giving the lower bound two, use degree three
+and the two rows $(-789,749,3669,1905)$ and $(159,2406)$.
+In \eqref{3.8} replace seven by three, fourteen by six,
+$154260$ by $8099$, and the ratio $41/20$ by $2/1$ throughout
+the construction. The degree in either angle variable is then
+twelve. The same procedure takes 29 terminal boxes of maximum
+depth three.
+
+\section{A signed interpolant with a prescribed gap}\label{sec:4}
+
+\subsection{A local solution}
+
+Write
+\[
+ w_0=1,\qquad w_1=u,\qquad w_2=u/v,\qquad
+ W=w_0+w_1+w_2,\qquad \alpha_i=w_i/W .
+\]
+The function $W^a$ satisfies crossing near $*$, with the positive
+real branch. To enforce a larger gap take
+\begin{equation}\label{4.1}
+ F=W^a\sum_{i=0}^2\alpha_i^T
+          \sum_{j=0}^{T-1}\binom{a-T}{j}(\alpha_i-1)^j .
+\end{equation}
+Both channel permutations permute the $\alpha_i$, while $W$
+transforms with the weight of an external scalar of dimension
+one. Hence $F$ satisfies crossing near $*$. Near $r=s=0$ the
+$i=0$ term is one up to $O((rs)^T)$ and the other two terms
+are divisible by $(rs)^T$. We will interpolate the quotient
+$(F-1)/(rs)^T$. The power of $W$ in this construction leads to
+a pair of complex divisors. The next step places each divisor
+at a fixed value of a bounded holomorphic function.
+
+\subsection{Two bounded functions}
+
+Let
+\begin{equation}\label{4.2}
+ b=r_*^2,\qquad p=(2-\sqrt3)^2,\qquad
+ \delta=\frac{p+b}{1+pb}=5-2\sqrt6,\qquad
+ B(y)=\frac{y-b}{1-by}.
+\end{equation}
+Use $Q=rs$, $V=(r-s)/2$ and define
+\begin{align}
+ D(V)&=(1-Q+2V)^2+16Q,\nonumber\\
+ A(V)&=1+pQ+\tfrac13(p-pQ-2)V,\nonumber\\
+ \Psi(V)&=p\left(D(V)/A(V)-1\right).
+ \label{4.3}
+\end{align}
+The factorization is
+\begin{equation}\label{4.4}
+ W=\frac{D(V)D(-V)}{(1-r^2)^2(1-s^2)^2}.
+\end{equation}
+
+\begin{lemma}\label{5}
+The two rational functions $\Psi(\pm V)$ are holomorphic on a
+neighborhood of the closed unit bidisc, with modulus at most one
+on the bidisc. They both restrict to $r^2$ on $s=r$.
+\end{lemma}
+\begin{proof}
+Here $|A-1|\leq p+2/3<1$, and the diagonal identity follows
+from $p^2-14p+1=0$. On the distinguished boundary write
+$Q=e^{2i\theta}$ and $V=i e^{i\theta}t$ with $|t|\leq1$ real.
+Expansion gives
+\begin{align*}
+ |A|^2-p^2|D-A|^2
+ =\frac{2t^2}{9}\big(&22p+2+2(245p-17)\cos(2\theta)\\
+                    &+(72-1008p)t^2-2(156p-12)t\sin\theta\big).
+\end{align*}
+The bracket is at least $4656\sqrt3-8064>0$ by bounding each
+nonconstant term in absolute value. Apply the maximum principle
+in both variables.
+\end{proof}
+
+In particular all four coordinates
+\begin{equation}\label{4.5}
+ B(r^2),\qquad B(s^2),\qquad B(\Psi(V)),\qquad B(\Psi(-V))
+\end{equation}
+vanish at both interpolation points and have modulus at most
+one on the closed bidisc. The last two encode the factors in
+\eqref{4.4} by the identity
+\begin{equation}\label{4.6}
+ D(V)=\frac{p+b}{p}A(V)\frac{1+B(\Psi(V))/\delta}
+                                 {1+b B(\Psi(V))}.
+\end{equation}
+
+\subsection{Independent variables and interpolation}
+
+Treat the last two entries of \eqref{4.5} temporarily
+as independent complex variables $Y_+,Y_-$. In \eqref{4.4}
+replace each $D(\pm V)$ using \eqref{4.6} with $Y_\pm$ in
+place of $B(\Psi(\pm V))$. Denote the logarithm of the resulting
+expression by $\mathcal L$, using separate principal logarithms
+of the factors in the displayed products and quotients. On
+\begin{equation}\label{4.7}
+ |B(r^2)|,\ |B(s^2)|,\ |Y_+|,\ |Y_-|<\delta
+\end{equation}
+we have $|r|,|s|<2/5$, by inversion of $B$. Thus
+$|A(\pm V)-1|<1/3$ and $|bY_\pm|<1/100$. The imaginary part of
+$\mathcal L$ has absolute value less than $2\pi$. Indeed the two
+numerator factors $1+Y_\pm/\delta$ contribute at most $\pi$
+together, and the other argument bounds sum to at most
+$2\arcsin(1/3)+2\arcsin(1/100)+4\arcsin(4/25)<\pi$.
+
+Put $\lambda=a-T$ and
+\[
+ R(L)=\frac{e^{\lambda L}\displaystyle\sum_{j=0}^{T-1}
+                     \binom{\lambda}{j}(e^{-L}-1)^j-1}{(e^L-1)^T}.
+\]
+This is holomorphic on $|\operatorname{Im}L|<2\pi$, since the
+numerator vanishes to order at least $T$ at zero. In particular
+the following lift of the quotient is holomorphic on
+\eqref{4.7},
+\begin{align}
+ \mathcal H={}&\left(\frac{w_1+w_2}{rs}\right)^T R(\mathcal L)
+ +\sum_{i=1}^2 \left(\frac{w_i}{rs}\right)^T e^{\lambda\mathcal L}
+ \sum_{j=0}^{T-1}\binom{\lambda}{j}(w_i e^{-\mathcal L}-1)^j .
+ \label{4.8}
+\end{align}
+The factors $w_i/(rs)$ for $i=1,2$ are regular across both axes.
+Restoring $Y_\pm=B(\Psi(\pm V))$ near the positive interpolation
+point gives $\mathcal L=\log W$ and
+$\mathcal H=(F-1)/(rs)^T$. Lifting the quotient before truncation
+preserves the gap exactly.
+
+Separate the two parities in $r$ and $s$ at fixed $Y_\pm$.
+The four parts are
+\[
+ r^i s^j H_{ij}\big(B(r^2),B(s^2),Y_+,Y_-\big),\qquad i,j=0,1,
+\]
+with $H_{ij}$ holomorphic on the polydisc of radius $\delta$.
+Indeed \eqref{4.7} contains the axes in each single variable,
+since $b<\delta$. The odd parts divide holomorphically, and the
+even parts descend to the squares. Truncate all four Taylor series
+at total degree $N$. Restore the four variables \eqref{4.5},
+multiply the sum by $(rs)^T$ and add one. Call the result $F_N$.
+The simultaneous sign reversal of the radii and their interchange
+both permute the lifted coordinates, preserving the sum after
+truncation. Equivalently one can average over these permutations,
+since the same prescription matches the appropriate branch at
+both points.
+
+Every omitted term vanishes through degree $N$ at $*$. For any
+$0<\sigma<\delta$ and $\epsilon>0$ take a sufficiently small
+fixed enlargement of radius $R>1$ on which all four rational
+coordinates have modulus at most $1+\epsilon$. Cauchy's estimate
+gives
+\begin{equation}\label{4.9}
+ \|F_N\|_R\leq C_{\sigma,\epsilon}(1+N)^4
+           \big((1+\epsilon)/\sigma\big)^N .
+\end{equation}
+This proves the upper estimate of theorem~\ref{2}.
+The constructed sequence is independent of $\sigma,\epsilon$.
+
+\section{An obstruction at the complex fixed points}\label{sec:5}
+
+We prove the reverse inequality of theorem~\ref{2}. Assume
+a sequence satisfying \eqref{1.6} has
+$\|F_N\|_1\leq C L^N$ with $1<L<1/\delta$. The difference
+$E_N=F_{N+1}-F_N$ vanishes to order $N+1$ at both points by
+simultaneous sign symmetry.
+
+\begin{lemma}\label{6}
+The functions $F_N$ converge normally on an open neighborhood of
+the diagonal $r=s$, $|r|<R$ for some $R>2-\sqrt3$.
+\end{lemma}
+\begin{proof}
+Set $m=(r+s)/2$, $n=(r-s)/2$. On $|m|\leq A<1$ the coefficient
+of $n^j$ in $E_N$ has modulus at most $C' L^N(1-A)^{-j}$,
+and at $m=\pm r_*$ has zeros of order at least $N+1-j$ for
+$j\leq N$. Divide out the corresponding Blaschke products for
+the disc of radius $A$. For $|m|\leq R<A$, the bound gains a
+factor $\Delta^{N+1-j}$, with
+\[
+ \Delta=\sup_{|m|\leq R}
+ \left|\frac{(m/A)^2-(r_*/A)^2}{1-(r_*m/A^2)^2}\right|.
+\]
+As $A\uparrow1$ and $R\downarrow2-\sqrt3$ this tends to
+$\delta$, the maximum being attained at imaginary $m$.
+Choose $A,R$ with $L\Delta<1$. On $|n|\leq(1-A)\Delta/2$
+the terms through $N$ sum to $O((L\Delta)^N)$ and the remaining
+terms obey the same bound by the geometric series. This proves
+normal convergence by summing differences.
+\end{proof}
+
+Let $G$ be the resulting holomorphic function in the $z,w$ variables
+near the diagonal in
+\[
+ \mathcal D=\{z\mid |\rho(z)|<R\}.
+\]
+It is symmetric, has $G(0,w)=1$ near zero, and obeys the
+identical-pair permutation on the diagonal neighborhood as a germ
+at each point. Its Taylor coefficients at $*$ satisfy all crossing
+equations by \eqref{1.6}. Locally it is holomorphic in $u,v$
+even along $z=w$. In the midpoint and difference variables of $z,w$,
+symmetry gives a series in the midpoint and the squared difference,
+which are polynomial in $u,v$.
+
+Here are the covering facts needed for continuation. The pair
+permutation $z\mapsto z/(z-1)$ preserves $\mathcal D$ by $r\mapsto-r$.
+We may take $R$ just above $2-\sqrt3$, so
+$\mathcal D\subset\{\operatorname{Re} z<1\}$. For example at the
+threshold the maximum real part on $|r|=2-\sqrt3$ is $2/3$,
+by the formula for $Z$. Then $\mathcal D\cap(1-\mathcal D)$
+is connected. In the strip $0<\operatorname{Re}z<1$ the quantity
+$(1+|1-z|)/|z|$ decreases with the real part at fixed imaginary
+part. Membership in $\mathcal D$ means that this quantity exceeds
+$(R+R^{-1})/2$, by $1/z=(2+r+r^{-1})/4$. Move horizontally to
+$\operatorname{Re}z=1/2$ and vertically to $1/2$ to stay in the
+overlap. Thus crossing holds as an analytic identity along the
+whole overlap, with the branches continued from the real interval.
+
+The six permutation images of $\mathcal D$ cover the Riemann
+sphere. Indeed permutation of $|z|,|1-z|,1$ followed by rescaling
+puts any point in $|z|\leq1$, $\operatorname{Re}z\leq1/2$.
+There $(1+|1-z|)/|z|\geq2$ since $|1-z|\geq |z|$.
+The two equality points are $e^{\pm i\pi/3}$, fixed by a
+three-cycle. They are included precisely because $R>2-\sqrt3$.
+
+Now set $q=2a$ and take homogeneous coordinates
+$(\alpha,\beta,\gamma)$ in the complex projective plane.
+The line $\alpha+\beta+\gamma=0$ has coordinates
+$(z,1-z,-1)$. In the patch over $\mathcal D$ consider the
+holomorphic expression of degree $2q$
+\begin{equation}\label{5.1}
+ \mathcal P(\alpha,\beta,\gamma)
+    =(\beta\gamma)^q
+       G\big((\alpha/\gamma)^2,(\beta/\gamma)^2\big)
+\end{equation}
+in the $u,v$ arguments of $G$. It is defined on a neighborhood
+of this part of the line. Exchange of $\beta,\gamma$ preserves
+it by the pair permutation. Exchange of $\alpha,\beta$ preserves
+it on the overlap by crossing, since the local square roots along
+the line are $z,1-z$. These identities give a symmetric holomorphic
+section of degree $2q$ on a neighborhood of the entire line.
+For clarity, the subgroup generated by the pair permutation
+preserves the first patch, and every other permutation is the
+crossing transposition preceded and followed by members of that
+subgroup. The preceding overlap check thus suffices for gluing
+as germs along the line.
+
+This section must be a homogeneous polynomial. In linear coordinates
+$(X,Y,H)$ with the line given by $H=0$, the coefficient of $H^j$
+is holomorphic and homogeneous of degree $2q-j$ in $(X,Y)\ne0$.
+On the projective line it is a polynomial for $j\leq2q$ and zero
+otherwise, by the two usual affine charts. Consequently
+\eqref{5.1} is a polynomial even in $\alpha$ and, by
+permutation, in all three variables. But near $\alpha=0$ on
+the line, its restriction to the whole local divisor $\alpha=0$
+is $(\beta\gamma)^q$ by the identity condition. This polynomial
+is odd in $\beta$ for odd $q$, a contradiction. This proves
+theorem~\ref{2}.
+
+The proof uses the matching of consecutive jets in an essential
+way. A bound on the central values in \eqref{1.2} alone would
+give neither that matching nor the required boundary norm estimate.
+
+\section{Positive blocks and the upper bound}\label{sec:6}
+
+\subsection{A coefficient bound for the interpolant}
+
+We give the estimates connecting the norm in
+theorem~\ref{2} to positive spectra. In four dimensions
+use $x=1/z-1/2$, $y=1/w-1/2$,
+$K_j(x)=z^j{}_2F_1(j,j;2j;z)$ and $K_0=1$. Write
+$[f,g]=f(y)g(x)-f(x)g(y)$. For a symmetric function $U$ with
+no identity define
+\[
+ d_{h,t}(U)=[K_{t-1}(x)K_h(y)](x-y)U,\qquad h=t+\ell.
+\]
+By the determinant formula \cite{DolanOsborn,DO2} the block
+weight is $(\ell+1)d_{h,t}$.
+
+\begin{lemma}\label{7}
+Suppose $U$ is symmetric, invariant under simultaneous sign change
+and divisible by $(rs)^T$, and is holomorphic through a bidisc of
+radius $R>1$. Its four-dimensional expansion is supported on $S_T$
+and satisfies
+\begin{equation}\label{6.1}
+ 4^{h+t-2}|d_{h,t}(U)|\leq C_R\|U\|_R/\sqrt{ht}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The coefficient of $K_k$ in $r^i$, $i\geq1$, $k\geq1$, equals
+\[
+ 4^{-k}[r^{k-i}](1-r^2)
+   \sum_{j=0}^{k-1}\frac{C_j C_{k-1-j}}{C_{k-1}}r^{2j},
+ \qquad C_j=\binom{2j}{j}.
+\]
+Indeed the coefficient of $K_k$ is the large-$x$ coefficient at
+$x^{-1}$ after multiplication by $P_{k-1}(2x)/C_{k-1}$, with
+$P_j$ the Legendre polynomial. This follows by orthogonality
+under the residue pairing for the Casimir
+$\partial_x(x^2-1/4)\partial_x$. Substitute
+$x=(r+r^{-1})/4$ and factor the Legendre generating function.
+For contributing indices $j\leq(k-1)/2$ the ratio is at most
+$C/\sqrt{j+1}$. Since $(j+1)(i+1)\geq c k$, this proves
+the bound $C4^{-k}\sqrt{(i+1)/(k+1)}$, including the trivial
+constant cases. On a slightly smaller bidisc of radius greater
+than one the norm of $(x-y)U$ is at most $C_R\|U\|_R$.
+Apply Cauchy's estimate and sum the product of the two bounds.
+The minimum power is at least $T-1$ in each variable after
+multiplication, and the total parity is odd. This gives the
+claimed support.
+\end{proof}
+
+Thus a homogeneous crossing solution $Q_T$ with
+\begin{equation}\label{6.2}
+ 4^{h+t-2}d_{h,t}(Q_T)\geq c/\sqrt{ht}
+ \quad(t\geq T,\ \ell\ \text{even})
+\end{equation}
+suffices. Take $U=F_N-1$ and add $C_R'\|U\|_R Q_T$ to $F_N$.
+The signed coefficients converge normally by absolute domination
+by $Q_T$, so the formal expansion represents the function.
+The resulting positive expansion obeys \eqref{1.2} with central
+value $O_R(1+\|U\|_R)$. Apply cubature \cite{BT} and
+\eqref{4.9}. The estimate survives restriction to
+three dimensions by positivity of the reduction coefficients
+\cite{Hogervorst,Lattice}.
+
+\subsection{Four-dimensional examples}
+
+For $T=1,3,5$ take $a=(3T+4)/2$ and let
+\begin{equation}\label{6.3}
+ Q_T=\left(\frac{u}{\sqrt v}\right)^T
+ \big(1+u^2+(u/v)^2+C(u+u/v+u^2/v)\big),\qquad
+ C=\begin{cases}1,&T=1,3,\\ 2/11,&T=5.\end{cases}
+\end{equation}
+Both permutations follow by substitution. To verify
+\eqref{6.2}, put $f_j=(x^2-1/4)^{-j/2}$, $g_j=x f_j$.
+The determinant $(x-y)Q_T$ is the sum
+\begin{align*}
+ [f_T,g_T]+(2+C)[f_{T+2},g_{T+2}]
+ +[f_{T+4},g_{T+2}]-[f_{T+2},g_{T+4}]-2C[f_T,g_{T+2}].
+\end{align*}
+The odd indices belong to $f$ and the even ones to $g$.
+For odd $k\geq T$, even $l\geq T-1$, put
+\begin{align*}
+ A&=k(k-1),& B&=l(l-1),\\
+ X&=4(A-T(T-1))/T^2,& Y&=4(B-(T-1)(T-2))/T^2.
+\end{align*}
+The coefficient of $[K_k,K_l]$ relative to that in $[f_T,g_T]$
+is
+\begin{equation}\label{6.4}
+ R=1+XY\left(2+\frac{4(A-B-2T-2)}{(T+2)^2}\right)+CY(X-2).
+\end{equation}
+This follows by applying the one-variable Casimir to $f_T,g_T$.
+For explicit normalizations write $c_i=4^{-i}C_i$. Then
+\begin{align*}
+ 4^{2i}[K_{2i+1}]f_1&=c_i^2/c_{2i},&
+ 4^{2i}[K_{2i}]g_1&=\frac{4i-1}{2i-1}c_i^2/c_{2i}.
+\end{align*}
+These identities follow from the same Legendre residue, using
+the arcsine average of $1/(x-\xi/2)$ for $f_1$.
+Raising $T$ by two multiplies the respective coefficients by
+$X,Y$. On the indicated ranges the scaled coefficients at $T$
+are at least $c/\sqrt{k+1}$ and $c/\sqrt{l+1}$.
+
+It remains to check the sign on reordering the two slots.
+For $k>l$ substitute $(k,l)=(T+2i+2j,T-1+2i)$ into $R$.
+For $k<l$ substitute $(k,l)=(T+2i,T+1+2i+2j)$ into $-R$.
+Expand each polynomial in $\binom{i}{m}\binom{j}{n}$ by taking
+forward differences at zero, $m+n\leq6$. For all three rows
+the first polynomial has constant one, twenty positive
+coefficients including that constant, and the rest zero.
+The second has respective constants $15,71/9,13/275$ and
+twenty-two positive coefficients, the rest zero. This gives
+\eqref{6.2}. Normal convergence follows from the positive
+ordinary expansion and convergence of \eqref{6.3} on the
+positive diagonal below one.
+
+\subsection{The three-dimensional thresholds}
+
+Here we detail the additional comparison needed when the positive
+solution itself is available only after angular cancellations.
+We use the branching formula and sign estimates of \cite{Lattice}.
+Put $D(H,U)=4^{H+U-2}d_{H,U}$ and $c_j=4^{-j}\binom{2j}{j}$,
+$N_j=j c_j$. At target $t,\ell$ denote the three-dimensional
+coefficient by $p_{t,\ell}^{(3)}$. For $n=t-b$, $J=n+\ell$,
+$h=t+\ell$, $\Delta=t+h$, one has
+\begin{gather}
+ 4^{\Delta-2} c_\ell p_{t,\ell}^{(3)}
+ =\sum_{b=0}^{t-T} w_b\,\mathcal A_b,\qquad
+ \mathcal A_b=\sum_{j=0}^{n-T}Z_j m_{b,j}D(J+j,n-j),\nonumber\\
+ Z_j=\frac{(2\ell+1)c_\ell c_j}{(2\ell+2j+1)c_{\ell+j}},\qquad
+ m_{b,j}=\frac{N_{J+j} N_{n-1-j} N_h N_{t-1}}
+                  {N_J N_{n-1} N_{h+j} N_{t-1-j}},\nonumber\\
+ w_0=1,\qquad
+ \frac{w_b}{w_{b-1}}=\frac{4(h-b)^2}{4(h-b)^2-1}
+ \frac{(2b-1)(\Delta-1-b)}{b(2\Delta-3-2b)} .
+ \label{6.5}
+\end{gather}
+Use $m_{b,j}=1$ on either axis. One has $Z_j\leq c_j$ and
+$0\leq m_{b,j}\leq1$. For the latter bound, the ratio
+$N_{J+j} N_{n-1-j}/(N_J N_{n-1})$ increases with $n$ at fixed
+$\ell,j$, since $N_{i+1}/N_i=(i+1/2)/i$ has decreasing logarithm
+with positive second derivative. This includes the zero endpoint.
+Moreover $w_{b+1}/w_b$ is bounded above by a constant and below
+by $1/2$ whenever used. Hence the unsigned majorant
+\eqref{6.1} costs at most
+\begin{equation}\label{6.6}
+ C_R\|U\|_R\sum_{j=0}^{n-T}
+ \frac{1}{\sqrt{(j+1)(J+j)(n-j)}}
+ \leq C'_R\|U\|_R/\sqrt{J}
+\end{equation}
+in the angular sum at each $b$.
+
+For $T=1,3$ use instead the homogeneous functions
+\begin{equation}\label{6.7}
+ Q_T^{(3)}=(u/\sqrt v)^T(1+u+u/v).
+\end{equation}
+We spell out which signs from \cite{Lattice} are needed.
+At $n=T$ the endpoint alone gives at least $c/\sqrt J$.
+At even $n>T$ the first entry is positive and all remaining
+entries together are nonnegative. This first entry is
+$\gtrsim J^{3/2}/\sqrt n$ from the one-variable coefficients above,
+since the even slot $g_T$ is multiplied by
+$8(J(J-1)-(T-1)(T-2))/T^2-1$. At odd $n>T$ the angular sum
+is nonnegative except possibly for $T=3,\ell=0$.
+Pair every such odd $n>T$ with $n-1$, the next radial summand.
+In the nonexceptional cases the even contribution already
+covers both bounds in \eqref{6.6} up to a constant.
+
+For the exceptional pairs the angular sum is greater than
+$-3|D(n,n)|/10$. The even first entry divided by $|D(n,n)|$
+is
+\[
+ \frac{(n-3)(2n-5)(2n-3)}{4n(n-2)^2}.
+\]
+It exceeds $3/5$ for $n\geq9$ and tends to one. After weighting,
+a fixed positive fraction of the even first entry remains.
+For $n=5,7$ the same conclusion follows from the positive
+pair margins in \cite{Lattice}, separately at $b=0$ and uniformly
+at $b\geq1$. In particular at $n=5,b=0$ the margin relative to
+$|D(n,n)|$ is at least $632/316305$. Thus the full positive
+coefficient majorizes the reduced absolute bound with a uniform
+constant.
+
+For $T=2$ the solution is
+$(u/\sqrt v)^3(7/9+u+1/u+v+1/v+u/v+v/u)$. Its difference
+from $Q_3^{(3)}$ satisfies the four-dimensional bound
+\eqref{6.2}. Indeed relative to $[f_3,g_3]$ the signed
+factor for $k\geq3,l\geq2$ is $4(A-B)/9-1/(2A)$ before
+reordering. It has the sign of $k-l$ and absolute value bounded
+away from zero. For $k=1$ the term is $-2[f_1,g_3]$ before
+reordering. The positivity of $Q_3^{(3)}$ completes this case.
+
+Finally multiplication of a homogeneous positive solution by
+$1+u^j+(u/v)^j$ for positive integral $j$ increases $a$ by $j$
+and retains the original coefficients as lower bounds. To see
+positivity, tensor the two radial scalar pair states for each
+pair of exchanged modules and decompose under the diagonal
+conformal generators. The primary projections give squared
+scalar pair couplings. Ordinary powers add, so no lower powers
+can occur. This proves all the upper bounds of
+theorem~\ref{1}.
+
+\section{Conclusion}\label{sec:7}
+
+The contour test controls arbitrarily high energies using only
+derivatives that have entered the finite problem. Its lower bound
+is independent of any choice of homogeneous solution. For the
+upper bound, such a solution supplies exactly the positivity
+needed to absorb a signed approximation. The interpolation
+constant $5+2\sqrt6$ is fixed by the continuation of a single
+germ around the three channels. The unrestricted optimization
+allows this germ to change at every order. Whether the least
+central mass has a root limit, and whether it can grow more slowly
+than the optimal rate of the interpolation problem, remain open.
+\input{references.tex}
+\end{document}

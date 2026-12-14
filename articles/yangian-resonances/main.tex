@@ -1,0 +1,1014 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{jheppub}
+\usepackage{amsthm,mathtools,booktabs,microtype}
+\usepackage{hyperref}
+\makeatletter
+\renewcommand{\@fpheader}{}
+\makeatother
+\renewcommand{\afterLogoSpace}{}
+\toccontinuoustrue
+\renewcommand{\beforetochook}{\vspace{2.2em}\thispagestyle{empty}}
+\renewcommand{\afterTocRuleSpace}{\clearpage}
+\setcounter{tocdepth}{1}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,
+ pdfborder={0 0 0}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\La}{\Lambda}
+\newcommand{\calR}{\mathcal R}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calO}{\mathcal O}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\gl}{\mathfrak{gl}}
+\newcommand{\sll}{\mathfrak{sl}}
+\newcommand{\ann}{\operatorname{ann}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1.1em}
+\raggedbottom
+\title{Extensions at Yangian resonances}
+\author{Wentao Zeng}
+\preprint{12 December 2026}
+
+\usepackage{tikz}\usetikzlibrary{arrows.meta,decorations.markings}
+\abstract{Which extension classes occur when a Yangian intertwiner
+loses rank? We give a finite linear test for the full first extension
+group between two finite-dimensional simple modules of the type A
+Yangian at a fixed central character. A mixed RTT coefficient recovers
+the entire off-diagonal series from its second mode, modulo scalar
+normalization. In the tensor square of the eight-dimensional
+$(2,1,0)$ evaluation module at separation one we compute the
+first extension matrix on all five constituents. Their sixteen
+arrows have fifty-four composable pairs whose Yoneda products span
+a space of dimension eighteen. The three paths from head to socle
+have exactly one relation. We determine what the opposite action in
+a Smith basis recovers, and construct two generically simple families
+with identical primitive intertwiners and different special fibres.
+A separate naturality argument gives uniqueness of the interchange
+at every parameter when one factor is an irreducible evaluation
+module.}
+\keywords{Yangians, extensions, tensor products, Jantzen filtrations}
+\hypersetup{pdfauthor={Wentao Zeng},
+  pdftitle={Extensions at Yangian resonances}}
+\input{mathchars.tex}
+\begin{document}
+\maketitle
+\section{Introduction}
+
+What does a double zero of a scalar unitarity factor say about the
+extension between the layers of a tensor product? The order bounds
+the length of a filtration. Even the list of elementary divisors
+leaves open the space in which a gluing class lies, and the
+compatibility of several such classes. In the smallest adjoint example
+there are three routes from a simple head to a simple socle. An
+arrow diagram of the tensor product alone does not decide how many
+of their Yoneda products are independent.
+
+The adjoint rational intertwiner is known
+\cite{Stronks,DahiyaMukhin}. The three layers, the submodule lattice
+and the vector--evaluation specializations used below were worked
+out in \cite{Base}. We give checks with Young tensors and use these
+modules as inputs. The lattice construction belongs to the theory of
+monoidal Jantzen filtrations \cite{FujitaHernandez}. On the quantum
+affine side, real modules control heads and socles \cite{KKKO}, and
+self-extensions detect features of prime representations \cite{CMY}.
+Passage between Yangians and quantum loop algebras involves spectral
+hypotheses \cite{GTL}. We work with the additive RTT relations
+throughout. A related use of the real-module argument for Yangian
+skew modules appears in \cite{Lax}.
+
+The essential step is to solve a linear equation with one free
+spectral variable. It gives an injective map on extension data,
+including the trace modes after the centre has been treated.
+It also explains when two different scalar normalizations force
+splitting. For the five constituents we find a doubled complete
+bipartite graph with four loops. We determine \emph{all} linear
+relations among its quadratic products, with no assertion that the
+products generate the full second extension group. The resulting
+relation between the three routes fixes the indecomposable
+three-layer gluing with all six adjacent arrows nonzero.
+
+The dimension $18$ below measures products through the five specified simple modules. The calculation of the full second extension group in~\cite{WZ11} gives two additional classes at the diagonal endpoints.
+
+\section{Recovering the off-diagonal series}
+
+For $N\geq 2$ put $Y=Y(\gl_N)$ over $\C$. Write $T(z)$ for the
+auxiliary matrix, $X_{ij}(z)=T_{ji}(z)=\sum_{p\geq0}X^p_{ij}z^{-p}$
+and $X^0_{ij}=\delta_{ij}\id$. Our unbraided vector matrix is
+$r(x)=x\id+P$. The coefficient relations are
+\begin{equation}\label{2.1}
+ [X^{p+1}_{ij},X^q_{kl}]-[X^p_{ij},X^{q+1}_{kl}]
+       +X^p_{il}X^q_{kj}-X^q_{il}X^p_{kj}=0,\qquad p,q\geq0 .
+\end{equation}
+In particular $G_{ij}=X^1_{ij}$ acts as $E_{ij}\in\g=\gl_N$.
+Write $B=X^2$. The tensor action is the ordered product of the
+$T$ matrices on $\C^N\otimes M_1\otimes M_2$. Thus for evaluations
+$L_\lambda(0),L_\mu(s)$ with Lie matrices $A,D$ on the two sites,
+extended by identities, one has
+\begin{equation}\label{2.2}
+ G=A+D,\quad B_{ij}=sD_{ij}+\sum_k A_{kj}D_{ik},\qquad
+ X_{ij}(z)=\delta_{ij}\id+\frac{G_{ij}}z+\frac{B_{ij}}{z(z-s)} .
+\end{equation}
+No division by $s$ is used. Reversing the two actions interchanges
+$A,D$ in the sum, leaving $sD$ unchanged in fixed site labels.
+The interchange map includes the flip. For the convention
+$\id-P/u$ use $T(-u)$, reversing the order of the auxiliary basis
+to compare highest weights. If $h_i(z)$ are the diagonal
+eigenvalues on a vector annihilated by $X_{ij}(z)$ for $i<j$, we use
+\begin{equation}\label{2.3}
+ h_i(z)/h_{i+1}(z)=P_i(z+1)/P_i(z),\qquad P_i\ \text{monic}.
+\end{equation}
+The reversed convention takes $P_{N-i}^{\rm std}(u)=
+(-1)^{\deg P_i} P_i(1-u)$.
+
+Fix the entire quantum determinant $d(z)$ as a scalar series.
+Let $\mathcal C_d$ be the finite-dimensional modules over this central
+quotient. The centre and special Yangian factorization
+\cite{MNO,Molev2007} identifies it with the finite-dimensional
+$Y(\sll_N)$ category. The identification fixes the scalar ambiguity
+by the product of $N$ shifts with arguments $z,\ldots,z+N-1$.
+For first extensions the answer in all modules over the quotient
+is identical, since the middle object is finite-dimensional. Over
+$Y$ itself different central characters split by generalized
+eigenspaces. At the same character a central off-diagonal block
+is a homomorphism of the endpoints. Thus for distinct simples it
+vanishes. For a simple $S$ the unrestricted self-extension space
+is the direct sum of the fixed-centre answer and
+$z^{-1}\C[[z^{-1}]]$, acting by $f(z)X_S(z)$. Indeed the induced
+logarithmic determinant variation is
+\begin{equation}\label{2.4}
+                  f(z)\longmapsto\sum_{j=0}^{N-1}f(z+j).
+\end{equation}
+The map is triangular with diagonal $N$. An extension over a further
+quotient injects into the corresponding first extension group and
+must annihilate the additional ideal.
+
+Choose simple endpoints $S,Q$ in $\mathcal C_d$, using the same
+model if they are isomorphic. We use the order
+$0\to S\to E\to Q\to0$. The Lie centre acts as a scalar by the first
+determinant coefficient, so the sequence splits over $\g$. Write
+$Z_{ij}(z):Q\to S$ for its upper-right entry. Then
+$Z^0=Z^1=0$, and the $p=0$ relations say that every $Z^q$ is
+equivariant. Put
+\[
+ H=\Hom_\g(Q,S),\qquad
+ M=\Hom_\g(\sll_N,\Hom(Q,S)),\qquad m=\dim M.
+\]
+Identify $M$ with arrays of auxiliary trace zero by evaluating on
+$E_{ij}-\delta_{ij}\id/N$. Thus $Z=Z^\circ+\delta W$ with
+$W\in H[[z^{-1}]]$, where $\delta W$ has entries $\delta_{ij}W$.
+The second determinant coefficient gives $W^2=0$. For $S=Q$ work
+temporarily modulo scalar variations of order at least three,
+choosing $W$ traceless on $S$ at every order. This is a triangular
+gauge since $X^0=\delta\id$. Write $H_0$ for the resulting trace-zero
+subspace, and $H_0=H$ if $S\ne Q$. After solving RTT, subtract the
+unique scalar variation given by \eqref{2.4} to return to
+$\mathcal C_d$. The two gauges have identical $Z^2$.
+
+\begin{theorem}\label{1}
+After a common scalar twist make $X_S$ rational and write
+$X_Q=fX'_Q$ with $X'_Q$ rational and $f(\infty)=1$.
+If $f\notin\C(z)$ then $\Ext^1_{\mathcal C_d}(Q,S)=0$, with the
+central character transported by the twist. Otherwise the following
+finite linear test computes the full group. For $Y\in M$ solve
+\begin{equation}\label{2.5}
+ \big((\mathcal P-z\mathcal B)Z(z)\big)_{ij,kl}
+   = X_{S,kl}(z)Y_{ij}-Y_{ij}X_{Q,kl}(z)
+\end{equation}
+in $M\oplus\delta H_0$, with the operators on an array $U$ given by
+\begin{align*}
+ (\mathcal P U)_{ij,kl}
+   &= B_{S,ij}U_{kl}-U_{kl}B_{Q,ij}
+      +G_{S,il}U_{kj}-U_{il}G_{Q,kj},\\
+ (\mathcal B U)_{ij,kl}&=\delta_{jk}U_{il}-\delta_{il}U_{kj}.
+\end{align*}
+Retain the consistent solutions with
+$Z=z^{-2}Y+O(z^{-3})$ satisfying the full off-diagonal RTT
+identity. Divide their initial data $Y$ by
+\begin{equation}\label{2.6}
+        \{B_S U-U B_Q:U\in H\}.
+\end{equation}
+There are at most $m-\dim H+\delta_{S,Q}$ independent classes.
+\end{theorem}
+
+\begin{proof}
+The scalar presentations follow from the highest-weight classification
+\cite{CP96,Rational,Molev2007}. For clarity, one factor
+$z-a$ at node $i$ in \eqref{2.3} is realized by the evaluation of
+$\La^i\C^N$ at $a$. The tensor highest vector has the product
+eigenvalues. The simple quotient of its cyclic submodule realizes
+the required ratios and has rational entries because the full
+tensor product does. A scalar series restores the last eigenvalue.
+This gives rationality up to a twist without assuming that the
+extensions are evaluation modules.
+
+Sum the upper-right entries of \eqref{2.1} for $p=1$ over $q$
+with weights $z^{-q}$. Equivariance turns the commutator with $G$
+into $\mathcal B$, proving \eqref{2.5}. Use unknowns
+$W$ and $zZ^\circ$. At infinity the linear operator is
+\[
+     (W,U)\longmapsto \mathcal P(\delta W)-\mathcal B U .
+\]
+Summing $k=l$ kills $\mathcal B U$ and the two mixed Lie terms,
+leaving $N(B_{S,ij} W-W B_{Q,ij})$. A Lie intertwiner commuting
+with $B$ commutes with all modes. Indeed, assuming this through
+mode $q$, the $(1,q)$ relation determines the commutators for the
+traceless part of the next mode, since $\sll_N$ is perfect.
+The determinant coefficient of order $q+1$ contains the auxiliary
+trace of that mode plus products of lower modes.
+The equal central character gives the remaining commutator.
+Schur's lemma now gives $W=0$ in $H_0$. Finally $\mathcal B U=0$
+forces $U=0$. This proves the asserted injectivity at infinity.
+
+Choose a nonsingular set of rows there. Its inverse is rational
+and regular at infinity. For rational endpoints the candidate $Z$
+is uniquely determined by $Y$ and rational. All consistency tests,
+including the two-variable RTT test, are finite polynomial
+coefficient comparisons after clearing common denominators at
+infinity. A passing array defines an actual triangular action, and
+\eqref{2.4} gives the prescribed centre. Changing the Lie
+splitting by $U$ changes $Y$ by \eqref{2.6}. Its kernel on $H$
+has dimension $\delta_{S,Q}$ by the preceding induction. This
+proves the quotient and bound.
+
+If $f$ is nonrational, the same inverse gives
+$Z=Z_a+fZ_b$ with both terms' coefficients $Z_a,Z_b$ rational
+and regular at infinity. In the full extension matrix write
+$X_E(w)=A(w)+f(w)D(w)$ accordingly. The diagonal of $A$ consists
+of $X_S,0$, and $A_{kl}(\infty)=\delta_{kl}e$ where
+$e=\left(\begin{smallmatrix}\id&W_a(\infty)\\0&0\end{smallmatrix}\right)$.
+The RTT identity is linear in $X_E(w)$ with the other argument
+held formal. The terms with $A(w)$ and $D(w)$ satisfy it separately.
+Indeed $1,f(w)$ stay independent over $\C((z^{-1}))(w)$, as is
+seen by clearing denominators and taking Laurent coefficients in
+$z$. The coefficient of $w$ at infinity in the identity with $A(w)$
+says $[X_{E,ij}(z),e]=0$. This idempotent splits the extension.
+\end{proof}
+
+The rationality condition on $f$ itself is decidable from rational
+lifts. The quotient $d_S/d'_Q$ must be a product
+$\prod_{j=0}^{N-1}f(z+j)$. On each finite set of divisor points
+modulo translation by $\Z$, division of the Laurent polynomial of
+multiplicities by $1+x^{-1}+\cdots+x^{1-N}$ gives the only possible
+divisor of $f$. Integral finite support and total degree zero suffice,
+since the value at infinity fixes the constant. This is a splitting
+test. No converse about linkage is required.
+
+\section{Interchange at all parameters}
+
+The leading braided intertwiner is especially useful when one tensor
+factor is an evaluation. Generic simplicity criteria and pole sets
+address related questions \cite{NazarovTarasov2002,Molev2002Irreducibility,GautamWendlandt}.
+We give the argument for the Hom space at the exceptional points as
+well. It uses the self-interchange idea of \cite{KKKO,Lax}, with an
+explicit naturality check for the Yangian.
+
+\begin{theorem}\label{2}
+Let $A$ be any finite-dimensional irreducible evaluation and $D$
+any finite-dimensional simple $Y$-module. At every relative
+parameter the first nonzero braided coefficient $r:A\otimes D\to
+D\otimes A$ spans the Hom space. Its image is the simple head of
+$A\otimes D$ and the simple socle of $D\otimes A$.
+\end{theorem}
+
+\begin{proof}
+A scalar twist of $D$ affects both tensor actions equally, so we
+can take its matrix to be rational. For $A=L_\lambda(a)$ subtract
+$\lambda_N$ from every weight, shift the centre to $a-\lambda_N$
+and multiply the matrix by $1+\lambda_N/(z-a)$. Hence it suffices
+to treat polynomial $A$. The one-dimensional case is immediate.
+
+We detail the natural maps used in taking leading coefficients.
+For a vector evaluation of centre $b$ crossing a module $U$ on its
+right, the unbraided rational operator is $T_U(b)^{-1}$. This follows
+by moving $T_U(b)$ in RTT to the other side. The map is natural in
+$U$, including for submodules, and
+$(T_U T_{U'})(b)^{-1}=T_{U'}(b)^{-1}T_U(b)^{-1}$.
+For a standard tableau of shape $\lambda$ take vector centres
+$b_i=b-c_i$, with $c_i$ the column minus the row of box $i$.
+In forward tableau order its Young image is the evaluation of
+centre $b$. Indeed the successive partial products on this image
+satisfy
+\[
+ \prod_{i\uparrow}(x+c_i+P_{0i})
+       =\Big(\prod_{i=2}^{|\lambda|}(x+c_i)\Big)
+                         (x+\textstyle\sum_i P_{0i}),
+\]
+by $P_{0i}P_{0j}=P_{0j}P_{ij}$ and the Jucys--Murphy eigenvalues.
+
+The product of $T_{U,i}(b_i)^{-1}$, in increasing order from left to
+right, preserves this Young image. For distinct generic arguments
+the inverse RTT identity moves $r_{ij}(b_i-b_j)$ from the right of
+the two inverse factors to the left, reversing their order.
+Move the longest reversal product in this way and specialize its
+regularized Young fusion value \cite{Poulain2017,Molev2023}.
+The ratios $1+P_{ij}/(b_i-b_j)$ have precisely the content signs
+of the orthogonal idempotent. Coincident contents are specialized
+by the tableau fusion limit before varying $b$. The inverse factors
+are regular for generic $b$. This proves restriction, naturality
+and the tensor identity for the resulting braided map
+$R_{A(b),U}$. In particular no choice of scalar for subquotients is
+involved.
+
+At $b=a$ the leading coefficient of $R_{A(b),A(a)}$ is a nonzero
+scalar times the identity, since $A(a)^{\otimes2}$ is simple by the
+noncrossing criterion \cite{Molev2002Irreducibility}. In the other
+sign convention both weights become $-w_0\lambda$, so their two
+sets coincide. Let $f:A\otimes D\to D\otimes A$ be any intertwiner.
+Use naturality for $f$ and the tensor identity on
+$A(b)\otimes A(a)\otimes D$. Taking the coefficient at the sum
+of the two leading orders gives
+\begin{equation}\label{3.1}
+ (f\otimes\id_A)(\id_A\otimes r)
+     =(r\otimes\id_A)(\id_A\otimes f).
+\end{equation}
+This coefficient identity holds even if one composite vanishes.
+
+Write $r(a'\otimes d)=\sum_i r_i d\otimes E_i a'$ in a basis
+of $\End A$, and likewise for $f$. Then $f_i r_j=r_i f_j$ for all
+$i,j$. The sum of the images of $r_i$ is $D$ and their common
+kernel is zero. To see this, for a submodule of $D\otimes A$ the
+span of its $D$ coefficients is a submodule of $D$. In degree $p$
+the coproduct is the sum of the two individual modes and products
+of lower modes. Applying it and taking coefficients proves the
+assertion inductively. The same induction shows that
+$\{d:A\otimes d\subset U\}$ is a submodule for
+$U\subset A\otimes D$. Apply these facts to $\im r$ and $\ker r$.
+Consequently $L(\sum_j r_j d_j)=\sum_j f_jd_j$ is well defined,
+since any ambiguity is killed by every $r_i$. We have
+$f=(L\otimes\id_A)r$. Commuting with the tensor action on $\im r$
+and inducting once more on the degree shows that $L$ commutes
+with every mode on the span of its $D$ coefficients, hence on $D$.
+It is scalar.
+
+For $U\subset A\otimes D$ a submodule, naturality at the same order
+gives $A\otimes rU\subset U\otimes A$. If $rU\ne0$, contraction on
+the last $A$ and the preceding submodule argument give $U=A\otimes D$.
+Thus $\ker r$ is the unique maximal submodule. For nonzero
+$U'\subset D\otimes A$, naturality gives
+$(r\otimes\id_A)(A\otimes U')\subset U'\otimes A$. The $D$
+coefficients of $U'$ span $D$, so $\im r\subset U'$. This proves
+both assertions about the image.
+\end{proof}
+
+For comparison, one can impose all matrix equations without using
+the sliding argument. Use fixed tensor labels, take the full Lie
+commutant and impose $F B=B^{\rm op} F$ from \eqref{2.2}.
+For $\La^2 V\otimes\Sym^2 V$ in dimensions $3,4$ there are two
+unknowns and two maximal minors proportional to $s+1,s$.
+With $N=3$, put $W=L_{(2,1,0)}$. For its tensor product with
+$\La^2 V,\Sym^2 V,W$ the commutants have dimensions $3,4,8$.
+The following maximal nonzero minors, each given up to a nonzero
+constant, suffice in the three cases.
+\[
+\begin{array}{c|lll}
+ \La^2 V &(s+1)(s+3)&s(s+3)&s(s+2)\\
+ \Sym^2 V &(s-1)(s+1)(s+2)&s(s+1)(s+2)&s^3\\
+ W &(s+1)^2(s+3)&s(s+1)(s+2)&s
+\end{array}
+\]
+Their gcd in each row is one. The independent polynomial checks
+use all multiplicity coordinates, including the two adjoint copies.
+Hom dimension one is compatible with a reducible tensor product.
+
+\section{Filtrations and constituent labels}
+
+Let $\calO=\C[[t]]$, where $t$ measures distance from a spectral
+point. For free lattices $M,N'$ with an intertwiner $F:M\to N'$
+invertible over $\C((t))$, use the decreasing filtration
+\begin{equation}\label{4.1}
+ J_F^p=\frac{(M\cap t^p F^{-1}N')+tM}{tM}.
+\end{equation}
+A primitive map has minimum Smith exponent zero. If $F'F=t^d$
+up to a unit and both maps are primitive, the maximum exponent
+is $d$. Diagonalizing over $\calO$ shows that $J^p_F$ consists of
+the reductions of the source basis vectors of exponent at least
+$p$. Dividing $F$ on lifts by $t^p$ gives
+$\operatorname{gr}^p_F\simeq\operatorname{gr}^{d-p}_{F'}$,
+independently of the lift in the complementary quotient. This
+is the two-factor lattice construction in \cite{FujitaHernandez}.
+Nonprimitive scalar factors would shift the indices.
+
+For $V(0)\otimes L_\lambda(s)$ write $C=\sum E_{ij}\otimes
+\rho_\lambda(E_{ji})$. By Pieri's rule and the quadratic Casimir
+it acts on the channel $P_c$ of an addable box by its content $c$.
+Equivalently the last Jucys--Murphy element gives
+$CP_c=cP_c$. The primitive unbraided interchange is
+\[
+ F(s)P_c=\prod_{c'\ne c}(s-c')P_c.
+\]
+This follows from the vector inverse above. In the original
+ordering $B_{ij}=sG_{ij}+(C-s)A_{ij}$. Between any two distinct
+channels some $P_c A_{ij}P_{c'}$ is nonzero. The coefficients on
+$L_\lambda$ of the second channel span that irreducible Lie
+module, and all matrix units on $V$ are available. At $s=c$
+the other channels therefore form a simple submodule and the
+quotient is the $c$ channel. If there are at least two channels
+the extension is nonsplit and
+$J^1_F=\operatorname{rad}=\operatorname{soc}$, $J^2_F=0$.
+For one channel $F=\id$ and the module is simple. These calculations
+also establish simplicity off the indicated points.
+
+For $W(0)\otimes W(s)$ the primitive polynomial in fixed site labels
+has degree three, leading coefficient $\id$, and
+\begin{equation}\label{4.2}
+ F(s)P_W F(-s)P_W=(9-s^2)(s^2-1)^2\id .
+\end{equation}
+Here $P_W$ exchanges the two eight-dimensional spaces. The
+identity uses the polynomial with its common factor removed
+\cite{Base}. To specify a reproducible calculation, on each triple
+of vector slots take the image of
+$(1+P_{12})(2-P_{13}-P_{23})/6$, with contents $(0,1,-1)$.
+In the nine crossings use $r_{i,3+j}(s+c_i-c_j)$, increasing $i$
+and decreasing $j$ in the written product. Restrict to the two
+images, divide the gcd of all polynomial entries, and fix the
+leading coefficient. Multiplication gives \eqref{4.2} and
+$F(s)B=B^{\rm op}F(s)$. These tests take place before specialization.
+
+The following table identifies the constituents at the two positive
+points. We write $z_j=z+j$. Lie dimensions within braces denote
+distinct summands in the indicated order. Their highest weights
+for dimensions $1,8,10,\overline{10},27$ are respectively
+$(2,2,2),(3,2,1),(4,1,1),(3,3,0),(4,2,0)$.
+\[
+\begin{array}{cclll}
+\toprule
+s&\text{symbol}&\g\text{ dimensions}&P_1&P_2\\
+\midrule
+1&A&8&z_{-1}&z_1\\
+ &O&1&1&1\\
+ &C_+&10&z_{-1}zz_1&1\\
+ &C_-&\overline{10}&1&z_{-1}zz_1\\
+ &D&\{27,8\}&zz_1&zz_{-1}\\
+\midrule
+3&U&\{1,8\}&z_1&z_{-3}\\
+ &V'&\{27,10,\overline{10},8\}&z_{-2}z_1&zz_{-3}\\
+\bottomrule
+\end{array}
+\]
+Every row has the central series of the corresponding tensor
+product. At $-s$ replace $z$ by $z+s$ throughout, including in the
+central series, and reverse the head and socle. For each row one
+finds the Lie highest lines by the kernels of $G_{12},G_{23}$.
+The maximal weight line is killed by $B_{ij}$ for $i<j$.
+If $B_{ii}$ acts there by $b_i$ and the weight is $\lambda$, the
+diagonal numerators over $z(z-s)$ are
+$z(z-s)+\lambda_i(z-s)+b_i$. This gives the table by \eqref{2.3}.
+For instance the row $A$ has numerators
+$z z_2,z_{-1}z_2,z_{-1}z_1$.
+
+Here are further details of the finite calculation and the resulting
+filtrations. In the two-dimensional space of highest vectors of
+weight $(3,2,1)$ take a nonzero image of $P_W F(-s)P_W$ and any
+vector not killed by $F(s)$. Complete all highest lines by lowering.
+The first of these copies of $8$ belongs to the bottom and the
+second to the top. In this basis the dimensions of the successive
+quotients of \eqref{4.1}, starting at exponent zero, are
+\[
+\begin{array}{c|rrr|l}
+s&0&1&2&\text{order from bottom to top}\\ \hline
+ 1&35&21&8&A,\quad O\oplus C_+\oplus C_-,\quad D\\
+-1&8&21&35&D,\quad O\oplus C_+\oplus C_-,\quad A\\
+ 3&55&9&0&U,\quad V'\\
+-3&9&55&0&V',\quad U
+\end{array}
+\]
+Indeed the indicated top is a complement to $\ker F(s)$ and
+the indicated bottom is the image of the opposite polynomial.
+Equation \eqref{4.2} then fixes the remaining exponents.
+In each diagonal block the Lie decomposition is multiplicity free.
+Testing whether some $B_{ij}$ links two summands gives both
+directions between the two summands of $D$ and of $U$. In $V'$ it
+gives all directed pairs except the two between $10$ and
+$\overline{10}$. Hence each named module is simple. At separation
+one in either direction there are no blocks between distinct middle
+summands and all six adjacent blocks are nonzero. They cannot be
+removed by a Lie splitting since adjacent constituents have disjoint
+Lie types. At separation three the common adjoint type requires
+the splitting test below.
+
+By theorem~\ref{2} the top and bottom are simple head and
+socle. At separation one every proper submodule lies in the radical
+and every nonzero submodule contains the socle. Their interval is
+the Boolean lattice on the three distinct middle simples. Including
+zero and the whole module there are ten submodules. The adjacent
+arrows force the radical of the radical to be the bottom and the
+second socle to be the radical. Consequently, for both lengths
+$\ell=2,3$,
+\begin{equation}\label{4.3}
+     J_F^j=\operatorname{rad}^j=\operatorname{soc}^{\,\ell-j},
+                    \qquad 0\le j\le\ell .
+\end{equation}
+Here $\operatorname{soc}^0=0$. Replacing the transverse parameter
+by its $k$th power multiplies the Smith exponents by $k$, introducing
+repeated steps when $k>1$.
+
+\section{First extensions and quadratic products}
+
+\begin{theorem}\label{3}
+In the order $A,O,C_+,C_-,D$ at $s=1$ the matrix with entries
+$\dim\Ext^1_{\mathcal C_d}(Q,S)$ in row $S$, column $Q$ is
+\begin{equation}\label{5.1}
+ \begin{pmatrix}
+ 1&1&1&1&0\\
+ 1&0&0&0&1\\
+ 1&0&1&0&1\\
+ 1&0&0&1&1\\
+ 0&1&1&1&1
+ \end{pmatrix}.
+\end{equation}
+The matrix at $s=3$ in the order $U,V'$ is
+$\left(\begin{smallmatrix}2&1\\1&1\end{smallmatrix}\right)$.
+Common translation gives the same answers for the corresponding
+labels at negative separation.
+\end{theorem}
+
+\begin{proof}
+We provide the rank and lift calculation. All ranks here and below
+are exact over $\mathbb Q$, unchanged over $\C$. For $Y=Z^2$,
+$L=(Z^3)^\circ$ in $M$, use the $(1,2)$ coefficient
+\begin{equation}\label{5.2}
+       (\mathcal P Y)_{ij,kl}
+          -B_{S,kl}Y_{ij}+Y_{ij}B_{Q,kl}-(\mathcal B L)_{ij,kl}=0 .
+\end{equation}
+Let $r$ be its rank in the $2m$ columns. Since $\mathcal B$ is
+injective on $M$, theorem~\ref{1} bounds the answer by
+$2m-r-\dim H+\delta_{S,Q}$. The three matrices $m,\dim H,r$ in
+the order of \eqref{5.1} are
+\[
+\begin{pmatrix}2&1&1&1&3\\1&0&0&0&1\\1&0&1&0&2\\1&0&0&1&2\\3&1&2&2&6\end{pmatrix},
+\quad
+\begin{pmatrix}1&0&0&0&1\\0&1&0&0&0\\0&0&1&0&0\\0&0&0&1&0\\1&0&0&0&2\end{pmatrix},
+\quad
+\begin{pmatrix}3&1&1&1&5\\1&0&0&0&1\\1&0&1&0&3\\1&0&0&1&3\\5&1&3&3&10\end{pmatrix}.
+\]
+For $U,V'$ they are respectively
+$\left(\begin{smallmatrix}4&6\\6&16\end{smallmatrix}\right)$,
+$\left(\begin{smallmatrix}2&1\\1&4\end{smallmatrix}\right)$ and
+$\left(\begin{smallmatrix}5&10\\10&28\end{smallmatrix}\right)$.
+
+For reproducibility, enumerate matrix units $S_a Q_b^*$ of
+weight $\epsilon_1-\epsilon_N$ in $\Hom(Q,S)$. Take the common
+kernel of the simple raising operators
+$G_{S,i,i+1}X-XG_{Q,i,i+1}$. Each basis vector is $Y_{1N}$
+of a unique adjoint copy. Lowering gives every $Y_{ij}$ by
+$G_{S,kl}Y_{ij}-Y_{ij}G_{Q,kl}
+=\delta_{li}Y_{kj}-\delta_{kj}Y_{il}$ with $\sum_iY_{ii}=0$.
+Weight zero in the same kernel gives $H$. For each basis array
+insert $(Y,0),(0,Y)$ in \eqref{5.2}. Stack all $N^4$ blocks,
+keeping independent rows by rational elimination. This computes the
+displayed ranks without using the arrows of the tensor product.
+
+Every off-diagonal unit in the answer has a representative
+\begin{equation}\label{5.3}
+                   Z(z)=Y/[z(z-s)] .
+\end{equation}
+For adjacent blocks take the corresponding block of $B$ in the
+Lie basis above. For the reverse direction take a projected null
+vector of \eqref{5.2} outside \eqref{2.6}. In each case
+substitution of \eqref{5.3} gives zero. In particular at
+separation three the single Lie intertwiner between the two modules
+has a nonzero coboundary and adjoining the actual block increases
+the rank from one to two. To exhibit one of the smaller classes,
+identify the underlying $A$ with the traceless matrices times
+$\det^2$, and $O$ with $\det^2$. Up to normalization the block
+$O\to A$ sends
+\[
+            1\longmapsto \frac{E_{ij}-\delta_{ij}\id/3}{z(z-1)}
+                \quad\text{in entry }ij.
+\]
+Equivariance fixes the array up to scalar. Its $(1,3)$ entry is
+nonzero and $H=0$. The reverse spectral point has a nonzero
+$O\to D$ block, landing in the adjoint Lie type of $D$ with
+denominator $z(z+1)$.
+
+For every positive diagonal entry use simultaneous translation
+$X(z-a)$ and restore the centre. In degree two its derivative is
+\begin{equation}\label{5.4}
+       G_{ij}-\delta_{ij}\gamma\id,\qquad
+       \gamma\id=N^{-1}\sum_kG_{kk}.
+\end{equation}
+For computation it suffices to add $-\gamma z^{-2}X$ to the
+derivative, then use \eqref{2.4} in higher orders. For $U$
+one more independent array is required. We specify the lift
+algorithm, also used below. Set $t'=1/z$. For endpoints
+\eqref{2.2} compute successively, for $p\ge2$,
+\begin{equation}\label{5.5}
+ \mathcal P Z^p-\mathcal B (Z^{p+1})^\circ
+     =s^{p-2}\big(B_{S,kl}Y_{ij}-Y_{ij}B_{Q,kl}\big)_{ij,kl}.
+\end{equation}
+In this formula $Z^p=(Z^p)^\circ+\delta W^p$. The constant matrix on
+$(W^p,(Z^{p+1})^\circ)$ has independent columns by the proof of
+theorem~\ref{1}. Solve independent rows, recording the
+remaining residuals. The state $((Z^p)^\circ,s^{p-2}Y)$ now evolves
+by a constant matrix $J$ in dimension $2m$. Test $W^2=0$ and
+the residuals on the first $2m$ states. Cayley--Hamilton suffices.
+If $K$ is the output map for $Z^p$ and $v=(Y,Y)$, the candidate
+is $t'^2 K(1-t'J)^{-1}v$. For $U$ the first independent lift
+beyond translation and coboundaries can be taken with denominator
+$1-4t'-t'^2/9+28t'^3/3$.
+
+For clarity, the final test for each candidate is independent of
+the recurrence. Put all diagonal and upper blocks over one
+denominator of constant term one. Substitute the numerator
+matrices into \eqref{2.1}, taking the coefficients past their
+degree to be zero. This is exact because the two-variable relation
+is homogeneous in the two series separately. All upper-right
+entries vanish for $0\le p,q\le$ the maximum numerator degree.
+For splitting, start with all $\dim S\dim Q$ entries of an
+unknown map, impose the diagonal weights and every Lie root
+equation, and append the proposed second modes to its coboundary
+matrix. In each case the rank gain is the stated number of classes.
+This proves attainment of every upper bound. The accompanying
+certificates give the independent rows, bases, numerators and
+denominators for these finite computations.
+\end{proof}
+
+Figure~\ref{fig:1} distinguishes the gluing of the product from
+the extension spaces that are available for the same five vertices.
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small}]
+\foreach \i in {0,1}{
+\begin{scope}[xshift=\i*6.9cm]
+ \node (d\i) at (0,1.25) {$D$};
+ \node (a\i) at (0,-1.25) {$A$};
+ \node (p\i) at (-1.8,0) {$C_+$};
+ \node (o\i) at (0,0) {$O$};
+ \node (m\i) at (1.8,0) {$C_-$};
+ \foreach \j in {p,o,m}{
+  \ifnum\i=0
+    \draw[->] (d\i)--(\j\i);
+    \draw[->] (\j\i)--(a\i);
+  \else
+    \draw[<->] (d\i)--(\j\i);
+    \draw[<->] (\j\i)--(a\i);
+  \fi
+ }
+\end{scope}
+}
+\draw[->] (d1) edge[loop right,min distance=5mm] (d1);
+\draw[->] (a1) edge[loop right,min distance=5mm] (a1);
+\draw[->] (p1) edge[loop left,min distance=5mm] (p1);
+\draw[->] (m1) edge[loop right,min distance=5mm] (m1);
+\node at (0,-2.05) {Tensor product at $s=1$};
+\node at (6.9,-2.05) {First extensions at fixed centre};
+\end{tikzpicture}
+\caption{The left panel records the adjacent nonsplit blocks.
+On the right an arrow $Q\to S$ represents a basis element of
+$\Ext^1(Q,S)$ among these five vertices. The singlet has no loop.}
+\label{fig:1}
+\end{figure}
+
+For calibration the same calculation gives the following complete
+two-vertex answers for the vector products. The first module in
+each row is the bottom. An entry $d:[P_1,P_2]$ records dimension
+and polynomials, with one polynomial for $N=2$. Both off-diagonal
+dimensions are one. The last column gives the two diagonal
+dimensions in order.
+\[
+\begin{array}{ccrlll}
+\toprule
+N&\lambda&s&\text{bottom}&\text{head}&\text{diagonal}\\
+\midrule
+2&(1)& 1&1:[1]&3:[zz_{-1}]&(0,1)\\
+ &   &-1&3:[zz_1]&1:[1]&(1,0)\\
+3&(1)&1&3:[1,z]&6:[zz_{-1},1]&(1,1)\\
+ &   &-1&6:[zz_1,1]&3:[1,z_1]&(1,1)\\
+3&(1,1)&1&1:[1,1]&8:[z,z_{-1}]&(0,1)\\
+ &     &-2&8:[z,z_2]&1:[1,1]&(1,0)\\
+3&(2,1)&2&9:[1,zz_{-2}]&15:[zz_{-1},z_{-2}]&(2,1)\\
+ &     &0&18:[zz_1,z]&6:[1,zz_1]&(2,1)\\
+ &     &-2&21:[zz_3,z_2]&3:[z_3,1]&(1,1)\\
+\bottomrule
+\end{array}
+\]
+On the diagonal for the final three bottom modules, the rank data
+$(m,\dim H,r)$ are $(4,2,5)$, $(5,2,7)$ and $(5,2,8)$ in that order.
+The additional
+lifts for the first two have denominators
+$1-8t'/3+4t'^2/9+16t'^3/9$ and $1+2t'/3$.
+These results allow arbitrary extensions. Already for a single
+nontrivial evaluation the adjusted translation \eqref{5.4} cannot
+satisfy the original evaluation ideal, since its first mode is zero
+and the second is nonzero.
+
+\begin{theorem}\label{4}
+Use the five vertices of \eqref{5.1}, with parts
+$\{A,D\}$ and $\{O,C_+,C_-\}$. There are bases of the arrow lines
+$x_{ij}\in\Ext^1(j,i)$ and loops $\ell_i$ given by the normalized
+translation, with $\ell_O=0$, such that all relations among products
+of two arrows, including loops, are spanned by
+\begin{align}
+ \ell_i^2&=0,\qquad x_{ij}x_{ji}=0,\qquad
+ \ell_i x_{ij}+x_{ij}\ell_j=0, \nonumber\\
+ \sum_{j\ \mathrm{in\ the\ other\ part}}x_{ij}x_{jk}&=0
+             \qquad (i\ne k\ \text{in the same part}).
+ \label{5.6}
+\end{align}
+The products span a subspace of dimension $18$ in the direct sum
+of the second extension groups.
+\end{theorem}
+
+\begin{proof}
+A sum of products with intermediate vertices $j$ vanishes precisely
+when the two adjacent collections lift to a triangular three-block
+action. Indeed take the direct sum of the intermediate objects,
+put the weights on one of the two collections, and use the connecting map of the first short exact sequence.
+It takes the second extension to their Yoneda product. Exactness
+means precisely that the latter extension lifts through the middle
+object of the first. This criterion uses only finite
+middle terms. Choose a Lie splitting of the flag, changing its
+adjacent splittings to the specified representatives. All adjacent
+first modes vanish. Thus the missing corner in degree two has trace
+zero by the determinant condition. For adjacent second modes
+$U^j,V^j$ and coefficients $a_j$, its $(1,2)$ equation is
+\eqref{5.2} plus the array
+\begin{equation}\label{5.7}
+ \sum_j a_j (U^j_{ij'}V^j_{kl}-U^j_{kl}V^j_{ij'})
+\end{equation}
+in auxiliary indices $i,j',k,l$. Here vertex indices have been
+suppressed on $U,V$ except for the intermediate vertex. This
+necessary equation does not impose a pole restriction on the
+missing corner.
+
+We give the normalization and rank details. Number the vertices
+$0,1,2,3,4$ in the order of \eqref{5.1}. Take the six
+downward representatives from the tensor product. Choose the
+first projected null vector of \eqref{5.2} on each reverse line
+using the rational basis in the certificates. For intermediate
+vertices $1,2,3$ multiply $x_{j0}$ by $1,1/3,-1/3$ respectively
+and $x_{4j}$ by $-8,-1/10,1/20$. The following table gives the
+projection of the kernel of the augmented matrix to the path
+coefficients. In the table $p$ is the number of paths for the
+indicated ordered endpoints.
+\[
+\begin{array}{lcc}
+\toprule
+\text{endpoints}&p&\text{projected kernel}\\
+\midrule
+ \text{same vertex }A,O,C_+,C_-,D&4,2,3,3,4&\C^p\\
+ i\ne k\ \text{in }\{A,D\}&3&\C(1,1,1)\\
+ i\ne k\ \text{in }\{O,C_+,C_-\}&2&\C(1,1)\\
+ \text{opposite parts with }O&1&\C\\
+ \text{opposite parts without }O&2&\C(1,1)\\
+\bottomrule
+\end{array}
+\]
+To reproduce the projection, append one column \eqref{5.7}
+per path to the $2m$ columns of \eqref{5.2}, eliminate the
+first $2m$ unknowns and take the nullspace on the remaining
+columns. For $D$ to $A$, for instance, the rank increases from
+five to seven. This excludes a relation supported on just two
+of the three middle vertices.
+
+We now verify sufficiency for the indicated combinations.
+Simultaneously translate by $a$, multiplying all series by the
+same scalar restoring $d(z)$. At $s=1$ one can take the ratio
+$(1+2/z)/(1+2/(z-a))$ by the row $O$. The coefficient through
+$a^2$ on a simple gives $\ell_i^2=0$. Carrying an entire nonsplit
+arrow through first order gives
+$\ell_i x_{ij}+x_{ij}\ell_j=0$, with the derivative of that
+arrow as missing corner. This includes the case of the zero loop.
+
+For all remaining products the adjacent series have the form
+\eqref{5.3}. In \eqref{5.5} subtract $s^{p-2}$ times
+\eqref{5.7} on the right. Adjoin the coordinates
+$(s^{p-2}a_j)_j$ to the state. The same independent-row procedure
+gives candidate corners and the following denominator checks for
+$t'=1/z$.
+\[
+\begin{array}{ll}
+ \text{distinct endpoints in one part}&1-t'\\
+ \text{return to }O&1-t'\\
+ \text{return to }C_+,C_-&1-t'\ \text{or }1-t'^2\\
+ \text{return to }A&1-2t'^2+t'^3\\
+ \text{return to }D&1-5t'^2/7-2t'^3/7
+\end{array}
+\]
+For a zero numerator the denominator can be chosen freely. For each returning path
+use a single unit coordinate, and for distinct endpoints use all
+ones. In the polynomial test after \eqref{5.5}, include
+$\sum_j a_j U^j(z)V^j(w)$ in the top-right block of every
+two-factor product with its indicated auxiliary indices. All
+coefficients vanish. For identical endpoints the remaining
+central corner is scalar and can again be removed by
+\eqref{2.4}. For distinct endpoints it is zero by Schur's
+lemma. This proves the lifts in the fixed category. In particular
+a test forcing the same original denominator in every corner
+would discard valid relations. There are $54$ paths. The ranks
+of their images by ordered endpoints are
+\[
+ \begin{pmatrix}
+ 0&0&1&1&2\\0&0&1&1&0\\1&1&0&1&1\\1&1&1&0&1\\2&0&1&1&0
+ \end{pmatrix},
+\]
+whose sum is $18$.
+\end{proof}
+
+\begin{corollary}\label{5}
+The filtered module with bottom $A$, middle $O\oplus C_+\oplus C_-$
+and top $D$, all six adjacent classes nonzero, is unique up to
+filtered isomorphism. The same holds in the opposite direction.
+\end{corollary}
+\begin{proof}
+By \eqref{5.6} the three products of adjacent scalar
+coordinates must agree. Rescale the five vertices to make all
+six coordinates one. After adjusting adjacent splittings, the
+difference between two missing corners is an ordinary cocycle
+from top to bottom. Its class vanishes by \eqref{5.1}.
+The opposite direction has the same argument and is realized
+by translation of the reversed tensor product.
+\end{proof}
+
+\section{Which jets determine the extension?}
+
+Fix compatible source and target Smith bases over $\calO$ so the
+map is $\Delta=\operatorname{diag}(t^{e_i})$. Write $A_x(t),D_x(t)$
+for the two action matrices of an algebra element $x$ in these
+bases. The intertwining identity gives
+\begin{equation}\label{6.1}
+ (D_x)_{ij}=t^{e_i-e_j}(A_x)_{ij},\qquad
+ (A_x(0))_{ij}=[t^{e_i-e_j}](D_x)_{ij}\quad(e_i\ge e_j).
+\end{equation}
+If $e_i<e_j$ the source block at zero vanishes. Thus the opposite
+action through the largest gap, expressed in a compatible integral
+basis, determines the entire special source. One needs such jets
+only on generators. At fixed centre $G,B$ suffice by the induction
+in theorem~\ref{1}. From an unadapted target basis the
+division of the lift of column $j$ by $t^{e_j}$ must also be taken
+into account. Computing its order-$d$ jet can require $F$ and that
+lift through order $d+e_j$.
+
+For a change of frames $U,V$ the triple becomes
+$(U^{-1}A_x U,V^{-1}D_x V,V^{-1}FU)$. In a frame
+$U=\id+tH+t^2K+\cdots$ the first two positive coefficients change by
+\[
+  A_1\longmapsto A_1+[A_0,H],\qquad
+  A_2\longmapsto A_2+[A_1,H]+[A_0,K]-H[A_0,H].
+\]
+If $V^{-1}\Delta U=\Delta$, then $U(0)$ preserves the source flag.
+With fixed identifications of the graded pieces an adjacent
+special block changes by the coboundary
+$A_{ii}(0)H_{ij}-H_{ij}A_{jj}(0)$, where now $H_{ij}$ denotes the
+adjacent block of $U(0)-\id$. A two-step corner also changes by the
+products with the adjacent changes. Thus the first jet in
+\eqref{6.1} recovers adjacent classes for unit gaps. The second
+jet recovers a compatible corner at gap two, with the indicated
+freedom of changing splittings.
+
+For the adjoint example lift exponent-zero and exponent-one columns
+constantly. For exponent two lift a bottom vector $b$ by
+$F'(t)h(b)$ where here $F'$ denotes the opposite primitive
+intertwiner and $F'(0)h(b)=b$. Choose a Lie-equivariant section
+$h$. The constant and linear terms suffice by \eqref{4.2}.
+Divide each image by its indicated power. The matrix of the new
+target columns has invertible reduction. Substitution of the
+opposite $B$ from \eqref{2.2} into \eqref{6.1} recovers respectively
+$472,159$ nonzero entries across gaps one and two at $+1$, and
+$502,194$ at $-1$ in the recorded bases. At $+3,-3$ it recovers
+$261,314$ entries across gap one. Counts depend on the basis.
+The test compares every entry, including all zeros.
+
+The following example locates the lost information. In two vector
+evaluations take $s=(1+t)/(1-t)$, and write $P_+,P_-$ for the
+symmetric and alternating projectors. After multiplication by
+units the primitive pair in fixed site labels is
+\[
+                  F=P_++tP_-,\qquad F'=tP_++P_- .
+\]
+The source is nonsplit at $t=0$. Now start with the same tensor
+construction at $(1+t^3)/(1-t^3)$. Over the fraction field conjugate
+the source action by $P_++tP_-$ and the target action by
+$P_++t^{-1}P_-$, using $A\mapsto U A U^{-1}$. The source block
+from alternating to symmetric was divisible by $t^3$ and the
+opposite target block was also divisible by $t^3$. The other
+off-diagonal blocks were regular. After conjugation the two orders
+in either lattice are at least one and two. Thus both actions
+extend integrally and split at zero. The new forward intertwiner is
+exactly $F$. The reverse one is $t^2F'$, whose primitive part is
+$F'$. Removing $t^2$ here defines a new primitive morphism before
+specialization. The raw reverse map itself vanishes at zero.
+
+Both generic fibres are simple evaluation tensor products. The
+primitive intertwiners agree to every order and the identified
+graded modules coincide. Only the first family uses the original
+tensor lattice at the special point. This distinction is necessary
+in view of the vector result. Even on unmodified evaluation
+tensors, simultaneous spectral translation preserves the entire
+difference matrix while translating the labels in \eqref{2.3}.
+For fixed labels and a fixed tensor presentation the preceding
+uniqueness and recovery results apply.
+
+\section{Conclusion}
+
+Solving the mixed RTT coefficient at infinity makes the second
+mode an effective coordinate for first extensions. In the
+adjoint square the single relation between the three downward
+paths fixes the filtered gluing. The opposite action in a Smith
+basis records this gluing in orders one and two. Discarding that
+action permits even split and nonsplit specializations to have
+the same primitive maps. The full second extension groups, and
+the question of equality with the radical filtration for longer
+products, remain separate problems.
+
+\begin{thebibliography}{99}
+
+\bibitem{Stronks}
+L.~Stronks, J.~van de Leur and D.~Schuricht, On rational $R$-matrices
+with adjoint $SU(n)$ symmetry, J. Phys. A \textbf{49} (2016) 444001.
+\arx{1606.02516}.
+
+\bibitem{DahiyaMukhin}
+K.~Dahiya and E.~Mukhin, Intertwiners of representations of untwisted quantum
+affine algebras and Yangians revisited, J. Math. Phys. \textbf{66} (2025)
+051701. \arx{2503.09845}.
+
+\bibitem{Base}
+\emph{Singular Yangian intertwiners and recursive exterior boundary fusion},
+research manuscript and accompanying exact certificates (6 December 2026), unpublished.
+
+\bibitem{FujitaHernandez}
+R.~Fujita and D.~Hernandez, Monoidal Jantzen filtrations,
+Adv. Math. \textbf{495} (2026) 110963. \arx{2402.13544}.
+
+\bibitem{KKKO}
+S.-J.~Kang, M.~Kashiwara, M.~Kim and S.-j.~Oh, Simplicity of heads and
+socles of tensor products, Compos. Math. \textbf{151} (2015) 377.
+\arx{1404.4125}.
+
+\bibitem{CMY}
+V.~Chari, A.~Moura and C.~Young, Prime representations from a homological
+perspective, Math. Z. \textbf{274} (2013) 613. \arx{1112.6376}.
+
+\bibitem{GTL}
+S.~Gautam and V.~Toledano Laredo, Yangians, quantum loop algebras and
+abelian difference equations, J. Amer. Math. Soc. \textbf{29} (2016) 775.
+\arx{1310.7318}.
+
+\bibitem{Lax}
+R.~Frassek and H.~J\"urgens, Non-factorisable Yangian Lax matrices through
+oscillators, \arx{2611.21333}.
+
+\bibitem{MNO}
+A.~Molev, M.~Nazarov and G.~Olshanski, Yangians and classical Lie algebras,
+Russian Math. Surveys \textbf{51} (1996) 205. \arx{hep-th/9409025}.
+
+\bibitem{Molev2007}
+A.~Molev, \emph{Yangians and Classical Lie Algebras},
+Math. Surveys Monogr. \textbf{143}, American Mathematical Society (2007).
+
+\bibitem{CP96}
+V.~Chari and A.~Pressley, Yangians, integrable quantum systems and Dorey's rule,
+Commun. Math. Phys. \textbf{181} (1996) 265. \arx{hep-th/9505085}.
+
+\bibitem{Rational}
+A.~Shapiro, Rational representations of the Yangian $Y(\gl_n)$, \arx{1309.1822}.
+
+\bibitem{NazarovTarasov2002}
+M.~Nazarov and V.~Tarasov, On irreducibility of tensor products of
+Yangian modules associated with skew Young diagrams,
+Duke Math. J. \textbf{112} (2002) 343. \arx{math/0012039}.
+
+\bibitem{Molev2002Irreducibility}
+A.~Molev, Irreducibility criterion for tensor products of Yangian
+evaluation modules, Duke Math. J. \textbf{112} (2002) 307.
+\arx{math/0009183}.
+
+\bibitem{GautamWendlandt}
+S.~Gautam and C.~Wendlandt, Poles of finite-dimensional representations
+of Yangians, Selecta Math. \textbf{29} (2023) 13. \arx{2009.06427}.
+
+\bibitem{Poulain2017}
+L.~Poulain d'Andecy, Fusion formulas and fusion procedure for the Yang--Baxter equation,
+Algebr. Represent. Theory \textbf{20} (2017) 1379. \arx{1307.6808}.
+
+\bibitem{Molev2023}
+A.~Molev, Representations of the super Yangians of types A and C,
+Algebr. Represent. Theory \textbf{26} (2023) 1007. \arx{2110.12784}.
+
+\bibitem{WZ11}
+W.~Zeng,
+\href{https://fresent2.github.io/papers/second-yangian-extensions/}{\emph{Second extensions at a Yangian resonance}}, preprint (2026).
+
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,793 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{jheppub}
+\usepackage{amsthm,mathtools,booktabs,microtype}
+\usepackage{hyperref}
+\makeatletter
+\renewcommand{\@fpheader}{}
+\makeatother
+\renewcommand{\afterLogoSpace}{}
+\toccontinuoustrue
+\renewcommand{\beforetochook}{\vspace{2em}\thispagestyle{empty}}
+\renewcommand{\afterTocRuleSpace}{\clearpage}
+\setcounter{tocdepth}{1}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,
+ pdfborder={0 0 0}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\La}{\Lambda}
+\newcommand{\T}{^{\mathsf t}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\slh}{\widehat{\mathfrak{sl}}_2}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\bmC}{\boldsymbol{\nu}}
+\newcommand{\xx}{\mathbf x}
+\newcommand{\yy}{\mathbf y}
+\newcommand{\ZZ}{\mathbf Z}
+\newcommand{\YY}{\mathbf Y}
+\newcommand{\vv}{\mathbf v}
+\newcommand{\ct}{\operatorname{ct}}
+\newcommand{\ep}{\varepsilon}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1.1em}
+\raggedbottom
+\title{Nilpotent traces in singular reflection algebras}
+\author{Wentao Zeng}
+\preprint{13 December 2026}
+
+\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\calV}{\mathcal V}
+\abstract{A function on a transverse slice of the exterior reflection
+scheme restricts to the highest trace power on the scheme of
+square-zero matrices. We prove that its successive copies have
+nonzero ordered product in a rational reflection algebra of
+arbitrary residual size. This holds even when the entire central
+product series vanishes. Each product is central, is square zero
+and annihilates the corresponding initial residual matrices.
+Multiplication is strict on all mode symbols detected by diagonal
+matrix series with independent nilpotent coefficients and arbitrary
+changes of frame. We construct the detecting linear maps by
+specializing a parabolic highest weight calculation. A triangular
+system of shifted scalar products gives a free integral form at
+the singular parameter.}
+\keywords{Reflection algebras, highest weights, nilpotents, PBW filtration}
+\hypersetup{pdfauthor={Wentao Zeng},
+  pdftitle={Nilpotent traces in singular reflection algebras}}
+\input{mathchars.tex}
+\begin{document}
+\maketitle
+
+\section{Introduction}
+
+How much information about a singular reflection algebra is
+retained by a function that vanishes at every complex point of
+a classical reflection scheme? A transverse slice for the exterior
+square in dimension $m+4$ contains a fixed subscheme with
+coordinate ring
+\begin{equation}\label{1.1}
+                \cS_m^0=\C[X_{ij}]/((X^2)_{ij}).
+\end{equation}
+For $m\ge2$ a function on the slice restricts to $(\tr X)^m$.
+This power is nonzero and is killed by all entries of $X$.
+In the vector reflection algebra, a new copy of \eqref{1.1}
+appears each time the preceding residual matrix is set to zero.
+We will show that one can multiply the trace classes of all
+these copies without losing the leading mode, in arbitrary size.
+
+Use the rational convention of \cite{Sklyanin,MR} with the plus
+sign for the flip $P$. Work over $\C$. Let $p\ge1$, $m\ge2$,
+$n=2p+m$, and order three spaces $A,Q,B$ of dimensions $p,m,p$.
+The only nonzero block of $G$ is $G_{AB}=\id_p$. Write
+$x=u^{-1}$ and $\bar F(x)=F(-x)$. Our algebra $\cA$ is defined
+by the coefficients of
+\begin{align}
+ R(u-v)T_1(u)R(u+v)T_2(v)&=T_2(v)R(u+v)T_1(u)R(u-v),
+                                                         \notag\\
+ R(u)&=u\id+P,\qquad T(u)=G+\sum_{d>0}T^{(d)}u^{-d}.
+                                                         \label{1.2}
+\end{align}
+The product $T\bar T=z(x)\id$ has central even coefficients
+$z_{2i}$, $i\ge1$ \cite{PBW}. Use mode $d$ on $T^{(d)}$.
+For $\Sigma\subset\mathbb Z_{>0}$ put
+$\cA_\Sigma=\cA/(z_{2i}:i\in\Sigma)$.
+Define the residual matrices and their traces by
+\begin{equation}\label{1.3}
+ D=T_{QQ}-T_{QB}T_{AB}^{-1}T_{AQ}=\sum_{j\ge1}K_j x^j,
+ \qquad \theta_j=\tr K_j .
+\end{equation}
+Let $I_s$ be the two-sided ideal of all entries of the first $s$
+matrices, $I_0=0$. All quotients use the induced mode filtration.
+
+\begin{theorem}\label{1}
+Let $\{1,\ldots,s\}\subseteq\Sigma$, $s\ge1$. For every
+$1\le j\le s$ the map $X\mapsto K_j$ gives a central embedding
+of \eqref{1.1} in $\cA_\Sigma/I_{j-1}$, strict with weight $j$
+on $X$. The ordered product
+\begin{equation}\label{1.4}
+                  \Phi_s=\theta_1^m\theta_2^m\cdots\theta_s^m
+\end{equation}
+is independent of the lifts of the successive classes.
+It is central, has square zero and annihilates $I_s$ on
+both sides. Its mode is exactly $ms(s+1)/2$. In particular
+it is nonzero when $z(x)=0$ identically.
+\end{theorem}
+
+We prove a stronger statement about multiplication by
+\eqref{1.4}. We describe the source of the comparison.
+For the commutative coefficient ring of $T\bar T=z\id$
+use the same letter $I_s$ and the same scalar specialization.
+Denote this ring modulo $I_s$ by $R_{\Sigma,s}$.
+It is polynomial in free frame coordinates over the ring of
+\begin{equation}\label{1.5}
+ D=x^{s+1}S(x),\qquad
+ S(x)\bar S(x)=(-1)^{s+1}x^{-2s-2}z(x)\id .
+\end{equation}
+When $s=0$ we allow every $\Sigma$. This splitting and the
+natural surjections
+\begin{equation}\label{1.6}
+          R_{\Sigma,s}\longrightarrow\gr(\cA_\Sigma/I_s)
+\end{equation}
+follow from the product coordinates and the mode commutator
+bound in \cite{PBW,Ann}. We recall the coordinates in section~4.
+The entries of $[x^l]S$ have mode $s+1+l$.
+
+Define a commutative test on $R_{\Sigma,s}$ by setting all
+remaining $z_{2i}$ to zero, keeping the frame coordinates
+free, and putting
+\begin{equation}\label{1.7}
+ S(x)=g(x)\diag(q_1(x),\ldots,q_m(x))\bar g(x)^{-1},
+ \qquad q_i(x)q_i(-x)=0.
+\end{equation}
+Use independent scalar coefficient rings with their original
+ideals, and a universal invertible series $g$. Denote the map
+by $\rho_s$.
+
+\begin{theorem}\label{2}
+The kernel of \eqref{1.6} is contained in $\ker\rho_s$,
+also for $s=0$. More precisely, for any homogeneous $f$ with
+$\rho_s(f)\ne0$, an ordered lift $F$ of $f$ to $\cA_\Sigma$
+satisfies
+\begin{equation}\label{1.8}
+ \deg(F\bmod I_s)=\deg f,\qquad
+ \deg(\Phi_s F)=ms(s+1)/2+\deg f .
+\end{equation}
+Here $\Phi_0=1$. Thus multiplication from the quotient is
+strict on every graded subspace separated by \eqref{1.7}.
+The assertions also hold for linear combinations in each mode.
+\end{theorem}
+
+For $m=2,3$, both annihilators and the whole quotient in
+\eqref{1.8} are known \cite{Ann}. For general $m$, inversion
+of $z_4$ gives the first multiplication theorem \cite{Cone}.
+The main difficulty here occurs precisely when all the scalars
+are zero. Even the reduced comparison in \cite{Range} then
+discards \eqref{1.4}. Theorem~\ref{2} retains a subspace in
+every mode. For example, arbitrary trace and determinant
+insertions and one moving exterior power are covered by the
+diagonal separation theorems of \cite{TD,Ext}.
+
+We first construct a family of linear functionals. The shifted
+products are the parabolic version, with our sign, of the
+highest weight relations in \cite{MR}. The new point needed
+here is a coefficient ring at a noninvertible central square.
+We verify the functionals where the square is invertible and
+then use a free basis to specialize. Section~4 uses a Weyl
+algebra and an ordinary Yangian to reach the prescribed
+leading matrix. Section~5 proves both theorems and identifies
+the class on the exterior slice.
+
+\section{A triangular family of scalar equations}
+
+For this calculation order the $m$ lines of $Q$ first and
+use $A\oplus B$ as the last block. Set $N_i=n-i$,
+$t_i=2u+N_i$ and $u_i^*=-u-N_i$. Use formal series
+$f_i(u)=\sum_{d\ge0} f_{i,d}u^{-d}$, $1\le i\le m$.
+Define a commutative algebra $\calV$ over $\C[c]$ by
+\begin{align}
+ f_m(u)f_m(u_m^*)&=c,\notag\\
+ f_i(u)f_i(u_i^*)&=(1-t_i^{-2})
+               f_{i+1}(u)f_{i+1}(u_i^*)\qquad(i<m).
+                                                       \label{2.1}
+\end{align}
+In particular $k_i=f_{i,0}$ satisfies $k_i^2=c$. Define
+$s_i$ by downward substitution in
+\begin{equation}\label{2.2}
+           f_i(u)=s_i(u)-t_i^{-1}\sum_{j=i+1}^m s_j(u).
+\end{equation}
+
+\begin{lemma}\label{3}
+Products of distinct $f_{i,d}$ form a basis of $\calV$
+over $\C[c]$. Give $f_{i,d}$ filtration degree $d$ and
+$c$ degree zero. In the associated graded of $\calV/(c)$
+the $s_i$ and $f_i$ have identical coefficient symbols and
+the presentation consists of the independent scalar equations
+$q_i(x)q_i(-x)=0$ of \eqref{1.7}.
+\end{lemma}
+\begin{proof}
+Use $u+N_i/2$ as variable in row $i$. Both sides of
+\eqref{2.1} are even in that variable. The coefficient
+of inverse degree $2d$ contains $(-1)^d f_{i,d}^2$.
+The remaining terms either have smaller index sum, come
+from the next row or, in row $i$ at equal index sum, have
+strictly larger sum of squared indices. This includes
+$d=0$ with $c$ a coefficient. Order monomials first by
+total number of letters, then index sum, then the tuple
+of row counts in lexicographic order starting at row one,
+then by negative sum of squares, and refine ties
+multiplicatively. This is a monomial order, since at
+fixed length and index there are only finitely many
+monomials. The leading squares are relatively prime in
+pairs. The monic reductions commute on disjoint leading
+factors, so division gives the asserted basis, also for
+the union of the finite indexed systems. No step raises
+index. At top index the same reductions use unshifted
+arguments and omit $t_i^{-2}$. At $c=0$ they equate
+successive products to the last one, which is zero.
+The identical basis proves the symbol assertion.
+\end{proof}
+
+
+\section{The parabolic functional}
+
+Use the coefficient algebra of \eqref{1.2} with the new
+generating matrix $U(u)$, over
+$\C[c,k_i]/(k_i^2-c:1\le i\le m)$, with
+\begin{equation}\label{3.1}
+ U(\infty)=H=\diag(k_1,\ldots,k_m)\oplus H_*,
+ \qquad H_*=\begin{pmatrix}0&-\id_p\\-c\id_p&0\end{pmatrix},
+ \qquad U(u)U(-u)=c\id .
+\end{equation}
+We impose the last identity. Call this algebra $\cU$.
+Use index $d$ on the coefficient of $u^{-d}$.
+
+\begin{proposition}\label{4}
+There is a filtered linear map $\omega:\cU\to\calV$ over
+the constant ring, taking $1$ to $1$. Its graded map is
+evaluation at $\diag(f_i)\oplus H_*$ in coefficient symbols.
+It vanishes on words of nonzero total weight for the torus
+scaling each of the first $m$ lines and the last block.
+These statements specialize at $c=0$.
+\end{proposition}
+
+\begin{proof}
+Order words with strictly lower block entries first, then
+diagonal blocks, then strictly upper block entries. Fix a
+total order refining this order. Interchanges only require
+terms of smaller total index. Indeed, for $U_u=U(u)$ the
+commutator is
+\begin{align}
+ [U_{ij}(u),U_{kl}(v)]
+ ={}&\frac{(U_v)_{kj}(U_u)_{il}-(U_u)_{kj}(U_v)_{il}}{u-v}
+          \notag\\
+ &+\frac{\delta_{il}(U_vU_u)_{kj}-\delta_{kj}(U_uU_v)_{il}}{u+v}
+ +\delta_{ij}\frac{(U_vU_u-U_uU_v)_{kl}}{u^2-v^2}.
+                                                       \label{3.2}
+\end{align}
+Expand first at $u=\infty$. For each coefficient only
+finitely many terms occur. In ordered words assign zero
+to those containing a strictly off-block entry. In the
+others substitute $s_i$ and $H_*$. This defines a rule on
+words using any fixed reordering procedure. To show it
+descends to the quotient we realize it at sufficiently
+many points of $\calV$ with $c\ne0$.
+
+Let $L(u)$ satisfy the RTT equation with $R$ as in
+\eqref{1.2} and leading coefficient $\id$. Put
+$B(v)=L(v)^{-1}$. We use a vector $\xi$ killed by
+upper off-block entries of $L$, with eigenvalues
+$\lambda_i(u)$ on the first $m$ diagonal entries and
+with the identity matrix on the last block. Such vectors
+with arbitrarily prescribed finite jets of the
+$\lambda_i=1+O(u^{-1})$ can be obtained as follows.
+Take evaluation matrices $\id+(e_{ji})_{ij}/u$ where
+$e_{ij}$ are the usual generators of $\mathfrak{gl}_n$.
+The sign in the RTT relation is verified by the matrix
+unit bracket. Induce from the block lower triangular
+subalgebra, with scalars on the first $m$ diagonal
+lines, trivial action of the last diagonal block and
+zero action of the strict lower blocks. The inducing
+vector is nonzero by the enveloping algebra PBW theorem.
+Products of the evaluation matrices on tensor products
+give the required vector. Indeed their diagonal weights
+multiply and every polynomial in $u^{-1}$ with constant
+one factors into linear terms. A given jet can be
+prescribed by such a polynomial, using zero evaluation
+weights to equalize the numbers of factors.
+
+For the weights of the block torus this is an extremal
+line. All other weights differ from it by nonzero sums
+of roots of one strict sign, by the ordered basis of
+the induced modules. The entries of $B(v)$ have the
+same weight rule as those of $L$. Thus upper off-block
+entries of $B$ kill $\xi$ and the first $m$ diagonal
+entries act on it by scalars $\beta_i(v)$. The last
+block acts by the identity, using $LB=\id$ on that
+block. Project along the other weights onto $\C\xi$
+and denote the matrix coefficient by brackets.
+
+For $d=u-v$ the inverse RTT commutator reads
+\begin{equation}\label{3.3}
+ d[L_{ia}(u),B_{bj}(v)]
+    =-\delta_{ba}(L(u)B(v))_{ij}
+             +\delta_{ij}(B(v)L(u))_{ba}.
+\end{equation}
+It follows by commuting with the identity $L(v)B(v)$.
+Set $D_i=\langle(L(u)B(v))_{ii}\rangle$,
+$D'_i=\langle(B(v)L(u))_{ii}\rangle$ and
+$A_i=\lambda_i(u)\beta_i(v)$. On the last block use
+$D_i=D'_i=A_i=1$ for each line. For $i\le m$,
+\begin{align}
+ (d+N_i)D_i&=d A_i+\sum_{a>i}D'_a,\notag\\
+ (d+N_i)D'_i&=d A_i+\sum_{a>i}D_a .                    \label{3.4}
+\end{align}
+Only indices $a>i$ require a commutator in either
+product. Hence $D_i=D'_i$ by downward induction,
+and
+\begin{equation}\label{3.5}
+      (d+N_i)(D_i-D_{i+1})=d(A_i-A_{i+1}).
+\end{equation}
+Substitution $u=v-N_i$ is legitimate in this cleared
+identity of double inverse series. Since $N_i>0$ it gives
+\begin{equation}\label{3.6}
+ \lambda_i(v-N_i)\beta_i(v)
+       =\lambda_{i+1}(v-N_i)\beta_{i+1}(v).
+\end{equation}
+
+Now represent $U(u)$ by $L(u)H B(-u)$. The constant
+$H$ solves the reflection equation by $H^2=c\id$.
+RTT dressing preserves it \cite{MR,PBW}, and the
+opposite product is $c\id$. The diagonal blocks on
+$\xi$ have the required extremal property. In particular
+the last one acts by $H_*$. Write $a_i(u)=A_i(u,-u)$,
+$b_i=\sum_{j=i+1}^m k_j$. By \eqref{3.3} the first
+$m$ diagonal values are
+\[
+ s_i=k_i a_i+\sum_{j=i+1}^m k_j
+                    (D_j-D_i)\big|_{v=-u}/(2u).
+\]
+The last block contributes zero here. In fact the
+restriction of $B(v)L(u)$ to that block on $\xi$ is
+the identity and $\tr H_*=0$. By \eqref{3.5} we obtain
+\begin{equation}\label{3.7}
+ f_i=s_i-\frac{\sum_{j=i+1}^m s_j}{t_i}
+          = (k_i-b_i/t_i)a_i .
+\end{equation}
+For clarity, subtract the formulas for $s_i,s_{i+1}$.
+The result is the difference of the right hand side
+of \eqref{3.7} at $i$ and $(t_i-1)/t_i$ times that
+expression at $i+1$. The last row is $s_m=k_m a_m$.
+
+By \eqref{3.6} the ratio $a_i/a_{i+1}$ is
+$\lambda_i(u)\lambda_{i+1}(u_i^*)/
+ (\lambda_{i+1}(u)\lambda_i(u_i^*))$, using
+$a_{m+1}=\lambda_{m+1}=1$. It has norm one for the
+involution $u\mapsto u_i^*$. The norm of $k_i-b_i/t_i$
+is $c-b_i^2/t_i^2$. That of
+$k_{i+1}-b_{i+1}/(t_i-1)$ for the same involution is
+$(ct_i^2-b_i^2)/(t_i^2-1)$. This proves \eqref{2.1}.
+
+Conversely fix $c\ne0$ and every choice of the signs
+of the $k_i$. Given \eqref{2.1}, division in \eqref{3.7}
+defines the $a_i$ with constant one. The successive
+ratios have norm one. Their square roots with constant
+one, taken for $\lambda_i/\lambda_{i+1}$, therefore
+solve the preceding ratio formulas. This works at each
+finite jet order. The parameters suffice to test every
+polynomial in $\calV[c^{-1}]$. Indeed over a square
+root of $c$ it splits by the choices of signs. On each
+piece the odd inverse coefficients in the centered
+variable are free and the even coefficients of positive
+order are determined recursively with coefficient
+$2k_i$. Thus these points detect all identities after
+localization.
+
+The matrix coefficient of every word at these points
+is our reordering rule. Upper off-block terms kill the
+vector on the right, and lower off-block terms alone
+cannot return to its weight. All diagonal blocks act
+on its line. Consequently every defining relation, with
+arbitrary words on either side, maps to zero after
+inverting $c$. Lemma~\ref{3} removes this inversion.
+The torus rule follows in the same way. Finally the
+corrections from \eqref{3.2} and \eqref{2.2} strictly
+lower index. This proves the graded statement, and
+the construction descends modulo $c$.
+\end{proof}
+
+In particular $\omega$ is only required to be linear.
+It would be incorrect to substitute diagonal series
+directly for the noncommuting entries in \eqref{1.2}.
+
+
+\section{From a linear functional to mode symbols}
+
+Return to the order $A,Q,B$. We record the product
+coordinates used below. For a matrix $T$ with the prescribed
+pivot set
+\[
+ H_0=T_{AB},\quad X_0=T_{BB}H_0^{-1},\quad
+ Y=T_{QB}H_0^{-1},\quad V=H_0^{-1}T_{AQ}.
+\]
+With $e_A,e_B$ the coordinate inclusions, the equations
+$T\bar T=\bar T T=z\id$ give
+\begin{align}
+ T={}&\begin{pmatrix}\id\\Y\\X_0\end{pmatrix}
+       H_0(-\bar X_0-V\bar Y,V,\id)
+     +\begin{pmatrix}0\\\id\\-\bar V\end{pmatrix}
+                  D(-\bar Y,\id,0)
+                 + e_B z\bar H_0^{-1} e_A\T ,\notag\\
+ D\bar D={}&z\id.                                       \label{4.1}
+\end{align}
+Indeed column $B$ in $T\bar T$ determines column $A$
+of $T$, and row $A$ in $\bar T T$ determines row $B$.
+Substitution leaves the second equality. The order of
+factors is valid in the associative ring as well.
+In the commutative ring the positive coefficients of
+$H_0,X_0,Y,V$ are free. This proves \eqref{1.5}.
+For $z=0$ the first line of \eqref{4.1} can also be
+written
+\begin{equation}\label{4.2}
+ T=C(x)
+ \begin{pmatrix}0&0&\id\\0&D&0\\0&0&0\end{pmatrix}
+             \bar C(x)^{-1},\qquad
+ C=\begin{pmatrix}H_0&0&0\\YH_0&\id&0\\X_0H_0&-\bar V&\id\end{pmatrix}.
+\end{equation}
+
+\begin{lemma}\label{5}
+The composite of the commutative mode map for
+$\cA_{\mathbb Z_{>0}}$ with evaluation of its symbols
+can realize \eqref{1.7} for $s=0$. More precisely the
+kernel of that mode map is contained in $\ker\rho_0$.
+\end{lemma}
+\begin{proof}
+Use $\cU/(c)$, its linear map from proposition~\ref{4},
+an independent Weyl algebra and an independent ordinary
+Yangian. In blocks $(A\oplus Q),B$ take
+\begin{equation}\label{4.3}
+ L_o(x)=\begin{pmatrix}\id&P_0\\0&\id\end{pmatrix}
+         \begin{pmatrix}\id&0\\0&x\id\end{pmatrix}
+         \begin{pmatrix}\id&0\\Q_0&\id\end{pmatrix},
+       \qquad [(P_0)_{ia},(Q_0)_{bj}]=\delta_{ij}\delta_{ab}.
+\end{equation}
+The entries of either rectangular matrix commute among
+themselves. This is the oscillator RTT matrix
+\cite{Osc,PBW}. Indeed for $L_o=E+xF$ the bracket of
+$F_{ij},F_{kl}$ is $E_{il}F_{kj}-E_{kj}F_{il}$
+by the displayed relations. With $L$ an ordinary RTT
+matrix of constant $\id$, substitute
+\begin{equation}\label{4.4}
+                T=xL L_o U\bar L_o^{-1}\bar L^{-1}.
+\end{equation}
+The inverse pole is at worst simple. At degree zero
+only the $AB$ block survives, with the sign of $H_{AB}$
+reversed. The right and left triangles leave that
+leading block unchanged. RTT dressing gives the
+reflection equation and $T\bar T=0$.
+
+We check the filtration because the oscillator alone
+has different row degrees. Use row weights $v=(1,0,1)$
+before the diagonal step in \eqref{4.3} and
+$r=(1,0,-1)$ after it. Count a letter $[x^d]U_{ij}$
+with bound $2d+v_i-v_j$. Applying $\omega$ on a word
+has at most the sum of these bounds with doubled index
+in its target. Indeed the row differences sum to zero
+on every surviving word by the torus in
+proposition~\ref{4}. Give $(Q_0)_{bi}$ weight $v_b-v_i$,
+$(P_0)_{ib}$ weight $r_i-r_b$ and $[x^d]L_{ij}$ weight
+$2d+r_i-r_j$. Each Weyl contraction lowers weight by
+two. The Yangian PBW theorem \cite{MNO} gives polynomial
+symbols for $L$, since row difference is an exact grading
+and the usual coefficient commutator lowers mode.
+
+The triangular matrices respect these row bounds.
+The diagonal step adds one exponent in the last rows
+and removes one in the last columns. The outer $x$
+therefore gives bound $2(d-1)+r_i-r_j$ on entry $ij$
+of mode $d$. This is a word estimate before applying
+the functional to the entire seed word. Adjoin a central
+Laurent variable $b$ of weight one and multiply each
+represented entry by
+\begin{equation}\label{4.5}
+                         b^{2-r_i+r_j}.
+\end{equation}
+The scalar and constant diagonal conjugation preserve
+the equations and the pivot. The bound is now $2d$.
+All estimates concern finite words in the indicated
+bases, so integer weights of either sign cause no
+completion issue.
+
+Take the component of twice the given mode after
+applying the linear map on the seed tensor factor.
+A polynomial symbol in the kernel must have zero
+component there, since its ordered lift has smaller
+filtered degree. At top degree the map on the seed
+is precisely the commutative substitution of
+proposition~\ref{4}. Only now put $b=1$ and set the
+oscillator symbols to zero. Before the ordinary RTT
+frame the matrix is that of \eqref{4.2} with
+$D=x\diag(q_1,\ldots,q_m)$. The symbols of the
+ordinary RTT frame are arbitrary with constant $\id$.
+A further constant conjugation on $Q$ is allowed since
+it preserves $G$. Taking the total frame to be
+$C(x)\diag(\id,g(x),\id)$ gives exactly \eqref{1.7},
+with all the free coefficients of \eqref{4.2}.
+\end{proof}
+
+\section{Multiplication and the exterior slice}
+
+In $\cA_\Sigma/I_{j-1}$ the entries of $K_j$ are central
+and $K_j^2=(-1)^jz_{2j}\id$ \cite{Ann}. We include the
+short argument. For any $a$, the commutator with $D$
+is obtained by multiplying $[a,T]$ on the left by
+$P_0'=e_Q\T-Y e_A\T$ and on the right by
+$Q_1'=e_Q-e_B V$. Apply these operators at $v$ to
+the second leg of \eqref{3.2}. By \eqref{4.1},
+\[
+ P_0'T=D(-\bar Y,\id,0),\qquad
+ TQ_1'=\begin{pmatrix}0\\\id\\-\bar V\end{pmatrix}D .
+\]
+Each word has its $v$ matrix at an end adjacent to the
+corresponding operator. Its order at infinity is at
+least $j$, and the rational coefficient increases it.
+The square follows directly from $D\bar D=z\id$.
+
+For a commuting matrix with $X^2=0$ one has
+\begin{equation}\label{5.1}
+ (\tr X)^m=m!\det X,\quad X(\tr X)^m=0,\quad
+                         (\tr X)^{m+1}=0 .
+\end{equation}
+Use $\det(1+tX)=\exp(t\tr X)$ and its adjugate
+$\exp(t\tr X)(1-tX)$, of degree at most $m-1$ for
+the latter. It follows by induction that $\Phi_j$
+is central and kills $I_j$. Indeed commutators of
+the new factor and its products with entries of $K_j$
+belong to $I_{j-1}$ and are killed by $\Phi_{j-1}$.
+This also proves independence of lifts and the
+square-zero assertion.
+
+\begin{lemma}\label{6}
+In the scalar target of \eqref{1.7} write
+$q_i=\sum_{l\ge0}q_{i,l}x^l$ and
+$P_s=\prod_{i=1}^m\prod_{l=0}^{s-1}q_{i,l}$.
+Multiplication by $P_s$ kills the first $s$ columns
+of coefficients $q_{i,l}$, $0\le l<s$. It embeds the
+tensor product of the shifted scalar rings, using
+$q_{i,l+s}$ as coefficient $l$, into the original
+tensor product as a vector space.
+\end{lemma}
+\begin{proof}
+In one scalar ring the coefficient relations have
+relatively prime leading squares as in lemma~\ref{3}.
+In particular $q_{i,0}^2=0$. Modulo $q_{i,0}$ the
+series is $x$ times a new scalar series of zero
+product. Its square-free basis maps by multiplication
+by $q_{i,0}$ to distinct basis monomials. Iterate in
+the shifted ring and take tensor products. Adjoining
+the free frame and change of basis coordinates
+preserves the result.
+\end{proof}
+
+\begin{proof}[Proof of theorem~\ref{2}]
+Lift $f$ by the coordinates \eqref{4.1} to the
+unsuppressed matrices, using the tail $K_{s+1+l}$
+for the entries of $S_l$. The possible ambiguity
+from the quotient by $I_s$ is killed by $\Phi_s$.
+Under the test in lemma~\ref{5} the proposed symbol
+of $\Phi_s$ goes to
+\begin{equation}\label{5.2}
+                         (m!)^s P_s .
+\end{equation}
+Indeed at stage $j$ all earlier scalar coefficients
+can be set to zero after multiplication by $P_{j-1}$.
+The trace at that stage becomes $\sum_i q_{i,j-1}$
+since the two constant frames cancel. Its $m$th power
+gives the next factor by the square-zero relations
+in the shifted ring. The same calculation for the
+tail shows that the product symbol maps to
+$(m!)^s P_s$ times $\rho_s(f)$ using the shifted
+variables. This is nonzero by lemma~\ref{6}.
+Thus its prescribed mode survives after setting
+every scalar to zero, hence also in $\cA_\Sigma$.
+If the degree in the quotient by $I_s$ were smaller
+then multiplication would give a smaller degree
+as well. This proves both statements of \eqref{1.8}.
+\end{proof}
+
+
+We still need the full central embedding of \eqref{1.1}.
+Constant conjugates of diagonal square-zero matrices alone
+would be insufficient for this purpose.
+
+\begin{proof}[Proof of theorem~\ref{1}]
+Nonvanishing with the claimed mode follows from
+theorem~\ref{2} with $f=1$. To test all functions of
+$K_j$, start with a commuting matrix $H$ whose $QQ$
+block is the universal $X$ of \eqref{1.1}, whose
+$AB$ block is $(-1)^j\id$ and whose remaining blocks
+are zero. It solves the reflection equation by $H^2=0$.
+Use $j$ successive operations $T\mapsto xL_o T\bar
+L_o^{-1}$ with independent copies of \eqref{4.3}.
+At each step the only possible degree-zero block
+after the first step is $AB$, and its sign is reversed.
+The opposite product is zero.
+
+We check that the resulting substitution kills
+$I_{j-1}$ as an operator identity. Before the first
+step set the bound on the order of $D$ to zero.
+In the first triangular step, left multiplication adds
+rows only to row block $B$ and right multiplication
+adds multiples of column block $B$ to other columns.
+Thus the Schur complement in \eqref{1.3} is unchanged.
+The diagonal step with the outer $x$ multiplies it
+by $x$. The last upper triangular step preserves the
+new lower bound on its order. Indeed modulo the
+corresponding power of $x$ the middle matrix factors
+as a column of width $p$ times a row of height $p$
+by \eqref{4.1}. Its pivot factors have invertible
+constant terms, and the upper triangles preserve
+this property since the leading block is $AB$.
+Such a factorization has zero Schur complement over
+any coefficient ring. This proves the bound at every
+step.
+
+For the symbols use initial row weights $(j,0,j)$
+and subtract two from the last weight at each step,
+ending at $r=(j,0,-j)$. Use the same triangle weights
+as in lemma~\ref{5} with the row weights just before
+and after each diagonal step. Give $X$ weight zero,
+and replace \eqref{4.5} by $b^{2j-r_i+r_l}$ on
+entry $il$. The same estimate gives twice the mode.
+On setting $b=1$ and the oscillator symbols to zero
+one obtains $D=x^j X$. Thus every nonzero homogeneous
+polynomial class in \eqref{1.1} survives in the required
+mode of the quotient. This proves strictness, and the
+centrality and ideal assertions were proved above.
+\end{proof}
+
+Finally we specify the classical origin of this element.
+Take two end planes and a middle space of dimension $m$.
+In the exterior-square reflection equation use the fused
+operator $t(t+2)\id+(t+2)P-tj\mu$ where $\mu$ is exterior
+multiplication and $j$ is the signed sum of the six
+$(2,2)$ shuffles. At the map sending the last plane's
+volume vector to the first plane's and zero on the other
+basis vectors, the slice of \cite{Star,Cone} has four
+middle matrices $P_{il}$. On the fixed subscheme for
+simultaneous changes of the end bases they have the form
+$P_{il}=\delta_{il}X$. The row and column wedge equations
+hold identically there, and the product relation
+$P_{11}P_{22}=P_{21}P_{12}$ gives $X^2=0$. Conversely all
+product relations hold for this square-zero matrix.
+Hence the following restriction is scheme theoretic,
+\begin{equation}\label{5.3}
+ \det\big(\tr P_{il}\big)_{1\le i,l\le2}\,
+                (\tr P_{11})^{m-2}\ \longmapsto\ (\tr X)^m .
+\end{equation}
+Applying theorem~\ref{1} successively to \eqref{5.3}
+gives the ordered product \eqref{1.4}. In particular the
+nilpotent class on the fixed subscheme detects nonzero
+central elements of arbitrarily large mode in the same
+algebra with $z(x)=0$.
+
+\begin{corollary}\label{7}
+In \eqref{1.8} one may take arbitrary free frame factors
+and any independent family in the zero-product ring
+spanned by products of
+\[
+ \tr S_0,\qquad [x^{2l}]\tr(S'(x)S(-x)),\qquad
+ [x^d]\det S(x)
+\]
+with at most one coefficient of one matrix $\La^i S(x)$.
+Here the entries of $S$ in the tail have the degrees
+of \eqref{1.5}.
+\end{corollary}
+\begin{proof}
+The diagonal separation result of \cite{Ext} uses even
+constant changes of basis alone on this space.
+All the spaces have a length and index grading, so the
+shift of mode by $s$ per tail letter is allowed.
+Use theorem~\ref{2} with those tests.
+\end{proof}
+
+When $z(x)=0$ these products also give strict chains inside
+one algebra. Write $A=\cA_{\mathbb Z_{>0}}$ and let
+$\Ann$ denote the two-sided annihilator. For every $s\ge1$,
+\[
+ (\Phi_{s+1})\subsetneq(\Phi_s),\qquad
+ \Ann(I_{s+1})\subsetneq\Ann(I_s),\qquad
+ \Ann(\Phi_s)\subsetneq\Ann(\Phi_{s+1}).
+\]
+Indeed $\theta_{s+1}^m$ kills $\Phi_{s+1}$ and its entire
+ideal by centrality of $\Phi_{s+1}$, whereas
+$\Phi_s\theta_{s+1}^m=\Phi_{s+1}\ne0$.
+The last inclusion uses centrality of $\Phi_s$.
+Moreover the $\Phi_s$ have distinct modes, and any two
+have zero product since both contain the central factor
+$\Phi_1$. Their linear span is an infinite-dimensional
+square-zero subspace of the centre.
+
+\section{Conclusion}
+
+The parabolic matrix coefficient gives a commutative
+symbol test after specialization at zero central square.
+It retains the highest trace power on every successive
+copy of the exterior fixed scheme. There is a genuine
+limit to this test. For instance $(S_0)_{12}^{m+1}$
+vanishes on all the diagonal tests, since it has degree
+$m+1$ in $m$ commuting square-zero variables. In the
+original ring it is nonzero on the constant matrix
+$E_{12}$. Thus theorem~\ref{2} supplies strict subspaces
+of the multiplication problem. The full annihilator
+equality and the unrestricted mode comparison in residual
+sizes at least four remain open.
+
+\begin{thebibliography}{99}
+\bibitem{Sklyanin}
+E.K.~Sklyanin, \emph{Boundary conditions for integrable
+quantum systems}, J. Phys. A \textbf{21} (1988) 2375--2389,
+\href{https://doi.org/10.1088/0305-4470/21/10/015}{doi:10.1088/0305-4470/21/10/015}.
+\bibitem{MR}
+A.I.~Molev and E.~Ragoucy,
+\emph{Representations of reflection algebras},
+Rev. Math. Phys. \textbf{14} (2002) 317--342, \arx{math/0107213}.
+\bibitem{PBW}
+W.~Zeng,
+\href{https://fresent2.github.io/papers/singular-pbw-comparison/}{\emph{A PBW comparison for singular reflection algebras}}, preprint (2026).
+
+\bibitem{Ann}
+W.~Zeng,
+\href{https://fresent2.github.io/papers/star-annihilators/}{\emph{Star slices and annihilator ideals}}, preprint (2026).
+
+\bibitem{Cone}
+W.~Zeng,
+\href{https://fresent2.github.io/papers/quantum-normal-cones/}{\emph{Star slices and quantum normal cones}}, preprint (2026).
+
+\bibitem{Range}
+W.~Zeng,
+\href{https://fresent2.github.io/papers/stable-pbw-range/}{\emph{Matrix series and a stable PBW range}}, preprint (2026).
+
+\bibitem{TD}
+W.~Zeng,
+\href{https://fresent2.github.io/papers/trace-determinant-series/}{\emph{Trace and determinant series in reflection equations}}, preprint (2026).
+
+\bibitem{Ext}
+W.~Zeng,
+\href{https://fresent2.github.io/papers/twisted-exterior-powers/}{\emph{Exterior powers in the twisted matrix equation}}, preprint (2026).
+
+\bibitem{Osc}
+V.V.~Bazhanov, R.~Frassek, T.~\L ukowski, C.~Meneghelli
+and M.~Staudacher, \emph{Baxter $Q$-operators and
+representations of Yangians}, Nucl. Phys. B
+\textbf{850} (2011) 148--174, \arx{1010.3699}.
+\bibitem{MNO}
+A.~Molev, M.~Nazarov and G.~Olshanski,
+\emph{Yangians and classical Lie algebras},
+Russian Math. Surveys \textbf{51} (1996) 205--282,
+\arx{hep-th/9409025}.
+\bibitem{Star}
+W.~Zeng,
+\href{https://fresent2.github.io/papers/exterior-star-orbits/}{\emph{Star orbits of the exterior reflection scheme}}, preprint (2026).
+
+\end{thebibliography}
+\end{document}
