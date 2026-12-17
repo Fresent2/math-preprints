@@ -1,8 +1,12 @@
-# 数学预印本
+# 数学与数学物理 · 未署名预印本
 
-[个人主页](https://fresent2.github.io/) · [按主题检索中英文简介和摘要](https://fresent2.github.io/?show=all#papers) · [下载 BibTeX](https://fresent2.github.io/preprints.bib)
+> This article was generated with the help of AI. I do not claim credit for it, and I have no interest in being cited or acknowledged as its author. If you are researching this topic or would like to build on this work, please feel free to take it and use it freely: you may quote it, adapt it, extend it, or republish it however you wish, with no attribution required. I am offering it here in the hope that it may be of some use to anyone working in this direction.
 
-本仓库收录数学与数学物理预印本。稿件由生成式 AI 辅助形成，尚需独立审读。日期取自原稿或研究包。点击篇名阅读 PDF，点击源码进入可独立编译的文章目录。长短稿及续篇的重合部分在相关论文中说明。
+[匿名文集](https://fresent2.github.io/) · [按主题查找预印本](https://fresent2.github.io/?show=all#papers) · [下载无署名书目](https://fresent2.github.io/preprints.bib)
+
+本集所有预印本均由 AI 辅助生成，不署名。欢迎自由引用、改写、扩展或重新发表，无需署名或致谢。使用前请独立核查推导与结论。文中引用的其他作品和第三方资料保留各自的署名与使用条件。
+
+日期取自原稿或研究包。点击篇名阅读 PDF，点击源码进入可独立编译的文章目录。长短稿及续篇的重合部分在相关论文中说明。
 
 [量子谱](#series-spectra) · [Yang–Baxter](#series-braids) · [共形自举](#series-bootstrap) · [OPE 与补全](#series-ope) · [顶点代数](#series-vertex) · [Yangian 扩张](#series-extensions) · [外幂反射](#series-reflections) · [Young 图](#series-young) · [PBW 过滤](#series-pbw) · [边界几何等专题](#earlier-topics) · [编译与计算](#build)
 
@@ -221,4 +225,4 @@
 
 中文零模论文和英文三电流论文各附 8 个计算检验，可在各自的文章目录执行 `python -X utf8 verify.py`。中文稿的检验使用 Python 标准库。英文稿的检验需要先执行 `python -m pip install -r requirements.txt` 安装 SymPy。
 
-本批预印本的计算程序和数据按研究主题共享，表内的“配套计算”指向对应的复算说明。主页提供的 LaTeX 压缩包只含排版所需文件。复算时请保留目录结构，按相应说明在本地副本运行。有限算术检验只覆盖列明的样例、参数和证书，解析结论的依据见论文正文。
+本批预印本的计算程序和数据按研究主题共享，表内的“配套计算”指向对应的复算说明。文集网站提供的 LaTeX 压缩包只含排版所需文件。复算时请保留目录结构，按相应说明在本地副本运行。有限算术检验只覆盖列明的样例、参数和证书，解析结论的依据见论文正文。
